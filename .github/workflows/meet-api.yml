@@ -38,9 +38,11 @@ jobs:
           if ! python3 -c "import json,sys;d=json.loads(sys.argv[1]);sys.exit(0 if (d.get('result') or {}).get('subdomain') else 1)" "$S"; then
             for n in helpfulstudio helpful-studio-app overlap-hs; do
               R=$(curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "{\"subdomain\":\"$n\"}" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")
+              echo "try $n: $(echo "$R" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('success'),d.get('errors'))")"
               echo "$R" | grep -q '"success":true' && echo "created $n" && break
             done
           fi
+          true
       - name: Deploy worker
         working-directory: meet-api
         run: npx --yes wrangler@4 deploy
