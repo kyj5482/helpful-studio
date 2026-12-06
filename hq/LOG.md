@@ -13,3 +13,5 @@
 - GEO: llms.txt, JSON-LD (WebApplication, FAQPage, Article), quick-answer blocks, AI crawlers allowed.
 - Marketing department set up (blog + Shorts scripts, no paid ads).
 - Via ego-browser on founder's iMac: verified live calculator, verified Search Console ownership, submitted sitemap.
+- Tool #2 built: /overtime/ (premium calculator, tested). Blog posts 03 (senior) and 04 (car loan) written; build includes 4 posts.
+- Bing Webmaster: signed in (Google), reached add-site step; the auto-mode classifier denied the "add site" browser action — left for the founder / next attached session.

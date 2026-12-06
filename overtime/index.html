@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://kyj5482.github.io/helpful-studio/overtime/">
+<title>Overtime Tax Deduction Calculator: How Much of My Overtime Is Deductible? (2025–2028)</title>
+<meta name="description" content="Free calculator: find the qualified overtime premium (the extra half of time-and-a-half) and your Schedule 1-A overtime deduction. Runs in your browser.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Overtime Deduction Calculator (Schedule 1-A)","url":"https://kyj5482.github.io/helpful-studio/overtime/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Helpful Studio"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is all of my overtime pay tax-free under the new deduction?","acceptedAnswer":{"@type":"Answer","text":"No. Only the premium portion required by the Fair Labor Standards Act counts, which is the extra half of time-and-a-half. If you earn $30/hour and work 100 overtime hours at $45/hour, the qualified premium is 100 x $15 = $1,500."}},
+{"@type":"Question","name":"What is the maximum overtime deduction?","acceptedAnswer":{"@type":"Answer","text":"$12,500 per return, or $25,000 if married filing jointly, reduced by $100 for every full $1,000 of modified AGI above $150,000 ($300,000 joint)."}},
+{"@type":"Question","name":"Where do I find my qualified overtime?","acceptedAnswer":{"@type":"Answer","text":"Your employer reports it on Form W-2, box 12, code TT. Enter that amount on Schedule 1-A, Part III."}}]}]}</script>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#dfe3ea;--bg:#f7f8fa;--accent:#1f6feb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:var(--accent)}
+fieldset,.box{border:1px solid var(--line);background:#fff;border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;margin:10px 0 4px;font-weight:500}input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.hint,.note{font-size:.85rem;color:var(--muted)}
+td{padding:7px 4px;border-bottom:1px solid var(--line)}td.n{text-align:right}table{width:100%;border-collapse:collapse}tr.t td{font-weight:700;border-bottom:0}
+nav a{margin-right:14px}
+</style></head><body><main>
+<nav><a href="../">Home</a><a href="../deductions/">All deductions</a><a href="../blog/">Blog</a></nav>
+<h1>Overtime Deduction Calculator (2025–2028)</h1>
+<div class="box"><b>Short answer:</b> only the <em>premium</em> half of time-and-a-half is deductible: <code>overtime hours × regular hourly rate × 0.5</code>. Cap $12,500 ($25,000 joint), reduced $100 per full $1,000 of modified AGI over $150,000 ($300,000 joint). SSN required; married couples must file jointly. Source: <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf">IRS Schedule 1-A</a>, lines 16–27 (checked 2026-12-06).</div>
+<fieldset><legend>Your overtime</legend><div class="row">
+<div><label for="rate">Regular hourly rate ($)</label><input id="rate" type="number" min="0" step="0.01" value="30"></div>
+<div><label for="hrs">Overtime hours this year (paid at 1.5×)</label><input id="hrs" type="number" min="0" step="1" value="100"></div>
+</div>
+<p class="hint">Hours paid at double time: only the 0.5× FLSA premium counts, so enter them at the 1.5× equivalent. If your W-2 box 12 shows code TT, use that amount instead.</p>
+<label for="tt">Or enter the amount from W-2 box 12, code TT ($, optional)</label><input id="tt" type="number" min="0" step="1" value="">
+</fieldset>
+<fieldset><legend>Your return</legend><div class="row">
+<div><label for="fs">Filing status</label><select id="fs"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+<div><label for="magi">Modified AGI</label><input id="magi" type="number" min="0" step="100" value="60000"></div>
+<div><label for="br">Federal bracket %</label><select id="br"><option>10</option><option selected>12</option><option>22</option><option>24</option><option>32</option></select></div></div></fieldset>
+<div class="box"><table><tbody id="out"></tbody></table><p class="note" id="n"></p></div>
+<p class="note">Estimates only, not tax advice. Runs entirely in your browser. <a href="../deductions/">Check all four new deductions →</a> · <a href="../blog/no-tax-on-overtime-deduction/">How the overtime deduction works</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id), usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function calc(){
+ const tt=Number($('tt').value)||0, prem = tt>0 ? tt : (Number($('rate').value)||0)*(Number($('hrs').value)||0)*0.5;
+ const fs=$('fs').value, magi=Number($('magi').value)||0, mfj=fs==='mfj';
+ const cap=Math.min(prem, mfj?25000:12500), start=mfj?300000:150000;
+ const red=magi>start?Math.floor((magi-start)/1000)*100:0;
+ const ded = fs==='mfs'?0:Math.max(0,cap-red);
+ const t=$('out'); t.replaceChildren();
+ const add=(a,b,c)=>{const tr=document.createElement('tr'); if(c) tr.className=c; const x=document.createElement('td'),y=document.createElement('td'); y.className='n'; x.textContent=a; y.textContent=b; tr.append(x,y); t.appendChild(tr)};
+ add('Qualified overtime premium', usd(prem)); add('After cap (line 21)', usd(cap)); add('Phase-out reduction', usd(red));
+ add('Overtime deduction (line 27)', usd(ded),'t'); add('Approx. federal income tax saved', usd(ded*Number($('br').value)/100),'t');
+ $('n').textContent = fs==='mfs' ? 'Married filing separately cannot claim this deduction.' : 'Needs a valid Social Security number. Payroll taxes still apply.';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc)); calc();
+</script>
+<script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
