@@ -5,3 +5,4 @@
 - 2026-12-06 · First tool: new-deductions calculator — timely, under-served, clearly helpful.
 - 2026-12-06 · Do not publish to founder's personal site (kyj5482.github.io / test repo) — different brand and audience; ask for a dedicated repo instead.
 - 2026-12-06 · Search Console via HTML-file verification (keeps site static; file must stay in repo and in the Pages workflow copy list).
+- 2026-12-06 · Bing: site added by founder (sitemap imported from Search Console); IndexNow key file + workflow ping added so Bing/Copilot learn about new pages at each deploy.
