@@ -37,3 +37,6 @@ Shipped: shimmering skeleton card on poll page load (respects reduced-motion). N
 
 ## 2026-12-06 (scheduled fire ~3:00 PM PST)
 No new Slack/GitHub feedback. Reference idea: Cal.com-style quiet footer privacy note. Shipped: collapsible Privacy note in /meet/ footer; API best-effort rate limit (30 writes/min/IP, 429). Local tz + two-minute tests PASS (14/43/57 s). Next: live retest after deploy, resize handles.
+
+## 2026-12-06 (scheduled fire ~4:00 PM PST)
+No new Slack/GitHub feedback (last founder item #10 DONE). Best-overlap summary already live ("Best times so far"). Local + LIVE tz/two-minute tests PASS. No code change this fire; next: resize handles, final-time card showing guests' own zones.
