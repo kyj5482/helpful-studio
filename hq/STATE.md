@@ -23,3 +23,4 @@
 - 2026-12-06 10:xx AM PST fire: Teams-style merged range blocks in organizer grid (founder #10). Next: live retest, resize handles, dark mode, privacy page/rate limit.
 - 2026-12-06 11:xx AM PST fire: dark mode for /meet/ shipped. Next: verify poll page in dark, resize handles, best-overlap summary, privacy page/rate limit.
 - 2026-12-06 1:00 PM PST fire: remembered guest cities shipped. Next: live retest, resize handles, best-overlap summary, rate limit/privacy page.
+- 2026-12-06 2:00 PM PST fire: poll-page loading skeleton shipped. Next: resize handles, rate limit/privacy page.
