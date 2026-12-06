@@ -32,7 +32,13 @@ for g in geoms(obj):
             for p in pts:
                 if p!=last: seg.append(p);last=p
             if len(seg)<4: continue
-            d.append('M'+' '.join(f'{x} {min(y,142)}' for x,y in seg)+'Z')
+            # split at antimeridian jumps so polygons crossing +/-180 don't draw long horizontal strokes
+            parts=[[seg[0]]]
+            for a,b in zip(seg,seg[1:]):
+                if abs(b[0]-a[0])>180: parts.append([b])
+                else: parts[-1].append(b)
+            for pp in parts:
+                if len(pp)>=3: d.append('M'+' '.join(f'{x} {min(y,142)}' for x,y in pp)+'Z')
 iso={}
 for l in open('/usr/share/zoneinfo/iso3166.tab'):
     if l.startswith('#') or not l.strip(): continue

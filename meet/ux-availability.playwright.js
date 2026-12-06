@@ -1,0 +1,14 @@
+const { chromium } = require('playwright');
+(async()=>{ const b = await chromium.launch(); const c = await b.newContext({timezoneId:'America/Los_Angeles',viewport:{width:1000,height:1500},deviceScaleFactor:2}); const p = await c.newPage();
+ const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+ await p.route('**/config.js', r=>r.fulfill({body:"window.MEET_API='';",contentType:'text/javascript'})); await p.goto('http://localhost:8765/meet/index.html');
+ await p.fill('#title','Kickoff'); await p.click('text=Next 5 weekdays');
+ await p.fill('input[aria-label="Add guest time zone"]','seoul'); await p.press('input[aria-label="Add guest time zone"]','Enter');
+ await p.click('text=+ Sydney');
+ console.log('selected cells', await p.$$eval('.ac.on',e=>e.length), 'f2', await p.$$eval('.ac.f2',e=>e.length),'f0', await p.$$eval('.ac.f0',e=>e.length));
+ console.log('sample on cell:', await p.$eval('.ac.on', e=>e.innerText.replace(/\n/g,' | ')));
+ await p.screenshot({path:'shots/create-v3.png',fullPage:true});
+ await p.click('text=Clear'); console.log('after clear', await p.$$eval('.ac.on',e=>e.length));
+ const cs=await p.$$('.ac.f1'); const a=await cs[0].boundingBox(); await cs[0].scrollIntoViewIfNeeded();
+ await p.click('.ac.f2 >> nth=0'); await p.click('text=Create poll →'); await p.waitForSelector('text=Your poll is ready');
+ console.log('slots on poll', await p.$$eval('.slot',e=>e.length)); console.log('errors',errs); await b.close(); })();

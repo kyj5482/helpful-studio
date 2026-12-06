@@ -6,64 +6,96 @@
 <title>Overlap — Find a Meeting Time Across Time Zones (Free, No Signup)</title>
 <meta name="description" content="Free group meeting poll with automatic time zone conversion. No signup for you or your guests. Paste one-click voting links into any email.">
 <style>
-:root{--ink:#16202f;--muted:#5b6475;--line:#dde2ea;--bg:#f4f6fa;--accent:#1d63ed;--accent2:#0b3fae;--ok:#12803a;--warn:#b3261e;--r:14px}
+:root{--ink:#0f1a2e;--muted:#5d6b82;--line:#e3e8f2;--bg:#f3f5fb;--accent:#4f46e5;--accent2:#3730a3;--accent-soft:#eef0ff;--ok:#0f9d58;--warn:#d93025;--r:18px;--sh:0 1px 2px rgba(15,26,46,.05),0 8px 24px rgba(15,26,46,.06)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:860px;margin:0 auto;padding:20px 14px 120px}
-h1{font-size:1.9rem;letter-spacing:-.02em;margin:.1em 0}h2{font-size:1.1rem;margin:0 0 .6em;letter-spacing:-.01em}
-.lead{color:var(--muted);margin:.2em 0 1em}.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:0 1px 2px rgba(20,30,50,.04)}
-label{display:block;margin:12px 0 4px;font-weight:600;font-size:.92rem}
-input[type=text],select{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #9bbcff;outline-offset:1px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-button{font:inherit;min-height:44px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer;transition:transform .12s,background .15s,box-shadow .15s;touch-action:manipulation}
-button:hover{background:var(--accent2)}button:active{transform:scale(.97)}
-button.sec{background:#fff;color:var(--accent)}button.sec:hover{background:#eef4ff}
-button.big{min-height:52px;font-size:1.05rem;font-weight:600;padding:10px 22px}
-button:disabled{opacity:.55;cursor:default;transform:none}
-.pill{border-radius:999px;min-height:38px;padding:5px 14px;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.pill:hover{background:#eef4ff}.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.hint,.muted{color:var(--muted);font-size:.88rem}.err{color:var(--warn);font-weight:600}
-.tzbtn{width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tzbtn:hover{background:#f3f7ff}.tzbtn b{font-weight:650}.tzbtn small{color:var(--muted)}
-.tzpanel{border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:#fbfcff;animation:pop .16s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.results{list-style:none;margin:6px 0;padding:0;max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
-.results li{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
-.results li:hover,.results li.hl{background:#eaf1ff}.results small{color:var(--muted)}
-.map{position:relative;border-radius:10px;overflow:hidden;background:#dbe9fb;touch-action:none;user-select:none}
-.map svg{display:block;width:100%;height:auto;cursor:grab}.map svg:active{cursor:grabbing}
-.land{fill:#f7f4ea;stroke:#b8c4d6;stroke-width:.25;vector-effect:non-scaling-stroke}
-.dot{fill:#e0663a;opacity:.85;cursor:pointer}.dot.sel{fill:#1d63ed;opacity:1}
-.tip{position:absolute;pointer-events:none;background:#16202f;color:#fff;padding:4px 9px;border-radius:8px;font-size:.8rem;white-space:nowrap;transform:translate(-50%,-130%);display:none}
-.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.zoom button{min-height:36px;width:36px;padding:0;font-size:1.1rem}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal .dow{font-size:.75rem;color:var(--muted);padding:4px 0}
-.cal button{min-height:42px;padding:0;background:#fff;color:var(--ink);border:1.5px solid transparent;border-radius:10px}
-.cal button:hover{background:#eaf1ff}.cal button.sel{background:var(--accent);color:#fff}.cal button.past{opacity:.3;pointer-events:none}.cal button.today{border-color:var(--accent)}
-.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.calhead button{min-height:38px;width:42px;padding:0}
+body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at 85% -10%,#e0e4ff 0%,transparent 60%),radial-gradient(900px 400px at -10% 0%,#e6f7f1 0%,transparent 55%),var(--bg);min-height:100vh}
+main{max-width:880px;margin:0 auto;padding:22px 14px 130px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#4f46e5,#06b6d4);display:grid;place-items:center;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.logo i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;opacity:.92;box-shadow:-6px 0 0 -2px rgba(255,255,255,.55)}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.035em;line-height:1.15;margin:.5em 0 .2em;font-weight:800}
+h1 span{background:linear-gradient(90deg,#4f46e5,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.05rem;margin:0 0 .7em;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2 .n{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-grid;place-items:center;font-size:.85rem;font-weight:800}
+.lead{color:var(--muted);margin:.2em 0 1.2em;max-width:60ch}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+label{display:block;margin:14px 0 6px;font-weight:650;font-size:.88rem;color:#2b3852}
+input[type=text]{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,70,229,.15);outline:none}
+button:focus-visible,a:focus-visible,.band:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+button{font:inherit;min-height:46px;border:0;background:linear-gradient(180deg,#5b53f0,#4338ca);color:#fff;border-radius:12px;padding:8px 18px;cursor:pointer;font-weight:650;box-shadow:0 2px 0 rgba(30,27,100,.25),0 8px 18px rgba(79,70,229,.28);transition:transform .12s,box-shadow .15s,filter .15s;touch-action:manipulation}
+button:hover{filter:brightness(1.07)}button:active{transform:translateY(1px) scale(.985);box-shadow:0 1px 0 rgba(30,27,100,.25)}
+button.sec{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px #c7ccff}button.sec:hover{background:var(--accent-soft)}
+button.big{min-height:56px;font-size:1.05rem;padding:12px 26px;border-radius:14px}
+button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
+.seg{display:inline-flex;background:#eef1f8;border-radius:13px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:40px;background:transparent;color:#42506b;box-shadow:none;padding:6px 14px;border-radius:10px;font-weight:600}
+.seg button:hover{background:rgba(255,255,255,.7);filter:none}.seg button.on{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,26,46,.14)}
+.stepper{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper b{flex:1;text-align:center;font-variant-numeric:tabular-nums}.stepper button{min-height:46px;width:46px;padding:0;border-radius:0;background:#f5f7fc;color:var(--accent);box-shadow:none;font-size:1.2rem}
+.hint,.muted{color:var(--muted);font-size:.88rem}.err{color:var(--warn);font-weight:650}
+.tzbtn{width:100%;text-align:left;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;font-weight:500}
+.tzbtn:hover{background:#f7f8ff}.tzbtn b{font-weight:750}.tzbtn small{color:var(--muted);font-size:.8rem}.badge{display:inline-block;margin-left:8px;background:#e6f7ee;color:#0b7a43;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:700;vertical-align:1px}.tzbtn .chev{color:var(--accent);font-weight:700;white-space:nowrap}
+.tzpanel{border-radius:16px;margin-top:10px;animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.results{list-style:none;margin:6px 0 10px;padding:4px;max-height:230px;overflow:auto;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.results li{padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center;border-radius:9px}
+.results li:hover,.results li.hl{background:var(--accent-soft)}.results small{color:var(--muted)}
+.zmap{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0b1224,#14213d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.zmap svg{display:block;width:100%;height:auto}
+.zmap .land{fill:#2a3b63;stroke:#4d6296;stroke-width:.3}.zmap .grid{stroke:rgba(255,255,255,.05);stroke-width:.2}
+.bands{position:absolute;inset:0;display:grid;grid-template-columns:repeat(27,1fr)}
+.band{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px 0;color:rgba(255,255,255,.62);font-size:10px;font-variant-numeric:tabular-nums;border-left:1px solid rgba(255,255,255,.05);transition:background .12s,color .12s;touch-action:none}
+.band:nth-child(even){background:rgba(255,255,255,.025)}
+.band:hover,.band.hov{background:rgba(129,140,248,.28);color:#fff}
+.band.sel{background:linear-gradient(180deg,rgba(99,102,241,.55),rgba(6,182,212,.35));color:#fff;box-shadow:inset 0 0 0 1.5px rgba(165,180,252,.9)}
+.band .t{font-weight:700}.band .o{opacity:.9}.band.me .o::after{content:"●";color:#34d399;margin-left:1px}
+@media (max-width:620px){.band:not(.sel):not(.hov):nth-child(3n+2) .t,.band:not(.sel):not(.hov):nth-child(3n) .t,.band:not(.sel):not(.hov):nth-child(3n+2) .o,.band:not(.sel):not(.hov):nth-child(3n) .o{visibility:hidden}.band{font-size:9px}}
+.zinfo{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;margin:10px 2px 6px}
+.zinfo b{font-weight:750}
+.chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chipb{min-height:38px;padding:5px 13px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:.9rem}
+.chipb:hover{background:var(--accent-soft)}.chipb.on{background:var(--accent);color:#fff;box-shadow:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .dow{font-size:.72rem;color:var(--muted);padding:4px 0;font-weight:650;letter-spacing:.05em}
+.cal button{min-height:44px;padding:0;background:#f6f8fd;color:var(--ink);box-shadow:none;border-radius:12px;font-weight:600}
+.cal button:hover{background:var(--accent-soft)}.cal button.sel{background:linear-gradient(180deg,#5b53f0,#4338ca);color:#fff;box-shadow:0 4px 10px rgba(79,70,229,.35)}.cal button.past{opacity:.3;pointer-events:none}.cal button.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calhead button{min-height:40px;width:44px;padding:0}
 .days{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
-.col{min-width:112px;flex:1;scroll-snap-align:start}.col h3{font-size:.85rem;margin:0 0 6px;color:var(--muted);position:sticky;left:0}
-.slot{display:block;width:100%;margin:0 0 6px;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:6px 4px;min-height:46px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-x;transition:background .12s,border-color .12s,transform .1s}
-.slot small{display:block;color:var(--muted);font-size:.7rem}.slot:hover{border-color:var(--accent)}
-.slot.mine{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok);font-weight:700}.slot.mine::after{content:"✓";position:absolute;right:6px;top:2px;color:var(--ok);font-size:.8rem}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;box-shadow:0 -6px 18px rgba(20,30,50,.08);z-index:5}
-.bar div{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}.bar input{flex:1}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#16202f;color:#fff;padding:10px 18px;border-radius:999px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
-.best li{margin:8px 0}.final{border:2px solid var(--ok)}.tag{display:inline-block;background:#e8f0fe;color:var(--accent);border-radius:12px;padding:2px 10px;margin:2px;font-size:.85rem}
-textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:8px}
+.col{min-width:116px;flex:1;scroll-snap-align:start}.col h3{font-size:.8rem;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.slot{display:block;width:100%;margin:0 0 7px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;padding:7px 4px;min-height:48px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-x;transition:background .12s,box-shadow .12s,transform .1s;font-weight:650}
+.slot small{display:block;color:var(--muted);font-size:.7rem;font-weight:500}.slot:hover{box-shadow:inset 0 0 0 1.5px var(--accent);filter:none}
+.slot.mine{box-shadow:inset 0 0 0 2.5px var(--ok);background:#e9f8ef!important}.slot.mine::after{content:"✓";position:absolute;right:7px;top:3px;color:var(--ok);font-size:.8rem;font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(15,26,46,.1);z-index:5}
+.bar div{max-width:880px;margin:0 auto;display:flex;gap:10px;align-items:center}.bar input{flex:1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:#0f1a2e;color:#fff;padding:11px 20px;border-radius:999px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.25)}.toast.show{opacity:1;transform:translateX(-50%)}
+.best li{margin:10px 0}.final{border:2px solid var(--ok)}
+textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px}
 a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.foot{margin-top:28px}
+.agridwrap{overflow:auto;max-height:560px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.agrid{display:grid;gap:4px;padding:6px;min-width:max-content;width:100%}
+.ah{position:sticky;top:0;background:#fff;z-index:2;font-weight:700;font-size:.8rem;text-align:center;padding:6px 0;color:#2b3852}
+.al{font-size:.78rem;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;position:sticky;left:0;background:#fff;z-index:1}
+.ac{min-height:46px;padding:2px;border-radius:10px;font-size:.82rem;font-weight:650;color:#14213d;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.ac span{font-size:.72rem;white-space:nowrap}.ac.x{color:#aab;background:transparent;min-height:46px;display:flex;align-items:center;justify-content:center}
+.ac.f2{background:#e6f7ee}.ac.f1{background:#fff4d6}.ac.f0{background:#f1e9ee;color:#7a6b75}
+.ac:hover{filter:brightness(.97)}.ac.on{background:linear-gradient(180deg,#5b53f0,#4338ca)!important;color:#fff;box-shadow:0 3px 8px rgba(79,70,229,.35)}.ac.on small{color:#dfe3ff}
+.tag.g2{background:#e6f7ee;color:#0b7a43}.tag.g1{background:#fff4d6;color:#9a6a00}.tag.g0{background:#f1e9ee;color:#7a6b75}
+.tag{display:inline-block;border-radius:12px;padding:2px 10px;margin:2px;font-size:.82rem;font-weight:650}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Overlap","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free group meeting poll with automatic time zone conversion; no signup."}</script>
 </head>
 <body>
 <main>
-<h1>Overlap</h1>
-<p class="lead"><b>Short answer:</b> Pick a few possible times, share one link, and everyone taps what works in <i>their own</i> time zone. No signup, no email back-and-forth.</p>
+<div class="brand"><span class="logo"><i></i></span>Overlap</div>
+<h1>Find a time that works <span>in every time zone</span></h1>
+<p class="lead"><b>Short answer:</b> pick a few possible times, share one link, and everyone taps what works in <i>their own</i> time zone. No signup, no email back-and-forth.</p>
 <div id="app"></div>
 <p class="muted" id="modeNote"></p>
-<p class="muted">Free, no ads, no accounts. Polls store only a title, times and the names people type, and are deleted 30 days after last activity. Guides: <a href="../blog/how-to-schedule-a-meeting-across-time-zones/">schedule across time zones</a> · <a href="../blog/when2meet-doodle-alternatives/">When2meet &amp; Doodle alternatives</a>. Part of <a href="../">Helpful Studio</a>.</p>
+<p class="muted foot">Free, no ads, no accounts. Polls store only a title, times and the names people type, and are deleted 30 days after last activity. Guides: <a href="../blog/how-to-schedule-a-meeting-across-time-zones/">schedule across time zones</a> · <a href="../blog/when2meet-doodle-alternatives/">When2meet &amp; Doodle alternatives</a>. Part of <a href="../">Helpful Studio</a>.</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
@@ -71,7 +103,9 @@ a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:
 <script src="geo.js"></script>
 <script>
 const $app = document.getElementById('app');
-const MY_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const CANON = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'Asia/Dacca': 'Asia/Dhaka', 'Pacific/Samoa': 'Pacific/Pago_Pago', 'Atlantic/Faeroe': 'Atlantic/Faroe' };
+const RAW_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const MY_TZ = CANON[RAW_TZ] || RAW_TZ;
 const GEO = window.GEO;
 if (!window.MEET_API) document.getElementById('modeNote').textContent = 'Preview mode: polls are saved only in this browser until the server is connected.';
 const BASE = location.origin + location.pathname;
@@ -121,9 +155,9 @@ function tzPicker(value, onChange) {
   const root = el('div'); let open = false, cur = value;
   const btn = el('button', { type: 'button', class: 'tzbtn', onclick: () => { open = !open; draw(); if (open) setTimeout(() => root.querySelector('input')?.focus(), 30); } });
   const panel = el('div');
-  function pick(id) { cur = id; open = false; onChange(id); draw(); toast('Time zone: ' + zlabel(id)); }
+  function pick(id, keep) { cur = id; if (!keep) open = false; onChange(id); draw(); toast('Time zone: ' + zlabel(id)); }
   function draw() {
-    btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), ' ', el('small', {}, zabbr(cur) + ' · ' + zoff(cur) + (cur === MY_TZ ? ' · detected from your device' : '') + ' · it is ' + znow(cur) + ' there')), el('span', { 'aria-hidden': 'true' }, open ? '▲' : 'Change ▼'));
+    btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), ' ', el('small', {}, zabbr(cur) + ' · ' + zoff(cur) + ' · ' + znow(cur)), cur === MY_TZ ? el('span', { class: 'badge' }, 'auto-detected') : ''), el('span', { class: 'chev', 'aria-hidden': 'true' }, open ? 'Close ▲' : 'Change ▼'));
     btn.setAttribute('aria-expanded', open);
     panel.replaceChildren(); if (!open) return;
     const input = el('input', { type: 'text', placeholder: 'Search city, country or abbreviation (Seoul, KST, India, Pacific…)', autocomplete: 'off', 'aria-label': 'Search time zones' });
@@ -133,30 +167,44 @@ function tzPicker(value, onChange) {
     input.addEventListener('input', showRes);
     input.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + res.length) % Math.max(res.length, 1); [...list.children].forEach((c, i) => c.classList.toggle('hl', i === hl)); } else if (e.key === 'Enter' && res[hl]) { e.preventDefault(); pick(res[hl]); } else if (e.key === 'Escape') { open = false; draw(); btn.focus(); } });
     list.style.display = 'none';
-    panel.append(el('div', { class: 'tzpanel' }, input, list, el('p', { class: 'hint' }, 'Or click your location on the map (scroll or use +/− to zoom, drag to move):'), worldMap(cur, pick), el('p', {}, mine)));
+    panel.append(el('div', { class: 'tzpanel' }, input, list, el('p', { class: 'hint' }, 'Or slide across the map: each column is one time zone (green dot = your device). Tap or drag, then pick a city.'), zoneMap(cur, id => pick(id, true)), el('p', {}, mine)));
   }
   root.append(btn, panel); draw(); return root;
 }
-function worldMap(selected, pick) {
-  const W = 360, H = 142; let vb = { x: 0, y: 0, w: W, h: H };
-  const wrap = el('div', { class: 'map' }); const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'World map. Click a city dot to choose its time zone.' });
+function zoneMap(selected, pick) {
+  // Time zones run in vertical bands: tap or drag along the x-axis to move through them.
+  const now = Date.now(); const NB = 27, MINO = -12;
+  const POP = ['America/Los_Angeles','America/New_York','America/Chicago','America/Denver','Europe/London','Europe/Paris','Europe/Berlin','Asia/Kolkata','Asia/Tokyo','Asia/Seoul','Asia/Shanghai','Asia/Singapore','Asia/Dubai','Australia/Sydney','Pacific/Auckland','America/Sao_Paulo','America/Toronto','America/Mexico_City','Africa/Johannesburg','Africa/Cairo','Africa/Lagos','Europe/Moscow','Asia/Karachi','Asia/Dhaka','Asia/Bangkok','Asia/Jakarta','Asia/Manila','Asia/Hong_Kong','Pacific/Honolulu','America/Anchorage','America/Phoenix','America/Halifax','America/Vancouver','America/Bogota','America/Lima','America/Argentina/Buenos_Aires','Europe/Madrid','Europe/Rome','Europe/Istanbul','Asia/Tehran','Asia/Kathmandu','Australia/Perth','Australia/Brisbane','Atlantic/Reykjavik','UTC'];
+  const rank = id => { const i = POP.indexOf(id); return i < 0 ? 999 : i; };
+  const bands = Array.from({ length: NB }, () => []);
+  for (const [id] of GEO.zones) { const off = TZ.offsetMin(now, id) / 60; const bi = Math.floor(off) - MINO; if (bi >= 0 && bi < NB) bands[bi].push({ id, off }); }
+  bands.forEach(b => b.sort((x, y) => rank(x.id) - rank(y.id) || x.id.localeCompare(y.id)));
+  const bandOf = id => Math.floor(TZ.offsetMin(now, id) / 60) - MINO;
+  let cur = selected, hov = -1;
+  const wrap = el('div'); const map = el('div', { class: 'zmap' });
+  const svg = svgEl('svg', { viewBox: '-7.5 -1 405 144', role: 'img', 'aria-label': 'World map with time zone bands' });
+  for (let i = 0; i <= 24; i++) svg.append(svgEl('line', { x1: i * 15, x2: i * 15, y1: 0, y2: 142, class: 'grid' }));
   svg.append(svgEl('path', { d: GEO.land, class: 'land' }));
-  const tip = el('div', { class: 'tip' }); const dots = [];
-  for (const [id, lat, lon] of GEO.zones) { if (id === 'UTC') continue; const c = svgEl('circle', { cx: lon + 180, cy: 84 - lat, r: 1.1, class: 'dot' + (id === selected ? ' sel' : ''), 'data-id': id }); c.append(svgEl('title')); c.lastChild.textContent = zlabel(id); svg.append(c); dots.push(c); }
-  const setVb = () => { vb.w = Math.min(W, Math.max(30, vb.w)); vb.h = vb.w * H / W; vb.x = Math.min(W - vb.w, Math.max(0, vb.x)); vb.y = Math.min(H - vb.h, Math.max(0, vb.y)); svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); const r = 1.1 * vb.w / W * 1.6; dots.forEach(d => d.setAttribute('r', Math.max(0.5, r))); };
-  const zoom = (f, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) => { const nw = Math.min(W, Math.max(30, vb.w * f)); vb.x = cx - (cx - vb.x) * nw / vb.w; vb.y = cy - (cy - vb.y) * nw / vb.w; vb.w = nw; setVb(); };
-  const sel = ZINFO[selected]; if (sel && sel.lat) { vb.w = 120; vb.x = sel.lon + 180 - 60; vb.y = 84 - sel.lat - 24; setVb(); } else setVb();
-  const pt = e => { const r = svg.getBoundingClientRect(); return { x: vb.x + (e.clientX - r.left) / r.width * vb.w, y: vb.y + (e.clientY - r.top) / r.height * vb.h }; };
-  const nearest = p => { let best = null, bd = 1e9; for (const [id, lat, lon] of GEO.zones) { if (id === 'UTC') continue; const d = (lon + 180 - p.x) ** 2 + (84 - lat - p.y) ** 2; if (d < bd) { bd = d; best = id; } } return { id: best, d: Math.sqrt(bd) }; };
-  let drag = null, moved = false;
-  svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y }; moved = false; svg.setPointerCapture(e.pointerId); });
-  svg.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) moved = true; if (moved) { vb.x = drag.vx - dx / r.width * vb.w; vb.y = drag.vy - dy / r.height * vb.h; setVb(); return; } }
-    const n = nearest(pt(e)); if (n.d < 6 * vb.w / W + 1) { tip.style.display = 'block'; tip.style.left = (e.clientX - wrap.getBoundingClientRect().left) + 'px'; tip.style.top = (e.clientY - wrap.getBoundingClientRect().top) + 'px'; tip.textContent = zlabel(n.id) + ' · ' + znow(n.id); } else tip.style.display = 'none'; });
-  svg.addEventListener('pointerup', e => { if (!moved) { const n = nearest(pt(e)); pick(n.id); } drag = null; });
-  svg.addEventListener('pointerleave', () => tip.style.display = 'none');
-  svg.addEventListener('wheel', e => { e.preventDefault(); const p = pt(e); zoom(e.deltaY < 0 ? 0.8 : 1.25, p.x, p.y); }, { passive: false });
-  wrap.append(svg, tip, el('div', { class: 'zoom' }, el('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => zoom(0.7) }, '+'), el('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoom(1.4) }, '−')));
-  return wrap;
+  const bandsEl = el('div', { class: 'bands', role: 'listbox', 'aria-label': 'Time zone bands' });
+  const myBand = bandOf(MY_TZ);
+  const btns = bands.map((b, i) => { const o = i + MINO; const t = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', hour: 'numeric', hour12: true }).format(new Date(now + o * 3600000)).replace(' ', '').replace('AM', 'a').replace('PM', 'p');
+    return el('button', { type: 'button', class: 'band' + (i === myBand ? ' me' : ''), role: 'option', 'aria-label': 'UTC' + (o < 0 ? '−' : '+') + Math.abs(o) + (b[0] ? ', for example ' + zlabel(b[0].id) : ''), onclick: () => choose(i) }, el('span', { class: 't' }, t), el('span', { class: 'o' }, (o < 0 ? '−' : o > 0 ? '+' : '') + Math.abs(o))); });
+  btns.forEach(b => bandsEl.append(b)); map.append(svg, bandsEl);
+  const info = el('div', { class: 'zinfo' }), chips = el('div', { class: 'chipsrow' });
+  function bandAt(e) { const r = bandsEl.getBoundingClientRect(); return Math.min(NB - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * NB))); }
+  let down = false;
+  bandsEl.addEventListener('pointerdown', e => { down = true; bandsEl.setPointerCapture(e.pointerId); choose(bandAt(e), true); });
+  bandsEl.addEventListener('pointermove', e => { const i = bandAt(e); if (down) choose(i, true); else if (i !== hov) { hov = i; paintHover(); } });
+  bandsEl.addEventListener('pointerup', () => { down = false; });
+  bandsEl.addEventListener('pointerleave', () => { hov = -1; paintHover(); });
+  function paintHover() { btns.forEach((b, i) => b.classList.toggle('hov', i === hov && i !== bandOf(cur))); drawInfo(hov >= 0 ? hov : bandOf(cur)); }
+  function drawInfo(i) { const o = i + MINO, b = bands[i]; const t = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(now + o * 3600000));
+    info.replaceChildren(el('span', {}, el('b', {}, 'UTC' + (o < 0 ? '−' : '+') + Math.abs(o)), ' · it is ', el('b', {}, t), ' there'), el('span', { class: 'hint' }, b.slice(0, 3).map(x => zlabel(x.id)).join(', ') || 'No major cities')); }
+  function drawChips() { const i = bandOf(cur); chips.replaceChildren(...bands[i].slice(0, 14).map(x => { const f = x.off % 1 ? ' (UTC' + (x.off < 0 ? '−' : '+') + Math.floor(Math.abs(x.off)) + ':' + String(Math.round(Math.abs(x.off) % 1 * 60)).padStart(2, '0') + ')' : ''; return el('button', { type: 'button', class: 'chipb' + (x.id === cur ? ' on' : ''), onclick: () => { cur = x.id; pick(x.id); } }, zlabel(x.id) + f); })); }
+  function choose(i, quiet) { const b = bands[i]; if (!b.length) { hov = i; paintHover(); return; } const keep = b.find(x => x.id === cur); cur = keep ? keep.id : b[0].id; btns.forEach((bt, j) => bt.classList.toggle('sel', j === i)); drawChips(); drawInfo(i); if (!keep) { if (quiet) { wrap.dispatchEvent(new CustomEvent('zone', { detail: cur })); } else pick(cur); } }
+  wrap.addEventListener('zone', e => { clearTimeout(wrap._t); wrap._t = setTimeout(() => pick(e.detail), 450); });
+  btns[bandOf(cur)]?.classList.add('sel'); drawChips(); drawInfo(bandOf(cur));
+  wrap.append(map, info, chips); return wrap;
 }
 
 // ---------- calendar ----------
@@ -175,37 +223,80 @@ function calendar(dates, onChange) {
 }
 
 // ---------- create view ----------
+const _fmt = {}; function localMin(ms, tz) { const f = _fmt[tz] ||= new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }); const p = f.formatToParts(new Date(ms)); const h = +p.find(x => x.type === 'hour').value % 24, m = +p.find(x => x.type === 'minute').value; return h * 60 + m; }
+// 2 = comfortable (8am–9pm), 1 = early/late (7–8am, 9–10:30pm), 0 = night
+function fitOf(ms, tz) { const m = localMin(ms, tz); return (m >= 480 && m < 1260) ? 2 : ((m >= 420 && m < 480) || (m >= 1260 && m < 1350)) ? 1 : 0; }
+const FITNAME = ['night', 'early/late', 'comfortable'];
 function viewHome() {
-  const st = { tz: MY_TZ, dates: new Set(), from: 540, to: 1020, step: 60, dur: 60 };
+  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false };
   const title = el('input', { type: 'text', placeholder: 'e.g. Project kickoff', maxLength: 120, id: 'title' });
   const summary = el('p', { class: 'hint' }), msg = el('p', { class: 'err', role: 'alert' });
-  const cal = calendar(st.dates, () => upd());
-  const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':30' : '') + (h / 60 < 12 || h === 1440 ? ' AM' : ' PM');
-  const hours = sel => { const s = el('select', { onchange: () => { st[sel] = +s.value; upd(); } }); for (let h = 0; h <= 48; h++) { const mm = h * 30; if (mm > 1440) break; s.append(el('option', { value: mm, selected: mm === st[sel] }, fmtH(mm))); } return s; };
-  const fromS = hours('from'), toS = hours('to');
-  const presets = [['Morning', 540, 720], ['Afternoon', 780, 1020], ['Work day', 540, 1020]];
-  const pb = presets.map(([n, a, b]) => el('button', { type: 'button', class: 'pill' + (n === 'Work day' ? ' on' : ''), onclick: e => { st.from = a; st.to = b; fromS.value = a; toS.value = b; pb.forEach(x => x.classList.remove('on')); e.currentTarget.classList.add('on'); upd(); } }, n + ' ' + fmtH(a).replace(' AM', '').replace(' PM', '') + '–' + fmtH(b).replace(' AM', '').replace(' PM', '')));
-  const dur = el('select', { onchange: () => { st.dur = +dur.value; upd(); } }, ...[[30, '30 minutes'], [45, '45 minutes'], [60, '1 hour'], [90, '1.5 hours']].map(([v, t]) => el('option', { value: v, selected: v === 60 }, t)));
-  const stepS = el('select', { onchange: () => { st.step = +stepS.value; upd(); } }, el('option', { value: 60 }, 'Start every hour'), el('option', { value: 30 }, 'Start every 30 min'));
-  const slots = () => TZ.generateSlots([...st.dates].sort(), st.from, st.to, st.step, st.dur, st.tz);
-  function upd() { const n = slots().length; summary.textContent = st.dates.size ? n + ' time options across ' + st.dates.size + ' day' + (st.dates.size > 1 ? 's' : '') + ', ' + fmtH(st.from) + '–' + fmtH(st.to) + ' ' + zabbr(st.tz) + (n > 200 ? ' — too many, remove some days or start every hour' : '') : 'Tap the days that could work.'; }
+  const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
+  const seg = (opts, get, set) => { const w = el('div', { class: 'seg', role: 'group' }); const paint = () => [...w.children].forEach((b, i) => { b.classList.toggle('on', opts[i][0] === get()); b.setAttribute('aria-pressed', opts[i][0] === get()); }); opts.forEach(([v, t]) => w.append(el('button', { type: 'button', onclick: () => { set(v); paint(); refresh(true); } }, t))); paint(); return w; };
+  const dur = seg([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hr']], () => st.dur, v => st.dur = v);
+  const stepS = seg([[60, 'Every hour'], [30, 'Every 30 min']], () => st.step, v => { st.step = v; st.avail.clear(); st.touched = false; });
+  const cal = calendar(st.dates, () => refresh(true));
+  const nextWk = el('button', { type: 'button', class: 'sec', onclick: () => { const t = new Date(); st.dates.clear(); for (let i = 1; st.dates.size < 5 && i < 15; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); if (d.getDay() % 6) st.dates.add(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } cal.redraw(); refresh(true); } }, 'Next 5 weekdays');
+  // --- guests' time zones ---
+  const gbox = el('div'), gchips = el('div', { class: 'chipsrow' }), gin = el('input', { type: 'text', placeholder: 'Add a guest city or time zone (Seoul, London, KST…)', autocomplete: 'off', 'aria-label': 'Add guest time zone' }), gres = el('ul', { class: 'results', style: 'display:none' });
+  const addG = id => { if (id !== st.tz && !st.guests.includes(id)) { st.guests.push(id); st.touched = false; } gin.value = ''; gres.style.display = 'none'; drawG(); refresh(true); };
+  const drawG = () => gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, zlabel(id) + ' · ' + zabbr(id) + ' ✕')));
+  gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, zabbr(id) + ' · ' + zoff(id))))); gres.style.display = r.length ? '' : 'none'; });
+  gin.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = zsearch(gin.value); if (r[0]) { e.preventDefault(); addG(r[0]); } } });
+  const quick = ['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney'].filter(z => ZINFO[z]).map(z => el('button', { type: 'button', class: 'chipb', onclick: () => addG(z) }, '+ ' + zlabel(z)));
+  gbox.append(gin, gres, gchips, el('p', { class: 'hint' }, 'Quick add:'), el('div', { class: 'chipsrow' }, ...quick));
+  // --- availability grid ---
+  const gridBox = el('div'); let paint = null;
+  const cells = () => { const out = []; const rows = []; const lo = st.allHours ? 0 : 360, hi = st.allHours ? 1440 : 1380; for (let t = lo; t + (st.step === 30 ? 30 : 60) <= hi + 1; t += st.step) rows.push(t);
+    return { days: [...st.dates].sort(), rows }; };
+  const cellMs = (d, t) => { const [y, m, dd] = d.split('-').map(Number); return TZ.zonedToUtc(y, m, dd, Math.floor(t / 60), t % 60, st.tz); };
+  const key = (d, t) => d + '|' + t;
+  function fitFor(ms) { return st.guests.length ? Math.min(...st.guests.map(g => fitOf(ms, g))) : 2; }
+  function autoFill() { st.avail.clear(); st.autoNote = ''; const { days, rows } = cells(); const all = [];
+    for (const d of days) for (const t of rows) { const ms = cellMs(d, t); if (ms !== null && t >= 360 && t < 1380) all.push([d, t, fitFor(ms)]); }
+    if (!all.length) return; const best = Math.max(...all.map(x => x[2]));
+    let pickc = all.filter(x => x[2] === best); if (best === 2) { const work = pickc.filter(x => x[1] >= 540 && x[1] < 1020); if (work.length) pickc = work; }
+    pickc.forEach(([d, t]) => st.avail.add(key(d, t)));
+    if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is fully comfortable for every guest, so we pre-selected the early/late hours that come closest.' : 'Every hour in this range is night-time for at least one guest. Try other days or fewer time zones; showing the least-bad options.'; }
+  function drawGrid() {
+    const { days, rows } = cells(); gridBox.replaceChildren();
+    if (!days.length) { gridBox.append(el('p', { class: 'hint' }, 'Pick at least one day above to see the grid.')); return; }
+    for (const k of [...st.avail]) { const [d, t] = k.split('|'); if (!st.dates.has(d)) st.avail.delete(k); }
+    const gz = st.guests.slice(0, 3);
+    const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep')] : '');
+    const grid = el('div', { class: 'agrid', style: 'grid-template-columns:70px repeat(' + days.length + ',minmax(104px,1fr))' });
+    grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => el('div', { class: 'ah' }, new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z')))));
+    for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
+      for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
+        const f = fitFor(ms), on = st.avail.has(key(d, t));
+        const sub = gz.map(g => zlabel(g).slice(0, 3).toUpperCase() + ' ' + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p')).join(' · ');
+        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub ? el('span', {}, sub) : el('span', {}, fmtH(t)))); } }
+    const setCell = (b, v) => { const k = b.dataset.k; if (!k) return; v ? st.avail.add(k) : st.avail.delete(k); st.touched = true; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); countUpd(); };
+    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b) return; e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
+    grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
+    const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
+    const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast('Selected hours that suit everyone'); } }, '✨ Select what suits everyone (9a–5p)'), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
+    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'hint' }, 'Tap or drag to mark when YOU can meet. Different days can have different hours.'));
+  }
+  function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
+  function countUpd() { const n = st.avail.size; summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + new Set([...st.avail].map(k => k.split('|')[0])).size + ' day(s), in ' + zlabel(st.tz) + ' time.' : 'Tap the times you can meet in the grid.'; }
+  function refresh(redraw) { if (redraw) { if (!st.touched) autoFill(); drawGrid(); } countUpd(); }
   const go = el('button', { type: 'button', class: 'big', onclick: async () => {
     msg.textContent = ''; const fail = t => { msg.textContent = t; go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if (!title.value.trim()) { title.focus(); return fail('Give the meeting a name first.'); }
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
-    if (st.to - st.from < st.dur) return fail('The time window is shorter than the meeting.');
-    const s = slots(); if (!s.length) return fail('No time options fit that window.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some days.');
+    const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
     try { const r = await api('POST', '/api/polls', { title: title.value.trim(), slots: s, duration: st.dur }); localStorage.setItem('org_' + r.id, r.orgToken); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
-  const nextWk = el('button', { type: 'button', class: 'sec', onclick: () => { const t = new Date(); st.dates.clear(); for (let i = 1; st.dates.size < 5 && i < 15; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); if (d.getDay() % 6) st.dates.add(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } cal.redraw(); upd(); } }, 'Next 5 weekdays');
   const root = el('div', {},
-    el('div', { class: 'card' }, el('h2', {}, '1 · What is the meeting?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Options'), stepS))),
-    el('div', { class: 'card' }, el('h2', {}, '2 · Which days could work?'), el('p', {}, nextWk), cal),
-    el('div', { class: 'card' }, el('h2', {}, '3 · Which hours? (in your time zone)'), el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px' }, ...pb), el('div', { class: 'row' }, el('div', {}, el('label', {}, 'From'), fromS), el('div', {}, el('label', {}, 'Until'), toS)), el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; upd(); }), el('p', { class: 'hint' }, 'Guests see every option converted to their own time zone automatically.')),
+    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'What is the meeting?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS)), el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })),
+    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'Which days could work?'), el('p', {}, nextWk), cal),
+    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Where are your guests?'), el('p', { class: 'hint' }, 'Add their cities. We will show which of your hours are also reasonable for them, so you never have to do the math.'), gbox),
+    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox),
     el('div', { class: 'card' }, summary, go, msg));
-  upd(); return root;
+  drawG(); refresh(true); return root;
 }
 
 // ---------- poll view ----------
@@ -229,7 +320,7 @@ async function viewPoll(id, q) {
     const days = {}; poll.slots.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
     const grid = el('div', { class: 'days' });
     for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz)), ...arr.map(s => { const n = (c[s] || []).length;
-      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz), el('small', {}, n + ' yes')); })));
+      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n + ' yes')); })));
     grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; paint = !mine.has(b.dataset.s); setSlot(b, paint); });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slot'); if (b && mine.has(b.dataset.s) !== paint) setSlot(b, paint); });
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
