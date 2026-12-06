@@ -1,0 +1,49 @@
+name: Auto-merge claude branches
+# Founder-approved (2026-12-06): scheduled cloud sessions can only push claude/* branches.
+# This merges them into main (only if the site still builds) and triggers the Pages deploy.
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'claude/* branch to merge into main'
+        required: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Resolve branch
+        id: b
+        run: |
+          B="${{ github.event.inputs.branch || github.ref_name }}"
+          case "$B" in claude/*) ;; *) echo "refusing non-claude branch $B"; exit 1;; esac
+          echo "name=$B" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Merge into main and check build
+        run: |
+          git config user.name "helpful-studio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout main
+          git merge --no-ff "origin/${{ steps.b.outputs.name }}" -m "Merge ${{ steps.b.outputs.name }}"
+          pip install markdown
+          python3 build.py
+          python3 build_occupations.py || true
+          git add -A
+          git diff --cached --quiet || git commit -m "Rebuild generated files after merge"
+          test -f index.html && test -f sitemap.xml && test -f llms.txt
+      - name: Push main and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin main
+          gh workflow run pages.yml --ref main
