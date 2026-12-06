@@ -1,6 +1,7 @@
 tool,stage,dau,next_step
-New Deductions Calculator (tips/overtime/senior/car loan),LIVE,0,Add analytics; request indexing
-Qualified Overtime Splitter,Idea,0,Build next
-Car Loan Interest Checker,Idea,0,Research brief
+New Deductions Calculator (tips/overtime/senior/car loan),LIVE,0,Distribution
+Overtime Deduction Calculator,LIVE,0,Distribution
+Tipped Occupations Search (IRS list),LIVE,0,Distribution; refresh when IRS updates list
+Car Loan Interest Checker,Idea,0,Build next
 SNAP Eligibility Estimator,Idea,0,Research brief
 Medicare Part D 2027 Cost Estimator,Idea,0,Research brief
