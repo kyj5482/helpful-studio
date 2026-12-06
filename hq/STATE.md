@@ -4,4 +4,5 @@
 - Google Search Console: property verified (HTML file googlee1b207e61060d648.html — DO NOT delete), sitemap submitted (status "Couldn't fetch" initially, normal; re-check in 1–2 days).
 - Deploy quirk: first Actions attempt often fails at deploy-pages; re-run succeeds (POST /actions/runs/{id}/rerun).
 - Browser: iMac attached via Remote Control; `ego-browser nodejs` CLI works there (only when a session is attached to the iMac; scheduled cloud runs cannot assume it).
-- Pending: GoatCounter code (DAU), Bing Webmaster, YouTube channel, Tool #2, more posts, Search Console request-indexing for key URLs, check instructions text (i1040s1a).
+- Analytics: GoatCounter live (https://helpfulstudio.goatcounter.com, founder-owned account, verified recording; automated browsers are not counted). Next: read-only API token for dashboard DAU.
+- Pending: Bing Webmaster, YouTube channel, Tool #2, more posts, Search Console request-indexing for key URLs, check instructions text (i1040s1a).

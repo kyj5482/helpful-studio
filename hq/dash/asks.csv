@@ -1,5 +1,5 @@
 ask,why,cost,status
-Create free GoatCounter account and share the site code,Only way to measure DAU without cookies,$0,Open
+Create GoatCounter read-only API token (Settings > API) and share it via env var, Needed to show DAU on dashboard automatically,$0,Open
 Create/choose YouTube channel and post first Shorts (scripts in hq/marketing/shorts),Distribution channel (agents never post),$0,Open
 Bing Webmaster Tools sign-in,Index in Bing/Copilot (also feeds some AI answers),$0,Open
 Custom domain (later),Trust and SEO,~$12/yr,Later
