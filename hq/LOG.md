@@ -8,3 +8,8 @@
 ## 2026-12-06 — Day 1 (cont.)
 - Allowed www.irs.gov in the environment; pulled official 2026 Schedule 1-A form; QA found/fixed 3 rule bugs in Tool #1; retested 4 scenarios against form lines.
 - Did NOT deploy: waiting on repo helpful-studio (see asks). Did not touch personal site kyj5482.github.io.
+## 2026-12-06 — Day 1 (launch)
+- Repo kyj5482/helpful-studio created by founder; site deployed via GitHub Actions Pages.
+- GEO: llms.txt, JSON-LD (WebApplication, FAQPage, Article), quick-answer blocks, AI crawlers allowed.
+- Marketing department set up (blog + Shorts scripts, no paid ads).
+- Via ego-browser on founder's iMac: verified live calculator, verified Search Console ownership, submitted sitemap.

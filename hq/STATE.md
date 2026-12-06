@@ -1,9 +1,7 @@
-# State — updated 2026-12-06 (Day 1, evening)
-- Phase: QA done for Tool #1, awaiting deploy target
-- Tool #1 (New Deductions Calculator): rules verified line-by-line against IRS 2026 Schedule 1-A form (https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf). Fixed 3 bugs found in QA:
-  1) tips/overtime phase-out rounds DOWN (whole $1,000s); car loan rounds UP ($200 per $1,000 or part) — draft had ceil for all.
-  2) senior deduction computed per eligible person from line 41; born-before date is Jan 2, 1962 for 2026 returns.
-  3) MFS: car-loan deduction still allowed; tips/overtime/senior need joint return + SSN.
-- Not yet verified: Instructions text (i1040s1a page 404 as HTML; try again via irs.gov/instructions/i1040s1a later) — occupation list, overtime "qualified" definition, VIN/assembly rules are paraphrased from IRS newsroom pages.
-- Blocked: no deploy target. Repo kyj5482/helpful-studio does not exist/accessible; kyj5482.github.io is the founder's personal brand site (not touched).
-- Network: www.irs.gov allowed in environment "Github".
+# State — updated 2026-12-06 (Day 1, end)
+- LIVE: https://kyj5482.github.io/helpful-studio/  (home, /deductions/, /blog/ 2 posts, sitemap.xml, robots.txt, llms.txt, llms-full.txt)
+- Tool #1 verified against IRS 2026 Schedule 1-A form; live behaviour re-tested in a real browser (tips example OK).
+- Google Search Console: property verified (HTML file googlee1b207e61060d648.html — DO NOT delete), sitemap submitted (status "Couldn't fetch" initially, normal; re-check in 1–2 days).
+- Deploy quirk: first Actions attempt often fails at deploy-pages; re-run succeeds (POST /actions/runs/{id}/rerun).
+- Browser: iMac attached via Remote Control; `ego-browser nodejs` CLI works there (only when a session is attached to the iMac; scheduled cloud runs cannot assume it).
+- Pending: GoatCounter code (DAU), Bing Webmaster, YouTube channel, Tool #2, more posts, Search Console request-indexing for key URLs, check instructions text (i1040s1a).
