@@ -18,6 +18,8 @@
 - [Schedule 1-A Phase-Out Tables: What You Keep at Every Income Level](https://kyj5482.github.io/helpful-studio/blog/schedule-1a-phase-out-tables/): Ready-made tables showing the tips, overtime, senior and car loan interest deductions at different incomes, using the IRS Schedule 1-A formulas.
 - [No Tax on Tips for Rideshare, Delivery and Gig Workers: What the IRS Form Says](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-tips-gig-workers/): Do Uber, Lyft, DoorDash and other gig workers qualify for the tips deduction? The IRS occupation list, the net-profit limit, and where to report.
 - [7 Common Mistakes With the New Tax Deductions (Tips, Overtime, Seniors, Car Loan)](https://kyj5482.github.io/helpful-studio/blog/new-deductions-common-mistakes/): Seven mistakes to avoid on Schedule 1-A: counting full overtime pay, missing SSNs, wrong filing status, used vehicles, and more.
+- [Form W-4 Step 4(b): How to Count Tips, Overtime, Car Loan Interest and the Senior Deduction (2026)](https://kyj5482.github.io/helpful-studio/blog/w4-step-4b-new-deductions/): How the 2026 Form W-4 Deductions Worksheet treats the new tips, overtime, car loan interest and senior deductions, with the income cutoffs and limits.
+- [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
 - [IRS Schedule 1-A]( https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)

@@ -18,6 +18,8 @@
 - [Schedule 1-A Phase-Out Tables: What You Keep at Every Income Level](https://kyj5482.github.io/helpful-studio/blog/schedule-1a-phase-out-tables/): Ready-made tables showing the tips, overtime, senior and car loan interest deductions at different incomes, using the IRS Schedule 1-A formulas.
 - [No Tax on Tips for Rideshare, Delivery and Gig Workers: What the IRS Form Says](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-tips-gig-workers/): Do Uber, Lyft, DoorDash and other gig workers qualify for the tips deduction? The IRS occupation list, the net-profit limit, and where to report.
 - [7 Common Mistakes With the New Tax Deductions (Tips, Overtime, Seniors, Car Loan)](https://kyj5482.github.io/helpful-studio/blog/new-deductions-common-mistakes/): Seven mistakes to avoid on Schedule 1-A: counting full overtime pay, missing SSNs, wrong filing status, used vehicles, and more.
+- [Form W-4 Step 4(b): How to Count Tips, Overtime, Car Loan Interest and the Senior Deduction (2026)](https://kyj5482.github.io/helpful-studio/blog/w4-step-4b-new-deductions/): How the 2026 Form W-4 Deductions Worksheet treats the new tips, overtime, car loan interest and senior deductions, with the income cutoffs and limits.
+- [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
 - [IRS Schedule 1-A]( https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)
@@ -335,3 +337,30 @@ These are income-tax deductions on Schedule 1-A. Social Security and Medicare ta
 
 ## FAQ
 **Can I claim these if I take the standard deduction?** Yes. **Where does the total go?** Schedule 1-A line 44 goes to Form 1040 line 13a.
+
+
+---
+
+# Form W-4 Step 4(b): Counting the New Deductions
+
+**Short answer:** The 2026 Form W-4 Deductions Worksheet (page 4) lets you reduce withholding for the new deductions. Enter the total on **Step 4(b)**. It uses simple cutoffs: you get the full amount below the income limit and nothing at or above it.
+
+*Written with AI assistance and checked against the IRS Form W-4 (2026). General information, not tax advice.*
+
+## The limits on the worksheet
+| Line | Deduction | Income must be below | Maximum |
+|---|---|---|---|
+| 1a | Qualified tips | $150,000 ($300,000 married filing jointly) | $25,000 |
+| 1b | Overtime (the "half" part of time-and-a-half) | $150,000 ($300,000 joint) | $12,500 ($25,000 joint) |
+| 1c | Vehicle loan interest | $100,000 ($200,000 joint) | $10,000 |
+| 3a/3b | Age 65+ (you / spouse) | $75,000 ($150,000 joint) | $6,000 each |
+
+The worksheet then folds in your itemized or standard deduction (2026 standard deduction: $32,200 joint, $24,150 head of household, $16,100 single or married filing separately) and gives a line 15 total to enter on Step 4(b).
+
+## Why it differs from your tax return
+The worksheet uses a hard cutoff for simplicity. Schedule 1-A on your actual return phases the deductions out gradually, so your real deduction can be smaller than the worksheet estimate near the limits. The IRS recommends its estimator at irs.gov/W4App for a closer figure.
+
+## Try it
+Our free [W-4 Step 4(b) Deductions Helper](https://kyj5482.github.io/helpful-studio/w4-deductions/) fills in these lines in your browser. Nothing is sent anywhere.
+
+Source: [Form W-4 (2026)](https://www.irs.gov/pub/irs-pdf/fw4.pdf).
