@@ -13,3 +13,7 @@ Next ideas: remember guest cities/length in localStorage for repeat organizers; 
 
 ## 2026-12-06 (discoverability)
 Founder: dragging across time-zone bands works but users won't discover it → clicking must be the obvious path. Done: click a column picks instantly; ◀ Earlier / Later ▶ buttons; copy says "Tap a column"; voting hint says "Tap a time" with drag as a tip. Principle: every gesture feature needs a visible tap-only equivalent and a hint.
+
+## 2026-12-06 (Teams-style range blocks, scheduled fire)
+Reference idea: Teams/Outlook scheduling assistant shows one continuous block with a time-range label rather than a pile of cells. Founder asked (Slack 9:53 AM PST) for that feel on "When can YOU meet?".
+Shipped: contiguous selected hours per day merge into one block (flat joins) with label "10 AM–2 PM"; hint says drag down a day. Verified locally (Playwright drag at 1000px/390px, 2-minute test passes 14/43/57 s). Found: on 390px the drag stops at screen edge scroll (3 of 4 cells) — acceptable, tap still works. Next: edge resize handles, live retest after deploy, dark mode, best-overlap summary.
