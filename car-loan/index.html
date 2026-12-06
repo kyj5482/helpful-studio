@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://kyj5482.github.io/helpful-studio/car-loan/">
+<title>Car Loan Interest Deduction Calculator & Eligibility Checklist (2025–2028)</title>
+<meta name="description" content="Check if your car loan interest may qualify for the new federal deduction (up to $10,000) and estimate the amount after the income phase-out. Free, private.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Car Loan Interest Deduction Calculator","url":"https://kyj5482.github.io/helpful-studio/car-loan/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Helpful Studio"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does a used car qualify for the car loan interest deduction?","acceptedAnswer":{"@type":"Answer","text":"No. Schedule 1-A asks whether original use of the vehicle started with you (or your spouse on a joint return); a used vehicle does not qualify."}},
+{"@type":"Question","name":"Does the car have to be assembled in the United States?","acceptedAnswer":{"@type":"Answer","text":"Yes. Schedule 1-A asks whether final assembly of the vehicle occurred within the United States. Check the vehicle's window sticker or the manufacturer."}},
+{"@type":"Question","name":"What is the maximum car loan interest deduction?","acceptedAnswer":{"@type":"Answer","text":"$10,000 per return, reduced by $200 for each $1,000 (or part of $1,000) of modified AGI above $100,000 ($200,000 if married filing jointly)."}}]}]}</script>
+<style>:root{--line:#dfe3ea}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:#1f6feb}
+fieldset,.box{border:1px solid var(--line);background:#fff;border-radius:10px;padding:16px;margin:16px 0}label{display:block;margin:8px 0}input[type=number],select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.note{font-size:.85rem;color:#5b6475}nav a{margin-right:14px}td{padding:7px 4px;border-bottom:1px solid var(--line)}td.n{text-align:right}table{width:100%;border-collapse:collapse}tr.t td{font-weight:700;border:0}#v{font-weight:600}</style></head><body><main>
+<nav><a href="../">Home</a><a href="../deductions/">All deductions</a><a href="../blog/">Blog</a></nav>
+<h1>Car Loan Interest Deduction Calculator (2025–2028)</h1>
+<div class="box"><b>Short answer:</b> up to <b>$10,000</b> a year of interest on a loan for a <b>new</b>, personal-use vehicle with <b>final assembly in the U.S.</b>, reduced by <b>$200 per $1,000 (or part)</b> of modified AGI over <b>$100,000</b> ($200,000 joint). Source: <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf">IRS Schedule 1-A</a>, lines 28–36 (checked 2026-12-06).</div>
+<fieldset><legend>Does your vehicle qualify? (as asked on the form)</legend>
+<label><input type="checkbox" class="q" checked> Original use of the vehicle started with me (or my spouse) — it was bought new, not used</label>
+<label><input type="checkbox" class="q" checked> Final assembly of the vehicle occurred within the United States</label>
+<label><input type="checkbox" class="q" checked> The loan is for personal use and secured by the vehicle</label>
+<label><input type="checkbox" class="q" checked> I'll enter the vehicle's VIN on the form</label>
+<p id="v"></p>
+<p class="note">Not sure about final assembly? Check the window sticker or ask the dealer or manufacturer. The first character of a VIN (1, 4 or 5 = USA) is only a hint about the manufacturer's country, not proof of final assembly.</p></fieldset>
+<fieldset><legend>Your numbers</legend><div class="row">
+<div><label for="int">Interest paid this year ($)</label><input id="int" type="number" min="0" value="2400"></div>
+<div><label for="ded">Already deducted on Schedule C/E/F ($)</label><input id="ded" type="number" min="0" value="0"></div>
+<div><label for="fs">Filing status</label><select id="fs"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+<div><label for="magi">Modified AGI ($)</label><input id="magi" type="number" min="0" step="100" value="90000"></div>
+<div><label for="br">Federal bracket %</label><select id="br"><option>10</option><option selected>12</option><option>22</option><option>24</option><option>32</option></select></div></div></fieldset>
+<div class="box"><table><tbody id="out"></tbody></table></div>
+<p class="note">Estimates only, not tax advice. Runs entirely in your browser. <a href="../blog/car-loan-interest-deduction/">How the deduction works</a> · <a href="../deductions/">All four new deductions</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function calc(){
+ const ok=[...document.querySelectorAll('.q')].every(c=>c.checked);
+ $('v').textContent= ok ? 'All eligibility questions answered yes — your vehicle may qualify.' : 'At least one requirement is not met — the deduction would be $0.';
+ const interest=Math.max(0,(+$('int').value||0)-(+$('ded').value||0)), c30=Math.min(interest,10000), mfj=$('fs').value==='mfj';
+ const over=Math.max(0,(+$('magi').value||0)-(mfj?200000:100000)), red=Math.ceil(over/1000)*200;
+ const d= ok ? Math.max(0,c30-red) : 0;
+ const t=$('out'); t.replaceChildren();
+ const add=(a,b,c)=>{const tr=document.createElement('tr'); if(c) tr.className=c; const x=document.createElement('td'),y=document.createElement('td'); y.className='n'; x.textContent=a; y.textContent=b; tr.append(x,y); t.appendChild(tr)};
+ add('Qualifying interest (line 29)',usd(interest)); add('After $10,000 cap (line 30)',usd(c30)); add('Phase-out reduction (line 35)',usd(red));
+ add('Car loan interest deduction (line 36)',usd(d),'t'); add('Approx. federal income tax saved',usd(d*(+$('br').value)/100),'t');
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc)); calc();
+</script>
+<script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

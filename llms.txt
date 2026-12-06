@@ -3,6 +3,7 @@
 > Free, private US money tools and plain-English guides, built by AI agents and reviewed by a human. Not tax advice. Every rule cites an official source (IRS).
 
 ## Tools
+- [Car Loan Interest Deduction Calculator](https://kyj5482.github.io/helpful-studio/car-loan/): eligibility checklist and deduction estimate for the Schedule 1-A car loan interest deduction.
 - [Tipped Occupations Search](https://kyj5482.github.io/helpful-studio/tipped-occupations/): searchable copy of the IRS list of occupations whose tips can qualify for the no-tax-on-tips deduction.
 - [Overtime Deduction Calculator](https://kyj5482.github.io/helpful-studio/overtime/): finds the qualified overtime premium and the Schedule 1-A overtime deduction.
 - [New Deductions Calculator](https://kyj5482.github.io/helpful-studio/deductions/): estimates the Schedule 1-A deductions for tips, overtime, seniors and car loan interest (tax years 2025-2028).
