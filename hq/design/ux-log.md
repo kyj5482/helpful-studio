@@ -22,3 +22,7 @@ Shipped: contiguous selected hours per day merge into one block (flat joins) wit
 Live retest before change: tz tests + two-minute test PASS on live (14/43/57 s). No new Slack/GitHub feedback.
 Reference idea: Linear/Vercel-style dark surfaces with elevated cards instead of inverted colors.
 Shipped: prefers-color-scheme dark theme for /meet/ (tokens + surface overrides; green/amber comfort colors retuned). Screenshots 1000/390 read: calendar, segmented control, time axis fixed after first pass. Next: dark-mode check of poll/vote page, resize handles, best-overlap summary.
+
+## 2026-12-06 (scheduled fire ~12:00 PM PST, dark-mode poll page)
+No new Slack/GitHub feedback (issue #3 is an old blog item). Live tz + two-minute tests PASS (14/43/57 s). Reference idea: Linear-style tinted (not white) status chips in dark UI.
+Found: poll page dark OK, but "auto-detected" badge and time-zone button hover stayed light-mode colors. Fixed with dark overrides. Next: resize handles, skeletons, remember guest cities.
