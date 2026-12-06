@@ -3,3 +3,4 @@ ask,why,cost,status
 "Create GoatCounter read-only API token (Settings > API); keep it private",Lets the dashboard show DAU automatically,$0,Open
 Custom domain (later),Trust and SEO,~$12/yr,Later
 "Merge draft PR #2 (blog 12) to deploy — scheduled runs now push to a branch, not main",Deploy needs merge,$0,Open
+"Merge draft PR for blog 13 (2026 brackets) to deploy",Deploy needs merge,$0,Open
