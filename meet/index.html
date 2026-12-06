@@ -91,8 +91,8 @@ a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:
 <body>
 <main>
 <div class="brand"><span class="logo"><i></i></span>Overlap</div>
-<h1>Find a time that works <span>in every time zone</span></h1>
-<p class="lead"><b>Short answer:</b> pick a few possible times, share one link, and everyone taps what works in <i>their own</i> time zone. No signup, no email back-and-forth.</p>
+<h1 id="hero">Find a time that works <span>in every time zone</span></h1>
+<p class="lead" id="lead"><b>Short answer:</b> pick a few possible times, share one link, and everyone taps what works in <i>their own</i> time zone. No signup, no email back-and-forth.</p>
 <div id="app"></div>
 <p class="muted" id="modeNote"></p>
 <p class="muted foot">Free, no ads, no accounts. Polls store only a title, times and the names people type, and are deleted 30 days after last activity. Guides: <a href="../blog/how-to-schedule-a-meeting-across-time-zones/">schedule across time zones</a> · <a href="../blog/when2meet-doodle-alternatives/">When2meet &amp; Doodle alternatives</a>. Part of <a href="../">Helpful Studio</a>.</p>
@@ -351,8 +351,8 @@ async function viewPoll(id, q) {
     const copySnip = el('button', { type: 'button', class: 'sec', onclick: async () => { const html = mkHtml(); try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([link], { type: 'text/plain' }) })]); } catch { ta.select(); document.execCommand('copy'); } flash(copySnip, 'Copied ✓'); toast('Email snippet copied — paste it into your email'); } }, 'Copy email snippet');
     const inv = el('textarea', { placeholder: 'Optional: guest names, one per line, for personal one-click links', style: 'min-height:70px' }); const out = el('textarea', { readOnly: true, style: 'min-height:70px;display:none' });
     inv.addEventListener('input', () => { const ns = inv.value.split('\n').map(x => x.trim()).filter(Boolean); out.style.display = ns.length ? '' : 'none'; out.value = ns.map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n'); });
-    return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, '🎉 Your poll is ready — share it'), el('p', {}, copyLink, ' ', copySnip),
-      el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. Email apps do not run interactive forms, so the "Works for me" links open the poll with that time pre-selected.'), ta,
+    return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, '🎉 Your poll is ready — share it'), el('div', { class: 'chipsrow' }, copyLink, copySnip),
+      el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. The email snippet lists each option in several time zones with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
       el('details', {}, el('summary', {}, 'Personal links per guest (name pre-filled)'), inv, out),
       el('p', { class: 'hint' }, 'Bookmark this page: it is the only place you can pick the final time.'));
   }
@@ -360,6 +360,7 @@ async function viewPoll(id, q) {
 }
 
 async function render() {
+  const poll = /^#\/p\//.test(location.hash); document.getElementById('hero').style.display = poll ? 'none' : ''; document.getElementById('lead').style.display = poll ? 'none' : '';
   document.querySelectorAll('.bar').forEach(b => b.remove());
   const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)$/);
   $app.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
