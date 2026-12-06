@@ -23,7 +23,7 @@ jobs:
       - run: pip install markdown && python3 build.py
       - uses: actions/configure-pages@v5
         with: { enablement: true }
-      - run: mkdir _site && cp -r index.html deductions overtime car-loan tipped-occupations blog robots.txt sitemap.xml llms.txt llms-full.txt googlee1b207e61060d648.html 86996c2b254ee11b1465930b7606db48.txt .nojekyll _site/
+      - run: mkdir _site && cp -r index.html deductions overtime car-loan w4-deductions tipped-occupations blog robots.txt sitemap.xml llms.txt llms-full.txt googlee1b207e61060d648.html 86996c2b254ee11b1465930b7606db48.txt .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - id: d

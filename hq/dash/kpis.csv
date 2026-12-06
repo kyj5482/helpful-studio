@@ -1,6 +1,6 @@
 metric,value,target,note
 DAU (portfolio),0,10000,Analytics live; no real visitors yet
-Live tools,4,20,Deductions; Overtime; Car loan; Tipped occupations search
+Live tools,5,20,Deductions; Overtime; Car loan; W-4 helper; Tipped occupations search
 Tools in QA,0,,
 Monthly spend (USD),0,300,GitHub Pages + Actions free
 Day,1,,Company founded 2026-12-06

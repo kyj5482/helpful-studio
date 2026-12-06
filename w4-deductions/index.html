@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://kyj5482.github.io/helpful-studio/w4-deductions/">
+<title>W-4 Step 4(b) Helper: Count Tips, Overtime, Senior and Car Loan Deductions (2026)</title>
+<meta name="description" content="Fill in the 2026 Form W-4 Step 4(b) Deductions Worksheet lines for qualified tips, overtime, car loan interest and the senior deduction. Free, private, in your browser.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"W-4 Step 4(b) Deductions Helper (2026)","url":"https://kyj5482.github.io/helpful-studio/w4-deductions/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Helpful Studio"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I reduce my paycheck withholding for no tax on tips and overtime?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 2026 Form W-4 Step 4(b) Deductions Worksheet has lines for qualified tips (up to $25,000), qualified overtime compensation (up to $12,500, or $25,000 if married filing jointly, counting only the half portion of time-and-a-half), qualified passenger vehicle loan interest (up to $10,000), and a $6,000 senior amount per eligible person. The total goes in Step 4(b) and reduces withholding."}},
+{"@type":"Question","name":"Does the W-4 worksheet use the same phase-out as Schedule 1-A?","acceptedAnswer":{"@type":"Answer","text":"No. The W-4 worksheet uses simple income cutoffs: you enter the amount only if your total income is below $150,000 ($300,000 joint) for tips and overtime, below $100,000 ($200,000 joint) for car loan interest, and below $75,000 ($150,000 joint) for seniors. Your actual deduction on Schedule 1-A is computed with a gradual phase-out."}},
+{"@type":"Question","name":"Where can I get a more accurate withholding estimate?","acceptedAnswer":{"@type":"Answer","text":"The IRS Tax Withholding Estimator at www.irs.gov/W4App, using your most recent pay stub."}}]}]}</script>
+<style>:root{--line:#dfe3ea}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:#1f6feb}
+fieldset,.box{border:1px solid var(--line);background:#fff;border-radius:10px;padding:16px;margin:16px 0}label{display:block;margin:10px 0 4px;font-weight:500}input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.note,.hint{font-size:.85rem;color:#5b6475}nav a{margin-right:14px}td{padding:7px 4px;border-bottom:1px solid var(--line)}td.n{text-align:right}table{width:100%;border-collapse:collapse}tr.t td{font-weight:700;border:0}</style></head><body><main>
+<nav><a href="../">Home</a><a href="../deductions/">All deductions</a><a href="../blog/">Blog</a></nav>
+<h1>W-4 Step 4(b) Helper for the New Deductions (2026)</h1>
+<div class="box"><b>Short answer:</b> the <b>2026 Form W-4</b> lets you lower withholding for qualified tips (up to $25,000), overtime premium (up to $12,500; $25,000 joint), car loan interest (up to $10,000) and a $6,000 senior amount per person, by adding them in <b>Step 4(b)</b> via the Deductions Worksheet (lines 1–4). The worksheet uses <em>simple income cutoffs</em>, not the gradual phase-out. Source: <a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf">IRS Form W-4 (2026)</a>, page 4 (checked 2026-12-06). For the most accurate result use the <a href="https://www.irs.gov/W4App">IRS Tax Withholding Estimator</a>.</div>
+<fieldset><legend>Your situation</legend><div class="row">
+<div><label for="fs">Filing status</label><select id="fs"><option value="s">Single / Head of household / Married filing separately</option><option value="j">Married filing jointly</option></select></div>
+<div><label for="inc">Total income expected this year ($)</label><input id="inc" type="number" min="0" step="1000" value="60000"></div></div>
+<div class="row">
+<div><label for="tips">Qualified tips ($)</label><input id="tips" type="number" min="0" value="0"></div>
+<div><label for="ot">Overtime premium — the "and-a-half" part ($)</label><input id="ot" type="number" min="0" value="0"></div>
+<div><label for="car">Qualified vehicle loan interest ($)</label><input id="car" type="number" min="0" value="0"></div></div>
+<div class="row"><div><label for="s1">Senior 65+ (you)</label><select id="s1"><option value="0">No</option><option value="1">Yes, with SSN valid for employment</option></select></div>
+<div><label for="s2">Senior 65+ (spouse, joint only)</label><select id="s2"><option value="0">No / not applicable</option><option value="1">Yes, with SSN valid for employment</option></select></div></div>
+<div class="row"><div><label for="per">Pay periods per year</label><select id="per"><option value="52">52 (weekly)</option><option value="26" selected>26 (biweekly)</option><option value="24">24 (semi-monthly)</option><option value="12">12 (monthly)</option></select></div>
+<div><label for="br">Your federal bracket %</label><select id="br"><option>10</option><option selected>12</option><option>22</option><option>24</option><option>32</option></select></div></div>
+<p class="hint">Tips, overtime and senior amounts need an SSN valid for employment. Married filing separately generally can't claim tips, overtime or senior deductions on the return.</p></fieldset>
+<div class="box"><table><tbody id="out"></tbody></table><p class="note" id="n"></p></div>
+<div class="box"><b>Also in Step 4(b):</b> the worksheet adds your other adjustments (line 5) and your itemized deductions above the standard deduction (lines 6–14). If you itemize or have student loan interest, IRA contributions or similar, use the full worksheet or the IRS estimator and add this subtotal to it.</div>
+<p class="note">Estimates only, not tax advice. Runs entirely in your browser; nothing is sent anywhere. <a href="../deductions/">Calculate the exact Schedule 1-A deductions</a> · <a href="../blog/new-deductions-common-mistakes/">Common mistakes</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function calc(){
+ const j=$('fs').value==='j', inc=+$('inc').value||0, N=(id)=>Math.max(0,+$(id).value||0);
+ // W-4 (2026) Step 4(b) Deductions Worksheet, lines 1a-4. Cutoffs are "less than".
+ const l1a = inc < (j?300000:150000) ? Math.min(N('tips'),25000) : 0;
+ const l1b = inc < (j?300000:150000) ? Math.min(N('ot'), j?25000:12500) : 0;
+ const l1c = inc < (j?200000:100000) ? Math.min(N('car'),10000) : 0;
+ const l2=l1a+l1b+l1c;
+ const sOk = inc < (j?150000:75000);
+ const l3a = sOk && $('s1').value==='1' ? 6000 : 0;
+ const l3b = sOk && j && $('s2').value==='1' ? 6000 : 0;
+ const l4=l3a+l3b, total=l2+l4;
+ const t=$('out'); t.replaceChildren();
+ const add=(a,b,c)=>{const tr=document.createElement('tr'); if(c) tr.className=c; const x=document.createElement('td'),y=document.createElement('td'); y.className='n'; x.textContent=a; y.textContent=b; tr.append(x,y); t.appendChild(tr)};
+ add('Line 1a — qualified tips',usd(l1a)); add('Line 1b — overtime ("and-a-half" part)',usd(l1b)); add('Line 1c — vehicle loan interest',usd(l1c));
+ add('Line 2 — total of 1a–1c',usd(l2)); add('Line 3a — senior (you)',usd(l3a)); add('Line 3b — senior (spouse)',usd(l3b)); add('Line 4 — total seniors',usd(l4));
+ add('Subtotal to add toward Step 4(b)',usd(total),'t');
+ add('Rough extra take-home per paycheck',usd(total*(+$('br').value)/100/(+$('per').value)),'t');
+ $('n').textContent='The per-paycheck figure is a rough estimate (deduction × bracket ÷ pay periods). Withholding tables work differently; the IRS estimator is more accurate.';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc)); calc();
+</script>
+<script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

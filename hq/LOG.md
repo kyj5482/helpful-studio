@@ -22,3 +22,4 @@
 - Blog posts 06 (phase-out tables, computed from form formulas) and 07 (gig workers & tips) written; Shorts DESCRIPTIONS.md (titles, pinned comments, AI disclosure) added. 7 posts live after deploy.
 - Blog post 08 (common mistakes) + Short S07.
 - Org v2 + opportunity research (7 candidates ranked); Customer Care policy and corrections log created.
+- Tool #5 built: /w4-deductions/ (W-4 2026 Step 4(b) lines 1a-4 reproduced; fact pack saved). QA: tested 2 scenarios.
