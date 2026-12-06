@@ -30,3 +30,7 @@ Found: poll page dark OK, but "auto-detected" badge and time-zone button hover s
 ## 2026-12-06 (scheduled fire ~1:00 PM PST)
 No new Slack/GitHub feedback. Reference idea: Cal.com remembers last-used settings for repeat organizers.
 Shipped: "recent guest cities" — after creating a poll, those zones are pinned first in the quick-add chips next time (localStorage, max 8 chips). Local tz + two-minute tests PASS (14/43/57 s). Next: live retest after deploy, resize handles, best-overlap summary, privacy page/rate limit.
+
+## 2026-12-06 (scheduled fire ~2:00 PM PST)
+No new Slack/GitHub feedback. Live tz + two-minute tests PASS (14/43/57 s). Reference idea: Linear-style skeleton placeholders instead of "Loading…" text.
+Shipped: shimmering skeleton card on poll page load (respects reduced-motion). Next: resize handles, privacy page/rate limit, live retest of skeleton.

@@ -99,6 +99,7 @@ label{color:var(--muted)}
 .ac.f2,.tag.g2{background:#12382a;color:#6fe0a4}.ac.f1,.tag.g1{background:#3d3412;color:#f3d172}
 button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}
 }
+@keyframes shim{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}.sk{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;animation:shim 1.2s ease-in-out infinite}.sk.w60{width:60%;height:22px}.sk.w90{width:90%}.sk.w40{width:40%}.sk.blk{height:120px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Overlap","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free group meeting poll with automatic time zone conversion; no signup."}</script>
@@ -387,7 +388,7 @@ async function render() {
   const poll = /^#\/p\//.test(location.hash); document.getElementById('hero').style.display = poll ? 'none' : ''; document.getElementById('lead').style.display = poll ? 'none' : '';
   document.querySelectorAll('.bar').forEach(b => b.remove());
   const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)$/);
-  $app.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
+  $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('span', { class: 'sk w60' }), el('span', { class: 'sk w90' }), el('span', { class: 'sk w40' }), el('span', { class: 'sk blk' })));
   $app.replaceChildren(m ? await viewPoll(m[1], q) : viewHome());
 }
 window.addEventListener('hashchange', render);
