@@ -3,13 +3,16 @@
 import re, glob, os, html, datetime, markdown
 BASE = "https://kyj5482.github.io/helpful-studio"
 CSS = "body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:#1f6feb}h1{line-height:1.25}nav a{margin-right:14px}.note{font-size:.85rem;color:#5b6475}"
-def page(title, desc, body, path, extra=""):
+NOTE_TAX='Information only — not tax advice. Verify with <a href="https://www.irs.gov/">IRS.gov</a>.'
+NOTE_MEET='Try <a href="https://kyj5482.github.io/helpful-studio/meet/">Overlap</a>, the free group meeting poll with automatic time zone conversion.'
+def page(title, desc, body, path, extra="", note=None):
+    note = note or NOTE_TAX
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | Helpful Studio</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}/{path}"><style>{CSS}</style>{extra}</head><body><main>
 <nav><a href="{BASE}/">Home</a><a href="{BASE}/deductions/">Deductions calculator</a><a href="{BASE}/blog/">Blog</a></nav>
 {body}
-<p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. Information only — not tax advice. Verify with <a href="https://www.irs.gov/">IRS.gov</a>.</p>
+<p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. {note}</p>
 </main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
 posts=[]
 for f in sorted(glob.glob("hq/marketing/blog/*.md")):
@@ -23,7 +26,7 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         import json
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
     path=f"blog/{meta['slug']}/"; os.makedirs(path,exist_ok=True)
-    open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld))
+    open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None))
     posts.append((meta["slug"],meta["title"],meta["description"]))
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
 open("blog/index.html","w").write(page("Blog","Plain-English guides to the new federal tax deductions.",f"<h1>Blog</h1><ul>{items}</ul>","blog/"))
