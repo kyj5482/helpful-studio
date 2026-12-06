@@ -23,6 +23,7 @@
 - [Trump Accounts: Who Qualifies, How to Claim, and How to Get the $1,000](https://kyj5482.github.io/helpful-studio/blog/trump-accounts-claim-1000-contribution/): Plain-English steps from IRS.gov: who is eligible for a Trump Account, why you must still claim it, and how to elect the one-time $1,000 contribution with Form 4547.
 - [When Will I Get My Tax Refund? IRS Timing, Delays and How to Check](https://kyj5482.github.io/helpful-studio/blog/when-will-i-get-my-tax-refund/): What IRS.gov says about refund timing: e-file vs. paper, when status shows up, why EITC and Child Tax Credit refunds can be held, and how to check your refund.
 - [2026 Tax Brackets and Standard Deduction (Return Filed in 2027)](https://kyj5482.github.io/helpful-studio/blog/2026-tax-brackets-standard-deduction/): IRS 2026 federal tax brackets for single and married-filing-jointly filers, the 2026 standard deduction, and a worked example of how marginal rates really work.
+- [2026 IRS Standard Mileage Rates (Business, Charity, Medical)](https://kyj5482.github.io/helpful-studio/blog/2026-irs-standard-mileage-rates/): IRS standard mileage rates for 2026, including the mid-year change: 72.5 cents per business mile through June 30 and 76 cents from July 1, plus charity and medical rates.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
