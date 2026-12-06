@@ -34,3 +34,6 @@ Shipped: "recent guest cities" — after creating a poll, those zones are pinned
 ## 2026-12-06 (scheduled fire ~2:00 PM PST)
 No new Slack/GitHub feedback. Live tz + two-minute tests PASS (14/43/57 s). Reference idea: Linear-style skeleton placeholders instead of "Loading…" text.
 Shipped: shimmering skeleton card on poll page load (respects reduced-motion). Next: resize handles, privacy page/rate limit, live retest of skeleton.
+
+## 2026-12-06 (scheduled fire ~3:00 PM PST)
+No new Slack/GitHub feedback. Reference idea: Cal.com-style quiet footer privacy note. Shipped: collapsible Privacy note in /meet/ footer; API best-effort rate limit (30 writes/min/IP, 429). Local tz + two-minute tests PASS (14/43/57 s). Next: live retest after deploy, resize handles.

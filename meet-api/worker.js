@@ -8,6 +8,8 @@ async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new Text
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
 
+const HITS = new Map(); // best-effort per-isolate limiter: 30 writes/min per IP
+function limited(ip, now) { const h = (HITS.get(ip) || []).filter(t => now - t < 60000); h.push(now); HITS.set(ip, h); if (HITS.size > 5000) HITS.clear(); return h.length > 30; }
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -15,6 +17,7 @@ export default {
     if (url.pathname === '/api/health') return json({ ok: true });
     if (!m) return err('Not found', 404);
     const [, id, sub] = m; const now = Date.now();
+    if (req.method !== 'GET' && limited(req.headers.get('CF-Connecting-IP') || 'x', now)) return err('Too many requests, please wait a minute', 429);
     let body = {}; if (req.method !== 'GET') { try { body = await req.json(); } catch { return err('Bad JSON'); } }
 
     if (req.method === 'POST' && !id) {
