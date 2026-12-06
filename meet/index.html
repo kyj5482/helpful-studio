@@ -263,7 +263,8 @@ function viewHome() {
   const drawG = () => gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, zlabel(id) + ' · ' + zabbr(id) + ' ✕')));
   gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, zabbr(id) + ' · ' + zoff(id))))); gres.style.display = r.length ? '' : 'none'; });
   gin.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = zsearch(gin.value); if (r[0]) { e.preventDefault(); addG(r[0]); } } });
-  const quick = ['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney'].filter(z => ZINFO[z]).map(z => el('button', { type: 'button', class: 'chipb', onclick: () => addG(z) }, '+ ' + zlabel(z)));
+  let recent = []; try { recent = JSON.parse(localStorage.getItem('recentGuests') || '[]'); } catch {}
+  const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => el('button', { type: 'button', class: 'chipb', onclick: () => addG(z) }, '+ ' + zlabel(z)));
   gbox.append(el('div', { class: 'chipsrow' }, ...quick), gin, gres, gchips);
   // --- availability grid ---
   const gridBox = el('div'); let paint = null;
@@ -309,7 +310,7 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur }); localStorage.setItem('org_' + r.id, r.orgToken); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur }); localStorage.setItem('org_' + r.id, r.orgToken); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const root = el('div', {},

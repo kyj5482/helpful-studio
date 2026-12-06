@@ -22,3 +22,4 @@
 - 2026-12-06 Overlap design v2 + per-day availability grid shipped. Process rule: after every deploy run the user-journey Playwright test + screenshots (desktop+mobile), review, log findings in hq/design/ux-log.md, fix next fire.
 - 2026-12-06 10:xx AM PST fire: Teams-style merged range blocks in organizer grid (founder #10). Next: live retest, resize handles, dark mode, privacy page/rate limit.
 - 2026-12-06 11:xx AM PST fire: dark mode for /meet/ shipped. Next: verify poll page in dark, resize handles, best-overlap summary, privacy page/rate limit.
+- 2026-12-06 1:00 PM PST fire: remembered guest cities shipped. Next: live retest, resize handles, best-overlap summary, rate limit/privacy page.
