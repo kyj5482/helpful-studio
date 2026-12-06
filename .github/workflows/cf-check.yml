@@ -1,0 +1,22 @@
+name: Cloudflare secrets check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify secret names and token
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$T" ] && echo "CLOUDFLARE_API_TOKEN: present" || echo "CLOUDFLARE_API_TOKEN: MISSING"
+          [ -n "$A" ] && echo "CLOUDFLARE_ACCOUNT_ID: present" || echo "CLOUDFLARE_ACCOUNT_ID: MISSING"
+          [ -n "$T" ] || exit 1
+          code=$(curl -s -o r.json -w '%{http_code}' -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/user/tokens/verify)
+          echo "token verify HTTP $code"; python3 -c "import json;d=json.load(open('r.json'));print('status:',d.get('result',{}).get('status'),'success:',d.get('success'))"
+          [ -n "$A" ] || exit 1
+          code=$(curl -s -o d.json -w '%{http_code}' -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/d1/database")
+          echo "D1 access HTTP $code"
