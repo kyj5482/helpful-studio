@@ -36,3 +36,6 @@ Agents are subagents spawned by the CEO run. Decisions are written down in `hq/D
 ## Kill / pivot rules
 - A tool with < 20 DAU after 90 days indexed → freeze it, reuse its lessons.
 - Portfolio DAU growth < 10%/month for 3 months → CEO writes a pivot memo and asks the founder.
+
+## GEO (Generative Engine Optimization) — added 2026-12-06 by founder request
+Every page must be quotable by AI answer engines: a direct "Short answer"/Quick-answers block with exact figures at the top, official-source links, "last verified" date, JSON-LD (WebApplication/FAQPage/Article), `llms.txt` + `llms-full.txt`, crawlers allowed in robots.txt, plain HTML (no JS needed to read facts). Never stuff keywords or fabricate citations; accuracy is what gets cited.

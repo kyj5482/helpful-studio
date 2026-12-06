@@ -1,0 +1,80 @@
+# Helpful Studio
+
+> Free, private US money tools and plain-English guides, built by AI agents and reviewed by a human. Not tax advice. Every rule cites an official source (IRS).
+
+## Tools
+- [New Deductions Calculator](https://kyj5482.github.io/helpful-studio/deductions/): estimates the Schedule 1-A deductions for tips, overtime, seniors and car loan interest (tax years 2025-2028).
+
+## Guides
+- [No Tax on Tips: Who Qualifies and How Much You Can Deduct](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-tips-deduction/): How the new federal tips deduction works on Schedule 1-A: the $25,000 cap, income phase-out, who qualifies, and a worked example.
+- [No Tax on Overtime: Only the Premium Counts (With Examples)](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-overtime-deduction/): The federal overtime deduction explained: the $12,500 / $25,000 cap, what counts as qualified overtime, phase-out, and an example.
+
+## Sources
+- [IRS Schedule 1-A]( https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)
+
+---
+
+# No Tax on Tips: Who Qualifies and How Much You Can Deduct
+
+**Short answer:** Qualified tips can be deducted up to **$25,000** per return (tax years 2025–2028), reduced by $100 for every full $1,000 of modified AGI over $150,000 ($300,000 joint). You need a valid SSN, married couples must file jointly, and you claim it on Schedule 1-A with or without itemizing.
+
+
+*Written with AI assistance and checked against the IRS form. This is general information, not tax advice.*
+
+Starting with the 2025 tax year, some workers can deduct tips from their federal taxable income. You claim it on **Schedule 1-A** and the result flows to Form 1040, line 13a. You can claim it whether you itemize or take the standard deduction.
+
+## The rules in plain English
+- **Cap:** up to **$25,000** of qualified tips per return.
+- **Occupation:** the tips must be earned in an occupation on the [IRS tipped-occupations list](https://www.irs.gov/TippedOccupations).
+- **Social Security number:** the person who received the tips needs a valid SSN.
+- **Married?** You must file jointly to claim it.
+- **Income limit:** the deduction shrinks if your modified AGI is above **$150,000** ($300,000 if married filing jointly): you lose **$100 for every full $1,000** over the threshold.
+- **Years:** it applies to tax years 2025 through 2028.
+- **It reduces income tax only.** Social Security and Medicare taxes still apply.
+
+## Worked example
+Maria is single, earned $8,000 in qualified tips, and her modified AGI is $160,500.
+1. Tips, capped at $25,000: **$8,000**
+2. MAGI over $150,000: $10,500 → 10 full thousands (the form rounds *down*)
+3. Reduction: 10 × $100 = **$1,000**
+4. Deduction: $8,000 − $1,000 = **$7,000**
+
+At a 12% bracket that saves roughly $840 of federal income tax.
+
+## Try it yourself
+Use our free [New Deductions Calculator](/) — it runs in your browser and nothing you type is sent anywhere.
+
+## Sources
+- [IRS: Schedule 1-A (Form 1040)](https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)
+- [IRS: How to take advantage of no tax on tips and overtime](https://www.irs.gov/newsroom/one-big-beautiful-bill-how-to-take-advantage-of-no-tax-on-tips-and-overtime)
+
+## FAQ
+**Do I need to itemize?** No. **Are tips from a service charge included?** Generally no — they must be voluntary. **What if I'm married filing separately?** You can't claim this deduction.
+
+
+---
+
+# No Tax on Overtime: Only the Premium Counts
+
+**Short answer:** You can deduct the overtime *premium* (the extra half of time-and-a-half) up to **$12,500** (**$25,000** joint), reduced by $100 per full $1,000 of modified AGI over $150,000 ($300,000 joint). Tax years 2025–2028; SSN required; married couples file jointly.
+
+
+*Written with AI assistance and checked against the IRS form. General information, not tax advice.*
+
+The new overtime deduction (Schedule 1-A, Part III) covers only the **extra "half"** of time-and-a-half that the Fair Labor Standards Act requires — not your whole overtime paycheck. Your employer reports the qualified amount in **W-2 box 12, code TT**.
+
+## Rules
+- **Cap:** $12,500 per return, **$25,000 if married filing jointly**.
+- **SSN** required; **married couples file jointly**.
+- **Phase-out:** reduced by $100 for each full $1,000 of modified AGI above $150,000 ($300,000 joint).
+- Tax years 2025–2028; income tax only (payroll taxes still apply).
+
+## Example
+You earn $30/hour and work 100 overtime hours paid at $45/hour. The premium is the extra $15 × 100 = **$1,500**. With MAGI under the threshold, your deduction is $1,500 — about $180 saved at a 12% bracket.
+
+## Calculator
+[New Deductions Calculator](/) — private, in your browser.
+
+## Sources
+- [IRS: Schedule 1-A (Form 1040)](https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)
+- [IRS: What to know about the No Tax on Overtime deduction](https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction)

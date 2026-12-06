@@ -1,0 +1,13 @@
+# Helpful Studio
+
+> Free, private US money tools and plain-English guides, built by AI agents and reviewed by a human. Not tax advice. Every rule cites an official source (IRS).
+
+## Tools
+- [New Deductions Calculator](https://kyj5482.github.io/helpful-studio/deductions/): estimates the Schedule 1-A deductions for tips, overtime, seniors and car loan interest (tax years 2025-2028).
+
+## Guides
+- [No Tax on Tips: Who Qualifies and How Much You Can Deduct](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-tips-deduction/): How the new federal tips deduction works on Schedule 1-A: the $25,000 cap, income phase-out, who qualifies, and a worked example.
+- [No Tax on Overtime: Only the Premium Counts (With Examples)](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-overtime-deduction/): The federal overtime deduction explained: the $12,500 / $25,000 cap, what counts as qualified overtime, phase-out, and an example.
+
+## Sources
+- [IRS Schedule 1-A]( https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)

@@ -5,6 +5,9 @@ description: "How the new federal tips deduction works on Schedule 1-A: the $25,
 ---
 # No Tax on Tips: Who Qualifies and How Much You Can Deduct
 
+**Short answer:** Qualified tips can be deducted up to **$25,000** per return (tax years 2025–2028), reduced by $100 for every full $1,000 of modified AGI over $150,000 ($300,000 joint). You need a valid SSN, married couples must file jointly, and you claim it on Schedule 1-A with or without itemizing.
+
+
 *Written with AI assistance and checked against the IRS form. This is general information, not tax advice.*
 
 Starting with the 2025 tax year, some workers can deduct tips from their federal taxable income. You claim it on **Schedule 1-A** and the result flows to Form 1040, line 13a. You can claim it whether you itemize or take the standard deduction.

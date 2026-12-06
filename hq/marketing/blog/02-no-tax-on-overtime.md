@@ -5,6 +5,9 @@ description: "The federal overtime deduction explained: the $12,500 / $25,000 ca
 ---
 # No Tax on Overtime: Only the Premium Counts
 
+**Short answer:** You can deduct the overtime *premium* (the extra half of time-and-a-half) up to **$12,500** (**$25,000** joint), reduced by $100 per full $1,000 of modified AGI over $150,000 ($300,000 joint). Tax years 2025–2028; SSN required; married couples file jointly.
+
+
 *Written with AI assistance and checked against the IRS form. General information, not tax advice.*
 
 The new overtime deduction (Schedule 1-A, Part III) covers only the **extra "half"** of time-and-a-half that the Fair Labor Standards Act requires — not your whole overtime paycheck. Your employer reports the qualified amount in **W-2 box 12, code TT**.

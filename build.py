@@ -18,17 +18,21 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     md=m.group(2).replace("](/)","](../../deductions/)")
     body=markdown.markdown(md,extensions=["extra"])
     faq=re.findall(r"\*\*(.+?\?)\*\*\s+([^*]+?)(?=\s+\*\*|\s*$)", m.group(2).split("## FAQ")[-1]) if "## FAQ" in m.group(2) else []
-    ld=""
+    ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"Article","headline":meta["title"],"description":meta["description"],"author":{"@type":"Organization","name":"Helpful Studio"},"publisher":{"@type":"Organization","name":"Helpful Studio"},"dateModified":datetime.date.today().isoformat(),"mainEntityOfPage":f"{BASE}/blog/{meta['slug']}/"})+'</script>'
     if faq:
         import json
-        ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
+        ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
     path=f"blog/{meta['slug']}/"; os.makedirs(path,exist_ok=True)
     open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld))
     posts.append((meta["slug"],meta["title"],meta["description"]))
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
 open("blog/index.html","w").write(page("Blog","Plain-English guides to the new federal tax deductions.",f"<h1>Blog</h1><ul>{items}</ul>","blog/"))
-urls=["",*(f"blog/{s}/" for s,_,_ in posts),"blog/","deductions/"]
+urls=["","llms.txt",*(f"blog/{s}/" for s,_,_ in posts),"blog/","deductions/"]
 today=datetime.date.today().isoformat()
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>")
-open("robots.txt","w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+# GEO: llms.txt (index for LLMs) + llms-full.txt (full text)
+idx="# Helpful Studio\n\n> Free, private US money tools and plain-English guides, built by AI agents and reviewed by a human. Not tax advice. Every rule cites an official source (IRS).\n\n## Tools\n- [New Deductions Calculator]("+BASE+"/deductions/): estimates the Schedule 1-A deductions for tips, overtime, seniors and car loan interest (tax years 2025-2028).\n\n## Guides\n"+"".join(f"- [{t}]({BASE}/blog/{s}/): {d}\n" for s,t,d in posts)+"\n## Sources\n- [IRS Schedule 1-A]( https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)\n"
+open("llms.txt","w").write(idx)
+open("llms-full.txt","w").write(idx+"\n---\n\n"+"\n\n---\n\n".join(open(f).read().split("---\n",2)[2] for f in sorted(glob.glob("hq/marketing/blog/*.md"))))
+open("robots.txt","w").write("".join(f"User-agent: {a}\nAllow: /\n\n" for a in ["*","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","PerplexityBot","Google-Extended","Applebot-Extended"])+f"Sitemap: {BASE}/sitemap.xml\n")
 print(len(posts),"posts")
