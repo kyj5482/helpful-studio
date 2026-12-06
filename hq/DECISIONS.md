@@ -8,3 +8,8 @@
 - 2026-12-06 · Bing: site added by founder (sitemap imported from Search Console); IndexNow key file + workflow ping added so Bing/Copilot learn about new pages at each deploy.
 - 2026-12-06 · Org v2: added Planning, Research, QA, Customer Care teams (hq/teams/ORG.md). Reason: founder request to scale; separates fact-finding from building to protect accuracy.
 - 2026-12-06 · Not building SNAP/Medicaid eligibility checkers: state variation + conflicting sources → harm risk if wrong.
+
+## 2026-12-06 — PIVOT: from US tax tools to a cross-timezone meeting scheduler (founder idea)
+- Reasons: tax content has low/seasonal DAU potential and legal/liability risk if wrong; founder has a real daily pain (scheduling 3+ people across companies/time zones by email). Poll tools have a built-in viral loop.
+- Tax site: FROZEN (stay live with disclaimers; no new tax posts/tools; re-verify only on IRS changes). Backlog items RAP/Trump Accounts/2027 refund guide are cancelled.
+- New product spec: hq/products/MEETING.md. Needs founder: Cloudflare account + repo secrets (asks.csv).

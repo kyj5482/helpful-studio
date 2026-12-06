@@ -4,3 +4,4 @@ ask,why,cost,status
 Custom domain (later),Trust and SEO,~$12/yr,Later
 "Merge draft PR #2 (blog 12) to deploy — scheduled runs now push to a branch, not main",Deploy needs merge,$0,Open
 "Merge draft PR to main to deploy new posts (my session may push only to claude/* branch)",Publishing,$0,Open
+"Create free Cloudflare account; make API token (Workers+D1 edit) and add repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Settings > Secrets (never paste in chat)",Backend for meeting scheduler (poll storage),$0,Open

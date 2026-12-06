@@ -15,3 +15,4 @@
 - Blog 14 (mileage rates) added; 14 posts. Next: monthly IRS re-verify (Jan), RAP host ask.
 - Pending: YouTube channel, post Shorts (founder), GoatCounter API token, RAP calculator needs primary-source tier table, text guides (Trump Accounts, 2027 refunds, 1099-K), monthly IRS re-verify. Blog: 10 posts; /feedback/ live.
 - Blog 15 (2026 401k/IRA limits) added. Needs merge of branch PR to deploy.
+- 2026-12-06 PIVOT to meeting scheduler (hq/products/MEETING.md). Tax site frozen. Next: M0 research, M1 frontend w/ mock mode + timezone tests.
