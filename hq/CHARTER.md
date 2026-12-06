@@ -9,7 +9,7 @@ Build free, accurate, private web tools that help people in the US with real eve
 ## Non-negotiables (any agent may veto on these)
 1. **Helpful and true.** Every number and rule cites an official source (IRS, CMS, USDA, state .gov). Unverified tools ship as "beta" or don't ship.
 2. **No dark patterns.** No fake urgency, no fake reviews, no hidden paywalls, no selling data.
-3. **Privacy by default.** Calculations run in the browser. No accounts. Only cookie-less, aggregate visit counting.
+3. **Privacy by default.** Calculations run in the browser. No accounts. Only cookie-less, aggregate visit counting (GoatCounter: page + referrer + country, no cookies, no personal data).
 4. **No spam growth.** No bot accounts, no astroturfing, no mass DMs, no automated posting to communities. Growth = genuinely useful pages that earn search traffic and links.
 5. **Not advice.** Tax/legal/medical tools say clearly they are estimates and point to the official source.
 6. **Spend.** Total hard cost ≤ $300/month. Any new paid item → ask the founder first.

@@ -10,7 +10,7 @@ def page(title, desc, body, path, extra=""):
 <nav><a href="{BASE}/">Home</a><a href="{BASE}/deductions/">Deductions calculator</a><a href="{BASE}/blog/">Blog</a></nav>
 {body}
 <p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. Information only — not tax advice. Verify with <a href="https://www.irs.gov/">IRS.gov</a>.</p>
-</main></body></html>'''
+</main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
 posts=[]
 for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     raw=open(f).read(); m=re.match(r"---\n(.*?)\n---\n(.*)",raw,re.S)
