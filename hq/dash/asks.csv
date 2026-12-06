@@ -2,3 +2,4 @@ ask,why,cost,status
 "Post first YouTube Short (scripts in hq/marketing/shorts)",Only distribution channel until search indexes the site,$0,Open
 "Create GoatCounter read-only API token (Settings > API); keep it private",Lets the dashboard show DAU automatically,$0,Open
 Custom domain (later),Trust and SEO,~$12/yr,Later
+"Merge PR #2 (branch claude/cool-bell-tbkosu) into main to deploy blog post 12; this session may push only to its dev branch",Site deploys only from main,$0,Open
