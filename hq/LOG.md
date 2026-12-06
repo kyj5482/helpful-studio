@@ -15,3 +15,5 @@
 - Via ego-browser on founder's iMac: verified live calculator, verified Search Console ownership, submitted sitemap.
 - Tool #2 built: /overtime/ (premium calculator, tested). Blog posts 03 (senior) and 04 (car loan) written; build includes 4 posts.
 - Bing Webmaster: signed in (Google), reached add-site step; the auto-mode classifier denied the "add site" browser action — left for the founder / next attached session.
+- Bing Webmaster: site added by founder, sitemap known (imported). IndexNow ping added to deploy workflow.
+- Blog post 05 (where to find numbers on W-2/1099/1098-VLI) + Shorts S04–S06 written.
