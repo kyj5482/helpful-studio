@@ -17,3 +17,4 @@
 - Blog 15 (2026 401k/IRA limits) added. Needs merge of branch PR to deploy.
 - 2026-12-06 PIVOT to meeting scheduler (hq/products/MEETING.md). Tax site frozen. Next: M0 research, M1 frontend w/ mock mode + timezone tests.
 - 2026-12-06 Overlap /meet/ LIVE with real API (M1+M2 done). Next: M0 research, M3 posts + Shorts, M4 personalized links, rate limit, privacy note.
+- 2026-12-06 9:00 AM PST fire: M0 research + M3 (3 meet blog posts, Shorts S14/S15) done; merge of branch deploys. Next: M4 personalized links, rate limit, verify competitor facts. Founder asks open: post Shorts (S14/S15 first), merge/auto-merge.

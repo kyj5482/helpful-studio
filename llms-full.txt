@@ -27,6 +27,9 @@
 - [2026 Tax Brackets and Standard Deduction (Return Filed in 2027)](https://kyj5482.github.io/helpful-studio/blog/2026-tax-brackets-standard-deduction/): IRS 2026 federal tax brackets for single and married-filing-jointly filers, the 2026 standard deduction, and a worked example of how marginal rates really work.
 - [2026 IRS Standard Mileage Rates (Business, Charity, Medical)](https://kyj5482.github.io/helpful-studio/blog/2026-irs-standard-mileage-rates/): IRS standard mileage rates for 2026, including the mid-year change: 72.5 cents per business mile through June 30 and 76 cents from July 1, plus charity and medical rates.
 - [2026 401(k) and IRA Contribution Limits (and Income Phase-Outs)](https://kyj5482.github.io/helpful-studio/blog/2026-401k-ira-contribution-limits/): 2026 limits: 401(k) $24,500, IRA $7,500, catch-up amounts, Roth IRA and traditional IRA deduction income phase-outs, and Saver's Credit limits, from the IRS.
+- [How to Schedule a Meeting Across Time Zones (Without the Email Chain)](https://kyj5482.github.io/helpful-studio/blog/how-to-schedule-a-meeting-across-time-zones/): A practical method for finding a meeting time for people in different time zones: pick a window, convert for each person, avoid DST traps, and send one poll link.
+- [When2meet and Doodle Alternatives: A Free Group Meeting Poll With Time Zones](https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/): What to look for in a group scheduling poll: no signup for guests, automatic time zone conversion, mobile use, and privacy. How Overlap compares in plain terms.
+- [Scheduling a Meeting With People Outside Your Company](https://kyj5482.github.io/helpful-studio/blog/schedule-meeting-with-people-outside-your-company/): Calendar free/busy sharing only works inside one organization. Here is a simple way to find a time with clients, vendors or partners without back-and-forth emails.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
@@ -711,3 +714,90 @@ How the phase-out reductions are calculated, credit percentages, and the 2026 HS
 ## Sources
 
 - [IRS: 401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500](https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500)
+
+
+---
+
+# How to Schedule a Meeting Across Time Zones
+
+**Short answer:** Offer a handful of candidate times, show each one in every guest's own time zone, and let people mark what works. Pick the slot with the most votes. A free poll such as [Overlap](../../meet/) does the conversion for you, with no signup.
+
+## Step by step
+1. **List the time zones first.** Write down where each person is (city, not "EST"). City names carry daylight saving rules; abbreviations often do not.
+2. **Find the shared window.** For a team in Los Angeles, New York and London, the overlap is narrow: 9 AM in Los Angeles is 12 PM in New York and 5 PM in London (when the US and UK are both on standard time). Start from the most constrained person.
+3. **Offer 4 to 8 slots, not an open question.** "When are you free?" produces a long reply chain. A short list gets answers.
+4. **Show every slot in the reader's own zone.** Never make guests do the math. Most scheduling mistakes come from one person converting wrongly.
+5. **Confirm with the date, zone and a calendar file.** Send an .ics invite so each calendar converts the time automatically.
+
+## Traps to avoid
+- **Daylight saving mismatch.** The US changes clocks on different dates than Europe, so the gap between New York and London is not always 5 hours. Check the actual date.
+- **Half-hour zones.** India (UTC+5:30) and Nepal (UTC+5:45) do not line up on the hour with most US slots.
+- **"Tomorrow" across the date line.** A late evening in California is already the next day in Tokyo.
+- **Abbreviations.** "CST" can mean US Central or China Standard Time. Use city names.
+
+## FAQ
+**Do guests need an account?** With Overlap, no. They open the link, type a name and tap times.
+
+**Is it free?** Yes. No ads and no account.
+
+**How long do polls last?** Polls are deleted 30 days after their last activity.
+
+**Does it work with people outside my company?** Yes. Anyone with the link can vote, so it works across companies.
+
+
+---
+
+# When2meet and Doodle Alternatives
+
+**Short answer:** If you want a group poll where guests do not need an account and see times in their own time zone, try [Overlap](../../meet/). It is free, has no ads and deletes polls after 30 days of inactivity.
+
+## What to check in any scheduling poll
+- **Signup for guests.** The fewer steps before voting, the more replies you get.
+- **Time zone handling.** Does each guest see slots converted to their own zone automatically?
+- **Mobile use.** Many guests open the link from a phone.
+- **Privacy.** What does the tool store? Overlap stores a title, the candidate times and the names people type. It does not ask for emails and does not store IP addresses.
+- **Finalizing.** Can you confirm a time and give people a calendar file?
+
+## How Overlap works
+1. Name the meeting, pick dates and an hour range in your time zone.
+2. Share the link, or paste the email snippet with one-click "Works for me" links.
+3. Guests tap times in their own zone. You see the best overlap.
+4. Pick the final time and share an .ics file or Google Calendar link.
+
+We have not yet completed a verified feature-by-feature comparison with other tools, so this page does not make claims about their limits or pricing. Check each tool's own site for current terms.
+
+## FAQ
+**Do I need an account to create a poll?** No.
+
+**Can I use it for a one-off call with people at other companies?** Yes, that is the main use case.
+
+**What happens to my data?** Polls are deleted 30 days after the last activity.
+
+
+---
+
+# Scheduling a Meeting With People Outside Your Company
+
+**Short answer:** Internal calendar "find a time" features usually need everyone in the same organization. For clients, vendors or partners, send a poll link: they pick times that work, no account needed. [Overlap](../../meet/) is a free option.
+
+## A simple routine
+1. Create a poll with 4 to 8 candidate times in your own time zone.
+2. Email the link, or paste the snippet where each time is its own "Works for me" link.
+3. Guests open the link on any device and see times in their own zone.
+4. Check the best-overlap list, pick the final time and send the .ics file.
+
+## Etiquette that gets replies
+- Say how long the meeting is in the first line of the email.
+- Offer times across at least two days.
+- Name the time zone you used when you created it, and confirm the final time with date and city.
+- Set a reply-by date.
+
+## Why not just reply by email?
+Reply chains with three or more people tend to produce conflicting suggestions and time zone slips. One shared link keeps all answers in one place.
+
+## FAQ
+**Do guests give their email address?** Not to Overlap. They enter only a display name.
+
+**Can interactive polls run inside an email?** Most email apps block forms and scripts, so the email contains links that open the poll with a time pre-selected.
+
+**What if someone changes their mind?** They reopen the link, enter the same name and update their choices until you finalize.

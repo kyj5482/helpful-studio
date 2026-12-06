@@ -13,3 +13,4 @@
 - Reasons: tax content has low/seasonal DAU potential and legal/liability risk if wrong; founder has a real daily pain (scheduling 3+ people across companies/time zones by email). Poll tools have a built-in viral loop.
 - Tax site: FROZEN (stay live with disclaimers; no new tax posts/tools; re-verify only on IRS changes). Backlog items RAP/Trump Accounts/2027 refund guide are cancelled.
 - New product spec: hq/products/MEETING.md. Needs founder: Cloudflare account + repo secrets (asks.csv).
+- 2026-12-06: Comparison blog post makes NO competitor claims until facts are verified from vendor pages (research file marks most as unverified).
