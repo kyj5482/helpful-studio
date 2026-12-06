@@ -84,6 +84,7 @@ a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:
 .ac:hover{filter:brightness(.97)}.ac.on{background:linear-gradient(180deg,#5b53f0,#4338ca)!important;color:#fff;box-shadow:0 3px 8px rgba(79,70,229,.35)}.ac.on small{color:#dfe3ff}
 .tag.g2{background:#e6f7ee;color:#0b7a43}.tag.g1{background:#fff4d6;color:#9a6a00}.tag.g0{background:#f1e9ee;color:#7a6b75}
 .tag{display:inline-block;border-radius:12px;padding:2px 10px;margin:2px;font-size:.82rem;font-weight:650}
+@media (max-width:620px){h1{font-size:1.45rem}.lead{font-size:.88rem;margin-bottom:.6em}main{padding-top:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Overlap","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free group meeting poll with automatic time zone conversion; no signup."}</script>
@@ -229,22 +230,25 @@ function fitOf(ms, tz) { const m = localMin(ms, tz); return (m >= 480 && m < 126
 const FITNAME = ['night', 'early/late', 'comfortable'];
 function viewHome() {
   const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false };
-  const title = el('input', { type: 'text', placeholder: 'e.g. Project kickoff', maxLength: 120, id: 'title' });
+  const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, id: 'title' });
   const summary = el('p', { class: 'hint' }), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
   const seg = (opts, get, set) => { const w = el('div', { class: 'seg', role: 'group' }); const paint = () => [...w.children].forEach((b, i) => { b.classList.toggle('on', opts[i][0] === get()); b.setAttribute('aria-pressed', opts[i][0] === get()); }); opts.forEach(([v, t]) => w.append(el('button', { type: 'button', onclick: () => { set(v); paint(); refresh(true); } }, t))); paint(); return w; };
   const dur = seg([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hr']], () => st.dur, v => st.dur = v);
   const stepS = seg([[60, 'Every hour'], [30, 'Every 30 min']], () => st.step, v => { st.step = v; st.avail.clear(); st.touched = false; });
   const cal = calendar(st.dates, () => refresh(true));
-  const nextWk = el('button', { type: 'button', class: 'sec', onclick: () => { const t = new Date(); st.dates.clear(); for (let i = 1; st.dates.size < 5 && i < 15; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); if (d.getDay() % 6) st.dates.add(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); } cal.redraw(); refresh(true); } }, 'Next 5 weekdays');
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const setDays = list => { st.dates.clear(); list.forEach(d => st.dates.add(iso(d))); st.touched = false; cal.redraw(); refresh(true); };
+  const wk = (offset) => { const t = new Date(); const out = []; for (let i = 1; out.length < 5 && i < 30; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); if (d.getDay() % 6) { if (offset === 0 || d.getDay() === 1 || out.length) out.push(d); } } return out; };
+  const nextWk = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'chipb', onclick: () => setDays(wk(0)) }, 'Next 5 weekdays'), el('button', { type: 'button', class: 'chipb', onclick: () => { const t = new Date(); const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ((8 - t.getDay()) % 7 || 7)); setDays(Array.from({ length: 5 }, (_, i) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + i))); } }, 'Next week (Mon–Fri)'), el('button', { type: 'button', class: 'chipb', onclick: () => setDays([]) }, 'Clear days'));
   // --- guests' time zones ---
-  const gbox = el('div'), gchips = el('div', { class: 'chipsrow' }), gin = el('input', { type: 'text', placeholder: 'Add a guest city or time zone (Seoul, London, KST…)', autocomplete: 'off', 'aria-label': 'Add guest time zone' }), gres = el('ul', { class: 'results', style: 'display:none' });
+  const gbox = el('div'), gchips = el('div', { class: 'chipsrow' }), gin = el('input', { type: 'text', placeholder: 'Or type a city / time zone (Seoul, KST, India…)', autocomplete: 'off', 'aria-label': 'Add guest time zone' }), gres = el('ul', { class: 'results', style: 'display:none' });
   const addG = id => { if (id !== st.tz && !st.guests.includes(id)) { st.guests.push(id); st.touched = false; } gin.value = ''; gres.style.display = 'none'; drawG(); refresh(true); };
   const drawG = () => gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, zlabel(id) + ' · ' + zabbr(id) + ' ✕')));
   gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, zabbr(id) + ' · ' + zoff(id))))); gres.style.display = r.length ? '' : 'none'; });
   gin.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = zsearch(gin.value); if (r[0]) { e.preventDefault(); addG(r[0]); } } });
   const quick = ['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney'].filter(z => ZINFO[z]).map(z => el('button', { type: 'button', class: 'chipb', onclick: () => addG(z) }, '+ ' + zlabel(z)));
-  gbox.append(gin, gres, gchips, el('p', { class: 'hint' }, 'Quick add:'), el('div', { class: 'chipsrow' }, ...quick));
+  gbox.append(el('div', { class: 'chipsrow' }, ...quick), gin, gres, gchips);
   // --- availability grid ---
   const gridBox = el('div'); let paint = null;
   const cells = () => { const out = []; const rows = []; const lo = st.allHours ? 0 : 360, hi = st.allHours ? 1440 : 1380; for (let t = lo; t + (st.step === 30 ? 30 : 60) <= hi + 1; t += st.step) rows.push(t);
@@ -283,20 +287,20 @@ function viewHome() {
   function refresh(redraw) { if (redraw) { if (!st.touched) autoFill(); drawGrid(); } countUpd(); }
   const go = el('button', { type: 'button', class: 'big', onclick: async () => {
     msg.textContent = ''; const fail = t => { msg.textContent = t; go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-    if (!title.value.trim()) { title.focus(); return fail('Give the meeting a name first.'); }
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim(), slots: s, duration: st.dur }); localStorage.setItem('org_' + r.id, r.orgToken); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur }); localStorage.setItem('org_' + r.id, r.orgToken); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const root = el('div', {},
-    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'What is the meeting?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS)), el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })),
-    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'Which days could work?'), el('p', {}, nextWk), cal),
-    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Where are your guests?'), el('p', { class: 'hint' }, 'Add their cities. We will show which of your hours are also reasonable for them, so you never have to do the math.'), gbox),
+    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), gbox,
+      el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })),
+    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))),
+    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal),
     el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox),
     el('div', { class: 'card' }, summary, go, msg));
-  drawG(); refresh(true); return root;
+  setDays(wk(0));   drawG(); return root;
 }
 
 // ---------- poll view ----------

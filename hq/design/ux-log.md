@@ -4,3 +4,9 @@ Process each fire: (1) look at 2-3 well-designed references (WebSearch/WebFetch:
 ## 2026-12-06 (design v2, interactive session)
 Found (as user): stray dateline lines on map (fixed), "Calcutta" label (fixed via canonical names), native selects felt default (replaced), guest page title card too plain, organizer card pushes grid below fold on poll page.
 Backlog: dark mode, show best-overlap summary on poll page header, per-guest zone highlight on map, empty-state illustrations, skeleton loading, PWA install.
+
+## 2026-12-06 (flow reorder, "2-minute rule")
+Founder: organizers think about the OTHER PEOPLE first, not about their own free days; whole creation should take under 2 minutes.
+Change: order is now 1 Who are you meeting (guest city chips, your zone auto-detected) → 2 name (optional) + length → 3 days (next 5 weekdays pre-selected; next week/clear) → 4 grid pre-filled with hours that suit everyone → Create. Name optional (auto "Meeting with Seoul, London").
+Budget test: meet/two-minute.playwright.js (simulated human timing: 2.5 s/tap, 0.35 s/char, reading pauses; budget 120 s). Result: fast 2 actions ~14 s, typical 8 actions ~43 s, slow 7 actions ~57 s. RULE: any change that makes a path exceed 120 s, or the fast path exceed 6 actions, must be redesigned. Run it against the LIVE url after each deploy.
+Next ideas: remember guest cities/length in localStorage for repeat organizers; one-tap "same as last time"; mobile hero collapsed (done).
