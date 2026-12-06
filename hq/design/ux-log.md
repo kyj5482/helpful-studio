@@ -17,3 +17,8 @@ Founder: dragging across time-zone bands works but users won't discover it → c
 ## 2026-12-06 (Teams-style range blocks, scheduled fire)
 Reference idea: Teams/Outlook scheduling assistant shows one continuous block with a time-range label rather than a pile of cells. Founder asked (Slack 9:53 AM PST) for that feel on "When can YOU meet?".
 Shipped: contiguous selected hours per day merge into one block (flat joins) with label "10 AM–2 PM"; hint says drag down a day. Verified locally (Playwright drag at 1000px/390px, 2-minute test passes 14/43/57 s). Found: on 390px the drag stops at screen edge scroll (3 of 4 cells) — acceptable, tap still works. Next: edge resize handles, live retest after deploy, dark mode, best-overlap summary.
+
+## 2026-12-06 (dark mode, scheduled fire ~11:00 AM PST)
+Live retest before change: tz tests + two-minute test PASS on live (14/43/57 s). No new Slack/GitHub feedback.
+Reference idea: Linear/Vercel-style dark surfaces with elevated cards instead of inverted colors.
+Shipped: prefers-color-scheme dark theme for /meet/ (tokens + surface overrides; green/amber comfort colors retuned). Screenshots 1000/390 read: calendar, segmented control, time axis fixed after first pass. Next: dark-mode check of poll/vote page, resize handles, best-overlap summary.
