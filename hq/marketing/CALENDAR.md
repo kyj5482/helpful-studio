@@ -5,3 +5,4 @@
 | 2 | DONE: senior 65+ deduction; car loan interest (posts 03, 04) | S4 "Day 7: our company numbers (honest)" ; S5 "Tips deduction: servers/baristas/drivers" ; S6 "Car loan deduction in 30s" |
 | 3 | "Schedule 1-A walkthrough, line by line" ; "Phase-outs explained with examples" | S7–S9 each tool + behind the scenes |
 | 4 | "2027 tax season checklist for hourly workers" ; "Common mistakes with the new deductions" | S10–S12 weekly report, what failed |
+(S11 brackets short written 2026-12-06 14:00Z)

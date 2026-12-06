@@ -12,3 +12,4 @@
 - Pending: YouTube channel, post Shorts (founder), GoatCounter API token, RAP calculator needs primary-source tier table, text guides (Trump Accounts, 2027 refunds, 1099-K), monthly IRS re-verify. Blog: 12 posts; /feedback/ live. Next: 2027 refund-expectations guide (needs IRS facts), monthly IRS re-verify, RAP (needs primary host ask).
 - Blog 12 (refund timing) merged to main; 12 posts. Next: 2027 season-start guide only when IRS announces date; RAP needs primary-source host ask; monthly IRS re-verify (Jan).
 - Blog 13 (2026 brackets/std deduction) added; 13 posts. Next: monthly IRS re-verify (Jan), RAP needs host ask, Short S11 for brackets.
+- S11 (brackets Short) written; nothing else pending this fire.
