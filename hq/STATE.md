@@ -9,4 +9,4 @@
 - Tool 3 live at /tipped-occupations/ (IRS TTOC list, 71 rows).
 - Tool 2 live at /overtime/. Bing Webmaster: signed in with Google; add-site action was denied by the permission classifier, so the site is not added yet.
 - Blog: 4 posts (tips, overtime, senior, car loan).
-- Pending: YouTube channel, post Shorts (founder), GoatCounter API token, RAP calculator needs primary-source tier table, text guides (Trump Accounts, 2027 refunds, 1099-K), monthly IRS re-verify. Blog: 9 posts; /feedback/ live.
+- Pending: YouTube channel, post Shorts (founder), GoatCounter API token, RAP calculator needs primary-source tier table, text guides (Trump Accounts, 2027 refunds, 1099-K), monthly IRS re-verify. Blog: 10 posts; /feedback/ live.

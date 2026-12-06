@@ -24,3 +24,4 @@
 - Org v2 + opportunity research (7 candidates ranked); Customer Care policy and corrections log created.
 - Tool #5 built: /w4-deductions/ (W-4 2026 Step 4(b) lines 1a-4 reproduced; fact pack saved). QA: tested 2 scenarios.
 - Blog post 09 (W-4 Step 4(b) helper) and /feedback/ page (GitHub Issues, no personal data) built. QA: table checked against hq/research/facts/w4-2026-step4b.md.
+- Blog post 10 (1099-K $20,000/200 threshold) built from IRS Instructions for Form 1099-K (12/2026), fetched directly from irs.gov. QA: claims limited to quoted text. Site healthy (200s, last deploys success).

@@ -19,6 +19,7 @@
 - [No Tax on Tips for Rideshare, Delivery and Gig Workers: What the IRS Form Says](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-tips-gig-workers/): Do Uber, Lyft, DoorDash and other gig workers qualify for the tips deduction? The IRS occupation list, the net-profit limit, and where to report.
 - [7 Common Mistakes With the New Tax Deductions (Tips, Overtime, Seniors, Car Loan)](https://kyj5482.github.io/helpful-studio/blog/new-deductions-common-mistakes/): Seven mistakes to avoid on Schedule 1-A: counting full overtime pay, missing SSNs, wrong filing status, used vehicles, and more.
 - [Form W-4 Step 4(b): How to Count Tips, Overtime, Car Loan Interest and the Senior Deduction (2026)](https://kyj5482.github.io/helpful-studio/blog/w4-step-4b-new-deductions/): How the 2026 Form W-4 Deductions Worksheet treats the new tips, overtime, car loan interest and senior deductions, with the income cutoffs and limits.
+- [Form 1099-K Threshold: $20,000 and 200 Transactions (PayPal, Venmo, eBay, Etsy)](https://kyj5482.github.io/helpful-studio/blog/1099-k-threshold-20000-200/): Payment apps and marketplaces report to the IRS only above $20,000 AND more than 200 transactions. What that means, and why income below it still counts.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
@@ -364,3 +365,41 @@ The worksheet uses a hard cutoff for simplicity. Schedule 1-A on your actual ret
 Our free [W-4 Step 4(b) Deductions Helper](https://kyj5482.github.io/helpful-studio/w4-deductions/) fills in these lines in your browser. Nothing is sent anywhere.
 
 Source: [Form W-4 (2026)](https://www.irs.gov/pub/irs-pdf/fw4.pdf).
+
+
+---
+
+# Form 1099-K Threshold: $20,000 and 200 Transactions
+
+**Short answer:** For third party network transactions (payment apps and online marketplaces), the 2026 IRS instructions for Form 1099-K say the platform reports only if your gross payments **exceed $20,000** *and* the number of transactions **exceeds 200** for the calendar year. Both tests must be met. Not getting a form does **not** make the income tax-free.
+
+*Written with AI assistance and checked against the IRS Instructions for Form 1099-K (12/2026). General information, not tax advice.*
+
+## What the IRS instructions say
+A third party settlement organization (TPSO) is required to report payments of third party network transactions to a participating payee only if, for the calendar year, the gross amount of reportable payment transactions exceeds $20,000 **and** the number of such transactions exceeds 200. The instructions note that this threshold has changed from the earlier, lower one.
+
+## Quick examples
+| Your year on one platform | Form 1099-K required from that platform? |
+|---|---|
+| $25,000 in 150 transactions | No (transactions not over 200) |
+| $15,000 in 300 transactions | No (dollars not over $20,000) |
+| $21,000 in 250 transactions | Yes (both exceeded) |
+
+Exactly $20,000 or exactly 200 transactions does not exceed the threshold.
+
+## Important limits of this answer
+- **Income is still taxable.** Whether you get a form or not, report taxable income (for example self-employment or business income) on your return.
+- **Per platform.** The threshold is applied by each reporting organization, not across all your apps combined.
+- **Card payments are a different box.** The threshold above is for third party network transactions. Payment card transactions processed by a bank or merchant acquirer are reported under separate rules.
+- **States may differ.** Some states have their own reporting rules; check your state tax agency.
+- **Wrong form?** If a 1099-K looks wrong, ask the issuer for a corrected form and see the IRS instructions and your tax professional.
+
+## Related
+Gig workers: see [how tips and gig income interact with the new deductions](../no-tax-on-tips-gig-workers/).
+
+## Sources
+- [IRS: Instructions for Form 1099-K (12/2026)](https://www.irs.gov/instructions/i1099k)
+
+## FAQ
+**Is the threshold $600?** The 2026 instructions state $20,000 and more than 200 transactions for third party network transactions.
+**Do I report income if I get no 1099-K?** Yes, taxable income is reportable regardless of any form.
