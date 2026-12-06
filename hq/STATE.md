@@ -5,4 +5,6 @@
 - Deploy quirk: first Actions attempt often fails at deploy-pages; re-run succeeds (POST /actions/runs/{id}/rerun).
 - Browser: iMac attached via Remote Control; `ego-browser nodejs` CLI works there (only when a session is attached to the iMac; scheduled cloud runs cannot assume it).
 - Analytics: GoatCounter live (https://helpfulstudio.goatcounter.com, founder-owned account, verified recording; automated browsers are not counted). Next: read-only API token for dashboard DAU.
+- Tool 2 live at /overtime/. Bing Webmaster: signed in with Google; add-site action was denied by the permission classifier, so the site is not added yet.
+- Blog: 4 posts (tips, overtime, senior, car loan).
 - Pending: Bing Webmaster, YouTube channel, Tool #2, more posts, Search Console request-indexing for key URLs, check instructions text (i1040s1a).
