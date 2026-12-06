@@ -20,3 +20,11 @@ jobs:
           [ -n "$A" ] || exit 1
           code=$(curl -s -o d.json -w '%{http_code}' -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/d1/database")
           echo "D1 access HTTP $code"
+          curl -s -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/accounts -o acc.json
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open('acc.json'))
+          ids=[a['id'] for a in d.get('result',[])]
+          print('accounts visible to token:',len(ids),'| stored ID matches one:',os.environ['A'].strip() in ids,'| stored ID length:',len(os.environ['A']),'| has whitespace:',os.environ['A']!=os.environ['A'].strip())
+          print('errors:',d.get('errors'))
+          PY
