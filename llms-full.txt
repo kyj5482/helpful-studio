@@ -14,6 +14,8 @@
 - [The $6,000 Senior Deduction (Age 65+): Who Gets It and How It Phases Out](https://kyj5482.github.io/helpful-studio/blog/senior-deduction-65-plus/): The enhanced deduction for seniors on Schedule 1-A: $6,000 per person, the 6% income phase-out, SSN and joint-return rules, with an example.
 - [Car Loan Interest Deduction: Does Your Vehicle Qualify? (2025–2028)](https://kyj5482.github.io/helpful-studio/blog/car-loan-interest-deduction/): The new car loan interest deduction on Schedule 1-A: up to $10,000, the income phase-out, what vehicles qualify, and a worked example.
 - [Schedule 1-A: Where to Find Your Tips, Overtime and Car Loan Numbers](https://kyj5482.github.io/helpful-studio/blog/schedule-1a-where-to-find-numbers/): Which W-2, 1099 and 1098-VLI boxes feed each part of Schedule 1-A, and how the form adds up to Form 1040 line 13a.
+- [Schedule 1-A Phase-Out Tables: What You Keep at Every Income Level](https://kyj5482.github.io/helpful-studio/blog/schedule-1a-phase-out-tables/): Ready-made tables showing the tips, overtime, senior and car loan interest deductions at different incomes, using the IRS Schedule 1-A formulas.
+- [No Tax on Tips for Rideshare, Delivery and Gig Workers: What the IRS Form Says](https://kyj5482.github.io/helpful-studio/blog/no-tax-on-tips-gig-workers/): Do Uber, Lyft, DoorDash and other gig workers qualify for the tips deduction? The IRS occupation list, the net-profit limit, and where to report.
 
 ## Sources
 - [IRS Schedule 1-A]( https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)
@@ -190,3 +192,105 @@ Add lines 15, 27, 36 and 43 → **line 44** → **Form 1040 line 13a**.
 
 ## FAQ
 **My W-2 has no code TT. What now?** Ask your employer; the deduction needs the qualified amount reported. **Can I claim these with the standard deduction?** Yes.
+
+
+---
+
+# Schedule 1-A Phase-Out Tables: What You Keep at Every Income Level
+
+**Short answer:** Tips and overtime shrink by **$100 for every full $1,000** of modified AGI over $150,000 ($300,000 joint). The car loan deduction shrinks by **$200 per $1,000 or part** over $100,000 ($200,000 joint). The senior deduction shrinks by **6% of the excess** over $75,000 ($150,000 joint). Tables below apply the formulas on the 2026 IRS Schedule 1-A.
+
+*Computed by Helpful Studio from the IRS form and checked with our calculators. General information, not tax advice.*
+
+## Tips and overtime (single, head of household)
+| Modified AGI (single) | Tips deduction (max $25,000) | Overtime deduction (max $12,500) |
+|---|---|---|
+| $100,000 | $25,000 | $12,500 |
+| $150,000 | $25,000 | $12,500 |
+| $155,000 | $24,500 | $12,000 |
+| $160,000 | $24,000 | $11,500 |
+| $175,000 | $22,500 | $10,000 |
+| $200,000 | $20,000 | $7,500 |
+| $250,000 | $15,000 | $2,500 |
+| $300,000 | $10,000 | $0 |
+
+## Tips and overtime (married filing jointly)
+| Modified AGI (joint) | Tips deduction (max $25,000) | Overtime deduction (max $25,000) |
+|---|---|---|
+| $250,000 | $25,000 | $25,000 |
+| $300,000 | $25,000 | $25,000 |
+| $310,000 | $24,000 | $24,000 |
+| $350,000 | $20,000 | $20,000 |
+| $400,000 | $15,000 | $15,000 |
+| $450,000 | $10,000 | $10,000 |
+| $500,000 | $5,000 | $5,000 |
+| $550,000 | $0 | $0 |
+
+## Car loan interest (single, $10,000 of interest)
+| Modified AGI (single) | Car loan interest deduction (interest $10,000) |
+|---|---|
+| $100,000 | $10,000 |
+| $110,000 | $8,000 |
+| $120,000 | $6,000 |
+| $130,000 | $4,000 |
+| $140,000 | $2,000 |
+| $150,000 | $0 |
+
+## Senior deduction (single, per person age 65+)
+| Modified AGI (single) | Senior deduction per person |
+|---|---|
+| $75,000 | $6,000 |
+| $85,000 | $5,400 |
+| $100,000 | $4,500 |
+| $125,000 | $3,000 |
+| $150,000 | $1,500 |
+| $175,000 | $0 |
+
+For married couples filing jointly, the senior thresholds double ($150,000 start) and each eligible spouse gets their own deduction.
+
+## Why the rounding differs
+Tips and overtime divide the excess by $1,000 and **round down** (line 13 and line 25). The car loan line **rounds up** (line 34). That is why $4,300 over the threshold costs $400 on tips but $1,000 on a car loan.
+
+## Calculate yours
+[New Deductions Calculator](/) · [Overtime Calculator](../../overtime/) · [Car Loan Calculator](../../car-loan/)
+
+## Sources
+- [IRS: Schedule 1-A (Form 1040)](https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)
+
+## FAQ
+**Does the deduction hit zero at a certain income?** Yes: a $25,000 tips deduction reaches $0 at $400,000 MAGI for a single filer ($550,000 joint). **Which income counts?** Modified AGI (Schedule 1-A line 3), which starts from Form 1040 line 11b.
+
+
+---
+
+# No Tax on Tips for Rideshare, Delivery and Gig Workers
+
+**Short answer:** Rideshare drivers (TTOC 802), goods delivery people (TTOC 804), and many other gig workers are on the IRS tipped-occupations list, so their voluntary tips can qualify for the deduction. For self-employed workers, the deduction from business tips is **limited to the net profit of that business** (after other allocable deductions). Cap: **$25,000**; phase-out starts at modified AGI of **$150,000** ($300,000 joint).
+
+*Written with AI assistance and checked against the IRS list and the 2026 Schedule 1-A. General information, not tax advice.*
+
+## Is my gig on the list?
+The IRS list includes taxi and rideshare drivers and chauffeurs (including platform/app-based rideshare drivers), goods delivery people (pizza and grocery delivery, packages), shuttle and charter drivers, home movers, roadside assistance workers, and **digital content creators** (streamers, online video creators, influencers, podcasters). [Search the full list](../../tipped-occupations/).
+
+## How self-employed tips are figured (Schedule 1-A, line 6)
+For each business you list: your net profit from Schedule C (or the equivalent on Schedules E and F), minus other deductions allocable to the tips, and the tip amounts reported on your 1099-NEC, 1099-MISC or 1099-K forms. Column (xiii) takes the **smaller** of those two amounts, so tips can't create a deduction larger than the business's profit.
+
+## Where tips show up
+- **1099-K box 1(c)**, **1099-NEC box 1(b)** or **1099-MISC box 13(a)** for the qualified tip amount.
+- Employees: W-2 box 12 **code TP** or Form 4137.
+
+## Rules that still apply
+- A valid **Social Security number**.
+- **Married couples must file jointly.**
+- Tips must be **voluntary** and received in a listed occupation.
+- Tax years 2025–2028; reduces income tax, not self-employment tax.
+
+## Estimate yours
+[New Deductions Calculator](../../deductions/)
+
+## Sources
+- [IRS: Schedule 1-A (Form 1040)](https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf)
+- [IRS: Occupations that customarily and regularly received tips](https://www.irs.gov/TippedOccupations)
+
+## FAQ
+**Do I still pay self-employment tax on tips?** Yes; the deduction is on income tax only. **What if my business had a loss?** The form limits business tips to net profit, so the deduction from that business would be zero.
