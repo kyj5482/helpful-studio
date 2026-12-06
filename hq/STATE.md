@@ -20,3 +20,4 @@
 - 2026-12-06 9:00 AM PST fire: M0 research + M3 (3 meet blog posts, Shorts S14/S15) done; merge of branch deploys. Next: M4 personalized links, rate limit, verify competitor facts. Founder asks open: post Shorts (S14/S15 first), merge/auto-merge.
 - 2026-12-06 Overlap UX redesign shipped (tz search+map, calendar, drag voting). Next: collect founder feedback via Slack #helpful-studio; M4 personalized links done in organizer panel; add rate limiting + privacy page; marketing.
 - 2026-12-06 Overlap design v2 + per-day availability grid shipped. Process rule: after every deploy run the user-journey Playwright test + screenshots (desktop+mobile), review, log findings in hq/design/ux-log.md, fix next fire.
+- 2026-12-06 10:xx AM PST fire: Teams-style merged range blocks in organizer grid (founder #10). Next: live retest, resize handles, dark mode, privacy page/rate limit.
