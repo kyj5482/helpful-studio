@@ -168,7 +168,7 @@ function tzPicker(value, onChange) {
     input.addEventListener('input', showRes);
     input.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + res.length) % Math.max(res.length, 1); [...list.children].forEach((c, i) => c.classList.toggle('hl', i === hl)); } else if (e.key === 'Enter' && res[hl]) { e.preventDefault(); pick(res[hl]); } else if (e.key === 'Escape') { open = false; draw(); btn.focus(); } });
     list.style.display = 'none';
-    panel.append(el('div', { class: 'tzpanel' }, input, list, el('p', { class: 'hint' }, 'Or slide across the map: each column is one time zone (green dot = your device). Tap or drag, then pick a city.'), zoneMap(cur, id => pick(id, true)), el('p', {}, mine)));
+    panel.append(el('div', { class: 'tzpanel' }, input, list, el('p', { class: 'hint' }, 'Tap a column on the map — each column is one time zone (green dot = your device) — then tap a city. Or use the ◀ ▶ buttons.'), zoneMap(cur, id => pick(id, true)), el('p', {}, mine)));
   }
   root.append(btn, panel); draw(); return root;
 }
@@ -193,11 +193,12 @@ function zoneMap(selected, pick) {
   btns.forEach(b => bandsEl.append(b)); map.append(svg, bandsEl);
   const info = el('div', { class: 'zinfo' }), chips = el('div', { class: 'chipsrow' });
   function bandAt(e) { const r = bandsEl.getBoundingClientRect(); return Math.min(NB - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * NB))); }
-  let down = false;
-  bandsEl.addEventListener('pointerdown', e => { down = true; bandsEl.setPointerCapture(e.pointerId); choose(bandAt(e), true); });
-  bandsEl.addEventListener('pointermove', e => { const i = bandAt(e); if (down) choose(i, true); else if (i !== hov) { hov = i; paintHover(); } });
-  bandsEl.addEventListener('pointerup', () => { down = false; });
+  let down = null, dragged = false;
+  bandsEl.addEventListener('pointerdown', e => { down = { x: e.clientX }; dragged = false; bandsEl.setPointerCapture(e.pointerId); });
+  bandsEl.addEventListener('pointermove', e => { const i = bandAt(e); if (down) { if (Math.abs(e.clientX - down.x) > 8) { dragged = true; choose(i, true); } } else if (i !== hov) { hov = i; paintHover(); } });
+  bandsEl.addEventListener('pointerup', e => { if (down && !dragged) choose(bandAt(e), false); else if (dragged) { clearTimeout(wrap._t); pick(cur); } down = null; });
   bandsEl.addEventListener('pointerleave', () => { hov = -1; paintHover(); });
+  const step = d => { let i = bandOf(cur) + d; while (i >= 0 && i < NB && !bands[i].length) i += d; if (i >= 0 && i < NB) choose(i, false); };
   function paintHover() { btns.forEach((b, i) => b.classList.toggle('hov', i === hov && i !== bandOf(cur))); drawInfo(hov >= 0 ? hov : bandOf(cur)); }
   function drawInfo(i) { const o = i + MINO, b = bands[i]; const t = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(now + o * 3600000));
     info.replaceChildren(el('span', {}, el('b', {}, 'UTC' + (o < 0 ? '−' : '+') + Math.abs(o)), ' · it is ', el('b', {}, t), ' there'), el('span', { class: 'hint' }, b.slice(0, 3).map(x => zlabel(x.id)).join(', ') || 'No major cities')); }
@@ -205,7 +206,8 @@ function zoneMap(selected, pick) {
   function choose(i, quiet) { const b = bands[i]; if (!b.length) { hov = i; paintHover(); return; } const keep = b.find(x => x.id === cur); cur = keep ? keep.id : b[0].id; btns.forEach((bt, j) => bt.classList.toggle('sel', j === i)); drawChips(); drawInfo(i); if (!keep) { if (quiet) { wrap.dispatchEvent(new CustomEvent('zone', { detail: cur })); } else pick(cur); } }
   wrap.addEventListener('zone', e => { clearTimeout(wrap._t); wrap._t = setTimeout(() => pick(e.detail), 450); });
   btns[bandOf(cur)]?.classList.add('sel'); drawChips(); drawInfo(bandOf(cur));
-  wrap.append(map, info, chips); return wrap;
+  const nav = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => step(-1) }, '◀ Earlier zone'), el('button', { type: 'button', class: 'sec', onclick: () => step(1) }, 'Later zone ▶'));
+  wrap.append(map, nav, info, chips); return wrap;
 }
 
 // ---------- calendar ----------
@@ -280,7 +282,7 @@ function viewHome() {
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
     const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast('Selected hours that suit everyone'); } }, '✨ Select what suits everyone (9a–5p)'), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
-    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'hint' }, 'Tap or drag to mark when YOU can meet. Different days can have different hours.'));
+    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'hint' }, 'Tap a time to mark it (tap again to unmark). Different days can have different hours.'));
   }
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
   function countUpd() { const n = st.avail.size; summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + new Set([...st.avail].map(k => k.split('|')[0])).size + ' day(s), in ' + zlabel(st.tz) + ' time.' : 'Tap the times you can meet in the grid.'; }
@@ -340,7 +342,7 @@ async function viewPoll(id, q) {
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, poll.duration + ' min · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
-      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap or drag over every time that works for you'), grid, el('p', { class: 'hint' }, 'Darker blue = more people said yes.')),
+      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: you can also drag across several times.')),
       votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '');
     bar.replaceChildren(poll.finalSlot ? '' : el('div', {}, name, saveBtn)); bar.style.display = poll.finalSlot ? 'none' : ''; updBar();
   }

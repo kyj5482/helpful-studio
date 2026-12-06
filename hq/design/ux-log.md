@@ -10,3 +10,6 @@ Founder: organizers think about the OTHER PEOPLE first, not about their own free
 Change: order is now 1 Who are you meeting (guest city chips, your zone auto-detected) → 2 name (optional) + length → 3 days (next 5 weekdays pre-selected; next week/clear) → 4 grid pre-filled with hours that suit everyone → Create. Name optional (auto "Meeting with Seoul, London").
 Budget test: meet/two-minute.playwright.js (simulated human timing: 2.5 s/tap, 0.35 s/char, reading pauses; budget 120 s). Result: fast 2 actions ~14 s, typical 8 actions ~43 s, slow 7 actions ~57 s. RULE: any change that makes a path exceed 120 s, or the fast path exceed 6 actions, must be redesigned. Run it against the LIVE url after each deploy.
 Next ideas: remember guest cities/length in localStorage for repeat organizers; one-tap "same as last time"; mobile hero collapsed (done).
+
+## 2026-12-06 (discoverability)
+Founder: dragging across time-zone bands works but users won't discover it → clicking must be the obvious path. Done: click a column picks instantly; ◀ Earlier / Later ▶ buttons; copy says "Tap a column"; voting hint says "Tap a time" with drag as a tip. Principle: every gesture feature needs a visible tap-only equivalent and a hint.

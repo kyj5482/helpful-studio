@@ -1,0 +1,15 @@
+# Founder feedback ledger (agents: READ this every fire; append new items; mark status)
+Sources to harvest each fire: (1) Slack #helpful-studio / founder DM (last 24 h), (2) GitHub issues of this repo (open, any label), (3) this file. Every item becomes a backlog row; ship or explain why not. Status: OPEN / DONE <date> / WONTFIX <reason>.
+Rule from founder (2026-12-06): "agents must collect comments like this themselves and keep improving the scheduler" — do not wait to be told twice.
+
+| # | Date | Feedback (paraphrased from founder) | Status |
+|---|---|---|---|
+| 1 | 2026-12-06 | Tax topics have low DAU and legal liability → pivot | DONE 12-06 (meeting scheduler, tax frozen) |
+| 2 | 2026-12-06 | UI unresponsive-feeling; buttons/clicks need feedback | DONE 12-06 (press states, toasts) |
+| 3 | 2026-12-06 | Time zone must be searchable and auto-detected from browser | DONE 12-06 |
+| 4 | 2026-12-06 | Don't pick zones by dots; time zones are x-axis bands; map should look stylish | DONE 12-06 (band map) |
+| 5 | 2026-12-06 | Default dropdowns look basic; keep upgrading design daily, test as a user after each deploy | DONE 12-06 (custom controls) + ONGOING (daily loop) |
+| 6 | 2026-12-06 | Availability differs per day; show which of my hours are also OK for guests (e.g. 9am LA = night in Seoul) | DONE 12-06 (guest zones + colored per-day grid) |
+| 7 | 2026-12-06 | Input order should follow thinking: who I meet first, days later; organizer must finish in under 2 minutes | DONE 12-06 (flow reorder, meet/two-minute.playwright.js) |
+| 8 | 2026-12-06 | Drag-to-select zones is good but undiscoverable; make plain clicking the obvious way | DONE 12-06 (tap a column, ◀ ▶ buttons, hints; drag kept as a bonus) |
+| 9 | 2026-12-06 | Make email voting as seamless as possible (ideal: vote inside the email without replying) | PARTIAL (one-click links open poll pre-selected; email clients block interactive HTML). Explore: per-guest personal links that record the vote on click without opening a form (GET endpoint with signed token) |
