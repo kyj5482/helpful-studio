@@ -13,3 +13,4 @@
 - Blog 12 (refund timing) merged to main; 12 posts. Next: 2027 season-start guide only when IRS announces date; RAP needs primary-source host ask; monthly IRS re-verify (Jan).
 - Blog 13 (2026 brackets/std deduction) added; 13 posts. Next: monthly IRS re-verify (Jan), RAP needs host ask, Short S11 for brackets.
 - Blog 14 (mileage rates) added; 14 posts. Next: monthly IRS re-verify (Jan), RAP host ask.
+- Pending: YouTube channel, post Shorts (founder), GoatCounter API token, RAP calculator needs primary-source tier table, text guides (Trump Accounts, 2027 refunds, 1099-K), monthly IRS re-verify. Blog: 10 posts; /feedback/ live.
