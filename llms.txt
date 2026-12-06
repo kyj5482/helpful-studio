@@ -22,6 +22,7 @@
 - [Form 1099-K for 2026: Do You Get One? The $20,000 / 200 Transactions Rule Explained](https://kyj5482.github.io/helpful-studio/blog/form-1099-k-threshold-payment-apps/): When PayPal, Venmo, eBay and other platforms must send a Form 1099-K, why you may get one anyway, and why the income is taxable either way.
 - [Trump Accounts: Who Qualifies, How to Claim, and How to Get the $1,000](https://kyj5482.github.io/helpful-studio/blog/trump-accounts-claim-1000-contribution/): Plain-English steps from IRS.gov: who is eligible for a Trump Account, why you must still claim it, and how to elect the one-time $1,000 contribution with Form 4547.
 - [When Will I Get My Tax Refund? IRS Timing, Delays and How to Check](https://kyj5482.github.io/helpful-studio/blog/when-will-i-get-my-tax-refund/): What IRS.gov says about refund timing: e-file vs. paper, when status shows up, why EITC and Child Tax Credit refunds can be held, and how to check your refund.
+- [2026 Tax Brackets and Standard Deduction (Returns Filed in 2027)](https://kyj5482.github.io/helpful-studio/blog/2026-tax-brackets-standard-deduction/): The IRS tax year 2026 standard deduction and income tax brackets for single and married-filing-jointly filers, with two worked examples and the other 2026 limits people ask about.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
