@@ -26,3 +26,4 @@
 - Blog post 09 (W-4 Step 4(b) helper) and /feedback/ page (GitHub Issues, no personal data) built. QA: table checked against hq/research/facts/w4-2026-step4b.md.
 - 2026-12-06 fire: pulled IRS 1099-K primary pages (fact pack hq/research/facts/1099k-2026.md); blog post 10 (1099-K threshold) + Short S08. Build OK (10 posts).
 - 2026-12-06 fire: IRS Trump Accounts pages -> fact pack; blog post 11 (claim + $1,000 election) + Short S09. QA: every claim traced to pack; unverified items (limits, taxes) explicitly excluded. 11 posts.
+- 2026-12-06 fire (08:55Z): IRS refunds page -> fact pack; blog post 12 (refund timing) + Short S10. QA: every claim traced to pack. 12 posts. Next: monthly re-verify (due ~Jan), text guide ideas, RAP needs primary-host ask.
