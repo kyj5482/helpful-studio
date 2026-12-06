@@ -1,0 +1,11 @@
+name = "overlap-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["17 9 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "overlap-db"
+database_id = "REPLACE_ME"

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlap — Find a Meeting Time Across Time Zones (Free, No Signup)</title>
+<meta name="description" content="Free group meeting poll with automatic time zone conversion. No signup for you or your guests. Paste one-click voting links into any email.">
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#dfe3ea;--bg:#f7f8fa;--accent:#1f6feb;--ok:#137333}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.1rem;margin:0 0 .5em}
+.lead{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,button{font:inherit}
+input[type=text],input[type=date],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 14px;cursor:pointer}
+button.sec{background:#fff;color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{position:relative;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px;min-width:88px;text-align:center}
+.chip.mine{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.chip small{display:block;color:var(--muted);font-size:.72rem}
+.day{font-weight:600;margin-top:10px}.hint,.muted{color:var(--muted);font-size:.88rem}
+.tag{display:inline-block;background:#e8f0fe;color:var(--accent);border-radius:12px;padding:2px 10px;margin:2px;font-size:.85rem}
+.best li{margin:6px 0}.final{border:2px solid var(--ok)}
+textarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+a{color:var(--accent)}.err{color:#b3261e}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Overlap","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free group meeting poll with automatic time zone conversion; no signup."}</script>
+</head>
+<body>
+<main>
+<h1>Overlap</h1>
+<p class="lead"><b>Short answer:</b> Pick a few possible times, share one link, and everyone marks what works in <i>their own</i> time zone. No signup, no email back-and-forth.</p>
+<div id="app"></div>
+<p class="muted" id="modeNote"></p>
+<p class="muted">Free, no ads, no accounts. Polls store only a title, times and the names people type, and are deleted 30 days after last activity. Part of <a href="../">Helpful Studio</a>.</p>
+</main>
+<script src="config.js"></script>
+<script src="tz.js"></script>
+<script>
+const $app = document.getElementById('app');
+const MY_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const ALL_TZ = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [MY_TZ]).slice();
+if (!ALL_TZ.includes(MY_TZ)) ALL_TZ.unshift(MY_TZ);
+if (!ALL_TZ.includes('UTC')) ALL_TZ.push('UTC');
+const BASE = location.origin + location.pathname;
+if (!window.MEET_API) document.getElementById('modeNote').textContent = 'Preview mode: polls are saved only in this browser until the server is connected.';
+
+// ---------- API (real or mock) ----------
+const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+const mock = {
+  load() { try { return JSON.parse(localStorage.getItem('meetMock') || '{}'); } catch { return {}; } },
+  save(d) { localStorage.setItem('meetMock', JSON.stringify(d)); },
+};
+async function api(method, path, body) {
+  if (window.MEET_API) {
+    const r = await fetch(window.MEET_API + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Request failed'); return j;
+  }
+  const db = mock.load(); const m = path.match(/^\/api\/polls(?:\/([a-z0-9]+))?(?:\/(votes|finalize))?$/);
+  if (method === 'POST' && !m[1]) { const id = rid(12), org = rid(16); db[id] = { poll: { id, title: body.title, slots: body.slots, duration: body.duration, finalSlot: null }, org, votes: {} }; mock.save(db); return { id, orgToken: org }; }
+  const p = db[m[1]]; if (!p) throw new Error('Poll not found');
+  if (method === 'GET') return { poll: p.poll, votes: Object.entries(p.votes).map(([name, slots]) => ({ name, slots })) };
+  if (m[2] === 'votes') { p.votes[body.name] = body.slots; mock.save(db); return { ok: true }; }
+  if (m[2] === 'finalize') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); p.poll.finalSlot = body.slot; mock.save(db); return { ok: true }; }
+}
+
+// ---------- helpers ----------
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e[k] = v; } for (const k of kids.flat()) e.append(k instanceof Node ? k : document.createTextNode(k)); return e; };
+const tzSelect = (val, on) => { const s = el('select', { onchange: () => on(s.value) }); for (const z of ALL_TZ) s.append(el('option', { value: z, selected: z === val }, z.replace(/_/g, ' '))); return s; };
+function route() { const h = location.hash.replace(/^#/, ''); const [path, q] = h.split('?'); return { path, q: new URLSearchParams(q || '') }; }
+window.addEventListener('hashchange', render);
+
+// ---------- create view ----------
+function viewHome() {
+  const st = { tz: MY_TZ, dates: [] };
+  const title = el('input', { type: 'text', placeholder: 'e.g. Project kickoff', maxLength: 120 });
+  const dur = el('select', {}, ...[[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hours']].map(([v, t]) => el('option', { value: v, selected: v === 60 }, t)));
+  const step = el('select', {}, el('option', { value: 60 }, 'every hour'), el('option', { value: 30 }, 'every 30 min'));
+  const from = el('select', {}), to = el('select', {});
+  for (let h = 0; h <= 24; h++) { const t = (h % 12 || 12) + (h < 12 || h === 24 ? ' AM' : ' PM'); from.append(el('option', { value: h * 60, selected: h === 9 }, t)); to.append(el('option', { value: h * 60, selected: h === 17 }, t)); }
+  const dateIn = el('input', { type: 'date', min: new Date().toISOString().slice(0, 10) });
+  const dateList = el('div'); const msg = el('p', { class: 'err' });
+  const renderDates = () => { dateList.replaceChildren(...st.dates.map(d => el('span', { class: 'tag', onclick: () => { st.dates = st.dates.filter(x => x !== d); renderDates(); }, title: 'Click to remove' }, d + ' ✕'))); };
+  const addDate = d => { if (d && !st.dates.includes(d)) { st.dates.push(d); st.dates.sort(); renderDates(); } };
+  const nextWeek = () => { const t = new Date(); for (let i = 1; st.dates.length < 5 && i < 15; i++) { const d = new Date(t.getTime() + i * 864e5); if (d.getDay() % 6) addDate(d.toISOString().slice(0, 10)); } };
+  const go = el('button', { onclick: async () => {
+    msg.textContent = '';
+    if (!title.value.trim()) return msg.textContent = 'Give the meeting a name.';
+    if (!st.dates.length) return msg.textContent = 'Add at least one date.';
+    const d = +dur.value, slots = TZ.generateSlots(st.dates, +from.value, +to.value, +step.value, d, st.tz);
+    if (!slots.length) return msg.textContent = 'No time slots fit that window.';
+    if (slots.length > 200) return msg.textContent = 'Too many slots (' + slots.length + '). Use fewer dates or every hour.';
+    go.disabled = true;
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim(), slots, duration: d }); localStorage.setItem('org_' + r.id, r.orgToken); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    catch (e) { msg.textContent = e.message; go.disabled = false; }
+  } }, 'Create poll');
+  return el('div', {},
+    el('div', { class: 'card' }, el('h2', {}, '1. What are you scheduling?'), el('label', {}, 'Meeting name'), title,
+      el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Your time zone'), tzSelect(st.tz, z => st.tz = z)))),
+    el('div', { class: 'card' }, el('h2', {}, '2. Which days and hours could work (in your time zone)?'),
+      el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Add a date'), dateIn, el('p', {}, el('button', { class: 'sec', onclick: () => { addDate(dateIn.value); dateIn.value = ''; } }, 'Add date'), ' ', el('button', { class: 'sec', onclick: nextWeek }, 'Next weekdays'))),
+        el('div', {}, el('label', {}, 'From'), from), el('div', {}, el('label', {}, 'Until'), to), el('div', {}, el('label', {}, 'Options'), step)),
+      dateList, el('p', { class: 'hint' }, 'Guests see every option converted to their own time zone.')),
+    el('div', { class: 'card' }, go, msg));
+}
+
+// ---------- poll view ----------
+async function viewPoll(id, q) {
+  let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { return el('div', { class: 'card err' }, 'Poll not found or expired. ' + e.message); }
+  const poll = data.poll; let votes = data.votes;
+  const org = q.get('o') || localStorage.getItem('org_' + id); const isOrg = !!org;
+  let tz = MY_TZ; const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
+  const asName = q.get('as') || localStorage.getItem('name_' + id) || '';
+  const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.forEach(s => mine.add(s)); pre.forEach(i => poll.slots[i] && mine.add(poll.slots[i]));
+  const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40 });
+  const root = el('div'); const msg = el('p', { class: 'hint' });
+  const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
+  function draw() {
+    const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
+    const days = {}; poll.slots.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
+    const chipsBox = el('div');
+    for (const [dk, arr] of Object.entries(days)) {
+      chipsBox.append(el('div', { class: 'day' }, TZ.fmtDay(arr[0], tz)));
+      chipsBox.append(el('div', { class: 'chips' }, arr.map(s => { const n = (c[s] || []).length, a = n / max;
+        const b = el('button', { class: 'chip' + (mine.has(s) ? ' mine' : ''), type: 'button', title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(31,111,235,' + (0.05 + 0.45 * a).toFixed(2) + ')', onclick: () => { mine.has(s) ? mine.delete(s) : mine.add(s); draw(); } }, TZ.fmtTime(s, tz), el('small', {}, n + ' yes'));
+        return b; })));
+    }
+    const ranked = Object.entries(c).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 5);
+    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, TZ.fmtFull(s, tz) + ' — ' + ns.length + '/' + votes.length + ' (' + ns.join(', ') + ') ', isOrg && !poll.finalSlot ? el('button', { class: 'sec', onclick: () => finalize(s) }, 'Pick this time') : '')));
+    const save = el('button', { onclick: async () => { const n = name.value.trim(); if (!n) return msg.textContent = 'Enter your name first.'; save.disabled = true;
+      try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); msg.textContent = 'Saved. Thanks, ' + n + '!'; } catch (e) { msg.textContent = e.message; } save.disabled = false; draw(); } }, 'Save my times');
+    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, TZ.fmtFull(poll.finalSlot, tz)), ' (' + poll.duration + ' min)'),
+      el('p', { class: 'hint' }, 'In other zones: ', ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'].map(z => TZ.fmtFull(poll.finalSlot, z)).join(' · ')),
+      el('button', { onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'), ' ',
+      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener' }, 'Add to Google Calendar')) : '';
+    root.replaceChildren(
+      el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, poll.duration + ' min · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
+        el('label', {}, 'Show times in'), tzSelect(tz, z => { tz = z; draw(); })),
+      fin,
+      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), el('label', {}, 'Your name'), name, chipsBox, save, msg),
+      votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '',
+      isOrg ? organizerPanel() : el('p', { class: 'hint' }, ''));
+  }
+  async function finalize(s) { try { await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s }); poll.finalSlot = s; draw(); } catch (e) { alert(e.message); } }
+  function organizerPanel() {
+    const link = BASE + '#/p/' + id;
+    const ranked = poll.slots.slice(0, 8);
+    const zones = [...new Set([MY_TZ, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'UTC'])];
+    const rows = ranked.map((s, i) => '<tr><td>' + zones.map(z => TZ.fmtFull(s, z)).join('<br>') + '</td><td><a href="' + link + '?slot=' + i + '">Works for me</a></td></tr>').join('');
+    const html = '<p>Can you pick the times that work for you? "' + poll.title.replace(/</g, '&lt;') + '"</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + link + '">See all options and add more</a> (shown in your own time zone).</p>';
+    const ta = el('textarea', { readOnly: true, value: html });
+    return el('div', { class: 'card' }, el('h2', {}, 'Share with guests'),
+      el('p', {}, 'Guest link: ', el('a', { href: link }, link)),
+      el('button', { onclick: () => navigator.clipboard.writeText(link) }, 'Copy link'), ' ',
+      el('button', { class: 'sec', onclick: async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([link], { type: 'text/plain' }) })]); } catch { ta.select(); document.execCommand('copy'); } } }, 'Copy email snippet'),
+      el('p', { class: 'hint' }, 'Paste the snippet into your email. Each "Works for me" link opens the poll with that time already selected, so guests only add their name and save. Email apps do not run interactive forms, so the poll itself lives at the link.'), ta,
+      el('p', { class: 'hint' }, 'Keep this organizer page bookmarked: it is the only place you can pick the final time.'));
+  }
+  draw(); return root;
+}
+
+async function render() {
+  const { path, q } = route(); const m = path.match(/^\/p\/([a-z0-9]+)$/);
+  $app.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
+  $app.replaceChildren(m ? await viewPoll(m[1], q) : viewHome());
+}
+render();
+</script>
+</body>
+</html>

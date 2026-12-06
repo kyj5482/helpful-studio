@@ -1,0 +1,66 @@
+// Overlap API: Cloudflare Worker + D1. Stores no emails or IPs. Polls expire 30 days after last activity.
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', ...CORS } });
+const err = (m, s = 400) => json({ error: m }, s);
+const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
+const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALPHA[b % 31]).join('');
+async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+const DAY = 86400000;
+
+export default {
+  async fetch(req, env) {
+    if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    const url = new URL(req.url); const m = url.pathname.match(/^\/api\/polls(?:\/([a-z0-9]{12}))?(?:\/(votes|finalize))?$/);
+    if (url.pathname === '/api/health') return json({ ok: true });
+    if (!m) return err('Not found', 404);
+    const [, id, sub] = m; const now = Date.now();
+    let body = {}; if (req.method !== 'GET') { try { body = await req.json(); } catch { return err('Bad JSON'); } }
+
+    if (req.method === 'POST' && !id) {
+      const title = String(body.title || '').trim().slice(0, 120), slots = body.slots, duration = +body.duration;
+      if (!title) return err('Title required');
+      if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(s => typeof s === 'string' && ISO.test(s))) return err('Invalid slots');
+      if (![30, 45, 60, 90, 120].includes(duration)) return err('Invalid duration');
+      const pid = rid(12), org = rid(16);
+      await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated) VALUES (?,?,?,?,?,NULL,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now).run();
+      return json({ id: pid, orgToken: org });
+    }
+    if (!id) return err('Not found', 404);
+    const row = await env.DB.prepare('SELECT * FROM polls WHERE id=?').bind(id).first();
+    if (!row || row.updated < now - 30 * DAY) return err('Poll not found or expired', 404);
+    const slots = JSON.parse(row.slots);
+
+    if (req.method === 'GET' && !sub) {
+      const v = await env.DB.prepare('SELECT name,slots FROM votes WHERE poll_id=? ORDER BY updated').bind(id).all();
+      return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot }, votes: v.results.map(r => ({ name: r.name, slots: JSON.parse(r.slots) })) });
+    }
+    if (req.method === 'PUT' && sub === 'votes') {
+      const name = String(body.name || '').trim().slice(0, 40);
+      if (!name) return err('Name required');
+      if (row.final_slot) return err('This poll is closed');
+      const set = new Set(slots); const mine = Array.isArray(body.slots) ? [...new Set(body.slots)].filter(s => set.has(s)) : null;
+      if (!mine) return err('Invalid slots');
+      const cnt = await env.DB.prepare('SELECT COUNT(*) c FROM votes WHERE poll_id=?').bind(id).first();
+      const exists = await env.DB.prepare('SELECT 1 x FROM votes WHERE poll_id=? AND name=?').bind(id, name).first();
+      if (!exists && cnt.c >= 60) return err('This poll has reached its 60-person limit');
+      await env.DB.batch([
+        env.DB.prepare('INSERT INTO votes (poll_id,name,slots,updated) VALUES (?,?,?,?) ON CONFLICT(poll_id,name) DO UPDATE SET slots=excluded.slots, updated=excluded.updated').bind(id, name, JSON.stringify(mine), now),
+        env.DB.prepare('UPDATE polls SET updated=? WHERE id=?').bind(now, id)]);
+      return json({ ok: true });
+    }
+    if (req.method === 'POST' && sub === 'finalize') {
+      if (!body.orgToken || await sha(String(body.orgToken)) !== row.org_hash) return err('Not the organizer', 403);
+      if (!slots.includes(body.slot)) return err('Invalid slot');
+      await env.DB.prepare('UPDATE polls SET final_slot=?, updated=? WHERE id=?').bind(body.slot, now, id).run();
+      return json({ ok: true });
+    }
+    return err('Not found', 404);
+  },
+  async scheduled(_e, env) {
+    const cutoff = Date.now() - 30 * DAY;
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM votes WHERE poll_id IN (SELECT id FROM polls WHERE updated < ?)').bind(cutoff),
+      env.DB.prepare('DELETE FROM polls WHERE updated < ?').bind(cutoff)]);
+  },
+};

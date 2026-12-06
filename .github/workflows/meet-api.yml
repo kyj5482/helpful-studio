@@ -1,0 +1,52 @@
+name: Deploy meet API (Cloudflare)
+on:
+  push:
+    branches: [main]
+    paths: ['meet-api/**', '.github/workflows/meet-api.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Find Cloudflare account id from the token (no account-id secret needed)
+        run: |
+          set -e
+          curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts -o acc.json
+          ID=$(python3 -c "import json;r=json.load(open('acc.json'))['result'];assert len(r)==1,'expected exactly one account';print(r[0]['id'])")
+          echo "::add-mask::$ID"; echo "CLOUDFLARE_ACCOUNT_ID=$ID" >> "$GITHUB_ENV"
+      - name: Ensure D1 database
+        working-directory: meet-api
+        run: |
+          npx --yes wrangler@4 d1 list --json > dbs.json
+          DBID=$(python3 -c "import json;d=[x for x in json.load(open('dbs.json')) if x['name']=='overlap-db'];print(d[0]['uuid'] if d else '')")
+          if [ -z "$DBID" ]; then npx --yes wrangler@4 d1 create overlap-db; npx --yes wrangler@4 d1 list --json > dbs.json; DBID=$(python3 -c "import json;d=[x for x in json.load(open('dbs.json')) if x['name']=='overlap-db'];print(d[0]['uuid'])"); fi
+          sed -i "s/REPLACE_ME/$DBID/" wrangler.toml
+          npx --yes wrangler@4 d1 execute overlap-db --remote --file=schema.sql
+      - name: Ensure workers.dev subdomain
+        run: |
+          S=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")
+          python3 -c "import json,sys;d=json.loads(sys.argv[1]);print('subdomain:',(d.get('result') or {}).get('subdomain'))" "$S"
+          if ! python3 -c "import json,sys;d=json.loads(sys.argv[1]);sys.exit(0 if (d.get('result') or {}).get('subdomain') else 1)" "$S"; then
+            for n in helpfulstudio helpful-studio-app overlap-hs; do
+              R=$(curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "{\"subdomain\":\"$n\"}" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")
+              echo "$R" | grep -q '"success":true' && echo "created $n" && break
+            done
+          fi
+      - name: Deploy worker
+        working-directory: meet-api
+        run: npx --yes wrangler@4 deploy
+      - name: Health check and print API URL
+        run: |
+          SUB=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | python3 -c "import json,sys;print(json.load(sys.stdin)['result']['subdomain'])")
+          URL="https://overlap-api.$SUB.workers.dev"; echo "API_URL=$URL"
+          for i in 1 2 3 4 5 6; do curl -sf "$URL/api/health" && break || sleep 5; done
+          curl -sf "$URL/api/health"
