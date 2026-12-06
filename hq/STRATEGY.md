@@ -23,3 +23,9 @@ file in Jan–Apr 2027. Tool #1: **"Do the new deductions apply to me?" calculat
 ## Distribution (legit only)
 GitHub Pages → custom domain (month 2) · Google/Bing Search Console · sitemap + FAQ schema · one tool per URL ·
 plain-English explainers that cite IRS pages · submit to free directories (Product Hunt, AlternativeTo) by hand by founder only if wanted.
+
+
+## v2 additions (2026-12-06)
+- Organization: see hq/teams/ORG.md (Planning, Research, Build, QA, Marketing, Customer Care, Trust).
+- Ranked backlog now lives in hq/research/2026-12-06-opportunities.md. Next build: W-4 withholding helper for the new deductions; research RAP calculator; text-only guides for Trump Accounts and refund expectations.
+- Rule: no eligibility "determinator" for means-tested benefits (SNAP/Medicaid) — accuracy risk too high; explainers only.

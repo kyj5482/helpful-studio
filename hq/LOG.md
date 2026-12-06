@@ -21,3 +21,4 @@
 - Tool #4 built: /car-loan/ (eligibility checklist + calculator; blog example $3,000 reproduced).
 - Blog posts 06 (phase-out tables, computed from form formulas) and 07 (gig workers & tips) written; Shorts DESCRIPTIONS.md (titles, pinned comments, AI disclosure) added. 7 posts live after deploy.
 - Blog post 08 (common mistakes) + Short S07.
+- Org v2 + opportunity research (7 candidates ranked); Customer Care policy and corrections log created.

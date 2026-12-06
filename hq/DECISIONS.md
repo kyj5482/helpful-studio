@@ -6,3 +6,5 @@
 - 2026-12-06 · Do not publish to founder's personal site (kyj5482.github.io / test repo) — different brand and audience; ask for a dedicated repo instead.
 - 2026-12-06 · Search Console via HTML-file verification (keeps site static; file must stay in repo and in the Pages workflow copy list).
 - 2026-12-06 · Bing: site added by founder (sitemap imported from Search Console); IndexNow key file + workflow ping added so Bing/Copilot learn about new pages at each deploy.
+- 2026-12-06 · Org v2: added Planning, Research, QA, Customer Care teams (hq/teams/ORG.md). Reason: founder request to scale; separates fact-finding from building to protect accuracy.
+- 2026-12-06 · Not building SNAP/Medicaid eligibility checkers: state variation + conflicting sources → harm risk if wrong.
