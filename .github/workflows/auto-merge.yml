@@ -34,6 +34,20 @@ jobs:
           git config user.name "helpful-studio-bot"
           git config user.email "bot@users.noreply.github.com"
           git checkout main
+          git config merge.ours.driver true
+          mkdir -p .git/info
+          cat >> .git/info/attributes <<'ATTR'
+          hq/LOG.md merge=union
+          hq/STATE.md merge=union
+          hq/dash/*.csv merge=union
+          hq/RUNLOCK merge=ours
+          blog/index.html merge=ours
+          llms.txt merge=ours
+          llms-full.txt merge=ours
+          sitemap.xml merge=ours
+          robots.txt merge=ours
+          ATTR
+          sed -i 's/^ *//' .git/info/attributes
           git merge --no-ff "origin/${{ steps.b.outputs.name }}" -m "Merge ${{ steps.b.outputs.name }}"
           pip install markdown
           python3 build.py
