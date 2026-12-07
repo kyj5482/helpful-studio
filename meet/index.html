@@ -352,7 +352,7 @@ async function viewPoll(id, q) {
   let paint = null;
   function setSlot(b, on) { const s = b.dataset.s; if (!s) return; on ? mine.add(s) : mine.delete(s); b.classList.toggle('mine', on); b.setAttribute('aria-pressed', on); updBar(); }
   const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !confirm('You have not selected any times. Save anyway?')) return; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
-    try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+    try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
   function updBar() { saveBtn.textContent = mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   function draw() {
     const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
@@ -367,7 +367,7 @@ async function viewPoll(id, q) {
     const ranked = Object.entries(c).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 5);
     const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, TZ.fmtFull(s, tz)), ' — ' + ns.length + '/' + votes.length + ' (' + ns.join(', ') + ') ', isOrg && !poll.finalSlot ? el('button', { type: 'button', class: 'sec', onclick: () => finalize(s) }, 'Pick this time') : '')));
     const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, TZ.fmtFull(poll.finalSlot, tz)), ' (' + poll.duration + ' min)'),
-      el('p', {}, 'Can make it: ', el('b', {}, (votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name).join(', ')) || 'nobody voted for this exact time')),
+      el('p', {}, 'Can make it: ', el('b', {}, (votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name + (() => { try { return v.tz ? ' (' + TZ.fmtFull(poll.finalSlot, v.tz) + ')' : ''; } catch { return ''; } })()).join(', ')) || 'nobody voted for this exact time')),
       el('button', { type: 'button', class: 'sec', onclick: async () => { const t = poll.title + ' — ' + ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'].map(z => TZ.fmtFull(poll.finalSlot, z)).join('\n'); try { await navigator.clipboard.writeText(t); toast('Copied — paste it in chat or email'); } catch (e) { toast('Copy not allowed here'); } } }, 'Copy times for chat'), ' ',
       el('p', { class: 'hint' }, 'In other zones: ' + ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'].map(z => TZ.fmtFull(poll.finalSlot, z)).join(' · ')),
       el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'), ' ',

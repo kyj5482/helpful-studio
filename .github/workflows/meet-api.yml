@@ -31,6 +31,7 @@ jobs:
           if [ -z "$DBID" ]; then npx --yes wrangler@4 d1 create overlap-db; npx --yes wrangler@4 d1 list --json > dbs.json; DBID=$(python3 -c "import json;d=[x for x in json.load(open('dbs.json')) if x['name']=='overlap-db'];print(d[0]['uuid'])"); fi
           sed -i "s/REPLACE_ME/$DBID/" wrangler.toml
           npx --yes wrangler@4 d1 execute overlap-db --remote --file=schema.sql
+          npx --yes wrangler@4 d1 execute overlap-db --remote --command="ALTER TABLE votes ADD COLUMN tz TEXT" || echo 'tz column already exists'
       - name: Ensure workers.dev subdomain
         run: |
           S=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")
