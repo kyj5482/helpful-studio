@@ -55,3 +55,6 @@ Shipped: API stores each guest's real time zone (votes.tz column, validated; wor
 
 ## 2026-12-07 (scheduled fire ~8:00 PM PST)
 No new Slack/GitHub feedback (Slack #helpful-studio read; only issue #3 is an old blog note). LIVE two-minute PASS (14/43/57 s), tz test PASS. No code change this fire. Next: touch check of resize grips, invite preview card.
+
+## 2026-12-06 (scheduled fire ~9:00 PM PST)
+No new Slack/GitHub feedback. LIVE tz + two-minute PASS (14/43/57 s). Reference idea: Linear/Cal.com enlarge invisible hit areas on touch. Shipped: on coarse pointers resize grips get a ~40px invisible hit area (grips were 6px tall). Local resize + two-minute PASS. Next: invite preview card (needs per-poll OG; static host limits it), live retest after deploy.
