@@ -14,6 +14,8 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU
 Feedback ledger hq/feedback/FOUNDER.md (+ Slack #helpful-studio, GitHub issues, own first-user critique). Design log hq/design/ux-log.md (append 3 lines per fire). Daily: reference look → 1-3 improvements → live test with screenshots (read them) → log.
 Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; Pages deploy may need reruns. Keep googlee1b207e61060d648.html + IndexNow key file. Lock via hq/RUNLOCK.
 
+## Company OS: hq/COMPANY.md (department rotation by UTC hour mod 4: 0 product, 1 SEO/GEO content, 2 QA/trust, 3 distribution+KPI+weekly review). KPIs: hq/dash/meet-kpis.csv (daily workflow kpi.yml).
+
 ## Open items (top)
 1 invite preview card; 2 touch check of resize grips on real phone; 3 signed per-guest one-click vote links (email); 4 dark mode; 5 loading skeletons; 6 PWA; 7 GEO landing pages ("best meeting time between X and Y"); 8 rate limiting + privacy page; 9 Shorts scripts for Overlap; 10 GoatCounter events.
 Asks open for founder: post first YouTube Short; GoatCounter read-only API token (never in chat).

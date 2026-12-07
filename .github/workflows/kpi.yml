@@ -1,0 +1,45 @@
+name: Overlap KPIs
+# Daily product metrics from D1 (no personal data: counts only). Appends to hq/dash/meet-kpis.csv.
+on:
+  schedule:
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kpi:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Query D1 and append KPI row
+        run: |
+          set -e
+          curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts -o acc.json
+          export CLOUDFLARE_ACCOUNT_ID=$(python3 -c "import json;print(json.load(open('acc.json'))['result'][0]['id'])")
+          cd meet-api
+          npx --yes wrangler@4 d1 list --json > dbs.json
+          DBID=$(python3 -c "import json;print([x for x in json.load(open('dbs.json')) if x['name']=='overlap-db'][0]['uuid'])")
+          sed -i "s/REPLACE_ME/$DBID/" wrangler.toml
+          Q="SELECT (SELECT COUNT(*) FROM polls) AS polls_total, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-86400)*1000) AS polls_24h, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-604800)*1000) AS polls_7d, (SELECT COUNT(*) FROM votes WHERE updated > (strftime('%s','now')-86400)*1000) AS votes_24h, (SELECT COUNT(*) FROM votes WHERE updated > (strftime('%s','now')-604800)*1000) AS votes_7d, (SELECT COUNT(*) FROM polls WHERE final_slot IS NOT NULL) AS finalized_total"
+          npx --yes wrangler@4 d1 execute overlap-db --remote --json --command "$Q" > ../q.json
+          cd ..
+          python3 - <<'PY'
+          import json,datetime,os
+          r=json.load(open('q.json'))[0]['results'][0]
+          os.makedirs('hq/dash',exist_ok=True)
+          p='hq/dash/meet-kpis.csv'
+          new=not os.path.exists(p)
+          with open(p,'a') as f:
+              if new: f.write('date_utc,polls_total,polls_24h,polls_7d,votes_24h,votes_7d,finalized_total\n')
+              f.write(f"{datetime.datetime.utcnow().date()},{r['polls_total']},{r['polls_24h']},{r['polls_7d']},{r['votes_24h']},{r['votes_7d']},{r['finalized_total']}\n")
+          print(r)
+          PY
+      - name: Commit KPI row
+        run: |
+          git config user.name "helpful-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add hq/dash/meet-kpis.csv
+          git diff --cached --quiet || (git commit -m "KPI: daily Overlap metrics" && git pull --rebase -q origin main && git push origin main)
