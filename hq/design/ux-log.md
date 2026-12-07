@@ -17,3 +17,4 @@ No new Slack/GitHub feedback. Live /meet/ 200, tz + two-minute PASS. Shipped: "B
 
 ## 2026-12-07 (scheduled fire ~7 AM PST)
 No new feedback (Slack: only founder's "매시간 동작하고있어" note; issue #3 old). Live tz + two-minute PASS. Fixed privacy text to disclose stored guest time zone. Idea: Cal.com-style plain-language privacy. Next: invite preview card, dark mode.
+- 2026-12-07 17:00 UTC product fire: OG/Twitter tags on /meet/ (invite preview basic). Live tz+two-minute PASS. Next: poll-specific preview, touch grips.
