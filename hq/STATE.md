@@ -23,3 +23,4 @@
 - 2026-12-07 ~12 PM PST fire (19:55 UTC, distribution): no new founder feedback; wrote Shorts S16 (Seoul-LA), S17 (3 zones), outreach drafts O01; KPIs polls 71 / votes_24h 6; weekly already done today; /meet/time/ 200.
 - 2026-12-07 ~1 PM PST product fire: no feedback; tests PASS; dark mode verified OK; no change.
 - 2026-12-07 ~2 PM PST fire (21:55 UTC, growth): expanded programmatic pages 34 → 98 pairs (12 new cities: Toronto, Vancouver, Mexico City, Paris, Amsterdam, Istanbul, Lagos, Johannesburg, Hong Kong, Bangkok, Auckland, Denver); sitemap + llms.txt/llms-full.txt regenerated. No new feedback. Next: evergreen guides, live-verify.
+- 2026-12-07 ~4 PM PST fire (22:55 UTC, QA): no new feedback; live tz+two-minute PASS; API ok; added /meet/privacy/ page + footer link + sitemap. Next: verify live, guides.
