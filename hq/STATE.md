@@ -19,3 +19,4 @@
 - 2026-12-07 ~7 AM PST fire: privacy text now discloses stored guest tz; tests PASS.
 - 2026-12-07 ~8 AM PST fire (15:56 UTC, distribution+weekly): no new feedback; wrote hq/dash/weekly.md + launch draft L01; live /meet/ 200.
 - 2026-12-07 ~10 AM PST fire (17:55 UTC, growth): 34 programmatic pages /meet/time/<a>-and-<b>/ (DST-aware tables, FAQ JSON-LD, deep link #/?tz=&g= prefill in tool) via build_meet_time.py (called by build.py); sitemap+llms.txt updated. Next: live-verify after deploy, guides, expand pairs to ~100.
+- 2026-12-07 ~11 AM PST fire (18:55 UTC, QA): Pages deploy had failed -> reran, /meet/time/* now 200; tz+two-minute PASS live; API ok; canonical on /meet/. Next: privacy page, expand pairs.
