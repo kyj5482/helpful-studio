@@ -44,3 +44,7 @@ No new Slack/GitHub feedback (last founder item #10 DONE). Best-overlap summary 
 ## 2026-12-07 (scheduled fire ~5:00 PM PST)
 No new Slack/GitHub feedback. Reference idea: Google/Outlook calendar events have edge grips for resizing.
 Shipped: resize grips on top/bottom of each selected block in the organizer grid (drag to extend/shrink; tap cells remains the tap-only path; hint updated). Found+fixed during test: stale range label ("9 AM–1 PM") stayed on a deselected cell after resizing. New test meet/resize.playwright.js PASS; tz + two-minute (14/43/57 s) PASS. Next: live retest after deploy, touch-device check of grips, final-time card showing guests' zones.
+
+## 2026-12-07 (scheduled fire ~6:00 PM PST)
+No new Slack/GitHub feedback (GitHub issue #3 is a blog note, no action). Reference idea: Cal.com booking-confirmed screen lists who is attending and offers copy-to-clipboard.
+Shipped: final-time card now shows "Can make it: <names>" and a "Copy times for chat" button (multi-zone text). Mock-mode journey (organizer → vote → pick final) PASS at 390px; tz test PASS. Not yet done: storing guests' real zones (needs API field) so the card can list their own zones; live retest after deploy.
