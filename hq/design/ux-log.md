@@ -73,3 +73,6 @@ No new Slack/GitHub feedback (Slack #helpful-studio: only agent posts; issue #3 
 
 ## 2026-12-07 (scheduled fire ~3:00 AM PST)
 No new Slack/GitHub feedback (only agent posts in #helpful-studio; issue #3 old blog note). LIVE /meet/ 200; tz + two-minute PASS (14/43/57 s). No code change this fire. Next: invite preview card, touch check of grips.
+
+## 2026-12-07 (scheduled fire ~5:00 AM PST)
+No new Slack/GitHub feedback. Live /meet/ 200, tz + two-minute PASS. Shipped: "Best times so far" now says "✅ everyone" or lists who can't make each time (best-overlap summary). Local ux + two-minute PASS. Idea source: Doodle-style "who's missing" results. Next: invite preview card, touch check of grips.
