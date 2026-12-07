@@ -74,6 +74,8 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px}
 a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .foot{margin-top:28px}
+.swipehint{display:none;font-size:13px;color:var(--muted,#667);margin:6px 0 0}
+@media (max-width:640px){.swipehint{display:block}.agridwrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
 .agridwrap{overflow:auto;max-height:560px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .agrid{display:grid;gap:4px;padding:6px;min-width:max-content;width:100%}
 .ah{position:sticky;top:0;background:#fff;z-index:2;font-weight:700;font-size:.8rem;text-align:center;padding:6px 0;color:#2b3852}
@@ -314,7 +316,7 @@ function viewHome() {
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
     const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast('Selected hours that suit everyone'); } }, '✨ Select what suits everyone (9a–5p)'), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
-    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'hint' }, 'Tap a time, or press and drag down a day to select a whole range like in Teams (tap again to unmark); drag the grip on a block edge to resize it. Different days can have different hours.'));
+    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'swipehint' }, '↔ Swipe sideways to see more days.'), el('p', { class: 'hint' }, 'Tap a time, or press and drag down a day to select a whole range like in Teams (tap again to unmark); drag the grip on a block edge to resize it. Different days can have different hours.'));
     decorate();
   }
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
