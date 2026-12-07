@@ -99,6 +99,7 @@ label{color:var(--muted)}
 .ac.f2,.tag.g2{background:#12382a;color:#6fe0a4}.ac.f1,.tag.g1{background:#3d3412;color:#f3d172}
 button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}
 }
+@media(pointer:fine){.ac .rh{opacity:0}.ac:hover .rh{opacity:1}}.rh{position:absolute;left:50%;width:26px;height:6px;margin-left:-13px;border-radius:3px;background:currentColor;opacity:.7;cursor:ns-resize;touch-action:none;z-index:2}.rh.top{top:2px}.rh.bot{bottom:2px}.ac{position:relative}
 @keyframes shim{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}.sk{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;animation:shim 1.2s ease-in-out infinite}.sk.w60{width:60%;height:22px}.sk.w90{width:90%}.sk.w40{width:40%}.sk.blk{height:120px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -294,14 +295,26 @@ function viewHome() {
         const f = fitFor(ms), on = st.avail.has(key(d, t));
         const sub = gz.map(g => zlabel(g).slice(0, 3).toUpperCase() + ' ' + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p')).join(' · ');
         grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub ? el('span', {}, sub) : el('span', {}, fmtH(t)))); } }
-    const decorate = () => { for (const d of days) { let run = []; const flush = () => { run.forEach((b, i) => { b.classList.toggle('rt', i < run.length - 1 && i === 0); b.classList.toggle('rm', i > 0 && i < run.length - 1); b.classList.toggle('rb', i > 0 && run.length > 1); b.querySelectorAll('.rl').forEach(x => x.remove()); if (i === 0 && run.length > 1) b.append(el('span', { class: 'rl' }, fmtH(+b.dataset.k.split('|')[1]) + '–' + fmtH(+run[run.length - 1].dataset.k.split('|')[1] + st.step))); }); run = []; };
+    // Resize handles: drag the grip on a block's top/bottom edge to shorten or extend it (tapping cells still works).
+    const handle = (b, edge, d) => { const h = el('span', { class: 'rh ' + edge, title: 'Drag to resize', 'aria-hidden': 'true' });
+      h.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const t0 = +b.dataset.k.split('|')[1];
+        const first = rows.indexOf(firstOfRun(d, t0)), last = rows.indexOf(lastOfRun(d, t0)), ai = edge === 'bot' ? first : last;
+        const mv = ev => { const c = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.('.ac[data-k]'); if (!c || c.dataset.k.split('|')[0] !== d) return;
+          const ti = rows.indexOf(+c.dataset.k.split('|')[1]), lo = Math.min(ai, ti), hi = Math.max(ai, ti);
+          for (let i = Math.min(first, lo); i <= Math.max(last, hi); i++) { const k = key(d, rows[i]); (i >= lo && i <= hi) ? st.avail.add(k) : st.avail.delete(k); }
+          st.touched = true; grid.querySelectorAll('.ac[data-k]').forEach(x => { const o = st.avail.has(x.dataset.k); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); decorate(); countUpd(); };
+        const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); }; window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); });
+      return h; };
+    const firstOfRun = (d, t) => { let i = rows.indexOf(t); while (i > 0 && st.avail.has(key(d, rows[i - 1]))) i--; return rows[i]; };
+    const lastOfRun = (d, t) => { let i = rows.indexOf(t); while (i < rows.length - 1 && st.avail.has(key(d, rows[i + 1]))) i++; return rows[i]; };
+    const decorate = () => { grid.querySelectorAll('.rl,.rh').forEach(x => x.remove()); for (const d of days) { let run = []; const flush = () => { run.forEach((b, i) => { b.classList.toggle('rt', i < run.length - 1 && i === 0); b.classList.toggle('rm', i > 0 && i < run.length - 1); b.classList.toggle('rb', i > 0 && run.length > 1); b.querySelectorAll('.rl,.rh').forEach(x => x.remove()); if (i === 0) b.append(handle(b, 'top', d)); if (i === run.length - 1) b.append(handle(b, 'bot', d)); if (i === 0 && run.length > 1) b.append(el('span', { class: 'rl' }, fmtH(+b.dataset.k.split('|')[1]) + '–' + fmtH(+run[run.length - 1].dataset.k.split('|')[1] + st.step))); }); run = []; };
       for (const t of rows) { const b = grid.querySelector('[data-k="' + key(d, t) + '"]'); if (b && st.avail.has(key(d, t))) run.push(b); else flush(); } flush(); } };
     const setCell = (b, v) => { const k = b.dataset.k; if (!k) return; v ? st.avail.add(k) : st.avail.delete(k); st.touched = true; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); decorate(); countUpd(); };
     grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b) return; e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
     const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast('Selected hours that suit everyone'); } }, '✨ Select what suits everyone (9a–5p)'), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
-    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'hint' }, 'Tap a time, or press and drag down a day to select a whole range like in Teams (tap again to unmark). Different days can have different hours.'));
+    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'hint' }, 'Tap a time, or press and drag down a day to select a whole range like in Teams (tap again to unmark); drag the grip on a block edge to resize it. Different days can have different hours.'));
     decorate();
   }
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }

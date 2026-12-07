@@ -40,3 +40,7 @@ No new Slack/GitHub feedback. Reference idea: Cal.com-style quiet footer privacy
 
 ## 2026-12-06 (scheduled fire ~4:00 PM PST)
 No new Slack/GitHub feedback (last founder item #10 DONE). Best-overlap summary already live ("Best times so far"). Local + LIVE tz/two-minute tests PASS. No code change this fire; next: resize handles, final-time card showing guests' own zones.
+
+## 2026-12-07 (scheduled fire ~5:00 PM PST)
+No new Slack/GitHub feedback. Reference idea: Google/Outlook calendar events have edge grips for resizing.
+Shipped: resize grips on top/bottom of each selected block in the organizer grid (drag to extend/shrink; tap cells remains the tap-only path; hint updated). Found+fixed during test: stale range label ("9 AM–1 PM") stayed on a deselected cell after resizing. New test meet/resize.playwright.js PASS; tz + two-minute (14/43/57 s) PASS. Next: live retest after deploy, touch-device check of grips, final-time card showing guests' zones.
