@@ -18,4 +18,4 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; 
 
 ## Open items (top)
 1 invite preview card; 2 touch check of resize grips on real phone; 3 signed per-guest one-click vote links (email); 4 dark mode; 5 loading skeletons; 6 PWA; 7 GEO landing pages ("best meeting time between X and Y"); 8 rate limiting + privacy page; 9 Shorts scripts for Overlap; 10 GoatCounter events.
-Asks open for founder: post first YouTube Short; GoatCounter read-only API token (never in chat).
+Asks open for founder: post Shorts S14/S15; post launch draft L01 (hq/marketing/launch); GoatCounter read-only token (never in chat). /meet/time/ pages do not exist yet (404) - next growth fire builds them.
