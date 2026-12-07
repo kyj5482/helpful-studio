@@ -32,7 +32,7 @@ items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{h
 open("blog/index.html","w").write(page("Blog","Plain-English guides to the new federal tax deductions.",f"<h1>Blog</h1><ul>{items}</ul>","blog/"))
 import build_meet_time
 mt=build_meet_time.main()
-urls=["","llms.txt","meet/time/",*(f"meet/time/{x}/" for x in mt),"meet/","overtime/","car-loan/","w4-deductions/","feedback/","tipped-occupations/",*(f"blog/{s}/" for s,_,_ in posts),"blog/","deductions/"]
+urls=["","llms.txt","meet/time/",*(f"meet/time/{x}/" for x in mt),"meet/","meet/privacy/","overtime/","car-loan/","w4-deductions/","feedback/","tipped-occupations/",*(f"blog/{s}/" for s,_,_ in posts),"blog/","deductions/"]
 today=datetime.date.today().isoformat()
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>")
 # GEO: llms.txt (index for LLMs) + llms-full.txt (full text)
