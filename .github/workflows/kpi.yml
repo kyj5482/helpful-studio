@@ -41,5 +41,6 @@ jobs:
       - name: Commit KPI row
         run: |
           git config user.name "helpful-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -- meet-api/wrangler.toml
           git add hq/dash/meet-kpis.csv
           git diff --cached --quiet || (git commit -m "KPI: daily Overlap metrics" && git pull --rebase -q origin main && git push origin main)
