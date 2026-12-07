@@ -52,3 +52,6 @@ Shipped: final-time card now shows "Can make it: <names>" and a "Copy times for 
 ## 2026-12-07 (scheduled fire ~7:00 PM PST)
 No new Slack/GitHub feedback. Reference idea: Cal.com confirmation lists attendees with their own local time.
 Shipped: API stores each guest's real time zone (votes.tz column, validated; workflow adds the column with ALTER); final card now shows "Can make it: Name (their local time)". Local two-minute (14/43/57 s) + resize + tz tests PASS. Next: live retest after API+Pages deploy, touch check of grips.
+
+## 2026-12-07 (scheduled fire ~8:00 PM PST)
+No new Slack/GitHub feedback (Slack #helpful-studio read; only issue #3 is an old blog note). LIVE two-minute PASS (14/43/57 s), tz test PASS. No code change this fire. Next: touch check of resize grips, invite preview card.
