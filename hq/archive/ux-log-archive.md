@@ -1,0 +1,63 @@
+
+## 2026-12-06 (flow reorder, "2-minute rule")
+Founder: organizers think about the OTHER PEOPLE first, not about their own free days; whole creation should take under 2 minutes.
+Change: order is now 1 Who are you meeting (guest city chips, your zone auto-detected) → 2 name (optional) + length → 3 days (next 5 weekdays pre-selected; next week/clear) → 4 grid pre-filled with hours that suit everyone → Create. Name optional (auto "Meeting with Seoul, London").
+Budget test: meet/two-minute.playwright.js (simulated human timing: 2.5 s/tap, 0.35 s/char, reading pauses; budget 120 s). Result: fast 2 actions ~14 s, typical 8 actions ~43 s, slow 7 actions ~57 s. RULE: any change that makes a path exceed 120 s, or the fast path exceed 6 actions, must be redesigned. Run it against the LIVE url after each deploy.
+Next ideas: remember guest cities/length in localStorage for repeat organizers; one-tap "same as last time"; mobile hero collapsed (done).
+
+## 2026-12-06 (discoverability)
+Founder: dragging across time-zone bands works but users won't discover it → clicking must be the obvious path. Done: click a column picks instantly; ◀ Earlier / Later ▶ buttons; copy says "Tap a column"; voting hint says "Tap a time" with drag as a tip. Principle: every gesture feature needs a visible tap-only equivalent and a hint.
+
+## 2026-12-06 (Teams-style range blocks, scheduled fire)
+Reference idea: Teams/Outlook scheduling assistant shows one continuous block with a time-range label rather than a pile of cells. Founder asked (Slack 9:53 AM PST) for that feel on "When can YOU meet?".
+Shipped: contiguous selected hours per day merge into one block (flat joins) with label "10 AM–2 PM"; hint says drag down a day. Verified locally (Playwright drag at 1000px/390px, 2-minute test passes 14/43/57 s). Found: on 390px the drag stops at screen edge scroll (3 of 4 cells) — acceptable, tap still works. Next: edge resize handles, live retest after deploy, dark mode, best-overlap summary.
+
+## 2026-12-06 (dark mode, scheduled fire ~11:00 AM PST)
+Live retest before change: tz tests + two-minute test PASS on live (14/43/57 s). No new Slack/GitHub feedback.
+Reference idea: Linear/Vercel-style dark surfaces with elevated cards instead of inverted colors.
+Shipped: prefers-color-scheme dark theme for /meet/ (tokens + surface overrides; green/amber comfort colors retuned). Screenshots 1000/390 read: calendar, segmented control, time axis fixed after first pass. Next: dark-mode check of poll/vote page, resize handles, best-overlap summary.
+
+## 2026-12-06 (scheduled fire ~12:00 PM PST, dark-mode poll page)
+No new Slack/GitHub feedback (issue #3 is an old blog item). Live tz + two-minute tests PASS (14/43/57 s). Reference idea: Linear-style tinted (not white) status chips in dark UI.
+Found: poll page dark OK, but "auto-detected" badge and time-zone button hover stayed light-mode colors. Fixed with dark overrides. Next: resize handles, skeletons, remember guest cities.
+
+## 2026-12-06 (scheduled fire ~1:00 PM PST)
+No new Slack/GitHub feedback. Reference idea: Cal.com remembers last-used settings for repeat organizers.
+Shipped: "recent guest cities" — after creating a poll, those zones are pinned first in the quick-add chips next time (localStorage, max 8 chips). Local tz + two-minute tests PASS (14/43/57 s). Next: live retest after deploy, resize handles, best-overlap summary, privacy page/rate limit.
+
+## 2026-12-06 (scheduled fire ~2:00 PM PST)
+No new Slack/GitHub feedback. Live tz + two-minute tests PASS (14/43/57 s). Reference idea: Linear-style skeleton placeholders instead of "Loading…" text.
+Shipped: shimmering skeleton card on poll page load (respects reduced-motion). Next: resize handles, privacy page/rate limit, live retest of skeleton.
+
+## 2026-12-06 (scheduled fire ~3:00 PM PST)
+No new Slack/GitHub feedback. Reference idea: Cal.com-style quiet footer privacy note. Shipped: collapsible Privacy note in /meet/ footer; API best-effort rate limit (30 writes/min/IP, 429). Local tz + two-minute tests PASS (14/43/57 s). Next: live retest after deploy, resize handles.
+
+## 2026-12-06 (scheduled fire ~4:00 PM PST)
+No new Slack/GitHub feedback (last founder item #10 DONE). Best-overlap summary already live ("Best times so far"). Local + LIVE tz/two-minute tests PASS. No code change this fire; next: resize handles, final-time card showing guests' own zones.
+
+## 2026-12-07 (scheduled fire ~5:00 PM PST)
+No new Slack/GitHub feedback. Reference idea: Google/Outlook calendar events have edge grips for resizing.
+Shipped: resize grips on top/bottom of each selected block in the organizer grid (drag to extend/shrink; tap cells remains the tap-only path; hint updated). Found+fixed during test: stale range label ("9 AM–1 PM") stayed on a deselected cell after resizing. New test meet/resize.playwright.js PASS; tz + two-minute (14/43/57 s) PASS. Next: live retest after deploy, touch-device check of grips, final-time card showing guests' zones.
+
+## 2026-12-07 (scheduled fire ~6:00 PM PST)
+No new Slack/GitHub feedback (GitHub issue #3 is a blog note, no action). Reference idea: Cal.com booking-confirmed screen lists who is attending and offers copy-to-clipboard.
+Shipped: final-time card now shows "Can make it: <names>" and a "Copy times for chat" button (multi-zone text). Mock-mode journey (organizer → vote → pick final) PASS at 390px; tz test PASS. Not yet done: storing guests' real zones (needs API field) so the card can list their own zones; live retest after deploy.
+
+## 2026-12-07 (scheduled fire ~7:00 PM PST)
+No new Slack/GitHub feedback. Reference idea: Cal.com confirmation lists attendees with their own local time.
+Shipped: API stores each guest's real time zone (votes.tz column, validated; workflow adds the column with ALTER); final card now shows "Can make it: Name (their local time)". Local two-minute (14/43/57 s) + resize + tz tests PASS. Next: live retest after API+Pages deploy, touch check of grips.
+
+## 2026-12-07 (scheduled fire ~8:00 PM PST)
+No new Slack/GitHub feedback (Slack #helpful-studio read; only issue #3 is an old blog note). LIVE two-minute PASS (14/43/57 s), tz test PASS. No code change this fire. Next: touch check of resize grips, invite preview card.
+
+## 2026-12-06 (scheduled fire ~9:00 PM PST)
+No new Slack/GitHub feedback. LIVE tz + two-minute PASS (14/43/57 s). Reference idea: Linear/Cal.com enlarge invisible hit areas on touch. Shipped: on coarse pointers resize grips get a ~40px invisible hit area (grips were 6px tall). Local resize + two-minute PASS. Next: invite preview card (needs per-poll OG; static host limits it), live retest after deploy.
+
+## 2026-12-07 (scheduled fire ~9:55 PM PST)
+No new Slack/GitHub feedback (Slack #helpful-studio: only agent posts; issue #3 is an old blog note). LIVE two-minute PASS (14/43/57 s) + tz test PASS. No code change this fire. Note: two-minute test takes the URL as argv[2], not an env var. Next: invite preview card (static host limits per-poll OG), touch check of grips.
+
+## 2026-12-07 (scheduled fire ~11:55 PM PST)
+No new Slack/GitHub feedback. LIVE two-minute + tz PASS. Mobile screenshot (390px) read: availability grid is clipped on the right with no cue that it scrolls. Shipped: right-edge fade + "↔ Swipe sideways to see more days." hint on narrow screens. Local tz/resize/two-minute PASS. Next: invite preview card, touch check of grips.
+
+## 2026-12-07 (scheduled fire ~12:55 AM PST)
+No new Slack/GitHub feedback (Slack #helpful-studio: only agent posts; issue #3 is an old blog note). LIVE tz + two-minute PASS (14/43/57 s); /meet/ returns 200; swipe-hint fix is live. No code change this fire. Next: invite preview card, touch check of grips.

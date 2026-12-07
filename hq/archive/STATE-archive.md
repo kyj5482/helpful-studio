@@ -1,0 +1,22 @@
+- Browser: iMac attached via Remote Control; `ego-browser nodejs` CLI works there (only when a session is attached to the iMac; scheduled cloud runs cannot assume it).
+- Analytics: GoatCounter live (https://helpfulstudio.goatcounter.com, founder-owned account, verified recording; automated browsers are not counted). Next: read-only API token for dashboard DAU.
+- Tool 3 live at /tipped-occupations/ (IRS TTOC list, 71 rows).
+- Tool 2 live at /overtime/. Bing Webmaster: signed in with Google; add-site action was denied by the permission classifier, so the site is not added yet.
+- Blog: 4 posts (tips, overtime, senior, car loan).
+- Pending: YouTube channel, post Shorts (founder), GoatCounter API token, RAP calculator needs primary-source tier table, text guides (Trump Accounts, 2027 refunds, 1099-K), monthly IRS re-verify. Blog: 12 posts; /feedback/ live. Next: 2027 refund-expectations guide (needs IRS facts), monthly IRS re-verify, RAP (needs primary host ask).
+- Blog 12 (refund timing) merged to main; 12 posts. Next: 2027 season-start guide only when IRS announces date; RAP needs primary-source host ask; monthly IRS re-verify (Jan).
+- Blog 13 (2026 brackets/std deduction) added; 13 posts. Next: monthly IRS re-verify (Jan), RAP needs host ask, Short S11 for brackets.
+- Blog 14 (mileage rates) added; 14 posts. Next: monthly IRS re-verify (Jan), RAP host ask.
+- Pending: YouTube channel, post Shorts (founder), GoatCounter API token, RAP calculator needs primary-source tier table, text guides (Trump Accounts, 2027 refunds, 1099-K), monthly IRS re-verify. Blog: 10 posts; /feedback/ live.
+- Blog 15 (2026 401k/IRA limits) added. Needs merge of branch PR to deploy.
+- 2026-12-06 PIVOT to meeting scheduler (hq/products/MEETING.md). Tax site frozen. Next: M0 research, M1 frontend w/ mock mode + timezone tests.
+- 2026-12-06 Overlap /meet/ LIVE with real API (M1+M2 done). Next: M0 research, M3 posts + Shorts, M4 personalized links, rate limit, privacy note.
+- 2026-12-06 9:00 AM PST fire: M0 research + M3 (3 meet blog posts, Shorts S14/S15) done; merge of branch deploys. Next: M4 personalized links, rate limit, verify competitor facts. Founder asks open: post Shorts (S14/S15 first), merge/auto-merge.
+- 2026-12-06 Overlap UX redesign shipped (tz search+map, calendar, drag voting). Next: collect founder feedback via Slack #helpful-studio; M4 personalized links done in organizer panel; add rate limiting + privacy page; marketing.
+- 2026-12-06 Overlap design v2 + per-day availability grid shipped. Process rule: after every deploy run the user-journey Playwright test + screenshots (desktop+mobile), review, log findings in hq/design/ux-log.md, fix next fire.
+- 2026-12-06 10:xx AM PST fire: Teams-style merged range blocks in organizer grid (founder #10). Next: live retest, resize handles, dark mode, privacy page/rate limit.
+- 2026-12-06 11:xx AM PST fire: dark mode for /meet/ shipped. Next: verify poll page in dark, resize handles, best-overlap summary, privacy page/rate limit.
+- 2026-12-06 1:00 PM PST fire: remembered guest cities shipped. Next: live retest, resize handles, best-overlap summary, rate limit/privacy page.
+- 2026-12-06 2:00 PM PST fire: poll-page loading skeleton shipped. Next: resize handles, rate limit/privacy page.
+- 2026-12-06 3:00 PM PST fire: privacy note + API rate limit shipped. Next: resize handles, live retest.
+- 2026-12-07 5:00 PM PST fire: block resize grips shipped (meet/resize.playwright.js). Next: live retest, final-time card with guest zones.
