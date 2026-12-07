@@ -28,3 +28,4 @@
 - 2026-12-07 5:00 PM PST fire: block resize grips shipped (meet/resize.playwright.js). Next: live retest, final-time card with guest zones.
 - 2026-12-07 6:00 PM PST fire: final card shows attendees + copy-for-chat. Next: live retest, store guest zones in votes (API), touch check of resize grips.
 - 2026-12-07 ~7 PM PST: guest tz stored by API (live-verified), final card shows attendees' local times. Live two-minute PASS.
+- 2026-12-07 ~8 PM PST fire: no feedback; live tests PASS; no change. Next: touch grips, invite preview card.
