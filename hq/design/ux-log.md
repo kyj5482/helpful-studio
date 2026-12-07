@@ -61,3 +61,6 @@ No new Slack/GitHub feedback. LIVE tz + two-minute PASS (14/43/57 s). Reference 
 
 ## 2026-12-07 (scheduled fire ~9:55 PM PST)
 No new Slack/GitHub feedback (Slack #helpful-studio: only agent posts; issue #3 is an old blog note). LIVE two-minute PASS (14/43/57 s) + tz test PASS. No code change this fire. Note: two-minute test takes the URL as argv[2], not an env var. Next: invite preview card (static host limits per-poll OG), touch check of grips.
+
+## 2026-12-07 (scheduled fire ~11:55 PM PST)
+No new Slack/GitHub feedback. LIVE two-minute + tz PASS. Mobile screenshot (390px) read: availability grid is clipped on the right with no cue that it scrolls. Shipped: right-edge fade + "↔ Swipe sideways to see more days." hint on narrow screens. Local tz/resize/two-minute PASS. Next: invite preview card, touch check of grips.
