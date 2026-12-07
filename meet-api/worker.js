@@ -35,8 +35,8 @@ export default {
     const slots = JSON.parse(row.slots);
 
     if (req.method === 'GET' && !sub) {
-      const v = await env.DB.prepare('SELECT name,slots FROM votes WHERE poll_id=? ORDER BY updated').bind(id).all();
-      return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot }, votes: v.results.map(r => ({ name: r.name, slots: JSON.parse(r.slots) })) });
+      const v = await env.DB.prepare('SELECT name,slots,tz FROM votes WHERE poll_id=? ORDER BY updated').bind(id).all();
+      return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot }, votes: v.results.map(r => ({ name: r.name, tz: r.tz || null, slots: JSON.parse(r.slots) })) });
     }
     if (req.method === 'PUT' && sub === 'votes') {
       const name = String(body.name || '').trim().slice(0, 40);
@@ -44,11 +44,12 @@ export default {
       if (row.final_slot) return err('This poll is closed');
       const set = new Set(slots); const mine = Array.isArray(body.slots) ? [...new Set(body.slots)].filter(s => set.has(s)) : null;
       if (!mine) return err('Invalid slots');
+      const vtz = /^[A-Za-z0-9_\/+-]{1,40}$/.test(String(body.tz || '')) ? String(body.tz) : null;
       const cnt = await env.DB.prepare('SELECT COUNT(*) c FROM votes WHERE poll_id=?').bind(id).first();
       const exists = await env.DB.prepare('SELECT 1 x FROM votes WHERE poll_id=? AND name=?').bind(id, name).first();
       if (!exists && cnt.c >= 60) return err('This poll has reached its 60-person limit');
       await env.DB.batch([
-        env.DB.prepare('INSERT INTO votes (poll_id,name,slots,updated) VALUES (?,?,?,?) ON CONFLICT(poll_id,name) DO UPDATE SET slots=excluded.slots, updated=excluded.updated').bind(id, name, JSON.stringify(mine), now),
+        env.DB.prepare('INSERT INTO votes (poll_id,name,slots,updated,tz) VALUES (?,?,?,?,?) ON CONFLICT(poll_id,name) DO UPDATE SET slots=excluded.slots, updated=excluded.updated, tz=excluded.tz').bind(id, name, JSON.stringify(mine), now, vtz),
         env.DB.prepare('UPDATE polls SET updated=? WHERE id=?').bind(now, id)]);
       return json({ ok: true });
     }
