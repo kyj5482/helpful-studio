@@ -26,3 +26,4 @@
 - 2026-12-06 2:00 PM PST fire: poll-page loading skeleton shipped. Next: resize handles, rate limit/privacy page.
 - 2026-12-06 3:00 PM PST fire: privacy note + API rate limit shipped. Next: resize handles, live retest.
 - 2026-12-07 5:00 PM PST fire: block resize grips shipped (meet/resize.playwright.js). Next: live retest, final-time card with guest zones.
+- 2026-12-07 6:00 PM PST fire: final card shows attendees + copy-for-chat. Next: live retest, store guest zones in votes (API), touch check of resize grips.
