@@ -17,6 +17,18 @@ C = {  # slug: (name, IANA zone, country/region phrase)
  "seoul": ("Seoul", "Asia/Seoul", "Korea"),
  "tokyo": ("Tokyo", "Asia/Tokyo", "Japan"),
  "sydney": ("Sydney", "Australia/Sydney", "Australia East"),
+ "toronto": ("Toronto", "America/Toronto", "Canada Eastern"),
+ "vancouver": ("Vancouver", "America/Vancouver", "Canada Pacific"),
+ "mexico-city": ("Mexico City", "America/Mexico_City", "Mexico"),
+ "paris": ("Paris", "Europe/Paris", "France"),
+ "amsterdam": ("Amsterdam", "Europe/Amsterdam", "Netherlands"),
+ "istanbul": ("Istanbul", "Europe/Istanbul", "Turkey"),
+ "lagos": ("Lagos", "Africa/Lagos", "Nigeria"),
+ "johannesburg": ("Johannesburg", "Africa/Johannesburg", "South Africa"),
+ "hong-kong": ("Hong Kong", "Asia/Hong_Kong", "Hong Kong"),
+ "bangkok": ("Bangkok", "Asia/Bangkok", "Thailand"),
+ "auckland": ("Auckland", "Pacific/Auckland", "New Zealand"),
+ "denver": ("Denver", "America/Denver", "US Mountain"),
 }
 PAIRS = [("los-angeles","seoul"),("new-york","seoul"),("los-angeles","london"),("new-york","london"),("los-angeles","tokyo"),
  ("new-york","tokyo"),("los-angeles","mumbai"),("new-york","mumbai"),("los-angeles","berlin"),("new-york","berlin"),
@@ -25,6 +37,20 @@ PAIRS = [("los-angeles","seoul"),("new-york","seoul"),("los-angeles","london"),(
  ("london","dubai"),("berlin","mumbai"),("berlin","tokyo"),("seoul","london"),("seoul","berlin"),
  ("seoul","sydney"),("tokyo","sydney"),("new-york","sao-paulo"),("london","new-york"),("new-york","dubai"),
  ("los-angeles","dubai"),("los-angeles","singapore"),("new-york","singapore"),("sao-paulo","london"),("manila","sydney")]
+
+_X=[("toronto","london"),("toronto","mumbai"),("toronto","manila"),("vancouver","tokyo"),("vancouver","seoul"),("vancouver","london"),
+ ("mexico-city","madrid") if False else ("mexico-city","london"),("mexico-city","berlin"),("denver","london"),("denver","berlin"),("denver","mumbai"),
+ ("paris","new-york"),("paris","los-angeles"),("paris","tokyo"),("paris","dubai"),("amsterdam","new-york"),("amsterdam","singapore"),
+ ("istanbul","new-york"),("istanbul","london"),("lagos","london"),("lagos","new-york"),("lagos","dubai"),
+ ("johannesburg","london"),("johannesburg","new-york"),("johannesburg","mumbai"),("hong-kong","london"),("hong-kong","new-york"),
+ ("hong-kong","los-angeles"),("hong-kong","sydney"),("bangkok","london"),("bangkok","new-york"),("bangkok","sydney"),
+ ("auckland","los-angeles"),("auckland","london"),("auckland","new-york"),("auckland","singapore"),("singapore","tokyo"),
+ ("singapore","sydney"),("singapore","berlin"),("tokyo","london"),("tokyo","dubai"),("mumbai","dubai"),("mumbai","singapore"),
+ ("mumbai","sydney"),("mumbai","tokyo"),("manila","london"),("manila","los-angeles"),("manila","seoul"),("manila","dubai"),
+ ("seoul","tokyo"),("seoul","singapore"),("seoul","dubai"),("seoul","mumbai"),("sao-paulo","los-angeles"),("sao-paulo","berlin"),
+ ("sao-paulo","mumbai"),("sao-paulo","tokyo"),("chicago","berlin"),("chicago","tokyo"),("chicago","sydney"),("chicago","manila"),
+ ("chicago","dubai"),("dubai","sydney"),("dubai","berlin"),("sydney","berlin"),("sydney","seoul")]
+PAIRS += _X
 seen=set(); P=[]
 for a,b in PAIRS:
     k=frozenset((a,b))
