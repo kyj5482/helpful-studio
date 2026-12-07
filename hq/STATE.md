@@ -24,3 +24,4 @@
 - 2026-12-07 ~1 PM PST product fire: no feedback; tests PASS; dark mode verified OK; no change.
 - 2026-12-07 ~2 PM PST fire (21:55 UTC, growth): expanded programmatic pages 34 → 98 pairs (12 new cities: Toronto, Vancouver, Mexico City, Paris, Amsterdam, Istanbul, Lagos, Johannesburg, Hong Kong, Bangkok, Auckland, Denver); sitemap + llms.txt/llms-full.txt regenerated. No new feedback. Next: evergreen guides, live-verify.
 - 2026-12-07 ~4 PM PST fire (22:55 UTC, QA): no new feedback; live tz+two-minute PASS; API ok; added /meet/privacy/ page + footer link + sitemap. Next: verify live, guides.
+- 2026-12-07 ~4:55 PM PST fire (23:55 UTC, distribution+KPI): no new feedback (Slack/issues); KPI polls 71 / votes_24h 6; /meet/privacy/ live 200; added Shorts S18 (DST trap) + directory draft D01; asks.csv updated. Next: evergreen guides (async vs sync), invite preview card.
