@@ -1,0 +1,157 @@
+"""Programmatic SEO pages: meet/time/<a>-and-<b>/index.html with DST-aware computed overlap tables.
+Run: python3 build_meet_time.py  (also called from build.py). Uses Python zoneinfo (system tzdata)."""
+import json, os, datetime as dt
+from zoneinfo import ZoneInfo
+BASE = "https://kyj5482.github.io/helpful-studio"
+C = {  # slug: (name, IANA zone, country/region phrase)
+ "los-angeles": ("Los Angeles", "America/Los_Angeles", "US Pacific"),
+ "new-york": ("New York", "America/New_York", "US Eastern"),
+ "chicago": ("Chicago", "America/Chicago", "US Central"),
+ "sao-paulo": ("São Paulo", "America/Sao_Paulo", "Brazil"),
+ "london": ("London", "Europe/London", "UK"),
+ "berlin": ("Berlin", "Europe/Berlin", "Central Europe"),
+ "dubai": ("Dubai", "Asia/Dubai", "UAE"),
+ "mumbai": ("Mumbai", "Asia/Kolkata", "India"),
+ "singapore": ("Singapore", "Asia/Singapore", "Singapore"),
+ "manila": ("Manila", "Asia/Manila", "Philippines"),
+ "seoul": ("Seoul", "Asia/Seoul", "Korea"),
+ "tokyo": ("Tokyo", "Asia/Tokyo", "Japan"),
+ "sydney": ("Sydney", "Australia/Sydney", "Australia East"),
+}
+PAIRS = [("los-angeles","seoul"),("new-york","seoul"),("los-angeles","london"),("new-york","london"),("los-angeles","tokyo"),
+ ("new-york","tokyo"),("los-angeles","mumbai"),("new-york","mumbai"),("los-angeles","berlin"),("new-york","berlin"),
+ ("los-angeles","sydney"),("new-york","sydney"),("los-angeles","manila"),("new-york","manila"),("chicago","london"),
+ ("chicago","mumbai"),("chicago","seoul"),("london","mumbai"),("london","sydney"),("london","singapore"),
+ ("london","dubai"),("berlin","mumbai"),("berlin","tokyo"),("seoul","london"),("seoul","berlin"),
+ ("seoul","sydney"),("tokyo","sydney"),("new-york","sao-paulo"),("london","new-york"),("new-york","dubai"),
+ ("los-angeles","dubai"),("los-angeles","singapore"),("new-york","singapore"),("sao-paulo","london"),("manila","sydney")]
+seen=set(); P=[]
+for a,b in PAIRS:
+    k=frozenset((a,b))
+    if k in seen or a==b: continue
+    seen.add(k); P.append((a,b))
+YEAR = 2027
+SEASONS = [("January", dt.date(YEAR,1,20)), ("July", dt.date(YEAR,7,20))]
+def off(z, d, h=12): return ZoneInfo(z).utcoffset(dt.datetime(d.year,d.month,d.day,h)) 
+def fmt(h, m=0): return f"{(h%12) or 12}{':%02d'%m if m else ''} {'AM' if h%24<12 else 'PM'}"
+def hr(tot):  # minutes -> label with day shift
+    day = tot//1440; m = tot%1440
+    s = fmt(m//60, m%60)
+    return s, day
+def dlabel(x): return {-1:" (previous day)",1:" (next day)"}.get(x,"")
+def diff_h(za, zb, d): return (off(zb,d)-off(za,d)).total_seconds()/3600
+def sgn(x):
+    h=abs(x); t=f"{int(h)}" if h==int(h) else f"{int(h)}:{int(round((h-int(h))*60)):02d}"
+    return t
+def fit(m): return 2 if 480<=m<1260 else (1 if 420<=m<480 or 1260<=m<1350 else 0)
+def comfy_window(za, zb, d):
+    """Hours (A local, start of hour) where both are 8:00-21:00 (whole hour fits)."""
+    dh = diff_h(za, zb, d); out=[]
+    for h in range(24):
+        a=h*60; b=a+int(dh*60)
+        bm=b%1440
+        if fit(a)==2 and fit(a+59)==2 and fit(bm)==2 and fit((bm+59)%1440)==2: out.append(h)
+    return out
+def ranges(hs):
+    if not hs: return []
+    r=[[hs[0],hs[0]]]
+    for h in hs[1:]:
+        if h==r[-1][1]+1: r[-1][1]=h
+        else: r.append([h,h])
+    return r
+def range_txt(r, base_min=0):
+    return ", ".join(f"{fmt(a)}–{fmt(b+1)}" for a,b in r)
+def transitions(za, zb):
+    """Dates in YEAR where the A->B difference changes."""
+    out=[]; prev=diff_h(za,zb,dt.date(YEAR,1,1)); d=dt.date(YEAR,1,2)
+    while d.year==YEAR:
+        cur=diff_h(za,zb,d)
+        if cur!=prev: out.append((d,prev,cur)); prev=cur
+        d+=dt.timedelta(days=1)
+    return out
+def dst_note(a,b):
+    na,za,_=C[a]; nb,zb,_=C[b]
+    tr=transitions(za,zb)
+    if not tr: return f"The time difference between {na} and {nb} stays fixed all year ({sgn(diff_h(za,zb,dt.date(YEAR,1,20)))} hours): neither city's clock changes relative to the other, so the table below is valid in every month."
+    parts=[f"on {d.strftime('%B %-d')} the gap changes from {sgn(p)} to {sgn(c)} hours" for d,p,c in tr]
+    return f"The gap between {na} and {nb} is not constant. In {YEAR}, " + "; and ".join(parts) + ". These changes happen because the two places switch daylight saving time on different dates, so for a few weeks a year the usual overlap is off by an hour. Always check the date you are scheduling, or let a poll show each time in every guest's own zone."
+def page(a,b):
+    na,za,ra=C[a]; nb,zb,rb=C[b]
+    slug=f"{a}-and-{b}"; url=f"{BASE}/meet/time/{slug}/"
+    title=f"Best Time to Meet: {na} and {nb} (Time Difference & Overlap Hours)"
+    seas=[]
+    for sn,d in SEASONS:
+        dh=diff_h(za,zb,d); cw=ranges(comfy_window(za,zb,d))
+        seas.append((sn,d,dh,cw))
+    s0,s1=seas
+    def gap_txt(dh): 
+        return f"{nb} is {sgn(dh)} hours {'ahead of' if dh>0 else 'behind'} {na}" if dh!=0 else f"{na} and {nb} share the same time"
+    def cw_txt(s): 
+        return range_txt(s[3])+f" {na} time" if s[3] else None
+    if s0[3]: short=f"In {s0[0]} ({gap_txt(s0[2])}), the hours when both cities are within 8 AM–9 PM are {cw_txt(s0)}."
+    else: short=f"In {s0[0]} ({gap_txt(s0[2])}) there is no hour when both cities are between 8 AM and 9 PM; someone has to take an early or late slot."
+    if s1[3]: short+=f" In {s1[0]} ({gap_txt(s1[2])}) they are {cw_txt(s1)}."
+    else: short+=f" In {s1[0]} ({gap_txt(s1[2])}) there is no hour when both are between 8 AM and 9 PM."
+    def table(sn,d,dh):
+        rows=[]
+        for h in range(6,23):
+            t=h*60; u=t+int(dh*60); ts,dd=hr(u); m=u%1440
+            f_a=fit(t); f_b=fit(m)
+            lab=["asleep / night","early or late","comfortable"]
+            both = "✅ both comfortable" if f_a==2 and f_b==2 else ("⚠️ one early/late" if min(f_a,f_b)==1 else "❌ someone is asleep")
+            rows.append(f"<tr><td>{fmt(h)}</td><td>{ts}{dlabel(dd)}</td><td>{both}</td></tr>")
+        return f"<table><caption>{sn} {YEAR}: {na} → {nb}</caption><thead><tr><th>{na}</th><th>{nb}</th><th>Verdict</th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
+    # business hours overlap 9-17 both
+    def biz(dh):
+        hs=[h for h in range(24) if 540<=h*60 and (h+1)*60<=1020 and 540<=((h*60+int(dh*60))%1440) and ((h*60+int(dh*60))%1440)+60<=1020]
+        return ranges(hs)
+    bz=[biz(s[2]) for s in seas]
+    def bz_txt(r,sn): return (f"{sn}: {range_txt(r)} {na} time" if r else f"{sn}: none")
+    faq=[
+     (f"What is the time difference between {na} and {nb}?", f"In {s0[0]} {YEAR}, {gap_txt(s0[2])}. In {s1[0]} {YEAR}, {gap_txt(s1[2])}."),
+     (f"What is the best time for a meeting between {na} and {nb}?", short),
+     (f"Do {na} and {nb} share 9-to-5 working hours?", "Overlap of 9 AM–5 PM in both places: " + "; ".join(bz_txt(r,s[0]) for r,s in zip(bz,seas)) + "."),
+     (f"Does daylight saving time change the {na}–{nb} gap?", dst_note(a,b)),
+    ]
+    rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
+    relhtml="".join(f'<li><a href="../{x}-and-{y}/">{C[x][0]} and {C[y][0]}</a></li>' for x,y in rel)
+    link=f"../../#/?tz={za}&g={zb}"
+    ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
+        {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":dt.date.today().isoformat()}]
+    esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
+    desc=f"{na} and {nb}: time difference, hours that work for both cities in winter and summer, 9-to-5 overlap and daylight saving changes."
+    body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} | Helpful Studio</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
+<style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1f6feb}}h1{{line-height:1.25}}nav a{{margin-right:14px}}table{{border-collapse:collapse;width:100%;margin:12px 0 24px;font-size:.95rem;background:#fff}}caption{{text-align:left;font-weight:600;padding:6px 0}}th,td{{border:1px solid #dde1e8;padding:5px 9px;text-align:left}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}}.note{{font-size:.85rem;color:#5b6475}}</style>
+{''.join('<script type="application/ld+json">'+json.dumps(x)+'</script>' for x in ld)}</head><body><main>
+<nav><a href="{BASE}/">Home</a><a href="{BASE}/meet/">Overlap</a><a href="{BASE}/blog/">Blog</a></nav>
+<h1>Best Time to Meet: {na} and {nb}</h1>
+<p><strong>Short answer:</strong> {esc(short)}</p>
+<p><a class="cta" href="{link.replace("&","&amp;")}">Poll your {na} + {nb} group in 2 minutes →</a></p>
+<p class="note">Free, no signup. Each guest sees every option in their own time zone.</p>
+<h2>Time difference</h2>
+<p>{esc(gap_txt(s0[2]))} in {s0[0]}; {esc(gap_txt(s1[2]))} in {s1[0]}. {na} is on {ra} time and {nb} follows {rb} time.</p>
+<h2>Overlap hours, season by season</h2>
+<p>"Comfortable" means 8 AM–9 PM local time for that person. Early/late means 7–8 AM or 9–10:30 PM.</p>
+{table(s0[0],s0[1],s0[2])}{table(s1[0],s1[1],s1[2])}
+<h2>9-to-5 overlap</h2>
+<p>{esc(bz_txt(bz[0],s0[0]))}. {esc(bz_txt(bz[1],s1[0]))}.</p>
+<h2>Daylight saving time</h2>
+<p>{esc(dst_note(a,b))}</p>
+<h2>FAQ</h2>
+{''.join(f'<h3>{esc(q)}</h3><p>{esc(t)}</p>' for q,t in faq)}
+<h2>Related</h2><ul>{relhtml}<li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li></ul>
+<p class="note">Computed from the IANA time zone database for {YEAR} (dates: {s0[1]}, {s1[1]}). Times are illustrative; always confirm for your exact date.</p>
+</main></body></html>"""
+    os.makedirs(f"meet/time/{slug}",exist_ok=True)
+    open(f"meet/time/{slug}/index.html","w").write(body)
+    return slug,title,short
+def index(items):
+    li="".join(f'<li><a href="{s}/">{t.split(":")[1].split("(")[0].strip()}</a></li>' for s,t,_ in items)
+    open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1f6feb}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><ul>{li}</ul></main></body></html>""")
+def main():
+    items=[page(a,b) for a,b in P]; index(items)
+    json.dump([s for s,_,_ in items],open("meet/time/pages.json","w"))
+    return [s for s,_,_ in items]
+if __name__=="__main__": print(len(main()),"pages")
