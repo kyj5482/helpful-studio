@@ -14,3 +14,6 @@ No new Slack/GitHub feedback (only agent posts in #helpful-studio; issue #3 old 
 
 ## 2026-12-07 (scheduled fire ~5:00 AM PST)
 No new Slack/GitHub feedback. Live /meet/ 200, tz + two-minute PASS. Shipped: "Best times so far" now says "✅ everyone" or lists who can't make each time (best-overlap summary). Local ux + two-minute PASS. Idea source: Doodle-style "who's missing" results. Next: invite preview card, touch check of grips.
+
+## 2026-12-07 (scheduled fire ~7 AM PST)
+No new feedback (Slack: only founder's "매시간 동작하고있어" note; issue #3 old). Live tz + two-minute PASS. Fixed privacy text to disclose stored guest time zone. Idea: Cal.com-style plain-language privacy. Next: invite preview card, dark mode.
