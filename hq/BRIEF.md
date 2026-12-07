@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-07 19:10 UTC (QA fire). Times to founder in Pacific.
+Updated: 2026-12-07 20:10 UTC (distribution fire). Times to founder in Pacific.
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -18,4 +18,4 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; 
 
 ## Open items (top)
 1 invite preview card; 2 touch check of resize grips on real phone; 3 signed per-guest one-click vote links (email); 4 dark mode; 5 loading skeletons; 6 PWA; 7 more GEO guides; 8 rate limiting + privacy page; 9 Shorts scripts for Overlap; 10 GoatCounter events.
-Asks open for founder: post Shorts S14/S15; post launch draft L01 (hq/marketing/launch); GoatCounter read-only token (never in chat). /meet/time/ (34 pairs + index) LIVE-verified 200 after a Pages rerun (deploy failed once at 17:57, rerun fixed). Next growth: expand to ~100 pairs, guides. QA 12-07: tz+two-minute PASS live, API health ok, write rate limit exists (30/min/IP, 60 guests/poll), JSON-LD valid, canonical added to /meet/. No dedicated privacy page (text inside /meet/); GH Pages cannot set security headers.
+Asks open for founder: post Shorts S14-S17; outreach drafts O01; post launch draft L01 (hq/marketing/launch); GoatCounter read-only token (never in chat). /meet/time/ (34 pairs + index) LIVE-verified 200 after a Pages rerun (deploy failed once at 17:57, rerun fixed). Next growth: expand to ~100 pairs, guides. QA 12-07: tz+two-minute PASS live, API health ok, write rate limit exists (30/min/IP, 60 guests/poll), JSON-LD valid, canonical added to /meet/. No dedicated privacy page (text inside /meet/); GH Pages cannot set security headers.
