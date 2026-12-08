@@ -28,3 +28,4 @@
 - 2026-12-07 ~5 PM PST fire (01:00 UTC, product): loading skeleton on poll view; tests PASS; KPI polls 71/votes_24h 6.
 - 2026-12-07 ~6 PM PST fire (01:55 UTC, growth): no new feedback (Slack/issues); 2 evergreen guides: /blog/async-vs-live-meetings-across-time-zones/ and /blog/time-zone-meeting-etiquette/ (FAQ, links to /meet/ and /meet/time/); sitemap+llms.txt/llms-full regenerated. tz PASS. Next: verify live, link guides from /meet/time/ index, invite preview card.
 - 2026-12-08 02:55 UTC QA fire: live tz+two-minute PASS, all key URLs 200. Founder feedback #11 (mobile scroll selects cells) fixed: touch tap-only. ux-availability.playwright.js is broken (pre-existing, boundingBox undefined).
+- 2026-12-08 ~8 PM PST fire (03:55 UTC, distribution): no new feedback; KPI unchanged (polls 71/votes 6); live pages checked; added Shorts S19.
