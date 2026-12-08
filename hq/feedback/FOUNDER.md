@@ -17,3 +17,5 @@ Rule from founder (2026-12-06): "agents must collect comments like this themselv
 | 11 | 2026-12-07 | Mobile: scrolling down the 'When can YOU meet?' grid often accidentally selects cells | DONE 12-08 (touch = tap-toggle only; scrolling never paints; .slot allows vertical pan; mouse drag kept) |
 | 12 | 2026-12-08 | Mobile: availability grid has its own vertical scroll inside page scroll; 3+ days adds horizontal scroll | DONE 12-08 (no inner vertical scroll; ≤5 days fit 390px without sideways scroll; >5 days swipe only) |
 | 13 | 2026-12-08 | 'When can YOU meet?' table right side is slightly faded/blurred | DONE 12-08 (edge fade only when >5 days actually scroll sideways; none otherwise) |
+| 14 | 2026-12-08 | "length 시간이 더 길면?" — meeting length options too short | DONE 12-08 (UI adds 2 hours, 3 hours; worker accepts up to 240 min — worker deploys via meet-api.yml on main) |
+| 15 | 2026-12-08 | Quick world-clock page (several cities at once like a phone widget), e.g. check my Korea time fast | DONE 12-08 (/meet/clock/: search/add cities, home first, day/night bars, time-shift slider, share link; linked from /meet/, sitemap, llms) |

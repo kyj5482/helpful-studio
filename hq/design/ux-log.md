@@ -26,3 +26,4 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-08 ~1 AM PST fire (08:55 UTC, product): no new feedback; live tz+two-minute PASS (14/43/57 s); /meet/time/ index now links 3 guides (internal links). Next: invite preview card.
 - 2026-12-08 12:55 UTC (5 AM PST) product fire: no new feedback; live tz+two-minute PASS (14/43/57 s); shipped og:image (meet/og.png 1200x630) + twitter summary_large_image for invite preview cards. Poll-specific preview impossible on static Pages.
 - 2026-12-08 ~7 AM PST (14:55 UTC QA fire): feedback #13 fixed (fade mask only for >5-day scrolling grids); live tz+two-minute PASS; key URLs 200; API ok. KPI stale (12-07: polls 71/votes 6).
+- 2026-12-08 16:55 UTC (8:55 AM PT) product fire: feedback #14 (longer lengths) + #15 (world clock /meet/clock/) shipped; local tz + two-minute PASS; live verify next fire. Next: touch check, signed vote links, GEO city hubs.

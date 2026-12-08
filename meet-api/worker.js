@@ -24,7 +24,7 @@ export default {
       const title = String(body.title || '').trim().slice(0, 120), slots = body.slots, duration = +body.duration;
       if (!title) return err('Title required');
       if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(s => typeof s === 'string' && ISO.test(s))) return err('Invalid slots');
-      if (![30, 45, 60, 90, 120].includes(duration)) return err('Invalid duration');
+      if (![30, 45, 60, 90, 120, 180, 240].includes(duration)) return err('Invalid duration');
       const pid = rid(12), org = rid(16);
       await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated) VALUES (?,?,?,?,?,NULL,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now).run();
       return json({ id: pid, orgToken: org });
