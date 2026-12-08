@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-08 15:10 UTC (QA fire: feedback #13 fade fix; all live checks PASS).
+Updated: 2026-12-08 16:15 UTC (distribution fire: S22 added; kpi.yml cron not firing, dispatched manually).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
