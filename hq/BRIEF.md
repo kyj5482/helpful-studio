@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-08 21:55 UTC (product fire: live clock verified, no changes; no new feedback)
+Updated: 2026-12-08 21:58 UTC (growth fire: +1 pair page dubai-and-singapore, pair list saturated; no feedback)
 Prev: 2026-12-08 16:15 UTC (distribution fire: S22 added; kpi.yml cron not firing, dispatched manually).
 
 ## Company

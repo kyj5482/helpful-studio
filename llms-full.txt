@@ -169,6 +169,7 @@
 - [Auckland And Mumbai](https://kyj5482.github.io/helpful-studio/meet/time/auckland-and-mumbai/): time difference + overlap hours by season (DST-aware)
 - [Hong Kong And Berlin](https://kyj5482.github.io/helpful-studio/meet/time/hong-kong-and-berlin/): time difference + overlap hours by season (DST-aware)
 - [Hong Kong And Dubai](https://kyj5482.github.io/helpful-studio/meet/time/hong-kong-and-dubai/): time difference + overlap hours by season (DST-aware)
+- [Dubai And Singapore](https://kyj5482.github.io/helpful-studio/meet/time/dubai-and-singapore/): time difference + overlap hours by season (DST-aware)
 - [City/Los Angeles](https://kyj5482.github.io/helpful-studio/meet/time/city/los-angeles/): time difference + overlap hours by season (DST-aware)
 - [City/New York](https://kyj5482.github.io/helpful-studio/meet/time/city/new-york/): time difference + overlap hours by season (DST-aware)
 - [City/Chicago](https://kyj5482.github.io/helpful-studio/meet/time/city/chicago/): time difference + overlap hours by season (DST-aware)
