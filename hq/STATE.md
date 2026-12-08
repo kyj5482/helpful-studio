@@ -39,3 +39,4 @@
 - 2026-12-08 11:55 UTC distribution fire: no new feedback (Slack/issues); KPI polls 71/votes 6 (kpis.csv last row 12-07, stale); live /meet/, /meet/time/, DST guide 200; added Shorts S21 (DST dates). Next: invite preview card.
 - 2026-12-08 12:55 UTC product fire: og:image added; tests PASS live. Next: touch check, signed vote links.
 - 2026-12-08 13:55 UTC growth fire: no new feedback; +30 city-pair pages (now 128), all pair pages + index link DST/etiquette guides; sitemap/llms regenerated; tz PASS. Next: verify live, city hub pages, signed vote links.
+- 2026-12-08 14:55 UTC QA fire: feedback #13 (grid right-edge fade) fixed; live tz+two-minute PASS; all key URLs 200; API root 404 harmless. kpis.csv still last row 12-07 (kpi.yml may not be running - check).
