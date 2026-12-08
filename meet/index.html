@@ -41,6 +41,7 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 .seg button:hover{background:rgba(255,255,255,.7);filter:none}.seg button.on{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,26,46,.14)}
 .stepper{display:flex;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
 .stepper b{flex:1;text-align:center;font-variant-numeric:tabular-nums}.stepper button{min-height:46px;width:46px;padding:0;border-radius:0;background:#f5f7fc;color:var(--accent);box-shadow:none;font-size:1.2rem}
+.skel i{display:block;height:16px;border-radius:8px;margin:12px 0;background:linear-gradient(90deg,var(--line),rgba(127,127,127,.12),var(--line));background-size:200% 100%;animation:sk 1.2s linear infinite}.skel i:first-child{width:55%;height:24px}.skel i:last-child{width:80%}@keyframes sk{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.skel i{animation:none}}
 .hint,.muted{color:var(--muted);font-size:.88rem}.err{color:var(--warn);font-weight:650}
 .tzbtn{width:100%;text-align:left;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;font-weight:500}
 .tzbtn:hover{background:#f7f8ff}.tzbtn b{font-weight:750}.tzbtn small{color:var(--muted);font-size:.8rem}.badge{display:inline-block;margin-left:8px;background:#e6f7ee;color:#0b7a43;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:700;vertical-align:1px}.tzbtn .chev{color:var(--accent);font-weight:700;white-space:nowrap}
@@ -419,6 +420,7 @@ async function render() {
   document.querySelectorAll('.bar').forEach(b => b.remove());
   const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)$/);
   $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('span', { class: 'sk w60' }), el('span', { class: 'sk w90' }), el('span', { class: 'sk w40' }), el('span', { class: 'sk blk' })));
+  if (m) $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('i'), el('i'), el('i')));
   $app.replaceChildren(m ? await viewPoll(m[1], q) : viewHome());
 }
 window.addEventListener('hashchange', render);
