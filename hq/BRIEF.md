@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-08 20:15 UTC (distribution fire: S23 world-clock Shorts added; kpis row 12-08 present)
+Updated: 2026-12-08 21:55 UTC (product fire: live clock verified, no changes; no new feedback)
 Prev: 2026-12-08 16:15 UTC (distribution fire: S22 added; kpi.yml cron not firing, dispatched manually).
 
 ## Company
