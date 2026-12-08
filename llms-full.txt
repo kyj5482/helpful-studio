@@ -30,6 +30,8 @@
 - [How to Schedule a Meeting Across Time Zones (Without the Email Chain)](https://kyj5482.github.io/helpful-studio/blog/how-to-schedule-a-meeting-across-time-zones/): A practical method for finding a meeting time for people in different time zones: pick a window, convert for each person, avoid DST traps, and send one poll link.
 - [When2meet and Doodle Alternatives: A Free Group Meeting Poll With Time Zones](https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/): What to look for in a group scheduling poll: no signup for guests, automatic time zone conversion, mobile use, and privacy. How Overlap compares in plain terms.
 - [Scheduling a Meeting With People Outside Your Company](https://kyj5482.github.io/helpful-studio/blog/schedule-meeting-with-people-outside-your-company/): Calendar free/busy sharing only works inside one organization. Here is a simple way to find a time with clients, vendors or partners without back-and-forth emails.
+- [Async vs Live Meetings Across Time Zones: When to Skip the Call](https://kyj5482.github.io/helpful-studio/blog/async-vs-live-meetings-across-time-zones/): A practical rule for distributed teams: when a written update beats a live call, how much overlap you actually need, and how to find the one shared hour when you do meet.
+- [Time Zone Meeting Etiquette: Writing Invites Nobody Misreads](https://kyj5482.github.io/helpful-studio/blog/time-zone-meeting-etiquette/): How to write meeting times that cannot be misread across time zones: city plus date, 24-hour or AM/PM, daylight saving traps, and fair rotation of awkward slots.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
@@ -902,3 +904,69 @@ Reply chains with three or more people tend to produce conflicting suggestions a
 **Can interactive polls run inside an email?** Most email apps block forms and scripts, so the email contains links that open the poll with a time pre-selected.
 
 **What if someone changes their mind?** They reopen the link, enter the same name and update their choices until you finalize.
+
+
+---
+
+# Async vs Live Meetings Across Time Zones: When to Skip the Call
+
+**Short answer:** Use a live call only when the group must decide something quickly, resolve a disagreement, or build trust. For status updates, reviews and announcements, write it down and let people reply in their own working hours. When you do meet live across time zones, protect one shared hour instead of rotating the pain.
+
+## A quick decision rule
+| Situation | Better choice | Why |
+|---|---|---|
+| Status update, announcement | Async (written or short video) | No one gives up sleep for information they could read |
+| Document or design review | Async comments, then a short call only if blocked | Reviewers think better at their own pace |
+| Decision with 2 to 3 clear options | Async vote, then confirm | A poll settles it without a meeting |
+| Heated disagreement, sensitive news | Live | Tone is lost in text |
+| Kickoff, onboarding, retros | Live, scheduled early in the project | Builds trust that makes async work later |
+
+## How much overlap do you need?
+A common working target is at least 2 hours of shared comfortable time (roughly 8 AM to 9 PM for everyone) per week day. Between zones 8 or more hours apart that window is often narrow or zero, so pick one slot and keep it stable. Look up your exact pair in the [overlap guides by city](../../meet/time/): they compute the shared hours with daylight saving time, which changes the gap twice a year.
+
+## Make the live hour count
+1. Send the agenda and any reading 24 hours before.
+2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly.
+3. Record the call or write notes so absent people can catch up in async.
+4. Confirm the time as date plus city, for example "Thu Dec 10, 9 AM Los Angeles".
+
+## Find the shared hour
+Create a free [Overlap poll](../../meet/): list your guests' cities, pick candidate days and your available hours, and each guest sees times in their own zone. No signup for guests.
+
+## FAQ
+**Is async always better for remote teams?** No. Async is better for information, live is better for conflict and relationships. Most teams need both.
+
+**How many hours of overlap is enough?** About 2 comfortable hours a day is workable; below that, rely more on written decisions.
+
+**What if there is no overlap at all?** Use async decisions with a clear reply-by date, and hold a rotating live meeting only for the few topics that need it.
+
+
+---
+
+# Time Zone Meeting Etiquette: Writing Invites Nobody Misreads
+
+**Short answer:** Always write the weekday, date, time and a city name, for example "Thursday Dec 10, 9:00 AM Los Angeles (5:00 PM London)". Abbreviations like EST or IST are ambiguous, and daylight saving shifts can move a recurring meeting by an hour for only some attendees.
+
+## Write the time so it cannot be misread
+- Include weekday and date: "Thursday Dec 10", not "tomorrow".
+- Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China.
+- Show at least two zones for small groups, or send a poll so each person sees their own local time.
+- Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
+
+## Daylight saving traps
+The US and Europe change clocks on different dates, so the gap between New York and London is 5 hours most of the year but 4 hours for a few weeks in March and in autumn. India, Japan, Korea and much of Asia do not change at all. Recurring meetings anchored to one city's local time move for everyone else. Check the [city pair guides](../../meet/time/), which list those transition weeks.
+
+## Fairness
+- Do not always give one region the 6 AM or 10 PM slot. Rotate, or alternate between two slots.
+- Avoid weekends and local public holidays; check them for every attendee's country.
+- Respect lunch and school-run hours when you can.
+
+## Regional notes
+Many teams in Japan and Korea value a firm agenda and punctual starts. In much of Latin America and the Middle East, Thursday to Saturday availability varies, and the working week differs (Friday is a weekend day in some countries). When unsure, ask instead of assuming.
+
+## FAQ
+**Should I use UTC in invites?** For engineering groups UTC works; for mixed audiences, local times with a city are friendlier.
+
+**What is the safest way to confirm a time?** Reply with date, time and city, and attach a calendar file so each person's calendar converts it automatically.
+
+**How do I avoid the back and forth?** Send an [Overlap poll](../../meet/) with candidate times; each guest sees their own zone and no one needs an account.

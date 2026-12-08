@@ -30,6 +30,8 @@
 - [How to Schedule a Meeting Across Time Zones (Without the Email Chain)](https://kyj5482.github.io/helpful-studio/blog/how-to-schedule-a-meeting-across-time-zones/): A practical method for finding a meeting time for people in different time zones: pick a window, convert for each person, avoid DST traps, and send one poll link.
 - [When2meet and Doodle Alternatives: A Free Group Meeting Poll With Time Zones](https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/): What to look for in a group scheduling poll: no signup for guests, automatic time zone conversion, mobile use, and privacy. How Overlap compares in plain terms.
 - [Scheduling a Meeting With People Outside Your Company](https://kyj5482.github.io/helpful-studio/blog/schedule-meeting-with-people-outside-your-company/): Calendar free/busy sharing only works inside one organization. Here is a simple way to find a time with clients, vendors or partners without back-and-forth emails.
+- [Async vs Live Meetings Across Time Zones: When to Skip the Call](https://kyj5482.github.io/helpful-studio/blog/async-vs-live-meetings-across-time-zones/): A practical rule for distributed teams: when a written update beats a live call, how much overlap you actually need, and how to find the one shared hour when you do meet.
+- [Time Zone Meeting Etiquette: Writing Invites Nobody Misreads](https://kyj5482.github.io/helpful-studio/blog/time-zone-meeting-etiquette/): How to write meeting times that cannot be misread across time zones: city plus date, 24-hour or AM/PM, daylight saving traps, and fair rotation of awkward slots.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
