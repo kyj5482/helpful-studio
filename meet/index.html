@@ -72,7 +72,7 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.calhead button{min-height:40px;width:44px;padding:0}
 .days{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
 .col{min-width:116px;flex:1;scroll-snap-align:start}.col h3{font-size:.8rem;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.slot{display:block;width:100%;margin:0 0 7px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;padding:7px 4px;min-height:48px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-x;transition:background .12s,box-shadow .12s,transform .1s;font-weight:650}
+.slot{display:block;width:100%;margin:0 0 7px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:12px;padding:7px 4px;min-height:48px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;transition:background .12s,box-shadow .12s,transform .1s;font-weight:650}
 .slot small{display:block;color:var(--muted);font-size:.7rem;font-weight:500}.slot:hover{box-shadow:inset 0 0 0 1.5px var(--accent);filter:none}
 .slot.mine{box-shadow:inset 0 0 0 2.5px var(--ok);background:#e9f8ef!important}.slot.mine::after{content:"✓";position:absolute;right:7px;top:3px;color:var(--ok);font-size:.8rem;font-weight:800}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(15,26,46,.1);z-index:5}
@@ -325,11 +325,14 @@ function viewHome() {
     const decorate = () => { grid.querySelectorAll('.rl,.rh').forEach(x => x.remove()); for (const d of days) { let run = []; const flush = () => { run.forEach((b, i) => { b.classList.toggle('rt', i < run.length - 1 && i === 0); b.classList.toggle('rm', i > 0 && i < run.length - 1); b.classList.toggle('rb', i > 0 && run.length > 1); b.querySelectorAll('.rl,.rh').forEach(x => x.remove()); if (i === 0) b.append(handle(b, 'top', d)); if (i === run.length - 1) b.append(handle(b, 'bot', d)); if (i === 0 && run.length > 1) b.append(el('span', { class: 'rl' }, fmtH(+b.dataset.k.split('|')[1]) + '–' + fmtH(+run[run.length - 1].dataset.k.split('|')[1] + st.step))); }); run = []; };
       for (const t of rows) { const b = grid.querySelector('[data-k="' + key(d, t) + '"]'); if (b && st.avail.has(key(d, t))) run.push(b); else flush(); } flush(); } };
     const setCell = (b, v) => { const k = b.dataset.k; if (!k) return; v ? st.avail.add(k) : st.avail.delete(k); st.touched = true; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); decorate(); countUpd(); };
-    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b) return; e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
+    let tp = null;
+    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b) return; if (e.pointerType === 'touch') { tp = { b, x: e.clientX, y: e.clientY, t: Date.now() }; return; } e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
+    grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setCell(o.b, !st.avail.has(o.b.dataset.k)); });
+    grid.addEventListener('pointercancel', () => { tp = null; });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
     const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast('Selected hours that suit everyone'); } }, '✨ Select what suits everyone (9a–5p)'), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
-    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'swipehint' }, '↔ Swipe sideways to see more days.'), el('p', { class: 'hint' }, 'Tap a time, or press and drag down a day to select a whole range like in Teams (tap again to unmark); drag the grip on a block edge to resize it. Different days can have different hours.'));
+    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'swipehint' }, '↔ Swipe sideways to see more days.'), el('p', { class: 'hint' }, 'Tap a time (on a phone you can scroll freely; taps only toggle). With a mouse, drag down a day to select a whole range like in Teams (tap again to unmark); drag the grip on a block edge to resize it. Different days can have different hours.'));
     decorate();
   }
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
@@ -375,7 +378,10 @@ async function viewPoll(id, q) {
     const grid = el('div', { class: 'days' });
     for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz)), ...arr.map(s => { const n = (c[s] || []).length;
       return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n + ' yes')); })));
-    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; paint = !mine.has(b.dataset.s); setSlot(b, paint); });
+    let tp = null;
+    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; if (e.pointerType === 'touch') { tp = { b, x: e.clientX, y: e.clientY, t: Date.now() }; return; } paint = !mine.has(b.dataset.s); setSlot(b, paint); });
+    grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setSlot(o.b, !mine.has(o.b.dataset.s)); });
+    grid.addEventListener('pointercancel', () => { tp = null; });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slot'); if (b && mine.has(b.dataset.s) !== paint) setSlot(b, paint); });
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
     grid.addEventListener('click', e => e.preventDefault());
@@ -392,7 +398,7 @@ async function viewPoll(id, q) {
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, poll.duration + ' min · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
-      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: you can also drag across several times.')),
+      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: with a mouse you can also drag across several times.')),
       votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '');
     bar.replaceChildren(poll.finalSlot ? '' : el('div', {}, name, saveBtn)); bar.style.display = poll.finalSlot ? 'none' : ''; updBar();
   }
