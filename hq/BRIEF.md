@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-08 05:10 UTC (product fire: no change; ux-availability test stale, rewrite). Times to founder in Pacific.
+Updated: 2026-12-08 06:20 UTC (feedback #12 mobile grid scroll fixed; needs real-phone confirm; ux-availability test stale). Times to founder in Pacific.
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.

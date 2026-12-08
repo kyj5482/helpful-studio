@@ -82,10 +82,10 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px}
 a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .foot{margin-top:28px}
-.swipehint{display:none;font-size:13px;color:var(--muted,#667);margin:6px 0 0}
+.swipehint.nohint{display:none!important}.swipehint{display:none;font-size:13px;color:var(--muted,#667);margin:6px 0 0}
 @media (max-width:640px){.swipehint{display:block}.agridwrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
-.agridwrap{overflow:auto;max-height:560px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
-.agrid{display:grid;gap:4px;padding:6px;min-width:max-content;width:100%}
+.agridwrap{overflow-x:auto;overflow-y:visible;overscroll-behavior-x:contain;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.agrid{display:grid;gap:4px;padding:6px;min-width:max-content;width:100%}@media (max-width:640px){.agrid.fit{min-width:0}.agrid.fit .ac span{font-size:.62rem}.agrid.fit .ah{font-size:.7rem}}
 .ah{position:sticky;top:0;background:#fff;z-index:2;font-weight:700;font-size:.8rem;text-align:center;padding:6px 0;color:#2b3852}
 .al{font-size:.78rem;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;position:sticky;left:0;background:#fff;z-index:1}
 .ac{min-height:46px;padding:2px;border-radius:10px;font-size:.82rem;font-weight:650;color:#14213d;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
@@ -303,7 +303,7 @@ function viewHome() {
     for (const k of [...st.avail]) { const [d, t] = k.split('|'); if (!st.dates.has(d)) st.avail.delete(k); }
     const gz = st.guests.slice(0, 3);
     const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep')] : '');
-    const grid = el('div', { class: 'agrid', style: 'grid-template-columns:70px repeat(' + days.length + ',minmax(104px,1fr))' });
+    const grid = el('div', { class: 'agrid' + (days.length <= 5 && innerWidth < 640 ? ' fit' : ''), style: 'grid-template-columns:' + (days.length <= 5 && innerWidth < 640 ? '46px repeat(' + days.length + ',minmax(0,1fr))' : '70px repeat(' + days.length + ',minmax(104px,1fr))') });
     grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => el('div', { class: 'ah' }, new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z')))));
     for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
@@ -332,7 +332,7 @@ function viewHome() {
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
     const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast('Selected hours that suit everyone'); } }, '✨ Select what suits everyone (9a–5p)'), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
-    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'swipehint' }, '↔ Swipe sideways to see more days.'), el('p', { class: 'hint' }, 'Tap a time (on a phone you can scroll freely; taps only toggle). With a mouse, drag down a day to select a whole range like in Teams (tap again to unmark); drag the grip on a block edge to resize it. Different days can have different hours.'));
+    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', el('div', { class: 'agridwrap' }, grid), el('p', { class: 'swipehint' + (days.length <= 5 ? ' nohint' : '') }, '↔ Swipe sideways to see more days.'), el('p', { class: 'hint' }, 'Tap a time (on a phone you can scroll freely; taps only toggle). With a mouse, drag down a day to select a whole range like in Teams (tap again to unmark); drag the grip on a block edge to resize it. Different days can have different hours.'));
     decorate();
   }
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
