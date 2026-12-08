@@ -42,3 +42,4 @@
 - 2026-12-08 14:55 UTC QA fire: feedback #13 (grid right-edge fade) fixed; live tz+two-minute PASS; all key URLs 200; API root 404 harmless. kpis.csv still last row 12-07 (kpi.yml may not be running - check).
 - 2026-12-08 15:55 UTC distribution fire: no new feedback (Slack/issues); KPI cron never fired automatically (only manual) -> dispatched kpi.yml manually, ask logged; added Shorts S22 (etiquette).
 - 2026-12-08 16:55 UTC product fire: founder feedback #14/#15 shipped (2h/3h lengths, /meet/clock/). Live verify pending deploy (worker deploy via meet-api.yml).
+- 2026-12-08T17:56Z growth fire: no new feedback; clock live 200; +25 city hub pages /meet/time/city/<x>/ (computed gap/shared-window table), linked from index, sitemap/llms regenerated; tz PASS. Next: live verify hubs, signed vote links.
