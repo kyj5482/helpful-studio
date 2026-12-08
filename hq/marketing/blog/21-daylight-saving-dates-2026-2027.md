@@ -1,0 +1,45 @@
+---
+title: "Daylight Saving Time Dates 2026–2027: When Time Zone Gaps Change"
+slug: daylight-saving-dates-2026-2027
+description: "Clock-change dates for the US, UK/EU, Australia, New Zealand and Chile in 2026 and 2027, and which city pairs get a shifted gap (and for how many weeks)."
+topic: meet
+---
+# Daylight Saving Time Dates 2026–2027: When Time Zone Gaps Change
+
+**Short answer:** The US changes clocks on a different weekend than Europe, so for a few weeks each spring and autumn the gap between New York and London is 4 hours instead of 5. Australia and New Zealand change in the opposite direction (their summer is our winter). Asia, India, most of Africa and Mexico do not change at all, so their gap to the US or Europe shifts by one hour twice a year.
+
+## Clock-change dates (verified against the IANA tz database)
+| Region | 2026 | 2027 |
+|---|---|---|
+| US and Canada (most) | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 |
+| UK and EU | forward Mar 29, back Oct 25 | forward Mar 28, back Oct 31 |
+| Sydney, Melbourne | back Apr 5, forward Oct 4 | back Apr 4, forward Oct 3 |
+| New Zealand | back Apr 5, forward Sep 27 | back Apr 4, forward Sep 26 |
+| Chile (Santiago) | back Apr 5, forward Sep 6 | back Apr 4, forward Sep 5 |
+| Japan, Korea, China, India, Singapore | no change | no change |
+
+Dates are local calendar dates. The switch happens in the early hours, so a meeting that day may already be on the new offset.
+
+## The weeks when the gap is "wrong"
+- **US vs Europe, spring:** US clocks move on Mar 8 (2026) but Europe waits until Mar 29. For three weeks New York to London is 4 hours, not 5. In 2027 the window is Mar 14 to Mar 28 (two weeks).
+- **US vs Europe, autumn:** Europe goes back Oct 25 (2026), the US on Nov 1. For one week the gap is 4 hours again. In 2027: Oct 31 to Nov 7.
+- **US vs Australia:** The gap can change in three different weeks a year because both sides move. A fixed Los Angeles evening slot lands at a different Sydney clock time after either side switches, so re-check it each time.
+- **US vs Asia:** The gap changes by exactly one hour twice a year, on the US dates. Los Angeles is UTC-8 in winter and UTC-7 in summer while Seoul is always UTC+9, so Seoul is 17 hours ahead in winter and 16 hours ahead in summer.
+
+## How to avoid getting caught
+1. Never anchor a recurring meeting to "my local time" without saying so; anchor it to one city and tell everyone which.
+2. Re-send the invite (or re-run the poll) in the transition weeks: first week of March, end of March, late October, first week of November.
+3. Put the city in the invite, not the abbreviation: see [time zone meeting etiquette](../time-zone-meeting-etiquette/).
+4. Check your exact pair on the [city pair guides](../../meet/time/), which compute the overlap with daylight saving included.
+5. For one-off meetings across several zones, send an [Overlap poll](../../meet/): every guest sees times in their own zone, so nobody does the arithmetic.
+
+## FAQ
+**When does daylight saving time start in 2026?** In the US and Canada it starts Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
+
+**When does it end in 2026?** UK and EU on Sunday Oct 25, US and Canada on Sunday Nov 1.
+
+**Why is New York only 4 hours from London some weeks?** Because the US and Europe switch on different weekends. The normal gap is 5 hours.
+
+**Which countries never change their clocks?** Japan, South Korea, China, India, Singapore, most of Africa and, since 2022, Mexico. Their gap to DST countries shifts by one hour twice a year instead.
+
+**Do recurring meetings move?** A meeting fixed to one city's local time stays put for that city and moves one hour for people in places that did not change at the same time. Re-confirm during transition weeks.
