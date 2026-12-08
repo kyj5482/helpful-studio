@@ -32,6 +32,7 @@
 - [Scheduling a Meeting With People Outside Your Company](https://kyj5482.github.io/helpful-studio/blog/schedule-meeting-with-people-outside-your-company/): Calendar free/busy sharing only works inside one organization. Here is a simple way to find a time with clients, vendors or partners without back-and-forth emails.
 - [Async vs Live Meetings Across Time Zones: When to Skip the Call](https://kyj5482.github.io/helpful-studio/blog/async-vs-live-meetings-across-time-zones/): A practical rule for distributed teams: when a written update beats a live call, how much overlap you actually need, and how to find the one shared hour when you do meet.
 - [Time Zone Meeting Etiquette: Writing Invites Nobody Misreads](https://kyj5482.github.io/helpful-studio/blog/time-zone-meeting-etiquette/): How to write meeting times that cannot be misread across time zones: city plus date, 24-hour or AM/PM, daylight saving traps, and fair rotation of awkward slots.
+- [Daylight Saving Time Dates 2026–2027: When Time Zone Gaps Change](https://kyj5482.github.io/helpful-studio/blog/daylight-saving-dates-2026-2027/): Clock-change dates for the US, UK/EU, Australia, New Zealand and Chile in 2026 and 2027, and which city pairs get a shifted gap (and for how many weeks).
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
