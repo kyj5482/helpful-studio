@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-08 17:56 UTC (growth fire: 25 city hub pages /meet/time/city/ shipped; clock live 200)
+Updated: 2026-12-08 18:55 UTC (QA fire: all live checks PASS, city hubs live, no new feedback)
 Prev: 2026-12-08 16:15 UTC (distribution fire: S22 added; kpi.yml cron not firing, dispatched manually).
 
 ## Company
