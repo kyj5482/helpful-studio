@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-08 08:10 UTC (distribution fire: S20 added; #12 awaiting real-phone confirm; ux-availability test stale).
+Updated: 2026-12-08 08:55 UTC (product fire: guide links on /meet/time/ index; #12 awaiting real-phone confirm; ux-availability test stale).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
