@@ -56,6 +56,11 @@ _Y=[("toronto","seoul"),("toronto","tokyo"),("toronto","sydney"),("vancouver","s
  ("mexico-city","tokyo"),("mexico-city","seoul"),("mexico-city","madrid") if False else ("mexico-city","sao-paulo"),("sao-paulo","sydney"),("sao-paulo","seoul"),
  ("auckland","tokyo"),("auckland","seoul"),("auckland","mumbai"),("hong-kong","berlin"),("hong-kong","dubai")]
 PAIRS += _X + _Y
+PAIRS += [("berlin","los-angeles"),("london","los-angeles"),
+ ("london","toronto"),("london","vancouver"),("london","denver"),("london","chicago"),("london","hong-kong"),("london","tokyo"),("london","auckland"),
+ ("berlin","singapore"),("berlin","sydney"),("berlin","dubai"),("tokyo","los-angeles"),("tokyo","new-york"),("sydney","los-angeles"),
+ ("sydney","london"),("singapore","london"),("singapore","los-angeles"),("dubai","london"),("dubai","singapore"),("mumbai","london"),
+ ("mumbai","new-york"),("mumbai","los-angeles")]
 seen=set(); P=[]
 for a,b in PAIRS:
     k=frozenset((a,b))
