@@ -4,6 +4,7 @@
 
 ## Tools
 - [Overlap Meeting Poll](https://kyj5482.github.io/helpful-studio/meet/): free group meeting poll with automatic time zone conversion, no signup; paste one-click voting links into email.
+- [World Clock](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider; shareable link, nothing stored on a server.
 - [W-4 Step 4(b) Deductions Helper](https://kyj5482.github.io/helpful-studio/w4-deductions/): fills the 2026 Form W-4 Deductions Worksheet lines for tips, overtime, car loan interest and the senior deduction.
 - [Car Loan Interest Deduction Calculator](https://kyj5482.github.io/helpful-studio/car-loan/): eligibility checklist and deduction estimate for the Schedule 1-A car loan interest deduction.
 - [Tipped Occupations Search](https://kyj5482.github.io/helpful-studio/tipped-occupations/): searchable copy of the IRS list of occupations whose tips can qualify for the no-tax-on-tips deduction.

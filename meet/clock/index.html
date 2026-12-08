@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Clock — Quick Time Zone Check | Overlap</title>
+<meta name="description" content="Free world clock: see the current time in several cities at once, scrub the time to convert, and share the list. No signup, nothing stored on a server.">
+<link rel="canonical" href="https://kyj5482.github.io/helpful-studio/meet/clock/">
+<meta property="og:title" content="World Clock — quick time zone check"><meta property="og:description" content="Several cities side by side. Drag the slider to see what time it will be everywhere."><meta property="og:url" content="https://kyj5482.github.io/helpful-studio/meet/clock/"><meta property="og:image" content="https://kyj5482.github.io/helpful-studio/meet/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#0f1a2e;--muted:#5d6b82;--line:#e3e8f2;--bg:#f3f5fb;--card:#fff;--accent:#4f46e5;--soft:#eef0ff;--day:#fde68a;--night:#3b4a7a}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ecf7;--muted:#9aa7c0;--line:#27324a;--bg:#0e1424;--card:#161e33;--accent:#8b86ff;--soft:#222a4d;--day:#b8912a;--night:#2a3560}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:20px 14px 80px}a{color:var(--accent)}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;margin:.4em 0 .1em}p.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(15,26,46,.06);margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:40px;padding:6px 14px;background:var(--accent);color:#fff;font-weight:600;transition:transform .08s,filter .15s}button:active{transform:scale(.97)}button.sec{background:var(--soft);color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.city{font-weight:700}.city small{font-weight:500;color:var(--muted);margin-left:6px}
+.time{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums}.time small{font-size:.8rem;font-weight:600;color:var(--muted);margin-left:4px}
+.bar{grid-column:1/-1;height:8px;border-radius:6px;position:relative;margin-top:6px;background:linear-gradient(90deg,var(--night) 0 25%,var(--day) 33% 83%,var(--night) 92%)}
+.bar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--ink);transform:translateX(-2px)}
+.rm{background:transparent;color:var(--muted);min-height:32px;padding:2px 8px;font-size:1.1rem}.home .city:after{content:"home";font-size:.7rem;margin-left:8px;background:var(--soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+input[type=text]{width:100%;font:inherit;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}ul.res{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;max-height:240px;overflow:auto;display:none}ul.res li{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}ul.res li:hover,ul.res li.hl{background:var(--soft)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.lab{font-weight:700}.muted{color:var(--muted);font-size:.92rem}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;padding:12px;border-radius:14px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<p><a href="../">← Overlap</a></p>
+<h1>World Clock</h1><p class="sub">Quick check: what time is it in each city — and what will it be if you shift the time?</p>
+<div class="card"><label class="lab" for="q">Add a city</label><input id="q" type="text" placeholder="Seoul, London, PST, India…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res"><ul class="res" id="res" role="listbox"></ul></div>
+<div class="card" id="list" aria-live="polite"></div>
+<div class="card"><div class="lab" id="shl">Time shift: now</div><input type="range" id="sh" min="-720" max="1440" step="15" value="0" aria-labelledby="shl"><div class="ctl"><button class="sec" type="button" id="now">Now</button><button class="sec" type="button" data-d="60">+1 h</button><button class="sec" type="button" data-d="-60">−1 h</button><button class="sec" type="button" id="tom">Tomorrow same time</button><button type="button" id="share">Copy link</button></div>
+<p class="muted">The bar shows the local day: bright = daytime, dark = night. The line marks the time shown. Your list is saved only in this browser (and in the link if you copy it).</p></div>
+<a class="cta" href="../">Need to schedule a meeting across these zones? Make a free poll →</a>
+<p class="muted">Related: <a href="../time/">best meeting times between city pairs</a> · <a href="../../blog/daylight-saving-dates-2026-2027/">daylight saving dates 2026–2027</a> · <a href="../privacy/">privacy</a></p>
+</main>
+<script>
+const CITIES=[['Asia/Seoul','Seoul','South Korea','kst korea 서울 한국'],['Asia/Tokyo','Tokyo','Japan','jst japan'],['Asia/Shanghai','Shanghai','China','beijing cst china'],['Asia/Hong_Kong','Hong Kong','China','hkt'],['Asia/Singapore','Singapore','Singapore','sgt'],['Asia/Bangkok','Bangkok','Thailand',''],['Asia/Ho_Chi_Minh','Ho Chi Minh City','Vietnam','saigon hanoi'],['Asia/Manila','Manila','Philippines',''],['Asia/Jakarta','Jakarta','Indonesia',''],['Asia/Kolkata','Mumbai / Delhi','India','ist india bangalore'],['Asia/Karachi','Karachi','Pakistan',''],['Asia/Dubai','Dubai','UAE','gst abu dhabi'],['Asia/Riyadh','Riyadh','Saudi Arabia',''],['Europe/Istanbul','Istanbul','Turkey',''],['Asia/Jerusalem','Tel Aviv','Israel',''],['Africa/Cairo','Cairo','Egypt',''],['Africa/Lagos','Lagos','Nigeria',''],['Africa/Nairobi','Nairobi','Kenya',''],['Africa/Johannesburg','Johannesburg','South Africa','sast'],['Europe/London','London','United Kingdom','gmt bst uk'],['Europe/Dublin','Dublin','Ireland',''],['Europe/Lisbon','Lisbon','Portugal',''],['Europe/Paris','Paris','France','cet cest'],['Europe/Berlin','Berlin','Germany','cet cest'],['Europe/Madrid','Madrid','Spain',''],['Europe/Rome','Rome','Italy',''],['Europe/Amsterdam','Amsterdam','Netherlands',''],['Europe/Stockholm','Stockholm','Sweden',''],['Europe/Warsaw','Warsaw','Poland',''],['Europe/Athens','Athens','Greece','eet'],['Europe/Kyiv','Kyiv','Ukraine',''],['Europe/Moscow','Moscow','Russia','msk'],['UTC','UTC','Coordinated Universal Time','utc gmt zulu'],['America/St_Johns','St. John\'s','Canada',''],['America/Halifax','Halifax','Canada','ast'],['America/New_York','New York','USA','est edt eastern nyc boston miami'],['America/Toronto','Toronto','Canada','est edt eastern'],['America/Chicago','Chicago','USA','cst cdt central dallas houston'],['America/Mexico_City','Mexico City','Mexico',''],['America/Denver','Denver','USA','mst mdt mountain'],['America/Phoenix','Phoenix','USA','mst'],['America/Los_Angeles','Los Angeles','USA','pst pdt pacific seattle san francisco la'],['America/Vancouver','Vancouver','Canada','pst pdt pacific'],['America/Anchorage','Anchorage','USA','akst akdt alaska'],['Pacific/Honolulu','Honolulu','USA','hst hawaii'],['America/Bogota','Bogotá','Colombia',''],['America/Lima','Lima','Peru',''],['America/Santiago','Santiago','Chile',''],['America/Sao_Paulo','São Paulo','Brazil','brt brasilia'],['America/Argentina/Buenos_Aires','Buenos Aires','Argentina',''],['Australia/Perth','Perth','Australia','awst'],['Australia/Sydney','Sydney','Australia','aest aedt melbourne'],['Australia/Brisbane','Brisbane','Australia','aest'],['Pacific/Auckland','Auckland','New Zealand','nzst nzdt']];
+const $=id=>document.getElementById(id),MY=Intl.DateTimeFormat().resolvedOptions().timeZone;
+const info=id=>CITIES.find(c=>c[0]===id)||[id,id.split('/').pop().replace(/_/g,' '),'',''];
+let zones=[],shift=0;
+try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h)zones=h.split(',').filter(z=>{try{Intl.DateTimeFormat('en',{timeZone:z});return true}catch{return false}}).slice(0,12)}catch{}
+if(!zones.length)try{zones=JSON.parse(localStorage.getItem('clockZones')||'[]')}catch{}
+if(!zones.length){zones=[...new Set(['Asia/Seoul',MY,'America/Los_Angeles','America/New_York','Europe/London'])]}
+const save=()=>{try{localStorage.setItem('clockZones',JSON.stringify(zones))}catch{}history.replaceState(null,'','#c='+zones.join(','))};
+const fmt=(ms,tz,o)=>new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},o)).format(new Date(ms));
+function parts(ms,tz){const o={};for(const p of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)))o[p.type]=+p.value;return o}
+function off(ms,tz){const p=parts(ms,tz);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(ms/60000)*60000)/60000)}
+function draw(){
+  const ms=Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();
+  zones.forEach((z,i)=>{const [,city,country]=info(z),p=parts(ms,z),o=off(ms,z),d=o-base,row=document.createElement('div');row.className='row'+(z===MY?' mine':'')+(i===0?' home':'');
+    const dd=(()=>{const a=parts(ms,zones[0]);const x=Date.UTC(p.year,p.month-1,p.day)-Date.UTC(a.year,a.month-1,a.day);return Math.round(x/864e5)})();
+    const rel=i===0?'':(d===0?'same time':(d>0?'+':'−')+Math.floor(Math.abs(d)/60)+(Math.abs(d)%60?':'+String(Math.abs(d)%60).padStart(2,'0'):'')+' h')+(dd?(dd>0?' · tomorrow':' · yesterday'):'');
+    const sign=o<0?'−':'+',ao=Math.abs(o);
+    row.innerHTML='<div class="city"></div><div class="time"></div><div class="bar"><i></i></div>';
+    row.querySelector('.city').append(city,Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{weekday:'short',month:'short',day:'numeric'})+' · UTC'+sign+Math.floor(ao/60)+(ao%60?':'+String(ao%60).padStart(2,'0'):'')+(rel?' · '+rel:'')}));
+    const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)[0]}));
+    row.querySelector('i').style.left=((p.hour%24)*60+p.minute)/14.4+'%';
+    if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{zones.splice(i,1);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
+    box.append(row)});
+  $('shl').textContent='Time shift: '+(shift===0?'now':(shift>0?'+':'−')+Math.floor(Math.abs(shift)/60)+' h'+(Math.abs(shift)%60?' '+Math.abs(shift)%60+' min':''));$('sh').value=shift}
+const q=$('q'),res=$('res');let hl=0,list=[];
+function search(){const s=q.value.trim().toLowerCase();list=s?CITIES.filter(c=>(c[1]+' '+c[2]+' '+c[3]+' '+c[0]).toLowerCase().includes(s)&&!zones.includes(c[0])).slice(0,8):[];res.replaceChildren(...list.map((c,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=c[1]+' · '+c[2]+' · '+fmt(Date.now(),c[0],{hour:'numeric',minute:'2-digit'});li.onclick=()=>add(c[0]);if(i===hl)li.className='hl';return li}));res.style.display=list.length?'block':'none';q.setAttribute('aria-expanded',!!list.length)}
+function add(z){if(zones.length>=12)return;zones.push(z);q.value='';hl=0;search();save();draw()}
+q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);search();e.preventDefault()}else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);search();e.preventDefault()}else if(e.key==='Enter'&&list[hl]){add(list[hl][0])}};
+$('sh').oninput=e=>{shift=+e.target.value;draw()};$('now').onclick=()=>{shift=0;draw()};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{shift=Math.max(-720,Math.min(1440,shift+ +b.dataset.d));draw()});
+$('tom').onclick=()=>{shift=1440;draw()};
+$('share').onclick=async e=>{save();try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied ✓'}catch{e.target.textContent='Copy from address bar'}setTimeout(()=>e.target.textContent='Copy link',1800)};
+save();draw();setInterval(()=>{if(shift===0)draw()},15000);
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"World Clock — Overlap","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://kyj5482.github.io/helpful-studio/meet/clock/"}</script>
+</body></html>

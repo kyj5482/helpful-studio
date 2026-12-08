@@ -124,7 +124,7 @@ button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}
 <div id="app"></div>
 <p class="muted" id="modeNote"></p>
 <p class="muted foot">Free, no ads, no accounts. Polls store only a title, times and the names people type, and are deleted 30 days after last activity. Guides: <a href="../blog/how-to-schedule-a-meeting-across-time-zones/">schedule across time zones</a> · <a href="../blog/when2meet-doodle-alternatives/">When2meet &amp; Doodle alternatives</a>. Part of <a href="../">Helpful Studio</a>.</p>
-<footer style="margin:28px 0 0;color:var(--muted);font-size:.85rem;text-align:center"><details><summary style="cursor:pointer">Privacy</summary><p style="max-width:60ch;margin:.6em auto">Overlap has no accounts, no ads and no tracking cookies. We store only the poll title, the times offered, and the names and votes guests type in. Polls are reachable only by their unguessable link. Your time zone is read in your browser; when you vote, it is saved with your vote (only so the organizer sees times in your local zone). No IP addresses or device IDs are stored by us. Nothing is sold or shared. <a href="privacy/">Full privacy page</a></p></details></footer>
+<footer style="margin:28px 0 0;color:var(--muted);font-size:.85rem;text-align:center"><p style="margin:0 0 8px"><a href="clock/">🕒 World clock: quick time check</a> · <a href="time/">Best times by city pair</a></p><details><summary style="cursor:pointer">Privacy</summary><p style="max-width:60ch;margin:.6em auto">Overlap has no accounts, no ads and no tracking cookies. We store only the poll title, the times offered, and the names and votes guests type in. Polls are reachable only by their unguessable link. Your time zone is read in your browser; when you vote, it is saved with your vote (only so the organizer sees times in your local zone). No IP addresses or device IDs are stored by us. Nothing is sold or shared. <a href="privacy/">Full privacy page</a></p></details></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
@@ -269,7 +269,7 @@ function viewHome() {
   const summary = el('p', { class: 'hint' }), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
   const seg = (opts, get, set) => { const w = el('div', { class: 'seg', role: 'group' }); const paint = () => [...w.children].forEach((b, i) => { b.classList.toggle('on', opts[i][0] === get()); b.setAttribute('aria-pressed', opts[i][0] === get()); }); opts.forEach(([v, t]) => w.append(el('button', { type: 'button', onclick: () => { set(v); paint(); refresh(true); } }, t))); paint(); return w; };
-  const dur = seg([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hr']], () => st.dur, v => st.dur = v);
+  const dur = seg([[30, '30 min'], [45, '45 min'], [60, '1 hour'], [90, '1.5 hr'], [120, '2 hours'], [180, '3 hours']], () => st.dur, v => st.dur = v);
   const stepS = seg([[60, 'Every hour'], [30, 'Every 30 min']], () => st.step, v => { st.step = v; st.avail.clear(); st.touched = false; });
   const cal = calendar(st.dates, () => refresh(true));
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
