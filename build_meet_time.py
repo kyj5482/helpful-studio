@@ -50,7 +50,12 @@ _X=[("toronto","london"),("toronto","mumbai"),("toronto","manila"),("vancouver",
  ("seoul","tokyo"),("seoul","singapore"),("seoul","dubai"),("seoul","mumbai"),("sao-paulo","los-angeles"),("sao-paulo","berlin"),
  ("sao-paulo","mumbai"),("sao-paulo","tokyo"),("chicago","berlin"),("chicago","tokyo"),("chicago","sydney"),("chicago","manila"),
  ("chicago","dubai"),("dubai","sydney"),("dubai","berlin"),("sydney","berlin"),("sydney","seoul")]
-PAIRS += _X
+_Y=[("toronto","seoul"),("toronto","tokyo"),("toronto","sydney"),("vancouver","sydney"),("vancouver","mumbai"),("denver","tokyo"),("denver","seoul"),
+ ("paris","mumbai"),("paris","singapore"),("paris","sydney"),("amsterdam","tokyo"),("amsterdam","mumbai"),("istanbul","mumbai"),("istanbul","seoul"),
+ ("lagos","mumbai"),("lagos","singapore"),("johannesburg","sydney"),("johannesburg","dubai"),("bangkok","tokyo"),("bangkok","dubai"),
+ ("mexico-city","tokyo"),("mexico-city","seoul"),("mexico-city","madrid") if False else ("mexico-city","sao-paulo"),("sao-paulo","sydney"),("sao-paulo","seoul"),
+ ("auckland","tokyo"),("auckland","seoul"),("auckland","mumbai"),("hong-kong","berlin"),("hong-kong","dubai")]
+PAIRS += _X + _Y
 seen=set(); P=[]
 for a,b in PAIRS:
     k=frozenset((a,b))
@@ -167,7 +172,7 @@ def page(a,b):
 <p>{esc(dst_note(a,b))}</p>
 <h2>FAQ</h2>
 {''.join(f'<h3>{esc(q)}</h3><p>{esc(t)}</p>' for q,t in faq)}
-<h2>Related</h2><ul>{relhtml}<li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li></ul>
+<h2>Related</h2><ul>{relhtml}<li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027 and how the gaps shift</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li></ul>
 <p class="note">Computed from the IANA time zone database for {YEAR} (dates: {s0[1]}, {s1[1]}). Times are illustrative; always confirm for your exact date.</p>
 </main></body></html>"""
     os.makedirs(f"meet/time/{slug}",exist_ok=True)
@@ -175,7 +180,7 @@ def page(a,b):
     return slug,title,short
 def index(items):
     li="".join(f'<li><a href="{s}/">{t.split(":")[1].split("(")[0].strip()}</a></li>' for s,t,_ in items)
-    open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1f6feb}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main></body></html>""")
+    open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1f6feb}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main></body></html>""")
 def main():
     items=[page(a,b) for a,b in P]; index(items)
     json.dump([s for s,_,_ in items],open("meet/time/pages.json","w"))
