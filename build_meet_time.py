@@ -179,10 +179,49 @@ def page(a,b):
     open(f"meet/time/{slug}/index.html","w").write(body)
     return slug,title,short
 def index(items):
+    hubli="".join(f'<a href="city/{c}/">{C[c][0]}</a> · ' for c in C)
     li="".join(f'<li><a href="{s}/">{t.split(":")[1].split("(")[0].strip()}</a></li>' for s,t,_ in items)
-    open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1f6feb}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main></body></html>""")
+    open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1f6feb}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p><strong>By city:</strong> {hubli}</p><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main></body></html>""")
+def hub(c):
+    n,z,r=C[c]; url=f"{BASE}/meet/time/city/{c}/"
+    partners=[(y if x==c else x) for x,y in P if c in (x,y)]
+    rows=[]
+    for p in partners:
+        pn,pz,_=C[p]
+        d0=diff_h(z,pz,SEASONS[0][1]); d1=diff_h(z,pz,SEASONS[1][1])
+        cw=ranges(comfy_window(z,pz,SEASONS[0][1])); cw1=ranges(comfy_window(z,pz,SEASONS[1][1]))
+        slug=f"{c}-and-{p}" if (c,p) in P else f"{p}-and-{c}"
+        t=lambda x:range_txt(x) if x else "none"
+        rows.append((abs(d0),f'<tr><td><a href="../../{slug}/">{pn}</a></td><td>{sgn(d0)} h</td><td>{sgn(d1)} h</td><td>{t(cw)}</td><td>{t(cw1)}</td></tr>'))
+    rows.sort(key=lambda x:x[0])
+    easy=[pn for pn in [C[p][0] for p in partners]][:0]
+    best=[(C[p][0]) for p in partners if ranges(comfy_window(z,C[p][1],SEASONS[0][1])) and ranges(comfy_window(z,C[p][1],SEASONS[1][1]))]
+    none=[C[p][0] for p in partners if not ranges(comfy_window(z,C[p][1],SEASONS[0][1])) and not ranges(comfy_window(z,C[p][1],SEASONS[1][1]))]
+    short=f"{n} ({r} time) has comfortable shared hours (8 AM-9 PM for both) with {len(best)} of {len(partners)} cities we compare, year-round."
+    if none: short+=f" No shared comfortable hour in either season with: {', '.join(none)}."
+    title=f"Best Time to Meet With {n}: Time Difference to {len(partners)} Cities"
+    desc=f"Time difference and shared working hours between {n} and {len(partners)} other cities, in {SEASONS[0][0]} and {SEASONS[1][0]} {YEAR}, DST-aware."
+    esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
+    ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Which cities overlap best with {n} working hours?","acceptedAnswer":{"@type":"Answer","text":short}}]}
+    body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} | Helpful Studio</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">
+<style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:820px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1f6feb}}nav a{{margin-right:14px}}.w{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:15px}}td,th{{border-bottom:1px solid #dde2ea;padding:6px 8px;text-align:left}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}}</style>
+<script type="application/ld+json">{json.dumps(ld)}</script></head><body><main>
+<nav><a href="{BASE}/">Home</a><a href="{BASE}/meet/">Overlap</a><a href="{BASE}/meet/time/">All city pairs</a></nav>
+<h1>Best Time to Meet With {n}</h1>
+<p><strong>Short answer:</strong> {esc(short)}</p>
+<p><a class="cta" href="../../../#/?tz={z}">Poll your {n} group in 2 minutes →</a></p>
+<h2>{n} vs {len(partners)} cities</h2>
+<p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Sorted by smallest gap.</p>
+<div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[1] for x in rows)}</tbody></table></div>
+<p style="font-size:14px;color:#5b6577">Computed from the IANA time zone database for {YEAR}. Click a city for the hour-by-hour table, 9-to-5 overlap and FAQ.</p>
+</main></body></html>"""
+    os.makedirs(f"meet/time/city/{c}",exist_ok=True)
+    open(f"meet/time/city/{c}/index.html","w").write(body)
+    return f"city/{c}"
 def main():
     items=[page(a,b) for a,b in P]; index(items)
+    hubs=[hub(c) for c in C if any(c in p for p in P)]
     json.dump([s for s,_,_ in items],open("meet/time/pages.json","w"))
-    return [s for s,_,_ in items]
+    return [s for s,_,_ in items]+hubs
 if __name__=="__main__": print(len(main()),"pages")
