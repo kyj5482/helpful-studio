@@ -22,3 +22,4 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-07 ~5 PM PST fire (01:00 UTC, product): no new feedback; live tz+two-minute PASS; shipped loading skeleton for poll view (reduced-motion safe); local ux+two-minute PASS. Next: invite preview card, touch grips.
 - 2026-12-08 QA: mobile touch grids now tap-only (no scroll painting); needs real-phone confirmation.
 - 2026-12-08 ~9 PM PST fire (04:55 UTC, product): no new feedback (Slack/issues); live tz + two-minute PASS (14/43/57 s). ux-availability test is stale vs UI (.ac.f2 gone) - needs rewrite or deletion. No site change.
+- 2026-12-08 05:55 UTC (growth fire, urgent feedback #12): removed nested vertical scroll of availability grid, compact fit columns <=5 days on phones. Local tz/two-minute/ux/resize PASS. Need real-phone confirm.
