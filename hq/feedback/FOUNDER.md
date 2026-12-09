@@ -19,3 +19,5 @@ Rule from founder (2026-12-06): "agents must collect comments like this themselv
 | 13 | 2026-12-08 | 'When can YOU meet?' table right side is slightly faded/blurred | DONE 12-08 (edge fade only when >5 days actually scroll sideways; none otherwise) |
 | 14 | 2026-12-08 | "length 시간이 더 길면?" — meeting length options too short | DONE 12-08 (UI adds 2 hours, 3 hours; worker accepts up to 240 min — worker deploys via meet-api.yml on main) |
 | 15 | 2026-12-08 | Quick world-clock page (several cities at once like a phone widget), e.g. check my Korea time fast | DONE 12-08 (/meet/clock/: search/add cities, home first, day/night bars, time-shift slider, share link; linked from /meet/, sitemap, llms) |
+| 16 | 2026-12-08 | PC: subtitle max-width differs from rest of page; length options just extended — not tidy | DONE 12-09 (lead full width; length = −/+ stepper in 15-min steps up to 4 h + quick chips) |
+| 17 | 2026-12-08 | World clock: I want to enter a date/time in ONE zone and see when it is in the other zones (converter) | DONE 12-09 (clock: "Convert a specific date & time" card: pick city chip + date + time → all cities) |

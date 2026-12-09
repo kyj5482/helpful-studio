@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-08 23:58 UTC (distribution fire: S24 added; no feedback; live 200)
+Updated: 2026-12-09 01:10 UTC (product fire: #16 length stepper+lead width, #17 clock converter shipped; verify live)
 Prev: 2026-12-08 16:15 UTC (distribution fire: S22 added; kpi.yml cron not firing, dispatched manually).
 
 ## Company
