@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-09 03:00 UTC (QA fire: all live checks PASS incl. #16/#17 and EST/EDT guide; next dept hour 3 = distribution)
+Updated: 2026-12-09 04:00 UTC (distribution fire: S25 added; next hour 0 = product)
 Prev: 2026-12-08 16:15 UTC (distribution fire: S22 added; kpi.yml cron not firing, dispatched manually).
 
 ## Company
