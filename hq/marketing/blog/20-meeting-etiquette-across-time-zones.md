@@ -10,7 +10,7 @@ topic: meet
 
 ## Write the time so it cannot be misread
 - Include weekday and date: "Thursday Dec 10", not "tomorrow".
-- Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China.
+- Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
 - Show at least two zones for small groups, or send a poll so each person sees their own local time.
 - Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
 

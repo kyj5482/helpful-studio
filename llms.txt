@@ -34,6 +34,7 @@
 - [Async vs Live Meetings Across Time Zones: When to Skip the Call](https://kyj5482.github.io/helpful-studio/blog/async-vs-live-meetings-across-time-zones/): A practical rule for distributed teams: when a written update beats a live call, how much overlap you actually need, and how to find the one shared hour when you do meet.
 - [Time Zone Meeting Etiquette: Writing Invites Nobody Misreads](https://kyj5482.github.io/helpful-studio/blog/time-zone-meeting-etiquette/): How to write meeting times that cannot be misread across time zones: city plus date, 24-hour or AM/PM, daylight saving traps, and fair rotation of awkward slots.
 - [Daylight Saving Time Dates 2026–2027: When Time Zone Gaps Change](https://kyj5482.github.io/helpful-studio/blog/daylight-saving-dates-2026-2027/): Clock-change dates for the US, UK/EU, Australia, New Zealand and Chile in 2026 and 2027, and which city pairs get a shifted gap (and for how many weeks).
+- [EST vs EDT, PST vs PDT: Which One to Write in a Meeting Invite](https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/): What EST, EDT, CST, MST, PST and PDT mean, the UTC offsets and 2026-2027 switch dates, and why writing a city is safer than writing an abbreviation.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources

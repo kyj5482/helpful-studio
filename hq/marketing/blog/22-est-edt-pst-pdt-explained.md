@@ -1,0 +1,56 @@
+---
+title: "EST vs EDT, PST vs PDT: Which One to Write in a Meeting Invite"
+slug: est-vs-edt-pst-vs-pdt
+description: "What EST, EDT, CST, MST, PST and PDT mean, the UTC offsets and 2026-2027 switch dates, and why writing a city is safer than writing an abbreviation."
+topic: meet
+---
+# EST vs EDT, PST vs PDT: Which One to Write in a Meeting Invite
+
+**Short answer:** EST and PST are the *winter* (standard) times of the US Eastern and Pacific zones; EDT and PDT are the *summer* (daylight) versions, one hour later on the clock. If you are not sure which one is in effect on the meeting date, write "ET" or "PT", or better, the city: "9:00 AM Los Angeles".
+
+## The abbreviations and their UTC offsets
+
+| Zone | Winter | Offset | Summer | Offset |
+|---|---|---|---|---|
+| US Eastern | EST | UTC−5 | EDT | UTC−4 |
+| US Central | CST | UTC−6 | CDT | UTC−5 |
+| US Mountain | MST | UTC−7 | MDT | UTC−6 |
+| US Pacific | PST | UTC−8 | PDT | UTC−7 |
+
+The generic names ET, CT, MT and PT cover both halves of the year and are always correct for the region.
+
+## When the US switches
+
+Clocks go forward on the second Sunday of March and back on the first Sunday of November.
+
+| Year | Spring forward (to EDT/PDT) | Fall back (to EST/PST) |
+|---|---|---|
+| 2026 | Sunday March 8 | Sunday November 1 |
+| 2027 | Sunday March 14 | Sunday November 7 |
+
+Europe switches on the last Sunday of March and October, so the New York to London gap is 4 hours for a few weeks instead of the usual 5. See the [daylight saving dates guide](../daylight-saving-dates-2026-2027/) for the exact weeks.
+
+## Common mistakes
+
+- **Writing EST in July.** New York is on EDT in summer. Most calendar apps will still convert correctly if you send an invite, but a plain-text time will mislead people.
+- **Arizona and Hawaii do not change clocks.** Phoenix is MST all year, so in summer it matches Los Angeles (PDT), not Denver.
+- **CST is not only US Central.** It also means China Standard Time and Cuba Standard Time. IST can mean India, Israel or Ireland.
+- **Recurring meetings drift.** A weekly "9 AM PT" call stays at 9 AM for Los Angeles but moves by an hour for London or Berlin when only one side changes clocks.
+
+## A safe format
+
+"Thursday Dec 10, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)". Weekday, date, city. More habits are in [time zone meeting etiquette](../time-zone-meeting-etiquette/).
+
+## Skip the conversion
+
+With an [Overlap poll](../../meet/) every guest sees the options in their own zone automatically, and the [world clock](../../meet/clock/) converts a specific date and time between cities. For two cities, the [city pair guides](../../meet/time/) show the overlap hours for winter and summer.
+
+## FAQ
+
+**Is it EST or EDT right now?** From the first Sunday of November to the second Sunday of March the US East Coast is on EST (UTC−5); the rest of the year it is on EDT (UTC−4).
+
+**Should I write PST or PT?** Write PT if you mean "Pacific time, whichever applies". Write PST or PDT only when you are certain which one is in effect on that date.
+
+**Why does my calendar show a different time than the invite text?** Calendars convert using the city's rules for that exact date, while a typed abbreviation may be wrong for that date. Trust the calendar entry.
+
+**Which US states do not observe daylight saving?** Arizona (except the Navajo Nation) and Hawaii stay on standard time all year, as do US territories such as Puerto Rico.
