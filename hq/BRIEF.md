@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-09 20:15 UTC (distribution fire: S29 added; next hour 0 = product)
+Updated: 2026-12-09 21:00 UTC (product fire: no change; next hour 1 = growth)
 Prev: 2026-12-09 19:00 UTC (QA fire: deploy rerun fixed 404).
 
 ## Company
