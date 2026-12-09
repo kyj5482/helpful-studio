@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-09 13:10 UTC (product fire; next hour 1 = growth)
+Updated: 2026-12-09 14:30 UTC (growth fire; next hour 2 = QA)
 Prev: 2026-12-08 16:15 UTC (distribution fire: S22 added; kpi.yml cron not firing, dispatched manually).
 
 ## Company
@@ -18,6 +18,6 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; 
 ## Company OS: hq/COMPANY.md (department rotation by UTC hour mod 4: 0 product, 1 SEO/GEO content, 2 QA/trust, 3 distribution+KPI+weekly review). KPIs: hq/dash/meet-kpis.csv (daily workflow kpi.yml).
 
 ## Open items (top)
-1 invite preview card (generic og:image DONE 12-08; per-poll impossible on static Pages); 2 touch check of resize grips on real phone; 3 signed per-guest one-click vote links (email); 6 PWA; 7 GEO: (city hubs DONE 12-08) more guides (DST guide + links DONE 12-08); 8 (privacy page DONE /meet/privacy/); 9 Shorts scripts for Overlap; 10 GoatCounter events.
+1 invite preview card (generic og:image DONE 12-08; per-poll impossible on static Pages); 2 touch check of resize grips on real phone; 3 signed per-guest one-click vote links (email); 6 PWA; 7 GEO: (rotation guide DONE 12-09; city hubs DONE 12-08) more guides (DST guide + links DONE 12-08); 8 (privacy page DONE /meet/privacy/); 9 Shorts scripts for Overlap; 10 GoatCounter events.
 Asks open for founder: post Shorts S14-S27; outreach drafts O01; directory drafts D01; post launch draft L01 (hq/marketing/launch); GoatCounter read-only token (never in chat). /meet/time/ (34 pairs + index) LIVE-verified 200 after a Pages rerun (deploy failed once at 17:57, rerun fixed). Growth 12-07 14:00 PT: /meet/time/ now 98 pairs LIVE (200). Next growth: evergreen guides (async vs sync, etiquette by region), IndexNow. QA 12-07: tz+two-minute PASS live, API health ok, write rate limit exists (30/min/IP, 60 guests/poll), JSON-LD valid, canonical added to /meet/. No dedicated privacy page (text inside /meet/); GH Pages cannot set security headers.
 Note: GoatCounter is NOT in the repo (no 3rd-party scripts on /meet/); item 10 needs founder account+approval — don't chase; use D1 KPIs instead.
