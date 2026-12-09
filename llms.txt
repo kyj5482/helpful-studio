@@ -36,6 +36,7 @@
 - [Daylight Saving Time Dates 2026–2027: When Time Zone Gaps Change](https://kyj5482.github.io/helpful-studio/blog/daylight-saving-dates-2026-2027/): Clock-change dates for the US, UK/EU, Australia, New Zealand and Chile in 2026 and 2027, and which city pairs get a shifted gap (and for how many weeks).
 - [EST vs EDT, PST vs PDT: Which One to Write in a Meeting Invite](https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/): What EST, EDT, CST, MST, PST and PDT mean, the UTC offsets and 2026-2027 switch dates, and why writing a city is safer than writing an abbreviation.
 - [Scheduling Clients in Other Time Zones: A Freelancer's Playbook](https://kyj5482.github.io/helpful-studio/blog/scheduling-clients-other-time-zones-freelancer/): How freelancers and consultants can book calls with clients in other time zones: publish core hours, offer 2-3 options, confirm with city and date, and avoid daylight saving surprises.
+- [How Long Should a Cross-Time-Zone Meeting Be? 25, 45 or 60 Minutes](https://kyj5482.github.io/helpful-studio/blog/how-long-should-a-cross-time-zone-meeting-be/): Pick the right length for a meeting across time zones: why 25 or 45 minutes beats 30 or 60, how length changes the number of overlap slots, and when to split a call or go async.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
