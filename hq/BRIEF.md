@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-09 22:10 UTC (growth fire: date-line guide; next hour 2 = QA verify live)
+Updated: 2026-12-09 22:56 UTC (QA fire: all live checks PASS; next hour 3 = distribution)
 Prev: 2026-12-09 19:00 UTC (QA fire: deploy rerun fixed 404).
 
 ## Company
