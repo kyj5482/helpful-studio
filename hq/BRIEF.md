@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 16:15 UTC (distribution fire: Shorts S34; no feedback)
+Updated: 2026-12-10 17:05 UTC (product fire: no feedback, all PASS, no change)
 Prev: 2026-12-09 19:00 UTC (QA fire: deploy rerun fixed 404).
 
 ## Company
