@@ -10,4 +10,4 @@
 - 2026-12-10 19:55 UTC distribution: START-HERE posting kit; asks consolidated.
 - 2026-12-10 21:15 UTC product: shipped #9 one-tap personal vote links (meet/index.html), test meet/quickvote.playwright.js; live PASS.
 - 2026-12-10 21:58 UTC growth: Europe-Asia guide; /meet/ FAQ + FAQPage JSON-LD; llms one-tap wording.
-2026-12-10 23:15 UTC QA: 404.html (reversed city-pair redirect) + notfound test; sitemap 241/241 200; JSON-LD 0 errors.
+2026-12-10 22:57 UTC QA: 404.html (reversed city-pair redirect) + notfound test; sitemap 241/241 200; JSON-LD 0 errors.
