@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 22:57 UTC (QA fire: 404 page + reversed-pair redirect; JSON-LD audit clean)
-Prev: 2026-12-10 21:58 UTC (growth: Europe-Asia guide + /meet/ FAQ).
+Updated: 2026-12-11 00:10 UTC (distribution fire: KPI 12-10 + <details> restyle)
+Prev: 2026-12-10 22:57 UTC (QA: 404 page + reversed-pair redirect).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -18,14 +18,14 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; 
 ## Company OS: hq/COMPANY.md (department rotation by UTC hour mod 4: 0 product, 1 SEO/GEO content, 2 QA/trust, 3 distribution+KPI+weekly review). KPIs: hq/dash/meet-kpis.csv (daily workflow kpi.yml).
 
 ## Open items (top)
-1 restyle native <details> summaries in organizer panel (look default); 2 touch check of resize grips on real phone; 3 (one-tap vote links DONE 12-10; maybe 'Copy all personal emails' + .ics in done card); 6 PWA; 7 GEO: (rotation guide DONE 12-09; city hubs DONE 12-08) more guides (DST guide + links DONE 12-08); 8 (privacy page DONE /meet/privacy/); 9 Shorts scripts for Overlap; 10 GoatCounter events.
+(1 <details> restyle DONE 12-11); 1b KPI hygiene: live tests create real polls (12-10: 45/24h, 0 votes) → tag test polls (title prefix) and exclude in kpi.yml; 2 touch check of resize grips on real phone; 3 (one-tap vote links DONE 12-10; maybe 'Copy all personal emails' + .ics in done card); 6 PWA; 7 GEO: (rotation guide DONE 12-09; city hubs DONE 12-08) more guides (DST guide + links DONE 12-08); 8 (privacy page DONE /meet/privacy/); 9 Shorts scripts for Overlap; 10 GoatCounter events.
 Asks open for founder: ONE ranked 15-min kit hq/marketing/START-HERE.md (AlternativeTo, r/SideProject, Short S16) — point founder there instead of listing S14-S34; Distribution fires: stop adding Shorts until founder posts; refine kit / reply drafts instead; decide GoatCounter script on frozen tax blog template; phone touch check of resize grips.
 Facts: write rate limit 30/min/IP, 60 guests/poll; GH Pages cannot set security headers; GoatCounter NOT on /meet/ (use D1 KPIs; kpi.yml row lands ~23:40 UTC daily).
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); /meet/time/ 166 pages.
 ## Recent fires (last ~6)
-- 12-10 19:55 distribution: START-HERE.md posting kit (verified 30-day delete claim); asks.csv per-Short rows merged.
 - 12-10 21:15 product: #9 one-tap personal vote links live; quickvote test added; live two-minute+quickvote PASS.
 - 12-10 21:58 growth: Europe-Asia guide; /meet/ visible FAQ + FAQPage JSON-LD (one-tap email answers); llms wording.
 - 12-10 22:57 QA: /404.html (noindex, house style) redirects reversed city-pair URLs (london-and-tokyo → tokyo-and-london); pages.yml copies 404.html; sitemap 241/241 200; JSON-LD 426 blocks/229 FAQPage 0 errors; live tz/two-minute/quickvote PASS.
-Next: distribution (UTC 23 → 3): KPI 12-10 row; refine START-HERE, no new Shorts; then product #1 restyle <details>.
+- 12-11 00:10 distribution: KPI 12-10 (polls 204, 24h 45 mostly tests, votes 0); /meet/ <details> restyled (open item #1).
+Next: product (UTC 0/1 → verify live <details>, then 1b KPI hygiene); kpi.yml cron 08:30 UTC actually runs ~23:40 — dispatch manually if row missing.
