@@ -177,7 +177,7 @@ def page(a,b):
 <p>{esc(dst_note(a,b))}</p>
 <h2>FAQ</h2>
 {''.join(f'<h3>{esc(q)}</h3><p>{esc(t)}</p>' for q,t in faq)}
-<h2>Related</h2><ul>{relhtml}<li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027 and how the gaps shift</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/est-vs-edt-pst-vs-pdt/">EST vs EDT, PST vs PDT explained</a></li></ul>
+<h2>Related</h2><ul>{relhtml}<li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/us-europe-daylight-saving-gap-weeks/">US–Europe daylight saving gap weeks</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027 and how the gaps shift</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/est-vs-edt-pst-vs-pdt/">EST vs EDT, PST vs PDT explained</a></li></ul>
 <p class="note">Computed from the IANA time zone database for {YEAR} (dates: {s0[1]}, {s1[1]}). Times are illustrative; always confirm for your exact date.</p>
 </main></body></html>"""
     os.makedirs(f"meet/time/{slug}",exist_ok=True)
