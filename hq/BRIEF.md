@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 11:00 UTC (QA fire: all live PASS; next distribution)
+Updated: 2026-12-10 12:20 UTC (distribution fire: Shorts S33; next product/vote links)
 Prev: 2026-12-09 19:00 UTC (QA fire: deploy rerun fixed 404).
 
 ## Company
@@ -32,3 +32,4 @@ Note: GoatCounter is NOT in the repo (no 3rd-party scripts on /meet/); item 10 n
 - 2026-12-10 09:05 UTC (1:05 AM PT) product fire: no new feedback (Slack no new founder msgs; issue #3 old); live tz+two-minute PASS (14/43/57 s); /meet/, clock, time, privacy 200; no code change. KPI 12-09 polls 159/votes_24h 0. Next: vote links, growth.
 - 2026-12-10 09:55 UTC growth: half-hour-zones guide shipped (verify live 200 next QA). No feedback.
 - 2026-12-10 11:00 UTC (3:00 AM PT) QA fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); /meet/, privacy, clock, time, half-hour guide, DST-gap guide, sitemap, llms, robots 200; API /api/health ok; KPI 12-09 polls 159/votes_24h 0; cost $0. No change. Next: distribution, vote links.
+- 2026-12-10 12:20 UTC (4:20 AM PT) distribution fire: no new feedback (Slack only agent posts; issue #3 old); KPI 12-09 polls 159/votes_24h 0; /meet/, time, API ok; added Shorts S33 (async vs live). Next: vote links, product.
