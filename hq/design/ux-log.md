@@ -10,3 +10,4 @@
 2026-12-10 17:05 UTC (9:05 AM PT) product fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); /meet/, clock, time, privacy 200; no code change. KPI 12-09 polls 159/votes_24h 0. Next: vote links, growth.
 2026-12-10 21:15 UTC (1:15 PM PT) product: #9 one-tap personal vote links shipped (confirm card, merge, no auto-save on GET for scanner safety); screenshots 390/1000 read: card clean, guest greeted by name; organizer per-guest copy buttons. Minor debt: native <details> summaries look default.
 2026-12-10 21:58 UTC (1:58 PM PT) growth: added muted 'Questions' FAQ under /meet/ tool (4 Q&A, bold UI labels, hidden on poll view); 390/1000 screenshots read: readable, no overflow. Debt unchanged: native <details> Privacy summary.
+2026-12-10 23:15 UTC (3:15 PM PT) QA: new 404 page in house style (cards, dark mode); reversed city-pair URLs now redirect instead of dead-ending; 390px screenshot read, no overflow.
