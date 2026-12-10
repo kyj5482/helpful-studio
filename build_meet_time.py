@@ -29,6 +29,14 @@ C = {  # slug: (name, IANA zone, country/region phrase)
  "bangkok": ("Bangkok", "Asia/Bangkok", "Thailand"),
  "auckland": ("Auckland", "Pacific/Auckland", "New Zealand"),
  "denver": ("Denver", "America/Denver", "US Mountain"),
+ "madrid": ("Madrid", "Europe/Madrid", "Spain"),
+ "warsaw": ("Warsaw", "Europe/Warsaw", "Poland"),
+ "cairo": ("Cairo", "Africa/Cairo", "Egypt"),
+ "nairobi": ("Nairobi", "Africa/Nairobi", "Kenya"),
+ "jakarta": ("Jakarta", "Asia/Jakarta", "Indonesia"),
+ "taipei": ("Taipei", "Asia/Taipei", "Taiwan"),
+ "buenos-aires": ("Buenos Aires", "America/Argentina/Buenos_Aires", "Argentina"),
+ "bogota": ("Bogotá", "America/Bogota", "Colombia"),
 }
 PAIRS = [("los-angeles","seoul"),("new-york","seoul"),("los-angeles","london"),("new-york","london"),("los-angeles","tokyo"),
  ("new-york","tokyo"),("los-angeles","mumbai"),("new-york","mumbai"),("los-angeles","berlin"),("new-york","berlin"),
@@ -61,6 +69,11 @@ PAIRS += [("berlin","los-angeles"),("london","los-angeles"),
  ("berlin","singapore"),("berlin","sydney"),("berlin","dubai"),("tokyo","los-angeles"),("tokyo","new-york"),("sydney","los-angeles"),
  ("sydney","london"),("singapore","london"),("singapore","los-angeles"),("dubai","london"),("dubai","singapore"),("mumbai","london"),
  ("mumbai","new-york"),("mumbai","los-angeles")]
+PAIRS += [("madrid","new-york"),("madrid","los-angeles"),("madrid","mexico-city"),("madrid","buenos-aires"),("madrid","tokyo"),("madrid","mumbai"),
+ ("warsaw","new-york"),("warsaw","london"),("warsaw","mumbai"),("warsaw","los-angeles"),("cairo","london"),("cairo","new-york"),("cairo","dubai"),("cairo","mumbai"),
+ ("nairobi","london"),("nairobi","new-york"),("nairobi","dubai"),("nairobi","mumbai"),("jakarta","london"),("jakarta","sydney"),("jakarta","singapore"),("jakarta","new-york"),
+ ("taipei","los-angeles"),("taipei","new-york"),("taipei","tokyo"),("taipei","london"),("buenos-aires","new-york"),("buenos-aires","london"),("buenos-aires","los-angeles"),
+ ("bogota","new-york"),("bogota","los-angeles"),("bogota","london"),("bogota","madrid"),("buenos-aires","sao-paulo")]
 seen=set(); P=[]
 for a,b in PAIRS:
     k=frozenset((a,b))
