@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 05:10 UTC (product fire; next hour 1 = growth)
+Updated: 2026-12-10 06:30 UTC (growth fire; next hour 2 = QA)
 Prev: 2026-12-09 19:00 UTC (QA fire: deploy rerun fixed 404).
 
 ## Company
@@ -25,3 +25,5 @@ Note: GoatCounter is NOT in the repo (no 3rd-party scripts on /meet/); item 10 n
 - 2026-12-10 00:55 UTC (4:55 PM PT 12-09) product fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); live 200s; no code change. KPI 12-09 polls 159/votes_24h 0. Next: vote links, growth.
 - 2026-12-10 03:58 UTC (7:58 PM PT 12-09) distribution fire: no new feedback (#18 done; issue #3 old); KPI 12-09 polls 159/votes_24h 0; live /meet/, API ok; added Shorts S31 (EST vs EDT). Next: vote links, product.
 - 2026-12-10 05:10 UTC (9:10 PM PT 12-09) product fire: no new feedback (Slack no founder msgs; issue #3 old); live tz+two-minute PASS (14/43/57 s); /meet/ 390+1000px no overflow/no console errors; /meet/, clock, time, privacy, API 200; no code change. KPI 12-09 polls 159/votes_24h 0. Next: vote links, growth.
+
+- 2026-12-10 06:30 UTC (10:30 PM PT 12-09) growth fire: new guide /blog/us-europe-daylight-saving-gap-weeks/ (verify live 200 next QA); tz PASS; no feedback. Next: QA live verify, vote links, distribution.
