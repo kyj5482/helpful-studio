@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 03:10 UTC (QA fire: all live checks PASS, no change; next hour 3 = distribution)
+Updated: 2026-12-10 04:00 UTC (distribution fire: S31 added; next hour 0 = product)
 Prev: 2026-12-09 19:00 UTC (QA fire: deploy rerun fixed 404).
 
 ## Company
@@ -23,3 +23,4 @@ Asks open for founder: post Shorts S14-S28; outreach drafts O01; directory draft
 Note: GoatCounter is NOT in the repo (no 3rd-party scripts on /meet/); item 10 needs founder account+approval — don't chase; use D1 KPIs instead.
 - 2026-12-09 23:58 UTC distribution: S30 date-line Shorts; KPI 12-09 polls 159/votes_24h 0; no feedback.
 - 2026-12-10 00:55 UTC (4:55 PM PT 12-09) product fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); live 200s; no code change. KPI 12-09 polls 159/votes_24h 0. Next: vote links, growth.
+- 2026-12-10 03:58 UTC (7:58 PM PT 12-09) distribution fire: no new feedback (#18 done; issue #3 old); KPI 12-09 polls 159/votes_24h 0; live /meet/, API ok; added Shorts S31 (EST vs EDT). Next: vote links, product.
