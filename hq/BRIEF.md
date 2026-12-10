@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 21:58 UTC (growth fire: Europe-Asia guide + /meet/ FAQ)
-Prev: 2026-12-10 21:15 UTC (product: #9 one-tap personal vote links live).
+Updated: 2026-12-10 23:15 UTC (QA fire: 404 page + reversed-pair redirect; JSON-LD audit clean)
+Prev: 2026-12-10 21:58 UTC (growth: Europe-Asia guide + /meet/ FAQ).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -9,7 +9,7 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU
 - Overlap /meet/ (MAIN): no-signup cross-time-zone meeting poll. Live https://kyj5482.github.io/helpful-studio/meet/ ; API Cloudflare Worker+D1 https://overlap-api.helpfulstudio.workers.dev (workflow meet-api.yml; token secret CLOUDFLARE_API_TOKEN set, account id auto-found). Flow: guests' cities → name/length → days → my hours (Teams-style blocks, resize grips) → share. Voters see their own zone; organizer 'Personal emails per guest' → per-guest email whose links (?slot=i&as=Name) open a 'One tap to answer' card (tap saves, merges; no save on GET); best-times shows who can't make it; final card with attendees' local times; guest tz stored.
 - Tax tools (/deductions, /overtime, /car-loan, /w4-deductions, /tipped-occupations) + ~20 blog posts: FROZEN (fix errors only).
 
-## Tests (must pass; run vs LIVE after deploy): node meet/tz.test.js ; node meet/two-minute.playwright.js <url> (budget 120 s, fastest ≤ 6 actions) ; meet/quickvote.playwright.js <url> <shotdir> (mock; works vs LIVE too), meet/ux*.playwright.js, meet/resize.playwright.js (serve repo: python3 -m http.server 8765, mock via config override).
+## Tests (must pass; run vs LIVE after deploy): node meet/tz.test.js ; node meet/two-minute.playwright.js <url> (budget 120 s, fastest ≤ 6 actions) ; meet/quickvote.playwright.js <url> <shotdir> (mock; works vs LIVE too), meet/ux*.playwright.js, meet/resize.playwright.js, meet/notfound.playwright.js [base] (404 + reversed city-pair redirect; default LIVE) (serve repo: python3 -m http.server 8765, mock via config override).
 
 ## Process
 Feedback ledger hq/feedback/FOUNDER.md (+ Slack #helpful-studio, GitHub issues, own first-user critique). Design log hq/design/ux-log.md (append 3 lines per fire). Daily: reference look → 1-3 improvements → live test with screenshots (read them) → log.
@@ -24,8 +24,8 @@ Facts: write rate limit 30/min/IP, 60 guests/poll; GH Pages cannot set security 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); /meet/time/ 166 pages.
 ## Recent fires (last ~6)
-- 12-10 19:10 QA: deploy retry in pages.yml; guide live 200; tz+two-minute PASS live; API ok; $0. KPI 12-09 polls 159/votes_24h 0.
 - 12-10 19:55 distribution: START-HERE.md posting kit (verified 30-day delete claim); asks.csv per-Short rows merged.
 - 12-10 21:15 product: #9 one-tap personal vote links live; quickvote test added; live two-minute+quickvote PASS.
 - 12-10 21:58 growth: Europe-Asia guide; /meet/ visible FAQ + FAQPage JSON-LD (one-tap email answers); llms wording.
-Next: QA (UTC 22-23 → mod 4 = 2): validate FAQPage JSON-LD (/meet/ + guide), security/perf checks; then product #1 restyle <details>.
+- 12-10 23:15 QA: /404.html (noindex, house style) redirects reversed city-pair URLs (london-and-tokyo → tokyo-and-london); pages.yml copies 404.html; sitemap 241/241 200; JSON-LD 426 blocks/229 FAQPage 0 errors; live tz/two-minute/quickvote PASS.
+Next: distribution (UTC 23 → 3): KPI 12-10 row; refine START-HERE, no new Shorts; then product #1 restyle <details>.
