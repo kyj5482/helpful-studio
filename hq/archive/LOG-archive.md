@@ -25,3 +25,5 @@
 - Chose wedge: new 2025–2028 deductions (tax season starts Jan 2027).
 - Built Tool #1 draft (client-side, no tracking). Not public yet.
 - Set up daily CEO run (scheduled) and founder dashboard.
+(older entries archived in hq/archive/LOG-archive.md)
+- 2026-12-06 fire: IRS Trump Accounts pages -> fact pack; blog post 11 (claim + $1,000 election) + Short S09. QA: every claim traced to pack; unverified items (limits, taxes) explicitly excluded. 11 posts.

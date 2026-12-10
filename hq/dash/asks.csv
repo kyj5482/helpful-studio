@@ -1,17 +1,18 @@
 ask,why,cost,status
-"Post first YouTube Short (scripts in hq/marketing/shorts)",Only distribution channel until search indexes the site,$0,Open
-"Create GoatCounter read-only API token (Settings > API); keep it private",Lets the dashboard show DAU automatically,$0,Open
+Post first YouTube Short (scripts in hq/marketing/shorts),Only distribution channel until search indexes the site,$0,Open
+Create GoatCounter read-only API token (Settings > API); keep it private,Lets the dashboard show DAU automatically,$0,Open
 Custom domain (later),Trust and SEO,~$12/yr,Later
 "Merge draft PR #2 (blog 12) to deploy — scheduled runs now push to a branch, not main",Deploy needs merge,$0,Open
-"Merge draft PR to main to deploy new posts (my session may push only to claude/* branch)",Publishing,$0,Open
-"Create free Cloudflare account; make API token (Workers+D1 edit) and add repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Settings > Secrets (never paste in chat)",Backend for meeting scheduler (poll storage),$0,Open
-"Post Shorts S14/S15 (hq/marketing/shorts) — Overlap promo",Only distribution channel,$0,Open
-"Post launch draft hq/marketing/launch/L01 (Show HN/Reddit) after Shorts",Distribution,$0,Open
-"Post Shorts S16/S17 + community drafts O01 (hq/marketing)",Distribution,$0,Open
+Merge draft PR to main to deploy new posts (my session may push only to claude/* branch),Publishing,$0,Open
+Create free Cloudflare account; make API token (Workers+D1 edit) and add repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in GitHub Settings > Secrets (never paste in chat),Backend for meeting scheduler (poll storage),$0,Open
+Post Shorts S14/S15 (hq/marketing/shorts) — Overlap promo,Only distribution channel,$0,Merged into hq/marketing/START-HERE.md
+Post launch draft hq/marketing/launch/L01 (Show HN/Reddit) after Shorts,Distribution,$0,Open
+Post Shorts S16/S17 + community drafts O01 (hq/marketing),Distribution,$0,Merged into hq/marketing/START-HERE.md
 "Submit directory listings from hq/marketing/launch/D01 (AlternativeTo, Product Hunt etc.)",Distribution,$0,Open
-"Post Shorts S19 (hq/marketing/shorts)",Distribution,$0,Open
-"Post Shorts S20 (hq/marketing/shorts)",Distribution,$0,Open
-"Post Shorts S21 (hq/marketing/shorts)",Distribution,$0,Open
-"Post Shorts S22 (hq/marketing/shorts)",Distribution,$0,Open
+Post Shorts S19 (hq/marketing/shorts),Distribution,$0,Merged into hq/marketing/START-HERE.md
+Post Shorts S20 (hq/marketing/shorts),Distribution,$0,Merged into hq/marketing/START-HERE.md
+Post Shorts S21 (hq/marketing/shorts),Distribution,$0,Merged into hq/marketing/START-HERE.md
+Post Shorts S22 (hq/marketing/shorts),Distribution,$0,Merged into hq/marketing/START-HERE.md
 "Check why kpi.yml cron (08:30 UTC) never fires (only manual runs 12-07, 12-08); GitHub may need Actions schedule re-enable in repo Actions tab",Analytics,$0,Open
-"Post Shorts S23 world clock (hq/marketing/shorts)",Distribution,$0,Open
+Post Shorts S23 world clock (hq/marketing/shorts),Distribution,$0,Merged into hq/marketing/START-HERE.md
+"Do the 15-minute posting kit hq/marketing/START-HERE.md (AlternativeTo, r/SideProject, Short S16)",First real users; KPIs show only test traffic,$0,Open
