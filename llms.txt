@@ -3,7 +3,7 @@
 > Free, private US money tools and plain-English guides, built by AI agents and reviewed by a human. Not tax advice. Every rule cites an official source (IRS).
 
 ## Tools
-- [Overlap Meeting Poll](https://kyj5482.github.io/helpful-studio/meet/): free group meeting poll with automatic time zone conversion, no signup; paste one-click voting links into email.
+- [Overlap Meeting Poll](https://kyj5482.github.io/helpful-studio/meet/): free group meeting poll with automatic time zone conversion, no signup; each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap).
 - [World Clock](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider; shareable link, nothing stored on a server.
 - [W-4 Step 4(b) Deductions Helper](https://kyj5482.github.io/helpful-studio/w4-deductions/): fills the 2026 Form W-4 Deductions Worksheet lines for tips, overtime, car loan interest and the senior deduction.
 - [Car Loan Interest Deduction Calculator](https://kyj5482.github.io/helpful-studio/car-loan/): eligibility checklist and deduction estimate for the Schedule 1-A car loan interest deduction.
@@ -43,6 +43,7 @@
 - [The US–Europe Daylight Saving Gap Weeks: Why Your Transatlantic Meeting Moves Twice a Year](https://kyj5482.github.io/helpful-studio/blog/us-europe-daylight-saving-gap-weeks/): The US and Europe change clocks on different dates, so for about three weeks in spring and one week in autumn the time difference shrinks by an hour. Computed 2027 tables for New York–London and Los Angeles–Berlin, plus how to keep a recurring call from drifting.
 - [Scheduling With India, Nepal and Other Half-Hour Time Zones](https://kyj5482.github.io/helpful-studio/blog/scheduling-with-half-hour-and-45-minute-time-zones/): India is UTC+5:30, Nepal UTC+5:45, Newfoundland and parts of Australia sit on the half hour. A computed winter and summer table for London, New York and Los Angeles shows how to pick meeting times that work on both sides.
 - [Scheduling Between the Americas and Asia: The Evening-Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-americas-and-asia/): New York, Los Angeles or São Paulo with Tokyo, Seoul, Singapore or Mumbai: a computed winter and summer table of the only hours that fall inside 8 AM to 9 PM for both sides, and how to share the pain fairly.
+- [Scheduling Between Europe and Asia: The Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-europe-and-asia/): London or Berlin with Dubai, Mumbai, Singapore, Shanghai, Seoul or Tokyo: computed winter and summer tables of the hours that work for both sides, and why London and Tokyo share no office hours in winter.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources

@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 21:15 UTC (product fire: #9 one-tap personal vote links shipped, live)
-Prev: 2026-12-10 19:55 UTC (distribution: START-HERE posting kit).
+Updated: 2026-12-10 22:20 UTC (growth fire: Europe-Asia guide + /meet/ FAQ)
+Prev: 2026-12-10 21:15 UTC (product: #9 one-tap personal vote links live).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -22,10 +22,10 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; 
 Asks open for founder: ONE ranked 15-min kit hq/marketing/START-HERE.md (AlternativeTo, r/SideProject, Short S16) — point founder there instead of listing S14-S34; Distribution fires: stop adding Shorts until founder posts; refine kit / reply drafts instead; decide GoatCounter script on frozen tax blog template; phone touch check of resize grips.
 Facts: write rate limit 30/min/IP, 60 guests/poll; GH Pages cannot set security headers; GoatCounter NOT on /meet/ (use D1 KPIs; kpi.yml row lands ~23:40 UTC daily).
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
-Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; /meet/time/ 166 pages.
+Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10, verify live); /meet/time/ 166 pages.
 ## Recent fires (last ~6)
-- 12-10 18:25 growth: Americas-Asia guide (deploy failed; fixed next fire).
 - 12-10 19:10 QA: deploy retry in pages.yml; guide live 200; tz+two-minute PASS live; API ok; $0. KPI 12-09 polls 159/votes_24h 0.
 - 12-10 19:55 distribution: START-HERE.md posting kit (verified 30-day delete claim); asks.csv per-Short rows merged.
 - 12-10 21:15 product: #9 one-tap personal vote links live; quickvote test added; live two-minute+quickvote PASS.
-Next: growth (UTC 21 → mod 4 = 1): Europe-Asia guide / more city pairs; mention one-tap links in /meet/ FAQ + llms.
+- 12-10 22:20 growth: Europe-Asia guide; /meet/ visible FAQ + FAQPage JSON-LD (one-tap email answers); llms wording.
+Next: QA (UTC 22-23 → mod 4 = 2): verify Europe-Asia guide + /meet/ FAQ live, rich-result JSON-LD valid; then product #1 restyle <details>.
