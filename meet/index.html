@@ -369,6 +369,7 @@ async function viewPoll(id, q) {
   let tz = MY_TZ; const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
   const asName = q.get('as') || localStorage.getItem('name_' + id) || '';
   const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.forEach(s => mine.add(s)); pre.forEach(i => poll.slots[i] && mine.add(poll.slots[i]));
+  let quick = !isOrg && !!q.get('as') && pre.some(i => poll.slots[i]) && !poll.finalSlot ? 'ask' : '';
   const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name' });
   const root = el('div'); const bar = el('div', { class: 'bar' });
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
@@ -376,6 +377,17 @@ async function viewPoll(id, q) {
   function setSlot(b, on) { const s = b.dataset.s; if (!s) return; on ? mine.add(s) : mine.delete(s); b.classList.toggle('mine', on); b.setAttribute('aria-pressed', on); updBar(); }
   const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !confirm('You have not selected any times. Save anyway?')) return; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+  function quickCard() {
+    if (!quick) return '';
+    const picks = pre.map(i => poll.slots[i]).filter(Boolean);
+    if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + asName), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
+    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
+      try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
+    const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
+    return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
+      el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, TZ.fmtFull(s, tz))))),
+      el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
+  }
   function updBar() { saveBtn.textContent = mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   function draw() {
     const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
@@ -400,6 +412,7 @@ async function viewPoll(id, q) {
       el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener' }, 'Add to Google Calendar')) : '';
     root.replaceChildren(
       isOrg ? organizerPanel() : '',
+      quickCard(),
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, poll.duration + ' min · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
@@ -411,16 +424,18 @@ async function viewPoll(id, q) {
   function organizerPanel() {
     const link = BASE + '#/p/' + id; let names = '';
     const zones = [...new Set([MY_TZ, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'UTC'])];
-    const mkHtml = () => { const rows = poll.slots.slice(0, 8).map((s, i) => '<tr><td>' + zones.map(z => TZ.fmtFull(s, z)).join('<br>') + '</td><td><a href="' + link + '?slot=' + i + '">Works for me</a></td></tr>').join('');
-      return '<p>Can you pick the times that work for you? "' + poll.title.replace(/</g, '&lt;') + '"</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + link + '">See all options and add more</a> (shown in your own time zone).</p>'; };
+    const mkHtml = (who) => { const as = who ? '&as=' + encodeURIComponent(who) : ''; const rows = poll.slots.slice(0, 8).map((s, i) => '<tr><td>' + zones.map(z => TZ.fmtFull(s, z)).join('<br>') + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
+      return '<p>' + (who ? 'Hi ' + who.replace(/</g, '&lt;') + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title.replace(/</g, '&lt;') + '"</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + link + '">See all options and add more</a> (shown in your own time zone).</p>'; };
     const ta = el('textarea', { readOnly: true, value: mkHtml() });
     const copyLink = el('button', { type: 'button', class: 'big', onclick: async () => { await navigator.clipboard.writeText(link).catch(() => {}); flash(copyLink, 'Copied ✓'); toast('Guest link copied'); } }, 'Copy guest link');
     const copySnip = el('button', { type: 'button', class: 'sec', onclick: async () => { const html = mkHtml(); try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([link], { type: 'text/plain' }) })]); } catch { ta.select(); document.execCommand('copy'); } flash(copySnip, 'Copied ✓'); toast('Email snippet copied — paste it into your email'); } }, 'Copy email snippet');
-    const inv = el('textarea', { placeholder: 'Optional: guest names, one per line, for personal one-click links', style: 'min-height:70px' }); const out = el('textarea', { readOnly: true, style: 'min-height:70px;display:none' });
-    inv.addEventListener('input', () => { const ns = inv.value.split('\n').map(x => x.trim()).filter(Boolean); out.style.display = ns.length ? '' : 'none'; out.value = ns.map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n'); });
+    const inv = el('textarea', { placeholder: 'Guest names, one per line (e.g. Mina, Tom)', 'aria-label': 'Guest names, one per line', style: 'min-height:70px;font:inherit' }); const out = el('div', { class: 'chipsrow' });
+    const copyHtml = async (html, plain, btn) => { try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); } catch { await navigator.clipboard.writeText(plain).catch(() => {}); } flash(btn, 'Copied ✓'); toast('Personal email copied — paste it into an email to this guest'); };
+    inv.addEventListener('input', () => { const ns = [...new Set(inv.value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 60);
+      out.replaceChildren(...ns.map(n => { const b = el('button', { type: 'button', class: 'sec', onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, 'Copy email for ' + n); return b; })); });
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, '🎉 Your poll is ready — share it'), el('div', { class: 'chipsrow' }, copyLink, copySnip),
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. The email snippet lists each option in several time zones with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
-      el('details', {}, el('summary', {}, 'Personal links per guest (name pre-filled)'), inv, out),
+      el('details', {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email. Their "Works for me" links already know their name, so they answer with one tap — no typing.'), inv, out),
       el('p', { class: 'hint' }, 'Bookmark this page: it is the only place you can pick the final time.'));
   }
   draw(); const wrap = el('div', {}, root); document.body.append(bar); return wrap;
