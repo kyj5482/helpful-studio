@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 19:10 UTC (QA fire: Pages deploy retry added)
-Prev: 2026-12-10 18:30 UTC (growth fire: Americas-Asia guide).
+Updated: 2026-12-10 19:55 UTC (distribution fire: founder START-HERE posting kit)
+Prev: 2026-12-10 19:10 UTC (QA fire: Pages deploy retry added).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -19,13 +19,13 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; 
 
 ## Open items (top)
 1 invite preview card (generic og:image DONE 12-08; per-poll impossible on static Pages); 2 touch check of resize grips on real phone; 3 signed per-guest one-click vote links (email); 6 PWA; 7 GEO: (rotation guide DONE 12-09; city hubs DONE 12-08) more guides (DST guide + links DONE 12-08); 8 (privacy page DONE /meet/privacy/); 9 Shorts scripts for Overlap; 10 GoatCounter events.
-Asks open for founder: post Shorts S14-S34 (hq/marketing/shorts); launch L01, outreach O01, directory D01 drafts (hq/marketing/launch); decide GoatCounter script on frozen tax blog template; phone touch check of resize grips.
+Asks open for founder: ONE ranked 15-min kit hq/marketing/START-HERE.md (AlternativeTo, r/SideProject, Short S16) — point founder there instead of listing S14-S34; Distribution fires: stop adding Shorts until founder posts; refine kit / reply drafts instead; decide GoatCounter script on frozen tax blog template; phone touch check of resize grips.
 Facts: write rate limit 30/min/IP, 60 guests/poll; GH Pages cannot set security headers; GoatCounter NOT on /meet/ (use D1 KPIs; kpi.yml row lands ~23:40 UTC daily).
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; /meet/time/ 166 pages.
 ## Recent fires (last ~6)
-- 12-10 14:05 growth: +34 city pairs (166 pages). 15:20 QA PASS.
 - 12-10 16:15 distribution: Shorts S34. 17:05 product: PASS, no change.
 - 12-10 18:25 growth: Americas-Asia guide (deploy failed; fixed next fire).
 - 12-10 19:10 QA: deploy retry in pages.yml; guide live 200; tz+two-minute PASS live; API ok; $0. KPI 12-09 polls 159/votes_24h 0.
-Next: distribution (Shorts S35 / community draft) → product: signed per-guest one-click vote links (#9) → growth: Europe-Asia guide / more city pairs.
+- 12-10 19:55 distribution: START-HERE.md posting kit (verified 30-day delete claim); asks.csv per-Short rows merged.
+Next: product: signed per-guest one-click vote links (#9) → growth: Europe-Asia guide / more city pairs.
