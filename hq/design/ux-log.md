@@ -1,4 +1,3 @@
-- 2026-12-09 12:55 UTC (4:55 AM PT) product fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); no code change. GoatCounter not integrated (privacy: no 3rd-party script) -> dropped from queue.
 - 2026-12-09 17:00 UTC (9:00 AM PT) product fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); /meet/ 200; no code change. KPI cron still no row after 12-08.
 2026-12-09 20:58 UTC (12:58 PM PT) product fire: no new feedback (Slack no founder msgs; issue #3 old); live tz+two-minute PASS (14/43/57 s); /meet/, clock, time, sitemap, API 200; no code change. KPI still 12-08 (114 polls/0 votes). Next: vote links, growth.
 2026-12-10 00:55 UTC (4:55 PM PT 12-09) product fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); live 200s; no code change. KPI 12-09 polls 159/votes_24h 0. Next: vote links, growth.
@@ -10,3 +9,4 @@
 2026-12-10 21:15 UTC (1:15 PM PT) product: #9 one-tap personal vote links shipped (confirm card, merge, no auto-save on GET for scanner safety); screenshots 390/1000 read: card clean, guest greeted by name; organizer per-guest copy buttons. Minor debt: native <details> summaries look default.
 2026-12-10 21:58 UTC (1:58 PM PT) growth: added muted 'Questions' FAQ under /meet/ tool (4 Q&A, bold UI labels, hidden on poll view); 390/1000 screenshots read: readable, no overflow. Debt unchanged: native <details> Privacy summary.
 2026-12-10 22:57 UTC (2:57 PM PT) QA: new 404 page in house style (cards, dark mode); reversed city-pair URLs now redirect instead of dead-ending; 390px screenshot read, no overflow.
+2026-12-11 00:10 UTC (4:10 PM PT 12-10) product debt: native <details> summaries ('Preview email HTML', 'Personal emails per guest', footer 'Privacy') now custom: 48px rounded rows with accent chevron that flips, tinted open state, footer pill; light/dark 390/1000 screenshots read, no overflow.
