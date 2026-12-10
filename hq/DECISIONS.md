@@ -14,3 +14,4 @@
 - Tax site: FROZEN (stay live with disclaimers; no new tax posts/tools; re-verify only on IRS changes). Backlog items RAP/Trump Accounts/2027 refund guide are cancelled.
 - New product spec: hq/products/MEETING.md. Needs founder: Cloudflare account + repo secrets (asks.csv).
 - 2026-12-06: Comparison blog post makes NO competitor claims until facts are verified from vendor pages (research file marks most as unverified).
+- 2026-12-10 QA: Pages deploys failed ~1 in 3 with artifact-not-found race; added in-workflow wait+retry instead of manual reruns (no cost, no new deps).
