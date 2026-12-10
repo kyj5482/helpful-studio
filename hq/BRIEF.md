@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-10 22:20 UTC (growth fire: Europe-Asia guide + /meet/ FAQ)
+Updated: 2026-12-10 21:58 UTC (growth fire: Europe-Asia guide + /meet/ FAQ)
 Prev: 2026-12-10 21:15 UTC (product: #9 one-tap personal vote links live).
 
 ## Company
