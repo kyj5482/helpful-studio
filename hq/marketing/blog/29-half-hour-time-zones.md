@@ -1,0 +1,79 @@
+---
+title: "Scheduling With India, Nepal and Other Half-Hour Time Zones"
+slug: scheduling-with-half-hour-and-45-minute-time-zones
+description: "India is UTC+5:30, Nepal UTC+5:45, Newfoundland and parts of Australia sit on the half hour. A computed winter and summer table for London, New York and Los Angeles shows how to pick meeting times that work on both sides."
+topic: meet
+---
+# Scheduling With India, Nepal and Other Half-Hour Time Zones
+
+**Short answer:** A few places use offsets that are not whole hours: India is UTC+5:30, Nepal UTC+5:45, Iran UTC+3:30, Newfoundland UTC-3:30 (UTC-2:30 in summer) and southern Australia UTC+9:30 (UTC+10:30 in summer). A 9:00 AM meeting in London is 2:30 PM in Mumbai in winter, so slots that start on the hour on one side start on the half hour on the other. Book on the half hour for them, say both clock times, and never do the arithmetic in your head.
+
+## 1. The offsets
+
+| Zone | Winter UTC offset | Summer UTC offset |
+|---|---|---|
+| Mumbai (India) | UTC+5:30 | UTC+5:30 |
+| Kathmandu (Nepal) | UTC+5:45 | UTC+5:45 |
+| Tehran (Iran) | UTC+3:30 | UTC+3:30 |
+| St. John's (Newfoundland) | UTC-3:30 | UTC-2:30 |
+| Adelaide (Australia) | UTC+10:30 | UTC+9:30 |
+
+India and Nepal do not observe daylight saving, so their offset never changes; the gap to London, New York or Los Angeles changes twice a year anyway because the other side moves. Newfoundland and Adelaide do observe it, and their seasons are opposite (Adelaide is on summer time in January).
+
+## 2. London at 9:00 AM
+
+| Tue 9:00 AM in London → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+|---|---|---|
+| Mumbai (India) | Tue 2:30 PM | Tue 1:30 PM |
+| Kathmandu (Nepal) | Tue 2:45 PM | Tue 1:45 PM |
+| Tehran (Iran) | Tue 12:30 PM | Tue 11:30 AM |
+| St. John's (Newfoundland) | Tue 5:30 AM | Tue 5:30 AM |
+| Adelaide (Australia) | Tue 7:30 PM | Tue 5:30 PM |
+
+London to Mumbai is a comfortable afternoon slot all year. The half hour is the part people get wrong.
+
+## 3. New York at 9:00 AM
+
+| Tue 9:00 AM in New York → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+|---|---|---|
+| Mumbai (India) | Tue 7:30 PM | Tue 6:30 PM |
+| Kathmandu (Nepal) | Tue 7:45 PM | Tue 6:45 PM |
+| Tehran (Iran) | Tue 5:30 PM | Tue 4:30 PM |
+| St. John's (Newfoundland) | Tue 10:30 AM | Tue 10:30 AM |
+| Adelaide (Australia) | Wed 12:30 AM | Tue 10:30 PM |
+
+## 4. Los Angeles at 9:00 AM
+
+| Tue 9:00 AM in Los Angeles → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+|---|---|---|
+| Mumbai (India) | Tue 10:30 PM | Tue 9:30 PM |
+| Kathmandu (Nepal) | Tue 10:45 PM | Tue 9:45 PM |
+| Tehran (Iran) | Tue 8:30 PM | Tue 7:30 PM |
+| St. John's (Newfoundland) | Tue 1:30 PM | Tue 1:30 PM |
+| Adelaide (Australia) | Wed 3:30 AM | Wed 1:30 AM |
+
+A 9:00 AM Los Angeles start is late evening in India and already past midnight in Adelaide. For California and India, early morning in Los Angeles (6:30-8:00 AM) is the usual compromise, and the burden should rotate. See [rotating meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).
+
+## 5. Rules that prevent half-hour mistakes
+
+- **Offer slots in the guest's clock too.** "9:00 AM London / 2:30 PM Mumbai" cannot be misread.
+- **Do not round.** 5:30 is not "about 6". Calendar apps keep the exact minutes; chat messages and screenshots often do not.
+- **Prefer :00 and :30 starts on both sides.** Between UTC+5:30 and a whole-hour zone, a :00 slot becomes :30 and the reverse. Between UTC+5:45 (Nepal) and a whole-hour zone, slots land on :15 or :45, so pick a start that is tidy for the person who is more constrained.
+- **Check the date.** India is ahead of the Americas by 9.5-13.5 hours, so late-day Americas slots are already tomorrow in India. See [scheduling across the date line](../scheduling-across-the-international-date-line/).
+- **Watch the season.** The gap to the US and Europe shifts with their daylight saving; see [US-Europe gap weeks](../us-europe-daylight-saving-gap-weeks/) and [daylight saving dates 2026-2027](../daylight-saving-dates-2026-2027/).
+
+## 6. Check the exact pair
+
+The [best-time pages](../../meet/time/) list overlap hours for city pairs with daylight saving included, the [world clock](../../meet/clock/) converts any date and time, and [Overlap](../../meet/) lets everyone mark their own hours in their own time zone without signing up.
+
+## FAQ
+
+**What time zone is India?** India Standard Time, UTC+5:30, all year. India does not use daylight saving.
+
+**Why is Nepal 15 minutes different from India?** Nepal uses UTC+5:45, which puts Kathmandu 15 minutes ahead of India. It does not use daylight saving.
+
+**What is 9:00 AM New York in India?** 7:30 PM in winter (12 Jan 2027) and 6:30 PM in summer (14 Jul 2026), because New York changes with daylight saving and India does not.
+
+**Which other places use a half-hour or 45-minute offset?** Iran (UTC+3:30), Afghanistan (UTC+4:30), Myanmar (UTC+6:30), Newfoundland (UTC-3:30), Adelaide and Darwin (UTC+9:30), and Nepal (UTC+5:45). The Chatham Islands (UTC+12:45) are a rare example.
+
+**Should I schedule on the half hour for Indian colleagues?** Whichever clock is easier for the person with the harder slot. Always state both local times in the invite text.
