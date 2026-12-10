@@ -27,5 +27,5 @@ Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, fol
 - 12-10 19:10 QA: deploy retry in pages.yml; guide live 200; tz+two-minute PASS live; API ok; $0. KPI 12-09 polls 159/votes_24h 0.
 - 12-10 19:55 distribution: START-HERE.md posting kit (verified 30-day delete claim); asks.csv per-Short rows merged.
 - 12-10 21:15 product: #9 one-tap personal vote links live; quickvote test added; live two-minute+quickvote PASS.
-- 12-10 22:20 growth: Europe-Asia guide; /meet/ visible FAQ + FAQPage JSON-LD (one-tap email answers); llms wording.
+- 12-10 21:58 growth: Europe-Asia guide; /meet/ visible FAQ + FAQPage JSON-LD (one-tap email answers); llms wording.
 Next: QA (UTC 22-23 → mod 4 = 2): validate FAQPage JSON-LD (/meet/ + guide), security/perf checks; then product #1 restyle <details>.
