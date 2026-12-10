@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-09 23:58 UTC (distribution fire: S30 added; next hour 0 = product)
+Updated: 2026-12-10 01:15 UTC (product fire, no change; next hour 1 = growth)
 Prev: 2026-12-09 19:00 UTC (QA fire: deploy rerun fixed 404).
 
 ## Company
@@ -22,3 +22,4 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys; 
 Asks open for founder: post Shorts S14-S28; outreach drafts O01; directory drafts D01; post launch draft L01 (hq/marketing/launch); GoatCounter read-only token (never in chat). /meet/time/ (34 pairs + index) LIVE-verified 200 after a Pages rerun (deploy failed once at 17:57, rerun fixed). Growth 12-07 14:00 PT: /meet/time/ now 98 pairs LIVE (200). Next growth: evergreen guides (async vs sync, etiquette by region), IndexNow. QA 12-07: tz+two-minute PASS live, API health ok, write rate limit exists (30/min/IP, 60 guests/poll), JSON-LD valid, canonical added to /meet/. No dedicated privacy page (text inside /meet/); GH Pages cannot set security headers.
 Note: GoatCounter is NOT in the repo (no 3rd-party scripts on /meet/); item 10 needs founder account+approval — don't chase; use D1 KPIs instead.
 - 2026-12-09 23:58 UTC distribution: S30 date-line Shorts; KPI 12-09 polls 159/votes_24h 0; no feedback.
+- 2026-12-10 00:55 UTC (4:55 PM PT 12-09) product fire: no new feedback (Slack only agent posts; issue #3 old); live tz+two-minute PASS (14/43/57 s); live 200s; no code change. KPI 12-09 polls 159/votes_24h 0. Next: vote links, growth.
