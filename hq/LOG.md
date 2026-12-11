@@ -1,6 +1,3 @@
-- 2026-12-10 19:55 UTC distribution: START-HERE posting kit; asks consolidated.
-- 2026-12-10 21:15 UTC product: shipped #9 one-tap personal vote links (meet/index.html), test meet/quickvote.playwright.js; live PASS.
-- 2026-12-10 21:58 UTC growth: Europe-Asia guide; /meet/ FAQ + FAQPage JSON-LD; llms one-tap wording.
 2026-12-10 22:57 UTC QA: 404.html (reversed city-pair redirect) + notfound test; sitemap 241/241 200; JSON-LD 0 errors.
 2026-12-11 00:58 UTC (4:58 PM PT 12-10) product: KPI test tagging + real_* columns; desktop save-bar dock.
 2026-12-11 01:55 UTC (5:55 PM PT 12-10) growth: US-Europe guide + region-guide links on 93 pair pages.
@@ -10,3 +7,4 @@
 - 2026-12-11 05:55 UTC (9:55 PM PT 12-10) growth: US–Australia/NZ guide; pair pages link it; meet posts get Overlap nav.
 - 2026-12-11 06:55 UTC (10:55 PM PT 12-10) QA: OG/Twitter cards on meeting guides + /meet/time/ + privacy; meet/site-crawl.py (243 URLs 200, 430 JSON-LD 0 errors, 0 broken links).
 - 2026-12-11 07:56 UTC (11:56 PM PT 12-10) distribution: START-HERE ⓪ real-meeting step + GeekNews KO draft; KPI real 0/6/0; closed stale kpi-cron ask.
+- 2026-12-11 09:20 UTC product: ?ref= channel attribution end-to-end (front, worker, D1, kpi.yml → meet-refs.csv, privacy, START-HERE); chip added-state + placeholder fix.
