@@ -63,6 +63,7 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 .zinfo{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;margin:10px 2px 6px}
 .zinfo b{font-weight:750}
 .chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button.sec.replied{color:#0b7a43;box-shadow:inset 0 0 0 1.5px #9fd8b8;background:#f0faf4}.chipsrow .hint{align-self:center;margin:0}
 .chipb{min-height:38px;padding:5px 13px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:.9rem}
 .chipb:hover{background:var(--accent-soft)}.chipb.on{background:var(--accent);color:var(--on-accent);box-shadow:none}.chipb.added{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
@@ -112,7 +113,7 @@ label{color:var(--muted)}
 .cal button{background:#161d34;color:var(--ink)}.cal button:disabled{opacity:.35}.cal button.sel{color:#fff}
 .al{background:#0f1530;color:var(--muted)}
 .ac.f2,.tag.g2{background:#12382a;color:#6fe0a4}.ac.f1,.tag.g1{background:#3d3412;color:#f3d172}
-button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}.calbtn{background:#161d34;color:var(--accent);box-shadow:inset 0 0 0 1.5px #3a4580}
+button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}button.sec.replied{color:#6fdca6;box-shadow:inset 0 0 0 1.5px #2f6b4d;background:#13261f}.calbtn{background:#161d34;color:var(--accent);box-shadow:inset 0 0 0 1.5px #3a4580}
 }
 @media(pointer:fine){.ac .rh{opacity:0}.ac:hover .rh{opacity:1}}.rh{position:absolute;left:50%;width:26px;height:6px;margin-left:-13px;border-radius:3px;background:currentColor;opacity:.7;cursor:ns-resize;touch-action:none;z-index:2}.rh.top{top:2px}.rh.bot{bottom:2px}@media(pointer:coarse){.rh{height:7px;width:34px;margin-left:-17px}.rh::after{content:'';position:absolute;left:-12px;right:-12px;top:-14px;bottom:-14px}}.ac{position:relative}
 @keyframes shim{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}.sk{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;animation:shim 1.2s ease-in-out infinite}.sk.w60{width:60%;height:22px}.sk.w90{width:90%}.sk.w40{width:40%}.sk.blk{height:120px;border-radius:12px}
@@ -451,13 +452,20 @@ async function viewPoll(id, q) {
     const ta = el('textarea', { readOnly: true, value: mkHtml() });
     const copyLink = el('button', { type: 'button', class: 'big', onclick: async () => { await navigator.clipboard.writeText(link).catch(() => {}); flash(copyLink, 'Copied ✓'); toast('Guest link copied'); } }, 'Copy guest link');
     const copySnip = el('button', { type: 'button', class: 'sec', onclick: async () => { const html = mkHtml(); try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([link], { type: 'text/plain' }) })]); } catch { ta.select(); document.execCommand('copy'); } flash(copySnip, 'Copied ✓'); toast('Email snippet copied — paste it into your email'); } }, 'Copy email snippet');
-    const inv = el('textarea', { placeholder: 'Guest names, one per line (e.g. Mina, Tom)', 'aria-label': 'Guest names, one per line', style: 'min-height:70px;font:inherit' }); const out = el('div', { class: 'chipsrow' });
+    const gKey = 'guests_' + id; let saved = ''; try { saved = localStorage.getItem(gKey) || ''; } catch {}
+    const inv = el('textarea', { placeholder: 'Guest names, one per line (e.g. Mina, Tom)', 'aria-label': 'Guest names, one per line', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' });
     const copyHtml = async (html, plain, btn) => { try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); } catch { await navigator.clipboard.writeText(plain).catch(() => {}); } flash(btn, 'Copied ✓'); toast('Personal email copied — paste it into an email to this guest'); };
-    inv.addEventListener('input', () => { const ns = [...new Set(inv.value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 60);
-      out.replaceChildren(...ns.map(n => { const b = el('button', { type: 'button', class: 'sec', onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, 'Copy email for ' + n); return b; })); });
+    const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
+    const renderGuests = () => { const ns = [...new Set(inv.value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 60);
+      try { inv.value.trim() ? localStorage.setItem(gKey, inv.value) : localStorage.removeItem(gKey); } catch {}
+      out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
+      const wait = ns.filter(n => !replied.has(n.toLowerCase()));
+      const all = el('button', { type: 'button', onclick: async () => { const t = (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n'); try { await navigator.clipboard.writeText(t); flash(all, 'Copied ✓'); toast('Personal links copied — paste each line to that guest'); } catch { toast('Copy not allowed here'); } } }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
+      allRow.replaceChildren(...(ns.length ? [all, el('span', { class: 'hint' }, ns.length - wait.length + ' of ' + ns.length + ' replied')] : [])); };
+    inv.addEventListener('input', renderGuests); renderGuests();
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, '🎉 Your poll is ready — share it'), el('div', { class: 'chipsrow' }, copyLink, copySnip),
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. The email snippet lists each option in several time zones with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
-      el('details', {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email. Their "Works for me" links already know their name, so they answer with one tap — no typing.'), inv, out),
+      el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. ✓ marks guests who replied; names stay on this device.'), inv, allRow, out),
       el('p', { class: 'hint' }, 'Bookmark this page: it is the only place you can pick the final time.'));
   }
   draw(); const wrap = el('div', {}, root); document.body.append(bar); return wrap;

@@ -1,0 +1,35 @@
+// Organizer guest list: names survive redraws + reloads, ✓ marks who replied, "Copy links for N still waiting" copies per-guest ?as= links.
+// Usage: node meet/guests.playwright.js [meetUrl] [shotDir]   (mock API via config override; works vs LIVE /meet/ too)
+const { chromium } = require('playwright');
+(async () => {
+  const base = process.argv[2] || 'http://localhost:8765/meet/index.html', out = process.argv[3] || 'shots'; let fail = 0;
+  const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
+  const b = await chromium.launch();
+  for (const [vw, vh] of [[1000, 1100], [390, 844]]) {
+    const c = await b.newContext({ timezoneId: 'Asia/Seoul', viewport: { width: vw, height: vh } }); await c.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const p = await c.newPage(); await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(base);
+    const slots = ['2027-01-12T00:00:00.000Z', '2027-01-12T01:00:00.000Z'];
+    await p.evaluate(s => { localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 30, finalSlot: null }, org: 'x', votes: { Mina: [s[0]] } } })); localStorage.setItem('org_abcdefabcdef', 'x'); }, slots);
+    await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('text=Personal emails per guest');
+    await p.click('summary:has-text("Personal emails per guest")');
+    await p.fill('textarea[aria-label="Guest names, one per line"]', 'Mina\nTom\nAna');
+    ok(await p.isVisible('button:has-text("✓ Copy email for Mina")'), vw + 'px Mina marked replied');
+    ok(await p.isVisible('button:has-text("Copy email for Tom")') && !(await p.isVisible('button:has-text("✓ Copy email for Tom")')), vw + 'px Tom not marked');
+    ok(/1 of 3 replied/.test(await p.textContent('body')), vw + 'px shows 1 of 3 replied');
+    await p.click('button:has-text("Copy links for 2 still waiting")');
+    const clip = await p.evaluate(() => navigator.clipboard.readText());
+    ok(/^Tom: .*#\/p\/abcdefabcdef\?as=Tom\nAna: .*\?as=Ana$/.test(clip) && !/Mina/.test(clip), vw + 'px clipboard has waiting guests only');
+    const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= vw, vw + 'px no horizontal overflow (' + sw + ')');
+    await p.locator('summary:has-text("Personal emails per guest")').scrollIntoViewIfNeeded();
+    await p.screenshot({ path: out + '/guests-' + vw + '.png' });
+    // redraw (time zone change) and full reload keep the list
+    await p.reload(); await p.waitForSelector('text=Personal emails per guest');
+    ok((await p.inputValue('textarea[aria-label="Guest names, one per line"]')) === 'Mina\nTom\nAna', vw + 'px names survive reload');
+    ok(await p.isVisible('button:has-text("Copy email for Ana")'), vw + 'px details reopened with buttons');
+    ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
+    await c.close();
+  }
+  await b.close(); console.log(fail ? 'GUESTS FAIL' : 'GUESTS PASS'); process.exit(fail ? 1 : 0);
+})();
