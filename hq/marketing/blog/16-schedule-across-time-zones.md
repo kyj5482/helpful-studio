@@ -21,6 +21,8 @@ topic: meet
 - **"Tomorrow" across the date line.** A late evening in California is already the next day in Tokyo.
 - **Abbreviations.** "CST" can mean US Central or China Standard Time. Use city names.
 
+Meeting with three or more time zones? See [computed least-bad hours for nine common three-city groups](../find-a-meeting-time-for-three-time-zones/).
+
 ## FAQ
 **Do guests need an account?** With Overlap, no. They open the link, type a name and tap times.
 

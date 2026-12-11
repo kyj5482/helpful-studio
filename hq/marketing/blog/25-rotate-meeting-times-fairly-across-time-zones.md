@@ -40,6 +40,8 @@ With only two regions, alternate between a call that is early for one side and a
 
 Create an [Overlap poll](../../meet/) with the candidate slots. Each guest sees every option in their own time zone, and the best-times view shows who cannot make which slot, so the team can see the trade-off before agreeing the rotation. You can check the conversion for any city first with the [world clock](../../meet/clock/).
 
+Meeting with three or more time zones? See [computed least-bad hours for nine common three-city groups](../find-a-meeting-time-for-three-time-zones/).
+
 ## FAQ
 
 **How do you schedule a meeting when no time works for everyone?** Rotate two or three start times so each region takes the inconvenient slot an equal number of times, and publish the cycle in advance.
