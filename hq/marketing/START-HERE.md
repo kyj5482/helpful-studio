@@ -1,5 +1,5 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
-업데이트: 2026-12-11 7:55 AM PT (① 이유·대체 도구 보강, 검색 점검 반영) · 이전: 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).
+업데이트: 2026-12-11 12:10 PM PT (①에 비교 글 링크 · ④ 캘린더 답변 갱신) · 이전: 7:55 AM PT (① 이유·대체 도구 보강) · 이전: 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-10): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(워커 크론 매일 09:17 UTC) · 이메일/IP 저장 안 함.
 
@@ -25,6 +25,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - Short description: Find a meeting time across time zones. No signup.
 - Description: Free, privacy-first meeting poll. Add your guests' cities, pick your free hours, share one link. Each guest votes in their own time zone, and the best-time view shows who can't make each slot. Optional personal email links let a guest answer with one tap. The final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads; polls auto-delete 30 days after last activity.
 - Tags: scheduling, time-zones, meeting-planner, remote-work, privacy
+- (댓글/설명에서 "왜 When2meet 대신?"이 나오면 근거 글: https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/?ref=alt — 12-11 각 회사 도움말로 확인한 사실만 담음)
 - License: Free · Platform: Web
 
 ## ② Reddit r/SideProject 글 1개 (5분, 자기홍보 허용 서브)
@@ -45,7 +46,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 ## ④ 댓글 답변 초안 (복붙용, 모두 사실 확인됨 12-10)
 - "When2meet/Doodle이랑 뭐가 달라요?" → Similar idea, but built around time zones: you start from your guests' cities, every guest sees the slots in their own local time (DST handled), and the results show who can't make each slot. No account for anyone.
 - "돈은 어떻게 벌어요? / 데이터 파는 거 아냐?" → It's free, with no ads and no tracking cookies. It stores only what the poll needs (title, offered times, the names guests type, their picks and time zone), no emails, IPs or device IDs, and polls auto-delete 30 days after the last activity. Privacy page: https://kyj5482.github.io/helpful-studio/meet/privacy/
-- "캘린더 연동돼요?" → No calendar login on purpose. Once you pick the final time you can add it to Google Calendar or download an .ics file.
+- "캘린더 연동돼요?" → No calendar login on purpose. Once you pick the final time you can add it to Google Calendar or download an .ics file; the invite lists the time in each attendee's zone plus a link back to the poll.
 - "게스트가 이메일로 바로 답할 수 있어요?" → Yes, sort of: the organizer can copy a personal email per guest. Each "Works for me" link opens a one-tap confirm, so mail scanners can't fake votes.
 - "모바일은?" → Built mobile-first; on phones you tap cells (scrolling never selects). If anything feels off on your phone, I'd love a screenshot.
 - 버그 제보 → Thanks, that's really useful. Which device/browser? I'll look into it. (→ Slack에 그대로 붙여 주세요, 다음 실행에서 수정)

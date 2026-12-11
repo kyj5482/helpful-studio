@@ -272,6 +272,11 @@ async function viewPoll(id, q) {
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
   }
   function updBar() { saveBtn.textContent = mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
+  // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
+  function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || z.split('/').pop().replace(/_/g, ' '); }
+  function finalZones() { const zs = [...new Set([tz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
+    return zs.length > 1 ? zs.slice(0, 8) : [...new Set([tz, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'])].slice(0, 5); }
+  function finalText(withTitle) { return (withTitle ? poll.title + ' (' + durFmt(poll.duration) + ')\n' : '') + finalZones().map(z => zcity(z) + ': ' + TZ.fmtFull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
   function draw() {
     const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
     const days = {}; poll.slots.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
@@ -289,10 +294,10 @@ async function viewPoll(id, q) {
     const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, TZ.fmtFull(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', isOrg && !poll.finalSlot ? el('button', { type: 'button', class: 'sec', onclick: () => finalize(s) }, 'Pick this time') : '')));
     const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, TZ.fmtFull(poll.finalSlot, tz)), ' (' + durFmt(poll.duration) + ')'),
       el('p', {}, 'Can make it: ', el('b', {}, (votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name + (() => { try { return v.tz ? ' (' + TZ.fmtFull(poll.finalSlot, v.tz) + ')' : ''; } catch { return ''; } })()).join(', ')) || 'nobody voted for this exact time')),
-      el('button', { type: 'button', class: 'sec', onclick: async () => { const t = poll.title + ' — ' + ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'].map(z => TZ.fmtFull(poll.finalSlot, z)).join('\n'); try { await navigator.clipboard.writeText(t); toast('Copied — paste it in chat or email'); } catch (e) { toast('Copy not allowed here'); } } }, 'Copy times for chat'), ' ',
-      el('p', { class: 'hint' }, 'In other zones: ' + ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'].map(z => TZ.fmtFull(poll.finalSlot, z)).join(' · ')),
-      el('div', { class: 'calrow' }, el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'),
-      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'))) : '';
+      el('button', { type: 'button', class: 'sec', onclick: async () => { const t = finalText(true); try { await navigator.clipboard.writeText(t); toast('Copied — paste it in chat or email'); } catch (e) { toast('Copy not allowed here'); } } }, 'Copy times for chat'), ' ',
+      el('p', { class: 'hint' }, (new Set([tz, ...votes.map(v => v.tz).filter(Boolean)]).size > 1 ? 'In everyone\'s zones: ' : 'In other zones: ') + finalZones().map(z => zcity(z) + ' ' + TZ.fmtFull(poll.finalSlot, z)).join(' · ')),
+      el('div', { class: 'calrow' }, el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id, finalText(false), BASE + '#/p/' + id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'),
+      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&details=' + encodeURIComponent(finalText(false)) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'))) : '';
     root.replaceChildren(
       isOrg ? organizerPanel() : '',
       quickCard(),
