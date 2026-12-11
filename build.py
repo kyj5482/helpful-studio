@@ -2,15 +2,18 @@
 """Render hq/marketing/blog/*.md -> blog/<slug>/index.html, blog index, sitemap.xml. Run: python3 build.py"""
 import re, glob, os, html, datetime, markdown
 BASE = "https://kyj5482.github.io/helpful-studio"
-CSS = "body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:#1f6feb}h1{line-height:1.25}nav a{margin-right:14px}.note{font-size:.85rem;color:#5b6475}"
+CSS = "body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:#1f6feb}h1{line-height:1.25}nav a{margin-right:14px;white-space:nowrap;display:inline-block}.note{font-size:.85rem;color:#5b6475}"
 NOTE_TAX='Information only — not tax advice. Verify with <a href="https://www.irs.gov/">IRS.gov</a>.'
 NOTE_MEET='Try <a href="https://kyj5482.github.io/helpful-studio/meet/">Overlap</a>, the free group meeting poll with automatic time zone conversion.'
+NAV_TAX='<a href="{BASE}/">Home</a><a href="{BASE}/deductions/">Deductions calculator</a><a href="{BASE}/blog/">Blog</a>'
+NAV_MEET='<a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a>'
 def page(title, desc, body, path, extra="", note=None):
+    nav = (NAV_MEET if note == NOTE_MEET else NAV_TAX).replace("{BASE}", BASE)
     note = note or NOTE_TAX
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | Helpful Studio</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}/{path}"><style>{CSS}</style>{extra}</head><body><main>
-<nav><a href="{BASE}/">Home</a><a href="{BASE}/deductions/">Deductions calculator</a><a href="{BASE}/blog/">Blog</a></nav>
+<nav>{nav}</nav>
 {body}
 <p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. {note}</p>
 </main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
