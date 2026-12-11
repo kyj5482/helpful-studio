@@ -1,0 +1,33 @@
+// Duration label: a 75-min poll must read "1 hr 15 min" (same as the stepper) in the poll header and the final-time card.
+// Usage: node meet/duration.playwright.js [baseUrl] [shotDir]   (mock API via config override; never writes to the live API)
+const { chromium } = require('playwright');
+(async () => {
+  const base = process.argv[2] || 'http://localhost:8765/meet/index.html', out = process.argv[3] || 'shots'; let fail = 0;
+  const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
+  const b = await chromium.launch();
+  for (const [vw, vh] of [[1000, 1100], [390, 844]]) {
+    const c = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: vw, height: vh } }); const p = await c.newPage();
+    await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(base); await p.click('text=+ Seoul');
+    const longer = p.getByRole('button', { name: 'Longer by 15 minutes' });
+    const val = async () => (await p.textContent('.stval')).trim();
+    for (let i = 0; i < 8 && (await val()) !== '1 hr 15 min'; i++) await longer.click();
+    ok((await val()) === '1 hr 15 min', vw + ' stepper shows 1 hr 15 min');
+    await p.click('text=Create poll →'); await p.waitForSelector('.card h2');
+    const hint = await p.locator('.card .hint', { hasText: 'replied' }).first().textContent();
+    ok(/^1 hr 15 min · /.test(hint.trim()) && !/75 min/.test(hint), vw + ' poll header: "' + hint.trim().slice(0, 40) + '"');
+    await p.screenshot({ path: out + '/duration-poll-' + vw + '.png' });
+    // organizer: vote one slot, then pick it as the final time
+    const slot = await p.$('[data-s]'); if (slot) { await slot.click(); await p.fill('input[placeholder="Your name"]', 'Ana'); const sv = await p.$('text=/^Save /'); if (sv) { await sv.click(); await p.waitForTimeout(400); } }
+    const pick = await p.$('text=Pick this time');
+    if (pick) { await pick.click(); await p.waitForSelector('.card.final'); const f = await p.textContent('.card.final p');
+      ok(/\(1 hr 15 min\)/.test(f) && !/75 min/.test(f), vw + ' final card: "' + f.trim().slice(0, 60) + '"');
+      await p.screenshot({ path: out + '/duration-final-' + vw + '.png', fullPage: true });
+    } else ok(false, vw + ' Pick this time button found');
+    const ow = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); ok(!ow, vw + ' no horizontal overflow');
+    ok(!errs.length, vw + ' no page errors ' + errs.join('; '));
+    await c.close();
+  }
+  await b.close(); process.exit(fail ? 1 : 0);
+})();
