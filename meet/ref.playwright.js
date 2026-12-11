@@ -1,0 +1,33 @@
+// Channel attribution: the create-poll request carries only a coarse ref word (explicit ?ref= > referrer category), never a URL.
+// Mocks the API (creates nothing). usage: node meet/ref.playwright.js [baseUrl]   e.g. https://kyj5482.github.io/helpful-studio/meet/
+const { chromium } = require('playwright');
+const BASE = (process.argv[2] || 'http://localhost:8765/meet/').replace(/index\.html$/, '');
+const ORIGIN = new URL(BASE).origin, PATH = new URL(BASE).pathname.replace(/meet\/$/, '');
+const cases = [
+  ['?ref=reddit', null, 'reddit'],
+  ['?ref=REDDIT', null, 'reddit'],
+  ['?ref=evil@x.com', null, undefined],
+  ['', null, undefined],
+  ['', 'https://www.google.com/', 'search'],
+  ['', 'https://news.hada.io/topic?id=1', 'gn'],
+  ['', ORIGIN + PATH + 'meet/time/los-angeles-and-seoul/', 'pair'],
+  ['', ORIGIN + PATH + 'blog/scheduling-between-the-us-and-europe/', 'guide'],
+  ['?ref=shorts', 'https://www.google.com/', 'shorts'],
+  ['', 'https://example.org/some/page?x=1', 'web'],
+];
+(async () => {
+  const b = await chromium.launch(); let fail = 0;
+  for (const [qs, referer, want] of cases) {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); let body = null;
+    await p.route('**/api/polls**', r => { const q = r.request();
+      if (q.method() === 'POST') { body = JSON.parse(q.postData() || '{}'); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"abcdefghjkmn","orgToken":"x"}' }); }
+      return r.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"mock"}' }); });
+    await p.goto(BASE + qs, referer ? { referer } : {});
+    await p.click('text=+ Seoul'); await p.click('text=Create poll →'); await p.waitForTimeout(400);
+    const got = body && body.ref; const leak = body && JSON.stringify(body).match(/https?:|@|google|example/);
+    const ok = body && got === want && !leak; if (!ok) fail++;
+    console.log(`${ok ? 'PASS' : 'FAIL'} ${qs || '(no ref)'} referer=${referer || '-'} -> ${got} (want ${want})${leak ? ' LEAK ' + leak[0] : ''}`);
+    await ctx.close();
+  }
+  await b.close(); console.log(fail ? `REF TEST FAIL (${fail})` : 'REF TEST PASS'); process.exit(fail ? 1 : 0);
+})();

@@ -39,9 +39,33 @@ jobs:
               f.write(f"{datetime.datetime.utcnow().date()},{r['polls_total']},{r['polls_24h']},{r['polls_7d']},{r['votes_24h']},{r['votes_7d']},{r['finalized_total']},{r['real_polls_24h']},{r['real_polls_7d']},{r['real_votes_24h']}\n")
           print(r)
           PY
+      - name: Real polls by channel (7 days) -> hq/dash/meet-refs.csv
+        continue-on-error: true
+        run: |
+          set -e
+          curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts -o acc.json
+          export CLOUDFLARE_ACCOUNT_ID=$(python3 -c "import json;print(json.load(open('acc.json'))['result'][0]['id'])")
+          cd meet-api
+          npx --yes wrangler@4 d1 list --json > dbs.json
+          DBID=$(python3 -c "import json;print([x for x in json.load(open('dbs.json')) if x['name']=='overlap-db'][0]['uuid'])")
+          sed -i "s/REPLACE_ME/$DBID/" wrangler.toml
+          Q="SELECT COALESCE(ref,'none') AS ref, COUNT(*) AS polls_7d FROM polls WHERE created > (strftime('%s','now')-604800)*1000 AND substr(title,1,10) <> '[hs-test] ' AND created >= 1796950800000 GROUP BY 1 ORDER BY 2 DESC"
+          npx --yes wrangler@4 d1 execute overlap-db --remote --json --command "$Q" > ../r.json
+          git checkout -- wrangler.toml
+          cd ..
+          python3 - <<'PY2'
+          import json,datetime,os
+          rows=json.load(open('r.json'))[0]['results']
+          p='hq/dash/meet-refs.csv'; new=not os.path.exists(p)
+          with open(p,'a') as f:
+              if new: f.write('date_utc,ref,real_polls_7d\n')
+              d=datetime.datetime.utcnow().date()
+              for r in rows or [{'ref':'(none)','polls_7d':0}]: f.write(f"{d},{r['ref']},{r['polls_7d']}\n")
+          print(rows)
+          PY2
       - name: Commit KPI row
         run: |
           git config user.name "helpful-studio-bot"; git config user.email "bot@users.noreply.github.com"
           git checkout -- meet-api/wrangler.toml
-          git add hq/dash/meet-kpis.csv
+          git add hq/dash/meet-kpis.csv hq/dash/meet-refs.csv 2>/dev/null || git add hq/dash/meet-kpis.csv
           git diff --cached --quiet || (git commit -m "KPI: daily Overlap metrics" && git pull --rebase -q origin main && git push origin main)

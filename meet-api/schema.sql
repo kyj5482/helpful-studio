@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS polls (
   id TEXT PRIMARY KEY, title TEXT NOT NULL, slots TEXT NOT NULL, duration INTEGER NOT NULL,
-  org_hash TEXT NOT NULL, final_slot TEXT, created INTEGER NOT NULL, updated INTEGER NOT NULL
+  org_hash TEXT NOT NULL, final_slot TEXT, created INTEGER NOT NULL, updated INTEGER NOT NULL, ref TEXT
 );
 CREATE TABLE IF NOT EXISTS votes (
   poll_id TEXT NOT NULL, name TEXT NOT NULL, slots TEXT NOT NULL, updated INTEGER NOT NULL, tz TEXT,
