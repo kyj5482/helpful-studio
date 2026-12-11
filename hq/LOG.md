@@ -8,3 +8,4 @@
 - 2026-12-11 09:20 UTC product: ?ref= channel attribution end-to-end (front, worker, D1, kpi.yml → meet-refs.csv, privacy, START-HERE); chip added-state + placeholder fix.
 - 2026-12-11 10:10 UTC (2:10 AM PT 12-11) growth: Europe–Australia/NZ guide; hub gap signs fixed; OG image on 199 pair/hub pages.
 2026-12-11 10:55 UTC QA: a11y audit script + AA contrast fixes (links, dark accent text); meet-refs.csv first row verified.
+- 2026-12-11 12:00 UTC (4:00 AM PT 12-11) distribution: README → Overlap landing; START-HERE ⓪½ GitHub About ask; KPI real 0/6/0 unchanged.
