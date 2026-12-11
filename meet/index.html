@@ -80,6 +80,7 @@ footer details>summary{display:inline-flex;min-height:36px;padding:6px 14px;bord
 @media(prefers-reduced-motion:reduce){details>summary,details>summary::after{transition:none}}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(15,26,46,.1);z-index:5}
 .bar div{max-width:880px;margin:0 auto;display:flex;gap:10px;align-items:center}.bar input{flex:1}
+@media (min-width:760px){.bar{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(852px,calc(100% - 32px));border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 14px 40px rgba(15,26,46,.16)}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:#0f1a2e;color:#fff;padding:11px 20px;border-radius:999px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.25)}.toast.show{opacity:1;transform:translateX(-50%)}
 .best li{margin:10px 0}.final{border:2px solid var(--ok)}
 textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px}
