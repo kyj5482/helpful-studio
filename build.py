@@ -30,7 +30,7 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
     path=f"blog/{meta['slug']}/"; os.makedirs(path,exist_ok=True)
     if meta.get("topic")=="meet":
-        e=html.escape; ld+=('<style>a{color:#1a5fd0}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
+        e=html.escape; ld+=('<style>a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             f'<meta property="og:type" content="article"><meta property="og:site_name" content="Overlap by Helpful Studio">'
             f'<meta property="og:title" content="{e(meta["title"])}"><meta property="og:description" content="{e(meta["description"])}">'
             f'<meta property="og:url" content="{BASE}/{path}"><meta property="og:image" content="{BASE}/meet/og.png">'
