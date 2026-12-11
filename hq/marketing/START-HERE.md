@@ -1,5 +1,5 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
-업데이트: 2026-12-11 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).
+업데이트: 2026-12-11 7:55 AM PT (① 이유·대체 도구 보강, 검색 점검 반영) · 이전: 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-10): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(워커 크론 매일 09:17 UTC) · 이메일/IP 저장 안 함.
 
@@ -17,7 +17,8 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - Topics: `time-zones meeting-scheduler scheduling-poll world-clock privacy-first cloudflare-workers`
 
 ## ① AlternativeTo 등록 (5분, 로그인 필요, 검색 유입이 오래 남음)
-1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle 선택.
+왜 1순위: 12-11 검색 점검(hq/dash/search-check.md) 결과 우리 페이지는 아직 구글/빙에 0건 노출. 외부 링크 1개가 색인을 가장 빨리 앞당겨요.
+1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle, Rallly, World Time Buddy 선택 (12-11 검색 점검: 같은 범주 도구들이 이 목록으로 노출됨).
 2. 아래 그대로 붙여넣기:
 - Name: Overlap
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt

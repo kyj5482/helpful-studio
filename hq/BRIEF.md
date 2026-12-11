@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-11 15:00 UTC (QA: phone tap bug on single-hour blocks fixed; meet/touch.playwright.js)
-Prev: 2026-12-11 14:10 UTC (growth: Asia–Australia/NZ guide; hubs list regional guides).
+Updated: 2026-12-11 16:05 UTC (distribution: search check — 0 indexed results; hq/dash/search-check.md)
+Prev: 2026-12-11 15:00 UTC (QA: phone tap bug on single-hour blocks fixed; meet/touch.playwright.js).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -26,8 +26,8 @@ Facts: kpi.yml schedule fires but GitHub delays it many hours (manual dispatch o
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-11 12:00 distribution: KPI real 24h 0 / 7d 6 / votes 0, refs (none),0 (5 days zero real users); README.md rewritten as Overlap landing (public repo pitched tax tools); START-HERE ⓪½ GitHub About text + asks.csv; github.com referrer → ref 'web'; live tz/two-minute PASS.
 - 12-11 12:58 product: dark mode (prefers-color-scheme) on 166 pair, 33 hub, /meet/time/, 19 meet guides; Overlap nav replaces tax 'Home' on pair/hub/index; tax pages untouched; local a11y 28/28, 0 overflow, screenshots read.
 - 12-11 13:55 growth: /blog/scheduling-between-asia-and-australia-new-zealand/ (East Asia–Oceania 6-9 shared office h, gap moves Oct/Apr, NZ a week earlier, Mumbai–Auckland 1.5 h, lunch clash); 11 Asia–Oceania pair pages link it; 33 hubs 'Regional guides'; 390 overflow caught pre-ship.
 - 12-11 15:00 QA: live suite all PASS; new touch test found phone bug (tap on selected 1-h block did nothing: grip ::after covered cell) → grip tap = cell tap; range label '2–7 PM' compact.
-Next: distribution (UTC 15→3, ~16 UTC): KPI/refs trend, refine START-HERE; Mon 12-14 PT weekly review with Korean 'why 0 users' note; product: 'Copy all personal emails' or PWA; growth: Perth/Brisbane/Melbourne pages or Middle East/Africa guide.
+- 12-11 16:05 distribution: no feedback; KPI real 0/6/0; web search: site not indexed yet, competitors mapped (hq/dash/search-check.md); START-HERE ① why-first + Rallly/WTB alternatives; live PASS.
+Next: product (~17 UTC) 'Copy all personal emails' or PWA; growth: When2meet-alternative-for-time-zones guide; distribution (~19 UTC): KPI/refs trend; Mon 12-14 PT weekly review with Korean 'why 0 users' note; product: 'Copy all personal emails' or PWA; growth (per search-check 12-11): PRIORITIZE poll+timezone intent guides ('When2meet/Doodle alternative for different time zones', 'group availability poll across time zones') over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.

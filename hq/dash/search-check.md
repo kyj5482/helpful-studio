@@ -1,0 +1,15 @@
+# 검색 노출·경쟁 점검 (distribution fire 기록; 매주 1회 갱신)
+
+## 2026-12-11 07:55 AM PT (15:55 UTC) — 웹 검색 3회 (에이전트 WebSearch, 일반 검색)
+| 검색어 | 우리 페이지 노출 | 상위 경쟁 |
+|---|---|---|
+| "kyj5482.github.io" helpful-studio meet overlap | 없음 (색인 흔적 0) | phoca.cz, timelykit, koalendar, toolpick, timeanddate 등 *.pages.dev 도구 다수 |
+| best time to meet between Los Angeles and Seoul | 없음 | universaltimedate.com, alltimezone.com (도시쌍 수백 개), worldtimeserver, cal.com |
+| when2meet alternative different time zones no signup | 없음 | AlternativeTo 목록(TimeSyncer, EZ Timezones, Meetingslotfinder, myMeetingTime, World Time Buddy), Rallly, Meetor, 블로그 비교글 |
+
+## 해석
+- 사이트 ~250페이지가 아직 검색에 안 보임 (Search Console 사이트맵 제출은 12-06 완료, IndexNow 핑도 매 배포). 새 github.io 하위 경로는 색인이 몇 주 걸리는 게 보통 → 기다리되, **외부 링크 1개(AlternativeTo 등록)가 색인을 가장 앞당김**.
+- 도시쌍 페이지("best time to meet X and Y")는 이미 대형 프로그램 사이트가 선점. 우리 강점은 (1) DST 정확도 — 일부 경쟁 페이지는 LA–서울을 연중 16시간으로 표기, 실제로는 겨울 17시간 / (2) **투표(poll)** — 경쟁 대부분은 겹침 '보기'만 제공, 게스트가 각자 현지 시간으로 투표하는 건 Rallly/When2meet 쪽인데 이들은 시간대 중심이 아님.
+- 결정 제안(성장 부서): 도시쌍 수 늘리기보다 "투표 + 시간대" 의도 검색어에 집중 — 예: "when2meet alternative for time zones", "doodle poll different time zones", "group availability poll across time zones" 가이드 1개씩. AlternativeTo 등록 시 'Alternative to'에 When2meet·Doodle 외 Rallly·World Time Buddy 추가.
+
+## 다음 점검: 2026-12-18 (같은 3개 검색어 재확인)
