@@ -1,12 +1,13 @@
 // Overlap API: Cloudflare Worker + D1. Stores no emails or IPs. Polls expire 30 days after last activity.
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', ...CORS } });
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...CORS } });
 const err = (m, s = 400) => json({ error: m }, s);
 const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
 const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALPHA[b % 31]).join('');
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
+const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
 const HITS = new Map(); // best-effort per-isolate limiter: 30 writes/min per IP
 function limited(ip, now) { const h = (HITS.get(ip) || []).filter(t => now - t < 60000); h.push(now); HITS.set(ip, h); if (HITS.size > 5000) HITS.clear(); return h.length > 30; }
@@ -18,13 +19,17 @@ export default {
     if (!m) return err('Not found', 404);
     const [, id, sub] = m; const now = Date.now();
     if (req.method !== 'GET' && limited(req.headers.get('CF-Connecting-IP') || 'x', now)) return err('Too many requests, please wait a minute', 429);
-    let body = {}; if (req.method !== 'GET') { try { body = await req.json(); } catch { return err('Bad JSON'); } }
+    let body = {}; if (req.method !== 'GET') {
+      if (+(req.headers.get('Content-Length') || 0) > MAX_BODY) return err('Request too large', 413);
+      const text = await req.text(); if (text.length > MAX_BODY) return err('Request too large', 413);
+      try { body = JSON.parse(text); } catch { return err('Bad JSON'); }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return err('Bad JSON'); }
 
     if (req.method === 'POST' && !id) {
       const title = String(body.title || '').trim().slice(0, 120), slots = body.slots, duration = +body.duration;
       if (!title) return err('Title required');
       if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(s => typeof s === 'string' && ISO.test(s))) return err('Invalid slots');
-      if (![30, 45, 60, 90, 120, 180, 240].includes(duration)) return err('Invalid duration');
+      if (!Number.isInteger(duration) || duration % 15 || duration < 15 || duration > 240) return err('Invalid duration'); // UI stepper: 15-min steps up to 4 h
       const pid = rid(12), org = rid(16);
       await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated) VALUES (?,?,?,?,?,NULL,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now).run();
       return json({ id: pid, orgToken: org });
@@ -42,7 +47,7 @@ export default {
       const name = String(body.name || '').trim().slice(0, 40);
       if (!name) return err('Name required');
       if (row.final_slot) return err('This poll is closed');
-      const set = new Set(slots); const mine = Array.isArray(body.slots) ? [...new Set(body.slots)].filter(s => set.has(s)) : null;
+      const set = new Set(slots); const mine = Array.isArray(body.slots) && body.slots.length <= 400 ? [...new Set(body.slots)].filter(s => set.has(s)) : null;
       if (!mine) return err('Invalid slots');
       const vtz = /^[A-Za-z0-9_\/+-]{1,40}$/.test(String(body.tz || '')) ? String(body.tz) : null;
       const cnt = await env.DB.prepare('SELECT COUNT(*) c FROM votes WHERE poll_id=?').bind(id).first();
