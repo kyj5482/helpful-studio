@@ -46,6 +46,7 @@
 - [Scheduling Between Europe and Asia: The Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-europe-and-asia/): London or Berlin with Dubai, Mumbai, Singapore, Shanghai, Seoul or Tokyo: computed winter and summer tables of the hours that work for both sides, and why London and Tokyo share no office hours in winter.
 - [Scheduling Between the US and Europe: Who Gets the Afternoon](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-us-and-europe/): New York, Chicago, Denver or Los Angeles with London, Berlin or Athens: computed tables of shared office hours, the stretched 8 AM to 8 PM window, and why the West Coast and Berlin share no 9-to-6 hour at all.
 - [Scheduling Between the US and Australia or New Zealand: Your Afternoon, Their Tomorrow](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-us-and-australia-new-zealand/): New York, Chicago, Denver or Los Angeles with Sydney, Brisbane, Perth or Auckland: computed shared hours for every season, why the gap swings by two hours a year, and the Friday problem.
+- [Scheduling Between Europe and Australia or New Zealand: Your Morning, Their Evening](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-europe-and-australia-new-zealand/): London, Berlin or Athens with Sydney, Brisbane, Perth or Auckland: computed shared hours for every season in 2027, why London–Sydney never shares a 9-to-6 hour, and why Perth is the easy partner.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources
