@@ -64,7 +64,7 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 .zinfo b{font-weight:750}
 .chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .chipb{min-height:38px;padding:5px 13px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:.9rem}
-.chipb:hover{background:var(--accent-soft)}.chipb.on{background:var(--accent);color:#fff;box-shadow:none}
+.chipb:hover{background:var(--accent-soft)}.chipb.on{background:var(--accent);color:#fff;box-shadow:none}.chipb.added{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .cal .dow{font-size:.72rem;color:var(--muted);padding:4px 0;font-weight:650;letter-spacing:.05em}
 .cal button{min-height:44px;padding:0;background:#f6f8fd;color:var(--ink);box-shadow:none;border-radius:12px;font-weight:600}
@@ -300,13 +300,14 @@ function viewHome() {
   const wk = (offset) => { const t = new Date(); const out = []; for (let i = 1; out.length < 5 && i < 30; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); if (d.getDay() % 6) { if (offset === 0 || d.getDay() === 1 || out.length) out.push(d); } } return out; };
   const nextWk = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'chipb', onclick: () => setDays(wk(0)) }, 'Next 5 weekdays'), el('button', { type: 'button', class: 'chipb', onclick: () => { const t = new Date(); const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ((8 - t.getDay()) % 7 || 7)); setDays(Array.from({ length: 5 }, (_, i) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + i))); } }, 'Next week (Mon–Fri)'), el('button', { type: 'button', class: 'chipb', onclick: () => setDays([]) }, 'Clear days'));
   // --- guests' time zones ---
-  const gbox = el('div'), gchips = el('div', { class: 'chipsrow' }), gin = el('input', { type: 'text', placeholder: 'Or type a city / time zone (Seoul, KST, India…)', autocomplete: 'off', 'aria-label': 'Add guest time zone' }), gres = el('ul', { class: 'results', style: 'display:none' });
+  const gbox = el('div'), gchips = el('div', { class: 'chipsrow' }), gin = el('input', { type: 'text', placeholder: 'Or type a city or zone — Seoul, KST…', autocomplete: 'off', 'aria-label': 'Add guest time zone' }), gres = el('ul', { class: 'results', style: 'display:none' });
   const addG = id => { if (id !== st.tz && !st.guests.includes(id)) { st.guests.push(id); st.touched = false; } gin.value = ''; gres.style.display = 'none'; drawG(); refresh(true); };
-  const drawG = () => gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, zlabel(id) + ' · ' + zabbr(id) + ' ✕')));
+  const quickBtns = [];
+  const drawG = () => { quickBtns.forEach(b => { const on = st.guests.includes(b.dataset.z); b.textContent = (on ? '✓ ' : '+ ') + zlabel(b.dataset.z); b.classList.toggle('added', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Added — tap to remove' : 'Add'; }); gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, zlabel(id) + ' · ' + zabbr(id) + ' ✕'))) };
   gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, zabbr(id) + ' · ' + zoff(id))))); gres.style.display = r.length ? '' : 'none'; });
   gin.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = zsearch(gin.value); if (r[0]) { e.preventDefault(); addG(r[0]); } } });
   let recent = []; try { recent = JSON.parse(localStorage.getItem('recentGuests') || '[]'); } catch {}
-  const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => el('button', { type: 'button', class: 'chipb', onclick: () => addG(z) }, '+ ' + zlabel(z)));
+  const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => { const b = el('button', { type: 'button', class: 'chipb', 'data-z': z, 'aria-pressed': 'false', onclick: () => { if (st.guests.includes(z)) { st.guests = st.guests.filter(x => x !== z); st.touched = false; drawG(); refresh(true); } else addG(z); } }, '+ ' + zlabel(z)); quickBtns.push(b); return b; });
   gbox.append(el('div', { class: 'chipsrow' }, ...quick), gin, gres, gchips);
   // --- availability grid ---
   const gridBox = el('div'); let paint = null;

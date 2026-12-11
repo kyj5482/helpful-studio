@@ -17,3 +17,4 @@
 - 2026-12-10 QA: Pages deploys failed ~1 in 3 with artifact-not-found race; added in-workflow wait+retry instead of manual reruns (no cost, no new deps).
 - 2026-12-11 QA: worker accepts any 15-min multiple 15–240 (matches UI stepper) instead of a fixed list; auto-merge dispatches meet-api.yml because GITHUB_TOKEN pushes don't trigger push workflows.
 - 2026-12-11 distribution: real_* KPI also excludes known untagged test titles created before 2026-12-11 01:00 UTC (tagging start); after 12-18 that clause is inert. Accepts tiny risk of undercounting a real pre-cutoff poll with an identical title.
+- 2026-12-11 product: attribution = one whitelisted word per poll (no URL/referrer/UTM strings stored), first touch per browser session; referrer classified client-side so the server never sees the referrer. Per-channel KPI in a separate CSV so meet-kpis.csv keeps its 10 columns.
