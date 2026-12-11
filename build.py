@@ -29,6 +29,12 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         import json
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
     path=f"blog/{meta['slug']}/"; os.makedirs(path,exist_ok=True)
+    if meta.get("topic")=="meet":
+        e=html.escape; ld+=(f'<meta property="og:type" content="article"><meta property="og:site_name" content="Overlap by Helpful Studio">'
+            f'<meta property="og:title" content="{e(meta["title"])}"><meta property="og:description" content="{e(meta["description"])}">'
+            f'<meta property="og:url" content="{BASE}/{path}"><meta property="og:image" content="{BASE}/meet/og.png">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">')
     open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None))
     posts.append((meta["slug"],meta["title"],meta["description"]))
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
