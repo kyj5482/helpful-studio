@@ -48,3 +48,5 @@
 - 2026-12-11 03:55 UTC (7:55 PM PT 12-10) distribution: KPI real_* excludes pre-tag test titles → first clean row: 0 real polls 24h, 6 in 7d, 0 real votes; START-HERE ④ reply drafts.
 2026-12-11 04:59 UTC (8:59 PM PT 12-10) product: durFmt in poll header/final card; calendar button row; meet/duration.playwright.js.
 - 2026-12-11 05:55 UTC (9:55 PM PT 12-10) growth: US–Australia/NZ guide; pair pages link it; meet posts get Overlap nav.
+- 2026-12-11 06:55 UTC (10:55 PM PT 12-10) QA: OG/Twitter cards on meeting guides + /meet/time/ + privacy; meet/site-crawl.py (243 URLs 200, 430 JSON-LD 0 errors, 0 broken links).
+- 2026-12-11 07:56 UTC (11:56 PM PT 12-10) distribution: START-HERE ⓪ real-meeting step + GeekNews KO draft; KPI real 0/6/0; closed stale kpi-cron ask.
