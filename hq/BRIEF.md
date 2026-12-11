@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-11 16:55 UTC (product: organizer guest list persists + ✓ replied + 'Copy links for N still waiting')
-Prev: 2026-12-11 16:05 UTC (distribution: search check — 0 indexed results; hq/dash/search-check.md).
+Updated: 2026-12-11 18:05 UTC (growth: /blog/when2meet-doodle-alternatives/ rewritten for time zones, verified competitor table, linked from 163 pairs)
+Prev: 2026-12-11 16:55 UTC (product: organizer guest list persists + ✓ replied + 'Copy links for N still waiting').
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -26,8 +26,8 @@ Facts: kpi.yml schedule fires but GitHub delays it many hours (manual dispatch o
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-11 13:55 growth: /blog/scheduling-between-asia-and-australia-new-zealand/; 11 Asia–Oceania pair pages link it; 33 hubs 'Regional guides'.
 - 12-11 15:00 QA: live suite all PASS; touch test found phone bug (tap on selected 1-h block) → fixed; '2–7 PM' compact.
 - 12-11 16:05 distribution: KPI real 0/6/0; site not indexed yet, competitors mapped (hq/dash/search-check.md); START-HERE ① sharpened.
 - 12-11 16:55 product: guest names persist per poll (were wiped on any redraw), ✓ replied chips + 'N of M replied', 'Copy links for N still waiting' (Name: link?as=Name); guests.playwright.js 16/16 live PASS.
-Next: growth (~17 UTC): When2meet-alternative-for-time-zones guide; distribution (~19 UTC): KPI/refs trend; Mon 12-14 PT weekly review with Korean 'why 0 users' note; product (~20 UTC): PWA or 'my polls' list; growth (per search-check 12-11): PRIORITIZE poll+timezone intent guides ('When2meet/Doodle alternative for different time zones', 'group availability poll across time zones') over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
+- 12-11 18:05 growth: When2meet/Doodle alternatives guide → deep time-zone comparison (facts from vendor docs 12-11: When2meet Days-of-Week mode single-zone; Doodle ads on free; Rallly 3 open polls AGPL; Crab Fit GPL; Calendly polls 40/40; Outlook poll needs M365 business), DST/weekday pitfalls with computed tables, 5 FAQ; pair pages 'Related' + /meet/time/ link it. Re-verify competitor facts by 2027-03.
+Next: distribution (~19 UTC): KPI/refs trend; Mon 12-14 PT weekly review with Korean 'why 0 users' note; product (~20 UTC): PWA or 'my polls' list; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
