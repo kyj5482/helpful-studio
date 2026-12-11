@@ -59,5 +59,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          API=0; git diff --quiet origin/main HEAD -- meet-api .github/workflows/meet-api.yml || API=1
           git push origin main
           gh workflow run pages.yml --ref main
+          # bot pushes do not fire push-triggered workflows, so deploy the worker explicitly when it changed
+          if [ "$API" = 1 ]; then gh workflow run meet-api.yml --ref main; fi
