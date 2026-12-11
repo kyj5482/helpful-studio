@@ -14,7 +14,7 @@
 <meta name="twitter:description" content="Free, no signup, privacy-first meeting polls across time zones.">
 <meta name="description" content="Free group meeting poll with automatic time zone conversion. No signup for you or your guests. Paste one-click voting links into any email.">
 <style>
-:root{--ink:#0f1a2e;--muted:#5d6b82;--line:#e3e8f2;--bg:#f3f5fb;--accent:#4f46e5;--accent2:#3730a3;--accent-soft:#eef0ff;--ok:#0f9d58;--warn:#d93025;--r:18px;--sh:0 1px 2px rgba(15,26,46,.05),0 8px 24px rgba(15,26,46,.06)}
+:root{--ink:#0f1a2e;--muted:#5d6b82;--line:#e3e8f2;--bg:#f3f5fb;--accent:#4f46e5;--on-accent:#fff;--accent2:#3730a3;--accent-soft:#eef0ff;--ok:#0f9d58;--warn:#d93025;--r:18px;--sh:0 1px 2px rgba(15,26,46,.05),0 8px 24px rgba(15,26,46,.06)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at 85% -10%,#e0e4ff 0%,transparent 60%),radial-gradient(900px 400px at -10% 0%,#e6f7f1 0%,transparent 55%),var(--bg);min-height:100vh}
 main{max-width:880px;margin:0 auto;padding:22px 14px 130px}
@@ -64,7 +64,7 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 .zinfo b{font-weight:750}
 .chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .chipb{min-height:38px;padding:5px 13px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:.9rem}
-.chipb:hover{background:var(--accent-soft)}.chipb.on{background:var(--accent);color:#fff;box-shadow:none}.chipb.added{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.chipb:hover{background:var(--accent-soft)}.chipb.on{background:var(--accent);color:var(--on-accent);box-shadow:none}.chipb.added{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .cal .dow{font-size:.72rem;color:var(--muted);padding:4px 0;font-weight:650;letter-spacing:.05em}
 .cal button{min-height:44px;padding:0;background:#f6f8fd;color:var(--ink);box-shadow:none;border-radius:12px;font-weight:600}
@@ -102,7 +102,7 @@ a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:
 .tag{display:inline-block;border-radius:12px;padding:2px 10px;margin:2px;font-size:.82rem;font-weight:650}
 @media (max-width:620px){h1{font-size:1.45rem}.lead{font-size:.88rem;margin-bottom:.6em}main{padding-top:14px}}
 @media (prefers-color-scheme:dark){.badge{background:#12392a;color:#6ee7a8}.tzbtn:hover{background:#1c2142}
-:root{--ink:#e8ecf6;--muted:#9aa7c0;--line:#2b3654;--bg:#0b1020;--accent:#8b93ff;--accent2:#a5acff;--accent-soft:#1d2447;--sh:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+:root{--ink:#e8ecf6;--muted:#9aa7c0;--line:#2b3654;--bg:#0b1020;--accent:#8b93ff;--on-accent:#0b1020;--accent2:#a5acff;--accent-soft:#1d2447;--sh:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
 body{background:radial-gradient(1200px 500px at 85% -10%,#1a2150 0%,transparent 60%),radial-gradient(900px 400px at -10% 0%,#0f2a2a 0%,transparent 55%),var(--bg)}
 .card{background:rgba(22,29,52,.92)}
 input[type=text],button.sec,.stepper,.tzbtn,.results,.chipb,.slot,.ah{background:#161d34;color:var(--ink)}

@@ -5,13 +5,13 @@
 <link rel="canonical" href="https://kyj5482.github.io/helpful-studio/meet/clock/">
 <meta property="og:title" content="World Clock — quick time zone check"><meta property="og:description" content="Several cities side by side. Drag the slider to see what time it will be everywhere."><meta property="og:url" content="https://kyj5482.github.io/helpful-studio/meet/clock/"><meta property="og:image" content="https://kyj5482.github.io/helpful-studio/meet/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#0f1a2e;--muted:#5d6b82;--line:#e3e8f2;--bg:#f3f5fb;--card:#fff;--accent:#4f46e5;--soft:#eef0ff;--day:#fde68a;--night:#3b4a7a}
-@media(prefers-color-scheme:dark){:root{--ink:#e8ecf7;--muted:#9aa7c0;--line:#27324a;--bg:#0e1424;--card:#161e33;--accent:#8b86ff;--soft:#222a4d;--day:#b8912a;--night:#2a3560}}
+:root{--ink:#0f1a2e;--muted:#5d6b82;--line:#e3e8f2;--bg:#f3f5fb;--card:#fff;--accent:#4f46e5;--on-accent:#fff;--soft:#eef0ff;--day:#fde68a;--night:#3b4a7a}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ecf7;--muted:#9aa7c0;--line:#27324a;--bg:#0e1424;--card:#161e33;--accent:#8b86ff;--on-accent:#0e1424;--soft:#222a4d;--day:#b8912a;--night:#2a3560}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
 main{max-width:720px;margin:0 auto;padding:20px 14px 80px}a{color:var(--accent)}
 h1{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;margin:.4em 0 .1em}p.sub{color:var(--muted);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(15,26,46,.06);margin-bottom:14px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:40px;padding:6px 14px;background:var(--accent);color:#fff;font-weight:600;transition:transform .08s,filter .15s}button:active{transform:scale(.97)}button.sec{background:var(--soft);color:var(--accent)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:40px;padding:6px 14px;background:var(--accent);color:var(--on-accent);font-weight:600;transition:transform .08s,filter .15s}button:active{transform:scale(.97)}button.sec{background:var(--soft);color:var(--accent)}
 .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
 .city{font-weight:700}.city small{font-weight:500;color:var(--muted);margin-left:6px}
 .time{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums}.time small{font-size:.8rem;font-weight:600;color:var(--muted);margin-left:4px}
@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:40px;p
 input[type=text]{width:100%;font:inherit;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--accent)}ul.res{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;max-height:240px;overflow:auto;display:none}ul.res li{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}ul.res li:hover,ul.res li.hl{background:var(--soft)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.lab{font-weight:700}.muted{color:var(--muted);font-size:.92rem}
-.cta{display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;padding:12px;border-radius:14px;font-weight:700}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--accent);color:var(--on-accent);padding:12px;border-radius:14px;font-weight:700}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chips button{min-height:36px;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1.5px transparent}.chips button.on{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .cvrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cvrow input{font:inherit;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
