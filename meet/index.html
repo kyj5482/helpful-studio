@@ -34,7 +34,7 @@ button:focus-visible,a:focus-visible,.band:focus-visible{outline:3px solid #a5b4
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 button{font:inherit;min-height:46px;border:0;background:linear-gradient(180deg,#5b53f0,#4338ca);color:#fff;border-radius:12px;padding:8px 18px;cursor:pointer;font-weight:650;box-shadow:0 2px 0 rgba(30,27,100,.25),0 8px 18px rgba(79,70,229,.28);transition:transform .12s,box-shadow .15s,filter .15s;touch-action:manipulation}
 button:hover{filter:brightness(1.07)}button:active{transform:translateY(1px) scale(.985);box-shadow:0 1px 0 rgba(30,27,100,.25)}
-button.sec{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px #c7ccff}button.sec:hover{background:var(--accent-soft)}
+button.sec{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px #c7ccff}button.sec:hover{background:var(--accent-soft)}.calrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.calbtn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:12px;font-weight:650;text-decoration:none;color:var(--accent);background:#fff;box-shadow:inset 0 0 0 1.5px #c7ccff;transition:background .15s}.calbtn:hover{background:var(--accent-soft)}.calbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 button.big{min-height:56px;font-size:1.05rem;padding:12px 26px;border-radius:14px}
 button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 .stepper{display:flex;align-items:center;background:#eef1f8;border-radius:13px;padding:4px;gap:4px;width:100%;max-width:340px}.stepper .stb{min-width:44px;min-height:40px;padding:6px 0;border-radius:10px;font-weight:600;font-size:1.3rem;line-height:1;background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(15,26,46,.14)}.stval{flex:1;text-align:center;font-weight:750;font-size:1.05rem}.chipb.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
@@ -112,7 +112,7 @@ label{color:var(--muted)}
 .cal button{background:#161d34;color:var(--ink)}.cal button:disabled{opacity:.35}.cal button.sel{color:#fff}
 .al{background:#0f1530;color:var(--muted)}
 .ac.f2,.tag.g2{background:#12382a;color:#6fe0a4}.ac.f1,.tag.g1{background:#3d3412;color:#f3d172}
-button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}
+button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}.calbtn{background:#161d34;color:var(--accent);box-shadow:inset 0 0 0 1.5px #3a4580}
 }
 @media(pointer:fine){.ac .rh{opacity:0}.ac:hover .rh{opacity:1}}.rh{position:absolute;left:50%;width:26px;height:6px;margin-left:-13px;border-radius:3px;background:currentColor;opacity:.7;cursor:ns-resize;touch-action:none;z-index:2}.rh.top{top:2px}.rh.bot{bottom:2px}@media(pointer:coarse){.rh{height:7px;width:34px;margin-left:-17px}.rh::after{content:'';position:absolute;left:-12px;right:-12px;top:-14px;bottom:-14px}}.ac{position:relative}
 @keyframes shim{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}.sk{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;animation:shim 1.2s ease-in-out infinite}.sk.w60{width:60%;height:22px}.sk.w90{width:90%}.sk.w40{width:40%}.sk.blk{height:120px;border-radius:12px}
@@ -264,6 +264,7 @@ const _fmt = {}; function localMin(ms, tz) { const f = _fmt[tz] ||= new Intl.Dat
 // 2 = comfortable (8am–9pm), 1 = early/late (7–8am, 9–10:30pm), 0 = night
 function fitOf(ms, tz) { const m = localMin(ms, tz); return (m >= 480 && m < 1260) ? 2 : ((m >= 420 && m < 480) || (m >= 1260 && m < 1350)) ? 1 : 0; }
 const FITNAME = ['night', 'early/late', 'comfortable'];
+const durFmt = m => (m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min');
 function viewHome() {
   const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false };
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
@@ -275,7 +276,6 @@ function viewHome() {
   const summary = el('p', { class: 'hint' }), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
   const seg = (opts, get, set) => { const w = el('div', { class: 'seg', role: 'group' }); const paint = () => [...w.children].forEach((b, i) => { b.classList.toggle('on', opts[i][0] === get()); b.setAttribute('aria-pressed', opts[i][0] === get()); }); opts.forEach(([v, t]) => w.append(el('button', { type: 'button', onclick: () => { set(v); paint(); refresh(true); } }, t))); paint(); return w; };
-  const durFmt = m => (m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min');
   const dur = (() => { const val = el('output', { class: 'stval', 'aria-live': 'polite' }); const mk = (t, d, lab) => el('button', { type: 'button', class: 'stb', 'aria-label': lab, onclick: () => { st.dur = Math.max(15, Math.min(240, st.dur + d)); paint(); refresh(true); } }, t);
     const w = el('div', { class: 'stepper', role: 'group', 'aria-label': 'Meeting length' }, mk('−', -15, 'Shorter by 15 minutes'), val, mk('+', 15, 'Longer by 15 minutes'));
     const chips = el('div', { class: 'chipsrow' }); [30, 60, 90, 120].forEach(m => chips.append(el('button', { type: 'button', class: 'chipb', onclick: () => { st.dur = m; paint(); refresh(true); } }, durFmt(m))));
@@ -411,16 +411,16 @@ async function viewPoll(id, q) {
     grid.addEventListener('click', e => e.preventDefault());
     const ranked = Object.entries(c).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 5);
     const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, TZ.fmtFull(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', isOrg && !poll.finalSlot ? el('button', { type: 'button', class: 'sec', onclick: () => finalize(s) }, 'Pick this time') : '')));
-    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, TZ.fmtFull(poll.finalSlot, tz)), ' (' + poll.duration + ' min)'),
+    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, TZ.fmtFull(poll.finalSlot, tz)), ' (' + durFmt(poll.duration) + ')'),
       el('p', {}, 'Can make it: ', el('b', {}, (votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name + (() => { try { return v.tz ? ' (' + TZ.fmtFull(poll.finalSlot, v.tz) + ')' : ''; } catch { return ''; } })()).join(', ')) || 'nobody voted for this exact time')),
       el('button', { type: 'button', class: 'sec', onclick: async () => { const t = poll.title + ' — ' + ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'].map(z => TZ.fmtFull(poll.finalSlot, z)).join('\n'); try { await navigator.clipboard.writeText(t); toast('Copied — paste it in chat or email'); } catch (e) { toast('Copy not allowed here'); } } }, 'Copy times for chat'), ' ',
       el('p', { class: 'hint' }, 'In other zones: ' + ['America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'].map(z => TZ.fmtFull(poll.finalSlot, z)).join(' · ')),
-      el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'), ' ',
-      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener' }, 'Add to Google Calendar')) : '';
+      el('div', { class: 'calrow' }, el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'),
+      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'))) : '';
     root.replaceChildren(
       isOrg ? organizerPanel() : '',
       quickCard(),
-      el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, poll.duration + ' min · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
+      el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
       poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: with a mouse you can also drag across several times.')),
