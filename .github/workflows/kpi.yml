@@ -24,7 +24,7 @@ jobs:
           npx --yes wrangler@4 d1 list --json > dbs.json
           DBID=$(python3 -c "import json;print([x for x in json.load(open('dbs.json')) if x['name']=='overlap-db'][0]['uuid'])")
           sed -i "s/REPLACE_ME/$DBID/" wrangler.toml
-          Q="SELECT (SELECT COUNT(*) FROM polls) AS polls_total, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-86400)*1000) AS polls_24h, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-604800)*1000) AS polls_7d, (SELECT COUNT(*) FROM votes WHERE updated > (strftime('%s','now')-86400)*1000) AS votes_24h, (SELECT COUNT(*) FROM votes WHERE updated > (strftime('%s','now')-604800)*1000) AS votes_7d, (SELECT COUNT(*) FROM polls WHERE final_slot IS NOT NULL) AS finalized_total"
+          Q="SELECT (SELECT COUNT(*) FROM polls) AS polls_total, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-86400)*1000) AS polls_24h, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-604800)*1000) AS polls_7d, (SELECT COUNT(*) FROM votes WHERE updated > (strftime('%s','now')-86400)*1000) AS votes_24h, (SELECT COUNT(*) FROM votes WHERE updated > (strftime('%s','now')-604800)*1000) AS votes_7d, (SELECT COUNT(*) FROM polls WHERE final_slot IS NOT NULL) AS finalized_total, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-86400)*1000 AND substr(title,1,10) <> '[hs-test] ') AS real_polls_24h, (SELECT COUNT(*) FROM polls WHERE created > (strftime('%s','now')-604800)*1000 AND substr(title,1,10) <> '[hs-test] ') AS real_polls_7d, (SELECT COUNT(*) FROM votes v JOIN polls p ON p.id=v.poll_id WHERE v.updated > (strftime('%s','now')-86400)*1000 AND substr(p.title,1,10) <> '[hs-test] ') AS real_votes_24h"
           npx --yes wrangler@4 d1 execute overlap-db --remote --json --command "$Q" > ../q.json
           cd ..
           python3 - <<'PY'
@@ -34,8 +34,8 @@ jobs:
           p='hq/dash/meet-kpis.csv'
           new=not os.path.exists(p)
           with open(p,'a') as f:
-              if new: f.write('date_utc,polls_total,polls_24h,polls_7d,votes_24h,votes_7d,finalized_total\n')
-              f.write(f"{datetime.datetime.utcnow().date()},{r['polls_total']},{r['polls_24h']},{r['polls_7d']},{r['votes_24h']},{r['votes_7d']},{r['finalized_total']}\n")
+              if new: f.write('date_utc,polls_total,polls_24h,polls_7d,votes_24h,votes_7d,finalized_total,real_polls_24h,real_polls_7d,real_votes_24h\n')
+              f.write(f"{datetime.datetime.utcnow().date()},{r['polls_total']},{r['polls_24h']},{r['polls_7d']},{r['votes_24h']},{r['votes_7d']},{r['finalized_total']},{r['real_polls_24h']},{r['real_polls_7d']},{r['real_votes_24h']}\n")
           print(r)
           PY
       - name: Commit KPI row
