@@ -9,4 +9,4 @@
 - 2026-12-10 21:15 UTC product: shipped #9 one-tap personal vote links (meet/index.html), test meet/quickvote.playwright.js; live PASS.
 - 2026-12-10 21:58 UTC growth: Europe-Asia guide; /meet/ FAQ + FAQPage JSON-LD; llms one-tap wording.
 2026-12-10 22:57 UTC QA: 404.html (reversed city-pair redirect) + notfound test; sitemap 241/241 200; JSON-LD 0 errors.
-2026-12-11 01:15 UTC (5:15 PM PT 12-10) product: KPI test tagging + real_* columns; desktop save-bar dock.
+2026-12-11 00:58 UTC (4:58 PM PT 12-10) product: KPI test tagging + real_* columns; desktop save-bar dock.
