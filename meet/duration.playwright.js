@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
     for (let i = 0; i < 8 && (await val()) !== '1 hr 15 min'; i++) await longer.click();
     ok((await val()) === '1 hr 15 min', vw + ' stepper shows 1 hr 15 min');
     await p.click('text=Create poll →'); await p.waitForSelector('.card h2');
-    const hint = await p.locator('.card h2 + .hint').first().textContent();
+    const hl = p.locator('.card .hint', { hasText: / (person has|people have) replied$/ }).first(); await hl.waitFor(); const hint = await hl.textContent();
     ok(/^1 hr 15 min · /.test(hint.trim()) && !/75 min/.test(hint), vw + ' poll header: "' + hint.trim().slice(0, 40) + '"');
     await p.screenshot({ path: out + '/duration-poll-' + vw + '.png' });
     // organizer: vote one slot, then pick it as the final time

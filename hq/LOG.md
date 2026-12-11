@@ -5,3 +5,4 @@
 - 2026-12-11 16:05 UTC (8:05 AM PT 12-11) distribution: search-visibility check (0 indexed results, competitors mapped) → hq/dash/search-check.md; START-HERE ① sharpened.
 - 2026-12-11 16:55 UTC product: guest list persists + replied ✓ + copy waiting links; meet/guests.playwright.js; live PASS.
 2026-12-11 17:55 UTC growth: when2meet/doodle alternatives guide rewritten for time zones (verified comparison, pitfalls, FAQ); linked from 163 pair pages.
+2026-12-11 19:02 UTC QA: strict meta CSP on /meet/, clock, privacy (inline JS → app.js); csp.playwright.js; qa-all.sh runner; duration test selector fixed; live 12/12.
