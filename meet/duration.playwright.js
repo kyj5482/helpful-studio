@@ -24,6 +24,11 @@ const { chromium } = require('playwright');
     if (pick) { await pick.click(); await p.waitForSelector('.card.final'); const f = await p.textContent('.card.final p');
       ok(/\(1 hr 15 min\)/.test(f) && !/75 min/.test(f), vw + ' final card: "' + f.trim().slice(0, 60) + '"');
       await p.screenshot({ path: out + '/duration-final-' + vw + '.png', fullPage: true });
+      // calendar exports carry everyone's local times + the poll link (12-11 distribution: viral loop + attendees can re-check)
+      const g = await p.getAttribute('.calbtn', 'href'); ok(/&details=[^&]*Poll%3A%20http[^&]*%23%2Fp%2F/.test(g), vw + ' Google Calendar details has poll link');
+      const [dl] = await Promise.all([p.waitForEvent('download'), p.click('text=Download .ics')]); const ics = require('fs').readFileSync(await dl.path(), 'utf8');
+      ok(/^DESCRIPTION:.*Los Angeles/m.test(ics) && /^URL:http.*#\/p\//m.test(ics) && ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75), vw + ' .ics has DESCRIPTION + URL, lines folded ≤75');
+      const zh = await p.textContent('.card.final .hint'); ok(/(everyone's|other) zones: Los Angeles /.test(zh), vw + ' final hint: "' + zh.slice(0, 50) + '"');
     } else ok(false, vw + ' Pick this time button found');
     const ow = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); ok(!ow, vw + ' no horizontal overflow');
     ok(!errs.length, vw + ' no page errors ' + errs.join('; '));

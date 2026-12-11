@@ -38,10 +38,12 @@
   function fmtDay(iso, tz) { return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(iso)); }
   function fmtFull(iso, tz) { return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(iso)); }
   function icsDate(iso) { return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
-  function makeIcs(title, startIso, durMin, uid) {
+  // RFC 5545 line folding: lines > 75 octets continue on the next line with a leading space.
+  function fold(line) { const out = []; let cur = '', n = 0; for (const ch of line) { const b = new TextEncoder().encode(ch).length; if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; n = 0; } cur += ch; n += b; } out.push(cur); return out.join('\r\n '); }
+  function makeIcs(title, startIso, durMin, uid, desc, url) {
     const end = new Date(Date.parse(startIso) + durMin * 60000).toISOString();
     const esc = s => String(s).replace(/[\;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Helpful Studio//Meet//EN', 'BEGIN:VEVENT', 'UID:' + uid + '@helpful-studio', 'DTSTAMP:' + icsDate(new Date().toISOString()), 'DTSTART:' + icsDate(startIso), 'DTEND:' + icsDate(end), 'SUMMARY:' + esc(title), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Helpful Studio//Meet//EN', 'BEGIN:VEVENT', 'UID:' + uid + '@helpful-studio', 'DTSTAMP:' + icsDate(new Date().toISOString()), 'DTSTART:' + icsDate(startIso), 'DTEND:' + icsDate(end), 'SUMMARY:' + esc(title), ...(desc ? ['DESCRIPTION:' + esc(desc)] : []), ...(url ? ['URL:' + url] : []), 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n');
   }
   const api = { offsetMin, zonedToUtc, generateSlots, dateKey, fmtTime, fmtDay, fmtFull, makeIcs, icsDate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TZ = api;
