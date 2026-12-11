@@ -81,6 +81,21 @@ for a,b in PAIRS:
     seen.add(k); P.append((a,b))
 YEAR = 2027
 SEASONS = [("January", dt.date(YEAR,1,20)), ("July", dt.date(YEAR,7,20))]
+US_Z={"America/New_York","America/Toronto","America/Chicago","America/Denver","America/Los_Angeles"}
+EU_Z={"Europe/London","Europe/Berlin","Europe/Paris","Europe/Amsterdam","Europe/Madrid","Europe/Warsaw"}
+def guide_for(za,zb):
+    """Regional guide (slug, label) for a zone pair, or None."""
+    rg={za.split("/")[0],zb.split("/")[0]}
+    guide={frozenset({"America","Europe"}):("scheduling-between-the-us-and-europe","Scheduling between the US and Europe"),
+           frozenset({"America","Asia"}):("scheduling-between-the-americas-and-asia","Scheduling between the Americas and Asia"),
+           frozenset({"Europe","Asia"}):("scheduling-between-europe-and-asia","Scheduling between Europe and Asia")}
+    if {za,zb} & US_Z:
+        guide[frozenset({"America","Australia"})]=guide[frozenset({"America","Pacific"})]=("scheduling-between-the-us-and-australia-new-zealand","Scheduling between the US and Australia or New Zealand")
+    if {za,zb} & EU_Z:
+        guide[frozenset({"Europe","Australia"})]=guide[frozenset({"Europe","Pacific"})]=("scheduling-between-europe-and-australia-new-zealand","Scheduling between Europe and Australia or New Zealand")
+    if not {za,zb} & {"Asia/Dubai"}:
+        guide[frozenset({"Asia","Australia"})]=guide[frozenset({"Asia","Pacific"})]=("scheduling-between-asia-and-australia-new-zealand","Scheduling between Asia and Australia or New Zealand")
+    return guide.get(frozenset(rg))
 def off(z, d, h=12): return ZoneInfo(z).utcoffset(dt.datetime(d.year,d.month,d.day,h)) 
 def fmt(h, m=0): return f"{(h%12) or 12}{':%02d'%m if m else ''} {'AM' if h%24<12 else 'PM'}"
 def hr(tot):  # minutes -> label with day shift
@@ -166,15 +181,7 @@ def page(a,b):
     rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
     relhtml="".join(f'<li><a href="../{x}-and-{y}/">{C[x][0]} and {C[y][0]}</a></li>' for x,y in rel)
     link=f"../../#/?tz={za}&g={zb}"
-    rg={za.split("/")[0],zb.split("/")[0]}
-    guide={frozenset({"America","Europe"}):("scheduling-between-the-us-and-europe","Scheduling between the US and Europe"),
-           frozenset({"America","Asia"}):("scheduling-between-the-americas-and-asia","Scheduling between the Americas and Asia"),
-           frozenset({"Europe","Asia"}):("scheduling-between-europe-and-asia","Scheduling between Europe and Asia")}
-    if {za,zb} & {"America/New_York","America/Toronto","America/Chicago","America/Denver","America/Los_Angeles"}:
-        guide[frozenset({"America","Australia"})]=guide[frozenset({"America","Pacific"})]=("scheduling-between-the-us-and-australia-new-zealand","Scheduling between the US and Australia or New Zealand")
-    if {za,zb} & {"Europe/London","Europe/Berlin","Europe/Paris","Europe/Amsterdam","Europe/Madrid","Europe/Warsaw"}:
-        guide[frozenset({"Europe","Australia"})]=guide[frozenset({"Europe","Pacific"})]=("scheduling-between-europe-and-australia-new-zealand","Scheduling between Europe and Australia or New Zealand")
-    guide=guide.get(frozenset(rg))
+    guide=guide_for(za,zb)
     relhtml+=f'<li><a href="{BASE}/blog/{guide[0]}/">{guide[1]}</a></li>' if guide else ""
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
         {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":dt.date.today().isoformat()}]
@@ -210,7 +217,7 @@ def page(a,b):
 def index(items):
     hubli="".join(f'<a href="city/{c}/">{C[c][0]}</a> · ' for c in C)
     li="".join(f'<li><a href="{s}/">{t.split(":")[1].split("(")[0].strip()}</a></li>' for s,t,_ in items)
-    open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><meta property="og:type" content="website"><meta property="og:title" content="Best meeting times between cities"><meta property="og:description" content="Time difference and overlap hours between major cities, computed with daylight saving rules."><meta property="og:url" content="{BASE}/meet/time/"><meta property="og:image" content="{BASE}/meet/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}@media(prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p><strong>By city:</strong> {hubli}</p><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/est-vs-edt-pst-vs-pdt/">EST vs EDT, PST vs PDT explained</a></li><li><a href="{BASE}/blog/scheduling-clients-other-time-zones-freelancer/">Scheduling clients in other time zones</a></li><li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li><li><a href="{BASE}/blog/rotate-meeting-times-fairly-across-time-zones/">How to rotate meeting times fairly</a></li><li><a href="{BASE}/blog/scheduling-across-the-international-date-line/">Scheduling across the date line</a></li><li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with India, Nepal and half-hour time zones</a></li><li><a href="{BASE}/blog/scheduling-between-the-americas-and-asia/">Scheduling between the Americas and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-europe/">Scheduling between the US and Europe</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-australia-new-zealand/">Scheduling between the US and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-asia/">Scheduling between Europe and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-australia-new-zealand/">Scheduling between Europe and Australia or New Zealand</a></li><li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Follow-the-sun handoffs across four time zones</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main></body></html>""")
+    open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><meta property="og:type" content="website"><meta property="og:title" content="Best meeting times between cities"><meta property="og:description" content="Time difference and overlap hours between major cities, computed with daylight saving rules."><meta property="og:url" content="{BASE}/meet/time/"><meta property="og:image" content="{BASE}/meet/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}@media(prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p><strong>By city:</strong> {hubli}</p><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/est-vs-edt-pst-vs-pdt/">EST vs EDT, PST vs PDT explained</a></li><li><a href="{BASE}/blog/scheduling-clients-other-time-zones-freelancer/">Scheduling clients in other time zones</a></li><li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li><li><a href="{BASE}/blog/rotate-meeting-times-fairly-across-time-zones/">How to rotate meeting times fairly</a></li><li><a href="{BASE}/blog/scheduling-across-the-international-date-line/">Scheduling across the date line</a></li><li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with India, Nepal and half-hour time zones</a></li><li><a href="{BASE}/blog/scheduling-between-the-americas-and-asia/">Scheduling between the Americas and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-europe/">Scheduling between the US and Europe</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-australia-new-zealand/">Scheduling between the US and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-asia/">Scheduling between Europe and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-australia-new-zealand/">Scheduling between Europe and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-between-asia-and-australia-new-zealand/">Scheduling between Asia and Australia or New Zealand</a></li><li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Follow-the-sun handoffs across four time zones</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main></body></html>""")
 def hub(c):
     n,z,r=C[c]; url=f"{BASE}/meet/time/city/{c}/"
     partners=[(y if x==c else x) for x,y in P if c in (x,y)]
@@ -223,6 +230,11 @@ def hub(c):
         t=lambda x:range_txt(x) if x else "none"
         rows.append((abs(d0),f'<tr><td><a href="../../{slug}/">{pn}</a></td><td>{sg(d0)} h</td><td>{sg(d1)} h</td><td>{t(cw)}</td><td>{t(cw1)}</td></tr>'))
     rows.sort(key=lambda x:x[0])
+    gl=[]
+    for p in partners:
+        g=guide_for(z,C[p][1])
+        if g and g not in gl: gl.append(g)
+    guides_html=("<h2>Regional guides</h2><ul>"+"".join(f'<li><a href="{BASE}/blog/{g[0]}/">{g[1]}</a></li>' for g in gl)+"</ul>") if gl else ""
     easy=[pn for pn in [C[p][0] for p in partners]][:0]
     best=[(C[p][0]) for p in partners if ranges(comfy_window(z,C[p][1],SEASONS[0][1])) and ranges(comfy_window(z,C[p][1],SEASONS[1][1]))]
     none=[C[p][0] for p in partners if not ranges(comfy_window(z,C[p][1],SEASONS[0][1])) and not ranges(comfy_window(z,C[p][1],SEASONS[1][1]))]
@@ -244,6 +256,7 @@ def hub(c):
 <p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Sorted by smallest gap.</p>
 <div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[1] for x in rows)}</tbody></table></div>
 <p class="muted" style="font-size:14px">Computed from the IANA time zone database for {YEAR}. Click a city for the hour-by-hour table, 9-to-5 overlap and FAQ.</p>
+{guides_html}
 </main></body></html>"""
     os.makedirs(f"meet/time/city/{c}",exist_ok=True)
     open(f"meet/time/city/{c}/index.html","w").write(body)
