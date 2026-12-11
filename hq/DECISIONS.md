@@ -15,3 +15,4 @@
 - New product spec: hq/products/MEETING.md. Needs founder: Cloudflare account + repo secrets (asks.csv).
 - 2026-12-06: Comparison blog post makes NO competitor claims until facts are verified from vendor pages (research file marks most as unverified).
 - 2026-12-10 QA: Pages deploys failed ~1 in 3 with artifact-not-found race; added in-workflow wait+retry instead of manual reruns (no cost, no new deps).
+- 2026-12-11 QA: worker accepts any 15-min multiple 15–240 (matches UI stepper) instead of a fixed list; auto-merge dispatches meet-api.yml because GITHUB_TOKEN pushes don't trigger push workflows.
