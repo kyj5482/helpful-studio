@@ -1,4 +1,3 @@
-- Blog post 10 (1099-K $20,000/200 threshold) built from IRS Instructions for Form 1099-K (12/2026), fetched directly from irs.gov. QA: claims limited to quoted text. Site healthy (200s, last deploys success).
 - 2026-12-06 fire (15:55Z): IRS 401(k)/IRA 2026 limits -> fact pack; blog 15 + Short S13. QA: all figures traced to pack. 16 posts built. HSA page URL 404; skipped. Next: HSA/EITC via other IRS URLs, monthly re-verify (Jan).
 - 2026-12-06 M1+M2 done: /meet/ (Overlap) frontend with tz tests (meet/tz.test.js), Worker+D1 API live at https://overlap-api.helpfulstudio.workers.dev (workflow meet-api.yml; account id auto-discovered, no account-id secret). End-to-end tested with real API. Next: M0 competitor research, M3 blog posts/Shorts, M4 per-guest personalized one-click links, API rate limiting, privacy page.
 - 2026-12-06 fire (17:00Z / 9:00 AM PST): Slack #helpful-studio checked, no founder commands. M0 competitor research done (hq/research/2026-12-06-meeting-competitors.md; many facts unverified, marked). M3: 3 meet blog posts (16-18) + Shorts S14, S15; build.py footer now topic-aware (meet posts carry no tax disclaimer). 19 posts. Next: M4 per-guest personalized links, API rate limit, verify competitor claims before any comparison post.
@@ -10,3 +9,4 @@
 - 2026-12-10 21:58 UTC growth: Europe-Asia guide; /meet/ FAQ + FAQPage JSON-LD; llms one-tap wording.
 2026-12-10 22:57 UTC QA: 404.html (reversed city-pair redirect) + notfound test; sitemap 241/241 200; JSON-LD 0 errors.
 2026-12-11 00:58 UTC (4:58 PM PT 12-10) product: KPI test tagging + real_* columns; desktop save-bar dock.
+2026-12-11 01:55 UTC (5:55 PM PT 12-10) growth: US-Europe guide + region-guide links on 93 pair pages.
