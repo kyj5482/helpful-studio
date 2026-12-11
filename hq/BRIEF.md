@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-11 01:15 UTC (product fire: KPI test tagging + desktop save dock)
+Updated: 2026-12-11 00:58 UTC (product fire: KPI test tagging + desktop save dock)
 Prev: 2026-12-11 00:10 UTC (distribution: KPI 12-10 + <details> restyle).
 
 ## Company
@@ -27,5 +27,5 @@ Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, fol
 - 12-10 21:58 growth: Europe-Asia guide; /meet/ visible FAQ + FAQPage JSON-LD (one-tap email answers); llms wording.
 - 12-10 22:57 QA: /404.html (noindex, house style) redirects reversed city-pair URLs (london-and-tokyo → tokyo-and-london); pages.yml copies 404.html; sitemap 241/241 200; JSON-LD 426 blocks/229 FAQPage 0 errors; live tz/two-minute/quickvote PASS.
 - 12-11 00:10 distribution: KPI 12-10 (polls 204, 24h 45 mostly tests, votes 0); /meet/ <details> restyled (open item #1).
-- 12-11 01:15 product: test-poll tag + kpi real_* columns; desktop save bar = floating dock; live <details> verified.
+- 12-11 00:58 product: test-poll tag + kpi real_* columns; desktop save bar = floating dock; live <details> verified.
 Next: growth (UTC 1) → next SEO/GEO item (#7 more guides); kpi.yml cron 08:30 UTC actually runs ~23:40 — dispatch manually if row missing.
