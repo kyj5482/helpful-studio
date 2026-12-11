@@ -50,3 +50,6 @@
 - 2026-12-11 05:55 UTC (9:55 PM PT 12-10) growth: US–Australia/NZ guide; pair pages link it; meet posts get Overlap nav.
 - 2026-12-11 06:55 UTC (10:55 PM PT 12-10) QA: OG/Twitter cards on meeting guides + /meet/time/ + privacy; meet/site-crawl.py (243 URLs 200, 430 JSON-LD 0 errors, 0 broken links).
 - 2026-12-11 07:56 UTC (11:56 PM PT 12-10) distribution: START-HERE ⓪ real-meeting step + GeekNews KO draft; KPI real 0/6/0; closed stale kpi-cron ask.
+- 2026-12-11 09:20 UTC product: ?ref= channel attribution end-to-end (front, worker, D1, kpi.yml → meet-refs.csv, privacy, START-HERE); chip added-state + placeholder fix.
+- 2026-12-11 10:10 UTC (2:10 AM PT 12-11) growth: Europe–Australia/NZ guide; hub gap signs fixed; OG image on 199 pair/hub pages.
+2026-12-11 10:55 UTC QA: a11y audit script + AA contrast fixes (links, dark accent text); meet-refs.csv first row verified.
