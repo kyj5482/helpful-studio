@@ -9,4 +9,4 @@
 2026-12-11 01:55 UTC (5:55 PM PT 12-10) growth: US-Europe guide + region-guide links on 93 pair pages.
 - 2026-12-11 03:02 UTC (7:02 PM PT 12-10) QA: API duration bug (15-min stepper vs fixed list) fixed + deployed; API hardening (413 cap, null JSON, headers); worker.test.mjs; auto-merge dispatches meet-api.yml.
 - 2026-12-11 03:55 UTC (7:55 PM PT 12-10) distribution: KPI real_* excludes pre-tag test titles → first clean row: 0 real polls 24h, 6 in 7d, 0 real votes; START-HERE ④ reply drafts.
-2026-12-11 05:10 UTC (9:10 PM PT 12-10) product: durFmt in poll header/final card; calendar button row; meet/duration.playwright.js.
+2026-12-11 04:59 UTC (8:59 PM PT 12-10) product: durFmt in poll header/final card; calendar button row; meet/duration.playwright.js.

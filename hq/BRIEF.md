@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-11 05:10 UTC (product: '1 hr 15 min' labels + calendar button row + duration test)
+Updated: 2026-12-11 04:59 UTC (product: '1 hr 15 min' labels + calendar button row + duration test)
 Prev: 2026-12-11 03:58 UTC (distribution: clean real-usage KPI = 0 real users; START-HERE reply drafts).
 
 ## Company
@@ -27,5 +27,5 @@ Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, fol
 - 12-11 01:55 growth: /blog/scheduling-between-the-us-and-europe/; 93 pair pages link region guide.
 - 12-11 03:02 QA: live bug — stepper lengths like 1 hr 15 min were rejected by API ('Invalid duration') → fixed+deployed; 413 body cap, null-JSON 400, API headers; worker.test.mjs; auto-merge now deploys worker; sitemap 242/242 200, JSON-LD 0 errors, a11y scan clean (title aria-label added); live two-minute PASS.
 - 12-11 03:55 distribution: kpi real_* excludes pre-tag test titles; first clean row real polls 24h 0 / 7d 6 / votes 0 (zero real users); START-HERE ④ comment-reply drafts; live two-minute PASS.
-- 12-11 05:10 product: poll header/final card '1 hr 15 min' (was '75 min'); final-card calendar actions = button row; duration test; live all PASS.
+- 12-11 04:59 product: poll header/final card '1 hr 15 min' (was '75 min'); final-card calendar actions = button row; duration test; live all PASS.
 Next: growth (UTC 5) → Americas–Oceania guide (Sydney/Auckland) + topic:meet posts use Overlap nav; QA: regression; product: 'Copy all personal emails' or PWA.
