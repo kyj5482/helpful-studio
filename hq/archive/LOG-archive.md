@@ -43,3 +43,6 @@
 - 2026-12-10 21:58 UTC growth: Europe-Asia guide; /meet/ FAQ + FAQPage JSON-LD; llms one-tap wording.
 2026-12-10 22:57 UTC QA: 404.html (reversed city-pair redirect) + notfound test; sitemap 241/241 200; JSON-LD 0 errors.
 2026-12-11 00:58 UTC (4:58 PM PT 12-10) product: KPI test tagging + real_* columns; desktop save-bar dock.
+2026-12-11 01:55 UTC (5:55 PM PT 12-10) growth: US-Europe guide + region-guide links on 93 pair pages.
+- 2026-12-11 03:02 UTC (7:02 PM PT 12-10) QA: API duration bug (15-min stepper vs fixed list) fixed + deployed; API hardening (413 cap, null JSON, headers); worker.test.mjs; auto-merge dispatches meet-api.yml.
+- 2026-12-11 03:55 UTC (7:55 PM PT 12-10) distribution: KPI real_* excludes pre-tag test titles → first clean row: 0 real polls 24h, 6 in 7d, 0 real votes; START-HERE ④ reply drafts.
