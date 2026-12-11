@@ -231,10 +231,10 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur, ...(LAND_REF ? { ref: LAND_REF } : {}) }); localStorage.setItem('org_' + r.id, r.orgToken); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur, ...(LAND_REF ? { ref: LAND_REF } : {}) }); localStorage.setItem('org_' + r.id, r.orgToken); MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
-  const root = el('div', {},
+  const root = el('div', {}, myPollsCard(),
     el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), gbox,
       el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })),
     el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))),
@@ -244,11 +244,33 @@ function viewHome() {
   setDays(wk(0));   drawG(); return root;
 }
 
+// ---------- "Your polls on this device" (localStorage only; nothing is sent anywhere) ----------
+const MYP = {
+  load() { let l = []; try { l = JSON.parse(localStorage.getItem('myPolls') || '[]'); } catch {} if (!Array.isArray(l)) l = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), mm = /^(org|name)_([a-z0-9]+)$/.exec(k || ''); if (mm && !l.some(x => x.id === mm[2])) l.push({ id: mm[2], title: '', ts: 0, org: mm[1] === 'org' }); } } catch {}
+    let hid = []; try { hid = JSON.parse(localStorage.getItem('myPollsHidden') || '[]'); } catch {}
+    return l.filter(x => x && /^[a-z0-9]+$/.test(x.id) && !hid.includes(x.id)).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 20); },
+  put(e) { try { const l = MYP.load().filter(x => x.id !== e.id); const old = MYP.load().find(x => x.id === e.id) || {}; l.unshift({ ...old, ...e, ts: Date.now() }); localStorage.setItem('myPolls', JSON.stringify(l.slice(0, 20))); } catch {} },
+  hide(id) { try { const h = JSON.parse(localStorage.getItem('myPollsHidden') || '[]'); h.push(id); localStorage.setItem('myPollsHidden', JSON.stringify(h.slice(-50))); localStorage.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } catch {} },
+};
+function myPollsCard() {
+  const list = MYP.load(); if (!list.length) return null;
+  const ul = el('ul', { class: 'mylist' });
+  const ago = ts => { if (!ts) return ''; const d = Math.round((Date.now() - ts) / 864e5); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+  const draw = () => { const l = MYP.load(); ul.replaceChildren(...l.map(x => el('li', {},
+    el('a', { href: '#/p/' + x.id }, el('b', {}, x.title || 'Untitled poll'), el('span', { class: 'mymeta' }, [x.org ? 'You organize' : 'You answered', x.final ? 'final time set' : '', ago(x.ts)].filter(Boolean).join(' · '))),
+    el('button', { type: 'button', class: 'myx', 'aria-label': 'Remove ' + (x.title || 'poll') + ' from this list', title: 'Remove from this list', onclick: () => { MYP.hide(x.id); toast('Removed from this list'); if (!MYP.load().length) box.remove(); else { draw(); sum.textContent = 'Your polls on this device (' + MYP.load().length + ')'; } } }, '×')))); };
+  const sum = el('summary', {}, 'Your polls on this device (' + list.length + ')');
+  const box = el('div', { class: 'card mypolls' }, el('details', {}, sum, ul, el('p', { class: 'hint' }, 'Saved only in this browser. No account needed. Removing a poll here does not delete it.')));
+  draw(); return box;
+}
+
 // ---------- poll view ----------
 async function viewPoll(id, q) {
   let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { return el('div', { class: 'card err' }, 'Poll not found or expired. ' + e.message); }
   const poll = data.poll; let votes = data.votes;
   const org = q.get('o') || localStorage.getItem('org_' + id); const isOrg = !!org;
+  try { if (isOrg || localStorage.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
   let tz = MY_TZ; const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
   const asName = q.get('as') || localStorage.getItem('name_' + id) || '';
   const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.forEach(s => mine.add(s)); pre.forEach(i => poll.slots[i] && mine.add(poll.slots[i]));
