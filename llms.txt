@@ -44,6 +44,7 @@
 - [Scheduling With India, Nepal and Other Half-Hour Time Zones](https://kyj5482.github.io/helpful-studio/blog/scheduling-with-half-hour-and-45-minute-time-zones/): India is UTC+5:30, Nepal UTC+5:45, Newfoundland and parts of Australia sit on the half hour. A computed winter and summer table for London, New York and Los Angeles shows how to pick meeting times that work on both sides.
 - [Scheduling Between the Americas and Asia: The Evening-Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-americas-and-asia/): New York, Los Angeles or São Paulo with Tokyo, Seoul, Singapore or Mumbai: a computed winter and summer table of the only hours that fall inside 8 AM to 9 PM for both sides, and how to share the pain fairly.
 - [Scheduling Between Europe and Asia: The Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-europe-and-asia/): London or Berlin with Dubai, Mumbai, Singapore, Shanghai, Seoul or Tokyo: computed winter and summer tables of the hours that work for both sides, and why London and Tokyo share no office hours in winter.
+- [Scheduling Between the US and Europe: Who Gets the Afternoon](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-us-and-europe/): New York, Chicago, Denver or Los Angeles with London, Berlin or Athens: computed tables of shared office hours, the stretched 8 AM to 8 PM window, and why the West Coast and Berlin share no 9-to-6 hour at all.
 - [Feedback](https://kyj5482.github.io/helpful-studio/feedback/): report an error.
 
 ## Sources

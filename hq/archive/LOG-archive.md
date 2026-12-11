@@ -31,3 +31,4 @@
 - 2026-12-06 fire (10:55Z): QA'd blog 12 (refund timing) against hq/research/facts/refunds-2026.md; merged PR #2 branch into main; build OK (12 posts).
 - 2026-12-06 fire (12:55Z): IRS Rev. Proc. 2025-32 release -> fact pack; blog 13 (2026 brackets + std deduction), worked example QA'd by recompute ($7,912). 13 posts. Excluded unverified HoH/65+ numbers.
 - 2026-12-06 fire (14:55Z): IRS mileage-rates page -> fact pack; blog 14 (2026 mileage rates, example recomputed $2,210) + Shorts S11 (brackets), S12 (mileage). 14 posts.
+- Blog post 10 (1099-K $20,000/200 threshold) built from IRS Instructions for Form 1099-K (12/2026), fetched directly from irs.gov. QA: claims limited to quoted text. Site healthy (200s, last deploys success).
