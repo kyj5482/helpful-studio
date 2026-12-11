@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-11 21:05 UTC (growth: Middle East guide — time zones + Sun–Thu workweeks; Dubai/Cairo/Istanbul pairs link it)
-Prev: 2026-12-11 20:10 UTC (distribution: calendar/.ics/chat exports carry voters' zones + poll link).
+Updated: 2026-12-11 21:55 UTC (distribution: guests see 'Make your own poll' after answering → /meet/?ref=invite)
+Prev: 2026-12-11 21:05 UTC (growth: Middle East guide).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -15,7 +15,7 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU
 Feedback ledger hq/feedback/FOUNDER.md (+ Slack #helpful-studio, GitHub issues, own first-user critique). Design log hq/design/ux-log.md (append 3 lines per fire). Daily: reference look → 1-3 improvements → live test with screenshots (read them) → log.
 Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys Pages (and since 12-11 dispatches meet-api.yml when meet-api/ changed — bot pushes never fire push workflows); Pages deploy may need reruns. Keep googlee1b207e61060d648.html + IndexNow key file. Lock via hq/RUNLOCK.
 
-## Company OS: hq/COMPANY.md (department rotation by UTC hour mod 4: 0 product, 1 SEO/GEO content, 2 QA/trust, 3 distribution+KPI+weekly review). KPIs: hq/dash/meet-kpis.csv (daily workflow kpi.yml).
+## Company OS: hq/COMPANY.md (slot = (UTC hour*2 + (min>=30)) mod 5: 0 product, 1 SEO/GEO, 2 QA/trust, 3 distribution+KPI+weekly, 4 PLANNER (hq/strategy/PLAN.md, prune decisions in DECISIONS.md)). KPIs: hq/dash/meet-kpis.csv (daily workflow kpi.yml).
 
 ## Open items (top)
 NEW 0 DONE 12-11 09:20: channel attribution (polls.ref enum: reddit alt gn hn ph shorts friend email invite pair guide clock search ai social web; kpi.yml → hq/dash/meet-refs.csv date,ref,real_polls_7d; START-HERE links tagged). Distribution fires: report meet-refs.csv by channel (VERIFIED 12-11 10:56: first row '(none),0').
@@ -26,8 +26,8 @@ Facts: kpi.yml schedule fires but GitHub delays it many hours (manual dispatch o
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-11 18:05 growth: When2meet/Doodle alternatives guide → deep time-zone comparison (facts from vendor docs 12-11: When2meet Days-of-Week mode single-zone; Doodle ads on free; Rallly 3 open polls AGPL; Crab Fit GPL; Calendly polls 40/40; Outlook poll needs M365 business), DST/weekday pitfalls with computed tables, 5 FAQ; pair pages 'Related' + /meet/time/ link it. Re-verify competitor facts by 2027-03.
 - 12-11 19:02 QA: strict <meta> CSP on /meet/, /meet/clock/, /meet/privacy/ (JS in app.js; no inline scripts allowed there); csp.playwright.js + qa-all.sh; duration test selector fixed; API probe OK (CORS * kept, decision logged). Next QA: CSP for generated pair/hub/guide pages via build scripts; performance budget check.
 - 12-11 20:10 distribution: KPI unchanged real 0/6/0, refs (none),0. Final-time exports (Google Calendar details, .ics DESCRIPTION+URL folded ≤75, Copy times for chat) list every voter's zone + 'Poll: <link>' → attendees land as ref=invite; duration.playwright.js checks it. Local 10/10; LIVE (deploy 1st try) qa-all 12/12, 8 URLs + API 200.
 - 12-11 21:05 growth: /blog/scheduling-meetings-with-the-middle-east/ (36-middle-east.md): 2027 offset periods vs NY/London, 13-pair overlap table, workweek table (Sun–Thu vs Mon–Fri → Mon–Thu safe), Ramadan est. 8 Feb–9 Mar 2027, 5 FAQ; 45 pair/hub pages link it. LIVE 200, two-minute PASS.
-Next: QA (~21:25 UTC): CSP for generated pair/hub/guide pages + performance budget; product (~22 UTC): PWA or 'my polls' list; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
+- 12-11 21:55 distribution: viral loop #2 — after a guest answers (or poll final) card 'Make your own poll: free, no sign-up' → /meet/?ref=invite (organizer never sees it); quickvote.playwright.js checks absent-before/present-after. Local qa-all 10/10. Watch meet-refs.csv for ref=invite polls.
+Next: PLANNER (22:25 UTC; hq/strategy/PLAN.md does not exist yet → create it with DAU math + prune check); product (22:55 UTC): PWA or "my polls" list; QA (23:55 UTC): CSP for generated pair/hub/guide pages + performance budget; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.

@@ -259,13 +259,16 @@ async function viewPoll(id, q) {
   let paint = null;
   function setSlot(b, on) { const s = b.dataset.s; if (!s) return; on ? mine.add(s) : mine.delete(s); b.classList.toggle('mine', on); b.setAttribute('aria-pressed', on); updBar(); }
   const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !confirm('You have not selected any times. Save anyway?')) return; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
-    try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+    try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+  // Voter → organizer loop: after answering (or once a time is final) a guest sees one quiet link to start their own poll; attribution stays the session's 'invite' word.
+  let voted = (() => { try { return !isOrg && !!localStorage.getItem('name_' + id); } catch { return false; } })();
+  const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
   function quickCard() {
     if (!quick) return '';
     const picks = pre.map(i => poll.slots[i]).filter(Boolean);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + asName), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
-      try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
+      try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; voted = true; toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, TZ.fmtFull(s, tz))))),
@@ -305,7 +308,8 @@ async function viewPoll(id, q) {
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
       poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: with a mouse you can also drag across several times.')),
-      votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '');
+      votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '',
+      ownCard());
     bar.replaceChildren(poll.finalSlot ? '' : el('div', {}, name, saveBtn)); bar.style.display = poll.finalSlot ? 'none' : ''; updBar();
   }
   async function finalize(s) { try { await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s }); poll.finalSlot = s; toast('Final time set ✓'); draw(); } catch (e) { toast(e.message); } }
