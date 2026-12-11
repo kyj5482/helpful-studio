@@ -26,6 +26,7 @@ for u,(s,b) in pages.items():
     if 'rel="canonical"' not in b: nocanon.append(u)
     if 'og:title' not in b: ogmiss.append(u)
     for h in re.findall(r'href="([^"#]+)',b):
+        if "'" in h or "+" in h: continue  # JS string concatenation, not a link
         a=urllib.parse.urljoin(u,h)
         if a.startswith(B) : links.add(a.split("?")[0])
 print("jsonld",ld,"errors",lderr[:5]); print("notitle",notitle[:5]); print("nodesc",len(nodesc),nodesc[:5]); print("nocanon",len(nocanon),nocanon[:5]); print("noog",len(ogmiss)); [print(x) for x in ogmiss]

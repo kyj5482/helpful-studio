@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-11 05:55 UTC (growth: US–Australia/NZ guide + Overlap nav on meeting guides)
-Prev: 2026-12-11 04:59 UTC (product: '1 hr 15 min' labels + calendar button row + duration test).
+Updated: 2026-12-11 06:55 UTC (QA: OG cards on meeting guides/time index/privacy + meet/site-crawl.py)
+Prev: 2026-12-11 05:55 UTC (growth: US–Australia/NZ guide + Overlap nav on meeting guides).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -9,7 +9,7 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU
 - Overlap /meet/ (MAIN): no-signup cross-time-zone meeting poll. Live https://kyj5482.github.io/helpful-studio/meet/ ; API Cloudflare Worker+D1 https://overlap-api.helpfulstudio.workers.dev (workflow meet-api.yml; token secret CLOUDFLARE_API_TOKEN set, account id auto-found). Flow: guests' cities → name/length → days → my hours (Teams-style blocks, resize grips) → share. Voters see their own zone; organizer 'Personal emails per guest' → per-guest email whose links (?slot=i&as=Name) open a 'One tap to answer' card (tap saves, merges; no save on GET); best-times shows who can't make it; final card with attendees' local times; guest tz stored.
 - Tax tools (/deductions, /overtime, /car-loan, /w4-deductions, /tipped-occupations) + ~20 blog posts: FROZEN (fix errors only).
 
-## Tests (must pass; run vs LIVE after deploy): node meet/tz.test.js ; node meet/two-minute.playwright.js <url> (budget 120 s, fastest ≤ 6 actions) ; meet/quickvote.playwright.js <url> <shotdir> (mock; works vs LIVE too), meet/ux*.playwright.js, meet/resize.playwright.js, meet/duration.playwright.js <url> <shotdir> (mock; 75-min label in header/final card), meet/notfound.playwright.js [base] (404 + reversed city-pair redirect; default LIVE), node meet-api/worker.test.mjs (offline API: durations, 413, 429, headers) (serve repo: python3 -m http.server 8765, mock via config override).
+## Tests (must pass; run vs LIVE after deploy): node meet/tz.test.js ; node meet/two-minute.playwright.js <url> (budget 120 s, fastest ≤ 6 actions) ; meet/quickvote.playwright.js <url> <shotdir> (mock; works vs LIVE too), meet/ux*.playwright.js, meet/resize.playwright.js, meet/duration.playwright.js <url> <shotdir> (mock; 75-min label in header/final card), meet/notfound.playwright.js [base] (404 + reversed city-pair redirect; default LIVE), node meet-api/worker.test.mjs (offline API: durations, 413, 429, headers), python3 meet/site-crawl.py (LIVE: sitemap 200s, JSON-LD parse, title/desc/canonical/OG, broken internal links; QA fires) (serve repo: python3 -m http.server 8765, mock via config override).
 
 ## Process
 Feedback ledger hq/feedback/FOUNDER.md (+ Slack #helpful-studio, GitHub issues, own first-user critique). Design log hq/design/ux-log.md (append 3 lines per fire). Daily: reference look → 1-3 improvements → live test with screenshots (read them) → log.
@@ -24,8 +24,8 @@ Facts: KPI CSV header now has 10 cols (old rows 7). API: durations any 15-min mu
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); /meet/time/ 166 pages.
 ## Recent fires (last ~6)
-- 12-11 03:02 QA: live bug — stepper lengths like 1 hr 15 min were rejected by API ('Invalid duration') → fixed+deployed; 413 body cap, null-JSON 400, API headers; worker.test.mjs; auto-merge now deploys worker; sitemap 242/242 200, JSON-LD 0 errors, a11y scan clean (title aria-label added); live two-minute PASS.
 - 12-11 03:55 distribution: kpi real_* excludes pre-tag test titles; first clean row real polls 24h 0 / 7d 6 / votes 0 (zero real users); START-HERE ④ comment-reply drafts; live two-minute PASS.
 - 12-11 04:59 product: poll header/final card '1 hr 15 min' (was '75 min'); final-card calendar actions = button row; duration test; live all PASS.
 - 12-11 05:55 growth: /blog/scheduling-between-the-us-and-australia-new-zealand/ (computed 2027 gap periods + 9-6/8-8 tables, Friday problem); 6 pair pages link it; meet guides get Overlap nav (nowrap); live two-minute PASS.
-Next: QA (UTC 6) → regression + JSON-LD check incl. new guide; distribution (UTC 7) → real_* KPI trend; product: 'Copy all personal emails' or PWA.
+- 12-11 06:55 QA: all live tests PASS; site-crawl 243/243 200, 430 JSON-LD 0 errors, 0 broken links; 18 meeting guides + /meet/time/ + privacy had NO Open Graph → added (og.png large card; live: OG-missing 45→25, rest = frozen tax pages, home, blog index, llms.txt); live two-minute PASS after deploy.
+Next: distribution (UTC 7) → real_* KPI trend (12-12 row ~23:40 UTC); product (UTC 8): 'Copy all personal emails' or PWA; growth: Europe–Oceania or Asia–Oceania guide.
