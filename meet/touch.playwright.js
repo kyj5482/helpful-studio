@@ -1,0 +1,47 @@
+// Touch regression for the organizer availability grid (real touch events via CDP, iPhone-sized).
+// Checks: tap toggles a selected single cell OFF and an empty cell ON; tapping near a block edge still toggles;
+// dragging a block's bottom grip by finger extends it; a vertical finger swipe over cells changes nothing.
+// Usage: node meet/touch.playwright.js [meetUrl] [shotDir]   (mock API via config override; works vs LIVE /meet/ too)
+const { chromium, devices } = require('playwright');
+const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = process.argv[3] || '.';
+(async () => {
+  const b = await chromium.launch(); const c = await b.newContext({ ...devices['iPhone 13'], timezoneId: 'America/Los_Angeles' });
+  const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+  await p.goto(URL); await p.waitForSelector('.agrid .ac[data-k]');
+  const cdp = await c.newCDPSession(p); let fails = 0;
+  const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!cond) fails++; };
+  const touch = async (pts) => { // pts: [[x,y],...] first = start, last = end
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: pts[0][0], y: pts[0][1] }] });
+    for (const [x, y] of pts.slice(1)) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] }); await p.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(80); };
+  const isOn = k => p.$eval(`.ac[data-k="${k}"]`, e => e.classList.contains('on'));
+  const box = async k => { await p.locator(`.ac[data-k="${k}"]`).scrollIntoViewIfNeeded(); return p.locator(`.ac[data-k="${k}"]`).boundingBox(); };
+  await p.locator('button:has-text("Clear")').last().click();
+  const keys = await p.$$eval('.agrid .ac[data-k]', a => a.map(e => e.dataset.k)); const d0 = keys[0].split('|')[0];
+  const col = keys.filter(k => k.startsWith(d0 + '|')); const mid = Math.floor(col.length / 2);
+  // 1) tap empty cell centre -> ON (single-cell block)
+  let bb = await box(col[mid]); await touch([[bb.x + bb.width / 2, bb.y + bb.height / 2]]);
+  ok(await isOn(col[mid]), 'tap empty cell centre turns it on');
+  // 2) tap same single-cell block centre again -> OFF (grips must not swallow the tap)
+  bb = await box(col[mid]); await touch([[bb.x + bb.width / 2, bb.y + bb.height / 2]]);
+  ok(!(await isOn(col[mid])), 'tap selected single cell centre turns it off');
+  // 3) build a 3-cell block, tap the top cell 30% down (near the top grip) -> toggles
+  for (const i of [mid, mid + 1, mid + 2]) { bb = await box(col[i]); await touch([[bb.x + bb.width / 2, bb.y + bb.height / 2]]); }
+  ok((await isOn(col[mid])) && (await isOn(col[mid + 2])), '3 taps build a 3-cell block');
+  bb = await box(col[mid]); await touch([[bb.x + bb.width * 0.25, bb.y + bb.height * 0.35]]);
+  ok(!(await isOn(col[mid])), 'tap block top cell off-centre (near grip) toggles it off');
+  bb = await box(col[mid]); await touch([[bb.x + bb.width / 2, bb.y + bb.height / 2]]); // back on
+  // 4) drag the bottom grip down two rows by finger -> block extends to mid+4
+  const g = await p.locator(`.ac[data-k="${col[mid + 2]}"] .rh.bot`).boundingBox(); const tgt = await box(col[mid + 4]);
+  const gx = g.x + g.width / 2, gy = g.y + g.height / 2; const steps = [];
+  for (let i = 0; i <= 8; i++) steps.push([gx, gy + (tgt.y + tgt.height / 2 - gy) * i / 8]);
+  await touch(steps); await p.screenshot({ path: OUT + '/touch-grip.png' });
+  ok(await isOn(col[mid + 4]), 'finger drag on bottom grip extends the block 2 rows');
+  // 5) vertical swipe across unselected cells -> no change
+  const before = await p.$$eval('.ac.on', a => a.length); const s = await box(col[1]);
+  const sw = []; for (let i = 0; i <= 8; i++) sw.push([s.x + s.width / 2, s.y + s.height / 2 + i * 25]);
+  await touch(sw); ok((await p.$$eval('.ac.on', a => a.length)) === before, 'vertical finger swipe over cells selects nothing');
+  ok(!errs.length, 'no page errors ' + errs.join(' | '));
+  await b.close(); console.log(fails ? 'TOUCH FAIL' : 'TOUCH PASS'); process.exit(fails ? 1 : 0);
+})();
