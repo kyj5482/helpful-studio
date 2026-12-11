@@ -137,6 +137,18 @@ button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}.calbtn{background:#161d34;color
 <script src="tz.js"></script>
 <script src="geo.js"></script>
 <script>
+// Channel attribution: one coarse word per session (explicit ?ref= wins, else referrer category). Only this word is sent with a new poll — never the URL, referrer or anything personal.
+const LAND_REF = (() => { const REFS = ['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','search','ai','social','web']; try {
+  const prev = sessionStorage.getItem('hs_ref'); if (prev !== null) return prev || null;
+  let r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase(); if (!REFS.includes(r)) r = '';
+  if (!r && /^#\/p\//.test(location.hash)) r = 'invite';
+  if (!r && document.referrer) { const u = new URL(document.referrer), h = u.hostname, here = location.hostname === h;
+    r = here ? (/\/meet\/time\//.test(u.pathname) ? 'pair' : /\/meet\/clock\//.test(u.pathname) ? 'clock' : /\/blog\//.test(u.pathname) ? 'guide' : '')
+      : /(^|\.)reddit\.com$/.test(h) ? 'reddit' : /alternativeto\.net$/.test(h) ? 'alt' : /hada\.io$/.test(h) ? 'gn' : /ycombinator\.com$/.test(h) ? 'hn' : /producthunt\.com$/.test(h) ? 'ph'
+      : /(youtube\.com|youtu\.be)$/.test(h) ? 'shorts' : /(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(h) ? 'ai'
+      : /(^|\.)(google|bing|duckduckgo|naver|yahoo|ecosia|baidu|yandex|daum|brave)\./.test(h) || /search\.brave\.com$/.test(h) ? 'search'
+      : /(t\.co|twitter\.com|x\.com|facebook\.com|linkedin\.com|threads\.net|instagram\.com|kakao\.com|slack\.com|discord\.com)$/.test(h) ? 'social' : 'web'; }
+  sessionStorage.setItem('hs_ref', r); return r || null; } catch { return null; } })();
 const $app = document.getElementById('app');
 const CANON = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'Asia/Dacca': 'Asia/Dhaka', 'Pacific/Samoa': 'Pacific/Pago_Pago', 'Atlantic/Faeroe': 'Atlantic/Faroe' };
 const RAW_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -355,7 +367,7 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur }); localStorage.setItem('org_' + r.id, r.orgToken); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur, ...(LAND_REF ? { ref: LAND_REF } : {}) }); localStorage.setItem('org_' + r.id, r.orgToken); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const root = el('div', {},

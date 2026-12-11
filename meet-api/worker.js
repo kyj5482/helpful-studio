@@ -7,6 +7,8 @@ const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALPH
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
+// Coarse acquisition channel (enum only, no URL/referrer/PII) so the founder can see which posts bring real organizers
+const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','search','ai','social','web']);
 const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
 const HITS = new Map(); // best-effort per-isolate limiter: 30 writes/min per IP
@@ -30,8 +32,8 @@ export default {
       if (!title) return err('Title required');
       if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(s => typeof s === 'string' && ISO.test(s))) return err('Invalid slots');
       if (!Number.isInteger(duration) || duration % 15 || duration < 15 || duration > 240) return err('Invalid duration'); // UI stepper: 15-min steps up to 4 h
-      const pid = rid(12), org = rid(16);
-      await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated) VALUES (?,?,?,?,?,NULL,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now).run();
+      const pid = rid(12), org = rid(16), ref = REFS.has(body.ref) ? body.ref : null;
+      await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated,ref) VALUES (?,?,?,?,?,NULL,?,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now, ref).run();
       return json({ id: pid, orgToken: org });
     }
     if (!id) return err('Not found', 404);

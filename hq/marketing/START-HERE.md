@@ -4,7 +4,7 @@
 모든 사실 확인됨 (12-10): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(워커 크론 매일 09:17 UTC) · 이메일/IP 저장 안 함.
 
 ## ⓪ 1분: 진짜 미팅 1개를 Overlap으로 잡기 (가장 빠른 첫 실제 사용자)
-다른 시간대에 있는 지인·동료·가족과 잡을 일이 있으면, 그 약속 하나를 /meet/에서 만들어 링크를 보내 주세요. 게시글보다 이게 먼저예요: 실제 게스트 투표 1건이 생기고, 남이 처음 써 보는 모습(헷갈린 곳)을 바로 들을 수 있어요.
+다른 시간대에 있는 지인·동료·가족과 잡을 일이 있으면, 그 약속 하나를 https://kyj5482.github.io/helpful-studio/meet/?ref=friend 에서 만들어 링크를 보내 주세요. 게시글보다 이게 먼저예요: 실제 게스트 투표 1건이 생기고, 남이 처음 써 보는 모습(헷갈린 곳)을 바로 들을 수 있어요.
 보낼 문구 (그대로 복붙, 링크만 바꾸기):
 - 한국어: "시간대가 달라서 시간 맞추기 어렵네요. 여기 누르면 각자 현지 시간으로 보여요 — 되는 시간만 눌러 주세요 (가입 없음): <폴 링크>"
 - English: "Picking a time across our time zones — this shows each slot in your local time. Just tap what works, no signup: <poll link>"
@@ -14,7 +14,7 @@
 1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle 선택.
 2. 아래 그대로 붙여넣기:
 - Name: Overlap
-- URL: https://kyj5482.github.io/helpful-studio/meet/
+- URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
 - Short description: Find a meeting time across time zones. No signup.
 - Description: Free, privacy-first meeting poll. Add your guests' cities, pick your free hours, share one link. Each guest votes in their own time zone, and the best-time view shows who can't make each slot. Optional personal email links let a guest answer with one tap. The final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads; polls auto-delete 30 days after last activity.
 - Tags: scheduling, time-zones, meeting-planner, remote-work, privacy
@@ -27,12 +27,12 @@
 > Every "does 9am work for everyone?" thread across time zones turned into mental time zone math.
 > So I made Overlap: you add the cities your guests are in, pick your free hours, and share one link. Each guest sees the options in their own local time (DST handled), taps what works, and you get a best-time view that shows who can't make each slot.
 > No accounts, no ads, nothing to install. Polls auto-delete 30 days after the last activity, and it stores no emails or IPs.
-> https://kyj5482.github.io/helpful-studio/meet/
+> https://kyj5482.github.io/helpful-studio/meet/?ref=reddit
 > I'd love blunt feedback, especially on mobile. What's the most annoying part of scheduling across time zones for you?
 (본인 상황이 다르면 첫 문장만 사실대로 바꿔 주세요 — 사실이 아닌 사연은 쓰지 않아요.)
 
 ## ③ Shorts 1개만: S16 "서울 ↔ LA, 겹치는 시간은 딱 하나" (5분 녹화)
-파일: hq/marketing/shorts/S16-seoul-la-overlap.md. 화면: https://kyj5482.github.io/helpful-studio/meet/time/los-angeles-and-seoul/ 페이지 → 겹침 표 15초 녹화 + 대본 읽기.
+파일: hq/marketing/shorts/S16-seoul-la-overlap.md. 화면: https://kyj5482.github.io/helpful-studio/meet/time/los-angeles-and-seoul/ 페이지 → 겹침 표 15초 녹화 + 대본 읽기. 설명란 링크: https://kyj5482.github.io/helpful-studio/meet/?ref=shorts
 반응이 있으면 다음은 S34(시드니 금요일 함정), S17(3개 시간대) 순서.
 
 ## ④ 댓글 답변 초안 (복붙용, 모두 사실 확인됨 12-10)
@@ -49,7 +49,8 @@
   > 해외 동료·가족과 "몇 시가 괜찮아요?"를 주고받을 때마다 시차 계산이 번거로워서 만들었습니다.
   > 게스트가 있는 도시를 넣고 내 가능 시간을 고른 뒤 링크 하나를 보내면, 각 게스트는 자기 현지 시간으로 보고(서머타임 반영) 되는 시간만 누릅니다. 결과 화면에서 시간대별로 누가 안 되는지 보입니다.
   > 가입·광고·설치 없음, 이메일/IP 저장 안 함, 마지막 활동 후 30일 지나면 자동 삭제됩니다. 확정 시간은 구글 캘린더/.ics로 추가할 수 있어요.
-  > https://kyj5482.github.io/helpful-studio/meet/
+  > https://kyj5482.github.io/helpful-studio/meet/?ref=gn
   > 모바일에서 불편한 점이나 솔직한 피드백 부탁드립니다.
 - 기타 디렉터리: hq/marketing/launch/D01 (Product Hunt, SaaSHub 등)
+링크 끝의 `?ref=…`는 지우지 말아 주세요: 어느 게시물에서 실제 사용자가 왔는지 KPI(hq/dash/meet-refs.csv)에 경로별로 집계돼요 (단어 하나만 저장, 개인정보 없음).
 게시했으면 Slack #helpful-studio 에 "게시: ①" 처럼 한 줄만 남겨 주세요 → 에이전트가 다음 날 KPI(폴/투표 수) 변화를 추적해요.
