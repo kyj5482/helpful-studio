@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-11 03:02 UTC (QA fire: API duration bug fix + API hardening + worker auto-deploy)
-Prev: 2026-12-11 01:55 UTC (growth: US-Europe guide + region-guide links).
+Updated: 2026-12-11 03:58 UTC (distribution fire: clean real-usage KPI = 0 real users; START-HERE reply drafts)
+Prev: 2026-12-11 03:02 UTC (QA: API duration bug fix + hardening + worker auto-deploy).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -18,14 +18,14 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys P
 ## Company OS: hq/COMPANY.md (department rotation by UTC hour mod 4: 0 product, 1 SEO/GEO content, 2 QA/trust, 3 distribution+KPI+weekly review). KPIs: hq/dash/meet-kpis.csv (daily workflow kpi.yml).
 
 ## Open items (top)
-(0 NEXT product: poll header/final card show '75 min' → use durFmt '1 hr 15 min'; 1 <details> DONE; 1b KPI hygiene DONE 12-11: LIVE two-minute polls titled '[hs-test] …', kpi.yml real_polls_24h/real_polls_7d/real_votes_24h exclude them — any ad-hoc live script that creates polls must add the same tag); 1c next distribution fire: read first real_* row (12-11) and report REAL usage; 2 touch check of resize grips on real phone; 3 (one-tap vote links DONE 12-10; maybe 'Copy all personal emails' + .ics in done card); 6 PWA; 7 GEO: (US-Europe guide DONE 12-11; pair pages link matching region guide) next: Americas–Oceania guide (Sydney/Auckland), topic:meet posts use Overlap nav instead of tax 'Deductions calculator' nav; 8 (privacy page DONE /meet/privacy/); 9 Shorts scripts for Overlap; 10 GoatCounter events.
-Asks open for founder: ONE ranked 15-min kit hq/marketing/START-HERE.md (AlternativeTo, r/SideProject, Short S16) — point founder there instead of listing S14-S34; Distribution fires: stop adding Shorts until founder posts; refine kit / reply drafts instead; decide GoatCounter script on frozen tax blog template; phone touch check of resize grips.
+(0 NEXT product: poll header/final card show '75 min' → use durFmt '1 hr 15 min'; 1 <details> DONE; 1b KPI hygiene DONE 12-11: LIVE two-minute polls titled '[hs-test] …', kpi.yml real_polls_24h/real_polls_7d/real_votes_24h exclude them — any ad-hoc live script that creates polls must add the same tag); 1c DONE 12-11: clean real_* row (real_* also excludes untagged pre-12-11-01:00 test titles): real polls 24h 0 / 7d 6, real votes 0 → report real_* trend each distribution fire; 2 touch check of resize grips on real phone; 3 (one-tap vote links DONE 12-10; maybe 'Copy all personal emails' + .ics in done card); 6 PWA; 7 GEO: (US-Europe guide DONE 12-11; pair pages link matching region guide) next: Americas–Oceania guide (Sydney/Auckland), topic:meet posts use Overlap nav instead of tax 'Deductions calculator' nav; 8 (privacy page DONE /meet/privacy/); 9 Shorts scripts for Overlap; 10 GoatCounter events.
+Asks open for founder: ONE ranked 15-min kit hq/marketing/START-HERE.md (AlternativeTo, r/SideProject, Short S16, ④ reply drafts) — point founder there instead of listing S14-S34; Distribution fires: stop adding Shorts until founder posts; refine kit / reply drafts instead; decide GoatCounter script on frozen tax blog template; phone touch check of resize grips.
 Facts: KPI CSV header now has 10 cols (old rows 7). API: durations any 15-min multiple 15–240, body ≤16 KB (413), write rate limit 30/min/IP, 60 guests/poll, headers no-store/nosniff; GH Pages cannot set security headers; GoatCounter NOT on /meet/ (use D1 KPIs; kpi.yml row lands ~23:40 UTC daily).
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11, verify); /meet/time/ 166 pages.
 ## Recent fires (last ~6)
-- 12-11 00:10 distribution: KPI 12-10 (polls 204, 24h 45 mostly tests, votes 0); /meet/ <details> restyled.
 - 12-11 00:58 product: test-poll tag + kpi real_* columns; desktop save bar = floating dock.
 - 12-11 01:55 growth: /blog/scheduling-between-the-us-and-europe/; 93 pair pages link region guide.
 - 12-11 03:02 QA: live bug — stepper lengths like 1 hr 15 min were rejected by API ('Invalid duration') → fixed+deployed; 413 body cap, null-JSON 400, API headers; worker.test.mjs; auto-merge now deploys worker; sitemap 242/242 200, JSON-LD 0 errors, a11y scan clean (title aria-label added); live two-minute PASS.
-Next: distribution (UTC 3) → read 12-11/12-12 real_* KPI (real usage) and report; refine START-HERE kit. Then product: durFmt in poll header; growth: Americas–Oceania guide.
+- 12-11 03:55 distribution: kpi real_* excludes pre-tag test titles; first clean row real polls 24h 0 / 7d 6 / votes 0 (zero real users); START-HERE ④ comment-reply drafts; live two-minute PASS.
+Next: product (UTC 4) → durFmt '1 hr 15 min' in poll header/final card; growth: Americas–Oceania guide; QA: regression.
