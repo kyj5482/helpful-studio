@@ -20,7 +20,7 @@ const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-    const url = new URL(req.url); const m = url.pathname.match(/^\/api\/polls(?:\/([a-z0-9]{12}))?(?:\/(votes|finalize))?$/);
+    const url = new URL(req.url); const m = url.pathname.match(/^\/api\/polls(?:\/([a-z0-9]{12}))?(?:\/(votes|finalize|delete))?$/);
     if (url.pathname === '/api/health') return json({ ok: true });
     if (url.pathname === '/api/v' && req.method === 'GET') {
       const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
@@ -75,6 +75,11 @@ export default {
       if (!slots.includes(body.slot)) return err('Invalid slot');
       await env.DB.prepare('UPDATE polls SET final_slot=?, updated=? WHERE id=?').bind(body.slot, now, id).run();
       return json({ ok: true });
+    }
+    if (req.method === 'POST' && sub === 'delete') { // organizer self-delete: poll + all votes, no GitHub issue needed
+      if (!body.orgToken || await sha(String(body.orgToken)) !== row.org_hash) return err('Not the organizer', 403);
+      await env.DB.batch([env.DB.prepare('DELETE FROM votes WHERE poll_id=?').bind(id), env.DB.prepare('DELETE FROM polls WHERE id=?').bind(id)]);
+      return json({ ok: true, deleted: id });
     }
     return err('Not found', 404);
   },

@@ -30,12 +30,13 @@ async function api(method, path, body) {
     const r = await fetch(window.MEET_API + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Request failed'); return j;
   }
-  const db = mock.load(); const m = path.match(/^\/api\/polls(?:\/([a-z0-9]+))?(?:\/(votes|finalize))?$/);
+  const db = mock.load(); const m = path.match(/^\/api\/polls(?:\/([a-z0-9]+))?(?:\/(votes|finalize|delete))?$/);
   if (method === 'POST' && !m[1]) { const id = rid(12), org = rid(16); db[id] = { poll: { id, title: body.title, slots: body.slots, duration: body.duration, finalSlot: null }, org, votes: {} }; mock.save(db); return { id, orgToken: org }; }
   const p = db[m[1]]; if (!p) throw new Error('Poll not found');
   if (method === 'GET') return { poll: p.poll, votes: Object.entries(p.votes).map(([name, slots]) => ({ name, slots })) };
   if (m[2] === 'votes') { p.votes[body.name] = body.slots; mock.save(db); return { ok: true }; }
   if (m[2] === 'finalize') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); p.poll.finalSlot = body.slot; mock.save(db); return { ok: true }; }
+  if (m[2] === 'delete') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); delete db[m[1]]; mock.save(db); return { ok: true }; }
 }
 
 // ---------- tiny DOM helper ----------
@@ -362,7 +363,15 @@ async function viewPoll(id, q) {
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, '🎉 Your poll is ready — share it'), el('div', { class: 'chipsrow' }, copyLink, copySnip),
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. The email snippet lists each option in your guests’ cities with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
       el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. ✓ marks guests who replied; names stay on this device.'), inv, allRow, out),
-      el('p', { class: 'hint' }, 'Bookmark this page: it is the only place you can pick the final time.'));
+      el('p', { class: 'hint' }, 'Bookmark this page: it is the only place you can pick the final time.'),
+      el('details', { class: 'delpoll' }, el('summary', {}, 'Delete this poll'), el('p', { class: 'hint' }, 'Removes the poll and every answer from our server now (otherwise it is deleted automatically 30 days after the last activity). Guests’ links will stop working. This cannot be undone.'),
+        el('button', { type: 'button', class: 'sec', onclick: delPoll }, 'Delete poll and all answers')));
+  }
+  async function delPoll(e) {
+    const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
+    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { toast(x.message); return; }
+    try { localStorage.removeItem('org_' + id); localStorage.removeItem('zones_' + id); localStorage.removeItem('guests_' + id); MYP.hide(id); } catch {}
+    toast('Poll deleted'); location.hash = '#/';
   }
   draw(); const wrap = el('div', {}, root); document.body.append(bar); return wrap;
 }
