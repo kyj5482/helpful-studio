@@ -3,6 +3,9 @@ name: Overlap KPIs
 on:
   schedule:
     - cron: '30 8 * * *'
+    # 12-12: extra run right after the UTC day closes (GitHub delays schedules up to ~17 h;
+    # rows dedup by day/page/ref and report.py keeps the last row per date, so 2 runs are safe)
+    - cron: '7 0 * * *'
   workflow_dispatch:
 permissions:
   contents: write
