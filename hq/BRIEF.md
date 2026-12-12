@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-12 19:25 UTC (DISTRIBUTION: Monday 12-14 PT weekly review DRAFT in hq/dash/weekly.md — fill [  ] from report.py)
-Prev: 2026-12-12 18:55 UTC (QA: LIVE 16/16; autofill label no mid-range wrap).
+Updated: 2026-12-12 19:55 UTC (PLANNER-LIGHT: no new data; PLAN §12; 0 own in search, 9th day)
+Prev: 2026-12-12 19:25 UTC (DISTRIBUTION: Monday 12-14 PT weekly review DRAFT in hq/dash/weekly.md — fill [  ] from report.py).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -30,9 +30,9 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-12 19:55 planner-light: no new data/founder msg; WebSearch 2 → 0 own; wedge still unclaimed in competitor copy; no prune; DAU 0, gap 10,000.
 - 12-12 19:25 distribution: no new data (views CSV header-only); weekly.md Monday draft ('why 0 users' + blanks). LIVE key pages + API 200.
 - 12-12 18:55 QA: LIVE qa-all 16/16; dark grid + footer guides verified live; autofill label uses U+2060 word joiners so "(9a–5p)" stays together. Privacy page matches view counter.
 - 12-12 18:25 growth: links-only. /meet/ footer links 3+ zones guide; llms lists 3 poll-intent guides first. E2 0 own (8th day). Build needs unshallowed clone (git fetch --unshallow) or sitemap lastmod = today.
-- 12-12 17:55 product: dark .ac.f0/.tag.g0 ('someone is asleep') now #2e2230/#d3b6c8 (8.1:1) instead of pale pink; local a11y/two-minute/tz PASS; LIVE qa-all pre-change.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55) → (autofill label + LIVE dark grid DONE 12-12 18:55) → short day headers 'Mon 14' at 390?; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
