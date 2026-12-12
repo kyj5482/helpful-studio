@@ -1,8 +1,8 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **시간이 5분뿐이면 딱 하나: ① AlternativeTo 등록.** 사이트는 아직 검색 노출 0건이고, 외부 링크 1개가 색인을 가장 빨리 앞당겨요. 나머지는 전부 선택이에요.
-업데이트: 2026-12-11 11:30 PM PT (① 이름 충돌 방지: 'Overlap: Time Zone Meeting Poll') · 이전: 11:05 PM PT (맨 위 '딱 하나' 추가 · ① 대체 도구 목록 보강) · 이전: 12:10 PM PT (①에 비교 글 링크 · ④ 캘린더 답변 갱신) · 이전: 7:55 AM PT (① 이유·대체 도구 보강) · 이전: 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).
+업데이트: 2026-12-12 1:30 AM PT (주최자 직접 삭제 기능 반영 — ①·②·④·GN 문구에 "언제든 직접 삭제") · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
-모든 사실 확인됨 (12-10): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(워커 크론 매일 09:17 UTC) · 이메일/IP 저장 안 함.
+모든 사실 확인됨 (12-12 라이브): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(매일 삭제 작업) · 주최자가 공유 카드 맨 아래 "Delete this poll"로 폴과 답변을 언제든 즉시 삭제 · 이메일/IP 저장 안 함.
 
 ## ⓪ 1분: 진짜 미팅 1개를 Overlap으로 잡기 (가장 빠른 첫 실제 사용자)
 다른 시간대에 있는 지인·동료·가족과 잡을 일이 있으면, 그 약속 하나를 https://kyj5482.github.io/helpful-studio/meet/?ref=friend 에서 만들어 링크를 보내 주세요. 게시글보다 이게 먼저예요: 실제 게스트 투표 1건이 생기고, 남이 처음 써 보는 모습(헷갈린 곳)을 바로 들을 수 있어요.
@@ -24,7 +24,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - Name: Overlap: Time Zone Meeting Poll  (이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
 - Short description: Find a meeting time across time zones. No signup.
-- Description: Free, privacy-first meeting poll. Add your guests' cities, pick your free hours, share one link. Each guest votes in their own time zone, and the best-time view shows who can't make each slot. Optional personal email links let a guest answer with one tap. The final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads; polls auto-delete 30 days after last activity.
+- Description: Free, privacy-first meeting poll. Add your guests' cities, pick your free hours, share one link. Each guest votes in their own time zone, and the best-time view shows who can't make each slot. Optional personal email links let a guest answer with one tap. The final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity.
 - Tags: scheduling, time-zones, meeting-planner, remote-work, privacy
 - (댓글/설명에서 "왜 When2meet 대신?"이 나오면 근거 글: https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/?ref=alt — 12-11 각 회사 도움말로 확인한 사실만 담음)
 - License: Free · Platform: Web
@@ -35,7 +35,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 본문:
 > Every "does 9am work for everyone?" thread across time zones turned into mental time zone math.
 > So I made Overlap: you add the cities your guests are in, pick your free hours, and share one link. Each guest sees the options in their own local time (DST handled), taps what works, and you get a best-time view that shows who can't make each slot.
-> No accounts, no ads, nothing to install. Polls auto-delete 30 days after the last activity, and it stores no emails or IPs.
+> No accounts, no ads, nothing to install. You can delete your poll anytime, polls auto-delete 30 days after the last activity, and it stores no emails or IPs.
 > https://kyj5482.github.io/helpful-studio/meet/?ref=reddit
 > I'd love blunt feedback, especially on mobile. What's the most annoying part of scheduling across time zones for you?
 (본인 상황이 다르면 첫 문장만 사실대로 바꿔 주세요 — 사실이 아닌 사연은 쓰지 않아요.)
@@ -46,7 +46,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 
 ## ④ 댓글 답변 초안 (복붙용, 모두 사실 확인됨 12-10)
 - "When2meet/Doodle이랑 뭐가 달라요?" → Similar idea, but built around time zones: you start from your guests' cities, every guest sees the slots in their own local time (DST handled), and the results show who can't make each slot. No account for anyone.
-- "돈은 어떻게 벌어요? / 데이터 파는 거 아냐?" → It's free, with no ads and no tracking cookies. It stores only what the poll needs (title, offered times, the names guests type, their picks and time zone), no emails, IPs or device IDs, and polls auto-delete 30 days after the last activity. Privacy page: https://kyj5482.github.io/helpful-studio/meet/privacy/
+- "돈은 어떻게 벌어요? / 데이터 파는 거 아냐?" → It's free, with no ads and no tracking cookies. It stores only what the poll needs (title, offered times, the names guests type, their picks and time zone), no emails, IPs or device IDs. The organizer can delete the poll and all answers in one step, and polls auto-delete 30 days after the last activity. Privacy page: https://kyj5482.github.io/helpful-studio/meet/privacy/
 - "캘린더 연동돼요?" → No calendar login on purpose. Once you pick the final time you can add it to Google Calendar or download an .ics file; the invite lists the time in each attendee's zone plus a link back to the poll.
 - "게스트가 이메일로 바로 답할 수 있어요?" → Yes, sort of: the organizer can copy a personal email per guest. Each "Works for me" link opens a one-tap confirm, so mail scanners can't fake votes.
 - "모바일은?" → Built mobile-first; on phones you tap cells (scrolling never selects). If anything feels off on your phone, I'd love a screenshot.
@@ -57,9 +57,11 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - 한국 커뮤니티 (선택, 한국어): GeekNews "Show GN" — 직접 만든 서비스 소개 허용. 제목: `Show GN: Overlap – 시간대가 다른 사람들과 미팅 시간 잡는 무료 투표 (가입 없음)` / 본문:
   > 해외 동료·가족과 "몇 시가 괜찮아요?"를 주고받을 때마다 시차 계산이 번거로워서 만들었습니다.
   > 게스트가 있는 도시를 넣고 내 가능 시간을 고른 뒤 링크 하나를 보내면, 각 게스트는 자기 현지 시간으로 보고(서머타임 반영) 되는 시간만 누릅니다. 결과 화면에서 시간대별로 누가 안 되는지 보입니다.
-  > 가입·광고·설치 없음, 이메일/IP 저장 안 함, 마지막 활동 후 30일 지나면 자동 삭제됩니다. 확정 시간은 구글 캘린더/.ics로 추가할 수 있어요.
+  > 가입·광고·설치 없음, 이메일/IP 저장 안 함, 주최자가 언제든 직접 삭제할 수 있고 마지막 활동 후 30일 지나면 자동 삭제됩니다. 확정 시간은 구글 캘린더/.ics로 추가할 수 있어요.
   > https://kyj5482.github.io/helpful-studio/meet/?ref=gn
   > 모바일에서 불편한 점이나 솔직한 피드백 부탁드립니다.
 - 기타 디렉터리: hq/marketing/launch/D01 (Product Hunt, SaaSHub 등)
 링크 끝의 `?ref=…`는 지우지 말아 주세요: 어느 게시물에서 실제 사용자가 왔는지 KPI(hq/dash/meet-refs.csv)에 경로별로 집계돼요 (단어 하나만 저장, 개인정보 없음).
 게시했으면 Slack #helpful-studio 에 "게시: ①" 처럼 한 줄만 남겨 주세요 → 에이전트가 다음 날 KPI(폴/투표 수) 변화를 추적해요.
+
+<sub>이전 업데이트 기록: 2026-12-11 11:30 PM PT (① 이름 충돌 방지: 'Overlap: Time Zone Meeting Poll') · 이전: 11:05 PM PT (맨 위 '딱 하나' 추가 · ① 대체 도구 목록 보강) · 이전: 12:10 PM PT (①에 비교 글 링크 · ④ 캘린더 답변 갱신) · 이전: 7:55 AM PT (① 이유·대체 도구 보강) · 이전: 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).</sub>
