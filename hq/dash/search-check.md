@@ -42,3 +42,9 @@
 - 'kyj5482.github.io helpful-studio Overlap meeting poll' → 0 own results; BUT peerlist.io/jacklky/project/overlap = another "Overlap" (shared availability grid, no account) → bare name "Overlap" is ambiguous for branded search/AI answers. Listing name changed to "Overlap: Time Zone Meeting Poll" in START-HERE ①.
 - 'free meeting poll guests vote in their own time zone no signup' → Calendly, Koalendar, Zoom, meetergo, Jotform, zap-hosting terminfinder, SavvyCal, Kukkee (GitHub), **SyncWhen via its AlternativeTo page** → a no-signup poll gets surfaced by AI search through its AlternativeTo listing. Our exact wedge query; we are absent.
 - Views: kpi.yml manual dispatch 07:26 UTC appended 0 rows for 12-11 (counter live since ~02:00 UTC 12-11) → 0 human visits on any page. Counter verified working: real-UA GET /api/v?p=time → 200 image/gif (D1 insert path ok; NOTE 12-12 page=time count includes 1 agent verification hit).
+
+## E2 색인 점검 2026-12-12 08:35 UTC (12:35 AM PT, growth) — 웹 검색 3회
+- `"Overlap: Time Zone Meeting Poll"` → 0건 (Doodle·Calendly·Koalendar·YCBM·SurveyMonkey·Zoom·Morgen)
+- `find a time that works for everyone in different time zones free poll` → 0건 (Calendly·Zoom·Doodle·zap-hosting terminfinder·OnceHub·HubSpot)
+- `helpful-studio github.io meet time zone` → 0건; 대신 **awesome.ecosyste.ms**가 GitHub 저장소(bramus/meetingzone 등)를 설명·토픽 기준으로 색인해 노출 → 저장소 About/토픽이 채워지면 0-노력 외부 노출 경로가 하나 더 생김 (asks의 '해도 돼' 근거 보강)
+- 이번 실행 조치: /meet/·시계 JSON-LD 이름을 전체 이름(Overlap: Time Zone Meeting Poll, alternateName Overlap)으로 통일 + publisher/featureList, 홈에 Organization/WebSite/ItemList JSON-LD, llms 링크 이름 통일 (이름 충돌 대응)
