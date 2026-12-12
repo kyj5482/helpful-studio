@@ -198,7 +198,7 @@ function viewHome() {
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
         const f = fitFor(ms), on = st.avail.has(key(d, t));
         const sub = gz.map(g => zlabel(g).slice(0, 3).toUpperCase() + ' ' + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p')).join(' · ');
-        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub ? el('span', {}, sub) : el('span', {}, fmtH(t)))); } }
+        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub ? el('span', {}, sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
     // Resize handles: drag the grip on a block's top/bottom edge to shorten or extend it (tapping cells still works).
     const handle = (b, edge, d) => { const h = el('span', { class: 'rh ' + edge, title: 'Drag to resize', 'aria-hidden': 'true' });
       h.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const t0 = +b.dataset.k.split('|')[1];
