@@ -34,10 +34,20 @@ $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
 $('share').onclick=async e=>{save();try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied ✓'}catch{e.target.textContent='Copy from address bar'}setTimeout(()=>e.target.textContent='Copy link',1800)};
 function wall2ms(y,m,d,h,mi,tz){let g=Date.UTC(y,m-1,d,h,mi);for(let i=0;i<3;i++)g=Date.UTC(y,m-1,d,h,mi)-off(g,tz)*60000;return g}
-function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;chipsDraw()};w.append(b)})}
+function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;if(conv)cvApply(false);else chipsDraw()};w.append(b)})}
 const _draw=draw;draw=function(){_draw();chipsDraw()};
-(function(){const n=parts(Date.now(),zones[0]),p2=v=>String(v).padStart(2,'0');$('cvd').value=n.year+'-'+p2(n.month)+'-'+p2(n.day);$('cvt').value=p2(n.hour%24)+':'+p2(n.minute)})();
-$('cvgo').onclick=()=>{const d=$('cvd').value.split('-').map(Number),t=$('cvt').value.split(':').map(Number);if(d.length<3||t.length<2||d.some(isNaN)||t.some(isNaN)){$('cvgo').textContent='Pick date & time';setTimeout(()=>$('cvgo').textContent='Convert',1500);return}conv={ms:wall2ms(d[0],d[1],d[2],t[0],t[1],cvz)};draw();$('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+// Custom date/time steppers (no native date/time inputs): cv = wall-clock date + minutes in the chosen city.
+const cv=(()=>{const n=parts(Date.now(),zones[0]);return{y:n.year,m:n.month,d:n.day,min:(n.hour%24)*60+Math.round(n.minute/15)*15}})();
+function cvFmt(){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d));$('cvd').textContent=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});const h=Math.floor(cv.min/60),mi=cv.min%60;$('cvt').textContent=((h+11)%12+1)+':'+String(mi).padStart(2,'0')+(h<12?' AM':' PM');document.querySelectorAll('#cvq button').forEach(b=>{const on=+b.dataset.h*60===cv.min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
+function cvApply(scroll){conv={ms:wall2ms(cv.y,cv.m,cv.d,Math.floor(cv.min/60),cv.min%60,cvz)};draw();if(scroll)$('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+function cvDay(n){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d+n));cv.y=dt.getUTCFullYear();cv.m=dt.getUTCMonth()+1;cv.d=dt.getUTCDate()}
+function cvStep(f){f();cvFmt();if(conv)cvApply(false)}
+$('cvdm').onclick=()=>cvStep(()=>cvDay(-1));$('cvdp').onclick=()=>cvStep(()=>cvDay(1));
+$('cvtm').onclick=()=>cvStep(()=>{cv.min-=30;if(cv.min<0){cv.min+=1440;cvDay(-1)}});
+$('cvtp').onclick=()=>cvStep(()=>{cv.min+=30;if(cv.min>=1440){cv.min-=1440;cvDay(1)}});
+document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cv.min=+b.dataset.h*60}));
+cvFmt();
+$('cvgo').onclick=()=>cvApply(true);
 $('cvx').onclick=()=>{conv=null;shift=0;draw()};
 save();draw();setInterval(()=>{if(shift===0&&!conv)draw()},15000);
 
