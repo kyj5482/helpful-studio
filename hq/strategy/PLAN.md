@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-12 02:40 UTC (12-11 6:40 PM PT)
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-12 05:05 UTC (12-11 9:05 PM PT)
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -37,3 +37,13 @@ Founder ask (this week, only one): **AlternativeTo listing of Overlap (5 min, te
 
 ## 5. Prune log
 - 2026-12-12: tax tools (5) + 16 tax posts removed → redirect stubs (noindex, 4 s → home). Reason in hq/DECISIONS.md. Next candidates to review 12-19: pair pages with 0 views after 7 days of counting (merge into hubs if thin).
+
+## 6. Review 2026-12-12 04:55 UTC (12-11 8:55 PM PT) — 2.5 h after PLAN v1
+Evidence: KPI unchanged (real polls 24h 0 / 7d 6 old tests / votes 0; refs (none) 0). meet-views.csv still empty — first completed day (12-12) lands on the 12-13 kpi run, so E3 cannot be judged before 12-15. WebSearch (3): site name → 0; 'group availability poll across time zones free' → Calendly, Zoom, Morgen, Doodle, Koalendar, Timespree, SurveyMonkey (no us); 'world clock compare multiple cities' → apps/extensions + AlternativeTo world-clock lists + **hivly-time.pages.dev** (a young free *.pages.dev tool already ranks with a guide) → indexing a free-subdomain tool IS feasible; difference = it is listed on AlternativeTo/directories. Confirms bottleneck #1 = zero external links, not content.
+Since v1: 4 agent fires shipped E1 (clock PWA, deep link, hub→clock), CSP everywhere, views counter hardening. Good hygiene, but none of it can move DAU while discovery = 0.
+Decisions:
+- **No prune this fire**: only candidate (166 pair pages) needs ≥7 days of view data (first rows 12-13) → review 12-19 planner fire. Pruning blind would contradict the evidence rule.
+- **Freeze new content pages until first views arrive** (E3 brought forward): growth fires do link/structure/quality work only (llms.txt, internal links, OG, clock converter controls), no new guides/pairs.
+- **Directory listing is the #1 lever and can't be done by agents** (posting rule). Keep it as the ONLY founder ask. Add one zero-effort permission ask: let agents fill the GitHub repo About (description/homepage/topics) via API — repo metadata, not a public post, reversible; agents act only on an explicit "해도 돼".
+- DAU estimate unchanged ~0 → **gap 10,000**. Week's lever: one external link (AlternativeTo) + indexation.
+Next planner checkpoint (12-12 07:25 UTC or later): if meet-views.csv has rows, compute views→poll conversion by page and update §1 table.

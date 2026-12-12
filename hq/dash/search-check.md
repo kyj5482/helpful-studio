@@ -19,3 +19,9 @@
 - `"Overlap" free meeting poll time zones no signup` → 0건 (TimeOverlap·Koalendar·Morgen·Calendly가 선점; TimeOverlap은 AlternativeTo에 등록돼 있음)
 - `los angeles and seoul meeting time overlap` → 0건 (universaltimedate·alltimezone·cal.com·24timezones)
 - 결론: 여전히 미색인. 외부 링크(AlternativeTo) 없이는 진전 없음. E3 기준(조회 0 3일) 확인은 meet-views.csv 첫 행 이후.
+
+## E2 색인 점검 2026-12-12 05:00 UTC (9:00 PM PT 12-11, PLANNER) — 웹 검색 3회
+- `kyj5482.github.io helpful-studio` → 0건
+- `group availability poll across time zones free` → 0건 (Calendly·Zoom·Morgen·Doodle·Koalendar·Timespree·SurveyMonkey)
+- `world clock compare multiple cities time now free no app` → 0건 (앱/확장 + AlternativeTo 목록 + hivly-time.pages.dev — 무료 서브도메인 신생 도구도 디렉터리 등록 후 노출됨)
+- 결론: 여전히 미색인. 무료 서브도메인 자체는 문제 아님 → 외부 링크(AlternativeTo)가 핵심.
