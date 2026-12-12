@@ -1,6 +1,3 @@
-2026-12-12 03:25 UTC (7:25 PM PT 12-11) growth: a hub reader who wanted London's current time had no path but the nav → 'Time now in London' block (UTC+0 Jan / UTC+1 Jul) + link clock/#add=<zone> that MERGES into their saved clock (old #c= would have wiped it); 390 dark read: no overflow (sw 390), link wraps cleanly under the CTA.
-2026-12-12 03:55 UTC (7:55 PM PT 12-11) QA: home/guide index/feedback were the last pages without a CSP → same GoatCounter-only meta; no visual change, 0 console CSP errors on 11 pages; an injected inline script is now blocked site-wide.
-2026-12-12 04:25 UTC (8:25 PM PT 12-11) distribution: no UI change; the founder-facing number should be one line — report.py prints 'DAU proxy N → gap to 10,000' so Slack/weekly can quote it directly instead of raw CSV rows.
 2026-12-12 05:25 UTC (9:25 PM PT 12-11) product: clock converter used browser-default date/time inputs (look differs per OS, fiddly on phones) → custom steppers ‹ Sat, Dec 12 › and − 9:00 AM + (30-min steps, midnight wraps the date) + quick time chips 9 AM–9 PM; after Convert, every step/city chip re-converts live.
   390 dark read: side-by-side truncated the date ("Sat, De…") → steppers stack below 440 px, full label visible; 1000 light read: two steppers in one row, chips below; no overflow, 0 console errors.
   New test meet/converter.playwright.js (in qa-all, 15 tests): no native inputs, quick time, wrap, LA 9 AM → Seoul 2 AM, live update, overflow.
@@ -10,3 +7,6 @@
 2026-12-12 06:25 UTC (10:25 PM PT 12-11) QA: no UI change; crawl now guards what every shared/search snippet shows — all 226 pages have a unique title, description, OG image and CSP; a future page missing one now turns qa-all red instead of silently passing.
 2026-12-12 06:55 UTC (10:55 PM PT 12-11) distribution: no UI change; founder kit opened with 7 sections of equal weight → one bold line on top says which single 5-min step matters (AlternativeTo).
 2026-12-12 07:25 UTC (11:25 PM PT 12-11) planner: no UI change; first visit data says nobody has seen any page yet (12-11 = 0) — design polish is not the constraint until one external link exists.
+2026-12-12 07:55 UTC (11:55 PM PT 12-11) product: a Seoul organizer inviting Berlin got an email listing LA/New York/London/UTC times — none of them the guest's → email now lists the poll's own cities ('Seoul: Tue, Jan 12, 9:00 AM GMT+9 / Berlin: …'), so each guest finds their line without math.
+  Rendered the email HTML at 390 px and read it: 3 cities per option wrap cleanly, 'Works for me' link column intact; organizer card at 390 unchanged apart from hint copy ('in your guests’ cities').
+  Test debt: two-minute 'slow' path assumed ≥21 selectable days left in the month — fails Dec 12+ in PT; now taps the last selectable day.

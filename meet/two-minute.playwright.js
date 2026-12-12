@@ -17,7 +17,7 @@ const TAP = 2.5, CHAR = 0.35, READ = 6; // seconds per tap / typed char / readin
     'slow (typed city, 30 min options, custom days)': async (p, c) => {
       c.read(3); await c.type('input[aria-label="Add guest time zone"]', 'tokyo'); await p.press('input[aria-label="Add guest time zone"]', 'Enter'); c.t += TAP; c.n++;
       await c.type('#title', 'Quarterly review with APAC team'); await c.tap('text=Every 30 min'); c.read(3);
-      await c.tap('text=Next week (Mon–Fri)'); await c.tap('.cal button:not(.past) >> nth=20'); c.read(3); await c.tap('text=Create poll →');
+      await c.tap('text=Next week (Mon–Fri)'); await c.tap('.cal button:not(.past) >> nth=-1'); c.read(3); await c.tap('text=Create poll →');
     },
   };
   let fail = false;
