@@ -70,3 +70,7 @@
 - `group availability poll across time zones free no sign up` → 0건; Calendly·Koalendar·Morgen(4개 언어)·FindOurTime(PH)·Zoom·Rallly(가입 없음+각자 시간대)·Doodle
 - `"kyj5482.github.io"` → 0건 (사이트 미색인 계속)
 - 조치: 폴 의도 가이드 3개(how-to / 3+ 시간대 / when2meet 대안)가 다른 가이드에서 거의 링크되지 않음(when2meet 대안 0건) → build.py가 모든 회의 가이드(23개) 하단에 'Planning a group meeting?' 관련 링크 블록 생성
+
+### 2026-12-12 17:25 UTC (PLANNER)
+- `"Overlap: Time Zone Meeting Poll"` → 0건 (Doodle·Calendly·Koalendar·Zoom·phoca.cz·Loomio)
+- `kyj5482.github.io helpful-studio meet` → 0건 (7일째 미색인)
