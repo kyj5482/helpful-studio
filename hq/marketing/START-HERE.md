@@ -1,6 +1,6 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **시간이 5분뿐이면 딱 하나: ① AlternativeTo 등록.** 사이트는 아직 검색 노출 0건이고, 외부 링크 1개가 색인을 가장 빨리 앞당겨요. 나머지는 전부 선택이에요.
-업데이트: 2026-12-11 11:05 PM PT (맨 위 '딱 하나' 추가 · ① 대체 도구 목록 보강) · 이전: 12:10 PM PT (①에 비교 글 링크 · ④ 캘린더 답변 갱신) · 이전: 7:55 AM PT (① 이유·대체 도구 보강) · 이전: 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).
+업데이트: 2026-12-11 11:30 PM PT (① 이름 충돌 방지: 'Overlap: Time Zone Meeting Poll') · 이전: 11:05 PM PT (맨 위 '딱 하나' 추가 · ① 대체 도구 목록 보강) · 이전: 12:10 PM PT (①에 비교 글 링크 · ④ 캘린더 답변 갱신) · 이전: 7:55 AM PT (① 이유·대체 도구 보강) · 이전: 4:10 AM PT (⓪½ GitHub 소개 30초 추가 · README를 Overlap 소개로 교체) · 이전: ⓪ 지인 1명 단계 + GeekNews 한국어 초안 · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다 (Shorts 스크립트가 S14~S34로 쌓였지만, 전부 할 필요 없음).
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-10): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(워커 크론 매일 09:17 UTC) · 이메일/IP 저장 안 함.
 
@@ -21,7 +21,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 왜 1순위: 12-11 검색 점검(hq/dash/search-check.md) 결과 우리 페이지는 아직 구글/빙에 0건 노출. 외부 링크 1개가 색인을 가장 빨리 앞당겨요.
 1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle, Rallly, World Time Buddy 선택 (12-11 검색 점검: 같은 범주 도구들이 이 목록으로 노출됨). 목록에 있으면 timeanddate Meeting Planner, Every Time Zone도 추가 (12-12 검색: "시간대 회의 도구" 결과 상위가 이 계획표형 도구들 — 단, 이들은 투표가 아니라 시차표라서 Overlap의 차별점은 "게스트가 각자 현지 시간으로 투표")
 2. 아래 그대로 붙여넣기:
-- Name: Overlap
+- Name: Overlap: Time Zone Meeting Poll  (이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
 - Short description: Find a meeting time across time zones. No signup.
 - Description: Free, privacy-first meeting poll. Add your guests' cities, pick your free hours, share one link. Each guest votes in their own time zone, and the best-time view shows who can't make each slot. Optional personal email links let a guest answer with one tap. The final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads; polls auto-delete 30 days after last activity.

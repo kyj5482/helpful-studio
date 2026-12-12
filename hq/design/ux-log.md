@@ -9,3 +9,4 @@
   Checked: CSP 11 pages still PASS, converter 18/18, PWA 12/12 locally.
 2026-12-12 06:25 UTC (10:25 PM PT 12-11) QA: no UI change; crawl now guards what every shared/search snippet shows — all 226 pages have a unique title, description, OG image and CSP; a future page missing one now turns qa-all red instead of silently passing.
 2026-12-12 06:55 UTC (10:55 PM PT 12-11) distribution: no UI change; founder kit opened with 7 sections of equal weight → one bold line on top says which single 5-min step matters (AlternativeTo).
+2026-12-12 07:25 UTC (11:25 PM PT 12-11) planner: no UI change; first visit data says nobody has seen any page yet (12-11 = 0) — design polish is not the constraint until one external link exists.
