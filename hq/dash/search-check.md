@@ -66,3 +66,7 @@
 ## PLANNER 2026-12-12 14:55 UTC (6:55 AM PT) — 웹 검색 2회
 - `"helpful-studio" meet time zone poll github.io` → 0건; mgifford.github.io/timezone-helper(github.io 하위경로 도구)와 Samay(awesome.ecosyste.ms 경유) 노출 → github.io 하위경로는 문제 아님, 저장소 About/토픽이 노출 경로
 - `los angeles and seoul meeting time overlap working hours` → 0건; universaltimedate×5·alltimezone·travelandtime·24timezones·cal.com·days.to·city-time.vercel.app → 도시쌍 SERP 포화(동결 유지)
+## E2 2026-12-12 15:58 UTC (7:58 AM PT, growth) — 웹 검색 2회
+- `group availability poll across time zones free no sign up` → 0건; Calendly·Koalendar·Morgen(4개 언어)·FindOurTime(PH)·Zoom·Rallly(가입 없음+각자 시간대)·Doodle
+- `"kyj5482.github.io"` → 0건 (사이트 미색인 계속)
+- 조치: 폴 의도 가이드 3개(how-to / 3+ 시간대 / when2meet 대안)가 다른 가이드에서 거의 링크되지 않음(when2meet 대안 0건) → build.py가 모든 회의 가이드(23개) 하단에 'Planning a group meeting?' 관련 링크 블록 생성
