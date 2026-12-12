@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-12 12:40 UTC (PLANNER §9: wedge corrected — own-zone/no-sign-up is NOT unique; no prune)
-Prev: 2026-12-12 12:10 UTC (DISTRIBUTION: every founder-pasted link = /meet/?ref=<channel>; tax Shorts RETIRED).
+Updated: 2026-12-12 13:10 UTC (PRODUCT: grid legibility — block start label dedup + dark-mode selected-cell text white)
+Prev: 2026-12-12 12:40 UTC (PLANNER §9: wedge corrected — own-zone/no-sign-up is NOT unique; no prune).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -30,10 +30,10 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-12 12:55 product: LIVE qa-all 16/16; fixed block-start '9 AM'+'9 AM–5 PM' duplicate (span.hr hidden via :has(.rl)) and dark-mode green-on-purple selected cells (.ac.on{color:#fff} in dark block); local qa 13/13. NEXT QA: add .ac.on contrast check to a11y.playwright.js.
 - 12-12 12:25 PLANNER: no new data/feedback; 3 searches 0 own results; found same-wedge competitors → wedge rule (3) rewritten; no prune; DAU 0, gap 10,000.
 - 12-12 11:55 distribution: link audit — L01/O01/D01 + 21 Shorts pinned comments had no ?ref (pair/guide/clock 1x1 beacons cannot record ref) → all now lead with /meet/?ref=hn|reddit|friend|alt|shorts; DESCRIPTIONS.md footer was tax-era → Overlap footer, S01–S13 RETIRED; RULE: any new founder-facing link must be /meet/?ref=<enum>. Idea (after freeze): worker could take ref from img Referer? (no: cross-origin referrer is origin-only) → instead pages could pass ?r= in BEACON only via JS file.
 - 12-12 11:25 QA: LIVE qa-all PASS; API probes OK (404/403 paths, junk view not counted); added perf-budget.py to qa-all; idea for after freeze: lazy-load geo.js (~25 KB gz, half of /meet/).
 - 12-12 10:55 growth: sitemap lastmod + Article/WebPage dateModified = last git commit of each page's source via gdate() in build_meet_time.py (SRC map in build.py; NEW pages need an SRC entry or get generator date); pages.yml checkout fetch-depth: 0 (DON'T remove: shallow = every page 'today'); llms pair names 'X and Y'; E2 3 searches still 0.
-- 12-12 10:25 product: funnel fix on home (domain root): only card titles were links → whole card tappable, primary Overlap card accent + CTA button, dark mode; pre+post LIVE qa-all/CSP/a11y/crawl/two-minute 8/7 PASS.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: QA next (13:55 UTC): regression only (perf budget DONE 12-12 11:25); next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
