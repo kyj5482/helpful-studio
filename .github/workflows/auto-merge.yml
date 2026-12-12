@@ -51,7 +51,6 @@ jobs:
           git merge --no-ff "origin/${{ steps.b.outputs.name }}" -m "Merge ${{ steps.b.outputs.name }}"
           pip install markdown
           python3 build.py
-          python3 build_occupations.py || true
           git add -A
           git diff --cached --quiet || git commit -m "Rebuild generated files after merge"
           test -f index.html && test -f sitemap.xml && test -f llms.txt
