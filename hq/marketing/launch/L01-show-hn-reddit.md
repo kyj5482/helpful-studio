@@ -3,10 +3,10 @@
 
 ## Show HN (영문)
 제목: Show HN: Overlap – a meeting poll that shows who'd be asleep before you send it
-본문: I kept losing time to "9am LA = what in Seoul?" emails. Overlap lets you pick who you're meeting (cities), then drag your free hours on a grid already shaded by each guest's local working hours, so the 3 AM slots are obvious before you send. Share one link; guests see times in their own zone and tap what works (or answer from a one-tap personal email link), no account. Best-time view shows who can't make each slot. Free, no ads, no emails or IPs stored; organizers can delete a poll anytime and polls auto-delete 30 days after last activity. Built with static pages + a Cloudflare Worker/D1. Feedback welcome, esp. mobile. https://kyj5482.github.io/helpful-studio/meet/?ref=hn
+본문: I kept losing time to "9am LA = what in Seoul?" emails. Overlap lets you pick who you're meeting (cities), then drag your free hours on a grid already shaded by each guest's comfortable local hours, so the 3 AM slots are obvious before you send. Share one link; guests see times in their own zone and tap what works (or answer from a one-tap personal email link), no account. Best-time view shows who can't make each slot. Free, no ads, no emails or IPs stored; organizers can delete a poll anytime and polls auto-delete 30 days after last activity. Built with static pages + a Cloudflare Worker/D1. Feedback welcome, esp. mobile. https://kyj5482.github.io/helpful-studio/meet/?ref=hn
 
 ## Reddit (r/remotework, r/digitalnomad, r/SideProject — 각 서브 규칙/자기홍보 제한 확인)
-제목: I made a free poll that shades your availability grid by each guest's working hours (no signup)
+제목: I made a free poll that shades your availability grid by each guest's comfortable hours (no signup)
 본문: 가치 먼저: "시차 있는 팀 미팅 잡는 법" 가이드 링크(/blog 16번) + 도구 링크는 마지막에 한 줄. 댓글로 질문에 답하기.
 
 ## 게시 팁
