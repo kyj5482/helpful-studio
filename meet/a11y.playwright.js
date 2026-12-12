@@ -44,6 +44,14 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         if (!g.checked) uniq.push('grid: no selected-cell text found'); g.issues.forEach(i => uniq.push('grid ' + i));
         if (g.overflow) uniq.push('grid: horizontal overflow');
       } catch (e) { uniq.push('grid state not reached: ' + e.message.split('\n')[0]) }
+      // voter pass (12-12 15:25): a voter's tapped slots (.slot.mine) were white text on pale green in dark mode. Mocked poll GET, nothing written.
+      try { const t = new Date(Date.now() + 5 * 864e5); t.setUTCHours(15, 0, 0, 0); const sl = [0, 1].map(i => new Date(+t + i * 36e5).toISOString());
+        await p.route('**/api/polls/a11yvoter001', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ poll: { id: 'a11yvoter001', title: 'A11y voter check', slots: sl, duration: 60, finalSlot: null }, votes: [] }) }));
+        await p.goto(BASE + 'meet/#/p/a11yvoter001', { waitUntil: 'networkidle' }); await p.reload({ waitUntil: 'networkidle' });
+        await p.click('.slot >> nth=0'); await p.waitForSelector('.slot.mine', { timeout: 5000 }); await p.waitForTimeout(400);
+        const v = await p.evaluate(audit, [false, '.slot.mine']);
+        if (!v.checked) uniq.push('voter: no selected-slot text found'); v.issues.forEach(i => uniq.push('voter ' + i));
+      } catch (e) { uniq.push('voter state not reached: ' + e.message.split('\n')[0]) }
     }
     const kb = Math.round(bytes / 1024); if (kb > 600) uniq.push(`heavy ${kb} KB`);
     if (uniq.length) fail++;
