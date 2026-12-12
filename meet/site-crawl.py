@@ -1,5 +1,5 @@
 # QA crawl of the LIVE site: sitemap URLs 200, JSON-LD parses, per HTML page title/description/canonical/OG/og:image/viewport/lang/CSP meta, no noindex, unique titles,
-# internal links, removed-tax stubs stay noindex, dev/test files 404. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
+# internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
 import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
 import os
@@ -16,7 +16,7 @@ pages={}
 with cf.ThreadPoolExecutor(16) as ex:
     for u,(s,b) in zip(urls,ex.map(get,urls)): pages[u]=(s,b)
 bad=[u for u,(s,b) in pages.items() if s!=200]; print("non200",bad)
-links=set(); ld=0; lderr=[]; notitle=[]; nodesc=[]; nocanon=[]; ogmiss=[]
+links=set(); inbound={}; ld=0; lderr=[]; notitle=[]; nodesc=[]; nocanon=[]; ogmiss=[]
 def is_html(u): return not re.search(r'\.(txt|xml|json)$',u)
 miss={k:[] for k in ("ogimage","viewport","lang","csp","noindex")}; titles={}
 for u,(s,b) in pages.items():
@@ -38,7 +38,9 @@ for u,(s,b) in pages.items():
     for h in re.findall(r'href="([^"#]+)',b):
         if "'" in h or "+" in h: continue  # JS string concatenation, not a link
         a=urllib.parse.urljoin(u,h)
-        if a.startswith(B) : links.add(a.split("?")[0])
+        if a.startswith(B) :
+            a=a.split("?")[0]; links.add(a)
+            if a!=u: inbound.setdefault(a,set()).add(u)
 print("jsonld",ld,"errors",lderr[:5]); print("notitle",notitle[:5]); print("nodesc",len(nodesc),nodesc[:5]); print("nocanon",len(nocanon),nocanon[:5]); print("noog",len(ogmiss)); [print(x) for x in ogmiss]
 todo=[l for l in links if l not in pages]
 with cf.ThreadPoolExecutor(16) as ex:
@@ -59,9 +61,13 @@ print("tax stubs 200+noindex",len(STUBS)-len(stubbad),"/",len(STUBS),stubbad)
 DEV=["meet/qa-all.sh","meet/two-minute.playwright.js","meet/tz.test.js","meet/site-crawl.py","meet/perf-budget.py"]
 devpub=[d for d in DEV if get(B+d)[0]!=404]
 print("dev files 404",len(DEV)-len(devpub),"/",len(DEV),devpub)
+# orphans: every sitemap HTML page (except home) needs >=1 inbound internal link; city hubs >=3 (12-12 23:25 pair pages link both hubs)
+orphans=[u for u,(s,b) in pages.items() if s==200 and is_html(u) and u!=B and not inbound.get(u)]
+weakhubs=[(u,len(inbound.get(u,()))) for u in pages if "/meet/time/city/" in u and len(inbound.get(u,()))<3]
+print("orphan pages",len(orphans),orphans[:5]); print("hubs <3 inbound",len(weakhubs),weakhubs[:5])
 broken=[r for r in res if r[1]!=200]
 checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
- "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,**miss}
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"orphans":orphans,"weakhubs":weakhubs,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
 raise SystemExit(len(fails))
