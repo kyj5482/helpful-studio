@@ -11,13 +11,23 @@ const DAY = 86400000;
 const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','search','ai','social','web']);
 const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
-const HITS = new Map(); // best-effort per-isolate limiter: 30 writes/min per IP
-function limited(ip, now) { const h = (HITS.get(ip) || []).filter(t => now - t < 60000); h.push(now); HITS.set(ip, h); if (HITS.size > 5000) HITS.clear(); return h.length > 30; }
+const HITS = new Map(), VHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)
+function limited(ip, now, map = HITS) { const h = (map.get(ip) || []).filter(t => now - t < 60000); h.push(now); map.set(ip, h); if (map.size > 5000) map.clear(); return h.length > 30; }
+// Cookieless page-view counter: only (UTC day, page enum, ref enum) += 1. No IP, UA, URL, referrer or ID is stored. Bots/headless (incl. our tests) are not counted.
+const PAGES = new Set(['meet','poll','clock','pair','hub','time']);
+const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
+const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios/i;
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(req.url); const m = url.pathname.match(/^\/api\/polls(?:\/([a-z0-9]{12}))?(?:\/(votes|finalize))?$/);
     if (url.pathname === '/api/health') return json({ ok: true });
+    if (url.pathname === '/api/v' && req.method === 'GET') {
+      const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
+      if (PAGES.has(p) && (!r || REFS.has(r)) && !BOT.test(req.headers.get('User-Agent') || '') && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
+        await env.DB.prepare('INSERT INTO views (day,page,ref,n) VALUES (?,?,?,1) ON CONFLICT(day,page,ref) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), p, r).run();
+      return new Response(GIF, { headers: { 'Content-Type': 'image/gif', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...CORS } });
+    }
     if (!m) return err('Not found', 404);
     const [, id, sub] = m; const now = Date.now();
     if (req.method !== 'GET' && limited(req.headers.get('CF-Connecting-IP') || 'x', now)) return err('Too many requests, please wait a minute', 429);
