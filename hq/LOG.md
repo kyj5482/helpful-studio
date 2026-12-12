@@ -8,3 +8,4 @@
 2026-12-12 16:25 UTC QA: live 16/16; report.py dedup fix (duplicate same-day KPI rows)
 2026-12-12 18:55 UTC QA: live 16/16; autofill label no mid-range wrap
 2026-12-12 19:25 UTC DISTRIBUTION: Monday weekly review draft (weekly.md); no new KPI data
+2026-12-12 21:25 UTC QA: live 16/16; site-crawl guard dev files 404; 2-line headers verified live

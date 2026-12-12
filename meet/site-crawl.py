@@ -1,5 +1,5 @@
 # QA crawl of the LIVE site: sitemap URLs 200, JSON-LD parses, per HTML page title/description/canonical/OG/og:image/viewport/lang/CSP meta, no noindex, unique titles,
-# internal links, removed-tax stubs stay noindex. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
+# internal links, removed-tax stubs stay noindex, dev/test files 404. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
 import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
 import os
@@ -55,9 +55,13 @@ for p in STUBS:
     s_,b_=get(B+p)
     if s_!=200 or "noindex" not in b_: stubbad.append((p,s_))
 print("tax stubs 200+noindex",len(STUBS)-len(stubbad),"/",len(STUBS),stubbad)
+# dev-only files must NOT be published (pages.yml strips them since 12-12 20:55)
+DEV=["meet/qa-all.sh","meet/two-minute.playwright.js","meet/tz.test.js","meet/site-crawl.py","meet/perf-budget.py"]
+devpub=[d for d in DEV if get(B+d)[0]!=404]
+print("dev files 404",len(DEV)-len(devpub),"/",len(DEV),devpub)
 broken=[r for r in res if r[1]!=200]
 checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
- "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,**miss}
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
 raise SystemExit(len(fails))
