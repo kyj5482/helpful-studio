@@ -6,3 +6,4 @@
 - 12-12 11:55 UTC distribution: link audit of kit/launch/Shorts → all founder links now /meet/?ref=<channel> (static-page beacon can't record ref); DESCRIPTIONS tax footer replaced, S01–S13 RETIRED; KPI 0/6/0.
 2026-12-12 12:25 UTC PLANNER: PLAN §9 wedge correction; no prune; DAU 0 gap 10,000
 2026-12-12 16:25 UTC QA: live 16/16; report.py dedup fix (duplicate same-day KPI rows)
+2026-12-12 18:55 UTC QA: live 16/16; autofill label no mid-range wrap
