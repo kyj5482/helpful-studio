@@ -59,3 +59,7 @@
 - `"Overlap: Time Zone Meeting Poll"` → 0건 (Doodle·Calendly·Koalendar·phoca.cz)
 - `kyj5482.github.io helpful-studio meet` → 0건
 - `free meeting poll where guests vote in their own time zone no sign up` → 0건; Vote & Meet(AlternativeTo 경유)·meetergo·SavvyCal·Koalendar·Zoom·TerminFinder → '각자 시간대+가입 없음'은 차별점 아님
+## E2 2026-12-12 13:30 UTC (5:30 AM PT, growth) — 웹 검색 2회
+- `meeting poll grid shaded by guests working hours time zones free` → 0건; Morgen 스케줄링 폴(무료·계정 없음·각자 시간대 그리드), Koalendar 시간대 플래너(근무시간 겹침 표시, 폴 아님), Calendly·Doodle·Outlook·Zoom
+- `kyj5482.github.io overlap meeting poll` → 0건 (jotform·koalendar·zcal·calendly)
+- 조치: /meet/ meta description·JSON-LD featureList·llms.txt 첫 문장을 §9 차별점(게스트 근무시간이 칠해진 주최자 그리드 + 원탭 링크)으로 교체. 경쟁 목록에 Morgen 추가 필요(배포 키트)
