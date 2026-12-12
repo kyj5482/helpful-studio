@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-12 04:40 UTC (distribution: kpi.yml views window 7d + dedup; hq/dash/report.py KPI summary)
-Prev: 2026-12-12 04:05 UTC (QA: CSP now on every live page; LIVE qa-all 14/14).
+Updated: 2026-12-12 05:05 UTC (PLANNER: PLAN §6 — no prune, NEW CONTENT PAGES FROZEN until views exist, repo-About permission ask)
+Prev: 2026-12-12 04:40 UTC (distribution: kpi.yml views window 7d + dedup; report.py).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -18,6 +18,7 @@ Push only claude/* branches in scheduled runs; auto-merge.yml merges + deploys P
 ## Company OS: hq/COMPANY.md (slot = (UTC hour*2 + (min>=30)) mod 5: 0 product, 1 SEO/GEO, 2 QA/trust, 3 distribution+KPI+weekly, 4 PLANNER (hq/strategy/PLAN.md, prune decisions in DECISIONS.md)). KPIs: hq/dash/meet-kpis.csv (daily workflow kpi.yml).
 
 ## Open items (top)
+PLANNER 12-12 05:00: FREEZE new guides/pair pages until meet-views.csv has ≥3 days (growth fires: links/llms/OG/quality only). If founder replies '해도 돼' → fill repo About via gh api PATCH repos/kyj5482/helpful-studio (description, homepage=/meet/) + topics PUT; mark asks.csv DONE. Next planner: compute views→poll conversion by page once rows exist; pair-page prune review 12-19.
 PLANNER next-week experiments (12-12→12-19, see PLAN.md §4): E1 clock as daily habit — (DONE 12-12 02:55: clock installable via meet/clock/manifest.webmanifest + shared sw.js v2 offline; CTA deep link ../?ref=clock#/?tz=&g=) (DONE 12-12 03:25: hubs 'Time now in <city>' block + clock/#add=<zone> merges into saved cities; NEVER link clock/#c= from content pages — it replaces the visitor's saved cities) remaining: clock converter: replace native date/time inputs with custom controls (principle: no default-looking native controls); metric clock+pair views (meet-views.csv). E2 indexation check via WebSearch 3 queries each growth fire (12-12 03:25: still 0; log in hq/dash/search-check.md). E3 if pair+hub views = 0 for 3 days → stop new pages, effort to links/distribution. Single founder ask: AlternativeTo listing.
 NEW 0 DONE 12-11 09:20: channel attribution (polls.ref enum: reddit alt gn hn ph shorts friend email invite pair guide clock search ai social web; kpi.yml → hq/dash/meet-refs.csv date,ref,real_polls_7d; START-HERE links tagged). Distribution fires: report meet-refs.csv by channel (VERIFIED 12-11 10:56: first row '(none),0').
 NEXT product: (PWA DONE 12-12 00:25: meet/manifest.webmanifest, icon-192/512, sw.js pass-through online/offline shell, pwa.playwright.js in qa-all — bump CACHE name in sw.js only if SHELL list changes) → 'Copy all personal emails' + .ics in done card, or clock page offline/installable; keep fastest path ≤ 6 actions.
@@ -28,7 +29,7 @@ Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
-- 12-12 03:25 growth: 33 hubs 'Time now in <city>' (UTC offsets) → clock/#add=<zone> (merge); pwa test +1; E2 index check still 0.
 - 12-12 03:55 QA: LIVE qa-all 14/14; CSP added to home, /blog/, /feedback/ (csp test 11 pages).
 - 12-12 04:25 distribution: kpi.yml views 7-day window + dedup (cron ran 17 h late on 12-12); report.py added; KPI still real 0/6/0.
-Next: product: clock converter custom date/time controls; next PLANNER 12-12 04:55 UTC — review meet-views.csv; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
+- 12-12 04:55 PLANNER: no prune; content freeze; E2 still 0 (young pages.dev rivals rank via directories → links are the lever); DAU ~0, gap 10,000.
+Next: product (05:25 UTC slot 0): clock converter custom date/time controls; next PLANNER 12-12 07:25 UTC — review meet-views.csv; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
