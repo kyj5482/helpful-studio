@@ -1,4 +1,3 @@
-- 12-12 01:25 UTC QA: strict meta CSP on 23 meeting guides (GoatCounter-only allowance); csp test 8 pages; LIVE PASS
 - 12-12 03:25 UTC growth: hub 'Time now in <city>' + clock #add merge; E2 index check still 0
 - 12-12 04:25 UTC distribution: kpi.yml views window 7 days + (day,page,ref) dedup (survives delayed cron); hq/dash/report.py KPI summary
 - 12-12 05:55 UTC growth: OG on home/blog/feedback (build.py og()), clock page retitled 'World Clock & Time Zone Converter', llms clock entry; E2 still 0
@@ -6,3 +5,4 @@
 - 12-12 07:55 UTC product: invite email uses poll's own guest cities (zones_<id> local) + city names; two-minute test date bug fixed; LIVE qa-all 15/15
 - 12-12 08:25 UTC growth: entity-consistent JSON-LD (full name, publisher, featureList) on /meet/ + clock, home Organization/WebSite/ItemList, llms names; E2 still 0; LIVE CSP/crawl/two-minute PASS.
 - 12-12 08:55 UTC QA: organizer self-delete (POST /api/polls/<id>/delete + two-tap UI); privacy states 30-day retention, issue route asks poll ID only (no public full links); LIVE verified.
+- 12-12 09:25 UTC distribution: posting kit + L01/D01/O01 facts refreshed (organizer self-delete; removed false 'only counts stored'); KPI 0/6/0; LIVE 200.
