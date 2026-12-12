@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render hq/marketing/blog/*.md -> blog/<slug>/index.html, blog index, sitemap.xml. Run: python3 build.py"""
 import re, glob, os, html, datetime, markdown
+from build_meet_time import gdate  # git-based dates: lastmod only moves when a page's source changes
 BASE = "https://kyj5482.github.io/helpful-studio"
 CSS = "body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:#1f6feb}h1{line-height:1.25}nav a{margin-right:14px;white-space:nowrap;display:inline-block}.note{font-size:.85rem;color:#5b6475}"
 NOTE_MEET='Try <a href="https://kyj5482.github.io/helpful-studio/meet/">Overlap</a>, the free group meeting poll with automatic time zone conversion.'
@@ -25,14 +26,14 @@ def page(title, desc, body, path, extra="", note=None):
 {body}
 <p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. {note}</p>
 </main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
-posts=[]
+posts=[]; SRC={}  # url -> source files whose last commit date is the page's lastmod
 for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     raw=open(f).read(); m=re.match(r"---\n(.*?)\n---\n(.*)",raw,re.S)
     meta=dict(l.split(": ",1) for l in m.group(1).splitlines()); meta={k:v.strip().strip('"') for k,v in meta.items()}
     md=m.group(2)
     body=markdown.markdown(md,extensions=["extra"])
     faq=re.findall(r"\*\*(.+?\?)\*\*\s+([^*]+?)(?=\s+\*\*|\s*$)", m.group(2).split("## FAQ")[-1]) if "## FAQ" in m.group(2) else []
-    ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"Article","headline":meta["title"],"description":meta["description"],"author":{"@type":"Organization","name":"Helpful Studio"},"publisher":{"@type":"Organization","name":"Helpful Studio"},"dateModified":datetime.date.today().isoformat(),"mainEntityOfPage":f"{BASE}/blog/{meta['slug']}/"})+'</script>'
+    ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"Article","headline":meta["title"],"description":meta["description"],"author":{"@type":"Organization","name":"Helpful Studio"},"publisher":{"@type":"Organization","name":"Helpful Studio"},"dateModified":gdate(f),"mainEntityOfPage":f"{BASE}/blog/{meta['slug']}/"})+'</script>'
     if faq:
         import json
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
@@ -42,18 +43,21 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         e=html.escape; ld+=('<style>a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             +og(meta["title"],meta["description"],path))
     open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None))
-    posts.append((meta["slug"],meta["title"],meta["description"]))
+    posts.append((meta["slug"],meta["title"],meta["description"])); SRC["blog/"+meta["slug"]+"/"]=(f,)
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
 _bd="Plain-English guides to scheduling meetings across time zones."
 open("blog/index.html","w").write(page("Guides",_bd,f"<h1>Guides: meetings across time zones</h1><ul>{items}</ul>","blog/",og("Guides: meetings across time zones",_bd,"blog/","website")))
 import build_meet_time
 mt=build_meet_time.main()
 urls=["","llms.txt","meet/time/",*(f"meet/time/{x}/" for x in mt),"meet/","meet/privacy/","meet/clock/","feedback/",*(f"blog/{s}/" for s,_,_ in posts),"blog/"]
-today=datetime.date.today().isoformat()
-open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>")
+GEN=("build_meet_time.py","build_meet_data.py"); MDS=tuple(sorted(glob.glob("hq/marketing/blog/*.md")))
+SRC.update({"":("index.html",),"llms.txt":("build.py",*MDS,*GEN),"meet/time/":GEN,"meet/":("meet/index.html","meet/app.js"),"meet/privacy/":("meet/privacy/index.html",),
+  "meet/clock/":("meet/clock/index.html","meet/clock/app.js"),"feedback/":("feedback/index.html",),"blog/":MDS})
+for x in mt: SRC.setdefault(f"meet/time/{x}/",GEN)
+open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{gdate(*SRC[u])}</lastmod></url>" for u in urls)+"</urlset>")
 # GEO: llms.txt (index for LLMs) + llms-full.txt (full text)
 idx0="# Helpful Studio\n\n> Free, privacy-first tools for scheduling across time zones, built by AI agents and reviewed by a human. Main product: Overlap, a no-signup group meeting poll where every guest sees times in their own time zone.\n\n## Tools\n- [Overlap: Time Zone Meeting Poll]("+BASE+"/meet/): free group meeting poll with automatic time zone conversion, no signup; each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap).\n- [World Clock & Time Zone Converter]("+BASE+"/meet/clock/): quick multi-city time check with a time-shift slider, plus a converter (pick one city, a date and a time; see it in every other city, DST-aware); installable and works offline; shareable link, nothing stored on a server.\n- [City pair meeting times]("+BASE+"/meet/time/): best overlap hours between two cities by season (DST-aware).\n\n## Guides\n"+"".join(f"- [{t}]({BASE}/blog/{s}/): {d}\n" for s,t,d in posts)+"- [Feedback]("+BASE+"/feedback/): report an error.\n\nHelpful Studio retired its US tax tools and tax guides in December 2026; it gives no tax advice.\n"
-idx=idx0+"\n\n## Meeting time guides (city pairs)\n"+"\n".join(f"- [{x.replace('-and-',' and ').replace('-',' ').title()}]({BASE}/meet/time/{x}/): time difference + overlap hours by season (DST-aware)" for x in mt)+"\n"
+idx=idx0+"\n\n## Meeting time guides (city pairs)\n"+"\n".join(f"- [{x.replace('-and-',' and ').replace('-',' ').title().replace(' And ',' and ')}]({BASE}/meet/time/{x}/): time difference + overlap hours by season (DST-aware)" for x in mt)+"\n"
 open("llms.txt","w").write(idx)
 open("llms-full.txt","w").write(idx+"\n---\n\n"+"\n\n---\n\n".join(open(f).read().split("---\n",2)[2] for f in sorted(glob.glob("hq/marketing/blog/*.md"))))
 open("robots.txt","w").write("".join(f"User-agent: {a}\nAllow: /\n\n" for a in ["*","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","PerplexityBot","Google-Extended","Applebot-Extended"])+f"Sitemap: {BASE}/sitemap.xml\n")
