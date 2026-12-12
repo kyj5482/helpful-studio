@@ -193,7 +193,7 @@ function viewHome() {
     const gz = st.guests.slice(0, 3);
     const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep')] : '');
     const grid = el('div', { class: 'agrid' + (days.length <= 5 && innerWidth < 640 ? ' fit' : ''), style: 'grid-template-columns:' + (days.length <= 5 && innerWidth < 640 ? '46px repeat(' + days.length + ',minmax(0,1fr))' : '70px repeat(' + days.length + ',minmax(104px,1fr))') });
-    grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => el('div', { class: 'ah' }, new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z')))));
+    grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => { const dt = new Date(d + 'T12:00:00Z'), f = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(dt); return el('div', { class: 'ah', title: f({ weekday: 'long', month: 'long', day: 'numeric' }) }, el('small', {}, f({ weekday: 'short' })), el('span', {}, f({ month: 'short', day: 'numeric' }))); }));
     for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
         const f = fitFor(ms), on = st.avail.has(key(d, t));

@@ -174,3 +174,5 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-12 16:25 UTC (8:25 AM PT 12-12) QA: no visible change; LIVE qa-all 16/16 (two-minute, touch, a11y light/dark incl. voter + grid passes, csp, perf, crawl).
   Data trust: same-day duplicate KPI rows made the report show '(none) 0, (none) 0' and could double DAU proxy once views arrive → report.py dedups (last row wins).
   Candidate (product, funnel polish): dark variants for '.ac.f0/.tag.g0' chips still pending.
+- 12-12 16:55 fixed wording in /meet/ meta + JSON-LD featureList + llms + all kit drafts → 'comfortable local hours'.
+- 12-12 16:55 next: read first meet-views.csv row (12-13) and judge funnel vs discovery per PLAN §10.
