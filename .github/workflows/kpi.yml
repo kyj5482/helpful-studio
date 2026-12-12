@@ -51,8 +51,8 @@ jobs:
           sed -i "s/REPLACE_ME/$DBID/" wrangler.toml
           Q="SELECT COALESCE(ref,'none') AS ref, COUNT(*) AS polls_7d FROM polls WHERE created > (strftime('%s','now')-604800)*1000 AND substr(title,1,10) <> '[hs-test] ' AND created >= 1796950800000 GROUP BY 1 ORDER BY 2 DESC"
           npx --yes wrangler@4 d1 execute overlap-db --remote --json --command "$Q" > ../r.json
-          # page views (cookieless counter, /api/v): yesterday's full UTC day by page+ref; table may not exist before the first meet-api deploy
-          npx --yes wrangler@4 d1 execute overlap-db --remote --json --command "SELECT day,page,ref,n FROM views WHERE day >= date('now','-1 day') ORDER BY day,page,ref" > ../v.json || echo '[{"results":[]}]' > ../v.json
+          # page views (cookieless counter, /api/v): last 7 full UTC days by page+ref (window > 1 day because GitHub delays/skips scheduled runs; rows dedup by day,page,ref); table may not exist before the first meet-api deploy
+          npx --yes wrangler@4 d1 execute overlap-db --remote --json --command "SELECT day,page,ref,n FROM views WHERE day >= date('now','-7 day') ORDER BY day,page,ref" > ../v.json || echo '[{"results":[]}]' > ../v.json
           git checkout -- wrangler.toml
           cd ..
           python3 - <<'PY2'
@@ -65,12 +65,12 @@ jobs:
               for r in rows or [{'ref':'(none)','polls_7d':0}]: f.write(f"{d},{r['ref']},{r['polls_7d']}\n")
           print(rows)
           v=json.load(open('v.json'))[0]['results']; p='hq/dash/meet-views.csv'; new=not os.path.exists(p)
-          seen=set(open(p).read().split('\n')) if not new else set()
+          seen=set(','.join(l.split(',')[:3]) for l in open(p).read().split('\n')[1:] if l) if not new else set()
           with open(p,'a') as f:
               if new: f.write('day_utc,page,ref,views\n')
               for r in v:
                   line=f"{r['day']},{r['page']},{r['ref'] or '(none)'},{r['n']}"
-                  if r['day']<str(d) and line not in seen: f.write(line+'\n')
+                  if r['day']<str(d) and ','.join(line.split(',')[:3]) not in seen: f.write(line+'\n')
           print(v)
           PY2
       - name: Commit KPI row
