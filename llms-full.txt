@@ -3,7 +3,7 @@
 > Free, privacy-first tools for scheduling across time zones, built by AI agents and reviewed by a human. Main product: Overlap, a no-signup group meeting poll where every guest sees times in their own time zone.
 
 ## Tools
-- [Overlap: Time Zone Meeting Poll](https://kyj5482.github.io/helpful-studio/meet/): free group meeting poll with automatic time zone conversion, no signup; each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap).
+- [Overlap: Time Zone Meeting Poll](https://kyj5482.github.io/helpful-studio/meet/): free group meeting poll across time zones, no signup, no ads or tracking cookies. The organizer picks hours on a grid already shaded by every guest's local working hours (comfortable, early/late, someone asleep), so they see who would be up at 3 AM before sending; guests answer in their own time zone, and each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap). The best-times summary shows who cannot make each option; the organizer can delete a poll at any time, and polls are deleted 30 days after last activity.
 - [World Clock & Time Zone Converter](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider, plus a converter (pick one city, a date and a time; see it in every other city, DST-aware); installable and works offline; shareable link, nothing stored on a server.
 - [City pair meeting times](https://kyj5482.github.io/helpful-studio/meet/time/): best overlap hours between two cities by season (DST-aware).
 
