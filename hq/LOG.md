@@ -1,4 +1,3 @@
-- 12-12 00:25 UTC product: PWA (manifest, icons, pass-through-online offline SW) + pwa.playwright.js; LIVE qa-all 14/14
 - 12-12 01:25 UTC QA: strict meta CSP on 23 meeting guides (GoatCounter-only allowance); csp test 8 pages; LIVE PASS
 - 12-12 03:25 UTC growth: hub 'Time now in <city>' + clock #add merge; E2 index check still 0
 - 12-12 04:25 UTC distribution: kpi.yml views window 7 days + (day,page,ref) dedup (survives delayed cron); hq/dash/report.py KPI summary
@@ -6,3 +5,4 @@
 - 12-12 06:25 UTC QA: site-crawl.py now fails (exit = #fails) on missing title/desc/canonical/OG/og:image/viewport/lang/CSP, noindex, duplicate titles, broken links, tax stubs losing noindex.
 - 12-12 07:55 UTC product: invite email uses poll's own guest cities (zones_<id> local) + city names; two-minute test date bug fixed; LIVE qa-all 15/15
 - 12-12 08:25 UTC growth: entity-consistent JSON-LD (full name, publisher, featureList) on /meet/ + clock, home Organization/WebSite/ItemList, llms names; E2 still 0; LIVE CSP/crawl/two-minute PASS.
+- 12-12 08:55 UTC QA: organizer self-delete (POST /api/polls/<id>/delete + two-tap UI); privacy states 30-day retention, issue route asks poll ID only (no public full links); LIVE verified.

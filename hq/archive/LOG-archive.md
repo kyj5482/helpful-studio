@@ -65,3 +65,4 @@
 - 2026-12-11 21:05 UTC (1:05 PM PT 12-11) growth: Middle East scheduling guide (time zones + Sun–Thu workweeks); Dubai/Cairo/Istanbul pairs link it.
 - 2026-12-11 21:55 UTC distribution: voter→organizer 'Make your own poll' card after answering (?ref=invite); quickvote test extended; local 10/10.
 - 12-11 22:55 UTC product: 'Your polls on this device' list on /meet/ (localStorage only) + mypolls.playwright.js; privacy bullet.
+- 12-12 00:25 UTC product: PWA (manifest, icons, pass-through-online offline SW) + pwa.playwright.js; LIVE qa-all 14/14
