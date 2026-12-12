@@ -37,3 +37,8 @@
 - Result: our search tool cannot reach reddit.com or superuser.com (crawler-blocked); 2 open-web searches returned only vendor listicles (Doodle, ClickUp, OnceHub, Koalendar, timeanddate, worldtimeserver, phoca, Every Time Zone). No question threads found.
 - Takeaways: (1) reply-draft distribution requires the founder to browse Reddit themselves → keep START-HERE ④ generic answers, don't promise thread links; (2) top "time zone meeting tool" results are overlap *planners* (no voting) → Overlap's wedge = per-guest local-time poll; added timeanddate/Every Time Zone to AlternativeTo "alternative to" list.
 - Don't repeat this scan before 12-19 (same tool limits).
+
+## 2026-12-12 07:25 UTC (PLANNER) — E2 + name check
+- 'kyj5482.github.io helpful-studio Overlap meeting poll' → 0 own results; BUT peerlist.io/jacklky/project/overlap = another "Overlap" (shared availability grid, no account) → bare name "Overlap" is ambiguous for branded search/AI answers. Listing name changed to "Overlap: Time Zone Meeting Poll" in START-HERE ①.
+- 'free meeting poll guests vote in their own time zone no signup' → Calendly, Koalendar, Zoom, meetergo, Jotform, zap-hosting terminfinder, SavvyCal, Kukkee (GitHub), **SyncWhen via its AlternativeTo page** → a no-signup poll gets surfaced by AI search through its AlternativeTo listing. Our exact wedge query; we are absent.
+- Views: kpi.yml manual dispatch 07:26 UTC appended 0 rows for 12-11 (counter live since ~02:00 UTC 12-11) → 0 human visits on any page. Counter verified working: real-UA GET /api/v?p=time → 200 image/gif (D1 insert path ok; NOTE 12-12 page=time count includes 1 agent verification hit).
