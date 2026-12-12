@@ -156,3 +156,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-12 10:25 UTC (2:25 AM PT 12-12) product: home page (domain root) cards — only the blue title was tappable; a visitor tapping the description did nothing → whole card is the link now, primary card gets an accent border + 'Make a free poll →' button.
   Read 390 light + 1000 dark screenshots: CTA is the first thing below the intro, cards tighter (no empty band above titles), dark mode added (home was white at night).
   Live walk of /meet/ at 390/1000: no console errors, no horizontal scroll; step 1 still above the fold.
+2026-12-12 11:25 UTC (3:25 AM PT 12-12) QA: no visible change; read quick-done-390 (LIVE one-tap answer): 'Saved, Mina' card, 2 chosen times green-checked, sticky 'Save 2 times' bar — fine.
+  Page weight now guarded: /meet/ first visit = 52 KB gzipped total (half is the band-map data geo.js) — a future heavy lib/font would fail qa-all.
+  Candidate later (not now, freeze): lazy-load geo.js only when the map opens would halve /meet/ first load.
