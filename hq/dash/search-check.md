@@ -31,3 +31,9 @@
 - `doodle poll different time zones free no signup` → 0건 (Doodle 자체 글, Koalendar meeting-poll, zap-hosting 무료 폴, Morgen)
 - `convert specific date and time to multiple time zones world clock` → 0건 (timeanddate, omnicalculator, cal.com, dqydj, koalendar, masswerk) → 시계 페이지 제목/설명을 'World Clock & Time Zone Converter'로 바꿈(변환기 기능 이미 있음)
 - 결론: 여전히 미색인. 외부 링크가 레버.
+
+## 2026-12-12 06:55 UTC (distribution fire) — community-question scan
+- Goal: find live public questions (Reddit/Q&A) where a founder reply with Overlap would genuinely help.
+- Result: our search tool cannot reach reddit.com or superuser.com (crawler-blocked); 2 open-web searches returned only vendor listicles (Doodle, ClickUp, OnceHub, Koalendar, timeanddate, worldtimeserver, phoca, Every Time Zone). No question threads found.
+- Takeaways: (1) reply-draft distribution requires the founder to browse Reddit themselves → keep START-HERE ④ generic answers, don't promise thread links; (2) top "time zone meeting tool" results are overlap *planners* (no voting) → Overlap's wedge = per-guest local-time poll; added timeanddate/Every Time Zone to AlternativeTo "alternative to" list.
+- Don't repeat this scan before 12-19 (same tool limits).
