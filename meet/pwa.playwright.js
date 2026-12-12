@@ -22,6 +22,17 @@ const URL0 = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/meet/'
   await ctx.setOffline(true);
   let offlineOk = false; try { await p.reload({ waitUntil: 'load', timeout: 15000 }); offlineOk = await p.locator('#app').evaluate(e => e.innerText.trim().length > 20); } catch (e) { console.log('  offline reload error: ' + e.message.split('\n')[0]); }
   ok(offlineOk, 'offline: /meet/ shell still opens with the app rendered');
+  let clockOff = false; try { await p.goto(URL0 + 'clock/', { waitUntil: 'load', timeout: 15000 }); clockOff = await p.locator('#list .row').count() >= 2; } catch (e) { console.log('  offline clock error: ' + e.message.split('\n')[0]); }
+  ok(clockOff, 'offline: /meet/clock/ still opens with cities rendered');
+  await ctx.setOffline(false);
+  await p.goto('about:blank'); await p.goto(URL0 + 'clock/#c=Asia/Seoul,America/Los_Angeles,Europe/London', { waitUntil: 'load' });
+  const cm = await p.evaluate(async () => { const l = document.querySelector('link[rel=manifest]'); return l ? (await (await fetch(l.href)).json()).short_name : null; });
+  ok(cm === 'World Clock', 'clock has its own manifest (' + cm + ')');
+  const href = await p.locator('#mkpoll').getAttribute('href');
+  ok(/\?ref=clock#\/\?tz=Asia%2FSeoul&g=America%2FLos_Angeles&g=Europe%2FLondon$/.test(href), 'clock "Make a poll" deep link carries cities: ' + href);
+  await p.click('#mkpoll'); await p.waitForTimeout(1500);
+  const guests = await p.evaluate(() => document.body.innerText);
+  ok(/Los Angeles/.test(guests) && /London/.test(guests), 'deep link opens /meet/ with the clock cities as guests');
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs[0] : ''));
   await b.close(); console.log(fails ? `PWA: ${fails} FAIL` : 'PWA: all PASS'); process.exit(fails ? 1 : 0);
 })();
