@@ -5,3 +5,4 @@
 - 12-12 01:25 UTC QA: strict meta CSP on 23 meeting guides (GoatCounter-only allowance); csp test 8 pages; LIVE PASS
 - 12-12 03:25 UTC growth: hub 'Time now in <city>' + clock #add merge; E2 index check still 0
 - 12-12 04:25 UTC distribution: kpi.yml views window 7 days + (day,page,ref) dedup (survives delayed cron); hq/dash/report.py KPI summary
+- 12-12 05:55 UTC growth: OG on home/blog/feedback (build.py og()), clock page retitled 'World Clock & Time Zone Converter', llms clock entry; E2 still 0

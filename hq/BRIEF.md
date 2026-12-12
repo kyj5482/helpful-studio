@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-12 05:40 UTC (product: clock converter custom date/time steppers; converter.playwright.js in qa-all)
-Prev: 2026-12-12 05:05 UTC (PLANNER: PLAN §6 — no prune, NEW CONTENT PAGES FROZEN until views exist, repo-About permission ask).
+Updated: 2026-12-12 06:10 UTC (growth: OG on home/blog/feedback via build.py og(); clock retitled 'World Clock & Time Zone Converter'; llms clock entry; E2 still 0)
+Prev: 2026-12-12 05:40 UTC (product: clock converter custom date/time steppers; converter.playwright.js in qa-all).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -29,7 +29,7 @@ Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
-- 12-12 04:25 distribution: kpi.yml views 7-day window + dedup (cron ran 17 h late on 12-12); report.py added; KPI still real 0/6/0.
 - 12-12 04:55 PLANNER: no prune; content freeze; E2 still 0 (young pages.dev rivals rank via directories → links are the lever); DAU ~0, gap 10,000.
 - 12-12 05:25 product: clock converter custom steppers (no native date/time inputs); converter test added.
-Next: SEO/GEO 05:55 UTC (content freeze → links/llms/OG quality only, E2 search check); next product: 'Copy all personal emails' in done card; next PLANNER 12-12 07:25 UTC — review meet-views.csv; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
+- 12-12 05:55 growth: OG cards on home//blog//feedback (all generated pages now use build.py og()); clock title/desc/OG 'World Clock & Time Zone Converter' (target SERP: timeanddate/cal.com converters); E2 3 searches still 0. LIVE verified (deploy 1st try): OG on 3 pages, new clock title, llms; CSP 11 + converter + two-minute PASS.
+Next: QA 06:25 UTC (live regression incl. OG crawl → noog should be 1 = llms.txt only); next product: 'Copy all personal emails' in done card; next PLANNER 12-12 07:25 UTC — review meet-views.csv; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.

@@ -25,3 +25,9 @@
 - `group availability poll across time zones free` → 0건 (Calendly·Zoom·Morgen·Doodle·Koalendar·Timespree·SurveyMonkey)
 - `world clock compare multiple cities time now free no app` → 0건 (앱/확장 + AlternativeTo 목록 + hivly-time.pages.dev — 무료 서브도메인 신생 도구도 디렉터리 등록 후 노출됨)
 - 결론: 여전히 미색인. 무료 서브도메인 자체는 문제 아님 → 외부 링크(AlternativeTo)가 핵심.
+
+## E2 색인 점검 2026-12-12 06:00 UTC (10:00 PM PT 12-11, growth) — 웹 검색 3회
+- `kyj5482.github.io helpful-studio meet` → 0건 (Google Meet 문서뿐)
+- `doodle poll different time zones free no signup` → 0건 (Doodle 자체 글, Koalendar meeting-poll, zap-hosting 무료 폴, Morgen)
+- `convert specific date and time to multiple time zones world clock` → 0건 (timeanddate, omnicalculator, cal.com, dqydj, koalendar, masswerk) → 시계 페이지 제목/설명을 'World Clock & Time Zone Converter'로 바꿈(변환기 기능 이미 있음)
+- 결론: 여전히 미색인. 외부 링크가 레버.
