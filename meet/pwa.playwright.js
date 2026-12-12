@@ -33,6 +33,10 @@ const URL0 = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/meet/'
   await p.click('#mkpoll'); await p.waitForTimeout(1500);
   const guests = await p.evaluate(() => document.body.innerText);
   ok(/Los Angeles/.test(guests) && /London/.test(guests), 'deep link opens /meet/ with the clock cities as guests');
+  // Hub pages link clock/#add=<zone>: merges into the saved clock (set above) instead of replacing it.
+  await p.goto('about:blank'); await p.goto(URL0 + 'clock/#add=Asia/Tokyo', { waitUntil: 'load' }); await p.waitForTimeout(500);
+  const merged = await p.evaluate(() => decodeURIComponent(location.hash));
+  ok(/Asia\/Tokyo/.test(merged) && /Asia\/Seoul/.test(merged) && /Europe\/London/.test(merged), 'clock #add merges a city into saved cities: ' + merged);
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs[0] : ''));
   await b.close(); console.log(fails ? `PWA: ${fails} FAIL` : 'PWA: all PASS'); process.exit(fails ? 1 : 0);
 })();

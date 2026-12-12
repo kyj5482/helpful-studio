@@ -250,6 +250,10 @@ def hub(c):
     if none: short+=f" No shared comfortable hour in either season with: {', '.join(none)}."
     title=f"Best Time to Meet With {n}: Time Difference to {len(partners)} Cities"
     desc=f"Time difference and shared working hours between {n} and {len(partners)} other cities, in {SEASONS[0][0]} and {SEASONS[1][0]} {YEAR}, DST-aware."
+    def utc(h):
+        m=int(round(h*60)); return "UTC"+("+" if m>=0 else "−")+f"{abs(m)//60}"+(f":{abs(m)%60:02d}" if m%60 else "")
+    oj=off(z,SEASONS[0][1]).total_seconds()/3600; oy=off(z,SEASONS[1][1]).total_seconds()/3600
+    utc_txt=f"{utc(oj)} all year (no daylight saving)" if oj==oy else f"{utc(oj)} in {SEASONS[0][0]} and {utc(oy)} in {SEASONS[1][0]} (daylight saving)"
     esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
     ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Which cities overlap best with {n} working hours?","acceptedAnswer":{"@type":"Answer","text":short}}]}
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
@@ -260,6 +264,8 @@ def hub(c):
 <h1>Best Time to Meet With {n}</h1>
 <p><strong>Short answer:</strong> {esc(short)}</p>
 <p><a class="cta" href="../../../#/?tz={z}">Poll your {n} group in 2 minutes →</a></p>
+<h2>Time now in {n}</h2>
+<p>{n} is on {utc_txt}. <a href="../../../clock/#add={z}">See the current time in {n} next to your own clock →</a> (free world clock, works offline, no sign-up)</p>
 <h2>{n} vs {len(partners)} cities</h2>
 <p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Sorted by smallest gap.</p>
 <div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[1] for x in rows)}</tbody></table></div>

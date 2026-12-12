@@ -5,6 +5,8 @@ let zones=[],shift=0,conv=null,cvz=null;
 try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h)zones=h.split(',').filter(z=>{try{Intl.DateTimeFormat('en',{timeZone:z});return true}catch{return false}}).slice(0,12)}catch{}
 if(!zones.length)try{zones=JSON.parse(localStorage.getItem('clockZones')||'[]')}catch{}
 if(!zones.length){zones=[...new Set(['Asia/Seoul',MY,'America/Los_Angeles','America/New_York','Europe/London'])]}
+// #add=<zone> (from city hub pages): merge one city into the visitor's saved clock instead of replacing it; keep their own zone first.
+let added=null;try{const a=new URLSearchParams(location.hash.slice(1)).get('add');if(a){Intl.DateTimeFormat('en',{timeZone:a});added=a;zones=[...new Set([MY,...zones.filter(z=>z!==a),a])].slice(0,12)}}catch{}
 const save=()=>{try{localStorage.setItem('clockZones',JSON.stringify(zones))}catch{}history.replaceState(null,'','#c='+zones.join(','))};
 const fmt=(ms,tz,o)=>new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},o)).format(new Date(ms));
 function parts(ms,tz){const o={};for(const p of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)))o[p.type]=+p.value;return o}
