@@ -1,6 +1,6 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **시간이 5분뿐이면 딱 하나: ① AlternativeTo 등록.** 사이트는 아직 검색 노출 0건이고, 외부 링크 1개가 색인을 가장 빨리 앞당겨요. 나머지는 전부 선택이에요.
-업데이트: 2026-12-12 1:30 AM PT (주최자 직접 삭제 기능 반영 — ①·②·④·GN 문구에 "언제든 직접 삭제") · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
+업데이트: 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 현지 업무시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-12 라이브): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(매일 삭제 작업) · 주최자가 공유 카드 맨 아래 "Delete this poll"로 폴과 답변을 언제든 즉시 삭제 · 이메일/IP 저장 안 함.
 
@@ -13,18 +13,18 @@
 
 ## ⓪½ 30초: GitHub 저장소 "About" 채우기 (로그인만, 게시 아님)
 README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오른쪽 위 About 톱니(⚙)에서 아래 3개만 붙여넣기 → GitHub 검색·AI 크롤러가 저장소를 Overlap으로 인식해요 (현재 설명·웹사이트·토픽 모두 비어 있음).
-- Description: `Overlap – free meeting poll across time zones. Guests see their local time; no signup, no ads.`
+- Description: `Overlap – free meeting poll across time zones. Pick hours on a grid shaded by each guest's local working hours; no signup, no ads.`
 - Website: `https://kyj5482.github.io/helpful-studio/meet/`
 - Topics: `time-zones meeting-scheduler scheduling-poll world-clock privacy-first cloudflare-workers`
 
 ## ① AlternativeTo 등록 (5분, 로그인 필요, 검색 유입이 오래 남음)
 왜 1순위: 12-11 검색 점검(hq/dash/search-check.md) 결과 우리 페이지는 아직 구글/빙에 0건 노출. 외부 링크 1개가 색인을 가장 빨리 앞당겨요.
-1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle, Rallly, World Time Buddy 선택 (12-11 검색 점검: 같은 범주 도구들이 이 목록으로 노출됨). 목록에 있으면 timeanddate Meeting Planner, Every Time Zone도 추가 (12-12 검색: "시간대 회의 도구" 결과 상위가 이 계획표형 도구들 — 단, 이들은 투표가 아니라 시차표라서 Overlap의 차별점은 "게스트가 각자 현지 시간으로 투표")
+1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle, Rallly, World Time Buddy + (12-12 경쟁 점검으로 추가) Vote & Meet, SavvyCal, Zoom Scheduler, Morgen 선택. 목록에 있으면 timeanddate Meeting Planner, Every Time Zone도 추가. 주의: "게스트가 각자 시간대로 투표 + 가입 없음"은 Vote & Meet·SavvyCal·Morgen도 해요 → 차별점은 "주최자가 보내기 전에, 게스트별 현지 업무시간으로 이미 칠해진 그리드에서 시간을 고름(누가 새벽 3시인지 먼저 보임) + 게스트별 원탭 답장 이메일 링크 + 광고·쿠키 없음". "유일/최초" 표현은 쓰지 않아요.
 2. 아래 그대로 붙여넣기:
 - Name: Overlap: Time Zone Meeting Poll  (이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
-- Short description: Find a meeting time across time zones. No signup.
-- Description: Free, privacy-first meeting poll. Add your guests' cities, pick your free hours, share one link. Each guest votes in their own time zone, and the best-time view shows who can't make each slot. Optional personal email links let a guest answer with one tap. The final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity.
+- Short description: Meeting poll that shades your grid by each guest's local hours. No signup.
+- Description: Free, privacy-first meeting poll for people in different time zones. Add your guests' cities and pick your hours on a grid that is already shaded by each guest's local working hours (comfortable, early/late, asleep), so you see who would be up at 3 AM before you send anything. Share one link: each guest answers in their own time zone, and optional personal email links let a guest answer with one tap. The best-time view shows who can't make each slot; the final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads, no tracking cookies; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity.
 - Tags: scheduling, time-zones, meeting-planner, remote-work, privacy
 - (댓글/설명에서 "왜 When2meet 대신?"이 나오면 근거 글: https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/?ref=alt — 12-11 각 회사 도움말로 확인한 사실만 담음)
 - License: Free · Platform: Web
@@ -34,7 +34,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 제목: I built a free meeting poll where every guest sees times in their own time zone (no signup)
 본문:
 > Every "does 9am work for everyone?" thread across time zones turned into mental time zone math.
-> So I made Overlap: you add the cities your guests are in, pick your free hours, and share one link. Each guest sees the options in their own local time (DST handled), taps what works, and you get a best-time view that shows who can't make each slot.
+> So I made Overlap: you add the cities your guests are in, then pick your free hours on a grid that's already shaded by each guest's local working hours — you see who'd be up at 3 AM before you send anything. Share one link. Each guest sees the options in their own local time (DST handled), taps what works, and you get a best-time view that shows who can't make each slot.
 > No accounts, no ads, nothing to install. You can delete your poll anytime, polls auto-delete 30 days after the last activity, and it stores no emails or IPs.
 > https://kyj5482.github.io/helpful-studio/meet/?ref=reddit
 > I'd love blunt feedback, especially on mobile. What's the most annoying part of scheduling across time zones for you?
