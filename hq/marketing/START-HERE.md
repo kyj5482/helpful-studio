@@ -13,7 +13,7 @@
 
 ## ⓪½ 30초: GitHub 저장소 "About" 채우기 (로그인만, 게시 아님)
 README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오른쪽 위 About 톱니(⚙)에서 아래 3개만 붙여넣기 → GitHub 검색·AI 크롤러가 저장소를 Overlap으로 인식해요 (현재 설명·웹사이트·토픽 모두 비어 있음).
-- Description: `Overlap – free meeting poll across time zones. Pick hours on a grid shaded by each guest's local working hours; no signup, no ads.`
+- Description: `Overlap – free meeting poll across time zones. Pick hours on a grid shaded by each guest's comfortable local hours; no signup, no ads.`
 - Website: `https://kyj5482.github.io/helpful-studio/meet/`
 - Topics: `time-zones meeting-scheduler scheduling-poll world-clock privacy-first cloudflare-workers`
 
@@ -24,7 +24,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - Name: Overlap: Time Zone Meeting Poll  (이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
 - Short description: Meeting poll that shades your grid by each guest's local hours. No signup.
-- Description: Free, privacy-first meeting poll for people in different time zones. Add your guests' cities and pick your hours on a grid that is already shaded by each guest's local working hours (comfortable, early/late, asleep), so you see who would be up at 3 AM before you send anything. Share one link: each guest answers in their own time zone, and optional personal email links let a guest answer with one tap. The best-time view shows who can't make each slot; the final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads, no tracking cookies; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity.
+- Description: Free, privacy-first meeting poll for people in different time zones. Add your guests' cities and pick your hours on a grid that is already shaded by each guest's local day (comfortable 8 AM–9 PM, early/late, asleep), so you see who would be up at 3 AM before you send anything. Share one link: each guest answers in their own time zone, and optional personal email links let a guest answer with one tap. The best-time view shows who can't make each slot; the final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads, no tracking cookies; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity.
 - Tags: scheduling, time-zones, meeting-planner, remote-work, privacy
 - (댓글/설명에서 "왜 When2meet 대신?"이 나오면 근거 글: https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/?ref=alt — 12-11 각 회사 도움말로 확인한 사실만 담음)
 - License: Free · Platform: Web
@@ -34,7 +34,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 제목: I built a free meeting poll where every guest sees times in their own time zone (no signup)
 본문:
 > Every "does 9am work for everyone?" thread across time zones turned into mental time zone math.
-> So I made Overlap: you add the cities your guests are in, then pick your free hours on a grid that's already shaded by each guest's local working hours — you see who'd be up at 3 AM before you send anything. Share one link. Each guest sees the options in their own local time (DST handled), taps what works, and you get a best-time view that shows who can't make each slot.
+> So I made Overlap: you add the cities your guests are in, then pick your free hours on a grid that's already shaded by each guest's comfortable local hours — you see who'd be up at 3 AM before you send anything. Share one link. Each guest sees the options in their own local time (DST handled), taps what works, and you get a best-time view that shows who can't make each slot.
 > No accounts, no ads, nothing to install. You can delete your poll anytime, polls auto-delete 30 days after the last activity, and it stores no emails or IPs.
 > https://kyj5482.github.io/helpful-studio/meet/?ref=reddit
 > I'd love blunt feedback, especially on mobile. What's the most annoying part of scheduling across time zones for you?
@@ -44,8 +44,9 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 파일: hq/marketing/shorts/S16-seoul-la-overlap.md. 화면: https://kyj5482.github.io/helpful-studio/meet/time/los-angeles-and-seoul/ 페이지 → 겹침 표 15초 녹화 + 대본 읽기. 설명란 링크: https://kyj5482.github.io/helpful-studio/meet/?ref=shorts
 반응이 있으면 다음은 S34(시드니 금요일 함정), S17(3개 시간대) 순서.
 
-## ④ 댓글 답변 초안 (복붙용, 모두 사실 확인됨 12-10)
-- "When2meet/Doodle이랑 뭐가 달라요?" → Similar idea, but built around time zones: you start from your guests' cities, every guest sees the slots in their own local time (DST handled), and the results show who can't make each slot. No account for anyone.
+## ④ 댓글 답변 초안 (복붙용, 모두 사실 확인됨 12-10 · 차별점 문구 12-12 갱신)
+- "When2meet/Doodle이랑 뭐가 달라요?" → Similar idea, but built around time zones: you start from your guests' cities, and the grid where you pick your hours is already shaded by how each hour feels for your guests (comfortable / early-late / asleep), so you can see who'd be asleep before you send anything. Every guest sees the slots in their own local time (DST handled), and the results show who can't make each slot. No account for anyone, no ads or cookies.
+- "다른 무료 도구도 자기 시간대로 보여주잖아요?" → True, several do (Rallly, Vote & Meet and others are good). The difference here is on the organizer side: the shaded grid before you send, plus a personal email per guest whose links open a one-tap answer. Use whichever fits your group.
 - "돈은 어떻게 벌어요? / 데이터 파는 거 아냐?" → It's free, with no ads and no tracking cookies. It stores only what the poll needs (title, offered times, the names guests type, their picks and time zone), no emails, IPs or device IDs. The organizer can delete the poll and all answers in one step, and polls auto-delete 30 days after the last activity. Privacy page: https://kyj5482.github.io/helpful-studio/meet/privacy/
 - "캘린더 연동돼요?" → No calendar login on purpose. Once you pick the final time you can add it to Google Calendar or download an .ics file; the invite lists the time in each attendee's zone plus a link back to the poll.
 - "게스트가 이메일로 바로 답할 수 있어요?" → Yes, sort of: the organizer can copy a personal email per guest. Each "Works for me" link opens a one-tap confirm, so mail scanners can't fake votes.
@@ -56,7 +57,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - Show HN: hq/marketing/launch/L01 (①② 반응 확인 후, 한 번에 한 곳만)
 - 한국 커뮤니티 (선택, 한국어): GeekNews "Show GN" — 직접 만든 서비스 소개 허용. 제목: `Show GN: Overlap – 시간대가 다른 사람들과 미팅 시간 잡는 무료 투표 (가입 없음)` / 본문:
   > 해외 동료·가족과 "몇 시가 괜찮아요?"를 주고받을 때마다 시차 계산이 번거로워서 만들었습니다.
-  > 게스트가 있는 도시를 넣고 내 가능 시간을 고른 뒤 링크 하나를 보내면, 각 게스트는 자기 현지 시간으로 보고(서머타임 반영) 되는 시간만 누릅니다. 결과 화면에서 시간대별로 누가 안 되는지 보입니다.
+  > 게스트가 있는 도시를 먼저 넣으면, 내 가능 시간을 고르는 표에 게스트 기준 편한 시간(8시–21시)·이른/늦은 시간·자는 시간이 미리 색으로 칠해져 있어서 보내기 전에 "이 시간이면 누가 자고 있는지" 바로 보입니다. 링크를 보내면 각 게스트는 자기 현지 시간으로 보고(서머타임 반영) 되는 시간만 누르고, 결과 화면에서 시간대별로 누가 안 되는지 보입니다. 게스트별 개인 이메일 문구도 복사할 수 있는데, 그 안의 링크는 한 번 탭으로 답이 저장돼요.
   > 가입·광고·설치 없음, 이메일/IP 저장 안 함, 주최자가 언제든 직접 삭제할 수 있고 마지막 활동 후 30일 지나면 자동 삭제됩니다. 확정 시간은 구글 캘린더/.ics로 추가할 수 있어요.
   > https://kyj5482.github.io/helpful-studio/meet/?ref=gn
   > 모바일에서 불편한 점이나 솔직한 피드백 부탁드립니다.
