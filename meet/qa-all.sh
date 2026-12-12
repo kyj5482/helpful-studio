@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.." || exit 2
 T=("node meet/tz.test.js" "node meet-api/worker.test.mjs" "node meet/two-minute.playwright.js $M" "node meet/quickvote.playwright.js $M $S"
    "node meet/duration.playwright.js $M $S" "node meet/ref.playwright.js $M" "node meet/touch.playwright.js $M $S" "node meet/guests.playwright.js $M $S" "node meet/mypolls.playwright.js $M $S" "node meet/pwa.playwright.js $M" "node meet/converter.playwright.js ${M}clock/ $S"
    "node meet/csp.playwright.js $B" "node meet/a11y.playwright.js $B")
-case $B in https://kyj5482*) T+=("node meet/notfound.playwright.js $B" "python3 meet/site-crawl.py");; esac
+case $B in https://kyj5482*) T+=("node meet/notfound.playwright.js $B" "python3 meet/site-crawl.py" "python3 meet/perf-budget.py $B");; esac
 fails=0
 for t in "${T[@]}"; do
   out=$(timeout 300 $t 2>&1); rc=$?
