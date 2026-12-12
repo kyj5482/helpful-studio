@@ -196,12 +196,14 @@ def page(a,b):
      (f"Does daylight saving time change the {na}–{nb} gap?", dst_note(a,b)),
     ]
     rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
-    relhtml="".join(f'<li><a href="../{x}-and-{y}/">{C[x][0]} and {C[y][0]}</a></li>' for x,y in rel)
+    relhtml=f'<li><a href="../city/{a}/">{na}: meeting times with every city</a></li><li><a href="../city/{b}/">{nb}: meeting times with every city</a></li>'
+    relhtml+="".join(f'<li><a href="../{x}-and-{y}/">{C[x][0]} and {C[y][0]}</a></li>' for x,y in rel)
     link=f"../../#/?tz={za}&g={zb}"
     guide=guide_for(za,zb)
     relhtml+=f'<li><a href="{BASE}/blog/{guide[0]}/">{guide[1]}</a></li>' if guide else ""
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
-        {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":PAIR_DATE}]
+        {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":PAIR_DATE},
+        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate([("City pairs",f"{BASE}/meet/time/"),(na,f"{BASE}/meet/time/city/{a}/"),(f"{na} and {nb}",url)])]}]
     esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
     desc=f"{na} and {nb}: time difference, hours that work for both cities in winter and summer, 9-to-5 overlap and daylight saving changes."
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
