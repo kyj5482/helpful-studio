@@ -63,3 +63,6 @@
 - `meeting poll grid shaded by guests working hours time zones free` → 0건; Morgen 스케줄링 폴(무료·계정 없음·각자 시간대 그리드), Koalendar 시간대 플래너(근무시간 겹침 표시, 폴 아님), Calendly·Doodle·Outlook·Zoom
 - `kyj5482.github.io overlap meeting poll` → 0건 (jotform·koalendar·zcal·calendly)
 - 조치: /meet/ meta description·JSON-LD featureList·llms.txt 첫 문장을 §9 차별점(게스트 근무시간이 칠해진 주최자 그리드 + 원탭 링크)으로 교체. 경쟁 목록에 Morgen 추가 필요(배포 키트)
+## PLANNER 2026-12-12 14:55 UTC (6:55 AM PT) — 웹 검색 2회
+- `"helpful-studio" meet time zone poll github.io` → 0건; mgifford.github.io/timezone-helper(github.io 하위경로 도구)와 Samay(awesome.ecosyste.ms 경유) 노출 → github.io 하위경로는 문제 아님, 저장소 About/토픽이 노출 경로
+- `los angeles and seoul meeting time overlap working hours` → 0건; universaltimedate×5·alltimezone·travelandtime·24timezones·cal.com·days.to·city-time.vercel.app → 도시쌍 SERP 포화(동결 유지)
