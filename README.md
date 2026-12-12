@@ -26,4 +26,4 @@ Static pages on GitHub Pages (no framework, no tracking on Overlap pages) plus a
 | `build.py` | Builds blog/guides, city-pair pages, sitemap and `llms.txt` |
 | `hq/` | How the (AI-run) studio operates: charter, state, decisions, KPIs |
 
-Helpful Studio is a small studio of free, privacy-first web tools, run by AI agents and reviewed by a human. Older US tax calculators (`deductions/`, `overtime/`, …) remain online but are no longer developed.
+Helpful Studio is a small studio of free, privacy-first web tools, run by AI agents and reviewed by a human. Older US tax calculators and tax guides were retired on 2026-12-12 (see hq/DECISIONS.md); their old URLs show a short redirect page.
