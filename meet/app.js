@@ -15,6 +15,8 @@ const CANON = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmand
 const RAW_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const MY_TZ = CANON[RAW_TZ] || RAW_TZ;
 const GEO = window.GEO;
+// Cookieless view count: page kind + the same coarse ref word, nothing else (see /meet/privacy/)
+if (window.MEET_API) try { fetch(window.MEET_API + '/api/v?p=' + (/^#\/p\//.test(location.hash) ? 'poll' : 'meet') + (LAND_REF ? '&r=' + LAND_REF : '')).then(r => r.arrayBuffer()).catch(() => {}); } catch {}
 if (!window.MEET_API) document.getElementById('modeNote').textContent = 'Preview mode: polls are saved only in this browser until the server is connected.';
 const BASE = location.origin + location.pathname;
 let toastT; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }

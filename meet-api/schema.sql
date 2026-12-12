@@ -6,3 +6,7 @@ CREATE TABLE IF NOT EXISTS votes (
   poll_id TEXT NOT NULL, name TEXT NOT NULL, slots TEXT NOT NULL, updated INTEGER NOT NULL, tz TEXT,
   PRIMARY KEY (poll_id, name)
 );
+CREATE TABLE IF NOT EXISTS views (
+  day TEXT NOT NULL, page TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, page, ref)
+);

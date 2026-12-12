@@ -1,9 +1,10 @@
 // Offline checks for the Overlap API worker (no Cloudflare needed): node meet-api/worker.test.mjs
 import worker from './worker.js';
 const rows = new Map();
-const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async () => [] };
+const VIEWS = [];
+const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async () => [] };
 const env = { DB };
-const call = (method, path, body, ip = '1.1.1.1') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip } }), env);
+const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 const slot = '2027-01-04T17:00:00.000Z';
 let r = await call('GET', '/api/health'); ok(r.status === 200 && r.headers.get('X-Content-Type-Options') === 'nosniff' && r.headers.get('Cache-Control') === 'no-store', 'health 200 + nosniff + no-store');
@@ -19,4 +20,10 @@ for (const d of [0, 10, 50, 255, 60.5]) { r = await call('POST', '/api/polls', J
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60, ref: 'reddit' }), '6.6.6.1'); ok(r.status === 200 && rows.get((await r.json()).id).ref === 'reddit', 'known ref stored');
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60, ref: 'https://evil.example/?email=a@b' }), '6.6.6.2'); ok(r.status === 200 && rows.get((await r.json()).id).ref === null, 'unknown/free-text ref dropped (null)');
 let last; for (let i = 0; i < 31; i++) last = await call('POST', '/api/polls', '{}', '9.9.9.9'); ok(last.status === 429, '31st write/min from one IP -> 429');
+r = await call('GET', '/api/v?p=pair', null, '7.7.7.1'); ok(r.status === 200 && r.headers.get('Content-Type') === 'image/gif' && VIEWS.length === 1 && VIEWS[0][1] === 'pair' && VIEWS[0][2] === '' && /^\d{4}-\d{2}-\d{2}$/.test(VIEWS[0][0]), 'view beacon: gif + counts (day,page,"")');
+r = await call('GET', '/api/v?p=meet&r=reddit', null, '7.7.7.2'); ok(VIEWS.length === 2 && VIEWS[1][2] === 'reddit', 'view beacon stores ref enum');
+for (const q of ['p=evil', 'p=meet&r=https://x.example/?e=a@b']) { r = await call('GET', '/api/v?' + q, null, '7.7.7.3'); ok(r.status === 200 && VIEWS.length === 2, 'view beacon ignores unknown ' + q.split('&').pop().slice(0, 12)); }
+r = await call('GET', '/api/v?p=meet', null, '7.7.7.4', 'Mozilla/5.0 HeadlessChrome/120'); ok(VIEWS.length === 2, 'headless/bot UA not counted');
+for (let i = 0; i < 31; i++) await call('GET', '/api/v?p=hub', null, '7.7.7.5'); ok(VIEWS.length === 32, 'view limiter: 30/min/IP counted, rest dropped');
+r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60 }), '7.7.7.5'); ok(r.status === 200, 'views do not eat the write limit');
 console.log(fail ? `WORKER TEST FAIL (${fail})` : 'WORKER TEST PASS'); process.exit(fail ? 1 : 0);
