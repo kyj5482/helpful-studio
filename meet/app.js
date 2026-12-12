@@ -372,3 +372,8 @@ async function render() {
 }
 window.addEventListener('hashchange', render);
 render();
+
+// Installable app + offline shell (sw.js passes everything through while online; caches only this page and its scripts).
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => {
+  navigator.serviceWorker.register('sw.js').then(r => { const w = r.active || navigator.serviceWorker.controller; if (w) w.postMessage('refresh'); }).catch(() => {});
+});
