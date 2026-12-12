@@ -1,4 +1,3 @@
-- 12-12 07:55 UTC product: invite email uses poll's own guest cities (zones_<id> local) + city names; two-minute test date bug fixed; LIVE qa-all 15/15
 - 12-12 08:25 UTC growth: entity-consistent JSON-LD (full name, publisher, featureList) on /meet/ + clock, home Organization/WebSite/ItemList, llms names; E2 still 0; LIVE CSP/crawl/two-minute PASS.
 - 12-12 08:55 UTC QA: organizer self-delete (POST /api/polls/<id>/delete + two-tap UI); privacy states 30-day retention, issue route asks poll ID only (no public full links); LIVE verified.
 - 12-12 09:25 UTC distribution: posting kit + L01/D01/O01 facts refreshed (organizer self-delete; removed false 'only counts stored'); KPI 0/6/0; LIVE 200.
@@ -9,3 +8,4 @@
 2026-12-12 18:55 UTC QA: live 16/16; autofill label no mid-range wrap
 2026-12-12 19:25 UTC DISTRIBUTION: Monday weekly review draft (weekly.md); no new KPI data
 2026-12-12 21:25 UTC QA: live 16/16; site-crawl guard dev files 404; 2-line headers verified live
+2026-12-12 21:55 UTC distribution: kpi.yml 2nd cron 00:07 UTC so views row isn't 17 h late
