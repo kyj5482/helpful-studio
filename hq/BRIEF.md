@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-12 17:35 UTC (PLANNER §11: no new data; PLANNER-LIGHT rule + founder-silent contingency for 12-15; no prune)
-Prev: 2026-12-12 17:10 UTC (DIST: wedge in GN/④/S16; 'working hours' → 'comfortable local hours' everywhere).
+Updated: 2026-12-12 18:05 UTC (PRODUCT: dark-mode 'asleep' cells/legend chip dark variant)
+Prev: 2026-12-12 17:35 UTC (PLANNER §11: PLANNER-LIGHT rule + founder-silent contingency for 12-15; no prune).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -30,10 +30,10 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-12 17:55 product: dark .ac.f0/.tag.g0 ('someone is asleep') now #2e2230/#d3b6c8 (8.1:1) instead of pale pink; local a11y/two-minute/tz PASS; LIVE qa-all pre-change.
 - 12-12 17:25 PLANNER: no new KPI/founder msg; WebSearch 2 → 0 own (7th day unindexed). PLAN §11: PLANNER-LIGHT (no new data → ≤2 searches + short entry) + founder-silent contingency at 12-15 (ask shrinks to '해도 돼' only). No prune. DAU 0, gap 10,000.
 - 12-12 16:55 distribution: GN body/④ replies/S16 pinned comment aligned to wedge; copy accuracy fix 'working hours'→'comfortable local hours' (meta, JSON-LD, llms, kit). KPI unchanged 0/6/0; views CSV still empty.
 - 12-12 16:25 QA: LIVE qa-all 16/16; Actions all green; report.py now keeps last row per ref and per day+page+ref (kpi.yml can append 2 rows/day → '(none) 0, (none) 0', would double DAU proxy).
 - 12-12 15:55 growth: links-only (freeze). Poll-intent guides had ~0 inbound guide links → build.py POLL_GUIDES block on every meeting guide. E2: 0 own; Rallly (no sign-up + own tz) added to competitor list.
-- 12-12 15:25 product: LIVE qa-all 16/16; voter-view walk found dark-mode tapped slots unreadable (white on pale green, 1.08) → fixed; a11y.playwright.js voter pass (mocked GET) guards it. Candidate: dark variants for .ac.f0/.tag.g0 chips.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
-Next: product next (16:55 UTC): funnel polish only — dark variants .ac.f0/.tag.g0 chips; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
+Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55) → shorten '✨ Select what suits everyone (9a–5p)' (wraps 2 lines at 390) or verify LIVE dark grid after deploy; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
