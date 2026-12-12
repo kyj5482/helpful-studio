@@ -79,3 +79,4 @@
 - `find a meeting time that works for everyone in 3 time zones poll` → 0건 (Doodle·Calendly·RingCentral·timeanddate·Koalendar·Zoom)
 - `"helpful-studio" Overlap time zone meeting poll` → 0건 (8일째 미색인; phoca.cz·Morgen 노출)
 | 2026-12-12 19:55 UTC | planner | kyj5482.github.io helpful-studio; meeting poll guests' local hours no sign-up | 0 own (Calendly, Koalendar, Morgen, Zap TerminFinder, meetergo, WhenAvailable) |
+| 2026-12-12 20:58 UTC | growth | "kyj5482.github.io"; how to find a time that works for everyone in different time zones poll | 0 own (10th day). Calendly×5, Zoom Scheduler polls, Doodle, Koalendar, SurveyMonkey, Product Hunt 'TimezoneNinja' (new name for competitor list) |
