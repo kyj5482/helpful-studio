@@ -48,3 +48,4 @@
 - `find a time that works for everyone in different time zones free poll` → 0건 (Calendly·Zoom·Doodle·zap-hosting terminfinder·OnceHub·HubSpot)
 - `helpful-studio github.io meet time zone` → 0건; 대신 **awesome.ecosyste.ms**가 GitHub 저장소(bramus/meetingzone 등)를 설명·토픽 기준으로 색인해 노출 → 저장소 About/토픽이 채워지면 0-노력 외부 노출 경로가 하나 더 생김 (asks의 '해도 돼' 근거 보강)
 - 이번 실행 조치: /meet/·시계 JSON-LD 이름을 전체 이름(Overlap: Time Zone Meeting Poll, alternateName Overlap)으로 통일 + publisher/featureList, 홈에 Organization/WebSite/ItemList JSON-LD, llms 링크 이름 통일 (이름 충돌 대응)
+- 2026-12-12 09:55 UTC: 2 queries (repo/name, exact listing name) → 0 own results. New in SERP: tzoverlap-7lc.pages.dev, takeonepiece.pages.dev, phoca.cz/meeting-time (free overlap finders indexed).
