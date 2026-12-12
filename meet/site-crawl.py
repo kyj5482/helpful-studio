@@ -1,4 +1,5 @@
-# QA crawl of the LIVE site: sitemap URLs 200, JSON-LD parses, title/description/canonical/OG presence, internal links. Run: python3 meet/site-crawl.py
+# QA crawl of the LIVE site: sitemap URLs 200, JSON-LD parses, per HTML page title/description/canonical/OG/og:image/viewport/lang/CSP meta, no noindex, unique titles,
+# internal links, removed-tax stubs stay noindex. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
 import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
 import os
@@ -16,11 +17,20 @@ with cf.ThreadPoolExecutor(16) as ex:
     for u,(s,b) in zip(urls,ex.map(get,urls)): pages[u]=(s,b)
 bad=[u for u,(s,b) in pages.items() if s!=200]; print("non200",bad)
 links=set(); ld=0; lderr=[]; notitle=[]; nodesc=[]; nocanon=[]; ogmiss=[]
+def is_html(u): return not re.search(r'\.(txt|xml|json)$',u)
+miss={k:[] for k in ("ogimage","viewport","lang","csp","noindex")}; titles={}
 for u,(s,b) in pages.items():
+    if s==200 and is_html(u):
+        for k,pat in (("ogimage","og:image"),("viewport",'name="viewport"'),("lang","<html lang="),("csp",'http-equiv="Content-Security-Policy"')):
+            if pat not in b: miss[k].append(u)
+        if "noindex" in b: miss["noindex"].append(u)
+        m=re.search(r"<title>([^<]*)</title>",b)
+        if m: titles.setdefault(m.group(1).strip(),[]).append(u)
     for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>',b,re.S):
         ld+=1
         try: json.loads(blk)
         except Exception as e: lderr.append((u,str(e)[:60]))
+    if not is_html(u): continue
     if not re.search(r"<title>[^<]{5,}</title>",b): notitle.append(u)
     if 'name="description"' not in b: nodesc.append(u)
     if 'rel="canonical"' not in b: nocanon.append(u)
@@ -36,3 +46,18 @@ with cf.ThreadPoolExecutor(16) as ex:
 print("internal links",len(links),"extra checked",len(todo),"broken",[r for r in res if r[1]!=200])
 notinsm=[l for l,s in res if s==200 and l.endswith("/") ]
 print("200 but not in sitemap",len(notinsm),notinsm[:10])
+dups=[(t,v) for t,v in titles.items() if len(v)>1]
+for k,v in miss.items(): print(k,len(v),v[:4])
+print("duplicate titles",len(dups),dups[:3])
+STUBS=["overtime/","deductions/","car-loan/","w4-deductions/","tipped-occupations/","blog/2026-tax-brackets-standard-deduction/"]
+stubbad=[]
+for p in STUBS:
+    s_,b_=get(B+p)
+    if s_!=200 or "noindex" not in b_: stubbad.append((p,s_))
+print("tax stubs 200+noindex",len(STUBS)-len(stubbad),"/",len(STUBS),stubbad)
+broken=[r for r in res if r[1]!=200]
+checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,**miss}
+fails=[k for k,v in checks.items() if v]
+print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
+raise SystemExit(len(fails))
