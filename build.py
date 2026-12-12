@@ -26,6 +26,7 @@ def page(title, desc, body, path, extra="", note=None):
 {body}
 <p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. {note}</p>
 </main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+POLL_GUIDES=[("how-to-schedule-a-meeting-across-time-zones","How to schedule a meeting across time zones (without the email chain)"),("find-a-meeting-time-for-three-time-zones","How to find a meeting time that works for everyone in 3+ time zones"),("when2meet-doodle-alternatives","When2meet and Doodle alternatives for different time zones")]
 posts=[]; SRC={}  # url -> source files whose last commit date is the page's lastmod
 for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     raw=open(f).read(); m=re.match(r"---\n(.*?)\n---\n(.*)",raw,re.S)
@@ -39,6 +40,10 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
     path=f"blog/{meta['slug']}/"; os.makedirs(path,exist_ok=True)
     if meta.get("topic")=="meet":
+        # 12-12 growth: poll-intent guides had ~0 inbound links from other guides -> one related block on every meeting guide
+        rel=[(s_,t_) for s_,t_ in POLL_GUIDES if s_!=meta["slug"]]
+        body+='<aside class="related"><h2>Planning a group meeting?</h2><ul>'+"".join(f'<li><a href="../{s_}/">{t_}</a></li>' for s_,t_ in rel)+'</ul></aside>'
+
         # strict CSP for meeting guides; only GoatCounter (shared template) is allowed off-site. Tax pages frozen, untouched.
         e=html.escape; ld+=('<style>a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             +og(meta["title"],meta["description"],path))

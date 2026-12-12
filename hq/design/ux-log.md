@@ -10,3 +10,6 @@
 2026-12-12 15:25 UTC (7:25 AM PT 12-12) product: walked the VOTER side on LIVE (Seoul guest, LA organizer poll, 390/1000, light/dark) — in dark mode a voter's tapped times became pale-green cards with white text (contrast 1.08: '12:00 AM' invisible) → dark .slot.mine now deep green, white text, bright green ring + ✓.
   Light mode voter view fine; heat cells (1 yes blue) vs my picks (green ring + ✓) are distinct; no console errors, no h-scroll.
   a11y.playwright.js now has a VOTER pass (mocked poll GET, taps a slot, audits .slot.mine): FAILs on LIVE-before-fix (1.08), PASSes on fix. Light '.ac.f0/.tag.g0' chips have no dark variant (contrast OK, looks light-on-dark) — candidate.
+2026-12-12 15:55 UTC (7:55 AM PT 12-12) growth: every meeting guide now ends with 'Planning a group meeting?' (3 links to the poll-intent guides, self skipped) — before, the when2meet/Doodle alternatives guide had no links from other guides.
+  390px render read: block sits after FAQ, before the footer note; plain underlined links, no h-scroll, no console errors.
+  Candidate (after freeze): mention Rallly/FindOurTime in the alternatives guide if not already covered.
