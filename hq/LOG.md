@@ -4,3 +4,4 @@
 - 12-11 22:55 UTC product: 'Your polls on this device' list on /meet/ (localStorage only) + mypolls.playwright.js; privacy bullet.
 - 12-12 00:25 UTC product: PWA (manifest, icons, pass-through-online offline SW) + pwa.playwright.js; LIVE qa-all 14/14
 - 12-12 01:25 UTC QA: strict meta CSP on 23 meeting guides (GoatCounter-only allowance); csp test 8 pages; LIVE PASS
+- 12-12 03:25 UTC growth: hub 'Time now in <city>' + clock #add merge; E2 index check still 0
