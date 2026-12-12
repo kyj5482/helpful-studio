@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-12 10:40 UTC (PRODUCT: home cards fully tappable + 'Make a free poll →' CTA + dark mode; LIVE qa-all 15/15)
-Prev: 2026-12-12 09:55 UTC (PLANNER: PLAN §8 — no prune; ask hygiene; feature freeze until first human view; DAU 0, gap 10,000).
+Updated: 2026-12-12 11:10 UTC (GROWTH: sitemap lastmod/dateModified now git-dated (was build-day on all 227 URLs); pages.yml fetch-depth 0; E2 0/3)
+Prev: 2026-12-12 10:40 UTC (PRODUCT: home cards fully tappable + 'Make a free poll →' CTA + dark mode; LIVE qa-all 15/15).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -29,11 +29,11 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-12 10:55 growth: sitemap lastmod + Article/WebPage dateModified = last git commit of each page's source via gdate() in build_meet_time.py (SRC map in build.py; NEW pages need an SRC entry or get generator date); pages.yml checkout fetch-depth: 0 (DON'T remove: shallow = every page 'today'); llms pair names 'X and Y'; E2 3 searches still 0.
 - 12-12 10:25 product: funnel fix on home (domain root): only card titles were links → whole card tappable, primary Overlap card accent + CTA button, dark mode; pre+post LIVE qa-all/CSP/a11y/crawl/two-minute 8/7 PASS.
 - 12-12 09:55 PLANNER: no new data (12-12 views lands 12-13); 2 searches still 0; ask-hygiene + freeze rules; no prune; DAU 0 gap 10,000.
 - 12-12 09:25 distribution: kit/launch drafts fact refresh (self-delete; L01 false 'only counts stored' fixed); KPI 0/6/0; refs (none); views CSV empty until 12-13 run.
 - 12-12 08:55 QA: pre LIVE qa-all 15/15; trust gap (no retention statement, deletion via public issue with full link) → self-delete API+UI, privacy 'How long we keep it'; LIVE curl 403/200/404 + mypolls/two-minute/CSP/a11y PASS.
 - 12-12 08:25 growth: JSON-LD full-name entity + home Organization JSON-LD + llms names; E2 still 0 (ecosyste.ms indexes GitHub repo topics → repo About ask stronger); LIVE PASS.
-- 12-12 07:55 product: invite email/per-guest emails list poll's own cities (zones_<id>, device-only; privacy bullet) + city names; two-minute slow path fixed for month-end; LIVE qa-all 15/15.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: QA next (11:25 UTC): sw.js/manifest + API abuse of delete route covered; consider Lighthouse-style perf budget on clock; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
