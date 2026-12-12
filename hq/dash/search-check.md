@@ -49,3 +49,9 @@
 - `helpful-studio github.io meet time zone` → 0건; 대신 **awesome.ecosyste.ms**가 GitHub 저장소(bramus/meetingzone 등)를 설명·토픽 기준으로 색인해 노출 → 저장소 About/토픽이 채워지면 0-노력 외부 노출 경로가 하나 더 생김 (asks의 '해도 돼' 근거 보강)
 - 이번 실행 조치: /meet/·시계 JSON-LD 이름을 전체 이름(Overlap: Time Zone Meeting Poll, alternateName Overlap)으로 통일 + publisher/featureList, 홈에 Organization/WebSite/ItemList JSON-LD, llms 링크 이름 통일 (이름 충돌 대응)
 - 2026-12-12 09:55 UTC: 2 queries (repo/name, exact listing name) → 0 own results. New in SERP: tzoverlap-7lc.pages.dev, takeonepiece.pages.dev, phoca.cz/meeting-time (free overlap finders indexed).
+
+## E2 2026-12-12 11:05 UTC (3:05 AM PT, growth) — 웹 검색 3회
+- `time zone meeting poll guests vote in their own time zone` → 0건 (Calendly·meetergo·Zoom·YCBM·Doodle·Loomio·Outlook)
+- `"helpful-studio" overlap meet` → 0건 (peerlist Overlap, producthunt overlap-cc — 이름 충돌 재확인)
+- `los angeles and seoul meeting time overlap working hours` → 0건 (universaltimedate·alltimezone·cal.com·24timezones)
+- 조치: sitemap 227개 URL 전부 lastmod=빌드 당일이었음 → Google은 부정확한 lastmod를 무시 → git 커밋 날짜 기반으로 변경 (가이드 12-06~12-11, 생성기 기반 페이지는 생성기 변경일)
