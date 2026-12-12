@@ -18,6 +18,7 @@ jobs:
       url: ${{ steps.d.outputs.page_url || steps.d2.outputs.page_url || steps.d3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }  # build.py dates sitemap lastmod from git history (shallow clone = every page 'today')
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install markdown && python3 build.py

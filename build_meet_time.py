@@ -1,6 +1,15 @@
 """Programmatic SEO pages: meet/time/<a>-and-<b>/index.html with DST-aware computed overlap tables.
 Run: python3 build_meet_time.py  (also called from build.py). Uses Python zoneinfo (system tzdata)."""
-import json, os, datetime as dt
+import json, os, subprocess, datetime as dt
+def gdate(*paths):
+    """Last git commit date (YYYY-MM-DD) touching any of paths, so sitemap lastmod / dateModified change only when content does.
+    Needs full history (pages.yml checks out with fetch-depth: 0); falls back to today outside git or for uncommitted files."""
+    try:
+        out=subprocess.run(["git","log","-1","--format=%cs","--",*paths],capture_output=True,text=True,timeout=20).stdout.strip()
+        if out: return out
+    except Exception: pass
+    return dt.date.today().isoformat()
+PAIR_DATE=gdate("build_meet_time.py","build_meet_data.py")  # pair/hub content comes only from these generators
 from zoneinfo import ZoneInfo
 BASE = "https://kyj5482.github.io/helpful-studio"
 # BEACON: 1x1 cookieless view counter (page enum only; worker stores day/page/count, never IP/UA/URL)
@@ -192,7 +201,7 @@ def page(a,b):
     guide=guide_for(za,zb)
     relhtml+=f'<li><a href="{BASE}/blog/{guide[0]}/">{guide[1]}</a></li>' if guide else ""
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
-        {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":dt.date.today().isoformat()}]
+        {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":PAIR_DATE}]
     esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
     desc=f"{na} and {nb}: time difference, hours that work for both cities in winter and summer, 9-to-5 overlap and daylight saving changes."
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
