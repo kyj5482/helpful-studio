@@ -13,3 +13,9 @@
 - 결정 제안(성장 부서): 도시쌍 수 늘리기보다 "투표 + 시간대" 의도 검색어에 집중 — 예: "when2meet alternative for time zones", "doodle poll different time zones", "group availability poll across time zones" 가이드 1개씩. AlternativeTo 등록 시 'Alternative to'에 When2meet·Doodle 외 Rallly·World Time Buddy 추가.
 
 ## 다음 점검: 2026-12-18 (같은 3개 검색어 재확인)
+
+## E2 색인 점검 2026-12-12 03:30 UTC (7:30 PM PT 12-11) — 웹 검색 3회
+- `site:kyj5482.github.io helpful-studio meet` → 0건 (전부 Google Meet 문서)
+- `"Overlap" free meeting poll time zones no signup` → 0건 (TimeOverlap·Koalendar·Morgen·Calendly가 선점; TimeOverlap은 AlternativeTo에 등록돼 있음)
+- `los angeles and seoul meeting time overlap` → 0건 (universaltimedate·alltimezone·cal.com·24timezones)
+- 결론: 여전히 미색인. 외부 링크(AlternativeTo) 없이는 진전 없음. E3 기준(조회 0 3일) 확인은 meet-views.csv 첫 행 이후.
