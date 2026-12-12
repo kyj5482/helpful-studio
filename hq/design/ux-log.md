@@ -1,6 +1,3 @@
-2026-12-12 01:25 UTC (5:25 PM PT 12-11) QA: meeting guides were the last Overlap pages without a CSP → added one allowing only GoatCounter; reading LIVE guide: no visual change, tables/links intact, 0 CSP console errors.
-2026-12-12 01:55 UTC (5:55 PM PT 12-11) distribution: the beacon must be invisible — 1×1 img at left:-9px with alt="" (decorative), no layout shift; a11y 28/28 unchanged; /meet/ fetch reads its body so 'loading' never lingers in devtools.
-2026-12-12 02:55 UTC (6:55 PM PT 12-11) product: a clock user who wanted to schedule had to re-enter every city on /meet/ → CTA now carries the clock's cities ('Make a free poll with these 3 cities →'); 390 dark/1000 light LIVE read: one line, no overflow; clock is now installable and opens offline. Spotted: clock converter still uses native date/time inputs (default-looking) → next product item.
 2026-12-12 03:25 UTC (7:25 PM PT 12-11) growth: a hub reader who wanted London's current time had no path but the nav → 'Time now in London' block (UTC+0 Jan / UTC+1 Jul) + link clock/#add=<zone> that MERGES into their saved clock (old #c= would have wiped it); 390 dark read: no overflow (sw 390), link wraps cleanly under the CTA.
 2026-12-12 03:55 UTC (7:55 PM PT 12-11) QA: home/guide index/feedback were the last pages without a CSP → same GoatCounter-only meta; no visual change, 0 console CSP errors on 11 pages; an injected inline script is now blocked site-wide.
 2026-12-12 04:25 UTC (8:25 PM PT 12-11) distribution: no UI change; the founder-facing number should be one line — report.py prints 'DAU proxy N → gap to 10,000' so Slack/weekly can quote it directly instead of raw CSV rows.
@@ -10,3 +7,4 @@
 2026-12-12 05:55 UTC (9:55 PM PT 12-11) growth: sharing the home page, guide index or feedback link in chat showed a bare URL → same 1200×630 Overlap card as guides; no visual change on page.
   Clock page said 'Quick Time Zone Check' though it now converts any date/time → title/OG 'World Clock & Time Zone Converter' so the search snippet matches what the page does.
   Checked: CSP 11 pages still PASS, converter 18/18, PWA 12/12 locally.
+2026-12-12 06:25 UTC (10:25 PM PT 12-11) QA: no UI change; crawl now guards what every shared/search snippet shows — all 226 pages have a unique title, description, OG image and CSP; a future page missing one now turns qa-all red instead of silently passing.

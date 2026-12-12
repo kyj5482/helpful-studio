@@ -1,8 +1,7 @@
-- 2026-12-11 21:05 UTC (1:05 PM PT 12-11) growth: Middle East scheduling guide (time zones + Sun–Thu workweeks); Dubai/Cairo/Istanbul pairs link it.
-- 2026-12-11 21:55 UTC distribution: voter→organizer 'Make your own poll' card after answering (?ref=invite); quickvote test extended; local 10/10.
 - 12-11 22:55 UTC product: 'Your polls on this device' list on /meet/ (localStorage only) + mypolls.playwright.js; privacy bullet.
 - 12-12 00:25 UTC product: PWA (manifest, icons, pass-through-online offline SW) + pwa.playwright.js; LIVE qa-all 14/14
 - 12-12 01:25 UTC QA: strict meta CSP on 23 meeting guides (GoatCounter-only allowance); csp test 8 pages; LIVE PASS
 - 12-12 03:25 UTC growth: hub 'Time now in <city>' + clock #add merge; E2 index check still 0
 - 12-12 04:25 UTC distribution: kpi.yml views window 7 days + (day,page,ref) dedup (survives delayed cron); hq/dash/report.py KPI summary
 - 12-12 05:55 UTC growth: OG on home/blog/feedback (build.py og()), clock page retitled 'World Clock & Time Zone Converter', llms clock entry; E2 still 0
+- 12-12 06:25 UTC QA: site-crawl.py now fails (exit = #fails) on missing title/desc/canonical/OG/og:image/viewport/lang/CSP, noindex, duplicate titles, broken links, tax stubs losing noindex.
