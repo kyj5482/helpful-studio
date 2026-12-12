@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://overlap-api.helpfulstudio.workers.dev; connect-src 'self' https://overlap-api.helpfulstudio.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://overlap-api.helpfulstudio.workers.dev; connect-src 'self' https://overlap-api.helpfulstudio.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="../icon-192.png" type="image/png"><link rel="apple-touch-icon" href="../icon-192.png">
 <title>World Clock — Quick Time Zone Check | Overlap</title>
 <meta name="description" content="Free world clock: see the current time in several cities at once, scrub the time to convert, and share the list. No signup, nothing stored on a server.">
 <link rel="canonical" href="https://kyj5482.github.io/helpful-studio/meet/clock/">
@@ -36,7 +36,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}ul.res{list-style:none;m
 <div class="card" id="list" aria-live="polite"></div>
 <div class="card"><div class="lab" id="shl">Time shift: now</div><input type="range" id="sh" min="-720" max="1440" step="15" value="0" aria-labelledby="shl"><div class="ctl"><button class="sec" type="button" id="now">Now</button><button class="sec" type="button" data-d="60">+1 h</button><button class="sec" type="button" data-d="-60">−1 h</button><button class="sec" type="button" id="tom">Tomorrow same time</button><button type="button" id="share">Copy link</button></div>
 <p class="muted">The bar shows the local day: bright = daytime, dark = night. The line marks the time shown. Your list is saved only in this browser (and in the link if you copy it).</p></div>
-<a class="cta" href="../">Need to schedule a meeting across these zones? Make a free poll →</a>
+<a class="cta" id="mkpoll" href="../?ref=clock">Need to schedule a meeting across these zones? Make a free poll →</a>
 <p class="muted">Related: <a href="../time/">best meeting times between city pairs</a> · <a href="../../blog/daylight-saving-dates-2026-2027/">daylight saving dates 2026–2027</a> · <a href="../privacy/">privacy</a></p>
 </main>
 <script src="app.js"></script>
