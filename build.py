@@ -7,6 +7,14 @@ NOTE_MEET='Try <a href="https://kyj5482.github.io/helpful-studio/meet/">Overlap<
 NAV_MEET='<a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a>'
 # strict CSP on every generated page (guides, guide index, feedback); only GoatCounter is allowed off-site. GitHub Pages cannot send headers.
 GC_CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://gc.zgo.at; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https://helpfulstudio.goatcounter.com; connect-src \'self\' https://helpfulstudio.goatcounter.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
+def og(title, desc, path, kind="article"):
+    """Open Graph + Twitter card (shared 1200x630 Overlap image) for generated pages."""
+    e=html.escape
+    return (f'<meta property="og:type" content="{kind}"><meta property="og:site_name" content="Overlap by Helpful Studio">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+            f'<meta property="og:url" content="{BASE}/{path}"><meta property="og:image" content="{BASE}/meet/og.png">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">')
 def page(title, desc, body, path, extra="", note=None):
     nav = NAV_MEET.replace("{BASE}", BASE)  # tax set retired 2026-12-12 (DECISIONS.md)
     note = note or NOTE_MEET
@@ -32,22 +40,19 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     if meta.get("topic")=="meet":
         # strict CSP for meeting guides; only GoatCounter (shared template) is allowed off-site. Tax pages frozen, untouched.
         e=html.escape; ld+=('<style>a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
-            f'<meta property="og:type" content="article"><meta property="og:site_name" content="Overlap by Helpful Studio">'
-            f'<meta property="og:title" content="{e(meta["title"])}"><meta property="og:description" content="{e(meta["description"])}">'
-            f'<meta property="og:url" content="{BASE}/{path}"><meta property="og:image" content="{BASE}/meet/og.png">'
-            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">')
+            +og(meta["title"],meta["description"],path))
     open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None))
     posts.append((meta["slug"],meta["title"],meta["description"]))
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
-open("blog/index.html","w").write(page("Guides","Plain-English guides to scheduling meetings across time zones.",f"<h1>Guides: meetings across time zones</h1><ul>{items}</ul>","blog/"))
+_bd="Plain-English guides to scheduling meetings across time zones."
+open("blog/index.html","w").write(page("Guides",_bd,f"<h1>Guides: meetings across time zones</h1><ul>{items}</ul>","blog/",og("Guides: meetings across time zones",_bd,"blog/","website")))
 import build_meet_time
 mt=build_meet_time.main()
 urls=["","llms.txt","meet/time/",*(f"meet/time/{x}/" for x in mt),"meet/","meet/privacy/","meet/clock/","feedback/",*(f"blog/{s}/" for s,_,_ in posts),"blog/"]
 today=datetime.date.today().isoformat()
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>")
 # GEO: llms.txt (index for LLMs) + llms-full.txt (full text)
-idx0="# Helpful Studio\n\n> Free, privacy-first tools for scheduling across time zones, built by AI agents and reviewed by a human. Main product: Overlap, a no-signup group meeting poll where every guest sees times in their own time zone.\n\n## Tools\n- [Overlap Meeting Poll]("+BASE+"/meet/): free group meeting poll with automatic time zone conversion, no signup; each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap).\n- [World Clock]("+BASE+"/meet/clock/): quick multi-city time check with a time-shift slider; shareable link, nothing stored on a server.\n- [City pair meeting times]("+BASE+"/meet/time/): best overlap hours between two cities by season (DST-aware).\n\n## Guides\n"+"".join(f"- [{t}]({BASE}/blog/{s}/): {d}\n" for s,t,d in posts)+"- [Feedback]("+BASE+"/feedback/): report an error.\n\nHelpful Studio retired its US tax tools and tax guides in December 2026; it gives no tax advice.\n"
+idx0="# Helpful Studio\n\n> Free, privacy-first tools for scheduling across time zones, built by AI agents and reviewed by a human. Main product: Overlap, a no-signup group meeting poll where every guest sees times in their own time zone.\n\n## Tools\n- [Overlap Meeting Poll]("+BASE+"/meet/): free group meeting poll with automatic time zone conversion, no signup; each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap).\n- [World Clock]("+BASE+"/meet/clock/): quick multi-city time check with a time-shift slider, plus a converter (pick one city, a date and a time; see it in every other city, DST-aware); installable and works offline; shareable link, nothing stored on a server.\n- [City pair meeting times]("+BASE+"/meet/time/): best overlap hours between two cities by season (DST-aware).\n\n## Guides\n"+"".join(f"- [{t}]({BASE}/blog/{s}/): {d}\n" for s,t,d in posts)+"- [Feedback]("+BASE+"/feedback/): report an error.\n\nHelpful Studio retired its US tax tools and tax guides in December 2026; it gives no tax advice.\n"
 idx=idx0+"\n\n## Meeting time guides (city pairs)\n"+"\n".join(f"- [{x.replace('-and-',' and ').replace('-',' ').title()}]({BASE}/meet/time/{x}/): time difference + overlap hours by season (DST-aware)" for x in mt)+"\n"
 open("llms.txt","w").write(idx)
 open("llms-full.txt","w").write(idx+"\n---\n\n"+"\n\n---\n\n".join(open(f).read().split("---\n",2)[2] for f in sorted(glob.glob("hq/marketing/blog/*.md"))))
@@ -55,4 +60,4 @@ open("robots.txt","w").write("".join(f"User-agent: {a}\nAllow: /\n\n" for a in [
 print(len(posts),"posts")
 # feedback page
 _fb='<h1>Feedback and corrections</h1><p><strong>Short answer:</strong> Found a wrong time, a bug or an unclear step? Open an issue on GitHub. Accuracy reports are handled first.</p><p><a href="https://github.com/kyj5482/helpful-studio/issues/new">Report an issue on GitHub</a></p><p>Please do <strong>not</strong> include personal data or poll links you want to keep private. Describe the page, what you did, and what looked wrong. Corrections are logged publicly.</p>'
-open("feedback/index.html","w").write(page("Feedback","Report an error or suggest a fix for Helpful Studio tools.",_fb,"feedback/"))
+open("feedback/index.html","w").write(page("Feedback","Report an error or suggest a fix for Helpful Studio tools.",_fb,"feedback/",og("Feedback | Helpful Studio","Report an error or suggest a fix for Helpful Studio tools.","feedback/","website")))
