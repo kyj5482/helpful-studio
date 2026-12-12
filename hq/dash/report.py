@@ -32,7 +32,8 @@ else:
 refs = rows('meet-refs.csv')
 if refs:
     ld = max(r['date_utc'] for r in refs)
-    out.append(f"- Real polls 7d by channel ({ld}): " + ', '.join(f"{r['ref']} {r['real_polls_7d']}" for r in refs if r['date_utc'] == ld))
+    latest = {r['ref']: r['real_polls_7d'] for r in refs if r['date_utc'] == ld}  # several runs/day -> last row per ref wins
+    out.append(f"- Real polls 7d by channel ({ld}): " + ', '.join(f"{ref} {n}" for ref, n in latest.items()))
 
 # views
 v = rows('meet-views.csv')
@@ -42,6 +43,7 @@ else:
     vd = sorted({r['day_utc'] for r in v})[-days:]
     by_day = collections.defaultdict(lambda: collections.Counter())
     by_ref = collections.Counter()
+    v = list({(r['day_utc'], r['page'], r['ref']): r for r in v}.values())  # defensive: last row per day+page+ref
     for r in v:
         if r['day_utc'] in vd:
             by_day[r['day_utc']][r['page']] += int(r['views'])
