@@ -4,7 +4,7 @@
 
 ## Tools
 - [Overlap Meeting Poll](https://kyj5482.github.io/helpful-studio/meet/): free group meeting poll with automatic time zone conversion, no signup; each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap).
-- [World Clock](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider; shareable link, nothing stored on a server.
+- [World Clock](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider, plus a converter (pick one city, a date and a time; see it in every other city, DST-aware); installable and works offline; shareable link, nothing stored on a server.
 - [City pair meeting times](https://kyj5482.github.io/helpful-studio/meet/time/): best overlap hours between two cities by season (DST-aware).
 
 ## Guides
