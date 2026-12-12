@@ -2,7 +2,7 @@
 import worker from './worker.js';
 const rows = new Map();
 const VIEWS = [];
-const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async () => [] };
+const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
 const env = { DB };
 const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
@@ -26,4 +26,8 @@ for (const q of ['p=evil', 'p=meet&r=https://x.example/?e=a@b']) { r = await cal
 r = await call('GET', '/api/v?p=meet', null, '7.7.7.4', 'Mozilla/5.0 HeadlessChrome/120'); ok(VIEWS.length === 2, 'headless/bot UA not counted');
 for (let i = 0; i < 31; i++) await call('GET', '/api/v?p=hub', null, '7.7.7.5'); ok(VIEWS.length === 32, 'view limiter: 30/min/IP counted, rest dropped');
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60 }), '7.7.7.5'); ok(r.status === 200, 'views do not eat the write limit');
+r = await call('POST', `/api/polls/${j.id}/delete`, JSON.stringify({ orgToken: 'wrong' }), '8.8.8.1'); ok(r.status === 403 && rows.has(j.id), 'delete with wrong organizer token -> 403, poll kept');
+r = await call('POST', `/api/polls/${j.id}/delete`, '{}', '8.8.8.2'); ok(r.status === 403 && rows.has(j.id), 'delete without token -> 403');
+r = await call('POST', `/api/polls/${j.id}/delete`, JSON.stringify({ orgToken: j.orgToken }), '8.8.8.3'); ok(r.status === 200 && !rows.has(j.id), 'organizer self-delete -> 200, poll gone');
+r = await call('GET', `/api/polls/${j.id}`, null, '8.8.8.4'); ok(r.status === 404, 'deleted poll -> 404');
 console.log(fail ? `WORKER TEST FAIL (${fail})` : 'WORKER TEST PASS'); process.exit(fail ? 1 : 0);

@@ -32,6 +32,13 @@ const { chromium } = require('playwright');
     ok(/\(1\)/.test(await p.textContent('.mypolls summary')) && !/Book club/.test(await p.textContent('.mylist')), vw + 'px × removes from list');
     ok(await p.evaluate(() => localStorage.getItem('name_bbbbbbbbbbbb') === 'Jin'), vw + 'px removal keeps vote name');
     await p.reload(); await p.waitForSelector('.mypolls'); ok(!/Book club/.test(await p.textContent('.mypolls')), vw + 'px removal survives reload');
+    // organizer self-delete: two taps (arm, confirm), poll gone from mock + list, local keys cleared
+    await p.goto(base + '#/p/aaaaaaaaaaaa'); await p.waitForSelector('text=Delete this poll');
+    await p.click('.delpoll summary'); const db = p.locator('.delpoll button');
+    await db.click(); ok(/Tap again/.test(await db.textContent()) && await p.evaluate(() => !!JSON.parse(localStorage.getItem('meetMock')).aaaaaaaaaaaa), vw + 'px first delete tap only arms');
+    await db.click(); await p.waitForSelector('text=Who are you meeting?');
+    ok(await p.evaluate(() => !JSON.parse(localStorage.getItem('meetMock')).aaaaaaaaaaaa && !localStorage.getItem('org_aaaaaaaaaaaa')), vw + 'px second tap deletes poll + organizer token');
+    ok(!(await p.isVisible('.mypolls')) || !/Kickoff/.test(await p.textContent('.mypolls')), vw + 'px deleted poll left the device list');
     ok(!errs.length, vw + 'px no page errors ' + errs.join('; '));
     await c.close();
   }
