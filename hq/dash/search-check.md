@@ -74,3 +74,7 @@
 ### 2026-12-12 17:25 UTC (PLANNER)
 - `"Overlap: Time Zone Meeting Poll"` → 0건 (Doodle·Calendly·Koalendar·Zoom·phoca.cz·Loomio)
 - `kyj5482.github.io helpful-studio meet` → 0건 (7일째 미색인)
+
+### 2026-12-12 18:25 UTC (growth)
+- `find a meeting time that works for everyone in 3 time zones poll` → 0건 (Doodle·Calendly·RingCentral·timeanddate·Koalendar·Zoom)
+- `"helpful-studio" Overlap time zone meeting poll` → 0건 (8일째 미색인; phoca.cz·Morgen 노출)
