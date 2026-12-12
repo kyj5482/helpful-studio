@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-12 06:40 UTC (QA: qa-all 15/15 LIVE PASS; site-crawl.py now enforces checks — exit = #fails)
-Prev: 2026-12-12 06:10 UTC (growth: OG on home/blog/feedback via build.py og(); clock retitled 'World Clock & Time Zone Converter').
+Updated: 2026-12-12 07:05 UTC (distribution: START-HERE single-ask header; reddit/Q&A scan impossible with our search tool — don't retry before 12-19)
+Prev: 2026-12-12 06:40 UTC (QA: qa-all 15/15 LIVE PASS; site-crawl.py now enforces checks — exit = #fails).
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -30,6 +30,7 @@ Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, fol
 ## Recent fires (last ~4)
 - 12-12 06:25 QA: LIVE qa-all 15/15 PASS, API headers ok; site-crawl was print-only (always exit 0) → now enforcing (226 pages clean).
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
+- 12-12 06:55 distribution: no feedback; KPI real 0/6/0; START-HERE top line = only ① AlternativeTo; community scan blocked (search-check.md).
 - 12-12 04:55 PLANNER: no prune; content freeze; E2 still 0 (young pages.dev rivals rank via directories → links are the lever); DAU ~0, gap 10,000.
 - 12-12 05:25 product: clock converter custom steppers (no native date/time inputs); converter test added.
 - 12-12 05:55 growth: OG cards on home//blog//feedback (all generated pages now use build.py og()); clock title/desc/OG 'World Clock & Time Zone Converter' (target SERP: timeanddate/cal.com converters); E2 3 searches still 0. LIVE verified (deploy 1st try): OG on 3 pages, new clock title, llms; CSP 11 + converter + two-minute PASS.
