@@ -64,3 +64,4 @@
 - 2026-12-11 20:10 UTC (12:10 PM PT 12-11) distribution: calendar/chat exports carry voters' zones + poll link (viral loop, ref=invite); START-HERE refined.
 - 2026-12-11 21:05 UTC (1:05 PM PT 12-11) growth: Middle East scheduling guide (time zones + Sun–Thu workweeks); Dubai/Cairo/Istanbul pairs link it.
 - 2026-12-11 21:55 UTC distribution: voter→organizer 'Make your own poll' card after answering (?ref=invite); quickvote test extended; local 10/10.
+- 12-11 22:55 UTC product: 'Your polls on this device' list on /meet/ (localStorage only) + mypolls.playwright.js; privacy bullet.
