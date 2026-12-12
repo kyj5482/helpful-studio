@@ -5,10 +5,12 @@ BASE = "https://kyj5482.github.io/helpful-studio"
 CSS = "body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}main{max-width:720px;margin:0 auto;padding:24px 16px 64px}a{color:#1f6feb}h1{line-height:1.25}nav a{margin-right:14px;white-space:nowrap;display:inline-block}.note{font-size:.85rem;color:#5b6475}"
 NOTE_MEET='Try <a href="https://kyj5482.github.io/helpful-studio/meet/">Overlap</a>, the free group meeting poll with automatic time zone conversion.'
 NAV_MEET='<a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a>'
+# strict CSP on every generated page (guides, guide index, feedback); only GoatCounter is allowed off-site. GitHub Pages cannot send headers.
+GC_CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://gc.zgo.at; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https://helpfulstudio.goatcounter.com; connect-src \'self\' https://helpfulstudio.goatcounter.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
 def page(title, desc, body, path, extra="", note=None):
     nav = NAV_MEET.replace("{BASE}", BASE)  # tax set retired 2026-12-12 (DECISIONS.md)
     note = note or NOTE_MEET
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{GC_CSP}
 <title>{html.escape(title)} | Helpful Studio</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}/{path}"><style>{CSS}</style>{extra}</head><body><main>
 <nav>{nav}</nav>
@@ -29,7 +31,7 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     path=f"blog/{meta['slug']}/"; os.makedirs(path,exist_ok=True)
     if meta.get("topic")=="meet":
         # strict CSP for meeting guides; only GoatCounter (shared template) is allowed off-site. Tax pages frozen, untouched.
-        e=html.escape; ld=('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://gc.zgo.at; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https://helpfulstudio.goatcounter.com; connect-src \'self\' https://helpfulstudio.goatcounter.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'">')+ld; ld+=('<style>a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
+        e=html.escape; ld+=('<style>a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             f'<meta property="og:type" content="article"><meta property="og:site_name" content="Overlap by Helpful Studio">'
             f'<meta property="og:title" content="{e(meta["title"])}"><meta property="og:description" content="{e(meta["description"])}">'
             f'<meta property="og:url" content="{BASE}/{path}"><meta property="og:image" content="{BASE}/meet/og.png">'
