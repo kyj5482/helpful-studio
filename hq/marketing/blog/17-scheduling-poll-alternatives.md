@@ -1,12 +1,12 @@
 ---
 title: "When2meet and Doodle Alternatives for Different Time Zones (2026 Comparison)"
 slug: when2meet-doodle-alternatives
-description: "Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Calendly, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls."
+description: "Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Morgen, Calendly, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls."
 topic: meet
 ---
 # When2meet and Doodle Alternatives for Different Time Zones
 
-**Short answer:** For a group spread across time zones, the question that matters is not "which poll is prettiest" but **does every voter see the options in their own local time, on their own calendar date?** When2meet does this only in its *Specific Dates* mode. Doodle, Rallly, Calendly meeting polls and Overlap convert automatically. If you also want no account for anyone, no ads and no limit on open polls, [Overlap](../../meet/?ref=guide) and Rallly (open source, 3 open polls on its free plan) are the two to try first. Below: a comparison checked against each tool's own help pages in December 2026, then four mistakes that break cross-time-zone polls no matter which tool you use.
+**Short answer:** For a group spread across time zones, the question that matters is not "which poll is prettiest" but **does every voter see the options in their own local time, on their own calendar date?** When2meet does this only in its *Specific Dates* mode. Doodle, Rallly, Morgen, Calendly meeting polls and Overlap convert automatically. If you also want no account for anyone and no ads, [Overlap](../../meet/?ref=guide), Morgen's free scheduling poll and Rallly (open source, 3 open polls on its free plan) are the ones to try first. Below: a comparison checked against each tool's own help pages in December 2026, then four mistakes that break cross-time-zone polls no matter which tool you use.
 
 ## 1. Comparison: time zones, accounts, cost
 
@@ -18,6 +18,7 @@ Checked on 11 December 2026 from each tool's help pages, pricing page or page so
 | Doodle | Yes (account or browser setting) | Organizer account; limited free tier; ads unless Pro |
 | Rallly | Yes; voter can switch | No accounts; 3 open polls free; open source |
 | Crab Fit | Yes; one click to event zone | No accounts; free (donations); open source |
+| Morgen scheduling poll | Yes; voter can switch | No accounts; free, no poll limit; answers close after 90 days |
 | Calendly polls | Yes | Organizer account; all plans; 40 slots, 40 people |
 | Outlook poll | Not documented | Microsoft 365 business plan |
 | [Overlap](../../meet/?ref=guide) | Yes; voter can switch | No accounts; free, no poll limit; no ads |
@@ -70,7 +71,7 @@ Every tool that converts automatically has to guess the voter's zone, usually fr
 
 **Does Doodle show times in each participant's time zone?** Yes. According to Doodle's help center, each participant sees the options in their own zone, taken from account or browser settings, regardless of the organizer's zone.
 
-**What is a free Doodle alternative without ads or sign-up?** Rallly, Crab Fit and Overlap all let guests vote without an account and showed no ad scripts when we checked in December 2026. Overlap also needs no account or email from the organizer.
+**What is a free Doodle alternative without ads or sign-up?** Rallly, Crab Fit, Morgen's scheduling poll and Overlap all let guests vote without an account when we checked in December 2026. Morgen and Overlap also need no account or email from the organizer; Overlap additionally shades your own hour grid with each guest's local time before you send the poll.
 
 **Why does my poll show the wrong time for someone in another country?** Usually the poll used weekdays instead of dates, the options span a daylight-saving change, or the voter's device is set to the wrong zone. Check one option from that voter's zone before sending.
 
