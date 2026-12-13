@@ -25,6 +25,10 @@ const { chromium } = require('playwright');
       // 12-13 distribution: after 'Pick this time' the final card must be on screen (phone: it was ~900px above the tapped button, off screen)
       const ft = await p.$eval('.card.final', e => { const r = e.getBoundingClientRect(); return [Math.round(r.top), innerHeight]; }); ok(ft[0] >= -2 && ft[0] < ft[1] / 2, vw + ' final card scrolled into view after Pick (top ' + ft[0] + 'px)');
       const bw = await p.$$eval('.card.final .calrow > *', es => es.map(e => Math.round(e.getBoundingClientRect().width))); ok(bw.length === 3 && Math.max(...bw) - Math.min(...bw) <= 2, vw + ' final card buttons equal width (copy + .ics + Google) ' + JSON.stringify(bw));
+      // 12-13 product: share card no longer sits above the final card — collapsed <details> below it, guest link still reachable
+      const od = await p.evaluate(() => { const d = document.querySelector('details.orgdone'), f = document.querySelector('.card.final'); return { has: !!d, closed: d && !d.open, below: !!(d && f && (f.compareDocumentPosition(d) & 4)), readyH2: [...document.querySelectorAll('h2')].some(h => /Your poll is ready/.test(h.textContent)) }; });
+      ok(od.has && od.closed && od.below && !od.readyH2, vw + ' after Pick: share card collapsed below final card ' + JSON.stringify(od));
+      await p.click('details.orgdone summary'); ok(await p.isVisible('details.orgdone >> text=Copy guest link') && await p.isVisible('details.orgdone .delpoll summary'), vw + ' collapsed card opens: guest link + delete still there');
       ok(/\(1 hr 15 min\)/.test(f) && !/75 min/.test(f), vw + ' final card: "' + f.trim().slice(0, 60) + '"');
       await p.screenshot({ path: out + '/duration-final-' + vw + '.png', fullPage: true });
       // calendar exports carry everyone's local times + the poll link (12-11 distribution: viral loop + attendees can re-check)

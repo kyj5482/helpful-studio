@@ -348,13 +348,14 @@ async function viewPoll(id, q) {
       el('div', { class: 'calrow' }, el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id, finalText(false), BASE + '#/p/' + id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'),
       el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&details=' + encodeURIComponent(finalText(false)) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'))) : '';
     root.replaceChildren(
-      isOrg ? organizerPanel() : '',
+      isOrg && !poll.finalSlot ? organizerPanel() : '',
       quickCard(),
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
       poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, vhint, el('p', { class: 'hint' }, 'Darker blue = more people said yes.' + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
       votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '',
+      isOrg && poll.finalSlot ? organizerPanel() : '',
       ownCard());
     bar.replaceChildren(poll.finalSlot ? '' : el('div', {}, name, saveBtn)); bar.style.display = poll.finalSlot ? 'none' : ''; updBar();
   }
@@ -381,12 +382,15 @@ async function viewPoll(id, q) {
       const all = el('button', { type: 'button', onclick: async () => { const t = (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n'); try { await navigator.clipboard.writeText(t); flash(all, 'Copied ✓'); toast('Personal links copied — paste each line to that guest'); } catch { toast('Copy not allowed here'); } } }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
       allRow.replaceChildren(...(ns.length ? [all, el('span', { class: 'hint' }, ns.length - wait.length + ' of ' + ns.length + ' replied')] : [])); };
     inv.addEventListener('input', renderGuests); renderGuests();
-    return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, '🎉 Your poll is ready — share it'), el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip),
+    const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip),
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. The email snippet lists each option in your guests’ cities with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
       el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. ✓ marks guests who replied; names stay on this device.'), inv, allRow, out),
-      el('p', { class: 'hint' }, 'Bookmark this page: it is the only place you can pick the final time.'),
+      el('p', { class: 'hint' }, poll.finalSlot ? 'Bookmark this page to come back to the poll and its final time.' : 'Bookmark this page: it is the only place you can pick the final time.'),
       el('details', { class: 'delpoll' }, el('summary', {}, 'Delete this poll'), el('p', { class: 'hint' }, 'Removes the poll and every answer from our server now (otherwise it is deleted automatically 30 days after the last activity). Guests’ links will stop working. This cannot be undone.'),
-        el('button', { type: 'button', class: 'sec', onclick: delPoll }, 'Delete poll and all answers')));
+        el('button', { type: 'button', class: 'sec', onclick: delPoll }, 'Delete poll and all answers'))];
+    // 12-13 product: once the final time is set, the share card is secondary → collapsed card below the final card (guests' link still one tap away)
+    return poll.finalSlot ? el('details', { class: 'card orgdone' }, el('summary', {}, 'Poll link, guest emails & delete'), ...body)
+      : el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, '🎉 Your poll is ready — share it'), ...body);
   }
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
