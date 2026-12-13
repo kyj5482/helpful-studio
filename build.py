@@ -26,7 +26,7 @@ def page(title, desc, body, path, extra="", note=None):
 {body}
 <p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. {note}</p>
 </main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
-POLL_GUIDES=[("how-to-schedule-a-meeting-across-time-zones","How to schedule a meeting across time zones (without the email chain)"),("find-a-meeting-time-for-three-time-zones","How to find a meeting time that works for everyone in 3+ time zones"),("when2meet-doodle-alternatives","When2meet and Doodle alternatives for different time zones")]
+POLL_GUIDES=[("how-to-schedule-a-meeting-across-time-zones","How to schedule a meeting across time zones (without the email chain)"),("find-a-meeting-time-for-three-time-zones","How to find a meeting time that works for everyone in 3+ time zones"),("when2meet-doodle-alternatives","When2meet and Doodle alternatives for different time zones"),("schedule-meeting-with-people-outside-your-company","Scheduling a meeting with clients or partners outside your company (no sign-up)"),("scheduling-clients-other-time-zones-freelancer","Scheduling clients in other time zones: a freelancer's playbook")]  # 12-13 23:30 growth: these two external-guest guides had 1-2 inbound links
 GUIDE_POLL={  # slug -> (CTA label, guest zones prefilled in /meet/ deep link)
  "scheduling-between-the-americas-and-asia":("Americas + Asia",("America/New_York","Asia/Tokyo")),
  "scheduling-between-europe-and-asia":("Europe + Asia",("Europe/London","Asia/Singapore")),
