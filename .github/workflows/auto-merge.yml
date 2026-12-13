@@ -59,7 +59,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           API=0; git diff --quiet origin/main HEAD -- meet-api .github/workflows/meet-api.yml || API=1
+          # hq/-only merges (RUNLOCK, logs, CSVs) never reach _site; dispatching Pages for them
+          # cancelled in-flight real deploys (concurrency cancel-in-progress) — 12-13 19:30/19:50 UTC
+          SITE=0; git diff --quiet origin/main HEAD -- . ':(exclude)hq' || SITE=1
           git push origin main
-          gh workflow run pages.yml --ref main
+          if [ "$SITE" = 1 ]; then gh workflow run pages.yml --ref main; else echo "hq-only merge: Pages deploy skipped"; fi
           # bot pushes do not fire push-triggered workflows, so deploy the worker explicitly when it changed
           if [ "$API" = 1 ]; then gh workflow run meet-api.yml --ref main; fi
