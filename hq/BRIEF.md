@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 14:25 UTC (DISTRIBUTION: no new KPI; organizer final card — 'Copy times for chat' joins equal-width .calrow, final card scrolls into view after Pick; duration guard)
-Prev: 2026-12-13 13:55 UTC (QA: LIVE 18/18; final card uses organizer's saved guest cities)
+Updated: 2026-12-13 14:55 UTC (PLANNER-LIGHT §19: no new data; 0 own search results 23rd day; no prune; next FULL planner after 12-14 kpi row)
+Prev: 2026-12-13 14:25 UTC (DISTRIBUTION: organizer final card equal .calrow + scroll into view)
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
