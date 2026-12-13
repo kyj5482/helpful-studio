@@ -47,6 +47,24 @@ jobs:
       - id: d3
         if: steps.d.outcome == 'failure' && steps.d2.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # 12-13 incident: a "successful" deploy served HTTP 200 with EMPTY bodies for 77/227 URLs
+      # (artifact intact). Verify bodies after deploy; red run = rerun/redeploy.
+      - name: Smoke-check live bodies are non-empty
+        run: |
+          python3 - <<'PY'
+          import re,time,urllib.request,concurrent.futures as cf
+          base="https://kyj5482.github.io/helpful-studio/"
+          urls=re.findall(r"<loc>(.*?)</loc>",open("sitemap.xml").read())+[base+"llms.txt",base+"llms-full.txt"]
+          def size(u):
+              try: return len(urllib.request.urlopen(urllib.request.Request(u+("&" if "?" in u else "?")+"smoke=%d"%time.time(),headers={"User-Agent":"hs-smoke"}),timeout=30).read().strip())
+              except Exception: return -1
+          for attempt in range(5):
+              time.sleep(45)
+              with cf.ThreadPoolExecutor(8) as ex: bad=[u for u,n in zip(urls,ex.map(size,urls)) if n<=0]
+              print("attempt",attempt+1,"empty/failed",len(bad),"of",len(urls),bad[:5])
+              if not bad: break
+          raise SystemExit(1 if bad else 0)
+          PY
       - name: Notify IndexNow (Bing, Yandex etc.) of updated URLs
         continue-on-error: true
         run: |

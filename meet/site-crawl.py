@@ -16,6 +16,8 @@ pages={}
 with cf.ThreadPoolExecutor(16) as ex:
     for u,(s,b) in zip(urls,ex.map(get,urls)): pages[u]=(s,b)
 bad=[u for u,(s,b) in pages.items() if s!=200]; print("non200",bad)
+# 12-13 21:30 incident: GitHub Pages served HTTP 200 with EMPTY bodies for 77/227 pages (artifact was intact) — name it explicitly
+empty=[u for u,(s,b) in pages.items() if s==200 and not (b or "").strip()]; print("empty200",len(empty),empty[:5])
 links=set(); inbound={}; ld=0; lderr=[]; notitle=[]; nodesc=[]; nocanon=[]; ogmiss=[]
 def is_html(u): return not re.search(r'\.(txt|xml|json)$',u)
 miss={k:[] for k in ("ogimage","viewport","lang","csp","noindex")}; titles={}
@@ -100,7 +102,7 @@ orphans=[u for u,(s,b) in pages.items() if s==200 and is_html(u) and u!=B and no
 weakhubs=[(u,len(inbound.get(u,()))) for u in pages if "/meet/time/city/" in u and len(inbound.get(u,()))<3]
 print("orphan pages",len(orphans),orphans[:5]); print("hubs <3 inbound",len(weakhubs),weakhubs[:5])
 broken=[r for r in res if r[1]!=200]
-checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
+checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"empty200":empty,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
  "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,"llms":llmsbad,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))

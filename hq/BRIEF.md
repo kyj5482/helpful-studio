@@ -1,6 +1,7 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 21:10 UTC (GROWTH: meetergo row + FAQ in alternatives guide; search check 28th day 0 own)
-Prev: 2026-12-13 20:50 UTC (PRODUCT: Pages 19:57 deploy had failed → rerun + fresh deploy; tz card no dangling '·')
+Updated: 2026-12-13 21:45 UTC (QA: Pages served EMPTY 200 bodies for 77/227 URLs after the 20:57 deploy → redeploy fixed; crawl empty200 + pages.yml smoke step)
+Prev: 2026-12-13 21:10 UTC (GROWTH: meetergo row + FAQ in alternatives guide; search check 28th day 0 own)
+DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
