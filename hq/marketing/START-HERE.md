@@ -21,7 +21,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 왜 1순위: 12-11 검색 점검(hq/dash/search-check.md) 결과 우리 페이지는 아직 구글/빙에 0건 노출. 외부 링크 1개가 색인을 가장 빨리 앞당겨요.
 1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle, Rallly, World Time Buddy + (12-12 경쟁 점검으로 추가) Vote & Meet, SavvyCal, Zoom Scheduler, Morgen 선택. 목록에 있으면 timeanddate Meeting Planner, Every Time Zone도 추가. 주의: "게스트가 각자 시간대로 투표 + 가입 없음"은 Vote & Meet·SavvyCal·Morgen도 해요 → 차별점은 "주최자가 보내기 전에, 게스트별 현지 업무시간으로 이미 칠해진 그리드에서 시간을 고름(누가 새벽 3시인지 먼저 보임) + 게스트별 원탭 답장 이메일 링크 + 광고·쿠키 없음". "유일/최초" 표현은 쓰지 않아요.
 2. 아래 그대로 붙여넣기:
-- Name: Overlap: Time Zone Meeting Poll  (이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
+- Name: Overlap: Time Zone Meeting Poll  (12-13 확인: AlternativeTo에 이미 'Overlap'(맥/아이폰 세계시계 앱)과 'TimeOverlap'이 있어요 → 중복으로 보이지 않게 반드시 전체 이름으로. 이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
 - Short description: Meeting poll that shades your grid by each guest's local hours. No signup.
 - Description: Free, privacy-first meeting poll for people in different time zones. Add your guests' cities and pick your hours on a grid that is already shaded by each guest's local day (comfortable 8 AM–9 PM, early/late, asleep), so you see who would be up at 3 AM before you send anything. Share one link: each guest answers in their own time zone, and optional personal email links let a guest answer with one tap. The best-time view shows who can't make each slot; the final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads, no tracking cookies; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity.

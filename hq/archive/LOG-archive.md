@@ -73,3 +73,4 @@
 - 12-12 06:25 UTC QA: site-crawl.py now fails (exit = #fails) on missing title/desc/canonical/OG/og:image/viewport/lang/CSP, noindex, duplicate titles, broken links, tax stubs losing noindex.
 - 12-12 07:55 UTC product: invite email uses poll's own guest cities (zones_<id> local) + city names; two-minute test date bug fixed; LIVE qa-all 15/15
 - 12-12 08:25 UTC growth: entity-consistent JSON-LD (full name, publisher, featureList) on /meet/ + clock, home Organization/WebSite/ItemList, llms names; E2 still 0; LIVE CSP/crawl/two-minute PASS.
+- 12-12 08:55 UTC QA: organizer self-delete (POST /api/polls/<id>/delete + two-tap UI); privacy states 30-day retention, issue route asks poll ID only (no public full links); LIVE verified.
