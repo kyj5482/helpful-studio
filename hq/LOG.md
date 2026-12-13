@@ -9,3 +9,4 @@
 2026-12-13 19:55 UTC | PLANNER-LIGHT | 1 search 0 own (27th day); no prune; auto-merge skips Pages for hq-only merges (they cancelled real deploys)
 - 2026-12-13 21:25 UTC QA: Pages empty-body incident (77 URLs, ~35 min) fixed by redeploy; crawl empty200 + pages.yml smoke step added.
 2026-12-13 21:55 UTC | DISTRIBUTION | kit '업무시간'→'편한 현지 시간' (START-HERE, O01); weekly draft 28 days; kit URLs 200 non-empty; two-minute PASS
+2026-12-13 22:25 UTC | PLANNER-LIGHT | 1 search 0 own (29th day; SERP summary: no poll marks who'd be asleep → wedge holds); no prune; PLAN §15–19 archived
