@@ -14,7 +14,7 @@ const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 const HITS = new Map(), VHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)
 function limited(ip, now, map = HITS) { const h = (map.get(ip) || []).filter(t => now - t < 60000); h.push(now); map.set(ip, h); if (map.size > 5000) map.clear(); return h.length > 30; }
 // Cookieless page-view counter: only (UTC day, page enum, ref enum) += 1. No IP, UA, URL, referrer or ID is stored. Bots/headless (incl. our tests) are not counted.
-const PAGES = new Set(['meet','poll','clock','pair','hub','time']);
+const PAGES = new Set(['meet','poll','clock','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share']); // meet_s* = organizer funnel steps (E4): +1 per step per tab session
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios/i;
 export default {

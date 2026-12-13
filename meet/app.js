@@ -17,6 +17,9 @@ const MY_TZ = CANON[RAW_TZ] || RAW_TZ;
 const GEO = window.GEO;
 // Cookieless view count: page kind + the same coarse ref word, nothing else (see /meet/privacy/)
 if (window.MEET_API) try { fetch(window.MEET_API + '/api/v?p=' + (/^#\/p\//.test(location.hash) ? 'poll' : 'meet') + (LAND_REF ? '&r=' + LAND_REF : '')).then(r => r.arrayBuffer()).catch(() => {}); } catch {}
+// Funnel step tallies (E4): first touch of cards 1-2 / 3 / 4 and poll created add 1 to the same cookieless daily counter, once per step per tab session
+const STEP_SENT = new Set(); function stepBeacon(p) { if (!window.MEET_API || STEP_SENT.has(p)) return; STEP_SENT.add(p); try { if (sessionStorage.getItem('hs_' + p)) return; sessionStorage.setItem('hs_' + p, '1'); } catch {} try { fetch(window.MEET_API + '/api/v?p=' + p + (LAND_REF ? '&r=' + LAND_REF : '')).then(r => r.arrayBuffer()).catch(() => {}); } catch {} }
+const trackStep = (card, p) => { for (const ev of ['click', 'pointerup', 'input', 'keydown']) card.addEventListener(ev, () => stepBeacon(p), { capture: true, passive: true }); return card; };
 if (!window.MEET_API) document.getElementById('modeNote').textContent = 'Preview mode: polls are saved only in this browser until the server is connected.';
 const BASE = location.origin + location.pathname;
 let toastT; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
@@ -234,15 +237,15 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur, ...(LAND_REF ? { ref: LAND_REF } : {}) }); localStorage.setItem('org_' + r.id, r.orgToken); try { if (st.guests.length) localStorage.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); localStorage.setItem('org_' + r.id, r.orgToken); try { if (st.guests.length) localStorage.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const root = el('div', {}, myPollsCard(),
-    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), gbox,
-      el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })),
-    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))),
-    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal),
-    el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox),
+    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), gbox,
+      el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })), 'meet_s2'),
+    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))), 'meet_s2'),
+    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal), 'meet_s3'),
+    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4'),
     el('div', { class: 'card' }, summary, go, msg));
   setDays(wk(0));   drawG(); return root;
 }
