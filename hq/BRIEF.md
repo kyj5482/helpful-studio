@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 08:15 UTC (PRODUCT: organizer grid live 'N more days' cue above grid; LIVE PASS)
-Prev: 2026-12-13 07:30 UTC (PLANNER-LIGHT §16: 0 own in search 17th day; no prune; DAU 0–3 gap ~9,997)
+Updated: 2026-12-13 08:40 UTC (GROWTH: clock Related links +3 converter-relevant guides; E2 0 own 18th day)
+Prev: 2026-12-13 08:15 UTC (PRODUCT: organizer grid live 'N more days' cue above grid; LIVE PASS)
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
@@ -33,8 +33,8 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-13 08:25 growth: /meet/clock/ Related += EST vs EDT, half-hour zones, date line guides (clock had 1 guide link). E2: 0 own (18th day); awesome.ecosyste.ms lists 3 more GitHub meeting-planner repos (bramus/meetingzone, timewiz…) → repo About ask evidence +1 (planner to cite, not re-ask).
 - 12-13 07:55 PRODUCT: organizer hours grid cue ('↔ N more days — swipe sideways →' above grid, fade only while hidden); scrollcue.playwright.js has organizer pass. ux-availability.playwright.js is stale (fails on baseline, writes tracked shots/) — don't run. notfound reversed-pair flaked once (rerun PASS).
 - 12-13 07:25 PLANNER-LIGHT: §16 (≤5 lines); wedge still unclaimed by poll tools (Koalendar planner only). Next planner: first after ~00:10 UTC 12-14 kpi row → report.py funnel; 12-15 E3.
-- 12-13 06:55 distribution: no new data; kit links 9/9 200; weekly real_7d age-out note. Next distribution: paste report.py views+E4 funnel after ~00:10 UTC 12-14 row.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55) → (autofill label + LIVE dark grid DONE 12-12 18:55) → (2-line day headers DONE 12-12 20:25) → (share card buttons DONE 12-12 22:55) → (voter strip scroll cue DONE 12-13 00:25) → (guide→/meet/ landing cue DONE 12-13 05:25) → (organizer swipehint live count DONE 12-13 07:55) → .ics in done card or fix/retire stale ux-availability test; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
