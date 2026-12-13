@@ -72,13 +72,16 @@ for u,(s,b) in pages.items():
         try: ZoneInfo(z)
         except Exception: gctabad.append((u,z))
 print("guide CTA checked",gctan,"bad",len(gctabad),gctabad[:4])
+# 12-13 growth: pair + hub CTAs carry explicit ?ref=pair (referrer can be stripped) — same rule as guides
+pctabad=[u for u,(s,b) in pages.items() if s==200 and re.match(re.escape(B)+r"meet/time/(city/)?[^/]+-?[^/]*/$",u) and 'class="cta"' in b and not re.search(r'class="cta" href="[^"]*\?ref=pair#/',b)]
+print("pair/hub CTA without ref=pair",len(pctabad),pctabad[:4])
 # orphans: every sitemap HTML page (except home) needs >=1 inbound internal link; city hubs >=3 (12-12 23:25 pair pages link both hubs)
 orphans=[u for u,(s,b) in pages.items() if s==200 and is_html(u) and u!=B and not inbound.get(u)]
 weakhubs=[(u,len(inbound.get(u,()))) for u in pages if "/meet/time/city/" in u and len(inbound.get(u,()))<3]
 print("orphan pages",len(orphans),orphans[:5]); print("hubs <3 inbound",len(weakhubs),weakhubs[:5])
 broken=[r for r in res if r[1]!=200]
 checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
- "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"orphans":orphans,"weakhubs":weakhubs,**miss}
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
 raise SystemExit(len(fails))
