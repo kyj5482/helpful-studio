@@ -1,5 +1,5 @@
 # QA crawl of the LIVE site: sitemap URLs 200, JSON-LD parses, per HTML page title/description/canonical/OG/og:image/viewport/lang/CSP meta, no noindex, unique titles,
-# internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404, every meeting guide has a valid ?ref=guide CTA. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
+# internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404, every meeting guide has a valid ?ref=guide CTA, llms.txt/llms-full URLs 200 + valid ref/g= zones. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
 import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
 import os
@@ -75,13 +75,33 @@ print("guide CTA checked",gctan,"bad",len(gctabad),gctabad[:4])
 # 12-13 growth: pair + hub CTAs carry explicit ?ref=pair (referrer can be stripped) — same rule as guides
 pctabad=[u for u,(s,b) in pages.items() if s==200 and re.match(re.escape(B)+r"meet/time/(city/)?[^/]+-?[^/]*/$",u) and 'class="cta"' in b and not re.search(r'class="cta" href="[^"]*\?ref=pair#/',b)]
 print("pair/hub CTA without ref=pair",len(pctabad),pctabad[:4])
+# 12-13 QA: llms.txt / llms-full.txt are what AI assistants read — every own-site URL must be 200, every /meet/?ref= link a whitelisted ref with valid IANA g= zones
+REFW=set(re.search(r"REFS = new Set\(\[([^\]]+)\]",open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","meet-api","worker.js")).read()).group(1).replace("'","").split(","))
+llmsbad=[]; llmsurls=set()
+for f in ("llms.txt","llms-full.txt"):
+    s_,t_=get(B+f)
+    if s_!=200: llmsbad.append((f,s_)); continue
+    for x in re.findall(r"https://kyj5482\.github\.io/helpful-studio/[^\s)\]>\"'<]*",t_):
+        x=x.rstrip(".,;")
+        llmsurls.add(x)
+for x in sorted(llmsurls):
+    if "/meet/?ref=" in x:
+        r=re.search(r"\?ref=([a-z]+)",x).group(1)
+        if r not in REFW: llmsbad.append((x,"ref "+r))
+        for z in re.findall(r"[#&?]g=([A-Za-z_/+-]+)",x):
+            try: ZoneInfo(z)
+            except Exception: llmsbad.append((x,"zone "+z))
+with cf.ThreadPoolExecutor(16) as ex:
+    for x,(s_,_) in zip(sorted(llmsurls),ex.map(get,[u.split("#")[0] for u in sorted(llmsurls)])):
+        if s_!=200: llmsbad.append((x,s_))
+print("llms URLs checked",len(llmsurls),"bad",len(llmsbad),llmsbad[:4])
 # orphans: every sitemap HTML page (except home) needs >=1 inbound internal link; city hubs >=3 (12-12 23:25 pair pages link both hubs)
 orphans=[u for u,(s,b) in pages.items() if s==200 and is_html(u) and u!=B and not inbound.get(u)]
 weakhubs=[(u,len(inbound.get(u,()))) for u in pages if "/meet/time/city/" in u and len(inbound.get(u,()))<3]
 print("orphan pages",len(orphans),orphans[:5]); print("hubs <3 inbound",len(weakhubs),weakhubs[:5])
 broken=[r for r in res if r[1]!=200]
 checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
- "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,**miss}
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,"llms":llmsbad,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
 raise SystemExit(len(fails))
