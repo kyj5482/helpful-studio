@@ -29,6 +29,13 @@ const { chromium } = require('playwright');
     const tip = /with a mouse/.test(await p.textContent('body')); ok(vw < 500 ? !tip : tip, vw + 'px mouse-drag tip only on hover devices (' + tip + ')');
     await p.goto(base + '#/p/abcdefabcdef?slot=0&as=Tom'); await p.waitForSelector('text=One tap to answer');
     await p.click('text=Pick other times'); ok(!(await p.$('text=One tap to answer')), vw + 'px "Pick other times" dismisses card');
+    await p.evaluate(s => { const m = JSON.parse(localStorage.getItem('meetMock')); m.fin = { poll: { id: 'fin', title: 'Fin', slots: s, duration: 75, finalSlot: s[1] }, org: 'x', votes: { Mina: [s[1]], Alexandra: [s[2]] } }; localStorage.setItem('meetMock', JSON.stringify(m)); }, slots);
+    await p.goto(base + '#/p/fin'); await p.waitForSelector('.card.final .zl');
+    const fz = await p.evaluate(() => { const lis = [...document.querySelectorAll('.final .zl li')], cb = [...document.querySelectorAll('.final .calrow > *')].map(e => Math.round(e.getBoundingClientRect().width));
+      return { n: lis.length, seoul: lis.some(l => /Seoul/.test(l.textContent)), maxH: Math.max(...lis.map(l => l.getBoundingClientRect().height)), cb, cant: document.querySelector('.final .cant')?.textContent || '' }; });
+    ok(fz.n >= 3 && !fz.seoul && fz.maxH < 30, vw + 'px final card: other-zone list skips own zone, one line per zone ' + JSON.stringify(fz));
+    ok(fz.cb.length === 2 && Math.abs(fz.cb[0] - fz.cb[1]) <= 2 && /Can't make it: Alexandra/.test(fz.cant), vw + 'px final card: equal calendar buttons + can\'t-make-it line');
+    await p.screenshot({ path: out + '/quick-final-' + vw + '.png', fullPage: true });
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
   }
