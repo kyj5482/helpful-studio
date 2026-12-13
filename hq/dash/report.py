@@ -3,10 +3,12 @@
 Reads hq/dash/meet-kpis.csv, meet-refs.csv, meet-views.csv (written daily by kpi.yml).
 Usage: python3 hq/dash/report.py [days=7]   -> prints markdown (paste into weekly.md / Slack).
 DAU proxy = meet + poll page views per day (cookieless counter; one person can count >1)."""
-import csv, os, sys, collections
+import csv, os, sys, collections, datetime
 
 D = os.path.dirname(os.path.abspath(__file__))
-days = int(sys.argv[1]) if len(sys.argv) > 1 else 7
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+WEEKLY = '--weekly' in sys.argv  # also print Korean lines for weekly.md '지표' blanks
+days = int(args[0]) if args else 7
 
 
 def rows(name):
@@ -40,7 +42,14 @@ v = rows('meet-views.csv')
 if not v:
     out.append('- Page views: no rows yet (first completed UTC day lands on the next kpi.yml run)')
 else:
-    vd = sorted({r['day_utc'] for r in v})[-days:]
+    # zero-fill: a UTC day with NO human views writes NO rows, so it must still appear as 0 (E3 '3 days of 0' rule).
+    # Completed days run from the first view day up to (latest kpi.yml run date - 1).
+    seen = {r['day_utc'] for r in v}
+    last_done = max(seen)
+    if k:
+        last_done = max(last_done, (datetime.date.fromisoformat(max(k)) - datetime.timedelta(days=1)).isoformat())
+    d0 = datetime.date.fromisoformat(min(seen))
+    vd = [(d0 + datetime.timedelta(days=i)).isoformat() for i in range((datetime.date.fromisoformat(last_done) - d0).days + 1)][-days:]
     by_day = collections.defaultdict(lambda: collections.Counter())
     by_ref = collections.Counter()
     v = list({(r['day_utc'], r['page'], r['ref']): r for r in v}.values())  # defensive: last row per day+page+ref
@@ -86,6 +95,19 @@ else:
         else:
             out.append(f"- E4 readout needs ≥5 /meet/ views on step days (have {tot_s['meet']})")
     dau = by_day[vd[-1]]['meet'] + by_day[vd[-1]]['poll']
-    out.append(f"- Latest DAU proxy {dau} → gap to 10,000 = {10000 - dau}")
+    out.append(f"- Latest DAU proxy {dau} ({vd[-1]}) → gap to 10,000 = {10000 - dau}")
+    if WEEKLY:  # paste-ready Korean lines for hq/dash/weekly.md
+        allp = ['meet', 'poll', 'clock', 'pair', 'hub', 'time']
+        tp = collections.Counter()
+        for d in vd:
+            for pg in allp:
+                tp[pg] += by_day[d][pg]
+        out += ['', '### weekly.md 붙여넣기용', f"- 사람 방문 합계({vd[0][5:]}~{vd[-1][5:]}): {sum(tp.values())}회 · 일별 /meet/+poll: " + ' · '.join(f"{d[5:]} {by_day[d]['meet'] + by_day[d]['poll']}" for d in vd),
+                '- 페이지별 방문: ' + ' · '.join(f"{pg} {tp[pg]}" for pg in allp),
+                '- 유입 경로: ' + (', '.join(f"{r} {n}" for r, n in by_ref.most_common()) or '없음')]
+        if kd:
+            out.append(f"- 실제 폴 24h/7일: {last.get('real_polls_24h') or '?'} / {last.get('real_polls_7d') or '?'} · 실제 투표 24h: {last.get('real_votes_24h') or '?'} ({kd[-1]} 행)")
+        zero = [d for d in vd if not any(by_day[d][pg] for pg in allp)]
+        out.append(f"- 방문 0인 날: {', '.join(d[5:] for d in zero) or '없음'} (E3: 연속 3일 0이면 페이지 작업 중단)")
 
 print('\n'.join(out))
