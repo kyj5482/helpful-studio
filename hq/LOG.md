@@ -1,4 +1,3 @@
-2026-12-13 07:25 UTC | PLANNER-LIGHT | 2 searches 0 own (17th day); Koalendar planner only pre-send overlay (not poll); no prune
 2026-12-13 07:55 UTC | PRODUCT | organizer grid live 'N more days' cue above grid + fade; scrollcue +organizer; LIVE PASS
 2026-12-13 08:55 UTC | QA | LIVE qa-all 18/18; retire ux-availability; ux.js URL-arg folder bug; qa-all orphan-test guard + local ux/resize
 2026-12-13 09:55 UTC | PLANNER-LIGHT | 1 search 0 own (19th day); wedge unclaimed; no prune; PLAN §12-13 archived
@@ -10,3 +9,4 @@
 - 2026-12-13 21:25 UTC QA: Pages empty-body incident (77 URLs, ~35 min) fixed by redeploy; crawl empty200 + pages.yml smoke step added.
 2026-12-13 21:55 UTC | DISTRIBUTION | kit '업무시간'→'편한 현지 시간' (START-HERE, O01); weekly draft 28 days; kit URLs 200 non-empty; two-minute PASS
 2026-12-13 22:25 UTC | PLANNER-LIGHT | 1 search 0 own (29th day; SERP summary: no poll marks who'd be asleep → wedge holds); no prune; PLAN §15–19 archived
+2026-12-13 23:40 UTC | GROWTH | POLL_GUIDES += outside-company + freelancer guides (inbound 1-2 → 23-24); search 0 own (30th day)
