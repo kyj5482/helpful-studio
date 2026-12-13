@@ -151,6 +151,7 @@ function viewHome() {
     const tzp = pq.get('tz'); if (tzp && okz(tzp)) st.tz = CANON[tzp] || tzp;
     st.guests = pq.getAll('g').filter(z => okz(z)).map(z => CANON[z] || z).filter((z, i, a) => z !== st.tz && a.indexOf(z) === i).slice(0, 8);
   } catch {}
+  const fromLink = st.guests.length > 0;
   const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, id: 'title', 'aria-label': 'Meeting name (optional)' });
   const summary = el('p', { class: 'hint' }), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
@@ -240,12 +241,15 @@ function viewHome() {
     try { const r = await api('POST', '/api/polls', { title: title.value.trim() || (st.guests.length ? 'Meeting with ' + st.guests.slice(0, 3).map(zlabel).join(', ') : 'Meeting'), slots: s, duration: st.dur, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); localStorage.setItem('org_' + r.id, r.orgToken); try { if (st.guests.length) localStorage.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
+  const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
+  // visitors from a guide / city-pair link arrive with guests set and days + hours auto-filled: say so and offer a jump to the grid (Create sits right below it)
+  const linkCue = fromLink ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.'), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : null;
   const root = el('div', {}, myPollsCard(),
-    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), gbox,
+    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), linkCue, gbox,
       el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal), 'meet_s3'),
-    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4'),
+    card4,
     el('div', { class: 'card' }, summary, go, msg));
   setDays(wk(0));   drawG(); return root;
 }

@@ -29,5 +29,19 @@ const cases = [
     console.log(`${ok ? 'PASS' : 'FAIL'} ${qs || '(no ref)'} referer=${referer || '-'} -> ${got} (want ${want})${leak ? ' LEAK ' + leak[0] : ''}`);
     await ctx.close();
   }
+  { // guide / city-pair deep link: guests prefilled → 'pre-filled' cue in card 1, jump lands on the hours grid, Create works without touching anything else
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); let body = null;
+    await p.route('**/api/polls**', r => { if (r.request().method() === 'POST') { body = JSON.parse(r.request().postData() || '{}'); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"abcdefghjkmn","orgToken":"x"}' }); } return r.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"mock"}' }); });
+    await p.goto(BASE + '?ref=guide#/?g=America/New_York&g=Europe/London'); await p.waitForTimeout(300);
+    const cue = await p.locator('.linkcue').innerText().catch(() => '');
+    await p.click('.linkcue button'); await p.waitForTimeout(900);
+    const top = await p.evaluate(() => document.getElementById('hours').getBoundingClientRect().top);
+    await p.click('text=Create poll →'); await p.waitForTimeout(400);
+    const ok1 = /New York \+ London added/.test(cue) && Math.abs(top) < 120 && body && body.ref === 'guide' && body.slots && body.slots.length > 0; if (!ok1) fail++;
+    console.log(`${ok1 ? 'PASS' : 'FAIL'} deep-link cue: "${cue.split('\n')[0]}" jump top=${Math.round(top)} create=${body ? body.slots.length + ' slots' : 'none'}`);
+    await p.goto(BASE); await p.waitForTimeout(300); const none = await p.locator('.linkcue').count(); if (none) fail++;
+    console.log(`${none ? 'FAIL' : 'PASS'} no cue without deep-linked guests`);
+    await ctx.close();
+  }
   await b.close(); console.log(fail ? `REF TEST FAIL (${fail})` : 'REF TEST PASS'); process.exit(fail ? 1 : 0);
 })();
