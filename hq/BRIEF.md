@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 04:35 UTC (DISTRIBUTION: kit links 10/10 200; weekly.md Monday draft refreshed incl. E4 row)
-Prev: 2026-12-13 04:10 UTC (QA: E4 beacons verified LIVE; report.py funnel table; qa-all 18/18 LIVE PASS)
+Updated: 2026-12-13 04:55 UTC (PLANNER-LIGHT §15: 0 own 15th day; Samay GitHub repo ranks for no-sign-up tz poll query → repo About lever; no prune)
+Prev: 2026-12-13 04:35 UTC (DISTRIBUTION: kit links 10/10 200; weekly.md Monday draft refreshed incl. E4 row)
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
@@ -36,6 +36,6 @@ Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, fol
 - 12-13 04:25 distribution: no new data; kit links 10/10 200; weekly.md draft refreshed (12-12 numbers, E4 funnel placeholder, E3 not tripped). DAU 0–3.
 - 12-13 03:55 QA: E4 beacons LIVE OK; report.py funnel step table; LIVE qa-all 18/18 PASS; API headers OK; cost $0.
 - 12-13 03:25 growth: pair (166) + hub (33) CTAs → /meet/?ref=pair (was referrer-only); site-crawl 'pcta' guard; LIVE crawl PASS, two-minute PASS, CTA click 390 prefills Seoul+London (screenshot read). E2 0 own (14th day); pages.dev/vercel.app tools rank → subdomain not the blocker.
-- 12-13 03:10 product: E4 step beacons shipped (meet_s2/s3/s4/meet_share) + steps.playwright.js; LIVE steps + two-minute + a11y PASS, 390/1000 screenshot read.
+- 12-13 04:55 planner-light: §15, 2 searches 0 own; Samay repo ranks → repo About; no prune. DAU 0–3.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55) → (autofill label + LIVE dark grid DONE 12-12 18:55) → (2-line day headers DONE 12-12 20:25) → (share card buttons DONE 12-12 22:55) → (voter strip scroll cue DONE 12-13 00:25) → guide→/meet/ landing (12-12 views came via ref=guide) or organizer swipehint live count; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
