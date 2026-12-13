@@ -6,3 +6,4 @@
 - 2026-12-13 02:25 UTC PLANNER: PLAN §14, DECISIONS, START-HERE ① name note, BRIEF (E4 top).
 - 2026-12-13 03:55 UTC QA: E4 beacons verified LIVE; report.py funnel step table; qa-all 18/18 LIVE PASS
 2026-12-13 04:55 UTC | PLANNER-LIGHT | 2 searches 0 own (15th day); Samay repo ranks → repo About lever; no prune
+2026-12-13 06:55 UTC | DISTRIBUTION | kit links 9/9 200; weekly draft: real_7d=6 ages out 12-14/15 note; no new data
