@@ -12,7 +12,7 @@ To hand someone a ready-to-fill poll, link https://kyj5482.github.io/helpful-stu
 
 ## Guides
 - [How to Schedule a Meeting Across Time Zones (Without the Email Chain)](https://kyj5482.github.io/helpful-studio/blog/how-to-schedule-a-meeting-across-time-zones/): A practical method for finding a meeting time for people in different time zones: pick a window, convert for each person, avoid DST traps, and send one poll link.
-- [When2meet and Doodle Alternatives for Different Time Zones (2026 Comparison)](https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/): Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Morgen, Calendly, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls.
+- [When2meet and Doodle Alternatives for Different Time Zones (2026 Comparison)](https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/): Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Morgen, Calendly, SavvyCal, Zoom, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls.
 - [How to Find a Meeting Time That Works for Everyone in 3+ Time Zones](https://kyj5482.github.io/helpful-studio/blog/find-a-meeting-time-for-three-time-zones/): Computed 2027 tables for nine common three-city groups (San Francisco, New York, London, Berlin, Bangalore, Singapore, Tokyo, Seoul, Sydney): when everyone fits 9 to 6, the least-bad hour when nobody does, and how to share the pain fairly.
 - [Scheduling a Meeting With People Outside Your Company](https://kyj5482.github.io/helpful-studio/blog/schedule-meeting-with-people-outside-your-company/): Calendar free/busy sharing only works inside one organization. Here is a simple way to find a time with clients, vendors or partners without back-and-forth emails.
 - [Async vs Live Meetings Across Time Zones: When to Skip the Call](https://kyj5482.github.io/helpful-studio/blog/async-vs-live-meetings-across-time-zones/): A practical rule for distributed teams: when a written update beats a live call, how much overlap you actually need, and how to find the one shared hour when you do meet.
@@ -276,11 +276,11 @@ Meeting with three or more time zones? See [computed least-bad hours for nine co
 
 # When2meet and Doodle Alternatives for Different Time Zones
 
-**Short answer:** For a group spread across time zones, the question that matters is not "which poll is prettiest" but **does every voter see the options in their own local time, on their own calendar date?** When2meet does this only in its *Specific Dates* mode. Doodle, Rallly, Morgen, Calendly meeting polls and Overlap convert automatically. If you also want no account for anyone and no ads, [Overlap](../../meet/?ref=guide), Morgen's free scheduling poll and Rallly (open source, 3 open polls on its free plan) are the ones to try first. Below: a comparison checked against each tool's own help pages in December 2026, then four mistakes that break cross-time-zone polls no matter which tool you use.
+**Short answer:** For a group spread across time zones, the question that matters is not "which poll is prettiest" but **does every voter see the options in their own local time, on their own calendar date?** When2meet does this only in its *Specific Dates* mode. Doodle, Rallly, Morgen, Calendly and SavvyCal meeting polls and Overlap convert automatically. If you also want no account for anyone and no ads, [Overlap](../../meet/?ref=guide), Morgen's free scheduling poll and Rallly (open source, 3 open polls on its free plan) are the ones to try first. Below: a comparison checked against each tool's own help pages in December 2026, then four mistakes that break cross-time-zone polls no matter which tool you use.
 
 ## 1. Comparison: time zones, accounts, cost
 
-Checked on 11 December 2026 from each tool's help pages, pricing page or page source. Plans change, so check the tool's own site before you rely on a limit.
+Checked on 11 December 2026 (SavvyCal and Zoom on 13 December) from each tool's help pages, pricing page or page source. Plans change, so check the tool's own site before you rely on a limit.
 
 | Tool | Each voter sees own zone? | Accounts, free plan, ads |
 |---|---|---|
@@ -290,6 +290,8 @@ Checked on 11 December 2026 from each tool's help pages, pricing page or page so
 | Crab Fit | Yes; one click to event zone | No accounts; free (donations); open source |
 | Morgen scheduling poll | Yes; voter can switch | No accounts; free, no poll limit; answers close after 90 days |
 | Calendly polls | Yes | Organizer account; all plans; 40 slots, 40 people |
+| SavvyCal polls | Yes | Organizer free account; voters no account (give name + email); free, no poll or voter limit, no ads |
+| Zoom Scheduler poll | Not documented | Organizer Zoom account (free Scheduler Basic); voters no account |
 | Outlook poll | Not documented | Microsoft 365 business plan |
 | [Overlap](../../meet/?ref=guide) | Yes; voter can switch | No accounts; free, no poll limit; no ads |
 
@@ -342,6 +344,8 @@ Every tool that converts automatically has to guess the voter's zone, usually fr
 **Does Doodle show times in each participant's time zone?** Yes. According to Doodle's help center, each participant sees the options in their own zone, taken from account or browser settings, regardless of the organizer's zone.
 
 **What is a free Doodle alternative without ads or sign-up?** Rallly, Crab Fit, Morgen's scheduling poll and Overlap all let guests vote without an account when we checked in December 2026. Morgen and Overlap also need no account or email from the organizer; Overlap additionally shades your own hour grid with each guest's local time before you send the poll.
+
+**What is the best free meeting poll for an international team?** It depends on who has accounts. If everyone already uses Zoom or SavvyCal, their free polls work and voters need no account (SavvyCal states that every voter sees their own time zone; Zoom's poll page does not say). If the guests are at other companies and nobody wants to sign up, use a poll where neither side needs an account: Morgen, Rallly or [Overlap](../../meet/?ref=guide). In every case, offer real dates, not weekdays, and check one option from the farthest guest's zone before you send.
 
 **Why does my poll show the wrong time for someone in another country?** Usually the poll used weekdays instead of dates, the options span a daylight-saving change, or the voter's device is set to the wrong zone. Check one option from that voter's zone before sending.
 
