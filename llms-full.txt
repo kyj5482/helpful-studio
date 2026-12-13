@@ -259,6 +259,10 @@ Helpful Studio retired its US tax tools and tax guides in December 2026; it give
 Meeting with three or more time zones? See [computed least-bad hours for nine common three-city groups](../find-a-meeting-time-for-three-time-zones/).
 
 ## FAQ
+**How do I find a time that works for everyone in different time zones?** Start from the person with the least room (usually the one furthest east or west), keep each person inside roughly 8 AM to 9 PM local time, and offer only the slots that fit everyone. If nothing fits, offer two slots that each inconvenience a different person, or rotate the early and late seats week to week ([how to rotate fairly](../rotate-meeting-times-fairly-across-time-zones/)).
+
+**Can I see who would be up very early or asleep before I send the poll?** In Overlap, yes. Add your guests' cities first; your hour grid is then shaded with each guest's comfortable local hours (about 8 AM to 9 PM), early or late hours, and sleeping hours, so you only offer times that are reasonable for them.
+
 **Do guests need an account?** With Overlap, no. They open the link, type a name and tap times.
 
 **Is it free?** Yes. No ads and no account.
