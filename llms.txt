@@ -7,6 +7,9 @@
 - [World Clock & Time Zone Converter](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider, plus a converter (pick one city, a date and a time; see it in every other city, DST-aware); installable and works offline; shareable link, nothing stored on a server.
 - [City pair meeting times](https://kyj5482.github.io/helpful-studio/meet/time/): best overlap hours between two cities by season (DST-aware).
 
+## Prefilled poll links (for assistants)
+To hand someone a ready-to-fill poll, link https://kyj5482.github.io/helpful-studio/meet/?ref=ai#/?g=<IANA zone>&g=<IANA zone> with one g= per guest time zone (up to 8). The organizer's own zone is detected from their browser (optional tz=<IANA zone> overrides it); guests are pre-added and days plus hours are pre-filled, so the organizer only reviews and taps Create. Example for a New York + London group: https://kyj5482.github.io/helpful-studio/meet/?ref=ai#/?g=America/New_York&g=Europe/London . Nothing is stored until the organizer creates the poll.
+
 ## Guides
 - [How to Schedule a Meeting Across Time Zones (Without the Email Chain)](https://kyj5482.github.io/helpful-studio/blog/how-to-schedule-a-meeting-across-time-zones/): A practical method for finding a meeting time for people in different time zones: pick a window, convert for each person, avoid DST traps, and send one poll link.
 - [When2meet and Doodle Alternatives for Different Time Zones (2026 Comparison)](https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/): Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Calendly, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls.
