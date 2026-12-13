@@ -2,7 +2,8 @@ const { chromium } = require('playwright');
 (async()=>{
  const b = await chromium.launch();
  const mk = async (tz, vw, vh)=>{ const c = await b.newContext({timezoneId:tz, viewport:{width:vw,height:vh}, deviceScaleFactor:2}); const p = await c.newPage(); await p.route('**/config.js', r=>r.fulfill({body:"window.MEET_API='';",contentType:'text/javascript'})); p._errs=[]; p.on('pageerror',e=>p._errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')p._errs.push(m.text())}); return p; };
- const out = process.argv[2]||'shots';
+ // argv[2] = screenshot DIR (not a URL: a URL here once created a tracked 'http:/localhost…' folder)
+ const out = (a=>a&&!/^[a-z]+:\/\//i.test(a)?a:require('fs').mkdtempSync(require('os').tmpdir()+'/ux-'))(process.argv[2]);
  const p = await mk('America/Los_Angeles', 1000, 1400);
  await p.goto('http://localhost:8765/meet/index.html');
  await p.screenshot({path:out+'/home-desktop.png', fullPage:true});
