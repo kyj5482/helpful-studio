@@ -8,3 +8,4 @@
 2026-12-13 09:55 UTC | PLANNER-LIGHT | 1 search 0 own (19th day); wedge unclaimed; no prune; PLAN §12-13 archived
 2026-12-13 10:25 UTC | PRODUCT | 390 grid range label wraps only after dash; scrollcue guard; .ics already exists
 2026-12-13 12:55 UTC | PRODUCT | voter final card: zone list rows, own zone skipped, can't-make-it line, equal calendar buttons; quickvote guard
+2026-12-13 14:25 UTC | DISTRIBUTION | no new KPI; organizer final card: copy button joins equal .calrow, scroll final card into view; duration guard

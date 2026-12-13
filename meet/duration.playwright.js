@@ -21,7 +21,10 @@ const { chromium } = require('playwright');
     // organizer: vote one slot, then pick it as the final time
     const slot = await p.$('[data-s]'); if (slot) { await slot.click(); await p.fill('input[placeholder="Your name"]', 'Ana'); const sv = await p.$('text=/^Save /'); if (sv) { await sv.click(); await p.waitForTimeout(400); } }
     const pick = await p.$('text=Pick this time');
-    if (pick) { await pick.click(); await p.waitForSelector('.card.final'); const f = await p.textContent('.card.final p');
+    if (pick) { await pick.click(); await p.waitForSelector('.card.final'); await p.waitForTimeout(900); const f = await p.textContent('.card.final p');
+      // 12-13 distribution: after 'Pick this time' the final card must be on screen (phone: it was ~900px above the tapped button, off screen)
+      const ft = await p.$eval('.card.final', e => { const r = e.getBoundingClientRect(); return [Math.round(r.top), innerHeight]; }); ok(ft[0] >= -2 && ft[0] < ft[1] / 2, vw + ' final card scrolled into view after Pick (top ' + ft[0] + 'px)');
+      const bw = await p.$$eval('.card.final .calrow > *', es => es.map(e => Math.round(e.getBoundingClientRect().width))); ok(bw.length === 3 && Math.max(...bw) - Math.min(...bw) <= 2, vw + ' final card buttons equal width (copy + .ics + Google) ' + JSON.stringify(bw));
       ok(/\(1 hr 15 min\)/.test(f) && !/75 min/.test(f), vw + ' final card: "' + f.trim().slice(0, 60) + '"');
       await p.screenshot({ path: out + '/duration-final-' + vw + '.png', fullPage: true });
       // calendar exports carry everyone's local times + the poll link (12-11 distribution: viral loop + attendees can re-check)

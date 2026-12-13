@@ -232,3 +232,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-13 10:25 UTC (2:25 AM PT 12-13) product (funnel polish): at 390px every pre-selected 9–5 block's top cell read '9 AM–5' / 'PM' — the time split mid-word in all 5 columns, the first thing seen in the hours card.
   Now: the label is two unbreakable pieces with a break opportunity only after the dash → '9 AM–' / '5 PM'; 1000px still one line.
   Guard: scrollcue.playwright.js 'range labels never split inside a time' (390 light/dark + 1000) — FAILS on pre-fix LIVE, PASS locally.
+2026-12-13 11:25 UTC (3:25 AM PT 12-13) QA (voter 390 walk-through): the voter grid hint told phone users 'Tip: with a mouse you can also drag across several times' — noise on touch, where drag is off by design (#11).
+  Now: the mouse tip shows only on hover-capable devices; phones keep 'Darker blue = more people said yes.'
+  Guard: quickvote.playwright.js 390 runs as mobile+touch and asserts the tip is absent (1000 present) — FAILED on pre-fix LIVE, PASS locally.
