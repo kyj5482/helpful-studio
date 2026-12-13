@@ -42,6 +42,10 @@ const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = pr
   const before = await p.$$eval('.ac.on', a => a.length); const s = await box(col[1]);
   const sw = []; for (let i = 0; i <= 8; i++) sw.push([s.x + s.width / 2, s.y + s.height / 2 + i * 25]);
   await touch(sw); ok((await p.$$eval('.ac.on', a => a.length)) === before, 'vertical finger swipe over cells selects nothing');
+  const gh = await p.$eval('.ghelp', e => e.textContent).catch(() => '');
+  ok(/^Tap a time/.test(gh) && !/mouse|Click|Teams/i.test(gh), 'organizer grid hint is touch-only wording: ' + gh.slice(0, 50));
+  const sm = await p.evaluate(() => document.body.innerText.match(/\d+ time options? selected across [^\n]*/)?.[0] || '');
+  ok(!sm || !/\(s\)/.test(sm), 'selection summary pluralizes days: ' + sm);
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); console.log(fails ? 'TOUCH FAIL' : 'TOUCH PASS'); process.exit(fails ? 1 : 0);
 })();
