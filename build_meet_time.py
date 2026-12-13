@@ -198,7 +198,7 @@ def page(a,b):
     rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
     relhtml=f'<li><a href="../city/{a}/">{na}: meeting times with every city</a></li><li><a href="../city/{b}/">{nb}: meeting times with every city</a></li>'
     relhtml+="".join(f'<li><a href="../{x}-and-{y}/">{C[x][0]} and {C[y][0]}</a></li>' for x,y in rel)
-    link=f"../../#/?tz={za}&g={zb}"
+    link=f"../../?ref=pair#/?tz={za}&g={zb}"
     guide=guide_for(za,zb)
     relhtml+=f'<li><a href="{BASE}/blog/{guide[0]}/">{guide[1]}</a></li>' if guide else ""
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
@@ -274,7 +274,7 @@ def hub(c):
 <nav><a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a></nav>
 <h1>Best Time to Meet With {n}</h1>
 <p><strong>Short answer:</strong> {esc(short)}</p>
-<p><a class="cta" href="../../../#/?tz={z}">Poll your {n} group in 2 minutes →</a></p>
+<p><a class="cta" href="../../../?ref=pair#/?tz={z}">Poll your {n} group in 2 minutes →</a></p>
 <h2>Time now in {n}</h2>
 <p>{n} is on {utc_txt}. <a href="../../../clock/#add={z}">See the current time in {n} next to your own clock →</a> (free world clock, works offline, no sign-up)</p>
 <h2>{n} vs {len(partners)} cities</h2>
