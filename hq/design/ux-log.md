@@ -1,6 +1,3 @@
-2026-12-13 00:25 UTC (4:25 PM PT 12-12) product: voter 'Tap every time that works for you' strip at 390 with 5 days showed 2.5 columns, 3rd clipped, no cue that 2 more days exist.
-  Now: right-edge fade only while more days are hidden + bold hint '↔ 2 more days — swipe sideways →' (→ '← Swipe back for earlier days' at end); no cue at 1000 or when days fit (founder #13 rule kept).
-  Candidate (funnel): first views 12-12 = /meet/ 3 (guide 2, alt 1) → check guide→/meet/ landing copy; organizer grid uses static swipehint, could share the same live count.
 2026-12-13 01:25 UTC (5:25 PM PT 12-12) QA: LIVE guide→tool handoff — US–Europe guide CTA 'Poll your US + Europe group in 2 minutes →' opens /meet/ with New York + London already chosen (390 screenshot read).
   Guard: site-crawl.py checks every meeting guide has a ?ref=guide CTA with valid prefilled zones.
   Candidate (product): organizer auto-detected 'UTC' zone in headless looks odd but real users get their own zone — no action.
@@ -10,3 +7,6 @@
 2026-12-13 02:58 UTC product (E4): /meet/ had 3 views on 12-12 and 0 polls, but no way to see where organizers stop.
   Now: first touch of cards 1-2 / 3 / 4 and poll created each add 1 to the cookieless daily tally (meet_s2/s3/s4/meet_share, once per tab session, ref word only); worker whitelist + privacy line.
   Guard: meet/steps.playwright.js (in qa-all, mocked API) — step fires once, only after interaction, no repeats on reload. Readout 12-19.
+2026-12-13 03:55 UTC QA (E4): step beacons accepted LIVE (200, bot UA uncounted); no readout possible yet (first meet_s* row lands with the 12-13 kpi.yml run).
+  report.py now prints the organizer funnel (view → guests/name → days → hours → created) and names the biggest drop at ≥5 /meet/ views.
+  Guard: steps excluded from page-view/DAU totals so the DAU proxy is not inflated by funnel beacons.
