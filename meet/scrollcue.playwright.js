@@ -22,5 +22,23 @@ const { chromium } = require('playwright');
     const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= vw, tag + ' no page h-scroll ' + sw);
     ok(!errs.length, tag + ' no errors ' + errs.join('|')); await c.close();
   }
+  // Organizer 'When can YOU meet?' grid: same live cue on .agridwrap (5 days fit at 390 → no cue; 8 days → 'N more days', end → 'back').
+  for (const [vw, vh, dark] of [[390, 844, 0], [390, 844, 1], [1000, 900, 0]]) {
+    const c = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: vw, height: vh }, colorScheme: dark ? 'dark' : 'light' }); const p = await c.newPage();
+    await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    const errs = []; p.on('pageerror', e => errs.push(e.message)); const tag = 'organizer ' + vw + 'px' + (dark ? ' dark' : '');
+    await p.goto(base); await p.getByRole('button', { name: 'Next 5 weekdays' }).click(); await p.waitForSelector('.agridwrap'); await p.waitForTimeout(250);
+    const st = () => p.evaluate(() => { const g = document.querySelector('.agridwrap'), h = document.querySelector('.swipehint'); return { over: g.scrollWidth > g.clientWidth + 4, more: g.classList.contains('more'), shown: getComputedStyle(h).display !== 'none', t: h.textContent }; });
+    const s0 = await st(); ok(s0.over ? (s0.more && s0.shown) : (!s0.more && !s0.shown), tag + ' 5 days: ' + (s0.over ? 'cue "' + s0.t + '"' : 'fits, no cue'));
+    await p.getByRole('button', { name: 'Next month' }).click(); for (let i = 0; i < 3; i++) await p.locator('.cal button:not(.past):not(.sel)').nth(8).click();
+    await p.waitForTimeout(300); const s1 = await st();
+    if (s1.over) { ok(s1.more && s1.shown && /more day/.test(s1.t), tag + ' 8 days cue: ' + s1.t); await p.locator('.swipehint').scrollIntoViewIfNeeded(); await p.screenshot({ path: out + '/orgcue-' + vw + (dark ? 'd' : '') + '.png' });
+      await p.evaluate(() => { const g = document.querySelector('.agridwrap'); g.scrollLeft = g.scrollWidth; }); await p.waitForTimeout(200);
+      const s2 = await st(); ok(!s2.more && /back/.test(s2.t), tag + ' at end: no fade, "' + s2.t + '"');
+    } else ok(!s1.more && !s1.shown, tag + ' 8 days fit → no cue');
+    if (vw === 390) ok(s1.over, tag + ' 8 days overflow at 390 (cue exercised)');
+    const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= vw, tag + ' no page h-scroll ' + sw);
+    ok(!errs.length, tag + ' no errors ' + errs.join('|')); await c.close();
+  }
   await b.close(); console.log(fail ? 'SCROLLCUE FAIL' : 'SCROLLCUE PASS'); process.exit(fail ? 1 : 0);
 })();
