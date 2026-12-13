@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 11:25 UTC (QA: LIVE 18/18; voter mouse-drag tip hidden on touch + quickvote guard)
-Prev: 2026-12-13 10:55 UTC (GROWTH: Morgen added to alternatives guide; 0 own 20th day; rebuild needs git fetch --unshallow)
+Updated: 2026-12-13 11:55 UTC (DISTRIBUTION: no new data → fixed 390 save toast 2-line wrap; quickvote guard)
+Prev: 2026-12-13 11:25 UTC (QA: LIVE 18/18; voter mouse-drag tip hidden on touch + quickvote guard)
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
@@ -33,8 +33,8 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-13 11:25 QA: LIVE qa-all 18/18; voter hint 'with a mouse you can also drag' now hover-devices only (quickvote 390 = mobile+touch asserts it). Next product: 390 'Saved ✓ Thanks, Mina' toast wraps 2 lines over the hint.
+- 12-13 11:55 DIST: no new KPI; toast fix (.toast width:max-content, max 100vw−32px) — 390 save toast now 1 line; quickvote asserts. Next product: voter final card 390 walk-through.
+- 12-13 11:25 QA: LIVE qa-all 18/18; voter hint 'with a mouse you can also drag' now hover-devices only (quickvote 390 = mobile+touch asserts it).
 - 12-13 10:55 GROWTH: alternatives guide + FAQ/JSON-LD/llms-full now include Morgen (verified free, no accounts, own zone); E2 0 own (20th day). build.py lastmod is git-based → unshallow before rebuilding locally.
-- 12-13 10:25 PRODUCT: 390 hours grid block label split '9 AM–5'/'PM' → nowrap pieces + <wbr> after dash; scrollcue asserts. .ics/Google Calendar ALREADY in final card (not a todo).
 KPI summary: python3 hq/dash/report.py [days] [--weekly] → markdown (0-view days zero-filled up to last kpi run date−1; --weekly = Korean lines for weekly.md) (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55) → (autofill label + LIVE dark grid DONE 12-12 18:55) → (2-line day headers DONE 12-12 20:25) → (share card buttons DONE 12-12 22:55) → (voter strip scroll cue DONE 12-13 00:25) → (guide→/meet/ landing cue DONE 12-13 05:25) → (organizer swipehint live count DONE 12-13 07:55) → (stale ux-availability test retired 12-13 08:55) → (range label wrap DONE 12-13 10:25) → next: voter view 390 walk-through (one-tap card + final card) for funnel bugs; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
