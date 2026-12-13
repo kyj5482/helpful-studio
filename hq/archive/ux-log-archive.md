@@ -211,3 +211,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-13 01:55 UTC (5:55 PM PT 12-12) distribution (founder feedback #20): world clock 'Add a city' label was inline → input sat flush under it (0 px gap).
   Now .lab is block with 8px bottom margin (all 3 clock card titles); 390/1000 screenshot read, no h-scroll; converter test guards gap ≥6px.
   Lesson: Slack harvest must use oldest=<epoch of now-24h>; 00:55/01:25 fires reported '새 피드백 없음' despite a 16:58 PST founder message.
+2026-12-13 02:58 UTC product (E4): /meet/ had 3 views on 12-12 and 0 polls, but no way to see where organizers stop.
+  Now: first touch of cards 1-2 / 3 / 4 and poll created each add 1 to the cookieless daily tally (meet_s2/s3/s4/meet_share, once per tab session, ref word only); worker whitelist + privacy line.
+  Guard: meet/steps.playwright.js (in qa-all, mocked API) — step fires once, only after interaction, no repeats on reload. Readout 12-19.
