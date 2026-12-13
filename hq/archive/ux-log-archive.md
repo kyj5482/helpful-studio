@@ -199,3 +199,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-12 22:55 UTC (2:55 PM PT 12-12) product: share card at 390 reviewed — 'Copy guest link' / 'Copy email snippet' stacked at two different content widths (ragged left column).
   Now .sharebtns: equal-width pair (side by side ≤260px each at 1000, full-width stack ≤520px). 390 light/dark + 1000 screenshots read, 0 errors, no h-scroll.
   Candidate (funnel polish): voter strip 'WED, DEC' header clipped at right edge at 390 (intended peek, but no scroll cue) — consider fade/arrow cue.
+2026-12-12 23:55 UTC (3:55 PM PT 12-12) QA: LIVE qa-all 16/16 PASS; 23:25 change live (new-york-and-london links city/new-york/ + city/london/, BreadcrumbList).
+  Guard: site-crawl.py now FAILS on orphan sitemap pages (0 inbound internal links) and city hubs with <3 inbound links (now 0 orphans, 0 weak hubs).
+  Candidate (product): voter strip scroll cue at 390 (still open from 22:55).
