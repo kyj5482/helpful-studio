@@ -83,3 +83,4 @@
 2026-12-12 19:25 UTC DISTRIBUTION: Monday weekly review draft (weekly.md); no new KPI data
 2026-12-12 21:25 UTC QA: live 16/16; site-crawl guard dev files 404; 2-line headers verified live
 2026-12-12 21:55 UTC distribution: kpi.yml 2nd cron 00:07 UTC so views row isn't 17 h late
+2026-12-13 01:25 UTC QA: guide CTA verified live; site-crawl guard for guide CTAs

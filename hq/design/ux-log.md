@@ -1,6 +1,3 @@
-2026-12-13 08:55 UTC QA (test hygiene): two Playwright scripts lived outside qa-all; one (ux-availability) had silently rotted and wrote into tracked shots/, the other (ux) turned a URL argument into a committed 'http:/localhost…' folder.
-  Now: stale script retired; ux.js treats a URL arg as 'no dir' (temp dir); qa-all runs ux + resize on a local base and FAILS on any meet/*.playwright.js it does not run.
-  Guard: orphan check verified with a dummy zz.playwright.js (FAIL) and clean tree (pass); LIVE 18/18 PASS.
 2026-12-13 10:25 UTC (2:25 AM PT 12-13) product (funnel polish): at 390px every pre-selected 9–5 block's top cell read '9 AM–5' / 'PM' — the time split mid-word in all 5 columns, the first thing seen in the hours card.
   Now: the label is two unbreakable pieces with a break opportunity only after the dash → '9 AM–' / '5 PM'; 1000px still one line.
   Guard: scrollcue.playwright.js 'range labels never split inside a time' (390 light/dark + 1000) — FAILS on pre-fix LIVE, PASS locally.
@@ -10,3 +7,6 @@
 2026-12-13 11:55 UTC (3:55 AM PT 12-13) DISTRIBUTION slot, no new KPI/feedback → took top open product item: 390 voter 'Saved ✓ Thanks, Mina' toast wrapped to 2 lines (195px wide) over the grid hint.
   Cause: fixed toast at left:50% shrink-to-fit = width capped at half the viewport. Now width:max-content; max-width:100vw−32px; centered text → one line at 390 (89–301px), long toasts wrap inside 16px gutters.
   Guard: quickvote.playwright.js asserts save toast ≤1 line inside viewport at 390/1000 — FAILED on pre-fix LIVE, PASS locally; quick-done-390 shot read.
+2026-12-13 12:55 UTC (4:55 AM PT 12-13) product (voter final card, 390): 'In other zones: Seoul … · Los Angeles … · New York …' was one dense paragraph repeating the viewer's own zone; calendar buttons ragged widths; nobody listed as unable to attend.
+  Now: one 'City  time' row per other zone (aligned grid, own zone skipped), 'Can't make it: …' line, Download .ics / Google Calendar equal width (stacked full width on phones).
+  Guard: quickvote.playwright.js finalized-poll checks (no own zone, 1 line per zone, equal buttons, can't line) — PASS locally at 390/1000.
