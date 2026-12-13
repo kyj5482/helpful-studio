@@ -72,3 +72,4 @@
 - 12-12 05:55 UTC growth: OG on home/blog/feedback (build.py og()), clock page retitled 'World Clock & Time Zone Converter', llms clock entry; E2 still 0
 - 12-12 06:25 UTC QA: site-crawl.py now fails (exit = #fails) on missing title/desc/canonical/OG/og:image/viewport/lang/CSP, noindex, duplicate titles, broken links, tax stubs losing noindex.
 - 12-12 07:55 UTC product: invite email uses poll's own guest cities (zones_<id> local) + city names; two-minute test date bug fixed; LIVE qa-all 15/15
+- 12-12 08:25 UTC growth: entity-consistent JSON-LD (full name, publisher, featureList) on /meet/ + clock, home Organization/WebSite/ItemList, llms names; E2 still 0; LIVE CSP/crawl/two-minute PASS.

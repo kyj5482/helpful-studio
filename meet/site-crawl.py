@@ -1,5 +1,5 @@
 # QA crawl of the LIVE site: sitemap URLs 200, JSON-LD parses, per HTML page title/description/canonical/OG/og:image/viewport/lang/CSP meta, no noindex, unique titles,
-# internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
+# internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404, every meeting guide has a valid ?ref=guide CTA. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
 import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
 import os
@@ -61,13 +61,24 @@ print("tax stubs 200+noindex",len(STUBS)-len(stubbad),"/",len(STUBS),stubbad)
 DEV=["meet/qa-all.sh","meet/two-minute.playwright.js","meet/tz.test.js","meet/site-crawl.py","meet/perf-budget.py"]
 devpub=[d for d in DEV if get(B+d)[0]!=404]
 print("dev files 404",len(DEV)-len(devpub),"/",len(DEV),devpub)
+# 12-13 QA: guide->tool handoff (build.py GUIDE_POLL) — every meeting guide has a .gcta link to /meet/?ref=guide; prefilled g= zones must be valid IANA
+from zoneinfo import ZoneInfo
+gctabad=[]; gctan=0
+for u,(s,b) in pages.items():
+    if s!=200 or not re.match(re.escape(B)+r"blog/[^/]+/$",u) or "noindex" in b: continue
+    gctan+=1; m=re.search(r'class="gcta"><a href="([^"]+)"',b)
+    if not m or "meet/?ref=guide" not in m.group(1): gctabad.append(u); continue
+    for z in re.findall(r"g=([A-Za-z_/+-]+)",m.group(1).replace("&amp;","&")):
+        try: ZoneInfo(z)
+        except Exception: gctabad.append((u,z))
+print("guide CTA checked",gctan,"bad",len(gctabad),gctabad[:4])
 # orphans: every sitemap HTML page (except home) needs >=1 inbound internal link; city hubs >=3 (12-12 23:25 pair pages link both hubs)
 orphans=[u for u,(s,b) in pages.items() if s==200 and is_html(u) and u!=B and not inbound.get(u)]
 weakhubs=[(u,len(inbound.get(u,()))) for u in pages if "/meet/time/city/" in u and len(inbound.get(u,()))<3]
 print("orphan pages",len(orphans),orphans[:5]); print("hubs <3 inbound",len(weakhubs),weakhubs[:5])
 broken=[r for r in res if r[1]!=200]
 checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
- "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"orphans":orphans,"weakhubs":weakhubs,**miss}
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"orphans":orphans,"weakhubs":weakhubs,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
 raise SystemExit(len(fails))
