@@ -351,7 +351,7 @@ async function viewPoll(id, q) {
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
-      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, vhint, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: with a mouse you can also drag across several times.')),
+      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, vhint, el('p', { class: 'hint' }, 'Darker blue = more people said yes.' + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
       votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '',
       ownCard());
     bar.replaceChildren(poll.finalSlot ? '' : el('div', {}, name, saveBtn)); bar.style.display = poll.finalSlot ? 'none' : ''; updBar();
