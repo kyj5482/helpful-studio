@@ -29,6 +29,13 @@ const { chromium } = require('playwright');
     const errs = []; p.on('pageerror', e => errs.push(e.message)); const tag = 'organizer ' + vw + 'px' + (dark ? ' dark' : '');
     await p.goto(base); await p.getByRole('button', { name: 'Next 5 weekdays' }).click(); await p.waitForSelector('.agridwrap'); await p.waitForTimeout(250);
     const st = () => p.evaluate(() => { const g = document.querySelector('.agridwrap'), h = document.querySelector('.swipehint'); return { over: g.scrollWidth > g.clientWidth + 4, more: g.classList.contains('more'), shown: getComputedStyle(h).display !== 'none', t: h.textContent }; });
+    // 'Which days?' card: quick chips on ONE line (no orphan 'Clear days' chip), summary '5 days · Mon … – Fri …' on one line + Clear link; Clear empties, chip refills.
+    const ds = () => p.evaluate(() => { const r = document.querySelector('.dayq'), d = document.querySelector('.dsum'), sp = d && d.querySelector('span'), tops = r ? [...r.children].map(x => Math.round(x.getBoundingClientRect().top)) : [];
+      return { chips: r ? r.children.length : 0, oneRow: new Set(tops).size === 1, t: d ? d.textContent : '', oneLine: !!sp && sp.getClientRects().length === 1 && sp.getBoundingClientRect().height < 30 && sp.scrollWidth <= sp.clientWidth + 1 }; });
+    const d0 = await ds(); ok(d0.chips === 2 && d0.oneRow, tag + ' day chips on one row (' + d0.chips + ')');
+    ok(/^5 days · \w{3} \w{3} \d+ – \w{3} \w{3} \d+Clear$/.test(d0.t) && d0.oneLine, tag + ' days summary one line: "' + d0.t + '"');
+    await p.getByRole('button', { name: 'Clear all days' }).click(); const d1 = await ds(); ok(/^No days picked/.test(d1.t) && !(await p.$('.ac')), tag + ' Clear empties days + grid');
+    await p.getByRole('button', { name: 'Next 5 weekdays' }).click(); await p.waitForSelector('.agridwrap'); await p.waitForTimeout(200);
     const s0 = await st(); ok(s0.over ? (s0.more && s0.shown) : (!s0.more && !s0.shown), tag + ' 5 days: ' + (s0.over ? 'cue "' + s0.t + '"' : 'fits, no cue'));
     // Block range labels ('9 AM–5 PM') may wrap only after the dash — never '9 AM–5' / 'PM' inside a narrow 390px cell.
     const rl = await p.evaluate(() => [...document.querySelectorAll('.ac.on .rl')].map(r => ({ t: r.textContent, ok: r.querySelectorAll('.nw').length === 2 && [...r.querySelectorAll('.nw')].every(n => n.getClientRects().length === 1) })));
