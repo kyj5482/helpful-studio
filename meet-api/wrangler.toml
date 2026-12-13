@@ -9,3 +9,12 @@ crons = ["17 9 * * *"]
 binding = "DB"
 database_name = "overlap-db"
 database_id = "REPLACE_ME"
+
+# Write rate limit shared across isolates (worker.js writeLimited); 30 writes / 60 s per IP
+[[ratelimits]]
+name = "WRITES"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
