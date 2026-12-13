@@ -27,6 +27,21 @@ def page(title, desc, body, path, extra="", note=None):
 <p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. {note}</p>
 </main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
 POLL_GUIDES=[("how-to-schedule-a-meeting-across-time-zones","How to schedule a meeting across time zones (without the email chain)"),("find-a-meeting-time-for-three-time-zones","How to find a meeting time that works for everyone in 3+ time zones"),("when2meet-doodle-alternatives","When2meet and Doodle alternatives for different time zones")]
+GUIDE_POLL={  # slug -> (CTA label, guest zones prefilled in /meet/ deep link)
+ "scheduling-between-the-americas-and-asia":("Americas + Asia",("America/New_York","Asia/Tokyo")),
+ "scheduling-between-europe-and-asia":("Europe + Asia",("Europe/London","Asia/Singapore")),
+ "scheduling-between-the-us-and-europe":("US + Europe",("America/New_York","Europe/London")),
+ "us-europe-daylight-saving-gap-weeks":("US + Europe",("America/New_York","Europe/London")),
+ "scheduling-between-the-us-and-australia-new-zealand":("US + Australia",("America/Los_Angeles","Australia/Sydney")),
+ "scheduling-between-europe-and-australia-new-zealand":("Europe + Australia",("Europe/London","Australia/Sydney")),
+ "scheduling-between-asia-and-australia-new-zealand":("Asia + Australia",("Asia/Singapore","Australia/Sydney")),
+ "scheduling-meetings-with-the-middle-east":("Middle East",("Asia/Dubai",)),
+ "scheduling-meetings-with-africa":("Africa",("Africa/Lagos",)),
+ "scheduling-across-the-international-date-line":("US + New Zealand",("America/Los_Angeles","Pacific/Auckland")),
+ "scheduling-with-half-hour-and-45-minute-time-zones":("India",("Asia/Kolkata",)),
+ "find-a-meeting-time-for-three-time-zones":("3-time-zone",("America/New_York","Europe/London","Asia/Kolkata")),
+ "follow-the-sun-handoff-across-time-zones":("follow-the-sun",("America/New_York","Europe/London","Asia/Singapore")),
+}
 posts=[]; SRC={}  # url -> source files whose last commit date is the page's lastmod
 for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     raw=open(f).read(); m=re.match(r"---\n(.*?)\n---\n(.*)",raw,re.S)
@@ -42,10 +57,16 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     if meta.get("topic")=="meet":
         # 12-12 growth: poll-intent guides had ~0 inbound links from other guides -> one related block on every meeting guide
         rel=[(s_,t_) for s_,t_ in POLL_GUIDES if s_!=meta["slug"]]
+        # 12-13 growth: guide->tool handoff. First views (12-12) came via guides but landed on a blank /meet/; prefill the guide's region
+        # as guest zones (organizer zone auto-detects; app drops a guest equal to it) + explicit ?ref=guide (referrer can be stripped).
+        lab,zs=GUIDE_POLL.get(meta["slug"],("",()))
+        href="../../meet/?ref=guide"+("#/?"+"&amp;".join("g="+z for z in zs) if zs else "")
+        cta=f'<p class="gcta"><a href="{href}">{"Poll your "+lab+" group" if lab else "Start a free group poll"} in 2 minutes →</a><br><span class="note">Each guest marks their own hours in their own time zone. No sign-up.</span></p>'
+        body=body.replace("</p>","</p>"+cta,1)
         body+='<aside class="related"><h2>Planning a group meeting?</h2><ul>'+"".join(f'<li><a href="../{s_}/">{t_}</a></li>' for s_,t_ in rel)+'</ul></aside>'
 
         # strict CSP for meeting guides; only GoatCounter (shared template) is allowed off-site. Tax pages frozen, untouched.
-        e=html.escape; ld+=('<style>a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
+        e=html.escape; ld+=('<style>.gcta{margin:18px 0;padding:12px 14px;border:1px solid #c9d6ee;border-radius:10px;background:#eef4ff}.gcta a{font-weight:700}@media(prefers-color-scheme:dark){.gcta{background:#1a2333;border-color:#33425e}}a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             +og(meta["title"],meta["description"],path))
     open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None))
     posts.append((meta["slug"],meta["title"],meta["description"])); SRC["blog/"+meta["slug"]+"/"]=(f,)

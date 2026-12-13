@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 00:25 UTC (PRODUCT: voter strip scroll cue; FIRST views row: 12-12 /meet/ 3)
-Prev: 2026-12-12 23:55 UTC (QA: LIVE 16/16 PASS; site-crawl orphan/hub-inbound guard)
+Updated: 2026-12-13 00:55 UTC (GROWTH: guide CTA boxes deep-link /meet/ with region guest zones prefilled + ref=guide)
+Prev: 2026-12-13 00:25 UTC (PRODUCT: voter strip scroll cue; FIRST views row: 12-12 /meet/ 3)
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -31,8 +31,8 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-13 00:55 growth: build.py GUIDE_POLL → every meeting guide has a CTA box after the intro; 13 region guides prefill guest zones (#/?g=..) + ?ref=guide; local click-through PASS; QA next fire: verify LIVE (e.g. /blog/scheduling-between-the-us-and-europe/ .gcta → /meet/ shows New York + London chips).
 - 12-13 00:25 product: voter day strip scroll cue (fade + 'N more days — swipe sideways →'); new meet/scrollcue.playwright.js in qa-all (now 17); local all PASS; LIVE scrollcue + two-minute PASS 00:3x UTC.
-- 12-12 23:55 QA: LIVE qa-all 16/16 PASS; 23:25 hub links verified LIVE; site-crawl orphan/weak-hub guard (0/0).
 - 12-12 23:25 growth: pair pages link both city hubs + BreadcrumbList JSON-LD (hubs had 1 inbound link each); E2 0 own (11th day); LIVE check next fire (site-crawl.py).
 - 12-12 22:55 product: share card .sharebtns equal-width copy buttons; all local UI tests PASS; LIVE scrollcue + two-minute PASS 00:3x UTC.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
