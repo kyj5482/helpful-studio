@@ -311,6 +311,12 @@ async function viewPoll(id, q) {
     const grid = el('div', { class: 'days' });
     for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz)), ...arr.map(s => { const n = (c[s] || []).length;
       return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n + ' yes')); })));
+    // Scroll cue: when days overflow sideways, fade the right edge and say how many days are hidden (only while there is more to see).
+    const vhint = el('p', { class: 'vhint nohint', 'aria-live': 'polite' }, '');
+    const cue = () => { const over = grid.scrollWidth - grid.clientWidth > 4, more = over && grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 4; grid.classList.toggle('more', more); vhint.classList.toggle('nohint', !over);
+      if (!over) return; const r = grid.getBoundingClientRect(), hid = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
+      vhint.textContent = more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — swipe' : 'Swipe') + ' sideways →' : '← Swipe back for earlier days'; };
+    grid.addEventListener('scroll', cue, { passive: true }); requestAnimationFrame(cue); if (window.ResizeObserver) new ResizeObserver(cue).observe(grid);
     let tp = null;
     grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; if (e.pointerType === 'touch') { tp = { b, x: e.clientX, y: e.clientY, t: Date.now() }; return; } paint = !mine.has(b.dataset.s); setSlot(b, paint); });
     grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setSlot(o.b, !mine.has(o.b.dataset.s)); });
@@ -332,7 +338,7 @@ async function viewPoll(id, q) {
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
       fin,
-      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: with a mouse you can also drag across several times.')),
+      poll.finalSlot ? '' : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), grid, vhint, el('p', { class: 'hint' }, 'Darker blue = more people said yes. Tip: with a mouse you can also drag across several times.')),
       votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), best, el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '',
       ownCard());
     bar.replaceChildren(poll.finalSlot ? '' : el('div', {}, name, saveBtn)); bar.style.display = poll.finalSlot ? 'none' : ''; updBar();
