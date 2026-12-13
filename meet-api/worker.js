@@ -13,6 +13,12 @@ const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
 const HITS = new Map(), VHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)
 function limited(ip, now, map = HITS) { const h = (map.get(ip) || []).filter(t => now - t < 60000); h.push(now); map.set(ip, h); if (map.size > 5000) map.clear(); return h.length > 30; }
+// 12-13 QA: LIVE probe sent 40 writes/min from one IP and got 0×429 — the in-memory map is per isolate, so requests spread
+// across isolates escape it. Cloudflare's Rate Limiting binding (WRITES, free, keyed by IP, not stored by us) is checked first.
+async function writeLimited(env, ip, now) {
+  if (env.WRITES) { try { if (!(await env.WRITES.limit({ key: ip })).success) return true; } catch {} }
+  return limited(ip, now);
+}
 // Cookieless page-view counter: only (UTC day, page enum, ref enum) += 1. No IP, UA, URL, referrer or ID is stored. Bots/headless (incl. our tests) are not counted.
 const PAGES = new Set(['meet','poll','clock','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share']); // meet_s* = organizer funnel steps (E4): +1 per step per tab session
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
@@ -30,7 +36,7 @@ export default {
     }
     if (!m) return err('Not found', 404);
     const [, id, sub] = m; const now = Date.now();
-    if (req.method !== 'GET' && limited(req.headers.get('CF-Connecting-IP') || 'x', now)) return err('Too many requests, please wait a minute', 429);
+    if (req.method !== 'GET' && await writeLimited(env, req.headers.get('CF-Connecting-IP') || 'x', now)) return err('Too many requests, please wait a minute', 429);
     let body = {}; if (req.method !== 'GET') {
       if (+(req.headers.get('Content-Length') || 0) > MAX_BODY) return err('Request too large', 413);
       const text = await req.text(); if (text.length > MAX_BODY) return err('Request too large', 413);

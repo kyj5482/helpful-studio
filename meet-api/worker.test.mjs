@@ -20,6 +20,12 @@ for (const d of [0, 10, 50, 255, 60.5]) { r = await call('POST', '/api/polls', J
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60, ref: 'reddit' }), '6.6.6.1'); ok(r.status === 200 && rows.get((await r.json()).id).ref === 'reddit', 'known ref stored');
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60, ref: 'https://evil.example/?email=a@b' }), '6.6.6.2'); ok(r.status === 200 && rows.get((await r.json()).id).ref === null, 'unknown/free-text ref dropped (null)');
 let last; for (let i = 0; i < 31; i++) last = await call('POST', '/api/polls', '{}', '9.9.9.9'); ok(last.status === 429, '31st write/min from one IP -> 429');
+{ const keys = []; const env2 = { DB, WRITES: { limit: async ({ key }) => (keys.push(key), { success: false }) } };
+  const r = await worker.fetch(new Request('https://x/api/polls', { method: 'POST', body: '{}', headers: { 'CF-Connecting-IP': '7.7.7.7' } }), env2);
+  ok(r.status === 429 && keys[0] === '7.7.7.7', 'shared WRITES binding denies -> 429 on first write (keyed by IP)');
+  const env3 = { DB, WRITES: { limit: async () => { throw new Error('down'); } } };
+  const r3 = await worker.fetch(new Request('https://x/api/polls', { method: 'POST', body: '{}', headers: { 'CF-Connecting-IP': '6.6.6.6' } }), env3);
+  ok(r3.status === 400, 'binding error falls back to in-memory limiter (not 429/500)'); }
 r = await call('GET', '/api/v?p=pair', null, '7.7.7.1'); ok(r.status === 200 && r.headers.get('Content-Type') === 'image/gif' && VIEWS.length === 1 && VIEWS[0][1] === 'pair' && VIEWS[0][2] === '' && /^\d{4}-\d{2}-\d{2}$/.test(VIEWS[0][0]), 'view beacon: gif + counts (day,page,"")');
 r = await call('GET', '/api/v?p=meet&r=reddit', null, '7.7.7.2'); ok(VIEWS.length === 2 && VIEWS[1][2] === 'reddit', 'view beacon stores ref enum');
 for (const q of ['p=evil', 'p=meet&r=https://x.example/?e=a@b']) { r = await call('GET', '/api/v?' + q, null, '7.7.7.3'); ok(r.status === 200 && VIEWS.length === 2, 'view beacon ignores unknown ' + q.split('&').pop().slice(0, 12)); }
