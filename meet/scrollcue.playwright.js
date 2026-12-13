@@ -30,6 +30,9 @@ const { chromium } = require('playwright');
     await p.goto(base); await p.getByRole('button', { name: 'Next 5 weekdays' }).click(); await p.waitForSelector('.agridwrap'); await p.waitForTimeout(250);
     const st = () => p.evaluate(() => { const g = document.querySelector('.agridwrap'), h = document.querySelector('.swipehint'); return { over: g.scrollWidth > g.clientWidth + 4, more: g.classList.contains('more'), shown: getComputedStyle(h).display !== 'none', t: h.textContent }; });
     const s0 = await st(); ok(s0.over ? (s0.more && s0.shown) : (!s0.more && !s0.shown), tag + ' 5 days: ' + (s0.over ? 'cue "' + s0.t + '"' : 'fits, no cue'));
+    // Block range labels ('9 AM–5 PM') may wrap only after the dash — never '9 AM–5' / 'PM' inside a narrow 390px cell.
+    const rl = await p.evaluate(() => [...document.querySelectorAll('.ac.on .rl')].map(r => ({ t: r.textContent, ok: r.querySelectorAll('.nw').length === 2 && [...r.querySelectorAll('.nw')].every(n => n.getClientRects().length === 1) })));
+    ok(rl.length && rl.every(r => r.ok), tag + ' range labels never split inside a time (' + rl.length + ' labels, e.g. "' + (rl[0] || {}).t + '")');
     await p.getByRole('button', { name: 'Next month' }).click(); for (let i = 0; i < 3; i++) await p.locator('.cal button:not(.past):not(.sel)').nth(8).click();
     await p.waitForTimeout(300); const s1 = await st();
     if (s1.over) { ok(s1.more && s1.shown && /more day/.test(s1.t), tag + ' 8 days cue: ' + s1.t); await p.locator('.swipehint').scrollIntoViewIfNeeded(); await p.screenshot({ path: out + '/orgcue-' + vw + (dark ? 'd' : '') + '.png' });
