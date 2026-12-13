@@ -1,5 +1,3 @@
-2026-12-12 18:55 UTC QA: live 16/16; autofill label no mid-range wrap
-2026-12-12 19:25 UTC DISTRIBUTION: Monday weekly review draft (weekly.md); no new KPI data
 2026-12-12 21:25 UTC QA: live 16/16; site-crawl guard dev files 404; 2-line headers verified live
 2026-12-12 21:55 UTC distribution: kpi.yml 2nd cron 00:07 UTC so views row isn't 17 h late
 2026-12-13 01:25 UTC QA: guide CTA verified live; site-crawl guard for guide CTAs
@@ -9,3 +7,4 @@
 2026-12-13 06:55 UTC | DISTRIBUTION | kit links 9/9 200; weekly draft: real_7d=6 ages out 12-14/15 note; no new data
 2026-12-13 07:25 UTC | PLANNER-LIGHT | 2 searches 0 own (17th day); Koalendar planner only pre-send overlay (not poll); no prune
 2026-12-13 07:55 UTC | PRODUCT | organizer grid live 'N more days' cue above grid + fade; scrollcue +organizer; LIVE PASS
+2026-12-13 08:55 UTC | QA | LIVE qa-all 18/18; retire ux-availability; ux.js URL-arg folder bug; qa-all orphan-test guard + local ux/resize
