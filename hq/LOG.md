@@ -1,4 +1,3 @@
-2026-12-13 04:55 UTC | PLANNER-LIGHT | 2 searches 0 own (15th day); Samay repo ranks → repo About lever; no prune
 2026-12-13 06:55 UTC | DISTRIBUTION | kit links 9/9 200; weekly draft: real_7d=6 ages out 12-14/15 note; no new data
 2026-12-13 07:25 UTC | PLANNER-LIGHT | 2 searches 0 own (17th day); Koalendar planner only pre-send overlay (not poll); no prune
 2026-12-13 07:55 UTC | PRODUCT | organizer grid live 'N more days' cue above grid + fade; scrollcue +organizer; LIVE PASS
@@ -8,3 +7,4 @@
 2026-12-13 12:55 UTC | PRODUCT | voter final card: zone list rows, own zone skipped, can't-make-it line, equal calendar buttons; quickvote guard
 2026-12-13 14:25 UTC | DISTRIBUTION | no new KPI; organizer final card: copy button joins equal .calrow, scroll final card into view; duration guard
 2026-12-13 18:25 UTC | GROWTH | 1 search 0 own (26th day); llms.txt Overlap entry += final card calendar buttons
+2026-12-13 19:55 UTC | PLANNER-LIGHT | 1 search 0 own (27th day); no prune; auto-merge skips Pages for hq-only merges (they cancelled real deploys)
