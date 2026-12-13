@@ -15,6 +15,8 @@ const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = pr
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: pts[0][0], y: pts[0][1] }] });
     for (const [x, y] of pts.slice(1)) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] }); await p.waitForTimeout(16); }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(80); };
+  { const tz = await p.$eval('.tzbtn', e => { const s = e.querySelector('small'), b = e.querySelector('b'); const sr = s.getBoundingClientRect(), br = b.getBoundingClientRect(); return { lines: Math.round(sr.height / parseFloat(getComputedStyle(s).lineHeight || 16)), below: sr.top >= br.bottom - 1, txt: s.textContent }; });
+    ok(tz.below && tz.lines <= 1 && !/·\s*$/.test(tz.txt), 'your-time-zone card: abbr · UTC · time on one line under the city (no dangling ·) ' + JSON.stringify(tz)); }
   const isOn = k => p.$eval(`.ac[data-k="${k}"]`, e => e.classList.contains('on'));
   const box = async k => { await p.locator(`.ac[data-k="${k}"]`).scrollIntoViewIfNeeded(); return p.locator(`.ac[data-k="${k}"]`).boundingBox(); };
   await p.locator('button:has-text("Clear")').last().click();

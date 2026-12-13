@@ -71,7 +71,7 @@ function tzPicker(value, onChange) {
   const panel = el('div');
   function pick(id, keep) { cur = id; if (!keep) open = false; onChange(id); draw(); toast('Time zone: ' + zlabel(id)); }
   function draw() {
-    btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), ' ', el('small', {}, zabbr(cur) + ' · ' + zoff(cur) + ' · ' + znow(cur)), cur === MY_TZ ? el('span', { class: 'badge' }, 'auto-detected') : ''), el('span', { class: 'chev', 'aria-hidden': 'true' }, open ? 'Close ▲' : 'Change ▼'));
+    btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), cur === MY_TZ ? el('span', { class: 'badge' }, 'auto-detected') : '', el('small', {}, zabbr(cur) + ' · ' + zoff(cur) + ' · ' + znow(cur))), el('span', { class: 'chev', 'aria-hidden': 'true' }, open ? 'Close ▲' : 'Change ▼'));
     btn.setAttribute('aria-expanded', open);
     panel.replaceChildren(); if (!open) return;
     const input = el('input', { type: 'text', placeholder: 'Search city, country or abbreviation (Seoul, KST, India, Pacific…)', autocomplete: 'off', 'aria-label': 'Search time zones' });
