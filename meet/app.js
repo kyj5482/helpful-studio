@@ -315,7 +315,8 @@ async function viewPoll(id, q) {
   function updBar() { saveBtn.textContent = mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || z.split('/').pop().replace(/_/g, ' '); }
-  function finalZones() { const zs = [...new Set([tz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
+  function finalZones() { let pz = []; try { pz = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
+    const zs = [...new Set([tz, ...votes.map(v => v.tz).filter(Boolean), ...pz.filter(z => typeof z === 'string')])].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
     return zs.length > 1 ? zs.slice(0, 8) : [...new Set([tz, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'])].slice(0, 5); }
   function finalText(withTitle) { return (withTitle ? poll.title + ' (' + durFmt(poll.duration) + ')\n' : '') + finalZones().map(z => zcity(z) + ': ' + TZ.fmtFull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
   function draw() {
