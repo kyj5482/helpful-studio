@@ -34,7 +34,7 @@ const { chromium } = require('playwright');
     const fz = await p.evaluate(() => { const lis = [...document.querySelectorAll('.final .zl li')], cb = [...document.querySelectorAll('.final .calrow > *')].map(e => Math.round(e.getBoundingClientRect().width));
       return { n: lis.length, seoul: lis.some(l => /Seoul/.test(l.textContent)), maxH: Math.max(...lis.map(l => l.getBoundingClientRect().height)), cb, cant: document.querySelector('.final .cant')?.textContent || '' }; });
     ok(fz.n >= 3 && !fz.seoul && fz.maxH < 30, vw + 'px final card: other-zone list skips own zone, one line per zone ' + JSON.stringify(fz));
-    ok(fz.cb.length === 2 && Math.abs(fz.cb[0] - fz.cb[1]) <= 2 && /Can't make it: Alexandra/.test(fz.cant), vw + 'px final card: equal calendar buttons + can\'t-make-it line');
+    ok(fz.cb.length === 3 && Math.max(...fz.cb) - Math.min(...fz.cb) <= 2 && /Can't make it: Alexandra/.test(fz.cant), vw + 'px final card: equal copy/calendar buttons + can\'t-make-it line');
     await p.screenshot({ path: out + '/quick-final-' + vw + '.png', fullPage: true });
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
