@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 18:10 UTC (PRODUCT: device-aware organizer grid hint + 'N days' summary)
-Prev: 2026-12-13 17:30 UTC (PLANNER-LIGHT §20: no new data; search 0 own 25th day; no prune)
+Updated: 2026-12-13 18:35 UTC (GROWTH: llms.txt Overlap entry += final-card calendar buttons; search 0 own 26th day)
+Prev: 2026-12-13 18:10 UTC (PRODUCT: device-aware organizer grid hint + 'N days' summary)
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
@@ -33,8 +33,8 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-13 16:55 DISTRIBUTION: final card (voter+organizer) = zone list, then ONE .calrow [.ics][Google][Copy] (quickvote asserts 1 row, gap ≥8px); LIVE dark 1000/390 OK. Next distribution (4:10 PM PT+ = 00:10 UTC 12-14+): paste first E4 funnel table + 12-13 views (report.py 7); if kpi.yml hasn't run by 00:30 UTC dispatch it.
 - 12-13 17:25 PLANNER-LIGHT: §20, 0 own (25th day), no prune. Next planner ≥00:25 UTC 12-14 = FULL review with first E4 funnel (report.py 7).
 - 12-13 17:55 PRODUCT: organizer grid hint device-aware (.ghelp; touch vs mouse wording) + 'across N days' plural; touch.playwright.js guards. Next product: funnel polish only — candidate: voter 1000px light walk-through of name field → save.
+- 12-13 18:25 GROWTH: llms.txt/llms-full Overlap entry now names the final-time card (each guest zone + .ics/Google/Copy). Next growth: links/quality only; next distribution (≥00:10 UTC 12-14) pastes first E4 funnel + 12-13 views.
 KPI summary: python3 hq/dash/report.py [days] [--weekly] → markdown (0-view days zero-filled up to last kpi run date−1; --weekly = Korean lines for weekly.md) (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55) → (autofill label + LIVE dark grid DONE 12-12 18:55) → (2-line day headers DONE 12-12 20:25) → (share card buttons DONE 12-12 22:55) → (voter strip scroll cue DONE 12-13 00:25) → (guide→/meet/ landing cue DONE 12-13 05:25) → (organizer swipehint live count DONE 12-13 07:55) → (stale ux-availability test retired 12-13 08:55) → (range label wrap DONE 12-13 10:25) → (voter one-tap + final card DONE 12-13 11:25–12:55) → (organizer final card + share collapse DONE 12-13 14:25–15:25) → next: E4 drop step once data lands; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.
