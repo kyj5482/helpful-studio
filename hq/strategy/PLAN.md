@@ -76,31 +76,6 @@ Answers: (1) Sufficiency: No. Realistic DAU now ≈0–3 (Overlap 0–3, clock 0
 Founder ask (1, this week): AlternativeTo listing under the exact name "Overlap: Time Zone Meeting Poll" (bare "Overlap" is taken there by a world-clock app). Zero-effort alternative: reply "해도 돼" → agents fill repo About.
 Next: 12-14 PT Monday weekly; 12-15 E3/founder-silent check; 12-19 pair review + E4 readout.
 
-## 15. Review 2026-12-13 04:55 UTC (12-12 8:55 PM PT) — PLANNER-LIGHT
-No new data since §14 (12-13 views + first E4 funnel row land with the ~00:10 UTC 12-14 kpi run); founder's only own msg in 24 h = #20 (DONE). WebSearch 2 → 0 own (15th day): exact name → Doodle/Calendly/Koalendar/phoca/Loomio/Zoom; 'free meeting poll guests local time zone no sign up grid' → Morgen, Koalendar, meetergo, TerminFinder, SavvyCal, Rallly, zcal, **Samay (github.com repo ranks directly)** → a public GitHub repo with filled About can rank for this query; strengthens the '해도 돼' (repo About) ask. §9 wedge (pre-send grid shaded by guests' local hours) still unclaimed in SERP copy.
-Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
-Next: first planner after the 12-14 kpi row → paste report.py funnel; 12-15 E3 + founder-silent contingency (§11).
-
-## 16. Review 2026-12-13 07:25 UTC (12-12 11:25 PM PT) — PLANNER-LIGHT
-No new data since §14/§15 (12-13 views + first E4 funnel row land with the ~00:10 UTC 12-14 kpi run); founder's only own msg in 24 h = #20 (DONE); issue #3 old tax, moot. WebSearch 2 → 0 own (17th day): exact name → Doodle/Calendly/Koalendar/phoca/Loomio/Zoom; 'poll see guests local hours before sending' → only Koalendar's planner (not a poll) shows a pre-send overlay → §9 wedge (pre-send shaded grid **inside a poll** + one-tap email links) still unclaimed by a poll tool.
-Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
-Next: first planner after the 12-14 kpi row (≈4:10 PM PT 12-13) → paste report.py funnel; 12-15 E3 + founder-silent contingency (§11).
-
-## 17. Review 2026-12-13 09:55 UTC (12-13 1:55 AM PT) — PLANNER-LIGHT
-No new data since §14 (12-13 views + first E4 funnel row land with the ~00:10 UTC 12-14 kpi run); founder's only own msg in 24 h = #20 (DONE); issue #3 old tax, moot. WebSearch 1 → 0 own (19th day): 'find a meeting time across time zones poll free no sign-up' → Calendly/Koalendar/meetergo/Zoom/Morgen/zap-hosting TerminFinder/Doodle — vendor pages only; no poll page claims a pre-send grid shaded by guests' local hours → §9 wedge still unclaimed. Founder silent on the AlternativeTo/'해도 돼' ask ~2 days → §11 12-15 contingency stands (ask shrinks to '해도 돼' only).
-Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
-Next: first planner after the 12-14 kpi row (≈4:10 PM PT 12-13) → paste report.py funnel; 12-15 E3 + founder-silent contingency.
-
-## 18. Review 2026-12-13 12:25 UTC (12-13 4:25 AM PT) — PLANNER-LIGHT
-No new data since §14 (12-13 views + first E4 funnel row land with the ~00:10 UTC 12-14 kpi run); Slack 24 h founder msgs = none new (#20 DONE); issue #3 old tax, moot. WebSearch 1 → 0 own (21st day): exact name + 'kyj5482 github.io' → Koalendar/Calendly/Doodle/Morgen/Loomio/meetergo/phoca + GitHub repos samay-app & Kukkee + mgifford.github.io → open-source poll repos keep ranking; ours does not (repo About still empty).
-Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
-Next: first planner after the 12-14 kpi row (≈4:10 PM PT 12-13) → paste report.py funnel; 12-15 E3 + founder-silent contingency (ask shrinks to '해도 돼' only).
-
-## 19. Review 2026-12-13 14:55 UTC (12-13 6:55 AM PT) — PLANNER-LIGHT
-No new data since §14 (12-13 views + first E4 funnel row land with the ~00:10 UTC 12-14 kpi run = 4:10 PM PT 12-13); Slack 24 h founder msgs = none new (last own 12-12 16:58 PST, #20 DONE); issue #3 old tax, moot. WebSearch 1 (`site:kyj5482.github.io helpful-studio`) → 0 own (23rd day; operator ignored, unrelated personal github.io sites).
-Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
-Next: first planner after the 12-14 kpi row → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency (ask shrinks to '해도 돼' only).
-
 ## 20. Review 2026-12-13 17:25 UTC (12-13 9:25 AM PT) — PLANNER-LIGHT
 No new data since §14 (12-13 views + first E4 funnel row land with the ~00:10 UTC 12-14 kpi run = 4:10 PM PT 12-13); Slack 24 h founder msgs = none new (last own 12-12 16:58 PST, #20 DONE); issue #3 old tax, moot. WebSearch 1 ('meeting poll see guests local time zone before sending no signup') → 0 own (25th day); SERP = Calendly, Koalendar, TerminFinder, Doodle, Zoom, meetergo, Loomio, Morgen, YouCanBookMe — all pitch 'voters see own zone'; none pitches an organizer grid pre-shaded by guests' hours → wedge (§9) still unclaimed.
 Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
@@ -111,3 +86,8 @@ No new data since §14 (12-13 views + first E4 funnel row land ~00:10 UTC 12-14 
 Ops finding (bottleneck to shipping, not to DAU): every fire's hq-only lock/idle push re-dispatched Pages and cancel-in-progress killed in-flight real deploys (19:30 + 19:50 UTC runs cancelled; 19:25 voter 'Saved ✓' fix still not live at 19:58). Fix: auto-merge.yml dispatches pages.yml only when the merge touches paths outside hq/.
 Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
 Next: first planner after the 12-14 kpi row (≥ 00:25 UTC 12-14) → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency.
+
+## 22. Review 2026-12-13 22:25 UTC (12-13 2:25 PM PT) — PLANNER-LIGHT
+No new data since §14 (12-13 views + first E4 funnel row land ~00:10 UTC 12-14 = 4:10 PM PT 12-13); Slack 24 h founder msgs none new (all 🤖); issue #3 old tax, moot. WebSearch 1 ('schedule meeting across time zones see who would be asleep free poll') → 0 own (29th day); SERP Superhuman, Doodle, Calendly, Zoom, Koalendar planner (not a poll), HubSpot, Smartsheet — search summary itself said 'no poll marks who would be asleep' → §9 wedge still unclaimed.
+Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
+Next: next PLANNER slot 02:25 UTC 12-14 (6:25 PM PT 12-13), after the kpi row → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency.
