@@ -193,3 +193,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
   pages.yml now strips *.playwright.js/*.test.js/*.py/*.sh/shots from _site; app files (app.js, tz.js, geo.js, sw.js, config.js) untouched.
   Candidate: share card polish at 390 (product); after 12-13 views row, check which page type gets the first human view.
 2026-12-12 21:25 UTC (1:25 PM PT 12-12) QA: LIVE 390 Seoul+London grid read — 'MON / Dec 14' 2-line headers aligned in all 5 columns, LON chips legible, no h-scroll, 0 console errors.
+  Guard: site-crawl.py checks dev files stay 404 (5/5).
+  Candidate (product): share card at 390 still unreviewed since header change.
+
