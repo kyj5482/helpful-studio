@@ -289,15 +289,18 @@ async function viewPoll(id, q) {
   try { if (isOrg || localStorage.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
   let tz = MY_TZ; const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
   const asName = q.get('as') || localStorage.getItem('name_' + id) || '';
-  const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.forEach(s => mine.add(s)); pre.forEach(i => poll.slots[i] && mine.add(poll.slots[i]));
+  const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.forEach(s => mine.add(s));
+  // Saved state: the bar shows 'Saved ✓' while name + picks equal what the server has; any change turns it back into 'Save N times'.
+  const sig = () => name.value.trim() + '|' + [...mine].sort().join(','); let savedSig = ''; pre.forEach(i => poll.slots[i] && mine.add(poll.slots[i]));
   let quick = !isOrg && !!q.get('as') && pre.some(i => poll.slots[i]) && !poll.finalSlot ? 'ask' : '';
-  const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name' });
+  const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => updBar() });
+  if (mv && !pre.length) savedSig = sig();
   const root = el('div'); const bar = el('div', { class: 'bar' });
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
   let paint = null;
   function setSlot(b, on) { const s = b.dataset.s; if (!s) return; on ? mine.add(s) : mine.delete(s); b.classList.toggle('mine', on); b.setAttribute('aria-pressed', on); updBar(); }
   const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !confirm('You have not selected any times. Save anyway?')) return; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
-    try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+    try { await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig(); toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
   // Voter → organizer loop: after answering (or once a time is final) a guest sees one quiet link to start their own poll; attribution stays the session's 'invite' word.
   let voted = (() => { try { return !isOrg && !!localStorage.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
@@ -306,13 +309,13 @@ async function viewPoll(id, q) {
     const picks = pre.map(i => poll.slots[i]).filter(Boolean);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + asName), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
-      try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; voted = true; toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
+      try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; voted = true; savedSig = sig(); toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, TZ.fmtFull(s, tz))))),
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
   }
-  function updBar() { saveBtn.textContent = mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
+  function updBar() { const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); saveBtn.textContent = done ? 'Saved ✓' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || z.split('/').pop().replace(/_/g, ' '); }
   function finalZones() { let pz = []; try { pz = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
