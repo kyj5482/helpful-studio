@@ -5,6 +5,7 @@ for(const [w,scheme] of [[390,'dark'],[1000,'light']]){const p=await b.newPage({
 const errs=[];p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.on('pageerror',e=>errs.push(e.message));
 await p.goto(base+'#c=America/Los_Angeles,Asia/Seoul');await p.waitForTimeout(500);
 ok(await p.locator('input[type=date],input[type=time]').count()===0,'no native date/time inputs '+w);
+ok(await p.evaluate(()=>{const l=document.querySelector("label[for=q]").getBoundingClientRect(),i=document.getElementById("q").getBoundingClientRect();return i.top-l.bottom>=6}),"gap between Add a city label and input (founder 12-12) "+w);
 await p.click('#cvq button[data-h="9"]');ok((await p.textContent('#cvt'))==='9:00 AM','quick 9 AM');
 await p.click('#cvtp');ok((await p.textContent('#cvt'))==='9:30 AM','+30');
 await p.click('#cvq button[data-h="21"]');for(let i=0;i<6;i++)await p.click('#cvtp');ok((await p.textContent('#cvt'))==='12:00 AM','wrap past midnight');

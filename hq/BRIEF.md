@@ -1,6 +1,7 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 01:25 UTC (QA: guide CTA verified LIVE; site-crawl guards guide CTAs)
-Prev: 2026-12-13 00:55 UTC (GROWTH: guide CTA boxes deep-link /meet/ with region guest zones prefilled + ref=guide)
+Updated: 2026-12-13 01:55 UTC (DISTRIBUTION: founder #20 clock 'Add a city' gap fixed + guarded; views report)
+Prev: 2026-12-13 01:25 UTC (QA: guide CTA verified LIVE; site-crawl guards guide CTAs)
+SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. Target 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = blog + YouTube Shorts scripts (founder posts). Charter: hq/CHARTER.md. Korean for founder-facing text.
@@ -31,9 +32,9 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-13 01:55 distribution: founder #20 fixed (clock .lab block + 8px gap; converter test guards it); report.py 12-12: /meet/ 3 views → 0 real polls (funnel 0%); DAU proxy 3, gap 9,997.
 - 12-13 01:25 QA: LIVE qa-all 17/17 PASS; guide CTA LIVE prefill verified 390/1000; site-crawl.py fails if a meeting guide lacks .gcta → meet/?ref=guide or prefills an invalid zone.
 - 12-13 00:55 growth: build.py GUIDE_POLL → every meeting guide has a CTA box after the intro; 13 region guides prefill guest zones (#/?g=..) + ?ref=guide.
 - 12-13 00:25 product: voter day strip scroll cue (fade + 'N more days — swipe sideways →'); new meet/scrollcue.playwright.js in qa-all (now 17); local all PASS; LIVE scrollcue + two-minute PASS 00:3x UTC.
-- 12-12 22:55 product: share card .sharebtns equal-width copy buttons; all local UI tests PASS; LIVE scrollcue + two-minute PASS 00:3x UTC.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55) → (autofill label + LIVE dark grid DONE 12-12 18:55) → (2-line day headers DONE 12-12 20:25) → (share card buttons DONE 12-12 22:55) → (voter strip scroll cue DONE 12-13 00:25) → guide→/meet/ landing (12-12 views came via ref=guide) or organizer swipehint live count; QA next: regression only; next product: funnel polish only (E3); next PLANNER: first one after the 12-13 kpi run — read 12-12 views row; 12-15 E3 decision; Mon 12-14 PT weekly review with Korean 'why 0 users' note; growth next (per search-check 12-11): poll+timezone intent guides — 'group availability poll across time zones' / 'how to find a time that works for everyone in different time zones' (DONE: when2meet/doodle alternatives 12-11) over more pair pages (pair SERPs owned by universaltimedate/alltimezone); re-run search check 12-18.

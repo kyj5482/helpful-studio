@@ -1,6 +1,3 @@
-2026-12-12 22:55 UTC (2:55 PM PT 12-12) product: share card at 390 reviewed — 'Copy guest link' / 'Copy email snippet' stacked at two different content widths (ragged left column).
-  Now .sharebtns: equal-width pair (side by side ≤260px each at 1000, full-width stack ≤520px). 390 light/dark + 1000 screenshots read, 0 errors, no h-scroll.
-  Candidate (funnel polish): voter strip 'WED, DEC' header clipped at right edge at 390 (intended peek, but no scroll cue) — consider fade/arrow cue.
 2026-12-12 23:55 UTC (3:55 PM PT 12-12) QA: LIVE qa-all 16/16 PASS; 23:25 change live (new-york-and-london links city/new-york/ + city/london/, BreadcrumbList).
   Guard: site-crawl.py now FAILS on orphan sitemap pages (0 inbound internal links) and city hubs with <3 inbound links (now 0 orphans, 0 weak hubs).
   Candidate (product): voter strip scroll cue at 390 (still open from 22:55).
@@ -10,3 +7,6 @@
 2026-12-13 01:25 UTC (5:25 PM PT 12-12) QA: LIVE guide→tool handoff — US–Europe guide CTA 'Poll your US + Europe group in 2 minutes →' opens /meet/ with New York + London already chosen (390 screenshot read).
   Guard: site-crawl.py checks every meeting guide has a ?ref=guide CTA with valid prefilled zones.
   Candidate (product): organizer auto-detected 'UTC' zone in headless looks odd but real users get their own zone — no action.
+2026-12-13 01:55 UTC (5:55 PM PT 12-12) distribution (founder feedback #20): world clock 'Add a city' label was inline → input sat flush under it (0 px gap).
+  Now .lab is block with 8px bottom margin (all 3 clock card titles); 390/1000 screenshot read, no h-scroll; converter test guards gap ≥6px.
+  Lesson: Slack harvest must use oldest=<epoch of now-24h>; 00:55/01:25 fires reported '새 피드백 없음' despite a 16:58 PST founder message.
