@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 06:10 UTC (GROWTH: llms.txt/llms-full '## Prefilled poll links (for assistants)' → /meet/?ref=ai#/?g=<IANA>&g=… ; E2 0 own 16th day)
-Prev: 2026-12-13 05:25 UTC (PRODUCT: deep-link cue 'X + Y added' + 'Review & create ↓' jump to #hours)
+Updated: 2026-12-13 06:40 UTC (QA: LIVE qa-all 18/18; site-crawl 'llms' check — llms URLs 200 + ?ref whitelist + valid g= zones)
+Prev: 2026-12-13 06:10 UTC (GROWTH: llms.txt '## Prefilled poll links (for assistants)' → /meet/?ref=ai#/?g=…)
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
@@ -33,6 +33,7 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-13 06:25 QA: qa-all 18/18 LIVE; crawl now validates llms.txt/llms-full URLs (225, 0 bad).
 - 12-13 05:55 growth: llms.txt prefilled-poll-link section (ref=ai) live; E2 0 own (16th day); next growth: links/llms only (freeze), re-run search check 12-18.
 - 12-13 05:25 product: deep-link cue + jump to hours (guide/pair visitors are 1 tap from Create); pre-change LIVE qa-all 18/18.
 KPI summary: python3 hq/dash/report.py [days] → markdown (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
