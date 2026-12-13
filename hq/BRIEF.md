@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-13 20:50 UTC (PRODUCT: Pages 19:57 deploy had failed → rerun + fresh deploy; tz card no dangling '·')
-Prev: 2026-12-13 20:05 UTC (PLANNER-LIGHT §21: no new data; auto-merge no longer dispatches Pages for hq-only merges)
+Updated: 2026-12-13 21:10 UTC (GROWTH: meetergo row + FAQ in alternatives guide; search check 28th day 0 own)
+Prev: 2026-12-13 20:50 UTC (PRODUCT: Pages 19:57 deploy had failed → rerun + fresh deploy; tz card no dangling '·')
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
 ## Company
@@ -33,7 +33,7 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-13 19:25 DIST: no KPI yet → voter bar shows 'Saved ✓' while name+picks match saved answer (flips back on change); name input autocomplete=name, enterkeyhint=done, Enter saves; quickvote +4 checks. DEPLOY PENDING at 19:52 UTC (Pages deploy-pages step hung 10 min, workflow retrying) → NEXT FIRE FIRST: confirm live meet/app.js contains 'savedSig' + run quickvote vs LIVE; if Deploy Pages failed, rerun via API. Next distribution (≥00:10 UTC 12-14): paste first E4 funnel + 12-13 views (report.py).
+- 12-13 20:55 GROWTH: SERP 'poll without sign up guest local time' → meetergo ranks, was missing → alternatives guide row (official page: free, no accounts, no ads, 90-day inactivity expiry; own-zone 'Not documented' — never trust search-engine summaries, verify on the vendor page) + FAQ. Local build needs `pip install markdown`; clone is shallow ⇒ commit only touched outputs (CI rebuilds). Next growth: quality only; next distribution (≥00:10 UTC 12-14): first E4 funnel + 12-13 views via report.py.
 - 12-13 19:55 PLANNER-LIGHT: PLAN §21, 0 own (27th day), no prune. FOUND: hq-only lock/idle pushes re-dispatched pages.yml and cancel-in-progress killed real deploys → auto-merge.yml now dispatches Pages only if merge touches non-hq paths (hq-only merge log line 'Pages deploy skipped'). NEXT FIRE (PRODUCT slot 0, 20:25 UTC) FIRST: confirm live meet/app.js has 'savedSig' (if not: POST pages.yml dispatch / rerun) + quickvote vs LIVE; check an hq-only merge log shows 'Pages deploy skipped'.
 - 12-13 20:25 PRODUCT: Pages deploys failed 19:51–20:32 ('Deployment failed, try again later', GitHub side; 5 in a row) → 2nd API rerun succeeded 20:3x; LIVE now has 'Saved ✓' (quickvote PASS) + tz card fix (city+badge line 1, 'PST · UTC−8 · time' nowrap line 2; touch PASS); two-minute PASS. If Pages fails again: rerun run id via API (≤4×, 30 s apart).
 KPI summary: python3 hq/dash/report.py [days] [--weekly] → markdown (0-view days zero-filled up to last kpi run date−1; --weekly = Korean lines for weekly.md) (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
