@@ -1,7 +1,7 @@
 ---
 title: "When2meet and Doodle Alternatives for Different Time Zones (2026 Comparison)"
 slug: when2meet-doodle-alternatives
-description: "Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Morgen, Calendly, SavvyCal, Zoom, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls."
+description: "Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Morgen, meetergo, Calendly, SavvyCal, Zoom, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls."
 topic: meet
 ---
 # When2meet and Doodle Alternatives for Different Time Zones
@@ -10,7 +10,7 @@ topic: meet
 
 ## 1. Comparison: time zones, accounts, cost
 
-Checked on 11 December 2026 (SavvyCal and Zoom on 13 December) from each tool's help pages, pricing page or page source. Plans change, so check the tool's own site before you rely on a limit.
+Checked on 11 December 2026 (SavvyCal, Zoom and meetergo on 13 December) from each tool's help pages, pricing page or page source. Plans change, so check the tool's own site before you rely on a limit.
 
 | Tool | Each voter sees own zone? | Accounts, free plan, ads |
 |---|---|---|
@@ -19,6 +19,7 @@ Checked on 11 December 2026 (SavvyCal and Zoom on 13 December) from each tool's 
 | Rallly | Yes; voter can switch | No accounts; 3 open polls free; open source |
 | Crab Fit | Yes; one click to event zone | No accounts; free (donations); open source |
 | Morgen scheduling poll | Yes; voter can switch | No accounts; free, no poll limit; answers close after 90 days |
+| meetergo meeting poll | Not documented | No accounts; free, no participant cap, no ads; no-account polls expire after 90 days of inactivity |
 | Calendly polls | Yes | Organizer account; all plans; 40 slots, 40 people |
 | SavvyCal polls | Yes | Organizer free account; voters no account (give name + email); free, no poll or voter limit, no ads |
 | Zoom Scheduler poll | Not documented | Organizer Zoom account (free Scheduler Basic); voters no account |
@@ -73,7 +74,7 @@ Every tool that converts automatically has to guess the voter's zone, usually fr
 
 **Does Doodle show times in each participant's time zone?** Yes. According to Doodle's help center, each participant sees the options in their own zone, taken from account or browser settings, regardless of the organizer's zone.
 
-**What is a free Doodle alternative without ads or sign-up?** Rallly, Crab Fit, Morgen's scheduling poll and Overlap all let guests vote without an account when we checked in December 2026. Morgen and Overlap also need no account or email from the organizer; Overlap additionally shades your own hour grid with each guest's local time before you send the poll.
+**What is a free Doodle alternative without ads or sign-up?** Rallly, Crab Fit, Morgen's scheduling poll, meetergo's meeting poll and Overlap all let guests vote without an account when we checked in December 2026. Morgen, meetergo and Overlap also need no account or email from the organizer (meetergo's page does not say whether voters see options in their own time zone); Overlap additionally shades your own hour grid with each guest's local time before you send the poll.
 
 **What is the best free meeting poll for an international team?** It depends on who has accounts. If everyone already uses Zoom or SavvyCal, their free polls work and voters need no account (SavvyCal states that every voter sees their own time zone; Zoom's poll page does not say). If the guests are at other companies and nobody wants to sign up, use a poll where neither side needs an account: Morgen, Rallly or [Overlap](../../meet/?ref=guide). In every case, offer real dates, not weekdays, and check one option from the farthest guest's zone before you send.
 
