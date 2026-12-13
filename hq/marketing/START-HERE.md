@@ -1,6 +1,6 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **시간이 5분뿐이면 딱 하나: ① AlternativeTo 등록.** 사이트는 아직 검색 노출 0건이고, 외부 링크 1개가 색인을 가장 빨리 앞당겨요. 나머지는 전부 선택이에요.
-업데이트: 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 현지 업무시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
+업데이트: 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-12 라이브): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(매일 삭제 작업) · 주최자가 공유 카드 맨 아래 "Delete this poll"로 폴과 답변을 언제든 즉시 삭제 · 이메일/IP 저장 안 함.
 
@@ -19,7 +19,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 
 ## ① AlternativeTo 등록 (5분, 로그인 필요, 검색 유입이 오래 남음)
 왜 1순위: 12-11 검색 점검(hq/dash/search-check.md) 결과 우리 페이지는 아직 구글/빙에 0건 노출. 외부 링크 1개가 색인을 가장 빨리 앞당겨요.
-1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle, Rallly, World Time Buddy + (12-12 경쟁 점검으로 추가) Vote & Meet, SavvyCal, Zoom Scheduler, Morgen 선택. 목록에 있으면 timeanddate Meeting Planner, Every Time Zone도 추가. 주의: "게스트가 각자 시간대로 투표 + 가입 없음"은 Vote & Meet·SavvyCal·Morgen도 해요 → 차별점은 "주최자가 보내기 전에, 게스트별 현지 업무시간으로 이미 칠해진 그리드에서 시간을 고름(누가 새벽 3시인지 먼저 보임) + 게스트별 원탭 답장 이메일 링크 + 광고·쿠키 없음". "유일/최초" 표현은 쓰지 않아요.
+1. https://alternativeto.net → Add application. "Alternative to" 에 When2meet, Doodle, Rallly, World Time Buddy + (12-12 경쟁 점검으로 추가) Vote & Meet, SavvyCal, Zoom Scheduler, Morgen 선택. 목록에 있으면 timeanddate Meeting Planner, Every Time Zone도 추가. 주의: "게스트가 각자 시간대로 투표 + 가입 없음"은 Vote & Meet·SavvyCal·Morgen도 해요 → 차별점은 "주최자가 보내기 전에, 게스트별 편한 현지 시간(오전 8시~오후 9시)으로 이미 칠해진 그리드에서 시간을 고름(누가 새벽 3시인지 먼저 보임) + 게스트별 원탭 답장 이메일 링크 + 광고·쿠키 없음". "유일/최초" 표현은 쓰지 않아요.
 2. 아래 그대로 붙여넣기:
 - Name: Overlap: Time Zone Meeting Poll  (12-13 확인: AlternativeTo에 이미 'Overlap'(맥/아이폰 세계시계 앱)과 'TimeOverlap'이 있어요 → 중복으로 보이지 않게 반드시 전체 이름으로. 이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
