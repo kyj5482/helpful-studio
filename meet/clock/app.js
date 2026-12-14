@@ -8,8 +8,9 @@ if(!zones.length){zones=[...new Set(['Asia/Seoul',MY,'America/Los_Angeles','Amer
 // #add=<zone> (from city hub pages): merge one city into the visitor's saved clock instead of replacing it; keep their own zone first.
 let added=null;try{const a=new URLSearchParams(location.hash.slice(1)).get('add');if(a){Intl.DateTimeFormat('en',{timeZone:a});added=a;zones=[...new Set([MY,...zones.filter(z=>z!==a),a])].slice(0,12)}}catch{}
 const save=()=>{try{localStorage.setItem('clockZones',JSON.stringify(zones))}catch{}history.replaceState(null,'','#c='+zones.join(','))};
-const fmt=(ms,tz,o)=>new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},o)).format(new Date(ms));
-function parts(ms,tz){const o={};for(const p of new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)))o[p.type]=+p.value;return o}
+const FC={},DF=(tz,o)=>{const k=tz+JSON.stringify(o);return FC[k]||(FC[k]=new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},o)))};
+const fmt=(ms,tz,o)=>DF(tz,o).format(new Date(ms));
+function parts(ms,tz){const o={};for(const p of DF(tz,{hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)))o[p.type]=+p.value;return o}
 function off(ms,tz){const p=parts(ms,tz);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(ms/60000)*60000)/60000)}
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
 function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const q=new URLSearchParams();q.set('tz',zones[0]);zones.slice(1,9).forEach(z=>q.append('g',z));a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with these '+Math.min(zones.length,9)+' cities →':'Make a free meeting poll →'}
@@ -34,7 +35,7 @@ $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
 $('share').onclick=async e=>{save();try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied ✓'}catch{e.target.textContent='Copy from address bar'}setTimeout(()=>e.target.textContent='Copy link',1800)};
 function wall2ms(y,m,d,h,mi,tz){let g=Date.UTC(y,m-1,d,h,mi);for(let i=0;i<3;i++)g=Date.UTC(y,m-1,d,h,mi)-off(g,tz)*60000;return g}
-function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;if(conv)cvApply(false);else chipsDraw()};w.append(b)})}
+function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;if(conv)cvApply(false);else draw()};w.append(b)})}
 const _draw=draw;draw=function(){_draw();chipsDraw()};
 // Custom date/time steppers (no native date/time inputs): cv = wall-clock date + minutes in the chosen city.
 const cv=(()=>{const n=parts(Date.now(),zones[0]);return{y:n.year,m:n.month,d:n.day,min:(n.hour%24)*60+Math.round(n.minute/15)*15}})();
@@ -53,3 +54,24 @@ save();draw();setInterval(()=>{if(shift===0&&!conv)draw()},15000);
 
 // Installable + offline: the shared /meet/ service worker also caches this page (passes everything through while online).
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').then(r=>{const w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage('refresh')}).catch(()=>{})});
+
+// N4 DST check (#dst): weekly meeting at the converter's city+time → dates in the next 12 months when any city's local time moves.
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let dstW=null;
+function dstDraw(){const box=$('dst');if(!box)return;const pin=cvz||zones[0];if(dstW===null)dstW=new Date(Date.UTC(cv.y,cv.m-1,cv.d)).getUTCDay();
+  const w=$('dstw');w.replaceChildren(...WD.map((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.className=i===dstW?'on':'';b.setAttribute('aria-pressed',i===dstW);b.onclick=()=>{dstW=i;dstDraw()};return b}));
+  const h=Math.floor(cv.min/60),mi=cv.min%60,tl=((h+11)%12+1)+':'+String(mi).padStart(2,'0')+(h<12?' AM':' PM'),pc=info(pin)[1];
+  $('dsts').textContent='Every '+WD[dstW]+' at '+tl+' '+pc+' time';
+  const t=parts(Date.now(),pin);let d0=Date.UTC(t.year,t.month-1,t.day);while(new Date(d0).getUTCDay()!==dstW)d0+=864e5;
+  const others=zones.filter(z=>z!==pin),prev={},out=[];
+  for(let k=0;k<=53;k++){const dt=new Date(d0+k*7*864e5),ms=wall2ms(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),h,mi,pin),ch=[];
+    others.forEach(z=>{const s=fmt(ms,z,{weekday:'short',hour:'numeric',minute:'2-digit'});if(prev[z]&&prev[z]!==s)ch.push(info(z)[1]+': '+prev[z]+' → '+s);prev[z]=s});
+    if(ch.length)out.push([dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}),ch])}
+  const ol=$('dstl');
+  if(!others.length){ol.replaceChildren(Object.assign(document.createElement('li'),{className:'ok',textContent:'Add a second city above to compare.'}));$('dsttip').textContent=''}
+  else if(!out.length){ol.replaceChildren(Object.assign(document.createElement('li'),{className:'ok',textContent:'No one’s local time moves in the next 12 months.'}));$('dsttip').textContent=''}
+  else{ol.replaceChildren(...out.map(([d,ch])=>{const li=document.createElement('li');li.append(Object.assign(document.createElement('b'),{textContent:'From '+d}),...ch.map(c=>Object.assign(document.createElement('span'),{textContent:c})));return li}));
+    $('dsttip').textContent='A calendar invite keeps the time fixed in the zone it was created in (here '+pc+'), so the others move. To keep it steady for someone else, pick their city in the converter — or rotate who gets the odd hour.'}
+  const q=new URLSearchParams();q.set('tz',pin);others.slice(0,8).forEach(z=>q.append('g',z));$('dstpoll').href='../?ref=dst#/?'+q.toString()}
+const _draw2=draw;draw=function(){_draw2();dstDraw()};
+const _cvFmt=cvFmt;cvFmt=function(){_cvFmt();dstDraw()};
+dstDraw();

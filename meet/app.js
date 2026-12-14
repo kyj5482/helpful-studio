@@ -1,5 +1,5 @@
 // Channel attribution: one coarse word per session (explicit ?ref= wins, else referrer category). Only this word is sent with a new poll — never the URL, referrer or anything personal.
-const LAND_REF = (() => { const REFS = ['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','search','ai','social','web']; try {
+const LAND_REF = (() => { const REFS = ['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web']; try {
   const prev = sessionStorage.getItem('hs_ref'); if (prev !== null) return prev || null;
   let r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase(); if (!REFS.includes(r)) r = '';
   if (!r && /^#\/p\//.test(location.hash)) r = 'invite';

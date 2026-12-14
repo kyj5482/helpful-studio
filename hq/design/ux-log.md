@@ -1,6 +1,3 @@
-2026-12-13 22:55 UTC (2:55 PM PT 12-13) product (organizer card 3 'Which days?', LIVE 390 dark / 1000 light): nothing said which days were picked except purple cells; at 390 the 'Clear days' chip wrapped onto its own line under the other two chips.
-  Now: 2 quick chips on one row (phones: compact padding) + summary under the calendar '5 days · Mon Dec 14 – Fri Dec 18' (aria-live) with a 'Clear' text link (aria 'Clear all days'); 0 days → 'No days picked yet — tap dates above.'
-  Guard: scrollcue.playwright.js 'day chips on one row', 'days summary one line', 'Clear empties days + grid' (390 light/dark, 1000) — LIVE pre-fix FAIL, local PASS; qa-all local 17/17.
 2026-12-14 00:25 UTC (4:25 PM PT 12-13) product (organizer card 2 at 390, LIVE; also walked clock→/meet/ entry since the 12-13 row shows 2 /meet/ views ref=clock + 0 E4 step beacons): stacked 'Time options' label sat 28px below the length chips vs 14px for Name→Length — looked like a separate section.
   Now: .row gap 0 14px (no row gap when stacked; columns at 1000 unchanged) → 14px everywhere. clock→/meet/ landing (cue + Review & create) looked correct at 390/1000, 0 errors.
   Guard: scrollcue.playwright.js 'card 2 even spacing above Time options' — LIVE pre-fix FAIL (28 vs 14), local PASS; qa-all local 17/17.
@@ -10,3 +7,6 @@
 2026-12-14 03:55 UTC (7:55 PM PT 12-13) QA (/feedback/ note box, LIVE 390/1000 light+dark via a11y suite): page was not in the a11y suite; once added it failed — honeypot input had no accessible name and body links #1f6feb were 4.36:1 (< AA 4.5) on #f7f8fa.
   Now: honeypot aria-label 'Leave this field empty' (still aria-hidden, off-screen, tabindex -1); feedback links #1a5fd0 (5.5:1), matching meeting guides.
   Guard: a11y.playwright.js PAGES += 'feedback/' (LIVE pre-fix FAIL 4 page-views, local PASS).
+- 12-14 05:25 UTC PRODUCT (N4): /meet/clock/ #dst card 'Recurring meeting? Check daylight-saving shifts' — reuses converter city+time, weekday chips, lists each date in next 12 months when any city's local time moves (Seoul 2:30 PM Wed → NY Mar 17, London Mar 31, Sydney Apr 7/Oct 6, back Nov 3/10), pin-switch via converter chips, invite-zone tip, 'Make a poll for this meeting' ref=dst (worker+app REFS += dst).
+- 12-14 05:25 Look: 390 screenshot read — chips wrap to 2 rows, list readable, no overflow; Intl formatter cache added (54 weeks × cities per draw). City chip tap without Convert now redraws (was chips-only).
+- 12-14 05:25 Test: new meet/dst.playwright.js in qa-all (20); local qa-all 20/20 + ux + resize PASS. Next: link #dst from DST guides (growth), observe ref=dst.

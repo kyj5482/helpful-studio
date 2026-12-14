@@ -8,7 +8,7 @@ async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new Text
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
 // Coarse acquisition channel (enum only, no URL/referrer/PII) so the founder can see which posts bring real organizers
-const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','search','ai','social','web']);
+const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web']);
 const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
 const HITS = new Map(), VHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)

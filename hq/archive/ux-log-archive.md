@@ -262,3 +262,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-13 20:25 UTC (12:25 PM PT 12-13) product (organizer card 1 at 390, LIVE first screen): 'Your time zone' read '🌍 Los Angeles PST ·' then 'UTC−8 · Sun 12:26 PM' — the line broke right after a separator dot, looking unfinished.
   Now: line 1 = city + 'auto-detected' badge; line 2 = 'PST · UTC−8 · Sun 12:29 PM' kept on one line (nowrap, ellipsis fallback). Same at 1000 (2 tidy lines).
   Guard: touch.playwright.js 'your-time-zone card: abbr · UTC · time on one line under the city' — LIVE pre-fix FAIL, local PASS.
+2026-12-13 22:55 UTC (2:55 PM PT 12-13) product (organizer card 3 'Which days?', LIVE 390 dark / 1000 light): nothing said which days were picked except purple cells; at 390 the 'Clear days' chip wrapped onto its own line under the other two chips.
+  Now: 2 quick chips on one row (phones: compact padding) + summary under the calendar '5 days · Mon Dec 14 – Fri Dec 18' (aria-live) with a 'Clear' text link (aria 'Clear all days'); 0 days → 'No days picked yet — tap dates above.'
+  Guard: scrollcue.playwright.js 'day chips on one row', 'days summary one line', 'Clear empties days + grid' (390 light/dark, 1000) — LIVE pre-fix FAIL, local PASS; qa-all local 17/17.
