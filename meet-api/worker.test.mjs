@@ -40,6 +40,7 @@ r = await call('GET', `/api/polls/${j.id}`, null, '8.8.8.4'); ok(r.status === 40
 r = await call('POST', '/api/note', JSON.stringify({ page: 'meet', text: 'Please add a Korean UI! mail me at jin@x.com or https://a.b/c or +1 (415) 555-0100, see foo.com' }), '10.0.0.1'); ok(r.status === 200 && NOTES.length === 1 && NOTES[0][1] === 'meet', 'note stored with page enum');
 ok(!/@|https|415|foo\.com/.test(NOTES[0][2]) && /\[email\]/.test(NOTES[0][2]) && /\[link\]/.test(NOTES[0][2]) && /\[number\]/.test(NOTES[0][2]), 'note scrubbed: ' + NOTES[0][2]);
 ok(NOTES[0].length === 3, 'note row = (day,page,text) only — no IP/UA');
+ok(cleanNote('Poll on 2026-12-14 shows 9:00-17:00 wrong, dec 14 2026').includes('2026-12-14') && cleanNote('dec 14 2026 x').includes('14 2026') && cleanNote('call 010-1234-5678 or 555 0100 22').split('[number]').length === 3, 'dates kept, phone-like runs scrubbed');
 ok(cleanNote('Meet at 9 AM, 2027 plan, 3 time zones').includes('2027') && cleanNote('x'.repeat(400)).length === 280, 'short numbers kept, 280-char cap');
 r = await call('POST', '/api/note', JSON.stringify({ page: 'evil', text: 'hello there' }), '10.0.0.2'); ok(r.status === 200 && NOTES[1][1] === 'feedback', 'unknown page -> feedback');
 r = await call('POST', '/api/note', JSON.stringify({ text: ' ' }), '10.0.0.3'); ok(r.status === 400 && NOTES.length === 2, 'empty note -> 400');
