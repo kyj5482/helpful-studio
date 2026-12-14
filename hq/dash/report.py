@@ -38,6 +38,7 @@ if refs:
     out.append(f"- Real polls 7d by channel ({ld}): " + ', '.join(f"{ref} {n}" for ref, n in latest.items()))
 
 # views
+E4_LIVE = '2026-12-13'  # meet_s* step beacons live from this UTC day
 v = rows('meet-views.csv')
 if not v:
     out.append('- Page views: no rows yet (first completed UTC day lands on the next kpi.yml run)')
@@ -70,10 +71,12 @@ else:
     out.append(f"- Views by ref ({tot} total): " + ', '.join(f"{r} {n}" for r, n in by_ref.most_common()))
     # E4 organizer funnel (meet_s* beacons, live since 12-13): meet -> s2 (guests/name/length) -> s3 (days) -> s4 (hours) -> share
     steps = [('meet', '/meet/ view'), ('meet_s2', 's2 guests/name'), ('meet_s3', 's3 days'), ('meet_s4', 's4 hours'), ('meet_share', 'poll created')]
-    sd = [d for d in vd if any(by_day[d][s] for s, _ in steps[1:])]
+    # beacons went live 12-13: every completed day from then on is a step day, even with 0 step rows
+    # (a day with /meet/ views but no meet_s* rows = everyone left before touching card 1, a real 0 — not missing data)
+    sd = [d for d in vd if d >= E4_LIVE]
     out.append('')
     if not sd:
-        out.append('- Funnel steps (E4): no meet_s* rows yet (beacons live 12-13; first row lands on the next kpi.yml run)')
+        out.append('- Funnel steps (E4): no completed day since beacons went live (12-13) yet')
     else:
         tot_s = collections.Counter()
         for d in sd:
@@ -109,5 +112,11 @@ else:
             out.append(f"- 실제 폴 24h/7일: {last.get('real_polls_24h') or '?'} / {last.get('real_polls_7d') or '?'} · 실제 투표 24h: {last.get('real_votes_24h') or '?'} ({kd[-1]} 행)")
         zero = [d for d in vd if not any(by_day[d][pg] for pg in allp)]
         out.append(f"- 방문 0인 날: {', '.join(d[5:] for d in zero) or '없음'} (E3: 연속 3일 0이면 페이지 작업 중단)")
+        if sd:
+            fs = collections.Counter()
+            for d in sd:
+                for st, _ in steps:
+                    fs[st] += by_day[d][st]
+            out.append(f"- 폴 생성 단계(E4, {sd[0][5:]}~{sd[-1][5:]}): 방문 {fs['meet']} → 게스트·이름 {fs['meet_s2']} → 날짜 {fs['meet_s3']} → 내 시간 {fs['meet_s4']} → 생성 {fs['meet_share']}" + ('' if fs['meet'] >= 5 else ' (표본 부족: /meet/ 방문 5회 미만)'))
 
 print('\n'.join(out))
