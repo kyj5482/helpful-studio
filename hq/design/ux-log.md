@@ -1,6 +1,3 @@
-- Test: dst.playwright.js '#dst landing top' at 390/1000 (LIVE pre-fix 1875/1470 FAIL, local 0/0 PASS).
-- Lesson: any page that rewrites location.hash on load breaks anchor deep links — scroll explicitly.
-2026-12-14 12:55 UTC (4:55 AM PT) PRODUCT (card 4 grid at 390, clock landing): guest times in 'fit' cells were one nowrap line ('LON 2p · SEO 7a') clipped on both sides — the grid's key info unreadable on phones.
   Now: one guest per line inside the cell (LON 2p / SEO 7a / KOL 10:30p), .57rem (.53rem ≤380px); desktop keeps the ' · ' one-liner. Screenshots 360/390/1000 read: no clipping.
   Guard: touch.playwright.js asserts every guest label's text box stays inside its cell at 390 with 3 guests (LIVE pre-fix FAIL → local PASS).
 2026-12-14 15:25 UTC (7:25 AM PT) PRODUCT (card 4, far-apart guests: LA host + London/Seoul/Kolkata): when every hour had someone asleep, autoFill tied all cells at 0 and pre-selected the WHOLE 6a–11p range on every day (85/85) under a red error-style note ('Try other days' — wrong advice, days don't change it); top resize grip also covered the first guest line in phone fit cells.
@@ -10,3 +7,6 @@
 2026-12-14 17:55 UTC (9:55 AM PT) PRODUCT (voter view, far-apart poll: Kolkata/London 390, Seoul 1000): grid readable (🌙 on night slots), but zone line read 'GMT+5:30 · UTC+5:30 · Mon …' (offset twice, clock cut off at 390) and 'Best times so far' said '8:30 AM GMT+5:30' / '12:00 PM GMT+9' — a code, not a place.
   Now: picker line drops GMT±X names ('UTC+5:30 · Mon 11:27 PM', no ellipsis); best list, one-tap card and final card say '… 8:30 AM Kolkata time' (real abbreviations like PST/GMT kept). Emails/copy text unchanged (already 'City: …').
   Guard: quickvote.playwright.js asserts 'Seoul time' in final + best list and no 'GMT+' in picker line at 390/1000 (local PASS; LIVE pre-fix would FAIL).
+2026-12-14 18:55 UTC (10:55 AM PT) QA (structured data honesty): FAQPage JSON-LD vs visible text across all 226 pages — 35/806 FAQ entries were schema-only (33 hubs' 'Which cities overlap best with X working hours?', 1 guide answer with markdown link syntax, 1 /meet/ answer wording drift).
+  Now: hubs show the question as an <h2> above 'Short answer'; guide FAQ schema answers are plain text; /meet/ schema matches visible copy.
+  Guard: site-crawl.py 'faqvis' check (FAQ_ALL=1 prints every miss) → part of qa-all.
