@@ -283,3 +283,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-14 08:10 UTC (12:10 AM PT) PRODUCT (N6 team clock + 2b): clock rows showed only cities; a shared clock link could not say who is where, and clock visits from posts had no source (static beacon).
   Now: '+ Name' per row → inline input → 'Mina · Seoul' in rows and #dst list; names live only in localStorage + link (#c=…&n=…), never sent; beacon from app.js with ?ref whitelist. 390 light / 1000 dark list + editor screenshots read (editor stays open across 15 s tick).
   Guard: meet/names.playwright.js (beacon r=reddit, sanitise, hash, shared link, clear drops &n=, no overflow, not sent) in qa-all.
+2026-12-14 08:55 UTC (12:55 AM PT) QA (clock share-link trust): N6 names arrive from anyone's shared link (#n=) but tests only fed friendly names.
+  Now: hostile-link case in names.playwright.js (markup, fake zone, over-long name) at 390/1000 → plain text, ≤24 chars, zone dropped; 390 screenshot read (clock fine).
+  Guard: qa-all LIVE 21/21 PASS; no product code change (clean() + textContent + strict CSP already hold).
