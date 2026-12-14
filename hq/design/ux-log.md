@@ -1,6 +1,3 @@
-2026-12-14 00:25 UTC (4:25 PM PT 12-13) product (organizer card 2 at 390, LIVE; also walked clock→/meet/ entry since the 12-13 row shows 2 /meet/ views ref=clock + 0 E4 step beacons): stacked 'Time options' label sat 28px below the length chips vs 14px for Name→Length — looked like a separate section.
-  Now: .row gap 0 14px (no row gap when stacked; columns at 1000 unchanged) → 14px everywhere. clock→/meet/ landing (cue + Review & create) looked correct at 390/1000, 0 errors.
-  Guard: scrollcue.playwright.js 'card 2 even spacing above Time options' — LIVE pre-fix FAIL (28 vs 14), local PASS; qa-all local 17/17.
 2026-12-14 02:55 UTC (6:55 PM PT 12-13) product (E5 note box, PLAN §23 #1): the only feedback path was 'open a GitHub issue' (needs an account) → real visitors had no way to say what's missing.
   Now: /feedback/ 'Tell us what to fix or build' textarea (280, live counter, 44px Send, inline errors keep text, thank-you clears) + public-repo notice; linked from /meet/ footer, final-time card, clock. 390 light / 1000 dark screenshots read (page template has no dark theme → kept light-only colors).
   Guard: meet/note.playwright.js (mock API; payload page enum, honeypot off-screen, 429 message, no CSP errors, links present) in qa-all; worker.test scrub/cap/honeypot checks.
@@ -10,3 +7,6 @@
 - 12-14 05:25 UTC PRODUCT (N4): /meet/clock/ #dst card 'Recurring meeting? Check daylight-saving shifts' — reuses converter city+time, weekday chips, lists each date in next 12 months when any city's local time moves (Seoul 2:30 PM Wed → NY Mar 17, London Mar 31, Sydney Apr 7/Oct 6, back Nov 3/10), pin-switch via converter chips, invite-zone tip, 'Make a poll for this meeting' ref=dst (worker+app REFS += dst).
 - 12-14 05:25 Look: 390 screenshot read — chips wrap to 2 rows, list readable, no overflow; Intl formatter cache added (54 weeks × cities per draw). City chip tap without Convert now redraws (was chips-only).
 - 12-14 05:25 Test: new meet/dst.playwright.js in qa-all (20); local qa-all 20/20 + ux + resize PASS. Next: link #dst from DST guides (growth), observe ref=dst.
+2026-12-14 06:25 UTC (10:25 PM PT 12-13) QA (clock #dst card, LIVE light/dark 390/1000): the a11y suite only saw the clock at load, never a picked weekday chip or the dated shift list.
+  Now: a11y.playwright.js clock pass taps Wed on 4 cities → audits #dst text contrast (incl. .on chip), overflow, exactly one aria-pressed chip. All 4 views PASS — no fix needed.
+  Guard: runs in qa-all via a11y (A11Y_ONLY=meet/clock/ for a quick single-page run).

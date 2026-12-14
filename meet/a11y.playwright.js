@@ -4,7 +4,7 @@
 // usage: node meet/a11y.playwright.js [siteBase]   e.g. https://kyj5482.github.io/helpful-studio/
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'https://kyj5482.github.io/helpful-studio/').replace(/\/?$/, '/');
-const PAGES = ['meet/', 'meet/clock/', 'meet/time/', 'meet/time/los-angeles-and-seoul/', 'meet/time/city/london/', 'meet/privacy/', 'blog/scheduling-between-the-us-and-europe/', 'feedback/'];
+const PAGES = process.env.A11Y_ONLY ? [process.env.A11Y_ONLY] : ['meet/', 'meet/clock/', 'meet/time/', 'meet/time/los-angeles-and-seoul/', 'meet/time/city/london/', 'meet/privacy/', 'blog/scheduling-between-the-us-and-europe/', 'feedback/'];
 const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
@@ -52,6 +52,17 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         const v = await p.evaluate(audit, [false, '.slot.mine']);
         if (!v.checked) uniq.push('voter: no selected-slot text found'); v.issues.forEach(i => uniq.push('voter ' + i));
       } catch (e) { uniq.push('voter state not reached: ' + e.message.split('\n')[0]) }
+    }
+    // clock #dst pass (12-14 06:25 QA): a picked weekday chip + the dated shift list only render after a tap — the static pass never saw them
+    if (path === 'meet/clock/') {
+      try { await p.goto(BASE + 'meet/clock/#c=Asia/Seoul,America/New_York,Europe/London,Australia/Sydney', { waitUntil: 'networkidle' });
+        await p.click('#dstw button:has-text("Wed")'); await p.waitForSelector('#dstl li', { timeout: 5000 }); await p.waitForTimeout(300);
+        const d = await p.evaluate(audit, [false, '#dst']);
+        if (!d.checked) uniq.push('dst: no card text found'); d.issues.forEach(i => uniq.push('dst ' + i));
+        if (d.overflow) uniq.push('dst: horizontal overflow');
+        const pressed = await p.$$eval('#dstw button', l => l.filter(x => x.getAttribute('aria-pressed') === 'true').length);
+        if (pressed !== 1) uniq.push('dst: weekday chips need exactly 1 aria-pressed=true, got ' + pressed);
+      } catch (e) { uniq.push('dst state not reached: ' + e.message.split('\n')[0]) }
     }
     const kb = Math.round(bytes / 1024); if (kb > 600) uniq.push(`heavy ${kb} KB`);
     if (uniq.length) fail++;
