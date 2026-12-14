@@ -1,6 +1,6 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **시간이 5분뿐이면 딱 하나: ① AlternativeTo 등록.** 사이트는 아직 검색 노출 0건이고, 외부 링크 1개가 색인을 가장 빨리 앞당겨요. 나머지는 전부 선택이에요.
-업데이트: 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
+업데이트: 2026-12-14 11:30 AM PT (① Description에 세계시계·팀 시계·정기 회의 서머타임 점검 한 문장 추가 — World Time Buddy 대안으로도 맞게) · 이전 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-12 라이브): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(매일 삭제 작업) · 주최자가 공유 카드 맨 아래 "Delete this poll"로 폴과 답변을 언제든 즉시 삭제 · 이메일/IP 저장 안 함.
 
@@ -24,7 +24,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - Name: Overlap: Time Zone Meeting Poll  (12-13 확인: AlternativeTo에 이미 'Overlap'(맥/아이폰 세계시계 앱)과 'TimeOverlap'이 있어요 → 중복으로 보이지 않게 반드시 전체 이름으로. 이름만 'Overlap'이면 다른 프로젝트와 겹쳐요 — peerlist에 같은 이름의 가용시간 그리드 도구가 있어요. 꼭 이 전체 이름으로)
 - URL: https://kyj5482.github.io/helpful-studio/meet/?ref=alt
 - Short description: Meeting poll that shades your grid by each guest's local hours. No signup.
-- Description: Free, privacy-first meeting poll for people in different time zones. Add your guests' cities and pick your hours on a grid that is already shaded by each guest's local day (comfortable 8 AM–9 PM, early/late, asleep), so you see who would be up at 3 AM before you send anything. Share one link: each guest answers in their own time zone, and optional personal email links let a guest answer with one tap. The best-time view shows who can't make each slot; the final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads, no tracking cookies; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity.
+- Description: Free, privacy-first meeting poll for people in different time zones. Add your guests' cities and pick your hours on a grid that is already shaded by each guest's local day (comfortable 8 AM–9 PM, early/late, asleep), so you see who would be up at 3 AM before you send anything. Share one link: each guest answers in their own time zone, and optional personal email links let a guest answer with one tap. The best-time view shows who can't make each slot; the final time exports to Google Calendar or .ics. DST-aware. No accounts, no ads, no tracking cookies; the organizer can delete a poll anytime, and polls auto-delete 30 days after last activity. Also included: a world clock (https://kyj5482.github.io/helpful-studio/meet/clock/?ref=alt) with a converter, shareable team clocks with names, and a recurring-meeting DST check that lists the date each city's local meeting time shifts in the next 12 months.
 - Tags: scheduling, time-zones, meeting-planner, remote-work, privacy
 - (댓글/설명에서 "왜 When2meet 대신?"이 나오면 근거 글: https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/?ref=alt — 12-11 각 회사 도움말로 확인한 사실만 담음)
 - License: Free · Platform: Web

@@ -1,4 +1,3 @@
-2026-12-14 06:15 UTC | GROWTH | clock/#dst linked from 3 DST guides + llms.txt; crawl PASS; search 0 own (32nd day)
 2026-12-14 06:25 UTC | QA | LIVE qa-all 20/20 PASS; a11y += clock #dst stateful pass (LIVE PASS); no product change; $0
 2026-12-14 06:55 UTC | DISTRIBUTION | no new KPI/feedback; START-HERE ④ += DST recurring-meeting reply → clock/#dst (US 3/14, EU 3/28 2027 verified); gap: clock beacon has no ref
 | 2026-12-14 07:25 | PLANNER-LIGHT §25: Canada permanent DST (tzdata 2026e) → E6 factual fix queued; no prune |
@@ -10,3 +9,4 @@
 2026-12-14 15:25 UTC | PRODUCT | all-night autofill: fewest-asleep hours (was 85/85), calm .anote, grip padding; touch all-night guard
 2026-12-14 15:55 UTC | GROWTH | llms.txt/llms-full 'Time zone facts' (W. Canada no fall-back, 2027 US/EU dates) → guide + clock#dst
 2026-12-14 16:55 UTC DISTRIBUTION: START-HERE ④ +'no time everyone is awake' reply (LIVE-verified .anote); no new data
+- 12-14 19:35 UTC DISTRIBUTION: kit link check 12/12 200; START-HERE ① description mentions clock/team clock/DST check.
