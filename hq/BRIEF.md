@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-14 01:35 UTC (QA: LIVE 18/18 PASS, privacy↔beacon whitelist consistent, 163 pair pages all beaconed)
-Prev: 2026-12-14 01:10 UTC (GROWTH: pair pages contextual guide links; NEEDS N5 probe = crowded)
+Updated: 2026-12-14 02:05 UTC (DISTRIBUTION: report.py E4 zero-days fix + Korean E4 weekly line; NEEDS N6 team-clock probe)
+Prev: 2026-12-14 01:35 UTC (QA: LIVE 18/18 PASS, privacy↔beacon whitelist consistent)
 DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
@@ -35,6 +35,7 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 163 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-14 01:55 DISTRIBUTION: report.py now treats every completed day ≥12-13 as an E4 step day (0 meet_s rows = real 0, not missing); 12-13: /meet/ 2 → s2 0 (n=2). --weekly prints Korean E4 line → MONDAY PT fire (first fire ≥08:00 UTC 12-14) just pastes it. NEEDS N6 'team clock with names' (Sundial/Toki/Every Time Zone; cheapest test = person label per clock city in share link) → PLANNER 02:25 weigh vs N4 DST alert.
 - 12-14 00:25 PRODUCT: card 2 stacked 'Time options' gap 28→14px (.row gap 0 14px) + scrollcue guard. 12-13 row: /meet/ 2 views ref=clock, meet_s* 0 (no meet_s rows at all) → E4 n=2 says 'left before touching card 1'; LIVE clock→/meet/ landing looked fine. Next product: funnel polish only; if more ref=clock visits with 0 steps, consider making the clock CTA land on a clearer first action.
 - 12-14 00:55 GROWTH: build_meet_time.py pair 'Related' adds half-hour guide (fractional gap), meeting-length guide (gap ≥7 h), follow-the-sun (≤3 comfortable shared h) → inbound 5/5/3 → 29/93/34. Next growth: links/quality only; next weakest guides: date line (7), async (12); NEEDS rows each fire welcome (N5 = crowded, clock add-on at most).
 KPI summary: python3 hq/dash/report.py [days] [--weekly] → markdown (0-view days zero-filled up to last kpi run date−1; --weekly = Korean lines for weekly.md) (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
