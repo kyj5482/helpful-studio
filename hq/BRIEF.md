@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-14 00:00 UTC (QA: LIVE qa-all 18/18 PASS; founder directive #21 bundle/needs → hq/strategy/NEEDS.md)
-Prev: 2026-12-13 23:40 UTC (GROWTH: external-guest guides added to POLL_GUIDES)
+Updated: 2026-12-14 00:35 UTC (PRODUCT: card 2 stacked spacing fix; 12-13 views row: meet 2 ref=clock, E4 steps 0)
+Prev: 2026-12-14 00:00 UTC (QA: LIVE qa-all 18/18 PASS; founder directive #21 bundle/needs → hq/strategy/NEEDS.md)
 DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
@@ -35,7 +35,7 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 166 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-13 22:55 PRODUCT: card 3 days summary + Clear link (app.js drawDsum called from refresh()); scrollcue checks it. Next product: E4 drop step once 12-13 row lands; else funnel polish (card 2 spacing before Time options at 390 looks loose).
+- 12-14 00:25 PRODUCT: card 2 stacked 'Time options' gap 28→14px (.row gap 0 14px) + scrollcue guard. 12-13 row: /meet/ 2 views ref=clock, meet_s* 0 (no meet_s rows at all) → E4 n=2 says 'left before touching card 1'; LIVE clock→/meet/ landing looked fine. Next product: funnel polish only; if more ref=clock visits with 0 steps, consider making the clock CTA land on a clearer first action.
 - 12-13 23:40 GROWTH: POLL_GUIDES (build.py) now 5 guides incl. outside-company + freelancer (were 1–2 inbound, now 23–24). Next growth: links/quality only; inbound check one-liner: for s in blog/*; grep -rl "$s/" | wc -l — next weakest: follow-the-sun (3), how-long-meeting (5), half-hour zones (5).
 KPI summary: python3 hq/dash/report.py [days] [--weekly] → markdown (0-view days zero-filled up to last kpi run date−1; --weekly = Korean lines for weekly.md) (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 - 12-14 00:00 QA: LIVE qa-all 18/18 PASS; API health 200 (no-store/nosniff); key pages + google file 200 non-empty; Actions green; cost $0. Founder #21 recorded; NEEDS.md seeded (N1–N5).
