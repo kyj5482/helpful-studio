@@ -29,7 +29,8 @@ export function cleanNote(t) {
   return String(t || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ')
     .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
     .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link]').replace(/\b[a-z0-9-]+\.(?:com|net|org|io|co|me|app|dev|ai|xyz|ly|gg|kr|jp|uk|de)(?:\/\S*)?\b/gi, '[link]')
-    .replace(/\+?\d[\d\s().-]{5,}\d/g, '[number]').replace(/\s+/g, ' ').trim().slice(0, 280);
+    .replace(/\+?\d[\d\s().-]{5,}\d/g, '[number]').replace(/\s+/g, ' ').trim().slice(0, 280)
+    .replace(/^[=+\-@]/, "'$&"); // 12-14 QA: neutralize spreadsheet formula injection (notes.csv may be opened in Sheets/Excel)
 }
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios/i;
 export default {

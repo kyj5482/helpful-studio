@@ -274,3 +274,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-14 03:55 UTC (7:55 PM PT 12-13) QA (/feedback/ note box, LIVE 390/1000 light+dark via a11y suite): page was not in the a11y suite; once added it failed — honeypot input had no accessible name and body links #1f6feb were 4.36:1 (< AA 4.5) on #f7f8fa.
   Now: honeypot aria-label 'Leave this field empty' (still aria-hidden, off-screen, tabindex -1); feedback links #1a5fd0 (5.5:1), matching meeting guides.
   Guard: a11y.playwright.js PAGES += 'feedback/' (LIVE pre-fix FAIL 4 page-views, local PASS).
+- 12-14 05:25 UTC PRODUCT (N4): /meet/clock/ #dst card 'Recurring meeting? Check daylight-saving shifts' — reuses converter city+time, weekday chips, lists each date in next 12 months when any city's local time moves (Seoul 2:30 PM Wed → NY Mar 17, London Mar 31, Sydney Apr 7/Oct 6, back Nov 3/10), pin-switch via converter chips, invite-zone tip, 'Make a poll for this meeting' ref=dst (worker+app REFS += dst).
+- 12-14 05:25 Look: 390 screenshot read — chips wrap to 2 rows, list readable, no overflow; Intl formatter cache added (54 weeks × cities per draw). City chip tap without Convert now redraws (was chips-only).
+- 12-14 05:25 Test: new meet/dst.playwright.js in qa-all (20); local qa-all 20/20 + ux + resize PASS. Next: link #dst from DST guides (growth), observe ref=dst.

@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-14 11:05 UTC (GROWTH: async guide on ≤1 h-overlap pairs (16 inbound), rotate guide on 1–3 h pairs (44); search 0 own 34th day)
-Prev: 2026-12-14 10:40 UTC (PRODUCT: 390px tz-card badge → 'auto')
+Updated: 2026-12-14 11:40 UTC (QA: LIVE 21/21 PASS; notes formula-injection guard in worker cleanNote + kpi.yml export)
+Prev: 2026-12-14 11:05 UTC (GROWTH: async guide on ≤1 h-overlap pairs, rotate guide on 1–3 h pairs)
 DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
@@ -36,11 +36,11 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 163 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-14 11:25 QA: LIVE qa-all 21/21 PASS; notes exported to public CSV were open to spreadsheet formula injection → cleanNote() + kpi.yml prefix "'" for leading = + - @ (worker.test +2). Next QA: confirm meet-api.yml deployed it.
 - 12-14 10:55 GROWTH: async-vs-live guide linked from pairs with ≤1 comfortable shared hour (16), rotate-fairly from 1–3 h pairs (44); search 0 own. Weakest guides now: Europe–AU/NZ 12 (only 4 EU–AU pairs; OK), US–AU/NZ 14. Next growth: links/quality only.
 - 12-14 10:25 PRODUCT: 390px 'Your time zone' card badge wrapped alone under 'Los Angeles' → ≤420px 'auto' (sr keeps 'auto-detected'); touch test guard; LIVE touch/two-minute/csp/a11y PASS. Next product: funnel polish only (look at card 2/3 at 390 on clock landing).
 - 12-14 09:55 PLANNER-LIGHT §26: no new data/feedback; search 0 own (34th day); Morgen poll = no-account + own-zone grid + best-times naming who's left out → wedge stays 'pre-shaded guest hours BEFORE sending' (kit already ok). 12-15 founder-silent contingency NOT triggered. Next: 10:25 UTC PRODUCT = funnel polish only.
 - 12-14 09:25 DISTRIBUTION: Monday weekly.md finalized (11 views 12-12..13, real polls 0/1, E4 2→0 small sample, E3 not tripped, search 0 own 33 d). No new feedback. Next: 09:55 UTC PLANNER (12-15 E3 check prep; light rules if no new data).
-- 12-14 08:55 QA: LIVE qa-all 21/21 PASS; API 200 + no-store/nosniff; Actions green; key pages 200. names.playwright.js += hostile shared link (#n= markup, fake zone, 36-char name) → plain text, ≤24 chars, zone dropped, no dialog (LIVE PASS; code already safe: textContent + clean()). Next: 09:25 UTC DISTRIBUTION = Monday weekly.md fill.
 - 12-14 08:10 PRODUCT: clock 2b ref beacon + N6 team-clock names shipped; LIVE names/dst/two-minute/csp/pwa PASS. KPI: 12-14 clock ref=reddit 1 = AGENT test hit, subtract. Next: E6 next GROWTH; product = funnel polish.
 KPI summary: python3 hq/dash/report.py [days] [--weekly] → markdown (0-view days zero-filled up to last kpi run date−1; --weekly = Korean lines for weekly.md) (real polls trend, channels, views by page, DAU proxy, gap) — use in distribution/PLANNER fires + Monday weekly.md.
 - 12-14 03:55 QA: qa-all 19/19 LIVE PASS; /feedback/ added to a11y → failed (honeypot unlabelled, link 4.36:1) → fixed in build.py (aria-label, main a #1a5fd0). Next QA: confirm LIVE a11y PASS incl. feedback/.
