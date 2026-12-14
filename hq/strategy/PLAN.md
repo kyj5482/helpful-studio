@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-14 05:05 UTC (9:05 PM PT 12-13); §6–§9, §11–§13, §15–§21 moved to hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-14 19:55 UTC (11:55 AM PT 12-14); §26 archived; §6–§9, §11–§13, §15–§21 moved to hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -71,11 +71,6 @@ Rule (2) relaxation (written decision, DECISIONS.md): human-ish /meet/ views exi
 Answers: (1) sufficiency: No. DAU now 0–2 (Overlap 0–2, clock 0–2, guides feed only). Realistic +3 mo IF indexed: poll 20–150, clock 10–300, DST checker 0–200 in Feb–Mar spike only. Gap ≈ 9,998. Bottlenecks: ① 0 indexing/external links (unchanged, #1 by far) ② no user voice channel (fixed by note box) ③ low-frequency core job (bundle addresses). (2) Prune: none (pair review 12-19). (3) Loop unchanged; weekly experiment E5 = note box live by 12-16; target ≥1 non-founder note by 12-21.
 Top lever: one external link (AlternativeTo) + repo About. Next: Mon 12-14 PT weekly; 12-15 E3 + founder-silent; 12-19 pair review + E4 readout.
 
-## 26. Review 2026-12-14 09:55 UTC (12-14 1:55 AM PT) — PLANNER-LIGHT
-No new data since §25 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: only #21 (12-13 15:40 PST, logged); issue #3 moot; notes.csv 0. WebSearch 1 (brand+wedge query) → 0 own (34th day). NEW competitor evidence: search summary describes Morgen scheduling poll as no-account for organizer+voters, grid in each voter's zone, and a best-times card that 'names who each option leaves out' (+ WhenFree no-sign-up local-time poll) → our 'who can't make it' is NOT a differentiator; keep wedge = organizer picks on a grid PRE-SHADED with each guest's comfortable local hours BEFORE sending + per-guest one-tap email links (kit must not lead with 'see who can't make it').
-E3/founder-silent pre-check for 12-15: founder NOT silent (#21 on 12-13) and views >0 (11 in 2 days) → contingency (a)-(c) does NOT trigger; E3 not tripped. Confirm on the 12-15 row only if views drop to 0.
-Answers: (1) No; DAU proxy 2, gap 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
-
 ## 27. Review 2026-12-14 12:25 UTC (12-14 4:25 AM PT) — PLANNER-LIGHT
 No new data since §26 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖; #21 logged); issue #3 moot; notes.csv 0. Since §26 shipped: clock #dst landing-scroll fix (kit/guide links now land on the card), notes CSV formula-injection guard.
 WebSearch 1 (brand query) → 0 own (35th day). NEW: 'Overlap by Moleskine Studio' (iOS/Mac app, same job: overlapping hours across zones) + peerlist 'overlap' + PH 'Time zone overlap' → bare 'Overlap' is a crowded name; keep full 'Overlap: Time Zone Meeting Poll' in every listing (rule already in kit; no change).
@@ -91,4 +86,11 @@ Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19
 No new data since §28 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0. Since §28 shipped: all-night tie-break (card 4), llms.txt BC facts, a11y .anote pass, kit ④ reply.
 WebSearch 1 (brand+domain query) → 0 own (36th day); SERP = Calendly/Doodle/Zoom polls + Koalendar planner (no new competitor). Indexation still 0 → bottleneck unchanged: no external link.
 Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
+Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
+
+## 30. Review 2026-12-14 19:55 UTC (12-14 11:55 AM PT) — PLANNER-LIGHT
+No new data since §29 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖; #21 logged); issue #3 moot; notes.csv 0.
+WebSearch 1 ('find meeting time across time zones poll no signup free') → 0 own (37th day). SERP: Calendly, Zoom Scheduler polls (voters no account; organizer needs account), Koalendar meeting poll + tz planner (no account, DST), Zap-Hosting Terminfinder (no account, tz, calendar export), Morgen, PollTime.me (PH). → 'no sign-up + time zones' is table stakes; wedge stays organizer grid pre-shaded by guests' comfortable local hours + per-guest one-tap links (kit already says this; no change).
+Skeptical note: the same founder ask (AlternativeTo / '해도 돼') has been repeated in ~20 Slack messages since 12-12 with no response → repetition is noise, not signal. Rule from now: PLANNER-LIGHT messages state the ask in ONE short clause; full ask text only in weekly + full PLANNER reviews. asks.csv: 4 overlapping Open rows kept (no data deleted) but BRIEF points only to START-HERE ①.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
 Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
