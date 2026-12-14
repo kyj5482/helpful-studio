@@ -53,6 +53,9 @@ const ALIAS = { 'America/Los_Angeles': 'pst pdt pacific california seattle san f
 function zlabel(id) { const z = ZINFO[id] || { city: id }; return z.city; }
 function zabbr(id, when = new Date()) { try { const p = new Intl.DateTimeFormat('en-US', { timeZone: id, timeZoneName: 'short' }).formatToParts(when).find(x => x.type === 'timeZoneName'); return p ? p.value : ''; } catch { return ''; } }
 function zoff(id) { const m = TZ.offsetMin(Date.now(), id); const s = m < 0 ? '−' : '+', a = Math.abs(m); return 'UTC' + s + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''); }
+// 'GMT+5:30'-style names only repeat the UTC offset; show them as '' (picker) or as '<City> time' (voter labels).
+function zabbr2(id) { const a = zabbr(id); return /^GMT[+-]/.test(a) ? '' : a; }
+function zfmt(iso, id) { return TZ.fmtFull(iso, id).replace(/ GMT[+-][\d:]+$/, ' ' + zlabel(id) + ' time'); }
 function znow(id) { return new Intl.DateTimeFormat('en-US', { timeZone: id, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date()); }
 function zsearch(q) {
   q = q.trim().toLowerCase(); if (!q) return [];
@@ -71,13 +74,13 @@ function tzPicker(value, onChange) {
   const panel = el('div');
   function pick(id, keep) { cur = id; if (!keep) open = false; onChange(id); draw(); toast('Time zone: ' + zlabel(id)); }
   function draw() {
-    btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), cur === MY_TZ ? el('span', { class: 'badge' }, 'auto', el('span', { class: 'bl' }, '-detected')) : '', el('small', {}, zabbr(cur) + ' · ' + zoff(cur) + ' · ' + znow(cur))), el('span', { class: 'chev', 'aria-hidden': 'true' }, open ? 'Close ▲' : 'Change ▼'));
+    btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), cur === MY_TZ ? el('span', { class: 'badge' }, 'auto', el('span', { class: 'bl' }, '-detected')) : '', el('small', {}, [zabbr2(cur), zoff(cur), znow(cur)].filter(Boolean).join(' · '))), el('span', { class: 'chev', 'aria-hidden': 'true' }, open ? 'Close ▲' : 'Change ▼'));
     btn.setAttribute('aria-expanded', open);
     panel.replaceChildren(); if (!open) return;
     const input = el('input', { type: 'text', placeholder: 'Search city, country or abbreviation (Seoul, KST, India, Pacific…)', autocomplete: 'off', 'aria-label': 'Search time zones' });
     const list = el('ul', { class: 'results', role: 'listbox' }); let hl = 0, res = [];
     const mine = el('button', { type: 'button', class: 'sec', onclick: () => pick(MY_TZ) }, 'Use my device time zone (' + zlabel(MY_TZ) + ')');
-    const showRes = () => { res = zsearch(input.value); hl = 0; list.replaceChildren(...res.map((id, i) => el('li', { class: i === hl ? 'hl' : '', role: 'option', onclick: () => pick(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, zabbr(id) + ' · ' + zoff(id))))); list.style.display = res.length ? '' : 'none'; };
+    const showRes = () => { res = zsearch(input.value); hl = 0; list.replaceChildren(...res.map((id, i) => el('li', { class: i === hl ? 'hl' : '', role: 'option', onclick: () => pick(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); list.style.display = res.length ? '' : 'none'; };
     input.addEventListener('input', showRes);
     input.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + res.length) % Math.max(res.length, 1); [...list.children].forEach((c, i) => c.classList.toggle('hl', i === hl)); } else if (e.key === 'Enter' && res[hl]) { e.preventDefault(); pick(res[hl]); } else if (e.key === 'Escape') { open = false; draw(); btn.focus(); } });
     list.style.display = 'none';
@@ -176,7 +179,7 @@ function viewHome() {
   const addG = id => { if (id !== st.tz && !st.guests.includes(id)) { st.guests.push(id); st.touched = false; } gin.value = ''; gres.style.display = 'none'; drawG(); refresh(true); };
   const quickBtns = [];
   const drawG = () => { quickBtns.forEach(b => { const on = st.guests.includes(b.dataset.z); b.textContent = (on ? '✓ ' : '+ ') + zlabel(b.dataset.z); b.classList.toggle('added', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Added — tap to remove' : 'Add'; }); gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, zlabel(id) + ' · ' + zabbr(id) + ' ✕'))) };
-  gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, zabbr(id) + ' · ' + zoff(id))))); gres.style.display = r.length ? '' : 'none'; });
+  gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); gres.style.display = r.length ? '' : 'none'; });
   gin.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = zsearch(gin.value); if (r[0]) { e.preventDefault(); addG(r[0]); } } });
   let recent = []; try { recent = JSON.parse(localStorage.getItem('recentGuests') || '[]'); } catch {}
   const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => { const b = el('button', { type: 'button', class: 'chipb', 'data-z': z, 'aria-pressed': 'false', onclick: () => { if (st.guests.includes(z)) { st.guests = st.guests.filter(x => x !== z); st.touched = false; drawG(); refresh(true); } else addG(z); } }, '+ ' + zlabel(z)); quickBtns.push(b); return b; });
@@ -318,7 +321,7 @@ async function viewPoll(id, q) {
       try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; voted = true; savedSig = sig(); toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
-      el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, TZ.fmtFull(s, tz))))),
+      el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmt(s, tz))))),
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
   }
   function updBar() { const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); saveBtn.textContent = done ? 'Saved ✓' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
@@ -348,8 +351,8 @@ async function viewPoll(id, q) {
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
     grid.addEventListener('click', e => e.preventDefault());
     const ranked = Object.entries(c).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 5);
-    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, TZ.fmtFull(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', isOrg && !poll.finalSlot ? el('button', { type: 'button', class: 'sec', onclick: () => finalize(s) }, 'Pick this time') : '')));
-    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, TZ.fmtFull(poll.finalSlot, tz)), ' (' + durFmt(poll.duration) + ')'),
+    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', isOrg && !poll.finalSlot ? el('button', { type: 'button', class: 'sec', onclick: () => finalize(s) }, 'Pick this time') : '')));
+    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' (' + durFmt(poll.duration) + ')'),
       el('p', {}, 'Can make it: ', el('b', {}, (votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name + (() => { try { return v.tz ? ' (' + TZ.fmtFull(poll.finalSlot, v.tz) + ')' : ''; } catch { return ''; } })()).join(', ')) || 'nobody voted for this exact time')),
       (() => { const no = votes.filter(v => !(v.slots || []).includes(poll.finalSlot)).map(v => v.name); return no.length ? el('p', { class: 'cant' }, 'Can\'t make it: ' + no.join(', ')) : ''; })(),
       (() => { const oz = finalZones().filter(z => z !== tz); return oz.length ? el('div', { class: 'hint fz' }, el('p', {}, (new Set([tz, ...votes.map(v => v.tz).filter(Boolean)]).size > 1 ? 'For everyone else:' : 'In other zones:')), el('ul', { class: 'zl' }, oz.map(z => el('li', {}, el('span', { class: 'zc' }, zcity(z)), ' ', TZ.fmtFull(poll.finalSlot, z))))) : ''; })(),

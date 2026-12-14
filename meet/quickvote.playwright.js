@@ -45,6 +45,12 @@ const { chromium } = require('playwright');
     ok(fz.rows === 1 && fz.below >= 8, vw + 'px final card: zone list first, then ONE button row with gap ≥8px ' + JSON.stringify({ rows: fz.rows, below: fz.below }));
     ok(fz.cb.length === 3 && Math.max(...fz.cb) - Math.min(...fz.cb) <= 2 && /Can't make it: Alexandra/.test(fz.cant), vw + 'px final card: equal copy/calendar buttons + can\'t-make-it line');
     await p.screenshot({ path: out + '/quick-final-' + vw + '.png', fullPage: true });
+    // Voter labels: 'GMT+9'-style names only repeat the offset → '<City> time' in best list/final card; picker line never shows 'GMT+9 · UTC+9'.
+    const lab = await p.evaluate(() => ({ fin: document.querySelector('.final p b')?.textContent || '', sub: document.querySelector('.tzbtn small')?.textContent || '' }));
+    ok(/Seoul time$/.test(lab.fin) && !/GMT\+/.test(lab.fin), vw + 'px final time names the city, not GMT+9 (' + lab.fin + ')');
+    ok(/^UTC\+9 · /.test(lab.sub) && !/GMT\+/.test(lab.sub), vw + 'px zone picker line has no duplicate GMT+9 (' + lab.sub + ')');
+    await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.best li');
+    const bl = await p.$$eval('.best li b', bs => bs.map(b => b.textContent)); ok(bl.length && bl.every(t => /Seoul time$/.test(t)), vw + 'px best times name the city (' + bl[0] + ')');
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
   }
