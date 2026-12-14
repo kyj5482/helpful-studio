@@ -1,7 +1,3 @@
-  Now: ties broken by sum of guest comfort → only the hours with the fewest guests asleep (6–8a or 7–11p, 30/85); calm .anote card (accent-soft, role=status) 'Someone is asleep at every hour here…'; fit cells with a grip get 9px padding so labels clear it. Screenshots 390 light/dark + 1000 read.
-  Guard: touch.playwright.js 'all-night case' (≤ half pre-selected, .anote, no red .err text, grip overlap ≤ 0) — LIVE pre-fix FAIL (85/85, ov 7) → local PASS; local qa-all all PASS.
-- 12-14 16:25 QA: a11y now checks the .anote all-night card (LIVE PASS 4 views); nothing to fix in UI.
-2026-12-14 17:55 UTC (9:55 AM PT) PRODUCT (voter view, far-apart poll: Kolkata/London 390, Seoul 1000): grid readable (🌙 on night slots), but zone line read 'GMT+5:30 · UTC+5:30 · Mon …' (offset twice, clock cut off at 390) and 'Best times so far' said '8:30 AM GMT+5:30' / '12:00 PM GMT+9' — a code, not a place.
   Now: picker line drops GMT±X names ('UTC+5:30 · Mon 11:27 PM', no ellipsis); best list, one-tap card and final card say '… 8:30 AM Kolkata time' (real abbreviations like PST/GMT kept). Emails/copy text unchanged (already 'City: …').
   Guard: quickvote.playwright.js asserts 'Seoul time' in final + best list and no 'GMT+' in picker line at 390/1000 (local PASS; LIVE pre-fix would FAIL).
 2026-12-14 18:55 UTC (10:55 AM PT) QA (structured data honesty): FAQPage JSON-LD vs visible text across all 226 pages — 35/806 FAQ entries were schema-only (33 hubs' 'Which cities overlap best with X working hours?', 1 guide answer with markdown link syntax, 1 /meet/ answer wording drift).
@@ -11,3 +7,6 @@
   Now: each best-time row has a muted line with guest-city local times (organizer's saved guest zones + voters' zones, max 5, weekday when the date differs, 🌙 for night, no-break per city): 'London Wed 3:00 AM 🌙 · Seoul Wed 12:00 PM · Kolkata Wed 8:30 AM'. 'Pick this time' moves below it. Screenshot 390 read.
   Guard: guests.playwright.js asserts .best .gz lists the guest city (Berlin), never the viewer's own zone, and marks the 1 AM night hour 🌙.
 - 12-14 21:25 QA: organizer view now in a11y audit; light muted token darkened (#56637a) so muted copy under the top glow meets AA 4.5:1 — visual change is barely visible, readability up.
+2026-12-14 22:55 UTC (2:55 PM PT) PRODUCT (organizer final card, far-apart poll LA host + London/Seoul/Kolkata, 390/1000 mock): 'In other zones' rows repeated the offset code after the city label ('Seoul … 12:00 PM GMT+9', 'Kolkata … GMT+5:30') and London 3:00 AM had no night marker, unlike 'Best times so far' (🌙).
+  Now: city rows drop the redundant GMT±N code (real abbreviations like GMT stay), night hours get 🌙; 'Can make it' attendee times use '… Seoul time' wording (zfmt). Chat copy text unchanged (keeps explicit offsets). Screenshot 390 read.
+  Guard: guests.playwright.js final-card pass — pre-fix LIVE FAIL, fix PASS.
