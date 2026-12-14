@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-14 10:05 UTC (PLANNER-LIGHT §26: 0 own 34th day; Morgen also names who's left out → never lead with that; contingency not triggered)
-Prev: 2026-12-14 09:35 UTC (DISTRIBUTION: Monday weekly.md finalized — 11 views, DAU proxy 2, gap 9,998)
+Updated: 2026-12-14 10:40 UTC (PRODUCT: 390px tz-card 'auto-detected' badge wrap fixed → 'auto' on ≤420px; touch test guard)
+Prev: 2026-12-14 10:05 UTC (PLANNER-LIGHT §26: 0 own 34th day; contingency not triggered)
 DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
