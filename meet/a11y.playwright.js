@@ -4,7 +4,7 @@
 // usage: node meet/a11y.playwright.js [siteBase]   e.g. https://kyj5482.github.io/helpful-studio/
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'https://kyj5482.github.io/helpful-studio/').replace(/\/?$/, '/');
-const PAGES = ['meet/', 'meet/clock/', 'meet/time/', 'meet/time/los-angeles-and-seoul/', 'meet/time/city/london/', 'meet/privacy/', 'blog/scheduling-between-the-us-and-europe/'];
+const PAGES = ['meet/', 'meet/clock/', 'meet/time/', 'meet/time/los-angeles-and-seoul/', 'meet/time/city/london/', 'meet/privacy/', 'blog/scheduling-between-the-us-and-europe/', 'feedback/'];
 const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
 (async () => {
   const b = await chromium.launch(); let fail = 0;

@@ -259,3 +259,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-13 19:25 UTC (11:25 AM PT 12-13) DISTRIBUTION slot, no new KPI → voter walk-through 1000 light / 390 dark (LIVE): after saving, the bar kept saying 'Save 2 times' — only a 2-s toast said it worked; returning voters also saw 'Save N times'; name field had no autofill hint and Enter did nothing.
   Now: button reads 'Saved ✓' (calm green, like 'replied') while name+picks match what's saved; any tap/name edit flips it back to 'Save N times'; name input autocomplete=name + Enter saves (enterkeyhint=done on phones).
   Guard: quickvote.playwright.js 'returning voter Saved ✓', 'change → Save N times', 'autocomplete/enterkeyhint', 'Enter saves' — LIVE pre-fix FAIL, local PASS 390/1000.
+2026-12-13 20:25 UTC (12:25 PM PT 12-13) product (organizer card 1 at 390, LIVE first screen): 'Your time zone' read '🌍 Los Angeles PST ·' then 'UTC−8 · Sun 12:26 PM' — the line broke right after a separator dot, looking unfinished.
+  Now: line 1 = city + 'auto-detected' badge; line 2 = 'PST · UTC−8 · Sun 12:29 PM' kept on one line (nowrap, ellipsis fallback). Same at 1000 (2 tidy lines).
+  Guard: touch.playwright.js 'your-time-zone card: abbr · UTC · time on one line under the city' — LIVE pre-fix FAIL, local PASS.

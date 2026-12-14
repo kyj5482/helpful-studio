@@ -1,6 +1,3 @@
-2026-12-13 20:25 UTC (12:25 PM PT 12-13) product (organizer card 1 at 390, LIVE first screen): 'Your time zone' read '🌍 Los Angeles PST ·' then 'UTC−8 · Sun 12:26 PM' — the line broke right after a separator dot, looking unfinished.
-  Now: line 1 = city + 'auto-detected' badge; line 2 = 'PST · UTC−8 · Sun 12:29 PM' kept on one line (nowrap, ellipsis fallback). Same at 1000 (2 tidy lines).
-  Guard: touch.playwright.js 'your-time-zone card: abbr · UTC · time on one line under the city' — LIVE pre-fix FAIL, local PASS.
 2026-12-13 22:55 UTC (2:55 PM PT 12-13) product (organizer card 3 'Which days?', LIVE 390 dark / 1000 light): nothing said which days were picked except purple cells; at 390 the 'Clear days' chip wrapped onto its own line under the other two chips.
   Now: 2 quick chips on one row (phones: compact padding) + summary under the calendar '5 days · Mon Dec 14 – Fri Dec 18' (aria-live) with a 'Clear' text link (aria 'Clear all days'); 0 days → 'No days picked yet — tap dates above.'
   Guard: scrollcue.playwright.js 'day chips on one row', 'days summary one line', 'Clear empties days + grid' (390 light/dark, 1000) — LIVE pre-fix FAIL, local PASS; qa-all local 17/17.
@@ -10,3 +7,6 @@
 2026-12-14 02:55 UTC (6:55 PM PT 12-13) product (E5 note box, PLAN §23 #1): the only feedback path was 'open a GitHub issue' (needs an account) → real visitors had no way to say what's missing.
   Now: /feedback/ 'Tell us what to fix or build' textarea (280, live counter, 44px Send, inline errors keep text, thank-you clears) + public-repo notice; linked from /meet/ footer, final-time card, clock. 390 light / 1000 dark screenshots read (page template has no dark theme → kept light-only colors).
   Guard: meet/note.playwright.js (mock API; payload page enum, honeypot off-screen, 429 message, no CSP errors, links present) in qa-all; worker.test scrub/cap/honeypot checks.
+2026-12-14 03:55 UTC (7:55 PM PT 12-13) QA (/feedback/ note box, LIVE 390/1000 light+dark via a11y suite): page was not in the a11y suite; once added it failed — honeypot input had no accessible name and body links #1f6feb were 4.36:1 (< AA 4.5) on #f7f8fa.
+  Now: honeypot aria-label 'Leave this field empty' (still aria-hidden, off-screen, tabindex -1); feedback links #1a5fd0 (5.5:1), matching meeting guides.
+  Guard: a11y.playwright.js PAGES += 'feedback/' (LIVE pre-fix FAIL 4 page-views, local PASS).
