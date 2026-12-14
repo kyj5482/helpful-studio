@@ -192,8 +192,10 @@ function viewHome() {
     for (const d of days) for (const t of rows) { const ms = cellMs(d, t); if (ms !== null && t >= 360 && t < 1380) all.push([d, t, fitFor(ms)]); }
     if (!all.length) return; const best = Math.max(...all.map(x => x[2]));
     let pickc = all.filter(x => x[2] === best); if (best === 2) { const work = pickc.filter(x => x[1] >= 540 && x[1] < 1020); if (work.length) pickc = work; }
+    else if (st.guests.length) { // ties on the worst guest: keep only the hours where the most guests are comfortable (fewest asleep), not the whole day
+      const sc = ([d, t]) => { const ms = cellMs(d, t); return st.guests.reduce((a, g) => a + fitOf(ms, g), 0); }; const top = Math.max(...pickc.map(sc)); pickc = pickc.filter(x => sc(x) === top); }
     pickc.forEach(([d, t]) => st.avail.add(key(d, t)));
-    if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is fully comfortable for every guest, so we pre-selected the early/late hours that come closest.' : 'Every hour in this range is night-time for at least one guest. Try other days or fewer time zones; showing the least-bad options.'; }
+    if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is in everyone\u2019s comfortable daytime, so we pre-selected the early/late hours that come closest. Adjust before sharing.' : 'Someone is asleep at every hour here, so we pre-selected the hours with the fewest guests asleep. Adjust before sharing, or try \u201cShow all 24 hours\u201d.'; }
   function drawGrid() {
     const { days, rows } = cells(); gridBox.replaceChildren();
     if (!days.length) { gridBox.append(el('p', { class: 'hint' }, 'Pick at least one day above to see the grid.')); return; }
@@ -237,7 +239,7 @@ function viewHome() {
       if (!over) return; const r = gwrap.getBoundingClientRect(), hid = [...grid.querySelectorAll('.ah')].slice(1).filter(h => { const b = h.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
       const w = matchMedia('(hover:none)').matches ? 'swipe' : 'scroll'; ghint.textContent = more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — ' + w : w[0].toUpperCase() + w.slice(1)) + ' sideways →' : '← ' + w[0].toUpperCase() + w.slice(1) + ' back for earlier days'; };
     gwrap.addEventListener('scroll', gcue, { passive: true }); requestAnimationFrame(gcue); if (window.ResizeObserver) new ResizeObserver(gcue).observe(gwrap);
-    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'err' }, st.autoNote) : '', ghint, gwrap, el('p', { class: 'hint ghelp' }, matchMedia('(hover:none)').matches ? 'Tap a time to mark or unmark it; scrolling never selects. Drag the grip on a block edge to resize it. Days can have different hours.' : 'Click a time to mark or unmark it, or drag down a day to select a range (like Teams). Drag the grip on a block edge to resize it. Days can have different hours.'));
+    gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'anote', role: 'status' }, st.autoNote) : '', ghint, gwrap, el('p', { class: 'hint ghelp' }, matchMedia('(hover:none)').matches ? 'Tap a time to mark or unmark it; scrolling never selects. Drag the grip on a block edge to resize it. Days can have different hours.' : 'Click a time to mark or unmark it, or drag down a day to select a range (like Teams). Drag the grip on a block edge to resize it. Days can have different hours.'));
     decorate();
   }
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
