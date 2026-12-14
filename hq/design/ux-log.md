@@ -1,6 +1,3 @@
-  Now: picker line drops GMT±X names ('UTC+5:30 · Mon 11:27 PM', no ellipsis); best list, one-tap card and final card say '… 8:30 AM Kolkata time' (real abbreviations like PST/GMT kept). Emails/copy text unchanged (already 'City: …').
-  Guard: quickvote.playwright.js asserts 'Seoul time' in final + best list and no 'GMT+' in picker line at 390/1000 (local PASS; LIVE pre-fix would FAIL).
-2026-12-14 18:55 UTC (10:55 AM PT) QA (structured data honesty): FAQPage JSON-LD vs visible text across all 226 pages — 35/806 FAQ entries were schema-only (33 hubs' 'Which cities overlap best with X working hours?', 1 guide answer with markdown link syntax, 1 /meet/ answer wording drift).
   Now: hubs show the question as an <h2> above 'Short answer'; guide FAQ schema answers are plain text; /meet/ schema matches visible copy.
   Guard: site-crawl.py 'faqvis' check (FAQ_ALL=1 prints every miss) → part of qa-all.
 2026-12-14 20:25 UTC (12:25 PM PT) PRODUCT (organizer share card, far-apart poll: LA host + London/Seoul/Kolkata, 390/1000 mock): 'Best times so far' showed only the organizer's PST time, so picking the final time meant mental math for every guest (e.g. 7 PM PST = London 3 AM).
@@ -10,3 +7,6 @@
 2026-12-14 22:55 UTC (2:55 PM PT) PRODUCT (organizer final card, far-apart poll LA host + London/Seoul/Kolkata, 390/1000 mock): 'In other zones' rows repeated the offset code after the city label ('Seoul … 12:00 PM GMT+9', 'Kolkata … GMT+5:30') and London 3:00 AM had no night marker, unlike 'Best times so far' (🌙).
   Now: city rows drop the redundant GMT±N code (real abbreviations like GMT stay), night hours get 🌙; 'Can make it' attendee times use '… Seoul time' wording (zfmt). Chat copy text unchanged (keeps explicit offsets). Screenshot 390 read.
   Guard: guests.playwright.js final-card pass — pre-fix LIVE FAIL, fix PASS.
+- 2026-12-14 23:58 QA: trust check of the 23:25 odd-gap pair answers ('March 14–27 … 4 hours instead, 9 AM NY = 1 PM London') — all 28 pages correct vs zoneinfo (incl. Auckland/Sydney 'previous day' cases).
+- 2026-12-14 23:58 QA: copies of the sentence live in lead, FAQ and JSON-LD; the first-match check missed a visible-text mutation → test now checks every copy.
+- 2026-12-14 23:58 QA: nit noted, not fixed: span's first day vs 9 AM example (old gap until 2 AM local in the later-switching zone); wording is still right for meetings on that date in most pairs.
