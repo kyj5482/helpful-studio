@@ -1,6 +1,3 @@
-  Now: one guest per line inside the cell (LON 2p / SEO 7a / KOL 10:30p), .57rem (.53rem ≤380px); desktop keeps the ' · ' one-liner. Screenshots 360/390/1000 read: no clipping.
-  Guard: touch.playwright.js asserts every guest label's text box stays inside its cell at 390 with 3 guests (LIVE pre-fix FAIL → local PASS).
-2026-12-14 15:25 UTC (7:25 AM PT) PRODUCT (card 4, far-apart guests: LA host + London/Seoul/Kolkata): when every hour had someone asleep, autoFill tied all cells at 0 and pre-selected the WHOLE 6a–11p range on every day (85/85) under a red error-style note ('Try other days' — wrong advice, days don't change it); top resize grip also covered the first guest line in phone fit cells.
   Now: ties broken by sum of guest comfort → only the hours with the fewest guests asleep (6–8a or 7–11p, 30/85); calm .anote card (accent-soft, role=status) 'Someone is asleep at every hour here…'; fit cells with a grip get 9px padding so labels clear it. Screenshots 390 light/dark + 1000 read.
   Guard: touch.playwright.js 'all-night case' (≤ half pre-selected, .anote, no red .err text, grip overlap ≤ 0) — LIVE pre-fix FAIL (85/85, ov 7) → local PASS; local qa-all all PASS.
 - 12-14 16:25 QA: a11y now checks the .anote all-night card (LIVE PASS 4 views); nothing to fix in UI.
@@ -10,3 +7,6 @@
 2026-12-14 18:55 UTC (10:55 AM PT) QA (structured data honesty): FAQPage JSON-LD vs visible text across all 226 pages — 35/806 FAQ entries were schema-only (33 hubs' 'Which cities overlap best with X working hours?', 1 guide answer with markdown link syntax, 1 /meet/ answer wording drift).
   Now: hubs show the question as an <h2> above 'Short answer'; guide FAQ schema answers are plain text; /meet/ schema matches visible copy.
   Guard: site-crawl.py 'faqvis' check (FAQ_ALL=1 prints every miss) → part of qa-all.
+2026-12-14 20:25 UTC (12:25 PM PT) PRODUCT (organizer share card, far-apart poll: LA host + London/Seoul/Kolkata, 390/1000 mock): 'Best times so far' showed only the organizer's PST time, so picking the final time meant mental math for every guest (e.g. 7 PM PST = London 3 AM).
+  Now: each best-time row has a muted line with guest-city local times (organizer's saved guest zones + voters' zones, max 5, weekday when the date differs, 🌙 for night, no-break per city): 'London Wed 3:00 AM 🌙 · Seoul Wed 12:00 PM · Kolkata Wed 8:30 AM'. 'Pick this time' moves below it. Screenshot 390 read.
+  Guard: guests.playwright.js asserts .best .gz lists the guest city (Berlin), never the viewer's own zone, and marks the 1 AM night hour 🌙.
