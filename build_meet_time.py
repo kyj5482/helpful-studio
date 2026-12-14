@@ -297,9 +297,12 @@ def hub(c):
 </main>{BEACON("hub")}</body></html>"""
     os.makedirs(f"meet/time/city/{c}",exist_ok=True)
     open(f"meet/time/city/{c}/index.html","w").write(body)
+    SHORT[f"city/{c}"]=(f"{n} time zone hub",short)
     return f"city/{c}"
+SHORT={}  # slug -> (llms label, short answer) for llms.txt (GEO: facts, not boilerplate)
 def main():
     items=[page(a,b) for a,b in P]; index(items)
+    for (a,b),(sl,_,sh) in zip(P,items): SHORT[sl]=(f"{C[a][0]} and {C[b][0]}",sh)
     hubs=[hub(c) for c in C if any(c in p for p in P)]
     json.dump([s for s,_,_ in items],open("meet/time/pages.json","w"))
     return [s for s,_,_ in items]+hubs
