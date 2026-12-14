@@ -201,6 +201,10 @@ def page(a,b):
     link=f"../../?ref=pair#/?tz={za}&g={zb}"
     guide=guide_for(za,zb)
     relhtml+=f'<li><a href="{BASE}/blog/{guide[0]}/">{guide[1]}</a></li>' if guide else ""
+    # 12-14 growth: contextual links for the 3 weakest-linked guides, only where the pair actually has that problem
+    if any(s[2]%1 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with half-hour and 45-minute time zones</a></li>'
+    if max(abs(s[2]) for s in seas)>=7: relhtml+=f'<li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li>'
+    if any(not s[3] for s in seas): relhtml+=f'<li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">No shared hours? Follow-the-sun handoffs instead of meetings</a></li>'
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
         {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":PAIR_DATE},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate([("City pairs",f"{BASE}/meet/time/"),(na,f"{BASE}/meet/time/city/{a}/"),(f"{na} and {nb}",url)])]}]
