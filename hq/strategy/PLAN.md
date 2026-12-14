@@ -71,12 +71,6 @@ Rule (2) relaxation (written decision, DECISIONS.md): human-ish /meet/ views exi
 Answers: (1) sufficiency: No. DAU now 0–2 (Overlap 0–2, clock 0–2, guides feed only). Realistic +3 mo IF indexed: poll 20–150, clock 10–300, DST checker 0–200 in Feb–Mar spike only. Gap ≈ 9,998. Bottlenecks: ① 0 indexing/external links (unchanged, #1 by far) ② no user voice channel (fixed by note box) ③ low-frequency core job (bundle addresses). (2) Prune: none (pair review 12-19). (3) Loop unchanged; weekly experiment E5 = note box live by 12-16; target ≥1 non-founder note by 12-21.
 Top lever: one external link (AlternativeTo) + repo About. Next: Mon 12-14 PT weekly; 12-15 E3 + founder-silent; 12-19 pair review + E4 readout.
 
-## 27. Review 2026-12-14 12:25 UTC (12-14 4:25 AM PT) — PLANNER-LIGHT
-No new data since §26 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖; #21 logged); issue #3 moot; notes.csv 0. Since §26 shipped: clock #dst landing-scroll fix (kit/guide links now land on the card), notes CSV formula-injection guard.
-WebSearch 1 (brand query) → 0 own (35th day). NEW: 'Overlap by Moleskine Studio' (iOS/Mac app, same job: overlapping hours across zones) + peerlist 'overlap' + PH 'Time zone overlap' → bare 'Overlap' is a crowded name; keep full 'Overlap: Time Zone Meeting Poll' in every listing (rule already in kit; no change).
-Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
-Next: 12-15 row → E3 check + founder-silent contingency (not expected to trigger); 12-18 search re-check; 12-19 pair review + E4 readout.
-
 ## 28. Review 2026-12-14 14:55 UTC (12-14 6:55 AM PT) — PLANNER-LIGHT
 No new data since §27 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0.
 WebSearch 1 ('Vancouver time zone change PST meeting time wrong December 2026') → 0 own; SERP CONFLICTS: 24timezones/savvytime still show a 2026-11-01 fall-back + 2027-03-14 PST→PDT, while dailyhive/fanvancouver report permanent UTC−7 → stale converters are live now, so our Vancouver content (est-vs-edt FAQ, DST guide, 5 vancouver pairs, kit ④ reply) is correct where big sites are wrong = best GEO angle this winter. Next GROWTH fire (links/quality only): add the Vancouver pair pages + DST guide to llms.txt summary lines as 'BC UTC−7 all year since 2026-03-08 (tz 2026e)' if missing.
@@ -92,5 +86,11 @@ Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 read
 No new data since §29 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖; #21 logged); issue #3 moot; notes.csv 0.
 WebSearch 1 ('find meeting time across time zones poll no signup free') → 0 own (37th day). SERP: Calendly, Zoom Scheduler polls (voters no account; organizer needs account), Koalendar meeting poll + tz planner (no account, DST), Zap-Hosting Terminfinder (no account, tz, calendar export), Morgen, PollTime.me (PH). → 'no sign-up + time zones' is table stakes; wedge stays organizer grid pre-shaded by guests' comfortable local hours + per-guest one-tap links (kit already says this; no change).
 Skeptical note: the same founder ask (AlternativeTo / '해도 돼') has been repeated in ~20 Slack messages since 12-12 with no response → repetition is noise, not signal. Rule from now: PLANNER-LIGHT messages state the ask in ONE short clause; full ask text only in weekly + full PLANNER reviews. asks.csv: 4 overlapping Open rows kept (no data deleted) but BRIEF points only to START-HERE ①.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
+Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
+
+## 31. Review 2026-12-14 22:25 UTC (12-14 2:25 PM PT) — PLANNER-LIGHT
+No new data since §30 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0. Since §30 shipped: organizer best-time rows show guest-city local times, a11y organizer pass (muted #56637a), kit ①/② copy.
+WebSearch 1 ('time zone meeting poll organizer sees guests local working hours grid') → 0 own; SERP = Koalendar/Morgen/Calendly/Zoom/Doodle/Outlook/meetergo — all show each VOTER their own zone; none found that shades the ORGANIZER's grid by each guest's hours before sending (meetergo planner = team working hours, not a poll). Wedge copy unchanged; still never claim 'only'.
 Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
 Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
