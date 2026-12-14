@@ -4,7 +4,7 @@
 # Local: python3 -m http.server 8765 & ; bash meet/qa-all.sh http://localhost:8765/   (notfound + site-crawl are LIVE-only, skipped locally)
 B=${1:-https://kyj5482.github.io/helpful-studio/}; B=${B%/}/; M=${B}meet/; S=${2:-$(mktemp -d)}
 cd "$(dirname "$0")/.." || exit 2
-T=("node meet/tz.test.js" "node meet-api/worker.test.mjs" "node meet/two-minute.playwright.js $M" "node meet/quickvote.playwright.js $M $S"
+T=("node meet/tz.test.js" "python3 meet/oddgap.test.py $B" "node meet-api/worker.test.mjs" "node meet/two-minute.playwright.js $M" "node meet/quickvote.playwright.js $M $S"
    "node meet/duration.playwright.js $M $S" "node meet/ref.playwright.js $M" "node meet/steps.playwright.js $M" "node meet/touch.playwright.js $M $S" "node meet/guests.playwright.js $M $S" "node meet/mypolls.playwright.js $M $S" "node meet/scrollcue.playwright.js $M $S" "node meet/pwa.playwright.js $M" "node meet/converter.playwright.js ${M}clock/ $S" "node meet/note.playwright.js $B $S" "node meet/dst.playwright.js $B $S" "node meet/names.playwright.js $B $S"
    "node meet/csp.playwright.js $B" "node meet/a11y.playwright.js $B")
 case $B in http://localhost:8765/) T+=("node meet/ux.playwright.js $S" "node meet/resize.playwright.js");; esac  # these two hard-code localhost:8765

@@ -303,3 +303,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
   Guard: touch.playwright.js 'all-night case' (≤ half pre-selected, .anote, no red .err text, grip overlap ≤ 0) — LIVE pre-fix FAIL (85/85, ov 7) → local PASS; local qa-all all PASS.
 - 12-14 16:25 QA: a11y now checks the .anote all-night card (LIVE PASS 4 views); nothing to fix in UI.
 2026-12-14 17:55 UTC (9:55 AM PT) PRODUCT (voter view, far-apart poll: Kolkata/London 390, Seoul 1000): grid readable (🌙 on night slots), but zone line read 'GMT+5:30 · UTC+5:30 · Mon …' (offset twice, clock cut off at 390) and 'Best times so far' said '8:30 AM GMT+5:30' / '12:00 PM GMT+9' — a code, not a place.
+  Now: picker line drops GMT±X names ('UTC+5:30 · Mon 11:27 PM', no ellipsis); best list, one-tap card and final card say '… 8:30 AM Kolkata time' (real abbreviations like PST/GMT kept). Emails/copy text unchanged (already 'City: …').
+  Guard: quickvote.playwright.js asserts 'Seoul time' in final + best list and no 'GMT+' in picker line at 390/1000 (local PASS; LIVE pre-fix would FAIL).
+2026-12-14 18:55 UTC (10:55 AM PT) QA (structured data honesty): FAQPage JSON-LD vs visible text across all 226 pages — 35/806 FAQ entries were schema-only (33 hubs' 'Which cities overlap best with X working hours?', 1 guide answer with markdown link syntax, 1 /meet/ answer wording drift).
