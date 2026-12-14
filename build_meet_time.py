@@ -195,6 +195,8 @@ def page(a,b):
      (f"Do {na} and {nb} share 9-to-5 working hours?", "Overlap of 9 AM–5 PM in both places: " + "; ".join(bz_txt(r,s[0]) for r,s in zip(bz,seas)) + "."),
      (f"Does daylight saving time change the {na}–{nb} gap?", dst_note(a,b)),
     ]
+    # E6 (12-14): British Columbia stays on daylight time year-round from Nov 2026 (IANA tz 2026e)
+    if "vancouver" in (a,b): faq.append(("Does Vancouver still switch between PST and PDT?", "No. British Columbia moved forward on March 8, 2026 and did not move back on November 1, 2026: the IANA tz database (release 2026e) keeps Vancouver on UTC−7 all year, so in winter it is one hour ahead of Los Angeles. The times on this page use that rule. If your phone or computer still shows Vancouver on PST, update its operating system."))
     rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
     relhtml=f'<li><a href="../city/{a}/">{na}: meeting times with every city</a></li><li><a href="../city/{b}/">{nb}: meeting times with every city</a></li>'
     relhtml+="".join(f'<li><a href="../{x}-and-{y}/">{C[x][0]} and {C[y][0]}</a></li>' for x,y in rel)
