@@ -47,6 +47,7 @@ For Los Angeles that is the difference between a painfully early 8:00 AM and a t
 
 - **Decide whose clock the series follows.** A calendar series anchored to London time keeps London at 4:00 PM all year and lets Americans slide. Anchored to New York time, the opposite happens. Pick the side with the least flexibility and say so in the invite.
 - **Warn people in the weeks before.** Add a note to the invite two weeks before 14 March and 31 October.
+- **List the exact dates for your series.** The [recurring-meeting DST check](../../meet/clock/#dst) takes the anchor city, time and weekday and shows the dates each attendee's local time shifts over the next 12 months, so you can paste them into the invite.
 - **Avoid the gap weeks for one-off, high-stakes calls** if either side has a tight window, or double-check the local times for that specific date.
 - **Write the zone and the date.** "Tue 16 Mar, 9:00 AM New York (1:00 PM London)" cannot be misread. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
 - **Rotate when the window is tight.** See [rotating meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).

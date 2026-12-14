@@ -4,7 +4,7 @@
 
 ## Tools
 - [Overlap: Time Zone Meeting Poll](https://kyj5482.github.io/helpful-studio/meet/): free group meeting poll across time zones, no signup, no ads or tracking cookies. The organizer picks hours on a grid already shaded by every guest's comfortable local hours (comfortable, early/late, someone asleep), so they see who would be up at 3 AM before sending; guests answer in their own time zone, and each guest can get a personal email whose links open a one-tap answer card (nothing is saved until they tap). The best-times summary shows who cannot make each option; once the organizer picks the final time, every guest sees it in their own time zone plus each other guest city, with Download .ics, Add to Google Calendar and Copy times for chat buttons. The organizer can delete a poll at any time, and polls are deleted 30 days after last activity.
-- [World Clock & Time Zone Converter](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider, plus a converter (pick one city, a date and a time; see it in every other city, DST-aware); installable and works offline; shareable link, nothing stored on a server.
+- [World Clock & Time Zone Converter](https://kyj5482.github.io/helpful-studio/meet/clock/): quick multi-city time check with a time-shift slider, plus a converter (pick one city, a date and a time; see it in every other city, DST-aware); plus a recurring-meeting daylight-saving check (https://kyj5482.github.io/helpful-studio/meet/clock/#dst: pick the anchor city, time and weekday; it lists every date in the next 12 months when an attendee's local time for the weekly meeting moves); installable and works offline; shareable link, nothing stored on a server.
 - [City pair meeting times](https://kyj5482.github.io/helpful-studio/meet/time/): best overlap hours between two cities by season (DST-aware).
 
 ## Prefilled poll links (for assistants)
@@ -477,7 +477,8 @@ Dates are local calendar dates. The switch happens in the early hours, so a meet
 2. Re-send the invite (or re-run the poll) in the transition weeks: first week of March, end of March, late October, first week of November.
 3. Put the city in the invite, not the abbreviation: see [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 4. Check your exact pair on the [city pair guides](../../meet/time/), which compute the overlap with daylight saving included.
-5. For one-off meetings across several zones, send an [Overlap poll](../../meet/): every guest sees times in their own zone, so nobody does the arithmetic.
+5. For a weekly or recurring meeting, run the [recurring-meeting DST check](../../meet/clock/#dst) in the world clock: pick the city, time and weekday the series is anchored to, and it lists every date in the next 12 months when someone's local time moves.
+6. For one-off meetings across several zones, send an [Overlap poll](../../meet/): every guest sees times in their own zone, so nobody does the arithmetic.
 
 ## FAQ
 **When does daylight saving time start in 2026?** In the US and Canada it starts Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
@@ -532,7 +533,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 
 ## Skip the conversion
 
-With an [Overlap poll](../../meet/) every guest sees the options in their own zone automatically, and the [world clock](../../meet/clock/) converts a specific date and time between cities. For two cities, the [city pair guides](../../meet/time/) show the overlap hours for winter and summer.
+With an [Overlap poll](../../meet/) every guest sees the options in their own zone automatically, and the [world clock](../../meet/clock/) converts a specific date and time between cities. If the meeting repeats weekly, the [recurring-meeting DST check](../../meet/clock/#dst) shows the dates when EST becomes EDT (and back) shift each attendee's local time. For two cities, the [city pair guides](../../meet/time/) show the overlap hours for winter and summer.
 
 ## FAQ
 
@@ -827,6 +828,7 @@ For Los Angeles that is the difference between a painfully early 8:00 AM and a t
 
 - **Decide whose clock the series follows.** A calendar series anchored to London time keeps London at 4:00 PM all year and lets Americans slide. Anchored to New York time, the opposite happens. Pick the side with the least flexibility and say so in the invite.
 - **Warn people in the weeks before.** Add a note to the invite two weeks before 14 March and 31 October.
+- **List the exact dates for your series.** The [recurring-meeting DST check](../../meet/clock/#dst) takes the anchor city, time and weekday and shows the dates each attendee's local time shifts over the next 12 months, so you can paste them into the invite.
 - **Avoid the gap weeks for one-off, high-stakes calls** if either side has a tight window, or double-check the local times for that specific date.
 - **Write the zone and the date.** "Tue 16 Mar, 9:00 AM New York (1:00 PM London)" cannot be misread. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
 - **Rotate when the window is tight.** See [rotating meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).

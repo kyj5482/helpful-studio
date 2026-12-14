@@ -31,7 +31,8 @@ Dates are local calendar dates. The switch happens in the early hours, so a meet
 2. Re-send the invite (or re-run the poll) in the transition weeks: first week of March, end of March, late October, first week of November.
 3. Put the city in the invite, not the abbreviation: see [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 4. Check your exact pair on the [city pair guides](../../meet/time/), which compute the overlap with daylight saving included.
-5. For one-off meetings across several zones, send an [Overlap poll](../../meet/): every guest sees times in their own zone, so nobody does the arithmetic.
+5. For a weekly or recurring meeting, run the [recurring-meeting DST check](../../meet/clock/#dst) in the world clock: pick the city, time and weekday the series is anchored to, and it lists every date in the next 12 months when someone's local time moves.
+6. For one-off meetings across several zones, send an [Overlap poll](../../meet/): every guest sees times in their own zone, so nobody does the arithmetic.
 
 ## FAQ
 **When does daylight saving time start in 2026?** In the US and Canada it starts Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
