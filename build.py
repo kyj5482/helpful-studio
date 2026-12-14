@@ -52,7 +52,7 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"Article","headline":meta["title"],"description":meta["description"],"author":{"@type":"Organization","name":"Helpful Studio"},"publisher":{"@type":"Organization","name":"Helpful Studio"},"dateModified":gdate(f),"mainEntityOfPage":f"{BASE}/blog/{meta['slug']}/"})+'</script>'
     if faq:
         import json
-        ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.strip()}} for q,a in faq]})+'</script>'
+        ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"\[([^\]]+)\]\([^)]+\)",r"\1",a.strip())}} for q,a in faq]})+'</script>'
     path=f"blog/{meta['slug']}/"; os.makedirs(path,exist_ok=True)
     if meta.get("topic")=="meet":
         # 12-12 growth: poll-intent guides had ~0 inbound links from other guides -> one related block on every meeting guide
