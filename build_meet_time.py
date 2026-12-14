@@ -284,6 +284,7 @@ def hub(c):
 <script type="application/ld+json">{json.dumps(ld)}</script></head><body><main>
 <nav><a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a></nav>
 <h1>Best Time to Meet With {n}</h1>
+<h2>Which cities overlap best with {n} working hours?</h2>
 <p><strong>Short answer:</strong> {esc(short)}</p>
 <p><a class="cta" href="../../../?ref=pair#/?tz={z}">Poll your {n} group in 2 minutes →</a></p>
 <h2>Time now in {n}</h2>

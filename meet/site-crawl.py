@@ -1,5 +1,5 @@
 # QA crawl of the LIVE site: sitemap URLs 200, JSON-LD parses, per HTML page title/description/canonical/OG/og:image/viewport/lang/CSP meta, no noindex, unique titles,
-# internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404, every meeting guide has a valid ?ref=guide CTA, llms.txt/llms-full URLs 200 + valid ref/g= zones. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
+# internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404, every meeting guide has a valid ?ref=guide CTA, llms.txt/llms-full URLs 200 + valid ref/g= zones, FAQPage Q+A text visible on page. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
 import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
 import os
@@ -101,9 +101,27 @@ print("llms URLs checked",len(llmsurls),"bad",len(llmsbad),llmsbad[:4])
 orphans=[u for u,(s,b) in pages.items() if s==200 and is_html(u) and u!=B and not inbound.get(u)]
 weakhubs=[(u,len(inbound.get(u,()))) for u in pages if "/meet/time/city/" in u and len(inbound.get(u,()))<3]
 print("orphan pages",len(orphans),orphans[:5]); print("hubs <3 inbound",len(weakhubs),weakhubs[:5])
+# 12-14 QA: Google FAQ rich-result rule — every FAQPage Question (and its answer text) must be visible on the page, not only in JSON-LD
+import html as _h
+def _norm(t): return re.sub(r" ([,.;:!?)])",r"\1",re.sub(r"\s+"," ",_h.unescape(re.sub(r"<[^>]+>"," ",t)))).strip().lower()
+faqbad=[]; faqn=0
+for u,(s,b) in pages.items():
+    if s!=200 or not is_html(u): continue
+    vis=_norm(re.sub(r"<script.*?</script>|<style.*?</style>","",b,flags=re.S))
+    for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>',b,re.S):
+        try: d=json.loads(blk)
+        except Exception: continue
+        for it in (d if isinstance(d,list) else [d]):
+            if not isinstance(it,dict) or it.get("@type")!="FAQPage": continue
+            for q in it.get("mainEntity",[]):
+                faqn+=1; qn=_norm(q.get("name","")); an=_norm((q.get("acceptedAnswer") or {}).get("text",""))[:60]
+                if qn not in vis: faqbad.append((u,"Q:"+qn[:50]))
+                elif an and an not in vis: faqbad.append((u,"A:"+an[:50]))
+print("FAQ questions checked",faqn,"not visible",len(faqbad),faqbad[:5])
+if os.environ.get("FAQ_ALL"): [print(" ",x) for x in faqbad]
 broken=[r for r in res if r[1]!=200]
 checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"empty200":empty,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
- "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,"llms":llmsbad,**miss}
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,"llms":llmsbad,"faqvis":faqbad,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
 raise SystemExit(len(fails))
