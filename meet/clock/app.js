@@ -1,13 +1,16 @@
 const CITIES=[['Asia/Seoul','Seoul','South Korea','kst korea 서울 한국'],['Asia/Tokyo','Tokyo','Japan','jst japan'],['Asia/Shanghai','Shanghai','China','beijing cst china'],['Asia/Hong_Kong','Hong Kong','China','hkt'],['Asia/Singapore','Singapore','Singapore','sgt'],['Asia/Bangkok','Bangkok','Thailand',''],['Asia/Ho_Chi_Minh','Ho Chi Minh City','Vietnam','saigon hanoi'],['Asia/Manila','Manila','Philippines',''],['Asia/Jakarta','Jakarta','Indonesia',''],['Asia/Kolkata','Mumbai / Delhi','India','ist india bangalore'],['Asia/Karachi','Karachi','Pakistan',''],['Asia/Dubai','Dubai','UAE','gst abu dhabi'],['Asia/Riyadh','Riyadh','Saudi Arabia',''],['Europe/Istanbul','Istanbul','Turkey',''],['Asia/Jerusalem','Tel Aviv','Israel',''],['Africa/Cairo','Cairo','Egypt',''],['Africa/Lagos','Lagos','Nigeria',''],['Africa/Nairobi','Nairobi','Kenya',''],['Africa/Johannesburg','Johannesburg','South Africa','sast'],['Europe/London','London','United Kingdom','gmt bst uk'],['Europe/Dublin','Dublin','Ireland',''],['Europe/Lisbon','Lisbon','Portugal',''],['Europe/Paris','Paris','France','cet cest'],['Europe/Berlin','Berlin','Germany','cet cest'],['Europe/Madrid','Madrid','Spain',''],['Europe/Rome','Rome','Italy',''],['Europe/Amsterdam','Amsterdam','Netherlands',''],['Europe/Stockholm','Stockholm','Sweden',''],['Europe/Warsaw','Warsaw','Poland',''],['Europe/Athens','Athens','Greece','eet'],['Europe/Kyiv','Kyiv','Ukraine',''],['Europe/Moscow','Moscow','Russia','msk'],['UTC','UTC','Coordinated Universal Time','utc gmt zulu'],['America/St_Johns','St. John\'s','Canada',''],['America/Halifax','Halifax','Canada','ast'],['America/New_York','New York','USA','est edt eastern nyc boston miami'],['America/Toronto','Toronto','Canada','est edt eastern'],['America/Chicago','Chicago','USA','cst cdt central dallas houston'],['America/Mexico_City','Mexico City','Mexico',''],['America/Denver','Denver','USA','mst mdt mountain'],['America/Phoenix','Phoenix','USA','mst'],['America/Los_Angeles','Los Angeles','USA','pst pdt pacific seattle san francisco la'],['America/Vancouver','Vancouver','Canada','pst pdt pacific'],['America/Anchorage','Anchorage','USA','akst akdt alaska'],['Pacific/Honolulu','Honolulu','USA','hst hawaii'],['America/Bogota','Bogotá','Colombia',''],['America/Lima','Lima','Peru',''],['America/Santiago','Santiago','Chile',''],['America/Sao_Paulo','São Paulo','Brazil','brt brasilia'],['America/Argentina/Buenos_Aires','Buenos Aires','Argentina',''],['Australia/Perth','Perth','Australia','awst'],['Australia/Sydney','Sydney','Australia','aest aedt melbourne'],['Australia/Brisbane','Brisbane','Australia','aest'],['Pacific/Auckland','Auckland','New Zealand','nzst nzdt']];
 const $=id=>document.getElementById(id),MY=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const info=id=>CITIES.find(c=>c[0]===id)||[id,id.split('/').pop().replace(/_/g,' '),'',''];
-let zones=[],shift=0,conv=null,cvz=null;
-try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h)zones=h.split(',').filter(z=>{try{Intl.DateTimeFormat('en',{timeZone:z});return true}catch{return false}}).slice(0,12)}catch{}
-if(!zones.length)try{zones=JSON.parse(localStorage.getItem('clockZones')||'[]')}catch{}
+let zones=[],shift=0,conv=null,cvz=null,names={},editing=null;
+// N6: optional person label per city ('Mina · Seoul'). Kept only in this browser and in the share link (#c=…&n=…); never sent to the server.
+const clean=v=>String(v||'').replace(/[,<>\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
+try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h){const raw=h.split(','),nn=(new URLSearchParams(location.hash.slice(1)).get('n')||'').split(',');raw.forEach((z,i)=>{try{Intl.DateTimeFormat('en',{timeZone:z});if(zones.length<12&&!zones.includes(z)){zones.push(z);const v=clean(nn[i]);if(v)names[z]=v}}catch{}})}}catch{}
+if(!zones.length)try{zones=JSON.parse(localStorage.getItem('clockZones')||'[]');const o=JSON.parse(localStorage.getItem('clockNames')||'{}');for(const k in o){const v=clean(o[k]);if(v)names[k]=v}}catch{}
 if(!zones.length){zones=[...new Set(['Asia/Seoul',MY,'America/Los_Angeles','America/New_York','Europe/London'])]}
 // #add=<zone> (from city hub pages): merge one city into the visitor's saved clock instead of replacing it; keep their own zone first.
 let added=null;try{const a=new URLSearchParams(location.hash.slice(1)).get('add');if(a){Intl.DateTimeFormat('en',{timeZone:a});added=a;zones=[...new Set([MY,...zones.filter(z=>z!==a),a])].slice(0,12)}}catch{}
-const save=()=>{try{localStorage.setItem('clockZones',JSON.stringify(zones))}catch{}history.replaceState(null,'','#c='+zones.join(','))};
+const save=()=>{for(const k in names)if(!zones.includes(k))delete names[k];try{localStorage.setItem('clockZones',JSON.stringify(zones));localStorage.setItem('clockNames',JSON.stringify(names))}catch{}const hn=zones.some(z=>names[z]);history.replaceState(null,'','#c='+zones.join(',')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):''))};
+const who=z=>names[z]?names[z]+' · '+info(z)[1]:info(z)[1];
 const FC={},DF=(tz,o)=>{const k=tz+JSON.stringify(o);return FC[k]||(FC[k]=new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},o)))};
 const fmt=(ms,tz,o)=>DF(tz,o).format(new Date(ms));
 function parts(ms,tz){const o={};for(const p of DF(tz,{hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)))o[p.type]=+p.value;return o}
@@ -21,7 +24,10 @@ function draw(){pollLink();
     const rel=i===0?'':(d===0?'same time':(d>0?'+':'−')+Math.floor(Math.abs(d)/60)+(Math.abs(d)%60?':'+String(Math.abs(d)%60).padStart(2,'0'):'')+' h')+(dd?(dd>0?' · tomorrow':' · yesterday'):'');
     const sign=o<0?'−':'+',ao=Math.abs(o);
     row.innerHTML='<div class="city"></div><div class="time"></div><div class="bar"><i></i></div>';
-    row.querySelector('.city').append(city,Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{weekday:'short',month:'short',day:'numeric'})+' · UTC'+sign+Math.floor(ao/60)+(ao%60?':'+String(ao%60).padStart(2,'0'):'')+(rel?' · '+rel:'')}));
+    const ce=row.querySelector('.city');
+    if(editing===z){const inp=Object.assign(document.createElement('input'),{type:'text',className:'nmi',value:names[z]||'',maxLength:24,placeholder:'Name, e.g. Mina',autocomplete:'off'});inp.setAttribute('aria-label','Person in '+city+' (optional)');let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const v=clean(inp.value);if(v)names[z]=v;else delete names[z]}editing=null;save();draw()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)};inp.onblur=()=>fin(true);ce.append(inp);setTimeout(()=>inp.focus(),0)}
+    else{ce.append(names[z]?names[z]+' · '+city:city);const nb=document.createElement('button');nb.type='button';nb.className='nm';nb.textContent=names[z]?'Edit name':'+ Name';nb.setAttribute('aria-label',(names[z]?'Edit the name for ':'Add a person’s name for ')+city);nb.onclick=()=>{editing=z;draw()};setTimeout(()=>ce.append(nb),0)}
+    ce.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{weekday:'short',month:'short',day:'numeric'})+' · UTC'+sign+Math.floor(ao/60)+(ao%60?':'+String(ao%60).padStart(2,'0'):'')+(rel?' · '+rel:'')}));
     const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)[0]}));
     row.querySelector('i').style.left=((p.hour%24)*60+p.minute)/14.4+'%';
     if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{zones.splice(i,1);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
@@ -50,7 +56,7 @@ document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cv
 cvFmt();
 $('cvgo').onclick=()=>cvApply(true);
 $('cvx').onclick=()=>{conv=null;shift=0;draw()};
-save();draw();setInterval(()=>{if(shift===0&&!conv)draw()},15000);
+save();draw();setInterval(()=>{if(shift===0&&!conv&&!editing)draw()},15000);
 
 // Installable + offline: the shared /meet/ service worker also caches this page (passes everything through while online).
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').then(r=>{const w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage('refresh')}).catch(()=>{})});
@@ -64,7 +70,7 @@ function dstDraw(){const box=$('dst');if(!box)return;const pin=cvz||zones[0];if(
   const t=parts(Date.now(),pin);let d0=Date.UTC(t.year,t.month-1,t.day);while(new Date(d0).getUTCDay()!==dstW)d0+=864e5;
   const others=zones.filter(z=>z!==pin),prev={},out=[];
   for(let k=0;k<=53;k++){const dt=new Date(d0+k*7*864e5),ms=wall2ms(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),h,mi,pin),ch=[];
-    others.forEach(z=>{const s=fmt(ms,z,{weekday:'short',hour:'numeric',minute:'2-digit'});if(prev[z]&&prev[z]!==s)ch.push(info(z)[1]+': '+prev[z]+' → '+s);prev[z]=s});
+    others.forEach(z=>{const s=fmt(ms,z,{weekday:'short',hour:'numeric',minute:'2-digit'});if(prev[z]&&prev[z]!==s)ch.push(who(z)+': '+prev[z]+' → '+s);prev[z]=s});
     if(ch.length)out.push([dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}),ch])}
   const ol=$('dstl');
   if(!others.length){ol.replaceChildren(Object.assign(document.createElement('li'),{className:'ok',textContent:'Add a second city above to compare.'}));$('dsttip').textContent=''}
@@ -75,3 +81,6 @@ function dstDraw(){const box=$('dst');if(!box)return;const pin=cvz||zones[0];if(
 const _draw2=draw;draw=function(){_draw2();dstDraw()};
 const _cvFmt=cvFmt;cvFmt=function(){_cvFmt();dstDraw()};
 dstDraw();
+
+// View beacon with an optional one-word source (?ref=reddit …), same whitelist as the worker; bots are filtered server-side.
+(()=>{const R=['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web'];let r='';try{r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase()}catch{}const i=new Image(1,1);i.alt='';i.src='https://overlap-api.helpfulstudio.workers.dev/api/v?p=clock'+(R.includes(r)?'&r='+r:'')})();

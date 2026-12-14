@@ -14,7 +14,7 @@ h1{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;margin:.4em 0 .1em}p
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(15,26,46,.06);margin-bottom:14px}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:40px;padding:6px 14px;background:var(--accent);color:var(--on-accent);font-weight:600;transition:transform .08s,filter .15s}button:active{transform:scale(.97)}button.sec{background:var(--soft);color:var(--accent)}
 .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
-.city{font-weight:700}.city small{font-weight:500;color:var(--muted);margin-left:6px}
+.city{font-weight:700}.nm{background:transparent;color:var(--accent);min-height:32px;padding:2px 6px;margin-left:4px;font-size:.8rem;font-weight:600}.nmi{font:inherit;font-weight:600;min-height:40px;width:min(100%,220px);padding:6px 10px;border-radius:10px;border:1.5px solid var(--accent);background:var(--card);color:var(--ink)}.city small{font-weight:500;color:var(--muted);margin-left:6px}
 .time{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums}.time small{font-size:.8rem;font-weight:600;color:var(--muted);margin-left:4px}
 .bar{grid-column:1/-1;height:8px;border-radius:6px;position:relative;margin-top:6px;background:linear-gradient(90deg,var(--night) 0 25%,var(--day) 33% 83%,var(--night) 92%)}
 .bar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:var(--ink);transform:translateX(-2px)}
@@ -36,7 +36,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}ul.res{list-style:none;m
 <div class="ctl"><button type="button" id="cvgo">Convert</button><button class="sec" type="button" id="cvx">Back to now</button></div></div>
 <div class="card" id="list" aria-live="polite"></div>
 <div class="card"><div class="lab" id="shl">Time shift: now</div><input type="range" id="sh" min="-720" max="1440" step="15" value="0" aria-labelledby="shl"><div class="ctl"><button class="sec" type="button" id="now">Now</button><button class="sec" type="button" data-d="60">+1 h</button><button class="sec" type="button" data-d="-60">−1 h</button><button class="sec" type="button" id="tom">Tomorrow same time</button><button type="button" id="share">Copy link</button></div>
-<p class="muted">The bar shows the local day: bright = daytime, dark = night. The line marks the time shown. Your list is saved only in this browser (and in the link if you copy it).</p></div>
+<p class="muted">The bar shows the local day: bright = daytime, dark = night. The line marks the time shown. Tap “+ Name” to label a city with a teammate’s name — then “Copy link” shares a team clock. Your list and names are saved only in this browser and in the link you copy; they are never sent to our server.</p></div>
 <div class="card" id="dst"><h2 class="lab">Recurring meeting? Check daylight-saving shifts</h2><p class="muted" style="margin:.2em 0 8px">Uses the city and time from the converter above. Shows every date in the next 12 months when someone's local time for this weekly meeting moves.</p>
 <div class="chips" id="dstw" role="group" aria-label="Meeting day"></div><p id="dsts" class="dsts"></p><ol class="dstl" id="dstl"></ol><p class="muted" id="dsttip"></p><a class="cta" id="dstpoll" href="../?ref=dst">Make a poll for this meeting →</a></div>
 <a class="cta" id="mkpoll" href="../?ref=clock">Need to schedule a meeting across these zones? Make a free poll →</a>
@@ -45,4 +45,4 @@ input[type=range]{width:100%;accent-color:var(--accent)}ul.res{list-style:none;m
 </main>
 <script src="app.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"World Clock & Time Zone Converter — Overlap","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://kyj5482.github.io/helpful-studio/meet/clock/","description":"See the time in several cities at once and convert a specific date and time from one city to all others, DST-aware. Installable, works offline, nothing stored on a server.","publisher":{"@type":"Organization","name":"Helpful Studio","url":"https://kyj5482.github.io/helpful-studio/"}}</script>
-<img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=clock" alt="" width="1" height="1" style="position:absolute;left:-9px"></body></html>
+</body></html>
