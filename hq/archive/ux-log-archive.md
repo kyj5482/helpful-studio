@@ -268,3 +268,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-14 00:25 UTC (4:25 PM PT 12-13) product (organizer card 2 at 390, LIVE; also walked clock→/meet/ entry since the 12-13 row shows 2 /meet/ views ref=clock + 0 E4 step beacons): stacked 'Time options' label sat 28px below the length chips vs 14px for Name→Length — looked like a separate section.
   Now: .row gap 0 14px (no row gap when stacked; columns at 1000 unchanged) → 14px everywhere. clock→/meet/ landing (cue + Review & create) looked correct at 390/1000, 0 errors.
   Guard: scrollcue.playwright.js 'card 2 even spacing above Time options' — LIVE pre-fix FAIL (28 vs 14), local PASS; qa-all local 17/17.
+2026-12-14 02:55 UTC (6:55 PM PT 12-13) product (E5 note box, PLAN §23 #1): the only feedback path was 'open a GitHub issue' (needs an account) → real visitors had no way to say what's missing.
+  Now: /feedback/ 'Tell us what to fix or build' textarea (280, live counter, 44px Send, inline errors keep text, thank-you clears) + public-repo notice; linked from /meet/ footer, final-time card, clock. 390 light / 1000 dark screenshots read (page template has no dark theme → kept light-only colors).
+  Guard: meet/note.playwright.js (mock API; payload page enum, honeypot off-screen, 429 message, no CSP errors, links present) in qa-all; worker.test scrub/cap/honeypot checks.

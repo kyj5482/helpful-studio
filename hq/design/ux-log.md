@@ -1,6 +1,3 @@
-2026-12-14 02:55 UTC (6:55 PM PT 12-13) product (E5 note box, PLAN §23 #1): the only feedback path was 'open a GitHub issue' (needs an account) → real visitors had no way to say what's missing.
-  Now: /feedback/ 'Tell us what to fix or build' textarea (280, live counter, 44px Send, inline errors keep text, thank-you clears) + public-repo notice; linked from /meet/ footer, final-time card, clock. 390 light / 1000 dark screenshots read (page template has no dark theme → kept light-only colors).
-  Guard: meet/note.playwright.js (mock API; payload page enum, honeypot off-screen, 429 message, no CSP errors, links present) in qa-all; worker.test scrub/cap/honeypot checks.
 2026-12-14 03:55 UTC (7:55 PM PT 12-13) QA (/feedback/ note box, LIVE 390/1000 light+dark via a11y suite): page was not in the a11y suite; once added it failed — honeypot input had no accessible name and body links #1f6feb were 4.36:1 (< AA 4.5) on #f7f8fa.
   Now: honeypot aria-label 'Leave this field empty' (still aria-hidden, off-screen, tabindex -1); feedback links #1a5fd0 (5.5:1), matching meeting guides.
   Guard: a11y.playwright.js PAGES += 'feedback/' (LIVE pre-fix FAIL 4 page-views, local PASS).
