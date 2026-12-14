@@ -90,3 +90,4 @@
 2026-12-13 06:55 UTC | DISTRIBUTION | kit links 9/9 200; weekly draft: real_7d=6 ages out 12-14/15 note; no new data
 2026-12-13 07:25 UTC | PLANNER-LIGHT | 2 searches 0 own (17th day); Koalendar planner only pre-send overlay (not poll); no prune
 2026-12-13 07:55 UTC | PRODUCT | organizer grid live 'N more days' cue above grid + fade; scrollcue +organizer; LIVE PASS
+2026-12-13 08:55 UTC | QA | LIVE qa-all 18/18; retire ux-availability; ux.js URL-arg folder bug; qa-all orphan-test guard + local ux/resize

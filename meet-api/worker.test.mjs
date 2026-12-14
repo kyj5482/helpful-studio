@@ -1,8 +1,8 @@
 // Offline checks for the Overlap API worker (no Cloudflare needed): node meet-api/worker.test.mjs
-import worker from './worker.js';
+import worker, { cleanNote } from './worker.js';
 const rows = new Map();
-const VIEWS = [];
-const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
+const VIEWS = [], NOTES = [];
+const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
 const env = { DB };
 const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
@@ -37,4 +37,13 @@ r = await call('POST', `/api/polls/${j.id}/delete`, JSON.stringify({ orgToken: '
 r = await call('POST', `/api/polls/${j.id}/delete`, '{}', '8.8.8.2'); ok(r.status === 403 && rows.has(j.id), 'delete without token -> 403');
 r = await call('POST', `/api/polls/${j.id}/delete`, JSON.stringify({ orgToken: j.orgToken }), '8.8.8.3'); ok(r.status === 200 && !rows.has(j.id), 'organizer self-delete -> 200, poll gone');
 r = await call('GET', `/api/polls/${j.id}`, null, '8.8.8.4'); ok(r.status === 404, 'deleted poll -> 404');
+r = await call('POST', '/api/note', JSON.stringify({ page: 'meet', text: 'Please add a Korean UI! mail me at jin@x.com or https://a.b/c or +1 (415) 555-0100, see foo.com' }), '10.0.0.1'); ok(r.status === 200 && NOTES.length === 1 && NOTES[0][1] === 'meet', 'note stored with page enum');
+ok(!/@|https|415|foo\.com/.test(NOTES[0][2]) && /\[email\]/.test(NOTES[0][2]) && /\[link\]/.test(NOTES[0][2]) && /\[number\]/.test(NOTES[0][2]), 'note scrubbed: ' + NOTES[0][2]);
+ok(NOTES[0].length === 3, 'note row = (day,page,text) only — no IP/UA');
+ok(cleanNote('Meet at 9 AM, 2027 plan, 3 time zones').includes('2027') && cleanNote('x'.repeat(400)).length === 280, 'short numbers kept, 280-char cap');
+r = await call('POST', '/api/note', JSON.stringify({ page: 'evil', text: 'hello there' }), '10.0.0.2'); ok(r.status === 200 && NOTES[1][1] === 'feedback', 'unknown page -> feedback');
+r = await call('POST', '/api/note', JSON.stringify({ text: ' ' }), '10.0.0.3'); ok(r.status === 400 && NOTES.length === 2, 'empty note -> 400');
+r = await call('POST', '/api/note', JSON.stringify({ text: 'spam', website: 'x' }), '10.0.0.4'); ok(r.status === 200 && NOTES.length === 2, 'honeypot filled -> silently dropped');
+r = await call('POST', '/api/note', 'x'.repeat(3000), '10.0.0.5'); ok(r.status === 413, 'note > 2 KB -> 413');
+while (NOTES.length < 50) NOTES.push(['d', 'meet', 'x']); r = await call('POST', '/api/note', JSON.stringify({ text: 'one more' }), '10.0.0.6'); ok(r.status === 429 && NOTES.length === 50, '51st note of the day -> 429');
 console.log(fail ? `WORKER TEST FAIL (${fail})` : 'WORKER TEST PASS'); process.exit(fail ? 1 : 0);

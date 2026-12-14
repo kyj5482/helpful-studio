@@ -22,6 +22,15 @@ async function writeLimited(env, ip, now) {
 // Cookieless page-view counter: only (UTC day, page enum, ref enum) += 1. No IP, UA, URL, referrer or ID is stored. Bots/headless (incl. our tests) are not counted.
 const PAGES = new Set(['meet','poll','clock','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share']); // meet_s* = organizer funnel steps (E4): +1 per step per tab session
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
+// E5 anonymous note box (12-14): one short note, no account. Stored as (UTC day, page enum, text) only — no IP, UA, name or ID.
+// Emails, URLs and phone-like digit runs are replaced before storage (notes are exported to the public repo). Max 50 notes/day overall.
+const NOTE_PAGES = new Set(['meet', 'poll', 'clock', 'feedback']);
+export function cleanNote(t) {
+  return String(t || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ')
+    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
+    .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link]').replace(/\b[a-z0-9-]+\.(?:com|net|org|io|co|me|app|dev|ai|xyz|ly|gg|kr|jp|uk|de)(?:\/\S*)?\b/gi, '[link]')
+    .replace(/\+?\d[\d\s().-]{5,}\d/g, '[number]').replace(/\s+/g, ' ').trim().slice(0, 280);
+}
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios/i;
 export default {
   async fetch(req, env) {
@@ -33,6 +42,20 @@ export default {
       if (PAGES.has(p) && (!r || REFS.has(r)) && !BOT.test(req.headers.get('User-Agent') || '') && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
         await env.DB.prepare('INSERT INTO views (day,page,ref,n) VALUES (?,?,?,1) ON CONFLICT(day,page,ref) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), p, r).run();
       return new Response(GIF, { headers: { 'Content-Type': 'image/gif', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...CORS } });
+    }
+    if (url.pathname === '/api/note' && req.method === 'POST') {
+      if (await writeLimited(env, req.headers.get('CF-Connecting-IP') || 'x', Date.now())) return err('Too many requests, please wait a minute', 429);
+      if (+(req.headers.get('Content-Length') || 0) > 2048) return err('Request too large', 413);
+      const text = await req.text(); if (text.length > 2048) return err('Request too large', 413);
+      let b; try { b = JSON.parse(text); } catch { return err('Bad JSON'); }
+      if (!b || typeof b !== 'object' || Array.isArray(b)) return err('Bad JSON');
+      if (b.website) return json({ ok: true }); // honeypot field: bots fill it, people never see it
+      const note = cleanNote(b.text), page = NOTE_PAGES.has(b.page) ? b.page : 'feedback', day = new Date().toISOString().slice(0, 10);
+      if (note.length < 2) return err('Please write a few words');
+      const c = await env.DB.prepare('SELECT COUNT(*) c FROM notes WHERE day=?').bind(day).first();
+      if (c && c.c >= 50) return err('The note box is full for today — please try again tomorrow', 429);
+      await env.DB.prepare('INSERT INTO notes (day,page,text) VALUES (?,?,?)').bind(day, page, note).run();
+      return json({ ok: true });
     }
     if (!m) return err('Not found', 404);
     const [, id, sub] = m; const now = Date.now();
