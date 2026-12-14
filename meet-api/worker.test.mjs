@@ -45,5 +45,7 @@ r = await call('POST', '/api/note', JSON.stringify({ page: 'evil', text: 'hello 
 r = await call('POST', '/api/note', JSON.stringify({ text: ' ' }), '10.0.0.3'); ok(r.status === 400 && NOTES.length === 2, 'empty note -> 400');
 r = await call('POST', '/api/note', JSON.stringify({ text: 'spam', website: 'x' }), '10.0.0.4'); ok(r.status === 200 && NOTES.length === 2, 'honeypot filled -> silently dropped');
 r = await call('POST', '/api/note', 'x'.repeat(3000), '10.0.0.5'); ok(r.status === 413, 'note > 2 KB -> 413');
+r = await call('POST', '/api/note', JSON.stringify({ text: '=HYPERLINK("x","y")' }), '10.0.0.7'); ok(r.status === 200 && NOTES[NOTES.length-1][2].startsWith("'="), 'formula-looking note neutralized: ' + NOTES[NOTES.length-1][2]);
+r = await call('POST', '/api/note', JSON.stringify({ text: '@SUM(1) +x -y' }), '10.0.0.8'); ok(NOTES[NOTES.length-1][2].startsWith("'@"), 'leading @ neutralized');
 while (NOTES.length < 50) NOTES.push(['d', 'meet', 'x']); r = await call('POST', '/api/note', JSON.stringify({ text: 'one more' }), '10.0.0.6'); ok(r.status === 429 && NOTES.length === 50, '51st note of the day -> 429');
 console.log(fail ? `WORKER TEST FAIL (${fail})` : 'WORKER TEST PASS'); process.exit(fail ? 1 : 0);
