@@ -36,7 +36,7 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 163 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-14 08:10 PRODUCT: clock 2b ref beacon + N6 team-clock names shipped; local qa-all PASS (names new); 390/1000 light/dark read. Next: LIVE names/dst verify next QA; E6 next GROWTH.
+- 12-14 08:10 PRODUCT: clock 2b ref beacon + N6 team-clock names shipped; LIVE names/dst/two-minute/csp/pwa PASS. KPI: 12-14 clock ref=reddit 1 = AGENT test hit, subtract. Next: E6 next GROWTH; product = funnel polish.
 - 12-14 07:25 PLANNER-LIGHT §25: no new data/feedback; search 0 own (33rd day); Canada permanent DST confirmed in tzdata 2026e → E6 (top Open). Next: 08:25 UTC Monday weekly fill.
 - 12-14 06:55 DISTRIBUTION: no new KPI/feedback; START-HERE ④ += DST reply draft (→ /meet/clock/#dst, dates verified). Next: 08:25 UTC Monday weekly fill.
 - 12-14 06:25 QA: LIVE qa-all 20/20 PASS; API 200 + headers; Actions green; a11y clock #dst stateful pass added (LIVE PASS). Next QA: regression only; next product: N6 person label per clock city.
