@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-14 02:40 UTC (6:40 PM PT 12-13); §6–§9, §11–§13, §15–§21 moved to hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-14 05:05 UTC (9:05 PM PT 12-13); §6–§9, §11–§13, §15–§21 moved to hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -75,3 +75,8 @@ Probes (2, logged in NEEDS.md): (a) 'DST change recurring meeting different time
 Rule (2) relaxation (written decision, DECISIONS.md): human-ish /meet/ views exist (5 in 2 days) → product fires may ship (i) the note box, (ii) the clock DST card, (iii) clock person labels, in that order. Pair/guide page freeze stays.
 Answers: (1) sufficiency: No. DAU now 0–2 (Overlap 0–2, clock 0–2, guides feed only). Realistic +3 mo IF indexed: poll 20–150, clock 10–300, DST checker 0–200 in Feb–Mar spike only. Gap ≈ 9,998. Bottlenecks: ① 0 indexing/external links (unchanged, #1 by far) ② no user voice channel (fixed by note box) ③ low-frequency core job (bundle addresses). (2) Prune: none (pair review 12-19). (3) Loop unchanged; weekly experiment E5 = note box live by 12-16; target ≥1 non-founder note by 12-21.
 Top lever: one external link (AlternativeTo) + repo About. Next: Mon 12-14 PT weekly; 12-15 E3 + founder-silent; 12-19 pair review + E4 readout.
+
+## 24. Review 2026-12-14 04:55 UTC (12-13 8:55 PM PT) — PLANNER-LIGHT
+No new data since §23 (next views/E4 row ~00:10 UTC 12-15); founder Slack 24 h: only #21 (logged); issue #3 old tax, moot; notes.csv 0 notes. WebSearch 2: (a) 'check which dates DST shifts my recurring weekly meeting for attendees in other zones tool' → only Doodle DST-rules table, Microsoft/Teamup 'lead time zone' docs, Zoom complaint, Google Canada-permanent-DST note; search summary: "didn't find a tool that does this comparison automatically for a whole recurring series" → N4 gap confirmed 2nd time; add Canada (several provinces stay on DST from 2026-11-01) as a #dst card test case only if tz data confirms it. (b) brand query 'Overlap time zone meeting poll' → 0 own (32nd day).
+Answers unchanged: (1) No; DAU 0–2, gap ~9,998. (2) No prune (pair review 12-19). (3) Loop unchanged; next product fire = N4 #dst card in /meet/clock/ (PLAN §23 item 2). Top lever: one external link (AlternativeTo) + repo About.
+Next: Mon 12-14 PT weekly (08:25 UTC fire); 12-15 E3 + founder-silent contingency; 12-19 pair review + E4 readout.
