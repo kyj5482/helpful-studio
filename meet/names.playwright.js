@@ -23,5 +23,12 @@ const p2=await ctx.newPage();await p2.route('**/api/v?**',r=>r.fulfill({status:2
 const t2=await p2.$$eval('#list .row .city',l=>l.map(x=>x.innerText.split('\n')[0]));F(/^Mina · Seoul/.test(t2[0])&&/^Tom · New York/.test(t2[1]),'shared names '+t2);
 await p2.click('button[aria-label="Edit the name for New York"]');await p2.fill('#list input.nmi','');await p2.keyboard.press('Enter');await p2.click('button[aria-label="Edit the name for Seoul"]');await p2.fill('#list input.nmi','');await p2.keyboard.press('Enter');
 F(!(await p2.evaluate(()=>location.hash)).includes('&n='),'cleared names drop &n=');
+// QA 12-14: hostile shared link — markup in n=, an over-long name and a fake zone must render as plain text / be dropped (no element injection, no dialog)
+const p3=await ctx.newPage();let dlg=0;p3.on('dialog',d=>{dlg++;d.dismiss()});await p3.route('**/api/v?**',r=>r.fulfill({status:204,body:''}));
+await p3.goto(base+'meet/clock/#c=Asia/Seoul,America/New_York,Evil/Zone,Europe/London&n='+encodeURIComponent('<img src=x onerror=alert(1)>')+','+encodeURIComponent('"><svg onload=alert(2)>')+',x,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');await p3.waitForSelector('#list .row');await p3.click('#dstw button:has-text("Wed")');await p3.waitForTimeout(300);
+const t3=await p3.$$eval('#list .row .city',l=>l.map(x=>x.innerText.split('\n')[0]));console.log(w,'hostile',t3);
+F(t3.length===3,'fake zone dropped '+t3);F(!t3.join('').includes('<'),'no raw markup in labels '+t3);
+F(await p3.evaluate(()=>!document.querySelector('#list img,#dstl img,[onerror],[onload]')),'no injected elements');
+F(t3.every(x=>x.split(' · ')[0].length<=24),'names capped at 24 chars '+t3);F(dlg===0,'no dialog');await p3.close();
 F(errs.length===0,'errors '+errs);await ctx.close()}
 await b.close();console.log(fails?'FAIL '+fails:'PASS names');process.exit(fails?1:0)})();

@@ -96,3 +96,4 @@
 2026-12-13 12:55 UTC | PRODUCT | voter final card: zone list rows, own zone skipped, can't-make-it line, equal calendar buttons; quickvote guard
 2026-12-13 14:25 UTC | DISTRIBUTION | no new KPI; organizer final card: copy button joins equal .calrow, scroll final card into view; duration guard
 2026-12-13 18:25 UTC | GROWTH | 1 search 0 own (26th day); llms.txt Overlap entry += final card calendar buttons
+2026-12-13 19:55 UTC | PLANNER-LIGHT | 1 search 0 own (27th day); no prune; auto-merge skips Pages for hq-only merges (they cancelled real deploys)
