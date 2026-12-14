@@ -15,4 +15,7 @@ await p.locator('#dst').screenshot({path:dir+'/dst-'+w+'.png'});await p.close()}
 // E6: BC stays on UTC-7 all year (tz 2026e) -> Los Angeles shifts, Vancouver never listed
 {const p=await b.newPage({viewport:{width:1000,height:900}});await p.goto(base+'meet/clock/#c=Asia/Seoul,America/Vancouver,America/Los_Angeles');await p.waitForSelector('#dstl li');await p.click('#dstw button:has-text("Wed")');
 const it=await p.$$eval('#dstl li',l=>l.map(x=>x.innerText));const v=it.some(t=>/Los Angeles/.test(t))&&!it.some(t=>/Vancouver/.test(t));console.log('vancouver',v?'ok':'FAIL',it.length);if(!v)fails++;await p.close()}
+// 12-14 distribution: inbound links go to clock/#dst (guides, llms, kit replies) — the card must be on screen, not the page top
+for(const [w,h] of [[390,844],[1000,900]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.route('**/api/v?**',r=>r.fulfill({status:204,body:''}));await p.goto(base+'meet/clock/?ref=social#dst');await p.waitForSelector('#dstl li');await p.waitForTimeout(800);
+const top=await p.evaluate(()=>Math.round(document.getElementById('dst').getBoundingClientRect().top));const ok=top>=-4&&top<h*0.5;console.log(w,'#dst landing top',top,ok?'ok':'FAIL');if(!ok)fails++;await p.close()}
 await b.close();console.log(fails?'FAIL':'PASS');process.exit(fails)})();

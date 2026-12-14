@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-14 11:40 UTC (QA: LIVE 21/21 PASS; notes formula-injection guard in worker cleanNote + kpi.yml export)
-Prev: 2026-12-14 11:05 UTC (GROWTH: async guide on ≤1 h-overlap pairs, rotate guide on 1–3 h pairs)
+Updated: 2026-12-14 12:10 UTC (DISTRIBUTION: clock/#dst deep links scrolled to top → fixed in clock/app.js (H0 landing hash); kit ④ ref=social + team-clock reply)
+Prev: 2026-12-14 11:40 UTC (QA: LIVE 21/21 PASS; notes formula-injection guard)
 DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
 
@@ -36,6 +36,7 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 163 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
+- 12-14 11:55 DISTRIBUTION: LIVE check of kit links found /meet/clock/#dst opened at page top (save() rewrites hash before anchor scroll) → app.js scrolls #dst; dst.playwright.js landing assert (LIVE pre-fix FAIL). Kit ④ DST link ?ref=social + team-clock reply. Next: verify LIVE dst PASS after deploy (next fire = 12:25 UTC PLANNER: light rules).
 - 12-14 11:25 QA: LIVE qa-all 21/21 PASS; notes exported to public CSV were open to spreadsheet formula injection → cleanNote() + kpi.yml prefix "'" for leading = + - @ (worker.test +2). Next QA: confirm meet-api.yml deployed it.
 - 12-14 10:55 GROWTH: async-vs-live guide linked from pairs with ≤1 comfortable shared hour (16), rotate-fairly from 1–3 h pairs (44); search 0 own. Weakest guides now: Europe–AU/NZ 12 (only 4 EU–AU pairs; OK), US–AU/NZ 14. Next growth: links/quality only.
 - 12-14 10:25 PRODUCT: 390px 'Your time zone' card badge wrapped alone under 'Los Angeles' → ≤420px 'auto' (sr keeps 'auto-detected'); touch test guard; LIVE touch/two-minute/csp/a11y PASS. Next product: funnel polish only (look at card 2/3 at 390 on clock landing).
