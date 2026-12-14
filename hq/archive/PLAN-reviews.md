@@ -60,3 +60,32 @@ No new data since §14 (12-13 views + first E4 funnel row land with the ~00:10 U
 Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
 Next: first planner after the 12-14 kpi row → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency (ask shrinks to '해도 돼' only).
 
+
+## 9. Review 2026-12-12 12:25 UTC (12-12 4:25 AM PT)
+Evidence: no new KPI data (12-12 views row lands on the 12-13 kpi run). Founder Slack: last own message 12-08 (4 days). WebSearch (3): exact name "Overlap: Time Zone Meeting Poll" → 0 own results; repo/site query → 0; "free meeting poll guests vote in their own time zone no sign up" → **Vote & Meet (surfaced via its AlternativeTo page)**, meetergo, SavvyCal (free polls, own zone, no voter account), Koalendar, Zoom Scheduler (free, no account), TerminFinder (zap-hosting, free, no sign-up, 60 people).
+Finding (skeptical): our §8 wedge "guests vote in their own time zone, no sign-up" is **not unique** — at least 4 free tools claim it, and one is a young tool that ranks *through AlternativeTo*. Two consequences: (a) AlternativeTo is confirmed again as the entry path young tools use; (b) listing copy must lead with what is verifiably ours: **organizer picks hours on a grid already shaded with each guest's local working hours (see who'd be asleep before you send)** + per-guest one-tap email links + no ads/no cookies/open source. Do not claim "only"/"first".
+Answers: (1) sufficiency: No (unchanged); realistic DAU now 0 (Overlap 0, clock 0, guides 0). (2) prune: none (no exposure yet; pair-page review 12-19). (3) loop unchanged; lever = 1 directory link with the corrected wedge. Bottlenecks: ① 0 external links/indexing ② founder attention ③ undifferentiated headline in a crowded "free poll" SERP.
+Experiment for next distribution fire (agent-doable): rewrite START-HERE ① AlternativeTo text + L01/O01/D01 first line to the grid-shading wedge; add Vote & Meet, SavvyCal, Zoom Scheduler to the "alternative to" list; claims only from verified product behavior.
+DAU 0 → **gap 10,000**. Week's top lever: AlternativeTo listing (now with a differentiated first line).
+Next checkpoint: first planner fire after the 12-13 kpi run; 12-15 E3 decision.
+
+## 11. Review 2026-12-12 17:25 UTC (12-12 9:25 AM PT)
+Evidence: still no new data (KPI 12-12 real 0/6/0, refs (none) 0, meet-views.csv header-only — first row on the 12-13 kpi run). Founder: last own Slack msg 12-08 (now 4.5 days; ~50 agent posts since). WebSearch (2): exact name "Overlap: Time Zone Meeting Poll" → 0 own (SERP: Doodle, Calendly ×4, Koalendar, Zoom scheduling poll, phoca.cz overlap finder, Loomio time poll (already listed 12-11)); `kyj5482.github.io helpful-studio meet` → 0 own. 7th day unindexed.
+Skeptical finding: this is the 4th consecutive planner fire with zero new evidence; repeating the analysis has ~0 value. The plan's single lever (AlternativeTo) depends on a founder who has been silent since 12-08 → the plan must also hold if the founder stays silent.
+Answers: (1) sufficiency: No (unchanged); realistic DAU now 0 (Overlap 0, clock 0, guides 0). (2) prune: none — no exposure data yet; pair-page review 12-19 (needs ≥7 days of views). (3) loop unchanged.
+**Rule (PLANNER-LIGHT):** if no new KPI/views row and no founder message since the previous planner fire, a planner fire = ≤2 indexation searches + ≤5-line §-entry + one Slack line for asks; no re-analysis. Full review resumes on the first new data row (apply §10).
+**Founder-silent contingency (decide 12-15 with E3):** if founder still silent by 12-15 PT AND views 0 on 12-12+12-13 → (a) reduce ask to the zero-effort '해도 돼' (repo About) only; (b) Monday weekly states plainly that without one external link the agents cannot move DAU; (c) agent effort shifts to agent-only discovery hygiene (IndexNow per deploy, llms, sitemap lastmod) — no new pages.
+DAU 0 → **gap 10,000**. Week's top lever: one external link (AlternativeTo) + repo About.
+Next checkpoint: first planner fire after the 12-13 kpi row (apply §10); 12-15 E3 + founder-silent contingency; 12-19 pair-page review.
+
+## 20. Review 2026-12-13 17:25 UTC (12-13 9:25 AM PT) — PLANNER-LIGHT
+No new data since §14 (12-13 views + first E4 funnel row land with the ~00:10 UTC 12-14 kpi run = 4:10 PM PT 12-13); Slack 24 h founder msgs = none new (last own 12-12 16:58 PST, #20 DONE); issue #3 old tax, moot. WebSearch 1 ('meeting poll see guests local time zone before sending no signup') → 0 own (25th day); SERP = Calendly, Koalendar, TerminFinder, Doodle, Zoom, meetergo, Loomio, Morgen, YouCanBookMe — all pitch 'voters see own zone'; none pitches an organizer grid pre-shaded by guests' hours → wedge (§9) still unclaimed.
+Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
+Next: first planner after the 12-14 kpi row (≥ 00:25 UTC 12-14) → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency.
+
+## 21. Review 2026-12-13 19:55 UTC (12-13 11:55 AM PT) — PLANNER-LIGHT
+No new data since §14 (12-13 views + first E4 funnel row land ~00:10 UTC 12-14 = 4:10 PM PT 12-13); Slack 24 h founder msgs none new; issue #3 old tax, moot. WebSearch 1 ('Overlap time zone meeting poll') → 0 own (27th day); SERP Doodle, Koalendar, Calendly, Superhuman, phoca.cz overlap finder, Zoom — no one pitches the pre-shaded organizer grid (§9 wedge holds).
+Ops finding (bottleneck to shipping, not to DAU): every fire's hq-only lock/idle push re-dispatched Pages and cancel-in-progress killed in-flight real deploys (19:30 + 19:50 UTC runs cancelled; 19:25 voter 'Saved ✓' fix still not live at 19:58). Fix: auto-merge.yml dispatches pages.yml only when the merge touches paths outside hq/.
+Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
+Next: first planner after the 12-14 kpi row (≥ 00:25 UTC 12-14) → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency.
+
