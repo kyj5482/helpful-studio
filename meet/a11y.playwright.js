@@ -61,6 +61,19 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         const v = await p.evaluate(audit, [false, '.slot.mine']);
         if (!v.checked) uniq.push('voter: no selected-slot text found'); v.issues.forEach(i => uniq.push('voter ' + i));
       } catch (e) { uniq.push('voter state not reached: ' + e.message.split('\n')[0]) }
+      // organizer pass (12-14 21:25 QA): the organizer results view (best-times rows + muted .gz guest-city line shipped 20:25, guest list, share card)
+      // was never audited. Mock API via config.js override + localStorage meetMock; nothing is written to the live API.
+      try { await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+        await p.goto(BASE + 'meet/', { waitUntil: 'networkidle' });
+        const t = new Date(Date.now() + 6 * 864e5); t.setUTCHours(2, 0, 0, 0); const sl = [0, 1].map(i => new Date(+t + i * 36e5).toISOString());
+        await p.evaluate(s => { localStorage.setItem('meetMock', JSON.stringify({ a11yorg00001: { poll: { id: 'a11yorg00001', title: 'A11y organizer check', slots: s, duration: 60, finalSlot: null }, org: 'x', votes: { Mina: [s[0]], Sam: s } } })); localStorage.setItem('org_a11yorg00001', 'x'); localStorage.setItem('zones_a11yorg00001', JSON.stringify(['Europe/London', 'Asia/Seoul'])) }, sl);
+        await p.goto(BASE + 'meet/#/p/a11yorg00001', { waitUntil: 'networkidle' }); await p.waitForSelector('.best li .gz', { timeout: 5000 }); await p.waitForTimeout(300);
+        const o = await p.evaluate(audit, [vp.width < 500, '.best']);
+        if (!o.checked) uniq.push('organizer: no best-times text found'); o.issues.forEach(i => uniq.push('organizer ' + i));
+        if (o.overflow) uniq.push('organizer: horizontal overflow');
+        const all = await p.evaluate(audit, [vp.width < 500, 'main, body']); all.issues.forEach(i => uniq.push('organizer page ' + i));
+        await p.unroute('**/config.js');
+      } catch (e) { uniq.push('organizer state not reached: ' + e.message.split('\n')[0]) }
     }
     // clock #dst pass (12-14 06:25 QA): a picked weekday chip + the dated shift list only render after a tap — the static pass never saw them
     if (path === 'meet/clock/') {
