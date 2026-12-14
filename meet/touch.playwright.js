@@ -50,6 +50,10 @@ const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = pr
   ok(/^Tap a time/.test(gh) && !/mouse|Click|Teams/i.test(gh), 'organizer grid hint is touch-only wording: ' + gh.slice(0, 50));
   const sm = await p.evaluate(() => document.body.innerText.match(/\d+ time options? selected across [^\n]*/)?.[0] || '');
   ok(!sm || !/\(s\)/.test(sm), 'selection summary pluralizes days: ' + sm);
+  { // guest-time labels inside narrow 'fit' cells (≤5 days at phone width) must not be clipped: one guest per line
+    await p.goto(URL.split('#')[0] + '?ref=clock#/?tz=America/Los_Angeles&g=Europe/London&g=Asia/Seoul&g=Asia/Kolkata'); await p.waitForTimeout(400); await p.reload(); await p.waitForSelector('.agrid.fit .ac[data-k]');
+    const cl = await p.$$eval('.agrid.fit .ac[data-k]', a => { let bad = 0, n = 0, eg = ''; for (const c of a) { const cr = c.getBoundingClientRect(); for (const i of c.querySelectorAll('.gp')) { n++; const rg = document.createRange(); rg.selectNodeContents(i); const r = rg.getBoundingClientRect(); if (r.left < cr.left - 0.5 || r.right > cr.right + 0.5 || r.bottom > cr.bottom + 0.5) { bad++; eg = eg || i.textContent + ' ' + Math.round(r.width) + '/' + Math.round(cr.width); } } } return { n, bad, eg, txt: a[0]?.textContent }; });
+    ok(cl.n > 0 && cl.bad === 0 && /LON .* · SEO .* · KOL /.test(cl.txt), '390 fit grid: guest-time labels stay inside cells, one per line (text keeps \' · \') ' + JSON.stringify(cl)); }
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); console.log(fails ? 'TOUCH FAIL' : 'TOUCH PASS'); process.exit(fails ? 1 : 0);
 })();

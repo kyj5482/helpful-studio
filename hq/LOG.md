@@ -9,3 +9,4 @@
 - 2026-12-14 08:55 UTC QA: LIVE 21/21 PASS + clock names hostile-link regression guard.
 - 2026-12-14 09:25 UTC DISTRIBUTION: Monday weekly.md finalized (week 2) + Slack weekly summary.
 2026-12-14 11:25 UTC | QA | LIVE 21/21 PASS; notes.csv formula-injection guard (worker + kpi export)
+2026-12-14 12:55 UTC | PRODUCT | 390 fit grid guest labels one-per-line (were clipped); touch.playwright guard
