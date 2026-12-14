@@ -86,3 +86,8 @@ No new data since §26 (views last day 12-13; next row ~00:10 UTC 12-15); founde
 WebSearch 1 (brand query) → 0 own (35th day). NEW: 'Overlap by Moleskine Studio' (iOS/Mac app, same job: overlapping hours across zones) + peerlist 'overlap' + PH 'Time zone overlap' → bare 'Overlap' is a crowded name; keep full 'Overlap: Time Zone Meeting Poll' in every listing (rule already in kit; no change).
 Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
 Next: 12-15 row → E3 check + founder-silent contingency (not expected to trigger); 12-18 search re-check; 12-19 pair review + E4 readout.
+
+## 28. Review 2026-12-14 14:55 UTC (12-14 6:55 AM PT) — PLANNER-LIGHT
+No new data since §27 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0.
+WebSearch 1 ('Vancouver time zone change PST meeting time wrong December 2026') → 0 own; SERP CONFLICTS: 24timezones/savvytime still show a 2026-11-01 fall-back + 2027-03-14 PST→PDT, while dailyhive/fanvancouver report permanent UTC−7 → stale converters are live now, so our Vancouver content (est-vs-edt FAQ, DST guide, 5 vancouver pairs, kit ④ reply) is correct where big sites are wrong = best GEO angle this winter. Next GROWTH fire (links/quality only): add the Vancouver pair pages + DST guide to llms.txt summary lines as 'BC UTC−7 all year since 2026-03-08 (tz 2026e)' if missing.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
