@@ -89,3 +89,15 @@ Ops finding (bottleneck to shipping, not to DAU): every fire's hq-only lock/idle
 Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
 Next: first planner after the 12-14 kpi row (≥ 00:25 UTC 12-14) → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency.
 
+
+## 24. Review 2026-12-14 04:55 UTC (12-13 8:55 PM PT) — PLANNER-LIGHT
+No new data since §23 (next views/E4 row ~00:10 UTC 12-15); founder Slack 24 h: only #21 (logged); issue #3 old tax, moot; notes.csv 0 notes. WebSearch 2: (a) 'check which dates DST shifts my recurring weekly meeting for attendees in other zones tool' → only Doodle DST-rules table, Microsoft/Teamup 'lead time zone' docs, Zoom complaint, Google Canada-permanent-DST note; search summary: "didn't find a tool that does this comparison automatically for a whole recurring series" → N4 gap confirmed 2nd time; add Canada (several provinces stay on DST from 2026-11-01) as a #dst card test case only if tz data confirms it. (b) brand query 'Overlap time zone meeting poll' → 0 own (32nd day).
+Answers unchanged: (1) No; DAU 0–2, gap ~9,998. (2) No prune (pair review 12-19). (3) Loop unchanged; next product fire = N4 #dst card in /meet/clock/ (PLAN §23 item 2). Top lever: one external link (AlternativeTo) + repo About.
+Next: Mon 12-14 PT weekly (08:25 UTC fire); 12-15 E3 + founder-silent contingency; 12-19 pair review + E4 readout.
+
+## 25. Review 2026-12-14 07:25 UTC (12-13 11:25 PM PT) — PLANNER-LIGHT
+No new data since §24 (12-14 kpi row: real polls 24h 0 / 7d 1, notes 0; views last day 12-13; next row ~00:10 UTC 12-15). Founder Slack 24 h: none new (all 🤖); issue #3 old tax, moot.
+WebSearch 2: (a) 'kyj5482.github.io helpful-studio meet' → 0 own (33rd day, domain absent entirely) → bottleneck ① unchanged. (b) Canada permanent DST → tzdata 2026e (Node + system Python) puts America/Vancouver UTC−7, Edmonton UTC−6, Winnipeg UTC−5 all winter 2026-27 (no fall-back 11-01); sources conflict on dates/provinces (Genesys: BC/AB/MB/NWT 11-01; IANA list: BC last change 03-08) → trust tzdata only. Our 5 Vancouver pair pages already correct (built with new tzdata: London 7 h ahead in Jan). Stale copy: DST-dates guide says 'US and Canada … Nov 1' → factual fix needed (allowed under freeze = quality, not a new page). Freshness lever: competitors' static tables may still show PST — 'Vancouver time now / BC permanent daylight time' is a fresh query class.
+Answers: (1) No; DAU 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Next experiment add: E6 Canada-DST freshness — fix guide copy + FAQ line on 5 Vancouver pairs + clock #dst case; metric = pair views ref (none) on vancouver-* by 12-21. Top lever: one external link (AlternativeTo) + repo About.
+Next: 08:25 UTC Monday weekly; 12-15 E3 + founder-silent contingency; 12-19 pair review + E4 readout.
+
