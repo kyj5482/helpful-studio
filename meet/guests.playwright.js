@@ -35,6 +35,18 @@ const { chromium } = require('playwright');
     ok(await p.isVisible('button:has-text("Copy email for Ana")'), vw + 'px details reopened with buttons');
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
+    // organizer final card, far-apart poll (LA host; London/Seoul/Kolkata): city rows carry no duplicate GMT±N code, night hour marked 🌙
+    const c2 = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: vw, height: vh } });
+    const p2 = await c2.newPage(); await p2.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    await p2.goto(base);
+    const f = ['2027-01-13T03:00:00.000Z'];
+    await p2.evaluate(s => { localStorage.setItem('meetMock', JSON.stringify({ fffffffff001: { poll: { id: 'fffffffff001', title: 'Far', slots: s, duration: 60, finalSlot: s[0] }, org: 'y', votes: { Tom: [s[0]] } } })); localStorage.setItem('org_fffffffff001', 'y'); localStorage.setItem('zones_fffffffff001', JSON.stringify(['Europe/London', 'Asia/Seoul', 'Asia/Kolkata'])); }, f);
+    await p2.goto(base + '#/p/fffffffff001'); await p2.waitForSelector('.zl li');
+    const zl = await p2.$$eval('.zl li', a => a.map(x => x.textContent.replace(/\u00a0/g, ' ')));
+    ok(zl.length === 3 && zl.every(t => !/GMT[+-]/.test(t)), vw + 'px final card city rows have no GMT±N code (' + zl.join(' | ') + ')');
+    ok(/London.*3:00 AM.*🌙/.test(zl[0]) && !/🌙/.test(zl[1]), vw + 'px final card marks London 3 AM 🌙, Seoul noon not');
+    if (vw === 390) await p2.screenshot({ path: out + '/final-far-390.png' });
+    await c2.close();
   }
   await b.close(); console.log(fail ? 'GUESTS FAIL' : 'GUESTS PASS'); process.exit(fail ? 1 : 0);
 })();
