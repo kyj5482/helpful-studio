@@ -59,11 +59,6 @@ Answers: (1) Sufficiency: No. Realistic DAU now ≈0–3 (Overlap 0–3, clock 0
 Founder ask (1, this week): AlternativeTo listing under the exact name "Overlap: Time Zone Meeting Poll" (bare "Overlap" is taken there by a world-clock app). Zero-effort alternative: reply "해도 돼" → agents fill repo About.
 Next: 12-14 PT Monday weekly; 12-15 E3/founder-silent check; 12-19 pair review + E4 readout.
 
-## 22. Review 2026-12-13 22:25 UTC (12-13 2:25 PM PT) — PLANNER-LIGHT
-No new data since §14 (12-13 views + first E4 funnel row land ~00:10 UTC 12-14 = 4:10 PM PT 12-13); Slack 24 h founder msgs none new (all 🤖); issue #3 old tax, moot. WebSearch 1 ('schedule meeting across time zones see who would be asleep free poll') → 0 own (29th day); SERP Superhuman, Doodle, Calendly, Zoom, Koalendar planner (not a poll), HubSpot, Smartsheet — search summary itself said 'no poll marks who would be asleep' → §9 wedge still unclaimed.
-Answers unchanged: (1) No; DAU 0–3, gap ~9,997. (2) no prune (pair review 12-19). (3) loop unchanged; E4 readout 12-19. Top lever: one external link (AlternativeTo) + repo About.
-Next: next PLANNER slot 02:25 UTC 12-14 (6:25 PM PT 12-13), after the kpi row → FULL review with report.py funnel (apply §10); 12-15 E3 + founder-silent contingency.
-
 ## 23. Review 2026-12-14 02:25 UTC (12-13 6:25 PM PT) — FULL (founder #21 'bundle' + first E4 row)
 Evidence: views 12-12 meet 3 / clock 1 / pair 1 / time 2; 12-13 meet 2 (ref=clock) / clock 2 → DAU proxy 2. E4 12-13: /meet/ 2 → s2 0 → s3 0 → s4 0 → share 0 (n=2, may be founder). KPI 12-13: real polls 24h 0 / 7d 2, votes 0. Search: still 0 own results (30 days). Founder Slack: #21 (12-13 15:40 PST) only.
 Probes (2, logged in NEEDS.md): (a) 'DST change recurring meeting different time zone reminder' → only vendor help pages (Doodle DST rules 2026, Microsoft, Teamup 'lead time zone', AddEvent, cal.com tips) + Zoom community complaints ('recurring meeting time appears incorrect around DST'); NO simple free checker surfaced. (b) 'free team time zone clock with teammate names share link no signup' → Toki, TimePeek, RemoteTeamClock, SyncHours, Team TimeZone ext, Every Time Zone → saturated.
@@ -91,3 +86,9 @@ Next: 12-15 row → E3 check + founder-silent contingency (not expected to trigg
 No new data since §27 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0.
 WebSearch 1 ('Vancouver time zone change PST meeting time wrong December 2026') → 0 own; SERP CONFLICTS: 24timezones/savvytime still show a 2026-11-01 fall-back + 2027-03-14 PST→PDT, while dailyhive/fanvancouver report permanent UTC−7 → stale converters are live now, so our Vancouver content (est-vs-edt FAQ, DST guide, 5 vancouver pairs, kit ④ reply) is correct where big sites are wrong = best GEO angle this winter. Next GROWTH fire (links/quality only): add the Vancouver pair pages + DST guide to llms.txt summary lines as 'BC UTC−7 all year since 2026-03-08 (tz 2026e)' if missing.
 Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
+
+## 29. Review 2026-12-14 17:25 UTC (12-14 9:25 AM PT) — PLANNER-LIGHT
+No new data since §28 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0. Since §28 shipped: all-night tie-break (card 4), llms.txt BC facts, a11y .anote pass, kit ④ reply.
+WebSearch 1 (brand+domain query) → 0 own (36th day); SERP = Calendly/Doodle/Zoom polls + Koalendar planner (no new competitor). Indexation still 0 → bottleneck unchanged: no external link.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
+Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
