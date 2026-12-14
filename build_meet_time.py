@@ -151,6 +151,18 @@ def transitions(za, zb):
         if cur!=prev: out.append((d,prev,cur)); prev=cur
         d+=dt.timedelta(days=1)
     return out
+def odd_gap_txt(na,nb,za,zb,usual):
+    tr=transitions(za,zb); spans={}
+    for i,(d,p,c) in enumerate(tr):
+        if c in usual: continue
+        end=(tr[i+1][0] if i+1<len(tr) else dt.date(YEAR+1,1,1))-dt.timedelta(days=1)
+        spans.setdefault(c,[]).append(f"{d.strftime('%B %-d')}–{end.strftime('%-d') if end.month==d.month else end.strftime('%B %-d')}")
+    out=[]
+    for c,sp in spans.items():
+        m=9*60+int(round(c*60)); day=" the next day" if m>=1440 else (" the previous day" if m<0 else ""); m%=1440
+        t=f"{(m//60)%12 or 12}:{m%60:02d} {'AM' if m<720 else 'PM'}"
+        out.append(f"{' and '.join(sp)}, {YEAR}: the gap is {abs(c):g} hours instead (9:00 AM in {na} = {t} in {nb}{day})")
+    return (" Exception, because the two places change clocks on different dates: "+"; ".join(out)+".") if out else ""
 def dst_note(a,b):
     na,za,_=C[a]; nb,zb,_=C[b]
     tr=transitions(za,zb)
@@ -174,6 +186,8 @@ def page(a,b):
     else: short=f"In {s0[0]} ({gap_txt(s0[2])}) there is no hour when both cities are between 8 AM and 9 PM; someone has to take an early or late slot."
     if s1[3]: short+=f" In {s1[0]} ({gap_txt(s1[2])}) they are {cw_txt(s1)}."
     else: short+=f" In {s1[0]} ({gap_txt(s1[2])}) there is no hour when both are between 8 AM and 9 PM."
+    # 12-14 23:25 growth (GEO): name the odd-gap weeks (gap ≠ Jan and ≠ Jul value), e.g. NY–London 4 h on Mar 14–27; AI summaries for '<a> <b> March' lead with exactly this
+    short+=odd_gap_txt(na,nb,za,zb,{s0[2],s1[2]})
     def table(sn,d,dh):
         rows=[]
         for h in range(6,23):
