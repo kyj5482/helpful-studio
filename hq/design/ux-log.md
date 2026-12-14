@@ -10,3 +10,4 @@
 2026-12-14 15:25 UTC (7:25 AM PT) PRODUCT (card 4, far-apart guests: LA host + London/Seoul/Kolkata): when every hour had someone asleep, autoFill tied all cells at 0 and pre-selected the WHOLE 6a–11p range on every day (85/85) under a red error-style note ('Try other days' — wrong advice, days don't change it); top resize grip also covered the first guest line in phone fit cells.
   Now: ties broken by sum of guest comfort → only the hours with the fewest guests asleep (6–8a or 7–11p, 30/85); calm .anote card (accent-soft, role=status) 'Someone is asleep at every hour here…'; fit cells with a grip get 9px padding so labels clear it. Screenshots 390 light/dark + 1000 read.
   Guard: touch.playwright.js 'all-night case' (≤ half pre-selected, .anote, no red .err text, grip overlap ≤ 0) — LIVE pre-fix FAIL (85/85, ov 7) → local PASS; local qa-all all PASS.
+- 12-14 16:25 QA: a11y now checks the .anote all-night card (LIVE PASS 4 views); nothing to fix in UI.

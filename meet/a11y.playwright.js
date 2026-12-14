@@ -36,6 +36,7 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
       out.overflow = document.documentElement.scrollWidth > innerWidth + 1; return out;
     };
     const r = await p.evaluate(audit, [vp.width < 500, null]);
+    const kb = Math.round(bytes / 1024), req0 = reqs; // first-load weight only (stateful passes below navigate again)
     const uniq = [...new Set(r.issues)]; if (r.overflow) uniq.push('horizontal overflow');
     // stateful pass (12-12): selected 'When can YOU meet?' cells — dark-mode green-on-purple bug slipped past the static pass
     if (path === 'meet/') {
@@ -44,6 +45,14 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         if (!g.checked) uniq.push('grid: no selected-cell text found'); g.issues.forEach(i => uniq.push('grid ' + i));
         if (g.overflow) uniq.push('grid: horizontal overflow');
       } catch (e) { uniq.push('grid state not reached: ' + e.message.split('\n')[0]) }
+      // all-night note pass (12-14 16:25 QA): the calm .anote status card (shipped 15:25 for far-apart guests) only renders in that state — contrast + overflow + role=status
+      try { await p.goto(BASE + 'meet/?ref=clock#/?tz=America/Los_Angeles&g=Europe/London&g=Asia/Seoul&g=Asia/Kolkata', { waitUntil: 'networkidle' }); await p.reload({ waitUntil: 'networkidle' });
+        await p.waitForSelector('.anote', { timeout: 5000 });
+        const n = await p.evaluate(audit, [false, '.anote']);
+        if (!n.checked) uniq.push('anote: no text found'); n.issues.forEach(i => uniq.push('anote ' + i));
+        if (n.overflow) uniq.push('anote: horizontal overflow');
+        const rs = await p.$eval('.anote', e => e.getAttribute('role')); if (rs !== 'status') uniq.push('anote: role=' + rs);
+      } catch (e) { uniq.push('anote state not reached: ' + e.message.split('\n')[0]) }
       // voter pass (12-12 15:25): a voter's tapped slots (.slot.mine) were white text on pale green in dark mode. Mocked poll GET, nothing written.
       try { const t = new Date(Date.now() + 5 * 864e5); t.setUTCHours(15, 0, 0, 0); const sl = [0, 1].map(i => new Date(+t + i * 36e5).toISOString());
         await p.route('**/api/polls/a11yvoter001', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ poll: { id: 'a11yvoter001', title: 'A11y voter check', slots: sl, duration: 60, finalSlot: null }, votes: [] }) }));
@@ -64,9 +73,9 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         if (pressed !== 1) uniq.push('dst: weekday chips need exactly 1 aria-pressed=true, got ' + pressed);
       } catch (e) { uniq.push('dst state not reached: ' + e.message.split('\n')[0]) }
     }
-    const kb = Math.round(bytes / 1024); if (kb > 600) uniq.push(`heavy ${kb} KB`);
+    if (kb > 600) uniq.push(`heavy ${kb} KB`);
     if (uniq.length) fail++;
-    console.log(`${uniq.length ? 'FAIL' : 'PASS'} ${scheme} ${vp.width} ${path} ${kb} KB ${reqs} req${uniq.length ? '\n   ' + uniq.slice(0, 12).join('\n   ') + (uniq.length > 12 ? `\n   …+${uniq.length - 12}` : '') : ''}`);
+    console.log(`${uniq.length ? 'FAIL' : 'PASS'} ${scheme} ${vp.width} ${path} ${kb} KB ${req0} req${uniq.length ? '\n   ' + uniq.slice(0, 12).join('\n   ') + (uniq.length > 12 ? `\n   …+${uniq.length - 12}` : '') : ''}`);
     await ctx.close();
   }
   await b.close(); console.log(fail ? `A11Y FAIL (${fail} page-views)` : 'A11Y PASS'); process.exit(fail ? 1 : 0);
