@@ -1,4 +1,3 @@
-2026-12-13 14:25 UTC | DISTRIBUTION | no new KPI; organizer final card: copy button joins equal .calrow, scroll final card into view; duration guard
 2026-12-13 18:25 UTC | GROWTH | 1 search 0 own (26th day); llms.txt Overlap entry += final card calendar buttons
 2026-12-13 19:55 UTC | PLANNER-LIGHT | 1 search 0 own (27th day); no prune; auto-merge skips Pages for hq-only merges (they cancelled real deploys)
 - 2026-12-13 21:25 UTC QA: Pages empty-body incident (77 URLs, ~35 min) fixed by redeploy; crawl empty200 + pages.yml smoke step added.
@@ -10,3 +9,4 @@
 2026-12-14 06:15 UTC | GROWTH | clock/#dst linked from 3 DST guides + llms.txt; crawl PASS; search 0 own (32nd day)
 2026-12-14 06:25 UTC | QA | LIVE qa-all 20/20 PASS; a11y += clock #dst stateful pass (LIVE PASS); no product change; $0
 2026-12-14 06:55 UTC | DISTRIBUTION | no new KPI/feedback; START-HERE ④ += DST recurring-meeting reply → clock/#dst (US 3/14, EU 3/28 2027 verified); gap: clock beacon has no ref
+| 2026-12-14 07:25 | PLANNER-LIGHT §25: Canada permanent DST (tzdata 2026e) → E6 factual fix queued; no prune |
