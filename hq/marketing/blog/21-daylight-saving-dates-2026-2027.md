@@ -11,12 +11,15 @@ topic: meet
 ## Clock-change dates (verified against the IANA tz database)
 | Region | 2026 | 2027 |
 |---|---|---|
-| US and Canada (most) | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 |
+| US, plus Ontario, Quebec and Atlantic Canada | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 |
+| British Columbia, Alberta, Manitoba | forward Mar 8, then stay on daylight time | no change (UTC−7 / −6 / −5 all year) |
 | UK and EU | forward Mar 29, back Oct 25 | forward Mar 28, back Oct 31 |
 | Sydney, Melbourne | back Apr 5, forward Oct 4 | back Apr 4, forward Oct 3 |
 | New Zealand | back Apr 5, forward Sep 27 | back Apr 4, forward Sep 26 |
 | Chile (Santiago) | back Apr 5, forward Sep 6 | back Apr 4, forward Sep 5 |
 | Japan, Korea, China, India, Singapore | no change | no change |
+
+British Columbia (Vancouver), Alberta (Edmonton, Calgary) and Manitoba (Winnipeg) moved forward on Mar 8, 2026 and did not move back on Nov 1: the IANA tz database (release 2026e) keeps them on daylight time year-round. So from November 2026 Vancouver is one hour ahead of Los Angeles all winter. If your device still shows Vancouver on PST, update its operating system.
 
 Dates are local calendar dates. The switch happens in the early hours, so a meeting that day may already be on the new offset.
 
@@ -37,7 +40,9 @@ Dates are local calendar dates. The switch happens in the early hours, so a meet
 ## FAQ
 **When does daylight saving time start in 2026?** In the US and Canada it starts Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
 
-**When does it end in 2026?** UK and EU on Sunday Oct 25, US and Canada on Sunday Nov 1.
+**When does it end in 2026?** UK and EU on Sunday Oct 25; the US and most of eastern Canada on Sunday Nov 1. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
+
+**Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027.
 
 **Why is New York only 4 hours from London some weeks?** Because the US and Europe switch on different weekends. The normal gap is 5 hours.
 

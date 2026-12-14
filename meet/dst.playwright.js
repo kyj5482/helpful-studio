@@ -12,4 +12,7 @@ if(!ok||ov){fails++;console.log('FAIL',errs,ov)}
 // switch pin to New York: Seoul should now move
 await p.click('#cvz button:has-text("New York")');const it2=await p.$$eval('#dstl li',l=>l.map(x=>x.innerText.replace(/\n/g,' | ')));console.log('pinNY',it2.slice(0,2));if(!(await p.textContent('#dsts')).includes('New York'))fails++;
 await p.locator('#dst').screenshot({path:dir+'/dst-'+w+'.png'});await p.close()}
+// E6: BC stays on UTC-7 all year (tz 2026e) -> Los Angeles shifts, Vancouver never listed
+{const p=await b.newPage({viewport:{width:1000,height:900}});await p.goto(base+'meet/clock/#c=Asia/Seoul,America/Vancouver,America/Los_Angeles');await p.waitForSelector('#dstl li');await p.click('#dstw button:has-text("Wed")');
+const it=await p.$$eval('#dstl li',l=>l.map(x=>x.innerText));const v=it.some(t=>/Los Angeles/.test(t))&&!it.some(t=>/Vancouver/.test(t));console.log('vancouver',v?'ok':'FAIL',it.length);if(!v)fails++;await p.close()}
 await b.close();console.log(fails?'FAIL':'PASS');process.exit(fails)})();
