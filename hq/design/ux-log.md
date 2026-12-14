@@ -1,4 +1,3 @@
-- 12-14 11:25 QA: LIVE qa-all 21/21 PASS (two-minute, touch, a11y, csp, crawl, perf all green).
 - 12-14 11:25 Trust: notes.csv formula-injection guard (worker cleanNote + kpi.yml export prefix "'" for leading = + - @); worker.test +2.
 - 12-14 11:25 Next QA: confirm LIVE worker deployed the guard (meet-api.yml run success; never post a real test note).
 - 12-14 11:55 UTC DISTRIBUTION: inbound links to /meet/clock/#dst landed at page top (hash rewritten before anchor scroll) → app.js scrolls to #dst when landing hash is #dst.

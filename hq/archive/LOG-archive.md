@@ -102,3 +102,4 @@
 2026-12-13 22:25 UTC | PLANNER-LIGHT | 1 search 0 own (29th day; SERP summary: no poll marks who'd be asleep → wedge holds); no prune; PLAN §15–19 archived
 2026-12-13 23:40 UTC | GROWTH | POLL_GUIDES += outside-company + freelancer guides (inbound 1-2 → 23-24); search 0 own (30th day)
 2026-12-14 00:55 UTC | GROWTH | pair pages: contextual links to half-hour (24), meeting-length (88), follow-the-sun (31) guides; NEEDS N5 probe (crowded)
+2026-12-14 02:55 UTC | PRODUCT | E5 anonymous note box: /api/note + /feedback/ form + 3 entry links + notes.csv export; qa 18/18 local
