@@ -10,3 +10,6 @@
 2026-12-14 06:25 UTC (10:25 PM PT 12-13) QA (clock #dst card, LIVE light/dark 390/1000): the a11y suite only saw the clock at load, never a picked weekday chip or the dated shift list.
   Now: a11y.playwright.js clock pass taps Wed on 4 cities → audits #dst text contrast (incl. .on chip), overflow, exactly one aria-pressed chip. All 4 views PASS — no fix needed.
   Guard: runs in qa-all via a11y (A11Y_ONLY=meet/clock/ for a quick single-page run).
+2026-12-14 08:10 UTC (12:10 AM PT) PRODUCT (N6 team clock + 2b): clock rows showed only cities; a shared clock link could not say who is where, and clock visits from posts had no source (static beacon).
+  Now: '+ Name' per row → inline input → 'Mina · Seoul' in rows and #dst list; names live only in localStorage + link (#c=…&n=…), never sent; beacon from app.js with ?ref whitelist. 390 light / 1000 dark list + editor screenshots read (editor stays open across 15 s tick).
+  Guard: meet/names.playwright.js (beacon r=reddit, sanitise, hash, shared link, clear drops &n=, no overflow, not sent) in qa-all.
