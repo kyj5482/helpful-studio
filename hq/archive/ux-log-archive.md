@@ -296,3 +296,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - Test: dst.playwright.js '#dst landing top' at 390/1000 (LIVE pre-fix 1875/1470 FAIL, local 0/0 PASS).
 - Lesson: any page that rewrites location.hash on load breaks anchor deep links — scroll explicitly.
 2026-12-14 12:55 UTC (4:55 AM PT) PRODUCT (card 4 grid at 390, clock landing): guest times in 'fit' cells were one nowrap line ('LON 2p · SEO 7a') clipped on both sides — the grid's key info unreadable on phones.
+  Now: one guest per line inside the cell (LON 2p / SEO 7a / KOL 10:30p), .57rem (.53rem ≤380px); desktop keeps the ' · ' one-liner. Screenshots 360/390/1000 read: no clipping.
+  Guard: touch.playwright.js asserts every guest label's text box stays inside its cell at 390 with 3 guests (LIVE pre-fix FAIL → local PASS).
+2026-12-14 15:25 UTC (7:25 AM PT) PRODUCT (card 4, far-apart guests: LA host + London/Seoul/Kolkata): when every hour had someone asleep, autoFill tied all cells at 0 and pre-selected the WHOLE 6a–11p range on every day (85/85) under a red error-style note ('Try other days' — wrong advice, days don't change it); top resize grip also covered the first guest line in phone fit cells.
