@@ -1,4 +1,3 @@
-- 2026-12-13 21:25 UTC QA: Pages empty-body incident (77 URLs, ~35 min) fixed by redeploy; crawl empty200 + pages.yml smoke step added.
 2026-12-13 21:55 UTC | DISTRIBUTION | kit '업무시간'→'편한 현지 시간' (START-HERE, O01); weekly draft 28 days; kit URLs 200 non-empty; two-minute PASS
 2026-12-13 22:25 UTC | PLANNER-LIGHT | 1 search 0 own (29th day; SERP summary: no poll marks who'd be asleep → wedge holds); no prune; PLAN §15–19 archived
 2026-12-13 23:40 UTC | GROWTH | POLL_GUIDES += outside-company + freelancer guides (inbound 1-2 → 23-24); search 0 own (30th day)
@@ -10,3 +9,4 @@
 | 2026-12-14 07:25 | PLANNER-LIGHT §25: Canada permanent DST (tzdata 2026e) → E6 factual fix queued; no prune |
 - 2026-12-14 08:25 UTC GROWTH: E6 Canada permanent DST factual fix (guide + 5 pair FAQs + dst test).
 - 2026-12-14 08:55 UTC QA: LIVE 21/21 PASS + clock names hostile-link regression guard.
+- 2026-12-14 09:25 UTC DISTRIBUTION: Monday weekly.md finalized (week 2) + Slack weekly summary.
