@@ -17,7 +17,7 @@ topic: meet
 | US Mountain | MST | UTC−7 | MDT | UTC−6 |
 | US Pacific | PST | UTC−8 | PDT | UTC−7 |
 
-The generic names ET, CT, MT and PT cover both halves of the year and are always correct for the region.
+The generic names ET, CT, MT and PT cover both halves of the year and are always correct for the US region (western Canada is different, see below).
 
 ## When the US switches
 
@@ -34,6 +34,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 
 - **Writing EST in July.** New York is on EDT in summer. Most calendar apps will still convert correctly if you send an invite, but a plain-text time will mislead people.
 - **Arizona and Hawaii do not change clocks.** Phoenix is MST all year, so in summer it matches Los Angeles (PDT), not Denver.
+- **"PT" and "MT" no longer cover western Canada.** British Columbia, Alberta and Manitoba moved forward on March 8, 2026 and did not move back on November 1, 2026 (IANA tz database 2026e). Vancouver now stays on UTC−7 all year, so from November to March it is one hour ahead of Los Angeles, and an updated phone may label it "MST". For a guest in Vancouver, Calgary or Winnipeg, name the city, not PT, MT or CT.
 - **CST is not only US Central.** It also means China Standard Time and Cuba Standard Time. IST can mean India, Israel or Ireland.
 - **Recurring meetings drift.** A weekly "9 AM PT" call stays at 9 AM for Los Angeles but moves by an hour for London or Berlin when only one side changes clocks.
 
@@ -54,3 +55,5 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 **Why does my calendar show a different time than the invite text?** Calendars convert using the city's rules for that exact date, while a typed abbreviation may be wrong for that date. Trust the calendar entry.
 
 **Which US states do not observe daylight saving?** Arizona (except the Navajo Nation) and Hawaii stay on standard time all year, as do US territories such as Puerto Rico.
+
+**Is Vancouver on PST or PDT?** Neither label fits any more. Since November 2026 British Columbia keeps UTC−7 all year (tz database 2026e), the same clock time as Los Angeles in summer but one hour ahead of it in winter. Write "9:00 AM Vancouver" and let the calendar convert; if a device still shows Vancouver on PST, update its operating system.
