@@ -17,6 +17,8 @@ const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = pr
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(80); };
   { const tz = await p.$eval('.tzbtn', e => { const s = e.querySelector('small'), b = e.querySelector('b'); const sr = s.getBoundingClientRect(), br = b.getBoundingClientRect(); return { lines: Math.round(sr.height / parseFloat(getComputedStyle(s).lineHeight || 16)), below: sr.top >= br.bottom - 1, txt: s.textContent }; });
     ok(tz.below && tz.lines <= 1 && !/·\s*$/.test(tz.txt), 'your-time-zone card: abbr · UTC · time on one line under the city (no dangling ·) ' + JSON.stringify(tz)); }
+  { const bd = await p.$eval('.tzbtn', e => { const b = e.querySelector('b'), g = e.querySelector('.badge'); if (!g) return null; const br = b.getBoundingClientRect(), gr = g.getBoundingClientRect(); return { same: Math.abs((gr.top + gr.bottom) / 2 - (br.top + br.bottom) / 2) < 8, name: e.textContent.includes('auto-detected') }; });
+    ok(bd && bd.same && bd.name, 'your-time-zone card: auto-detected badge stays on the city line at 390 (Los Angeles), full text kept for screen readers ' + JSON.stringify(bd)); }
   const isOn = k => p.$eval(`.ac[data-k="${k}"]`, e => e.classList.contains('on'));
   const box = async k => { await p.locator(`.ac[data-k="${k}"]`).scrollIntoViewIfNeeded(); return p.locator(`.ac[data-k="${k}"]`).boundingBox(); };
   await p.locator('button:has-text("Clear")').last().click();
