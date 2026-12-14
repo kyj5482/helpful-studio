@@ -1,6 +1,6 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-14 21:25 UTC (QA: a11y organizer pass; light --muted #56637a on /meet/ + clock)
-Prev: 2026-12-14 21:15 UTC (GROWTH: llms.txt pair/hub lines = real short answers, not boilerplate)
+Updated: 2026-12-14 21:55 UTC (DISTRIBUTION: kit ①/② mention best-time rows with guest-city local times; LIVE guests PASS)
+Prev: 2026-12-14 21:25 UTC (QA: a11y organizer pass; light --muted #56637a on /meet/ + clock)
 BUILD NOTE: local clone is shallow → python3 build.py stamps blog dateModified/sitemap 'today'; `git checkout -- blog/ sitemap.xml` before commit unless you changed them (CI uses fetch-depth 0).
 DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
 SLACK HARVEST: read #helpful-studio (C0CPTF8HWQ5) with oldest=$(date -d '-24 hours' +%s) — a 12-12 16:58 PST founder msg was missed by 2 fires.
