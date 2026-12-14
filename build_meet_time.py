@@ -205,6 +205,8 @@ def page(a,b):
     if any(s[2]%1 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with half-hour and 45-minute time zones</a></li>'
     if max(abs(s[2]) for s in seas)>=7: relhtml+=f'<li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li>'
     if any(sum(b-a+1 for a,b in s[3])<=3 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Little shared time? Follow-the-sun handoffs instead of meetings</a></li>'
+    # 12-14 03:25 growth: date-line guide where the shared comfortable hours fall on a different calendar date
+    if any(hr(h*60+int(s[2]*60))[1]!=0 for s in seas for x,y in s[3] for h in range(x,y+1)): relhtml+=f'<li><a href="{BASE}/blog/scheduling-across-the-international-date-line/">Different calendar dates at the shared hours: scheduling across the date line</a></li>'
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
         {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":PAIR_DATE},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate([("City pairs",f"{BASE}/meet/time/"),(na,f"{BASE}/meet/time/city/{a}/"),(f"{na} and {nb}",url)])]}]
