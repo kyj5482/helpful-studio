@@ -10,6 +10,12 @@ const { chromium } = require('playwright');
     const p = await c.newPage(); await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(base);
+    // Guest city search: ties go to the city people mean ('sao' + Enter = São Paulo, not São Tomé); no match says so.
+    const gi = 'input[aria-label="Add guest time zone"]';
+    await p.fill(gi, 'sao'); const first = await p.textContent('.results li >> nth=0');
+    ok(/^Sao Paulo/.test(first.trim()), vw + 'px search "sao": first result is Sao Paulo (' + first.trim().slice(0, 20) + ')');
+    await p.fill(gi, 'xyzq'); ok(await p.isVisible('.results li.nomatch'), vw + 'px search with no match shows a "No city found" hint');
+    await p.fill(gi, '');
     const slots = ['2027-01-12T00:00:00.000Z', '2027-01-12T01:00:00.000Z'];
     await p.evaluate(s => { localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 30, finalSlot: null }, org: 'x', votes: { Mina: [s[0]] } } })); localStorage.setItem('org_abcdefabcdef', 'x'); localStorage.setItem('zones_abcdefabcdef', JSON.stringify(['Asia/Seoul', 'Europe/Berlin'])); }, slots);
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('text=Personal emails per guest');
