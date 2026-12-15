@@ -58,6 +58,9 @@ function zoff(id) { const m = TZ.offsetMin(Date.now(), id); const s = m < 0 ? '�
 function zabbr2(id) { const a = zabbr(id); return /^GMT[+-]/.test(a) ? '' : a; }
 function zfmt(iso, id) { return TZ.fmtFull(iso, id).replace(/ GMT[+-][\d:]+$/, ' ' + zlabel(id) + ' time'); }
 function znow(id) { return new Intl.DateTimeFormat('en-US', { timeZone: id, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date()); }
+// Most-used zones first: ties in search and map bands go to the city people most likely mean ('sao' → São Paulo, not São Tomé).
+const ZPOP = ['America/Los_Angeles','America/New_York','America/Chicago','America/Denver','Europe/London','Europe/Paris','Europe/Berlin','Asia/Kolkata','Asia/Tokyo','Asia/Seoul','Asia/Shanghai','Asia/Singapore','Asia/Dubai','Australia/Sydney','Pacific/Auckland','America/Sao_Paulo','America/Toronto','America/Mexico_City','Africa/Johannesburg','Africa/Cairo','Africa/Lagos','Europe/Moscow','Asia/Karachi','Asia/Dhaka','Asia/Bangkok','Asia/Jakarta','Asia/Manila','Asia/Hong_Kong','Pacific/Honolulu','America/Anchorage','America/Phoenix','America/Halifax','America/Vancouver','America/Bogota','America/Lima','America/Argentina/Buenos_Aires','Europe/Madrid','Europe/Rome','Europe/Istanbul','Asia/Tehran','Asia/Kathmandu','Australia/Perth','Australia/Brisbane','Atlantic/Reykjavik','UTC'];
+const zrank = id => { const i = ZPOP.indexOf(id); return i < 0 ? 999 : i; };
 function zsearch(q) {
   q = q.trim().toLowerCase(); if (!q) return [];
   const out = [];
@@ -67,7 +70,7 @@ function zsearch(q) {
     let sc = -1; if (city === q || (ALIAS[id] || '').split(' ').includes(q) || zabbr(id).toLowerCase() === q) sc = 0; else if (city.startsWith(q)) sc = 1; else if (hay.includes(q)) sc = 2;
     if (sc >= 0) out.push([sc, id]);
   }
-  return out.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1])).slice(0, 8).map(x => x[1]);
+  return out.sort((a, b) => a[0] - b[0] || zrank(a[1]) - zrank(b[1]) || a[1].localeCompare(b[1])).slice(0, 8).map(x => x[1]);
 }
 function tzPicker(value, onChange) {
   const root = el('div'); let open = false, cur = value;
@@ -92,8 +95,8 @@ function tzPicker(value, onChange) {
 function zoneMap(selected, pick) {
   // Time zones run in vertical bands: tap or drag along the x-axis to move through them.
   const now = Date.now(); const NB = 27, MINO = -12;
-  const POP = ['America/Los_Angeles','America/New_York','America/Chicago','America/Denver','Europe/London','Europe/Paris','Europe/Berlin','Asia/Kolkata','Asia/Tokyo','Asia/Seoul','Asia/Shanghai','Asia/Singapore','Asia/Dubai','Australia/Sydney','Pacific/Auckland','America/Sao_Paulo','America/Toronto','America/Mexico_City','Africa/Johannesburg','Africa/Cairo','Africa/Lagos','Europe/Moscow','Asia/Karachi','Asia/Dhaka','Asia/Bangkok','Asia/Jakarta','Asia/Manila','Asia/Hong_Kong','Pacific/Honolulu','America/Anchorage','America/Phoenix','America/Halifax','America/Vancouver','America/Bogota','America/Lima','America/Argentina/Buenos_Aires','Europe/Madrid','Europe/Rome','Europe/Istanbul','Asia/Tehran','Asia/Kathmandu','Australia/Perth','Australia/Brisbane','Atlantic/Reykjavik','UTC'];
-  const rank = id => { const i = POP.indexOf(id); return i < 0 ? 999 : i; };
+  const POP = ZPOP;
+  const rank = zrank;
   const bands = Array.from({ length: NB }, () => []);
   for (const [id] of GEO.zones) { const off = TZ.offsetMin(now, id) / 60; const bi = Math.floor(off) - MINO; if (bi >= 0 && bi < NB) bands[bi].push({ id, off }); }
   bands.forEach(b => b.sort((x, y) => rank(x.id) - rank(y.id) || x.id.localeCompare(y.id)));
@@ -180,7 +183,7 @@ function viewHome() {
   const addG = id => { if (id !== st.tz && !st.guests.includes(id)) { st.guests.push(id); st.touched = false; } gin.value = ''; gres.style.display = 'none'; drawG(); refresh(true); };
   const quickBtns = [];
   const drawG = () => { quickBtns.forEach(b => { const on = st.guests.includes(b.dataset.z); b.textContent = (on ? '✓ ' : '+ ') + zlabel(b.dataset.z); b.classList.toggle('added', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Added — tap to remove' : 'Add'; }); gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, zlabel(id) + ' · ' + zabbr(id) + ' ✕'))) };
-  gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); gres.style.display = r.length ? '' : 'none'; });
+  gin.addEventListener('input', () => { const r = zsearch(gin.value); gres.replaceChildren(...r.map(id => el('li', { onclick: () => addG(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); if (!r.length && gin.value.trim().length >= 3) gres.replaceChildren(el('li', { class: 'nomatch', 'aria-live': 'polite' }, 'No city found — try a big nearby city or a zone like CET, IST, UTC+3')); gres.style.display = gres.children.length ? '' : 'none'; });
   gin.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = zsearch(gin.value); if (r[0]) { e.preventDefault(); addG(r[0]); } } });
   let recent = []; try { recent = JSON.parse(localStorage.getItem('recentGuests') || '[]'); } catch {}
   const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => { const b = el('button', { type: 'button', class: 'chipb', 'data-z': z, 'aria-pressed': 'false', onclick: () => { if (st.guests.includes(z)) { st.guests = st.guests.filter(x => x !== z); st.touched = false; drawG(); refresh(true); } else addG(z); } }, '+ ' + zlabel(z)); quickBtns.push(b); return b; });
