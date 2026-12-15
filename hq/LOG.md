@@ -8,3 +8,4 @@
 - 2026-12-15 02:25 UTC PLANNER: PLAN §32 (E3 tripped; X1 measurement gap), DECISIONS line, BRIEF X1 top.
 - 12-15 03:55 UTC QA: referrer category fix (anchored host rules; webmail=email) in v.js + app.js; ref/beacon tests +8 cases; LIVE qa-all regression.
 - 12-15 06:25 UTC QA: search-host whitelist for ref category (v.js + app.js); beacon/ref tests +11 cases; LIVE qa-all regression.
+- 12-15 06:55 DIST: report.py subtracts hq/dash/agent-views.csv (4 pre-HSQA agent views) → 12-14 DAU 0
