@@ -306,3 +306,5 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
   Now: picker line drops GMT±X names ('UTC+5:30 · Mon 11:27 PM', no ellipsis); best list, one-tap card and final card say '… 8:30 AM Kolkata time' (real abbreviations like PST/GMT kept). Emails/copy text unchanged (already 'City: …').
   Guard: quickvote.playwright.js asserts 'Seoul time' in final + best list and no 'GMT+' in picker line at 390/1000 (local PASS; LIVE pre-fix would FAIL).
 2026-12-14 18:55 UTC (10:55 AM PT) QA (structured data honesty): FAQPage JSON-LD vs visible text across all 226 pages — 35/806 FAQ entries were schema-only (33 hubs' 'Which cities overlap best with X working hours?', 1 guide answer with markdown link syntax, 1 /meet/ answer wording drift).
+  Now: hubs show the question as an <h2> above 'Short answer'; guide FAQ schema answers are plain text; /meet/ schema matches visible copy.
+  Guard: site-crawl.py 'faqvis' check (FAQ_ALL=1 prints every miss) → part of qa-all.
