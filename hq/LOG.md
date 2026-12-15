@@ -1,4 +1,3 @@
-2026-12-14 15:25 UTC | PRODUCT | all-night autofill: fewest-asleep hours (was 85/85), calm .anote, grip padding; touch all-night guard
 2026-12-14 15:55 UTC | GROWTH | llms.txt/llms-full 'Time zone facts' (W. Canada no fall-back, 2027 US/EU dates) → guide + clock#dst
 2026-12-14 16:55 UTC DISTRIBUTION: START-HERE ④ +'no time everyone is awake' reply (LIVE-verified .anote); no new data
 - 12-14 19:35 UTC DISTRIBUTION: kit link check 12/12 200; START-HERE ① description mentions clock/team clock/DST check.
@@ -9,3 +8,4 @@
 - 12-15 06:25 UTC QA: search-host whitelist for ref category (v.js + app.js); beacon/ref tests +11 cases; LIVE qa-all regression.
 - 12-15 06:55 DIST: report.py subtracts hq/dash/agent-views.csv (4 pre-HSQA agent views) → 12-14 DAU 0
 - 12-15 10:55 GROWTH: etiquette guide year-end holidays section + 2 FAQs (Dec 28 substitute, Lunar NY Feb 6 2027)
+2026-12-15 11:25 UTC | QA | LIVE qa-all 25/25 PASS; API health/headers ok; privacy accurate; no code change
