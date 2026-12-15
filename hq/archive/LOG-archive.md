@@ -110,3 +110,4 @@
 - 2026-12-14 08:25 UTC GROWTH: E6 Canada permanent DST factual fix (guide + 5 pair FAQs + dst test).
 - 2026-12-14 08:55 UTC QA: LIVE 21/21 PASS + clock names hostile-link regression guard.
 - 2026-12-14 09:25 UTC DISTRIBUTION: Monday weekly.md finalized (week 2) + Slack weekly summary.
+2026-12-14 11:25 UTC | QA | LIVE 21/21 PASS; notes.csv formula-injection guard (worker + kpi export)
