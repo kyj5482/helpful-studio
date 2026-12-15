@@ -71,12 +71,6 @@ Rule (2) relaxation (written decision, DECISIONS.md): human-ish /meet/ views exi
 Answers: (1) sufficiency: No. DAU now 0–2 (Overlap 0–2, clock 0–2, guides feed only). Realistic +3 mo IF indexed: poll 20–150, clock 10–300, DST checker 0–200 in Feb–Mar spike only. Gap ≈ 9,998. Bottlenecks: ① 0 indexing/external links (unchanged, #1 by far) ② no user voice channel (fixed by note box) ③ low-frequency core job (bundle addresses). (2) Prune: none (pair review 12-19). (3) Loop unchanged; weekly experiment E5 = note box live by 12-16; target ≥1 non-founder note by 12-21.
 Top lever: one external link (AlternativeTo) + repo About. Next: Mon 12-14 PT weekly; 12-15 E3 + founder-silent; 12-19 pair review + E4 readout.
 
-## 31. Review 2026-12-14 22:25 UTC (12-14 2:25 PM PT) — PLANNER-LIGHT
-No new data since §30 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0. Since §30 shipped: organizer best-time rows show guest-city local times, a11y organizer pass (muted #56637a), kit ①/② copy.
-WebSearch 1 ('time zone meeting poll organizer sees guests local working hours grid') → 0 own; SERP = Koalendar/Morgen/Calendly/Zoom/Doodle/Outlook/meetergo — all show each VOTER their own zone; none found that shades the ORGANIZER's grid by each guest's hours before sending (meetergo planner = team working hours, not a poll). Wedge copy unchanged; still never claim 'only'.
-Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
-Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
-
 ## 32. Review 2026-12-15 02:25 UTC (12-14 6:25 PM PT) — FULL (12-14 views row; E3 judgement)
 New data: 12-14 row = meet social 2 + clock reddit 1 → ALL agent checks (fixed 02:05: worker drops UA 'HSQA') → humans 12-14 = 0. 7-day humans ≈ 0–5 (12-12 3 maybe founder, 12-13 2 via clock, 12-14 0). Real polls 24h 0 / 7d 1, votes 0, notes 0. Funnel s2–share 0/4 (sample < 5). Founder Slack 24 h: none (all 🤖).
 WebSearch 1 (brand+domain) → 0 own (41st day).
@@ -97,3 +91,10 @@ No new data since §33 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Sla
 WebSearch 1 (brand + 'overlap time zone meeting poll no sign-up') → 0 own (42nd day); SERP = Koalendar/Calendly/Morgen/Doodle/TerminFinder/TimeOverlap(PH)/Fireflies only. No new competitor.
 Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
 Skeptical note: 4 straight fires were analytics/label hygiene on 0 traffic — correct while freeze holds, but next FULL (first after 12-16 00:10 UTC) must decide whether to cut fire cadence/Slack volume if 12-15 shows 0 humans again.
+
+## 35. Review 2026-12-15 09:55 UTC (12-15 1:55 AM PT) — PLANNER-LIGHT
+No new data since §34 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §34: guest-search ZPOP/UTC±N fix, guide-body links closed, LIVE qa-all 24/24, privacy source list, report.py zero-human streak (1 day, last human 12-13).
+WebSearch 1 (domain + 'meet time zone') → 0 own (43rd day). NEW competitor evidence: aback-tools (pages.dev, local-only, up to 8 people with per-person hours), Koalendar meeting-time-zone-planner (per-person hours overlaid + shareable poll link), nocal.app time-finder (state in URL). → 'organizer sees each guest's hours shaded before sending' is NOT unique; wedge must lean on the combo (shaded grid → poll → per-guest one-tap email links, no ads/cookies). Kit already avoids 'only/first'; next DIST fire: re-read ① copy against Koalendar planner, no edit unless a claim is now false.
+Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Agenda for FULL (first after 12-16 00:10 UTC): if 12-15 humans = 0 → propose cutting Slack to 1 digest per 2-3 h equivalent (founder directive says every fire → ask founder, don't change unilaterally) and shifting PRODUCT/QA slots to quality-only checks.
+

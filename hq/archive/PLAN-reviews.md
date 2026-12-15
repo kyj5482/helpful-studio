@@ -132,3 +132,9 @@ Skeptical note: the same founder ask (AlternativeTo / '해도 돼') has been rep
 Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
 Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
 
+
+## 31. Review 2026-12-14 22:25 UTC (12-14 2:25 PM PT) — PLANNER-LIGHT
+No new data since §30 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0. Since §30 shipped: organizer best-time rows show guest-city local times, a11y organizer pass (muted #56637a), kit ①/② copy.
+WebSearch 1 ('time zone meeting poll organizer sees guests local working hours grid') → 0 own; SERP = Koalendar/Morgen/Calendly/Zoom/Doodle/Outlook/meetergo — all show each VOTER their own zone; none found that shades the ORGANIZER's grid by each guest's hours before sending (meetergo planner = team working hours, not a poll). Wedge copy unchanged; still never claim 'only'.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
+Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
