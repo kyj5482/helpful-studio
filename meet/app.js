@@ -192,13 +192,18 @@ function viewHome() {
   const cellMs = (d, t) => { const [y, m, dd] = d.split('-').map(Number); return TZ.zonedToUtc(y, m, dd, Math.floor(t / 60), t % 60, st.tz); };
   const key = (d, t) => d + '|' + t;
   function fitFor(ms) { return st.guests.length ? Math.min(...st.guests.map(g => fitOf(ms, g))) : 2; }
-  function autoFill() { st.avail.clear(); st.autoNote = ''; const { days, rows } = cells(); const all = [];
+  // autoPick(): what '✨ Select' would choose (pure) → { pick, best, work }; work = the 9a–5p window was used.
+  function autoPick() { const { days, rows } = cells(); const all = [];
     for (const d of days) for (const t of rows) { const ms = cellMs(d, t); if (ms !== null && t >= 360 && t < 1380) all.push([d, t, fitFor(ms)]); }
-    if (!all.length) return; const best = Math.max(...all.map(x => x[2]));
-    let pickc = all.filter(x => x[2] === best); if (best === 2) { const work = pickc.filter(x => x[1] >= 540 && x[1] < 1020); if (work.length) pickc = work; }
+    if (!all.length) return { pick: [], best: -1, work: false }; const best = Math.max(...all.map(x => x[2])); let work = false;
+    let pickc = all.filter(x => x[2] === best); if (best === 2) { const w = pickc.filter(x => x[1] >= 540 && x[1] < 1020); if (w.length) { pickc = w; work = true; } }
     else if (st.guests.length) { // ties on the worst guest: keep only the hours where the most guests are comfortable (fewest asleep), not the whole day
       const sc = ([d, t]) => { const ms = cellMs(d, t); return st.guests.reduce((a, g) => a + fitOf(ms, g), 0); }; const top = Math.max(...pickc.map(sc)); pickc = pickc.filter(x => sc(x) === top); }
-    pickc.forEach(([d, t]) => st.avail.add(key(d, t)));
+    return { pick: pickc, best, work }; }
+  // Button label + toast must describe what autoPick really selects (12-15: label said 9a–5p while far-apart guests got 6–8 AM).
+  function autoLabel(a) { return a.work ? ['✨ Select what suits everyone (9a\u2060–\u20605p)', 'Selected 9a–5p: comfortable for everyone'] : a.best === 2 ? ['✨ Select what suits everyone', 'Selected the hours comfortable for everyone'] : a.best === 1 ? ['✨ Select the closest hours for everyone', 'Selected the early/late hours closest to everyone\u2019s daytime'] : ['✨ Select hours with fewest asleep', 'Selected the hours with the fewest guests asleep']; }
+  function autoFill() { st.avail.clear(); st.autoNote = ''; const { pick, best } = autoPick(); if (best < 0) return;
+    pick.forEach(([d, t]) => st.avail.add(key(d, t)));
     if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is in everyone\u2019s comfortable daytime, so we pre-selected the early/late hours that come closest. Adjust before sharing.' : 'Someone is asleep at every hour here, so we pre-selected the hours with the fewest guests asleep. Adjust before sharing, or try \u201cShow all 24 hours\u201d.'; }
   function drawGrid() {
     const { days, rows } = cells(); gridBox.replaceChildren();
@@ -236,7 +241,8 @@ function viewHome() {
     grid.addEventListener('pointercancel', () => { tp = null; });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
-    const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast('Selected hours that suit everyone'); } }, '✨ Select what suits everyone (9a\u2060–\u20605p)'), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
+    const autoLbl = autoLabel(autoPick());
+    const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec autosel', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast(autoLbl[1]); } }, autoLbl[0]), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
     // Scroll cue (same as voter strip): fade the right edge + 'N more days — swipe sideways →' only while days are hidden; '← Swipe back' at the end; nothing when days fit.
     const gwrap = el('div', { class: 'agridwrap' }, grid), ghint = el('p', { class: 'swipehint nohint', 'aria-live': 'polite' }, '');
     const gcue = () => { const over = gwrap.scrollWidth - gwrap.clientWidth > 4, more = over && gwrap.scrollWidth - gwrap.clientWidth - gwrap.scrollLeft > 4; gwrap.classList.toggle('more', more); ghint.classList.toggle('nohint', !over);

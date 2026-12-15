@@ -57,7 +57,10 @@ const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = pr
 
     // 12-14 15:25: every hour has someone asleep → pre-select only the hours with the fewest asleep (was: whole 6a–11p range) + calm note, and the top grip must not cover the first guest line
     const af = await p.evaluate(() => { const all = document.querySelectorAll('.agrid .ac[data-k]').length, on = document.querySelectorAll('.agrid .ac.on[data-k]').length; const h = document.querySelector('.agrid .rh.top'); let ov = -1; if (h) { const g = h.parentElement.querySelector('.gp'); ov = g ? Math.round(h.getBoundingClientRect().bottom - g.getBoundingClientRect().top) : -1; } const ks = [...document.querySelectorAll('.agrid .ac.on[data-k]')].map(c => c.dataset.k.split('|')[1]).filter((v, i, a) => a.indexOf(v) === i); const er = [...document.querySelectorAll('p.err')].map(e => e.textContent.trim()).filter(Boolean); return { ks, er, all, on, note: !!document.querySelector('.anote'), ov }; });
-    ok(af.on > 0 && af.on <= af.all / 2 && af.note && !af.er.length && af.ov <= 0, 'all-night case: small pre-selection, calm .anote (no red .err), top grip clear of labels ' + JSON.stringify(af)); }
+    ok(af.on > 0 && af.on <= af.all / 2 && af.note && !af.er.length && af.ov <= 0, 'all-night case: small pre-selection, calm .anote (no red .err), top grip clear of labels ' + JSON.stringify(af));
+    // 12-15 05:40: the auto-select button must not promise '9a–5p' when it selects other hours (far-apart guests → fewest-asleep hours)
+    const al = await p.$eval('button.autosel', b => b.textContent);
+    ok(!/9a/.test(al) && /fewest asleep/.test(al), 'all-night case: auto-select label matches what it selects (no 9a–5p): ' + al); }
   ok(!errs.length, 'no page errors ' + errs.join(' | '));
   await b.close(); console.log(fails ? 'TOUCH FAIL' : 'TOUCH PASS'); process.exit(fails ? 1 : 0);
 })();
