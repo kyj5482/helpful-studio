@@ -1,4 +1,3 @@
-2026-12-14 15:55 UTC | GROWTH | llms.txt/llms-full 'Time zone facts' (W. Canada no fall-back, 2027 US/EU dates) → guide + clock#dst
 2026-12-14 16:55 UTC DISTRIBUTION: START-HERE ④ +'no time everyone is awake' reply (LIVE-verified .anote); no new data
 - 12-14 19:35 UTC DISTRIBUTION: kit link check 12/12 200; START-HERE ① description mentions clock/team clock/DST check.
 - 12-14 21:15 UTC GROWTH: llms.txt pair/hub lines = real short answers (196 lines); crawl + two-minute PASS LIVE.
@@ -10,3 +9,4 @@
 - 12-15 10:55 GROWTH: etiquette guide year-end holidays section + 2 FAQs (Dec 28 substitute, Lunar NY Feb 6 2027)
 2026-12-15 11:25 UTC | QA | LIVE qa-all 25/25 PASS; API health/headers ok; privacy accurate; no code change
 2026-12-15 13:55 UTC | QA | LIVE qa-all 25/25 PASS; API/headers ok; fix: holiday note NZ Jan 4 2027 (Auckland) LIVE PASS; two-minute PASS
+2026-12-15 14:26 UTC | DISTRIBUTION | report.py pre-tracking poll note (7d '1' = pre-12-11 test); START-HERE ④ year-end holiday reply; holiday LIVE PASS

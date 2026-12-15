@@ -37,6 +37,15 @@ if refs:
     ld = max(r['date_utc'] for r in refs)
     latest = {r['ref']: r['real_polls_7d'] for r in refs if r['date_utc'] == ld}  # several runs/day -> last row per ref wins
     out.append(f"- Real polls 7d by channel ({ld}): " + ', '.join(f"{ref} {n}" for ref, n in latest.items()))
+    # kpi.yml: real_polls_7d excludes only a few old test titles, but the channel query counts polls created
+    # from 2026-12-11 01:00 UTC only (ref tracking start) -> a gap = polls from before tracking (likely untagged tests).
+    if kd:
+        try:
+            gap = int(last.get('real_polls_7d') or 0) - sum(int(n or 0) for n in latest.values())
+        except ValueError:
+            gap = 0
+        if gap > 0:
+            out.append(f"- Note: {gap} of the 7d real poll(s) predate channel tracking (created before 2026-12-11 01:00 UTC, likely untagged tests) → not new users; they leave the 7d window by 2026-12-18")
 
 # views
 E4_LIVE = '2026-12-13'
