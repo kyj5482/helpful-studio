@@ -7,7 +7,7 @@ CSS = "body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;backgroun
 NOTE_MEET='Try <a href="https://kyj5482.github.io/helpful-studio/meet/">Overlap</a>, the free group meeting poll with automatic time zone conversion.'
 NAV_MEET='<a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a>'
 # strict CSP on every generated page (guides, guide index, feedback); only GoatCounter is allowed off-site. GitHub Pages cannot send headers.
-GC_CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://gc.zgo.at; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https://helpfulstudio.goatcounter.com; connect-src \'self\' https://helpfulstudio.goatcounter.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
+GC_CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' https://gc.zgo.at; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https://helpfulstudio.goatcounter.com https://overlap-api.helpfulstudio.workers.dev; connect-src \'self\' https://helpfulstudio.goatcounter.com; object-src \'none\'; base-uri \'self\'; form-action \'self\'">'
 def og(title, desc, path, kind="article"):
     """Open Graph + Twitter card (shared 1200x630 Overlap image) for generated pages."""
     e=html.escape
@@ -16,7 +16,9 @@ def og(title, desc, path, kind="article"):
             f'<meta property="og:url" content="{BASE}/{path}"><meta property="og:image" content="{BASE}/meet/og.png">'
             f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">')
-def page(title, desc, body, path, extra="", note=None):
+# X1 12-15: cookieless view beacon (page kind + one-word source category, see v.js) on every meeting guide
+GUIDE_BEACON='<script src="../../v.js" data-p="guide" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=guide" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>'
+def page(title, desc, body, path, extra="", note=None, beacon=""):
     nav = NAV_MEET.replace("{BASE}", BASE)  # tax set retired 2026-12-12 (DECISIONS.md)
     note = note or NOTE_MEET
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{GC_CSP}
@@ -25,7 +27,7 @@ def page(title, desc, body, path, extra="", note=None):
 <nav>{nav}</nav>
 {body}
 <p class="note">Helpful Studio is built and run by AI agents and reviewed by a human. {note}</p>
-</main><script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
+</main>{beacon}<script data-goatcounter="https://helpfulstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>'''
 POLL_GUIDES=[("how-to-schedule-a-meeting-across-time-zones","How to schedule a meeting across time zones (without the email chain)"),("find-a-meeting-time-for-three-time-zones","How to find a meeting time that works for everyone in 3+ time zones"),("when2meet-doodle-alternatives","When2meet and Doodle alternatives for different time zones"),("schedule-meeting-with-people-outside-your-company","Scheduling a meeting with clients or partners outside your company (no sign-up)"),("scheduling-clients-other-time-zones-freelancer","Scheduling clients in other time zones: a freelancer's playbook")]  # 12-13 23:30 growth: these two external-guest guides had 1-2 inbound links
 GUIDE_POLL={  # slug -> (CTA label, guest zones prefilled in /meet/ deep link)
  "scheduling-between-the-americas-and-asia":("Americas + Asia",("America/New_York","Asia/Tokyo")),
@@ -68,7 +70,8 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         # strict CSP for meeting guides; only GoatCounter (shared template) is allowed off-site. Tax pages frozen, untouched.
         e=html.escape; ld+=('<style>.gcta{margin:18px 0;padding:12px 14px;border:1px solid #c9d6ee;border-radius:10px;background:#eef4ff}.gcta a{font-weight:700}@media(prefers-color-scheme:dark){.gcta{background:#1a2333;border-color:#33425e}}a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             +og(meta["title"],meta["description"],path))
-    open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None))
+    open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None,
+        GUIDE_BEACON if meta.get("topic")=="meet" else ""))
     posts.append((meta["slug"],meta["title"],meta["description"])); SRC["blog/"+meta["slug"]+"/"]=(f,)
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
 _bd="Plain-English guides to scheduling meetings across time zones."

@@ -69,6 +69,9 @@ else:
     tot = sum(by_ref.values())
     out.append('')
     out.append(f"- Views by ref ({tot} total): " + ', '.join(f"{r} {n}" for r, n in by_ref.most_common()))
+    # X1 12-15: page x source (home/guide/pair/hub/time/clock beacons carry a source category since 12-15)
+    pr = collections.Counter((r['page'], r['ref'] or '(none)') for r in v if not r['page'].startswith('meet_s') for _ in range(int(r['views'])))
+    if pr: out.append("- Views by page x ref: " + ', '.join(f"{p}/{r} {n}" for (p, r), n in pr.most_common(12)))
     # E4 organizer funnel (meet_s* beacons, live since 12-13): meet -> s2 (guests/name/length) -> s3 (days) -> s4 (hours) -> share
     steps = [('meet', '/meet/ view'), ('meet_s2', 's2 guests/name'), ('meet_s3', 's3 days'), ('meet_s4', 's4 hours'), ('meet_share', 'poll created')]
     # beacons went live 12-13: every completed day from then on is a step day, even with 0 step rows
