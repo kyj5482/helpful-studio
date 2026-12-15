@@ -62,12 +62,13 @@ function znow(id) { return new Intl.DateTimeFormat('en-US', { timeZone: id, week
 const ZPOP = ['America/Los_Angeles','America/New_York','America/Chicago','America/Denver','Europe/London','Europe/Paris','Europe/Berlin','Asia/Kolkata','Asia/Tokyo','Asia/Seoul','Asia/Shanghai','Asia/Singapore','Asia/Dubai','Australia/Sydney','Pacific/Auckland','America/Sao_Paulo','America/Toronto','America/Mexico_City','Africa/Johannesburg','Africa/Cairo','Africa/Lagos','Europe/Moscow','Asia/Karachi','Asia/Dhaka','Asia/Bangkok','Asia/Jakarta','Asia/Manila','Asia/Hong_Kong','Pacific/Honolulu','America/Anchorage','America/Phoenix','America/Halifax','America/Vancouver','America/Bogota','America/Lima','America/Argentina/Buenos_Aires','Europe/Madrid','Europe/Rome','Europe/Istanbul','Asia/Tehran','Asia/Kathmandu','Australia/Perth','Australia/Brisbane','Atlantic/Reykjavik','UTC'];
 const zrank = id => { const i = ZPOP.indexOf(id); return i < 0 ? 999 : i; };
 function zsearch(q) {
-  q = q.trim().toLowerCase(); if (!q) return [];
+  q = q.trim().toLowerCase().replace(/\s+/g, ' ').replace(/^(utc|gmt) ?([+\-−])/, 'utc$2').replace('−', '-'); if (!q) return [];
   const out = [];
   for (const [id, , , country] of GEO.zones) {
-    const hay = (id.replace(/_/g, ' ') + ' ' + country + ' ' + (ALIAS[id] || '') + ' ' + zabbr(id)).toLowerCase();
+    const off = zoff(id).toLowerCase().replace('−', '-'); // 'utc+3', 'utc-5', 'utc+5:30'
+    const hay = (id.replace(/_/g, ' ') + ' ' + country + ' ' + (ALIAS[id] || '') + ' ' + zabbr(id) + ' ' + off).toLowerCase();
     const city = zlabel(id).toLowerCase();
-    let sc = -1; if (city === q || (ALIAS[id] || '').split(' ').includes(q) || zabbr(id).toLowerCase() === q) sc = 0; else if (city.startsWith(q)) sc = 1; else if (hay.includes(q)) sc = 2;
+    let sc = -1; if (city === q || (ALIAS[id] || '').split(' ').includes(q) || zabbr(id).toLowerCase() === q || off === q) sc = 0; else if (city.startsWith(q)) sc = 1; else if (hay.includes(q)) sc = 2;
     if (sc >= 0) out.push([sc, id]);
   }
   return out.sort((a, b) => a[0] - b[0] || zrank(a[1]) - zrank(b[1]) || a[1].localeCompare(b[1])).slice(0, 8).map(x => x[1]);
