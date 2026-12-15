@@ -22,9 +22,9 @@ A common working target is at least 2 hours of shared comfortable time (roughly 
 
 ## Make the live hour count
 1. Send the agenda and any reading 24 hours before.
-2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly.
+2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly ([how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/)).
 3. Record the call or write notes so absent people can catch up in async.
-4. Confirm the time as date plus city, for example "Thu Dec 10, 9 AM Los Angeles".
+4. Confirm the time as date plus city, for example "Thu Dec 10, 9 AM Los Angeles" (more in [time zone meeting etiquette](../time-zone-meeting-etiquette/)).
 
 ## Find the shared hour
 Create a free [Overlap poll](../../meet/): list your guests' cities, pick candidate days and your available hours, and each guest sees times in their own zone. No signup for guests.
@@ -34,4 +34,4 @@ Create a free [Overlap poll](../../meet/): list your guests' cities, pick candid
 
 **How many hours of overlap is enough?** About 2 comfortable hours a day is workable; below that, rely more on written decisions.
 
-**What if there is no overlap at all?** Use async decisions with a clear reply-by date, and hold a rotating live meeting only for the few topics that need it.
+**What if there is no overlap at all?** Use async decisions with a clear reply-by date, and hold a rotating live meeting only for the few topics that need it. For ongoing work, a written [follow-the-sun handoff](../follow-the-sun-handoff-across-time-zones/) keeps it moving while one side sleeps.

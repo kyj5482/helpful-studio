@@ -65,7 +65,7 @@ The extra hours are almost all Asian evening. That is fine once in a while, but 
 
 ## 5. Check the exact pair
 
-The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs with daylight saving included (for example [London and Tokyo](../../meet/time/tokyo-and-london/)), the [world clock](../../meet/clock/) converts any date and time, and [Overlap](../../meet/) lets everyone mark their own hours in their own time zone without signing up. Guests can even answer with one tap from a personal email link.
+The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs with daylight saving included (for example [London and Tokyo](../../meet/time/tokyo-and-london/)), the [world clock](../../meet/clock/) converts any date and time, and [Overlap](../../meet/) lets everyone mark their own hours in their own time zone without signing up. Guests can even answer with one tap from a personal email link. If the Asia team also works with Sydney or Auckland, see [Asia–Australia/NZ](../scheduling-between-asia-and-australia-new-zealand/): same calendar date, six to nine shared hours.
 
 ## FAQ
 

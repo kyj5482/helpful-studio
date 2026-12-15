@@ -36,7 +36,7 @@ Hours ahead of **London** (add nothing for Lisbon and Dublin; subtract one hour 
 | 29 Oct – 30 Oct | +3 h | +2 h | +2 h | +1 h |
 | 31 Oct – 31 Dec | +4 h | +3 h | +2 h | +2 h |
 
-The pattern: the Gulf never moves, so the gap to the US and Europe **shrinks by one hour in their summer**. Cairo has the longest odd period, from late March to the end of April, when Europe has moved and Egypt has not. A recurring London–Cairo call at 10 AM London is noon in Cairo most of the year but 11 AM in those five weeks.
+The pattern: the Gulf never moves, so the gap to the US and Europe **shrinks by one hour in their summer**. Cairo has the longest odd period, from late March to the end of April, when Europe has moved and Egypt has not. A recurring London–Cairo call at 10 AM London is noon in Cairo most of the year but 11 AM in those five weeks. Lagos, Nairobi, Johannesburg and Accra never change their clocks either; their computed windows are in [scheduling meetings with Africa](../scheduling-meetings-with-africa/).
 
 ## 2. Shared office hours (9 AM to 6 PM for both)
 
