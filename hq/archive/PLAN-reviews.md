@@ -112,3 +112,15 @@ No new data since §25 (views last day 12-13; next row ~00:10 UTC 12-15); founde
 E3/founder-silent pre-check for 12-15: founder NOT silent (#21 on 12-13) and views >0 (11 in 2 days) → contingency (a)-(c) does NOT trigger; E3 not tripped. Confirm on the 12-15 row only if views drop to 0.
 Answers: (1) No; DAU proxy 2, gap 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
 
+
+## 28. Review 2026-12-14 14:55 UTC (12-14 6:55 AM PT) — PLANNER-LIGHT
+No new data since §27 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0.
+WebSearch 1 ('Vancouver time zone change PST meeting time wrong December 2026') → 0 own; SERP CONFLICTS: 24timezones/savvytime still show a 2026-11-01 fall-back + 2027-03-14 PST→PDT, while dailyhive/fanvancouver report permanent UTC−7 → stale converters are live now, so our Vancouver content (est-vs-edt FAQ, DST guide, 5 vancouver pairs, kit ④ reply) is correct where big sites are wrong = best GEO angle this winter. Next GROWTH fire (links/quality only): add the Vancouver pair pages + DST guide to llms.txt summary lines as 'BC UTC−7 all year since 2026-03-08 (tz 2026e)' if missing.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
+
+## 29. Review 2026-12-14 17:25 UTC (12-14 9:25 AM PT) — PLANNER-LIGHT
+No new data since §28 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖); issue #3 moot; notes.csv 0. Since §28 shipped: all-night tie-break (card 4), llms.txt BC facts, a11y .anote pass, kit ④ reply.
+WebSearch 1 (brand+domain query) → 0 own (36th day); SERP = Calendly/Doodle/Zoom polls + Koalendar planner (no new competitor). Indexation still 0 → bottleneck unchanged: no external link.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
+Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
+
