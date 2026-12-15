@@ -2,7 +2,8 @@
 """KPI summary for distribution/PLANNER fires and the Monday weekly review.
 Reads hq/dash/meet-kpis.csv, meet-refs.csv, meet-views.csv (written daily by kpi.yml).
 Usage: python3 hq/dash/report.py [days=7]   -> prints markdown (paste into weekly.md / Slack).
-DAU proxy = meet + poll page views per day (cookieless counter; one person can count >1)."""
+DAU proxy = meet + poll page views per day (cookieless counter; one person can count >1).
+Known agent views that predate the HSQA UA filter are subtracted via hq/dash/agent-views.csv."""
 import csv, os, sys, collections, datetime
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -56,6 +57,18 @@ else:
     by_day = collections.defaultdict(lambda: collections.Counter())
     by_ref = collections.Counter()
     v = list({(r['day_utc'], r['page'], r['ref']): r for r in v}.values())  # defensive: last row per day+page+ref
+    # known agent views that reached D1 before the 12-15 ' HSQA' UA rule: subtract (hq/dash/agent-views.csv)
+    agent = collections.Counter()
+    for a in rows('agent-views.csv'):
+        agent[(a['day_utc'], a['page'], a['ref'])] += int(a['views'])
+    excl = 0
+    for r in v:
+        key = (r['day_utc'], r['page'], r['ref'] or '(none)')
+        cut = min(agent[key], int(r['views']))
+        if cut:
+            r['views'] = str(int(r['views']) - cut)
+            excl += cut
+    v = [r for r in v if int(r['views']) > 0]
     for r in v:
         if r['day_utc'] in vd:
             by_day[r['day_utc']][r['page']] += int(r['views'])
@@ -105,6 +118,8 @@ else:
             out.append(f"- Biggest drop: before '{worst[1]}' (−{worst[0]}) — E4 readout threshold (≥5 /meet/ views) met")
         else:
             out.append(f"- E4 readout needs ≥5 /meet/ views on step days (have {tot_s['meet']})")
+    if excl:
+        out.append(f"- Excluded {excl} known agent view(s) listed in hq/dash/agent-views.csv")
     dau = by_day[vd[-1]]['meet'] + by_day[vd[-1]]['poll']
     out.append(f"- Latest DAU proxy {dau} ({vd[-1]}) → gap to 10,000 = {10000 - dau}")
     if WEEKLY:  # paste-ready Korean lines for hq/dash/weekly.md
