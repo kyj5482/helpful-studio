@@ -138,3 +138,16 @@ No new data since §30 (views last day 12-13; next row ~00:10 UTC 12-15); founde
 WebSearch 1 ('time zone meeting poll organizer sees guests local working hours grid') → 0 own; SERP = Koalendar/Morgen/Calendly/Zoom/Doodle/Outlook/meetergo — all show each VOTER their own zone; none found that shades the ORGANIZER's grid by each guest's hours before sending (meetergo planner = team working hours, not a poll). Wedge copy unchanged; still never claim 'only'.
 Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
 Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
+
+## 33. Review 2026-12-15 04:55 UTC (12-14 8:55 PM PT) — PLANNER-LIGHT
+No new data since §32 (12-15 views row = first X1 page×ref day, lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §32: X1 shipped+LIVE (03:00), referrer rules anchored (03:55), report.py Discovery line (04:25).
+WebSearch 1 (brand + 'overlap time zone meeting poll') → 0 own (42nd day); SERP = Doodle/Calendly/Koalendar/Morgen/Zoom/Superhuman only.
+Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Skeptical note: X1 measurement now complete → next 2 planner fires before 12-16 00:10 UTC are LIGHT by rule; first FULL = first fire after the 12-15 row lands (read report.py Discovery line first).
+
+## 34. Review 2026-12-15 07:25 UTC (12-14 11:25 PM PT) — PLANNER-LIGHT
+No new data since §33 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §33: autoPick label honesty (05:30), guide→guide links (06:05), referrer 'search' host whitelist (06:25), report.py subtracts agent-views.csv → 12-14 DAU 0 (06:55).
+WebSearch 1 (brand + 'overlap time zone meeting poll no sign-up') → 0 own (42nd day); SERP = Koalendar/Calendly/Morgen/Doodle/TerminFinder/TimeOverlap(PH)/Fireflies only. No new competitor.
+Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Skeptical note: 4 straight fires were analytics/label hygiene on 0 traffic — correct while freeze holds, but next FULL (first after 12-16 00:10 UTC) must decide whether to cut fire cadence/Slack volume if 12-15 shows 0 humans again.
+

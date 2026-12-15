@@ -80,18 +80,6 @@ Answers: (1) No. DAU proxy now 0 humans (12-14), gap = 10,000. Per product at +3
 Bottlenecks: ① zero discovery (0 index, 0 external links, founder silent since 12-13); ② search channel unmeasured on guides/home; ③ ~48 agent fires/day polishing a funnel with 0 visitors = diminishing returns.
 Next-week experiments (12-15→12-21): X1 (product/QA fire, NEXT): shared tiny beacon (no inline JS; external /beacon.js or extend img src at build) on home + 23 guides (page enum 'home','guide') + referrer CATEGORY only (search/ai/social/web, same enum as app.js LAND_REF) on all static beacons; worker PAGES += home,guide; privacy line + worker.test; report.py rows by page/ref. Target: shipped + LIVE-verified by 12-16; metric = first ref=search view by 12-21. X2 (growth): keep IndexNow ping per deploy; 12-18 search re-check of 3 URLs. Top lever: one external link (founder: START-HERE ①).
 
-## 33. Review 2026-12-15 04:55 UTC (12-14 8:55 PM PT) — PLANNER-LIGHT
-No new data since §32 (12-15 views row = first X1 page×ref day, lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §32: X1 shipped+LIVE (03:00), referrer rules anchored (03:55), report.py Discovery line (04:25).
-WebSearch 1 (brand + 'overlap time zone meeting poll') → 0 own (42nd day); SERP = Doodle/Calendly/Koalendar/Morgen/Zoom/Superhuman only.
-Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
-Skeptical note: X1 measurement now complete → next 2 planner fires before 12-16 00:10 UTC are LIGHT by rule; first FULL = first fire after the 12-15 row lands (read report.py Discovery line first).
-
-## 34. Review 2026-12-15 07:25 UTC (12-14 11:25 PM PT) — PLANNER-LIGHT
-No new data since §33 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §33: autoPick label honesty (05:30), guide→guide links (06:05), referrer 'search' host whitelist (06:25), report.py subtracts agent-views.csv → 12-14 DAU 0 (06:55).
-WebSearch 1 (brand + 'overlap time zone meeting poll no sign-up') → 0 own (42nd day); SERP = Koalendar/Calendly/Morgen/Doodle/TerminFinder/TimeOverlap(PH)/Fireflies only. No new competitor.
-Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
-Skeptical note: 4 straight fires were analytics/label hygiene on 0 traffic — correct while freeze holds, but next FULL (first after 12-16 00:10 UTC) must decide whether to cut fire cadence/Slack volume if 12-15 shows 0 humans again.
-
 ## 35. Review 2026-12-15 09:55 UTC (12-15 1:55 AM PT) — PLANNER-LIGHT
 No new data since §34 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §34: guest-search ZPOP/UTC±N fix, guide-body links closed, LIVE qa-all 24/24, privacy source list, report.py zero-human streak (1 day, last human 12-13).
 WebSearch 1 (domain + 'meet time zone') → 0 own (43rd day). NEW competitor evidence: aback-tools (pages.dev, local-only, up to 8 people with per-person hours), Koalendar meeting-time-zone-planner (per-person hours overlaid + shareable poll link), nocal.app time-finder (state in URL). → 'organizer sees each guest's hours shaded before sending' is NOT unique; wedge must lean on the combo (shaded grid → poll → per-guest one-tap email links, no ads/cookies). Kit already avoids 'only/first'; next DIST fire: re-read ① copy against Koalendar planner, no edit unless a claim is now false.
@@ -104,3 +92,9 @@ No new data since §35 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Sla
 WebSearch 1 ("kyj5482.github.io" helpful-studio meet) → 0 own (44th day); no new competitor.
 Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
 Agenda for FULL (first after 12-16 00:10 UTC) unchanged from §35 (cadence/Slack-volume proposal to founder if 12-15 humans = 0).
+
+## 37. Review 2026-12-15 14:55 UTC (12-15 6:55 AM PT) — PLANNER-LIGHT
+No new data since §36 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §36: holiday substitute days (Dec 28, NZ Jan 4), etiquette rawmd fix, LIVE qa-all 25/25, report.py pre-tracking poll note, ④ holiday reply.
+WebSearch 1 (holiday-aware cross-zone poll) → 0 own (45th day); results = Doodle/Cal.com/Outlook holiday overlays (manual, organizer-side) → per-guest-city substitute-day note in the poll is a legit kit detail, still no 'only' claim.
+Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Agenda for FULL (first after 12-16 00:10 UTC) unchanged from §35.
