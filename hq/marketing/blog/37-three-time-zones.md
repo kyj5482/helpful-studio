@@ -73,4 +73,4 @@ For a single pair of cities, the city pages list shared hours in winter and summ
 
 **How many time zones can a team span and still meet live?** As a rule of thumb, a spread of up to about 9 hours between the earliest and latest city still gives a shared office hour. Beyond about 15 hours, there is no shared office hour, and every live meeting is early or late for someone.
 
-**How do I ask a group in different time zones when they are free?** Send a meeting poll that shows each candidate time in the reader's own time zone, rather than listing times in yours. Each person taps the times that work, and you pick the slot with the most answers.
+**How do I ask a group in different time zones when they are free?** Send a meeting poll that shows each candidate time in the reader's own time zone, rather than listing times in yours. Each person taps the times that work, and you pick the slot with the most answers. [When2meet and Doodle alternatives for different time zones](../when2meet-doodle-alternatives/) compares which poll tools do this.

@@ -260,6 +260,8 @@ Helpful Studio retired its US tax tools and tax guides in December 2026; it give
 - **"Tomorrow" across the date line.** A late evening in California is already the next day in Tokyo.
 - **Abbreviations.** "CST" can mean US Central or China Standard Time. Use city names.
 
+Choosing a poll tool? See [When2meet and Doodle alternatives for different time zones](../when2meet-doodle-alternatives/). Guests are clients or partners on another company's calendar? See [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
+
 Meeting with three or more time zones? See [computed least-bad hours for nine common three-city groups](../find-a-meeting-time-for-three-time-zones/).
 
 ## FAQ
@@ -376,7 +378,7 @@ Every tool that converts automatically has to guess the voter's zone, usually fr
 - Set a reply-by date.
 
 ## Why not just reply by email?
-Reply chains with three or more people tend to produce conflicting suggestions and time zone slips. One shared link keeps all answers in one place.
+Reply chains with three or more people tend to produce conflicting suggestions and time zone slips. One shared link keeps all answers in one place. Working solo with clients in several countries? The [freelancer's playbook for clients in other time zones](../scheduling-clients-other-time-zones-freelancer/) covers core hours and daylight saving weeks.
 
 ## FAQ
 **Do guests give their email address?** Not to Overlap. They enter only a display name.
@@ -430,7 +432,7 @@ Create a free [Overlap poll](../../meet/): list your guests' cities, pick candid
 ## Write the time so it cannot be misread
 - Include weekday and date: "Thursday Dec 10", not "tomorrow".
 - Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
-- Show at least two zones for small groups, or send a poll so each person sees their own local time.
+- Show at least two zones for small groups, or send a poll so each person sees their own local time ([step-by-step: scheduling a meeting across time zones](../how-to-schedule-a-meeting-across-time-zones/)).
 - Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
 
 ## Daylight saving traps
@@ -440,6 +442,7 @@ The US and Europe change clocks on different dates, so the gap between New York 
 - Do not always give one region the 6 AM or 10 PM slot. Rotate, or alternate between two slots.
 - Avoid weekends and local public holidays; check them for every attendee's country.
 - Respect lunch and school-run hours when you can.
+- With clients, vendors or partners, offer the options in their time and set a reply-by date; see [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
 
 ## Regional notes
 Many teams in Japan and Korea value a firm agenda and punctual starts. In much of Latin America and the Middle East, Thursday to Saturday availability varies, and the working week differs (Friday is a weekend day in some countries). When unsure, ask instead of assuming.
@@ -1623,7 +1626,7 @@ For a single pair of cities, the city pages list shared hours in winter and summ
 
 **How many time zones can a team span and still meet live?** As a rule of thumb, a spread of up to about 9 hours between the earliest and latest city still gives a shared office hour. Beyond about 15 hours, there is no shared office hour, and every live meeting is early or late for someone.
 
-**How do I ask a group in different time zones when they are free?** Send a meeting poll that shows each candidate time in the reader's own time zone, rather than listing times in yours. Each person taps the times that work, and you pick the slot with the most answers.
+**How do I ask a group in different time zones when they are free?** Send a meeting poll that shows each candidate time in the reader's own time zone, rather than listing times in yours. Each person taps the times that work, and you pick the slot with the most answers. [When2meet and Doodle alternatives for different time zones](../when2meet-doodle-alternatives/) compares which poll tools do this.
 
 
 ---
