@@ -18,3 +18,4 @@ date,entry
 2026-12-14,"Distribution: clock #dst deep links now scroll to the DST card (were landing at top); kit DST reply tagged ref=social; team-clock reply draft"
 2026-12-14,"Distribution: kit ④ Vancouver/BC no-fall-back reply (tz 2026e verified; clock #add=America/Vancouver LIVE ok, ref=social)"
 2026-12-15,"Analytics: report.py subtracts known pre-HSQA agent views (hq/dash/agent-views.csv) → 12-14 DAU proxy 2→0"
+2026-12-15,"Growth: etiquette guide holiday list rendered as raw markdown → fixed; llms year-end holiday fact; crawl rawmd guard"
