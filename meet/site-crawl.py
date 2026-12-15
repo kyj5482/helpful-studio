@@ -87,6 +87,13 @@ for u,(s_,b) in pages.items():
        else "time" if u==B+"meet/time/" else "pair" if "/meet/time/" in u else "clock" if u==B+"meet/clock/" else None)
     if k and not re.search(r'<script src="[./]*v\.js" data-p="'+k+'"',b): beaconbad.append((u,k))
 print("beacon checked, bad",len(beaconbad),beaconbad[:4])
+# 12-15 growth: markdown list without a blank line before it renders as raw "- " lines inside <p> (etiquette guide holiday list shipped that way)
+rawmd=[]
+for u,(s_,b) in pages.items():
+    if s_!=200 or not u.endswith("/"): continue
+    for p_ in re.findall(r"<p>(.*?)</p>",b,re.S):
+        if re.search(r"\n(- |\* |\d+\. )\S",p_): rawmd.append((u,p_[:40])); break
+print("raw markdown lists, bad",len(rawmd),rawmd[:4])
 # 12-13 growth: pair + hub CTAs carry explicit ?ref=pair (referrer can be stripped) — same rule as guides
 pctabad=[u for u,(s,b) in pages.items() if s==200 and re.match(re.escape(B)+r"meet/time/(city/)?[^/]+-?[^/]*/$",u) and 'class="cta"' in b and not re.search(r'class="cta" href="[^"]*\?ref=pair#/',b)]
 print("pair/hub CTA without ref=pair",len(pctabad),pctabad[:4])
@@ -134,7 +141,7 @@ print("FAQ questions checked",faqn,"not visible",len(faqbad),faqbad[:5])
 if os.environ.get("FAQ_ALL"): [print(" ",x) for x in faqbad]
 broken=[r for r in res if r[1]!=200]
 checks={"sitemap":st!=200 or len(urls)<50,"non200":bad,"empty200":empty,"jsonld":lderr,"notitle":notitle,"nodesc":nodesc,"nocanon":nocanon,"noog":ogmiss,
- "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,"llms":llmsbad,"faqvis":faqbad,"beacon":beaconbad,**miss}
+ "broken":broken,"notinsm":notinsm,"dups":dups,"stubs":stubbad,"devpub":devpub,"gcta":gctabad,"pcta":pctabad,"orphans":orphans,"weakhubs":weakhubs,"llms":llmsbad,"faqvis":faqbad,"beacon":beaconbad,"rawmd":rawmd,**miss}
 fails=[k for k,v in checks.items() if v]
 print("CRAWL:", "PASS" if not fails else "FAIL "+",".join(fails))
 raise SystemExit(len(fails))
