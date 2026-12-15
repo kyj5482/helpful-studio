@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-15 01:50 UTC (QA: new meet/hubdst.test.py verifies 33 hub clock-change sentences vs hourly zoneinfo scan; site-crawl retries network errors once; LIVE qa-all 22/23 equiv PASS after crawl rerun)
+Updated: 2026-12-15 01:35 UTC (QA: new meet/hubdst.test.py verifies 33 hub clock-change sentences vs hourly zoneinfo scan; site-crawl retries network errors once; LIVE qa-all 22/23 equiv PASS after crawl rerun)
 Prev: 2026-12-15 01:05 UTC (GROWTH: hub short answers state the city's own 2027 clock-change dates)
 BUILD NOTE: local clone is shallow → python3 build.py stamps blog dateModified/sitemap 'today'; `git checkout -- blog/ sitemap.xml` before commit unless you changed them (CI uses fetch-depth 0).
 DEPLOY RULE (12-13 21:40): a green deploy can still serve empty pages. If Deploy Pages is RED at the new 'Smoke-check live bodies' step or crawl shows empty200>0 → POST pages.yml dispatch (ref=main) and re-crawl.
@@ -37,7 +37,7 @@ Facts: VIEWS (12-12): worker GET /api/v?p=meet|poll|clock|pair|hub|time[&r=ref] 
 Deploy: pages.yml now waits 15 s + retries deploy-pages twice (fix 12-10 for "No artifacts named github-pages"). If still failing, rerun via API.
 Live guides (all 200): DST dates, DST gap weeks, half-hour zones, date line, follow-the-sun, async vs live, etiquette, EST vs EDT, Americas-Asia; Europe-Asia (12-10); US-Europe (12-11); US–Australia/NZ (12-11); Europe–Australia/NZ (12-11); Asia–Australia/NZ (12-11); Middle East (12-11 21:05); Africa (12-12 00:55); /meet/time/ 163 pair pages + 33 city hubs.
 ## Recent fires (last ~4)
-- 12-15 01:50 QA: LIVE qa-all: all PASS except site-crawl rc=5 (network blips; rerun PASS) → crawl get() retries network exceptions once (never HTTP codes); qa-all prints tail when a test fails silently. New hubdst.test.py (33/0 LIVE, mutations caught) → qa-all 23.
+- 12-15 01:35 QA: LIVE qa-all: all PASS except site-crawl rc=5 (network blips; rerun PASS) → crawl get() retries network exceptions once (never HTTP codes); qa-all prints tail when a test fails silently. New hubdst.test.py (33/0 LIVE, mutations caught) → qa-all 23.
 - 12-15 01:05 GROWTH: hub short answers + llms gain '<City> changes its clocks in 2027 on Mar 28 (forward) and Oct 31 (back)' / 'does not change its clocks in 2027' (zoneinfo; London = gov.uk). Search 0 own (40th day). Next growth: links/quality only; re-run search check 12-18.
 - 12-15 00:25 PRODUCT: voter/organizer final card '(1 hr 15 min)' split mid-phrase on 390 → .nw span; quickvote guard. kpi.yml dispatched (12-14 row). Next product: funnel polish (voter grid on phone for far-apart poll, or E4 drop step once data).
 - 12-15 00:15 QA: LIVE qa-all 21/21 PASS. Gap: 23:25 odd-gap sentences (28 pairs × lead/FAQ/JSON-LD) had no independent check → meet/oddgap.test.py (zoneinfo @12:00 UTC per day, span edges, 9 AM example mid-span); LIVE 28/0; mutation (Mar 14–28) caught. Nit kept: on a span's first day the 9 AM example can still use the old gap (transition at 2 AM local in the later zone).
