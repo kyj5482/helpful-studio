@@ -72,7 +72,7 @@ If you meet New Zealand from London all year, keep two recurring slots and switc
 
 1. Put the meeting in the European morning and the Oceania late afternoon. Start at 8 or 8:30 AM in London; every hour later costs the Australian side an hour of evening.
 2. Re-check the time in **late March**, **early April**, **late September** and **October**. A recurring meeting fixed in one city's time moves by an hour in the other city four times a year, and twice within a single week in early spring.
-3. If the group also includes the Americas, there is no shared hour for all three; rotate the inconvenient slot ([how to rotate fairly](../rotate-meeting-times-fairly-across-time-zones/)) or pair Europe–Asia and Asia–Oceania handoffs ([follow-the-sun](../follow-the-sun-handoff-across-time-zones/)).
+3. If the group also includes the Americas, there is no shared hour for all three; rotate the inconvenient slot ([how to rotate fairly](../rotate-meeting-times-fairly-across-time-zones/)) or pair Europe–Asia and [Asia–Oceania](../scheduling-between-asia-and-australia-new-zealand/) handoffs ([follow-the-sun](../follow-the-sun-handoff-across-time-zones/)).
 4. Let each person answer in their own time zone. [Overlap](https://kyj5482.github.io/helpful-studio/meet/) is a free meeting poll that shows every guest the options in their own local time and date, so nobody has to work out the gap for this week.
 
 For a single pair, see the city pages, for example [London and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/london-and-sydney/), [Berlin and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/sydney-and-berlin/) or [London and Auckland](https://kyj5482.github.io/helpful-studio/meet/time/auckland-and-london/).

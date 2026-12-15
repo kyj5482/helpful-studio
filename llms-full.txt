@@ -406,9 +406,9 @@ A common working target is at least 2 hours of shared comfortable time (roughly 
 
 ## Make the live hour count
 1. Send the agenda and any reading 24 hours before.
-2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly.
+2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly ([how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/)).
 3. Record the call or write notes so absent people can catch up in async.
-4. Confirm the time as date plus city, for example "Thu Dec 10, 9 AM Los Angeles".
+4. Confirm the time as date plus city, for example "Thu Dec 10, 9 AM Los Angeles" (more in [time zone meeting etiquette](../time-zone-meeting-etiquette/)).
 
 ## Find the shared hour
 Create a free [Overlap poll](../../meet/): list your guests' cities, pick candidate days and your available hours, and each guest sees times in their own zone. No signup for guests.
@@ -418,7 +418,7 @@ Create a free [Overlap poll](../../meet/): list your guests' cities, pick candid
 
 **How many hours of overlap is enough?** About 2 comfortable hours a day is workable; below that, rely more on written decisions.
 
-**What if there is no overlap at all?** Use async decisions with a clear reply-by date, and hold a rotating live meeting only for the few topics that need it.
+**What if there is no overlap at all?** Use async decisions with a clear reply-by date, and hold a rotating live meeting only for the few topics that need it. For ongoing work, a written [follow-the-sun handoff](../follow-the-sun-handoff-across-time-zones/) keeps it moving while one side sleeps.
 
 
 ---
@@ -1081,7 +1081,7 @@ The extra hours are almost all Asian evening. That is fine once in a while, but 
 
 ## 5. Check the exact pair
 
-The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs with daylight saving included (for example [London and Tokyo](../../meet/time/tokyo-and-london/)), the [world clock](../../meet/clock/) converts any date and time, and [Overlap](../../meet/) lets everyone mark their own hours in their own time zone without signing up. Guests can even answer with one tap from a personal email link.
+The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs with daylight saving included (for example [London and Tokyo](../../meet/time/tokyo-and-london/)), the [world clock](../../meet/clock/) converts any date and time, and [Overlap](../../meet/) lets everyone mark their own hours in their own time zone without signing up. Guests can even answer with one tap from a personal email link. If the Asia team also works with Sydney or Auckland, see [Asia–Australia/NZ](../scheduling-between-asia-and-australia-new-zealand/): same calendar date, six to nine shared hours.
 
 ## FAQ
 
@@ -1348,7 +1348,7 @@ If you meet New Zealand from London all year, keep two recurring slots and switc
 
 1. Put the meeting in the European morning and the Oceania late afternoon. Start at 8 or 8:30 AM in London; every hour later costs the Australian side an hour of evening.
 2. Re-check the time in **late March**, **early April**, **late September** and **October**. A recurring meeting fixed in one city's time moves by an hour in the other city four times a year, and twice within a single week in early spring.
-3. If the group also includes the Americas, there is no shared hour for all three; rotate the inconvenient slot ([how to rotate fairly](../rotate-meeting-times-fairly-across-time-zones/)) or pair Europe–Asia and Asia–Oceania handoffs ([follow-the-sun](../follow-the-sun-handoff-across-time-zones/)).
+3. If the group also includes the Americas, there is no shared hour for all three; rotate the inconvenient slot ([how to rotate fairly](../rotate-meeting-times-fairly-across-time-zones/)) or pair Europe–Asia and [Asia–Oceania](../scheduling-between-asia-and-australia-new-zealand/) handoffs ([follow-the-sun](../follow-the-sun-handoff-across-time-zones/)).
 4. Let each person answer in their own time zone. [Overlap](https://kyj5482.github.io/helpful-studio/meet/) is a free meeting poll that shows every guest the options in their own local time and date, so nobody has to work out the gap for this week.
 
 For a single pair, see the city pages, for example [London and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/london-and-sydney/), [Berlin and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/sydney-and-berlin/) or [London and Auckland](https://kyj5482.github.io/helpful-studio/meet/time/auckland-and-london/).
@@ -1485,7 +1485,7 @@ Hours ahead of **London** (add nothing for Lisbon and Dublin; subtract one hour 
 | 29 Oct – 30 Oct | +3 h | +2 h | +2 h | +1 h |
 | 31 Oct – 31 Dec | +4 h | +3 h | +2 h | +2 h |
 
-The pattern: the Gulf never moves, so the gap to the US and Europe **shrinks by one hour in their summer**. Cairo has the longest odd period, from late March to the end of April, when Europe has moved and Egypt has not. A recurring London–Cairo call at 10 AM London is noon in Cairo most of the year but 11 AM in those five weeks.
+The pattern: the Gulf never moves, so the gap to the US and Europe **shrinks by one hour in their summer**. Cairo has the longest odd period, from late March to the end of April, when Europe has moved and Egypt has not. A recurring London–Cairo call at 10 AM London is noon in Cairo most of the year but 11 AM in those five weeks. Lagos, Nairobi, Johannesburg and Accra never change their clocks either; their computed windows are in [scheduling meetings with Africa](../scheduling-meetings-with-africa/).
 
 ## 2. Shared office hours (9 AM to 6 PM for both)
 
