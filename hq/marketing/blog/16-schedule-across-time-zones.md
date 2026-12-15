@@ -21,6 +21,8 @@ topic: meet
 - **"Tomorrow" across the date line.** A late evening in California is already the next day in Tokyo.
 - **Abbreviations.** "CST" can mean US Central or China Standard Time. Use city names.
 
+Choosing a poll tool? See [When2meet and Doodle alternatives for different time zones](../when2meet-doodle-alternatives/). Guests are clients or partners on another company's calendar? See [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
+
 Meeting with three or more time zones? See [computed least-bad hours for nine common three-city groups](../find-a-meeting-time-for-three-time-zones/).
 
 ## FAQ

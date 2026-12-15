@@ -11,7 +11,7 @@ topic: meet
 ## Write the time so it cannot be misread
 - Include weekday and date: "Thursday Dec 10", not "tomorrow".
 - Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
-- Show at least two zones for small groups, or send a poll so each person sees their own local time.
+- Show at least two zones for small groups, or send a poll so each person sees their own local time ([step-by-step: scheduling a meeting across time zones](../how-to-schedule-a-meeting-across-time-zones/)).
 - Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
 
 ## Daylight saving traps
@@ -21,6 +21,7 @@ The US and Europe change clocks on different dates, so the gap between New York 
 - Do not always give one region the 6 AM or 10 PM slot. Rotate, or alternate between two slots.
 - Avoid weekends and local public holidays; check them for every attendee's country.
 - Respect lunch and school-run hours when you can.
+- With clients, vendors or partners, offer the options in their time and set a reply-by date; see [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
 
 ## Regional notes
 Many teams in Japan and Korea value a firm agenda and punctual starts. In much of Latin America and the Middle East, Thursday to Saturday availability varies, and the working week differs (Friday is a weekend day in some countries). When unsure, ask instead of assuming.

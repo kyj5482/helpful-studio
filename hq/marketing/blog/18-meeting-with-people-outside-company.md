@@ -21,7 +21,7 @@ topic: meet
 - Set a reply-by date.
 
 ## Why not just reply by email?
-Reply chains with three or more people tend to produce conflicting suggestions and time zone slips. One shared link keeps all answers in one place.
+Reply chains with three or more people tend to produce conflicting suggestions and time zone slips. One shared link keeps all answers in one place. Working solo with clients in several countries? The [freelancer's playbook for clients in other time zones](../scheduling-clients-other-time-zones-freelancer/) covers core hours and daylight saving weeks.
 
 ## FAQ
 **Do guests give their email address?** Not to Overlap. They enter only a display name.
