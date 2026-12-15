@@ -11,6 +11,9 @@ const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = pr
   await p.goto(URL); await p.waitForSelector('.agrid .ac[data-k]');
   const cdp = await c.newCDPSession(p); let fails = 0;
   const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!cond) fails++; };
+  { const t0 = await p.$eval('.autosel', e => e.textContent); ok(/Reset to 9a/.test(t0) && !/everyone/.test(t0), 'no-guest auto button is honest (no "everyone"): ' + t0);
+    await p.click('button:has-text("+ London")'); await p.waitForTimeout(300); const t1 = await p.$eval('.autosel', e => e.textContent); ok(/everyone/.test(t1), 'auto button relabels after a guest is added: ' + t1);
+    await p.reload(); await p.waitForSelector('.agrid .ac[data-k]'); }
   const touch = async (pts) => { // pts: [[x,y],...] first = start, last = end
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: pts[0][0], y: pts[0][1] }] });
     for (const [x, y] of pts.slice(1)) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] }); await p.waitForTimeout(16); }

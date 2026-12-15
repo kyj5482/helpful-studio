@@ -345,3 +345,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 12-15 10:55 UTC GROWTH: content gap — product now flags Dec 25/26/Jan 1, but no guide said Monday Dec 28 is the Boxing Day substitute (UK/NZ/most AU) or when Lunar New Year 2027 is.
   Fix: etiquette guide section 'Year-end and New Year holidays (2026–2027)' + 2 visible FAQs (in FAQ JSON-LD), links to /meet/ holiday Skip.
   Guard: none new (crawl FAQ visible-check covers it). Idea for product: Dec 28 for UK/AU/NZ guests is a holiday the note misses (freeze → only if a guest city is London/Sydney/Auckland).
+- 12-15 12:55 UTC PRODUCT: organizer with London/Sydney guests picking 'Next week' on 12-22 got Dec 28–Jan 1 with only 'Jan 1' flagged — Mon Dec 28 is the Boxing Day substitute (UK/IE/AU/NZ), so a guest-day-off was a silent poll option.
+  Fix: holiday note adds substitute days only when such a guest is in the poll ('Dec 28 (day off in London, Sydney), Jan 1 … Skip them'); no guest → unchanged.
+  Guard: holiday.playwright.js 5 cases (390/1000, ±guests, Feb no-note); 390px shot read (wraps cleanly, no overflow).
