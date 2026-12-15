@@ -124,3 +124,11 @@ WebSearch 1 (brand+domain query) → 0 own (36th day); SERP = Calendly/Doodle/Zo
 Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo) + repo About ('해도 돼').
 Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
 
+
+## 30. Review 2026-12-14 19:55 UTC (12-14 11:55 AM PT) — PLANNER-LIGHT
+No new data since §29 (views last day 12-13; next row ~00:10 UTC 12-15); founder Slack 24 h: none new (all 🤖; #21 logged); issue #3 moot; notes.csv 0.
+WebSearch 1 ('find meeting time across time zones poll no signup free') → 0 own (37th day). SERP: Calendly, Zoom Scheduler polls (voters no account; organizer needs account), Koalendar meeting poll + tz planner (no account, DST), Zap-Hosting Terminfinder (no account, tz, calendar export), Morgen, PollTime.me (PH). → 'no sign-up + time zones' is table stakes; wedge stays organizer grid pre-shaded by guests' comfortable local hours + per-guest one-tap links (kit already says this; no change).
+Skeptical note: the same founder ask (AlternativeTo / '해도 돼') has been repeated in ~20 Slack messages since 12-12 with no response → repetition is noise, not signal. Rule from now: PLANNER-LIGHT messages state the ask in ONE short clause; full ask text only in weekly + full PLANNER reviews. asks.csv: 4 overlapping Open rows kept (no data deleted) but BRIEF points only to START-HERE ①.
+Answers: (1) No; DAU proxy 0–2, gap ≈ 9,998. (2) No prune (pair review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo).
+Next: 12-15 row → E3 check; 12-18 search re-check; 12-19 pair review + E4 readout.
+
