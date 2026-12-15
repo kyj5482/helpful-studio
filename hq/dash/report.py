@@ -38,7 +38,9 @@ if refs:
     out.append(f"- Real polls 7d by channel ({ld}): " + ', '.join(f"{ref} {n}" for ref, n in latest.items()))
 
 # views
-E4_LIVE = '2026-12-13'  # meet_s* step beacons live from this UTC day
+E4_LIVE = '2026-12-13'
+DISCOVERY = ('search', 'ai')
+ALLP = ['meet', 'poll', 'clock', 'pair', 'hub', 'time', 'home', 'guide']  # every counted page kind (home/guide via v.js since 12-15)  # meet_s* step beacons live from this UTC day
 v = rows('meet-views.csv')
 if not v:
     out.append('- Page views: no rows yet (first completed UTC day lands on the next kpi.yml run)')
@@ -72,6 +74,9 @@ else:
     # X1 12-15: page x source (home/guide/pair/hub/time/clock beacons carry a source category since 12-15)
     pr = collections.Counter((r['page'], r['ref'] or '(none)') for r in v if not r['page'].startswith('meet_s') for _ in range(int(r['views'])))
     if pr: out.append("- Views by page x ref: " + ', '.join(f"{p}/{r} {n}" for (p, r), n in pr.most_common(12)))
+    # PLAN 12-21 target: first organic discovery = a view whose source is search or ai (X1 categories, any page kind)
+    disc = sorted((r['day_utc'], r['page'], r['ref'], int(r['views'])) for r in v if r['ref'] in DISCOVERY and not r['page'].startswith('meet_s'))
+    out.append("- Discovery (ref=search/ai): " + ('; '.join(f"{d} {p}/{r} {n}" for d, p, r, n in disc[-8:]) + f" (first {disc[0][0]})" if disc else 'none yet'))
     # E4 organizer funnel (meet_s* beacons, live since 12-13): meet -> s2 (guests/name/length) -> s3 (days) -> s4 (hours) -> share
     steps = [('meet', '/meet/ view'), ('meet_s2', 's2 guests/name'), ('meet_s3', 's3 days'), ('meet_s4', 's4 hours'), ('meet_share', 'poll created')]
     # beacons went live 12-13: every completed day from then on is a step day, even with 0 step rows
@@ -103,7 +108,7 @@ else:
     dau = by_day[vd[-1]]['meet'] + by_day[vd[-1]]['poll']
     out.append(f"- Latest DAU proxy {dau} ({vd[-1]}) → gap to 10,000 = {10000 - dau}")
     if WEEKLY:  # paste-ready Korean lines for hq/dash/weekly.md
-        allp = ['meet', 'poll', 'clock', 'pair', 'hub', 'time']
+        allp = ALLP
         tp = collections.Counter()
         for d in vd:
             for pg in allp:
