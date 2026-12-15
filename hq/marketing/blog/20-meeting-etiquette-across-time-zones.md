@@ -28,11 +28,12 @@ Holiday weeks are where cross-border polls quietly fail: one region is online, a
 
 - **Dec 25, 2026 is a Friday.** Boxing Day (Dec 26) falls on a Saturday, so the UK, New Zealand and most Australian states give the public holiday on **Monday Dec 28** instead. A "next Monday" call with London or Sydney lands on a day off.
 - **Jan 1, 2027 is a Friday.** Many people in Japan are off from about Dec 29 to Jan 3, and Russia's New Year holidays usually run through Jan 8.
+- **Monday Jan 4, 2027 is a day off in New Zealand and Scotland.** Their second New Year holiday (Jan 2) falls on a Saturday, so it moves to Monday. A "first Monday of the year" kickoff with Auckland or Edinburgh lands on a holiday; England, Wales and Australia work that day.
 - **Jan 7** is Orthodox Christmas, a public holiday in Russia, Serbia, Georgia and Ethiopia, among others.
 - **Lunar New Year is Saturday Feb 6, 2027.** Expect a week-long break in mainland China and multi-day holidays in Korea, Vietnam and elsewhere around it; avoid that week for first meetings with Asian partners.
 - Dec 24 and Dec 31 are half days or quiet days in many offices even where they are not official holidays.
 
-When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland, and removes them in one tap.
+When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.
 
 ## Regional notes
 Many teams in Japan and Korea value a firm agenda and punctual starts. In much of Latin America and the Middle East, Thursday to Saturday availability varies, and the working week differs (Friday is a weekend day in some countries). When unsure, ask instead of assuming.
@@ -43,6 +44,8 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. In much o
 **What is the safest way to confirm a time?** Reply with date, time and city, and attach a calendar file so each person's calendar converts it automatically.
 
 **Is Monday Dec 28, 2026 a holiday?** In the UK and New Zealand, yes, and in most Australian states: Boxing Day falls on Saturday Dec 26, so the public holiday moves to Monday Dec 28. Avoid it for meetings with those countries.
+
+**Is Monday Jan 4, 2027 a holiday?** In New Zealand and Scotland, yes: Jan 2 (their second New Year holiday) is a Saturday in 2027, so it is observed on Monday Jan 4. England, Wales, Northern Ireland and Australia have a normal working day.
 
 **When is Lunar New Year in 2027?** Saturday Feb 6, 2027. Offices in mainland China, Korea, Vietnam and other places close for several days around it, so schedule first meetings with Asian partners outside that week.
 
