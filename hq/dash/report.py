@@ -120,6 +120,14 @@ else:
             out.append(f"- E4 readout needs ≥5 /meet/ views on step days (have {tot_s['meet']})")
     if excl:
         out.append(f"- Excluded {excl} known agent view(s) listed in hq/dash/agent-views.csv")
+    # PLAN §34 cadence decision: trailing run of completed days with 0 human views on ANY page kind (+ last human day, all history)
+    human = lambda d: any(by_day[d][pg] for pg in ALLP)
+    streak = 0
+    for d in reversed(vd):
+        if human(d): break
+        streak += 1
+    hdays = sorted({r['day_utc'] for r in v if not r['page'].startswith('meet_s')})
+    out.append(f"- Zero-human streak: {'≥' if streak == len(vd) else ''}{streak} day(s) up to {vd[-1]} · last human view day: {hdays[-1] if hdays else 'none'}")
     dau = by_day[vd[-1]]['meet'] + by_day[vd[-1]]['poll']
     out.append(f"- Latest DAU proxy {dau} ({vd[-1]}) → gap to 10,000 = {10000 - dau}")
     if WEEKLY:  # paste-ready Korean lines for hq/dash/weekly.md
