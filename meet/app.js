@@ -5,10 +5,11 @@ const LAND_REF = (() => { const REFS = ['reddit','alt','gn','hn','ph','shorts','
   if (!r && /^#\/p\//.test(location.hash)) r = 'invite';
   if (!r && document.referrer) { const u = new URL(document.referrer), h = u.hostname, here = location.hostname === h;
     r = here ? (/\/meet\/time\//.test(u.pathname) ? 'pair' : /\/meet\/clock\//.test(u.pathname) ? 'clock' : /\/blog\//.test(u.pathname) ? 'guide' : '')
-      : /(^|\.)reddit\.com$/.test(h) ? 'reddit' : /alternativeto\.net$/.test(h) ? 'alt' : /hada\.io$/.test(h) ? 'gn' : /ycombinator\.com$/.test(h) ? 'hn' : /producthunt\.com$/.test(h) ? 'ph'
-      : /(youtube\.com|youtu\.be)$/.test(h) ? 'shorts' : /(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(h) ? 'ai'
+      : /(^|\.)reddit\.com$/.test(h) ? 'reddit' : /(^|\.)alternativeto\.net$/.test(h) ? 'alt' : /(^|\.)hada\.io$/.test(h) ? 'gn' : /(^|\.)ycombinator\.com$/.test(h) ? 'hn' : /(^|\.)producthunt\.com$/.test(h) ? 'ph'
+      : /(^|\.)(youtube\.com|youtu\.be)$/.test(h) ? 'shorts' : /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(h) ? 'ai'
+      : /^(mail\.google\.com|outlook\.(live|office|office365)\.com|mail\.yahoo\.com|mail\.naver\.com|mail\.daum\.net|mail\.proton\.me)$/.test(h) ? 'email'
       : /(^|\.)(google|bing|duckduckgo|naver|yahoo|ecosia|baidu|yandex|daum|brave)\./.test(h) || /search\.brave\.com$/.test(h) ? 'search'
-      : /(t\.co|twitter\.com|x\.com|facebook\.com|linkedin\.com|threads\.net|instagram\.com|kakao\.com|slack\.com|discord\.com)$/.test(h) ? 'social' : 'web'; }
+      : /(^|\.)(t\.co|twitter\.com|x\.com|facebook\.com|linkedin\.com|threads\.net|instagram\.com|kakao\.com|slack\.com|discord\.com)$/.test(h) ? 'social' : 'web'; }
   sessionStorage.setItem('hs_ref', r); return r || null; } catch { return null; } })();
 const $app = document.getElementById('app');
 const CANON = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'Asia/Dacca': 'Asia/Dhaka', 'Pacific/Samoa': 'Pacific/Pago_Pago', 'Atlantic/Faeroe': 'Atlantic/Faroe' };

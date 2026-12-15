@@ -8,7 +8,9 @@ const CASES = [['', 'home'], ['blog/time-zone-meeting-etiquette/', 'guide'], ['m
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ userAgent: (await (await b.newContext()).newPage().then(p => p.evaluate(() => navigator.userAgent))) + ' HSQA' });
-  for (const [path, kind] of CASES) for (const [how, opts, want] of [['google referrer', { referer: 'https://www.google.com/' }, 'search'], ['chatgpt referrer', { referer: 'https://chatgpt.com/' }, 'ai'], ['?ref=reddit', null, 'reddit'], ['direct', {}, '']]) {
+  for (const [path, kind] of CASES) for (const [how, opts, want] of [['google referrer', { referer: 'https://www.google.com/' }, 'search'], ['chatgpt referrer', { referer: 'https://chatgpt.com/' }, 'ai'], ['?ref=reddit', null, 'reddit'], ['direct', {}, '']].concat(kind === 'home' ? [ // 12-15 QA: host suffixes must be anchored (dropbox.com is not x.com); webmail = email, not search
+    ['dropbox referrer', { referer: 'https://www.dropbox.com/' }, 'web'], ['x.com referrer', { referer: 'https://x.com/' }, 'social'], ['t.co referrer', { referer: 'https://t.co/' }, 'social'],
+    ['gmail referrer', { referer: 'https://mail.google.com/' }, 'email'], ['outlook referrer', { referer: 'https://outlook.live.com/' }, 'email']] : [])) {
     const p = await ctx.newPage(); const hits = [], bad = [];
     p.on('console', m => { if (/Content.Security.Policy|Refused/i.test(m.text())) bad.push(m.text().slice(0, 120)); }); p.on('pageerror', e => bad.push(e.message));
     await p.route('**/api/v?**', r => { hits.push(new URL(r.request().url()).search); r.fulfill({ status: 200, contentType: 'image/gif', body: '' }); });
