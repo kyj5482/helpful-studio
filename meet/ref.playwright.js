@@ -17,6 +17,11 @@ const cases = [
   ['', 'https://www.dropbox.com/', 'web'],          // 12-15 QA: unanchored /x\.com$/ used to call dropbox/netflix 'social'
   ['', 'https://mail.google.com/', 'email'],        // webmail = email (personal invite links), not search
   ['', 'https://x.com/', 'social'],
+  ['', 'https://calendar.google.com/', 'email'],   // 12-15 06:25 QA: calendar invite click, not a search visitor
+  ['', 'https://docs.google.com/', 'web'],
+  ['', 'https://cafe.naver.com/', 'social'],
+  ['', 'https://www.google.co.kr/', 'search'],
+  ['', 'https://search.naver.com/', 'search'],
 ];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
