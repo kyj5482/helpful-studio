@@ -312,3 +312,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
   Now: each best-time row has a muted line with guest-city local times (organizer's saved guest zones + voters' zones, max 5, weekday when the date differs, 🌙 for night, no-break per city): 'London Wed 3:00 AM 🌙 · Seoul Wed 12:00 PM · Kolkata Wed 8:30 AM'. 'Pick this time' moves below it. Screenshot 390 read.
   Guard: guests.playwright.js asserts .best .gz lists the guest city (Berlin), never the viewer's own zone, and marks the 1 AM night hour 🌙.
 - 12-14 21:25 QA: organizer view now in a11y audit; light muted token darkened (#56637a) so muted copy under the top glow meets AA 4.5:1 — visual change is barely visible, readability up.
+2026-12-14 22:55 UTC (2:55 PM PT) PRODUCT (organizer final card, far-apart poll LA host + London/Seoul/Kolkata, 390/1000 mock): 'In other zones' rows repeated the offset code after the city label ('Seoul … 12:00 PM GMT+9', 'Kolkata … GMT+5:30') and London 3:00 AM had no night marker, unlike 'Best times so far' (🌙).
+  Now: city rows drop the redundant GMT±N code (real abbreviations like GMT stay), night hours get 🌙; 'Can make it' attendee times use '… Seoul time' wording (zfmt). Chat copy text unchanged (keeps explicit offsets). Screenshot 390 read.
+  Guard: guests.playwright.js final-card pass — pre-fix LIVE FAIL, fix PASS.
