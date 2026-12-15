@@ -163,6 +163,16 @@ def odd_gap_txt(na,nb,za,zb,usual):
         t=f"{(m//60)%12 or 12}:{m%60:02d} {'AM' if m<720 else 'PM'}"
         out.append(f"{' and '.join(sp)}, {YEAR}: the gap is {abs(c):g} hours instead (9:00 AM in {na} = {t} in {nb}{day})")
     return (" Exception, because the two places change clocks on different dates: "+"; ".join(out)+".") if out else ""
+def clock_change_txt(n,z):
+    """The hub city's own clock changes in YEAR (zoneinfo), as one GEO-quotable sentence."""
+    ch=[]; d=dt.date(YEAR,1,1); prev=off(z,d)
+    while d.year==YEAR:
+        d+=dt.timedelta(days=1)
+        if d.year!=YEAR: break
+        cur=off(z,d)
+        if cur!=prev: ch.append((d,'forward' if cur>prev else 'back')); prev=cur
+    if not ch: return f"{n} does not change its clocks in {YEAR}; its gap to cities that observe daylight saving moves by 1 hour on their change dates."
+    return f"{n} changes its clocks in {YEAR} on "+" and ".join(f"{x.strftime('%B %-d')} ({w})" for x,w in ch)+"."
 def dst_note(a,b):
     na,za,_=C[a]; nb,zb,_=C[b]
     tr=transitions(za,zb)
@@ -284,6 +294,7 @@ def hub(c):
     none=[C[p][0] for p in partners if not ranges(comfy_window(z,C[p][1],SEASONS[0][1])) and not ranges(comfy_window(z,C[p][1],SEASONS[1][1]))]
     short=f"{n} ({r} time) has comfortable shared hours (8 AM-9 PM for both) with {len(best)} of {len(partners)} cities we compare, year-round."
     if none: short+=f" No shared comfortable hour in either season with: {', '.join(none)}."
+    short+=" "+clock_change_txt(n,z)
     title=f"Best Time to Meet With {n}: Time Difference to {len(partners)} Cities"
     desc=f"Time difference and shared working hours between {n} and {len(partners)} other cities, in {SEASONS[0][0]} and {SEASONS[1][0]} {YEAR}, DST-aware."
     def utc(h):
