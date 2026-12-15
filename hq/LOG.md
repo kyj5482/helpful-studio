@@ -1,6 +1,3 @@
-- 2026-12-14 08:25 UTC GROWTH: E6 Canada permanent DST factual fix (guide + 5 pair FAQs + dst test).
-- 2026-12-14 08:55 UTC QA: LIVE 21/21 PASS + clock names hostile-link regression guard.
-- 2026-12-14 09:25 UTC DISTRIBUTION: Monday weekly.md finalized (week 2) + Slack weekly summary.
 2026-12-14 11:25 UTC | QA | LIVE 21/21 PASS; notes.csv formula-injection guard (worker + kpi export)
 2026-12-14 12:55 UTC | PRODUCT | 390 fit grid guest labels one-per-line (were clipped); touch.playwright guard
 2026-12-14 15:25 UTC | PRODUCT | all-night autofill: fewest-asleep hours (was 85/85), calm .anote, grip padding; touch all-night guard
@@ -10,3 +7,4 @@
 - 12-14 21:15 UTC GROWTH: llms.txt pair/hub lines = real short answers (196 lines); crawl + two-minute PASS LIVE.
 - 12-15 01:35 UTC QA: hubdst.test.py (33 hubs clock-change dates vs zoneinfo hourly scan) + site-crawl network retry; LIVE qa-all 21/22 → crawl rerun PASS.
 - 2026-12-15 02:25 UTC PLANNER: PLAN §32 (E3 tripped; X1 measurement gap), DECISIONS line, BRIEF X1 top.
+- 12-15 03:55 UTC QA: referrer category fix (anchored host rules; webmail=email) in v.js + app.js; ref/beacon tests +8 cases; LIVE qa-all regression.
