@@ -180,8 +180,16 @@ function viewHome() {
   // Holiday note (12-15): 'Next week' in late Dec silently included Dec 25 → guests can't attend. Widely observed days only; one tap skips them.
   const HOL = { '12-25': 'Dec 25', '12-26': 'Dec 26', '01-01': 'Jan 1' };
   const holn = el('p', { class: 'holn', 'aria-live': 'polite' });
-  const drawHol = () => { const hs = [...st.dates].sort().filter(d => HOL[d.slice(5)]);
-    holn.replaceChildren(...(hs.length ? [el('span', {}, '🎄 ' + hs.map(d => HOL[d.slice(5)]).join(', ') + (hs.length > 1 ? ' are holidays' : ' is a holiday') + ' for many guests.'), el('button', { type: 'button', class: 'linkb', onclick: () => { hs.forEach(d => st.dates.delete(d)); st.touched = false; cal.redraw(); refresh(true); } }, hs.length > 1 ? 'Skip them' : 'Skip it')] : []));
+  // 12-15b: UK/IE/AU/NZ move weekend Christmas/Boxing/New Year days to the next Mon/Tue (2026: Boxing Day Sat → Mon Dec 28 off). Only when such a guest is in the poll.
+  const SUBZ = /^(Europe\/(London|Dublin)|Australia\/|Pacific\/Auckland$)/;
+  const subDays = y => { const wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay(), f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), o = [];
+    const pair = (m, a, w) => { if (w === 6) o.push(f(m, a + 2), f(m, a + 3)); else if (w === 0) o.push(f(m, a + 2)); else if (w === 5) o.push(f(m, a + 3)); };
+    pair(12, 25, wd(12, 25)); const j = wd(1, 1); if (j === 6) o.push(f(1, 3)); else if (j === 0) o.push(f(1, 2)); return o; };
+  const subLab = d => { const cs = st.guests.filter(z => SUBZ.test(z)).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length || !subDays(+d.slice(0, 4)).includes(d)) return '';
+    return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z')) + ' (day off in ' + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + ')'; };
+  const holLab = d => HOL[d.slice(5)] || subLab(d);
+  const drawHol = () => { const hs = [...st.dates].sort().filter(holLab);
+    holn.replaceChildren(...(hs.length ? [el('span', {}, '🎄 ' + hs.map(holLab).join(', ') + (hs.length > 1 ? ' are holidays' : ' is a holiday') + ' for many guests.'), el('button', { type: 'button', class: 'linkb', onclick: () => { hs.forEach(d => st.dates.delete(d)); st.touched = false; cal.redraw(); refresh(true); } }, hs.length > 1 ? 'Skip them' : 'Skip it')] : []));
     holn.hidden = !hs.length; };
   const drawDsum = () => { const ds = [...st.dates].sort(), n = ds.length; const f = d => { const x = new Date(d + 'T12:00:00Z'), g = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(x); return g({ weekday: 'short' }) + ' ' + g({ month: 'short', day: 'numeric' }); };
     dsum.replaceChildren(...(n ? [el('span', {}, el('b', {}, n + (n === 1 ? ' day' : ' days')), ' · ' + f(ds[0]) + (n > 1 ? ' – ' + f(ds[n - 1]) : '')), el('button', { type: 'button', class: 'linkb', 'aria-label': 'Clear all days', onclick: () => setDays([]) }, 'Clear')] : [el('span', {}, 'No days picked yet — tap dates above.')])); };
