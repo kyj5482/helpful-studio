@@ -308,3 +308,7 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 2026-12-14 18:55 UTC (10:55 AM PT) QA (structured data honesty): FAQPage JSON-LD vs visible text across all 226 pages — 35/806 FAQ entries were schema-only (33 hubs' 'Which cities overlap best with X working hours?', 1 guide answer with markdown link syntax, 1 /meet/ answer wording drift).
   Now: hubs show the question as an <h2> above 'Short answer'; guide FAQ schema answers are plain text; /meet/ schema matches visible copy.
   Guard: site-crawl.py 'faqvis' check (FAQ_ALL=1 prints every miss) → part of qa-all.
+2026-12-14 20:25 UTC (12:25 PM PT) PRODUCT (organizer share card, far-apart poll: LA host + London/Seoul/Kolkata, 390/1000 mock): 'Best times so far' showed only the organizer's PST time, so picking the final time meant mental math for every guest (e.g. 7 PM PST = London 3 AM).
+  Now: each best-time row has a muted line with guest-city local times (organizer's saved guest zones + voters' zones, max 5, weekday when the date differs, 🌙 for night, no-break per city): 'London Wed 3:00 AM 🌙 · Seoul Wed 12:00 PM · Kolkata Wed 8:30 AM'. 'Pick this time' moves below it. Screenshot 390 read.
+  Guard: guests.playwright.js asserts .best .gz lists the guest city (Berlin), never the viewer's own zone, and marks the 1 AM night hour 🌙.
+- 12-14 21:25 QA: organizer view now in a11y audit; light muted token darkened (#56637a) so muted copy under the top glow meets AA 4.5:1 — visual change is barely visible, readability up.
