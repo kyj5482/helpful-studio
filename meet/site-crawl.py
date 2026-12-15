@@ -2,14 +2,19 @@
 # internal links, no orphan pages (hubs >=3 inbound), removed-tax stubs stay noindex, dev/test files 404, every meeting guide has a valid ?ref=guide CTA, llms.txt/llms-full URLs 200 + valid ref/g= zones, FAQPage Q+A text visible on page. Exit code = number of failed checks (qa-all PASS means 0). Run: python3 meet/site-crawl.py
 import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
-import os
+import os, time
 ctx=ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else None))
-def get(u):
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"hs-qa"}),context=ctx,timeout=30)
-        return r.status,r.read().decode("utf-8","replace")
-    except urllib.error.HTTPError as e: return e.code,""
-    except Exception as e: return str(e),""
+def get(u,tries=2):
+    # 12-15 QA: one retry on network errors only (proxy resets/timeouts made a LIVE run report 5 false failures);
+    # real HTTP status codes (404/500) are never retried, so broken pages still fail.
+    for i in range(tries):
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"hs-qa"}),context=ctx,timeout=30)
+            return r.status,r.read().decode("utf-8","replace")
+        except urllib.error.HTTPError as e: return e.code,""
+        except Exception as e:
+            if i==tries-1: return str(e),""
+            time.sleep(2)
 st,sm=get(B+"sitemap.xml"); urls=re.findall(r"<loc>(.*?)</loc>",sm)
 print("sitemap",st,len(urls))
 pages={}
