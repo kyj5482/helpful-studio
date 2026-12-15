@@ -7,6 +7,6 @@
 - 2026-12-15 00:25 UTC (4:25 PM PT 12-14) PRODUCT: voter final card at 390px (LIVE quickvote shots read) — meeting length split mid-phrase: 'Seoul time (1 hr 15' / 'min)'.
   Now: length is a nowrap span → '(1 hr 15 min)' moves to the next line whole (organizer + voter share the code). Rest of the card fine (other-zone rows, 🌙, buttons).
   Guard: quickvote.playwright.js 'meeting length never splits' — pre-fix LIVE FAIL, fix PASS 390/1000.
-- 12-15 01:50 UTC QA (no UI change): trust check of hub copy — '<City> changes its clocks in 2027 on …' sentences now independently verified (meet/hubdst.test.py, 33/0 LIVE).
+- 12-15 01:35 UTC QA (no UI change): trust check of hub copy — '<City> changes its clocks in 2027 on …' sentences now independently verified (meet/hubdst.test.py, 33/0 LIVE).
   Observed: a false-red regression (crawl network blips) erodes trust in the gate as much as a missed bug → retry network errors once, never HTTP errors.
   Next QA: regression only; watch that hubdst stays green if hub copy changes.
