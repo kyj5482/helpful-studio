@@ -10,3 +10,6 @@
 - 12-15 13:55 UTC QA: organizer with an Auckland guest picking 'Next week' on 12-29 gets Jan 4–8 — Mon Jan 4 2027 is NZ's Mondayised 'Day after New Year's Day', silently a poll option.
   Fix: nzDays(y) (Jan 2 Mon–Thu itself; Fri/Sat → Mon Jan 4; Sun-Jan-1 → Tue Jan 3) only when Pacific/Auckland is a guest; label 'Jan 4 (day off in Auckland)'.
   Guard: holiday.playwright.js 7 cases (+Auckland 12-29, +London 12-29 no note) local PASS 390/1000, no overflow.
+- 12-15 15:25 UTC PRODUCT: organizer on Dec 29 tapping 'Next week (Mon–Fri)' got Jan 4–8 picked, but the calendar stayed on December with 0 days marked (only the summary line showed them) — looked like nothing happened; same for 'Next 5 weekdays' on Dec 30 (1 of 5 visible).
+  Fix: calendar.show() — quick-pick chips jump the calendar to the month holding most picked days (tie → earlier); Clear keeps the month.
+  Guard: holiday.playwright.js +3 cases (12-29/12-30 → January 2027 with 5/4 marked; 12-15 stays December) — FAIL on pre-fix LIVE, PASS local; 390px calendar shot read.

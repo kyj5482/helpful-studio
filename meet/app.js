@@ -143,6 +143,8 @@ function calendar(dates, onChange) {
     for (let d = 1; d <= n; d++) { const k = key(y, m, d); const b = el('button', { type: 'button', class: (dates.has(k) ? 'sel ' : '') + (k < tk ? 'past ' : '') + (k === tk ? 'today' : ''), 'aria-pressed': dates.has(k), onclick: () => { dates.has(k) ? dates.delete(k) : dates.add(k); onChange(); draw(); } }, String(d)); grid.append(b); }
     root.replaceChildren(el('div', { class: 'calhead' }, el('button', { type: 'button', class: 'sec', 'aria-label': 'Previous month', onclick: () => { m--; if (m < 0) { m = 11; y--; } draw(); } }, '‹'), el('b', {}, new Date(y, m, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' })), el('button', { type: 'button', class: 'sec', 'aria-label': 'Next month', onclick: () => { m++; if (m > 11) { m = 0; y++; } draw(); } }, '›')), grid);
   }
+  // 12-15d: quick-pick chips ('Next week' on Dec 29 → Jan 4–8) left the calendar on the old month with nothing shown selected → jump to the month holding most picked days.
+  root.show = () => { const c = {}; [...dates].forEach(k => c[k.slice(0, 7)] = (c[k.slice(0, 7)] || 0) + 1); const best = Object.keys(c).sort((p, q) => c[q] - c[p] || (p < q ? -1 : 1))[0]; if (best) { y = +best.slice(0, 4); m = +best.slice(5, 7) - 1; } draw(); };
   draw(); root.redraw = draw; return root;
 }
 
@@ -172,7 +174,7 @@ function viewHome() {
   const stepS = seg([[60, 'Every hour'], [30, 'Every 30 min']], () => st.step, v => { st.step = v; st.avail.clear(); st.touched = false; });
   const cal = calendar(st.dates, () => refresh(true));
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const setDays = list => { st.dates.clear(); list.forEach(d => st.dates.add(iso(d))); st.touched = false; cal.redraw(); refresh(true); };
+  const setDays = list => { st.dates.clear(); list.forEach(d => st.dates.add(iso(d))); st.touched = false; cal.show(); refresh(true); };
   const wk = (offset) => { const t = new Date(); const out = []; for (let i = 1; out.length < 5 && i < 30; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); if (d.getDay() % 6) { if (offset === 0 || d.getDay() === 1 || out.length) out.push(d); } } return out; };
   const nextWk = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'chipb', onclick: () => setDays(wk(0)) }, 'Next 5 weekdays'), el('button', { type: 'button', class: 'chipb', onclick: () => { const t = new Date(); const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ((8 - t.getDay()) % 7 || 7)); setDays(Array.from({ length: 5 }, (_, i) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + i))); } }, 'Next week (Mon–Fri)'), );
   nextWk.classList.add('dayq');

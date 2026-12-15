@@ -19,4 +19,12 @@ for(const [w,now,expect,hash] of [[390,'2026-12-15T10:00:00',['Dec 25']],[1000,'
   say(!(await n.isVisible())&&parseInt(after)===parseInt(before)-expect.length,`${w}px skip: ${before} → ${after}, note hidden`);
   const sw=await p.evaluate(()=>document.documentElement.scrollWidth);say(sw<=w,`${w}px no sideways scroll (${sw})`);
   say(!errs.length,`${w}px no page errors ${errs.join('|')}`);await p.close();}
+// 12-15d: a quick-pick that lands in the next month must move the calendar there (was: December shown, 0 days marked).
+for(const [w,now,btn,mon,nsel] of [[390,'2026-12-29T10:00:00','Next week (Mon–Fri)','January 2027',5],[1000,'2026-12-30T10:00:00','Next 5 weekdays','January 2027',4],[390,'2026-12-15T10:00:00','Next week (Mon–Fri)','December 2026',5]]){
+  const p=await b.newPage({viewport:{width:w,height:900}});await p.clock.setFixedTime(new Date(now));await p.goto(base);
+  await p.getByRole('button',{name:btn}).click();await p.waitForTimeout(300);
+  const head=await p.locator('.calhead b').innerText(),sel=await p.locator('.cal button.sel').count();
+  say(head===mon&&sel===nsel,`${w}px ${now.slice(0,10)} '${btn}': calendar shows ${head} with ${sel} picked (want ${mon}, ${nsel})`);
+  if(shots&&w===390&&nsel===5&&mon.startsWith('Jan'))await p.locator('.cal').screenshot({path:`${shots}/cal-jump-390.png`}).catch(()=>{});
+  await p.close();}
 await b.close();console.log(ok?'HOLIDAY PASS':'HOLIDAY FAIL');process.exit(ok?0:1)})();
