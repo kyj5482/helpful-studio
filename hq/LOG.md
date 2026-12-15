@@ -9,3 +9,4 @@
 - 12-15 06:55 DIST: report.py subtracts hq/dash/agent-views.csv (4 pre-HSQA agent views) → 12-14 DAU 0
 - 12-15 10:55 GROWTH: etiquette guide year-end holidays section + 2 FAQs (Dec 28 substitute, Lunar NY Feb 6 2027)
 2026-12-15 11:25 UTC | QA | LIVE qa-all 25/25 PASS; API health/headers ok; privacy accurate; no code change
+2026-12-15 13:55 UTC | QA | LIVE qa-all 25/25 PASS; API/headers ok; fix: holiday note NZ Jan 4 2027 (Auckland) LIVE PASS; two-minute PASS
