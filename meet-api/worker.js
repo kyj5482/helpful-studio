@@ -20,7 +20,7 @@ async function writeLimited(env, ip, now) {
   return limited(ip, now);
 }
 // Cookieless page-view counter: only (UTC day, page enum, ref enum) += 1. No IP, UA, URL, referrer or ID is stored. Bots/headless (incl. our tests) are not counted.
-const PAGES = new Set(['meet','poll','clock','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share']); // meet_s* = organizer funnel steps (E4): +1 per step per tab session
+const PAGES = new Set(['meet','poll','clock','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share','home','guide']); // home/guide via /v.js (X1 12-15); meet_s* = organizer funnel steps (E4): +1 per step per tab session
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 // E5 anonymous note box (12-14): one short note, no account. Stored as (UTC day, page enum, text) only — no IP, UA, name or ID.
 // Emails, URLs and phone-like digit runs are replaced before storage (notes are exported to the public repo). Max 50 notes/day overall.

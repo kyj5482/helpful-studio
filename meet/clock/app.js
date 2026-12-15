@@ -83,5 +83,4 @@ const _draw2=draw;draw=function(){_draw2();dstDraw()};
 const _cvFmt=cvFmt;cvFmt=function(){_cvFmt();dstDraw()};
 dstDraw();
 
-// View beacon with an optional one-word source (?ref=reddit …), same whitelist as the worker; bots are filtered server-side.
-(()=>{const R=['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web'];let r='';try{r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase()}catch{}const i=new Image(1,1);i.alt='';i.src='https://overlap-api.helpfulstudio.workers.dev/api/v?p=clock'+(R.includes(r)?'&r='+r:'')})();
+// View beacon: ../../v.js (data-p="clock") — ?ref= whitelist, else referrer category (X1 12-15)
