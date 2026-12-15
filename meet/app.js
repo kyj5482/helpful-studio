@@ -177,6 +177,12 @@ function viewHome() {
   const nextWk = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'chipb', onclick: () => setDays(wk(0)) }, 'Next 5 weekdays'), el('button', { type: 'button', class: 'chipb', onclick: () => { const t = new Date(); const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ((8 - t.getDay()) % 7 || 7)); setDays(Array.from({ length: 5 }, (_, i) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + i))); } }, 'Next week (Mon–Fri)'), );
   nextWk.classList.add('dayq');
   const dsum = el('p', { class: 'dsum', 'aria-live': 'polite' });
+  // Holiday note (12-15): 'Next week' in late Dec silently included Dec 25 → guests can't attend. Widely observed days only; one tap skips them.
+  const HOL = { '12-25': 'Dec 25', '12-26': 'Dec 26', '01-01': 'Jan 1' };
+  const holn = el('p', { class: 'holn', 'aria-live': 'polite' });
+  const drawHol = () => { const hs = [...st.dates].sort().filter(d => HOL[d.slice(5)]);
+    holn.replaceChildren(...(hs.length ? [el('span', {}, '🎄 ' + hs.map(d => HOL[d.slice(5)]).join(', ') + (hs.length > 1 ? ' are holidays' : ' is a holiday') + ' for many guests.'), el('button', { type: 'button', class: 'linkb', onclick: () => { hs.forEach(d => st.dates.delete(d)); st.touched = false; cal.redraw(); refresh(true); } }, hs.length > 1 ? 'Skip them' : 'Skip it')] : []));
+    holn.hidden = !hs.length; };
   const drawDsum = () => { const ds = [...st.dates].sort(), n = ds.length; const f = d => { const x = new Date(d + 'T12:00:00Z'), g = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(x); return g({ weekday: 'short' }) + ' ' + g({ month: 'short', day: 'numeric' }); };
     dsum.replaceChildren(...(n ? [el('span', {}, el('b', {}, n + (n === 1 ? ' day' : ' days')), ' · ' + f(ds[0]) + (n > 1 ? ' – ' + f(ds[n - 1]) : '')), el('button', { type: 'button', class: 'linkb', 'aria-label': 'Clear all days', onclick: () => setDays([]) }, 'Clear')] : [el('span', {}, 'No days picked yet — tap dates above.')])); };
   // --- guests' time zones ---
@@ -258,7 +264,7 @@ function viewHome() {
   }
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
   function countUpd() { const n = st.avail.size; summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(new Set([...st.avail].map(k => k.split('|')[0])).size) + ', in ' + zlabel(st.tz) + ' time.' : 'Tap the times you can meet in the grid.'; }
-  function refresh(redraw) { if (redraw) { if (!st.touched) autoFill(); drawGrid(); } drawDsum(); countUpd(); }
+  function refresh(redraw) { if (redraw) { if (!st.touched) autoFill(); drawGrid(); } drawDsum(); drawHol(); countUpd(); }
   const go = el('button', { type: 'button', class: 'big', onclick: async () => {
     msg.textContent = ''; const fail = t => { msg.textContent = t; go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
@@ -274,7 +280,7 @@ function viewHome() {
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), linkCue, gbox,
       el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))), 'meet_s2'),
-    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal, dsum), 'meet_s3'),
+    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal, dsum, holn), 'meet_s3'),
     card4,
     el('div', { class: 'card' }, summary, go, msg));
   setDays(wk(0));   drawG(); return root;
