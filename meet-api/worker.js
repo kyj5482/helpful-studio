@@ -33,7 +33,7 @@ export function cleanNote(t) {
     .replace(/\s+/g, ' ').trim().slice(0, 280) // 12-14 QA: dates kept ('2026-12-14', 'dec 14 2026': bug reports need them); phone-like runs (≥7 digits) still scrubbed
     .replace(/^[=+\-@]/, "'$&"); // 12-14 QA: neutralize spreadsheet formula injection (notes.csv may be opened in Sheets/Excel)
 }
-const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios/i;
+const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios|hsqa/i; // 12-15: HSQA = agent QA marker (phone-emulated link checks inflated 12-14 views)
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });

@@ -5,7 +5,7 @@
 const { chromium, devices } = require('playwright');
 const URL = process.argv[2] || 'http://localhost:8765/meet/index.html', OUT = process.argv[3] || '.';
 (async () => {
-  const b = await chromium.launch(); const c = await b.newContext({ ...devices['iPhone 13'], timezoneId: 'America/Los_Angeles' });
+  const b = await chromium.launch(); const c = await b.newContext({ ...devices['iPhone 13'], userAgent: devices['iPhone 13'].userAgent + ' HSQA', timezoneId: 'America/Los_Angeles' });
   const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
   await p.goto(URL); await p.waitForSelector('.agrid .ac[data-k]');
