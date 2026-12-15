@@ -44,6 +44,8 @@ const { chromium } = require('playwright');
     ok(fz.n >= 3 && !fz.seoul && fz.maxH < 30, vw + 'px final card: other-zone list skips own zone, one line per zone ' + JSON.stringify(fz));
     ok(fz.rows === 1 && fz.below >= 8, vw + 'px final card: zone list first, then ONE button row with gap ≥8px ' + JSON.stringify({ rows: fz.rows, below: fz.below }));
     ok(fz.cb.length === 3 && Math.max(...fz.cb) - Math.min(...fz.cb) <= 2 && /Can't make it: Alexandra/.test(fz.cant), vw + 'px final card: equal copy/calendar buttons + can\'t-make-it line');
+    const nw = await p.evaluate(() => { const e = document.querySelector('.final p .nw'); if (!e) return null; const r = e.getClientRects(); return { lines: r.length, t: e.textContent }; });
+    ok(nw && nw.lines === 1 && /^\(1 hr 15 min\)$/.test(nw.t), vw + 'px final card: meeting length never splits across lines ' + JSON.stringify(nw));
     await p.screenshot({ path: out + '/quick-final-' + vw + '.png', fullPage: true });
     // Voter labels: 'GMT+9'-style names only repeat the offset → '<City> time' in best list/final card; picker line never shows 'GMT+9 · UTC+9'.
     const lab = await p.evaluate(() => ({ fin: document.querySelector('.final p b')?.textContent || '', sub: document.querySelector('.tzbtn small')?.textContent || '' }));
