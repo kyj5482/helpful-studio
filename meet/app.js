@@ -185,7 +185,10 @@ function viewHome() {
   const subDays = y => { const wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay(), f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), o = [];
     const pair = (m, a, w) => { if (w === 6) o.push(f(m, a + 2), f(m, a + 3)); else if (w === 0) o.push(f(m, a + 2)); else if (w === 5) o.push(f(m, a + 3)); };
     pair(12, 25, wd(12, 25)); const j = wd(1, 1); if (j === 6) o.push(f(1, 3)); else if (j === 0) o.push(f(1, 2)); return o; };
-  const subLab = d => { const cs = st.guests.filter(z => SUBZ.test(z)).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length || !subDays(+d.slice(0, 4)).includes(d)) return '';
+  // 12-15c QA: NZ also keeps Jan 2 (Day after New Year's Day), Mondayised: 2027 Jan 2 Sat → Mon Jan 4 off in Auckland only.
+  const nzDays = y => { const j = new Date(Date.UTC(y, 0, 1)).getUTCDay(), f = d => y + '-01-0' + d; return j >= 1 && j <= 4 ? [f(2)] : j === 5 ? [f(4)] : j === 6 ? [f(4)] : [f(3)]; };
+  const subLab = d => { const y = +d.slice(0, 4), nz = st.guests.includes('Pacific/Auckland') && nzDays(y).includes(d) && !subDays(y).includes(d);
+    const cs = nz ? [zlabel('Pacific/Auckland')] : st.guests.filter(z => SUBZ.test(z)).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length || (!nz && !subDays(y).includes(d))) return '';
     return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z')) + ' (day off in ' + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + ')'; };
   const holLab = d => HOL[d.slice(5)] || subLab(d);
   const drawHol = () => { const hs = [...st.dates].sort().filter(holLab);

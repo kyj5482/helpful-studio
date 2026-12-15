@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 const base=(process.argv[2]||'https://kyj5482.github.io/helpful-studio/meet/').replace(/\/?$/,'/');const shots=process.argv[3];
 (async()=>{const b=await chromium.launch();let ok=true;const say=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)ok=false;};
 // 12-15b: with a London/Sydney guest, Mon Dec 28 (Boxing Day observed) is named too; without one it is not.
-for(const [w,now,expect,hash] of [[390,'2026-12-15T10:00:00',['Dec 25']],[1000,'2026-12-22T10:00:00',['Jan 1']],[390,'2027-02-10T10:00:00',[]],[390,'2026-12-22T10:00:00',['Dec 28','Jan 1'],'#/?g=Europe/London&g=Australia/Sydney'],[1000,'2026-12-15T10:00:00',['Dec 25'],'#/?g=Europe/London']]){
+for(const [w,now,expect,hash] of [[390,'2026-12-15T10:00:00',['Dec 25']],[1000,'2026-12-22T10:00:00',['Jan 1']],[390,'2027-02-10T10:00:00',[]],[390,'2026-12-22T10:00:00',['Dec 28','Jan 1'],'#/?g=Europe/London&g=Australia/Sydney'],[1000,'2026-12-15T10:00:00',['Dec 25'],'#/?g=Europe/London'],[390,'2026-12-29T10:00:00',['Jan 4 (day off in Auckland)'],'#/?g=Pacific/Auckland'],[1000,'2026-12-29T10:00:00',[],'#/?g=Europe/London']]){
   const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.clock.setFixedTime(new Date(now));await p.goto(base+(hash||''));
   await p.getByRole('button',{name:'Next week (Mon–Fri)'}).click();await p.waitForTimeout(300);
