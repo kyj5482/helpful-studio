@@ -444,6 +444,16 @@ The US and Europe change clocks on different dates, so the gap between New York 
 - Respect lunch and school-run hours when you can.
 - With clients, vendors or partners, offer the options in their time and set a reply-by date; see [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
 
+## Year-end and New Year holidays (2026–2027)
+Holiday weeks are where cross-border polls quietly fail: one region is online, another is closed.
+- **Dec 25, 2026 is a Friday.** Boxing Day (Dec 26) falls on a Saturday, so the UK, New Zealand and most Australian states give the public holiday on **Monday Dec 28** instead. A "next Monday" call with London or Sydney lands on a day off.
+- **Jan 1, 2027 is a Friday.** Many people in Japan are off from about Dec 29 to Jan 3, and Russia's New Year holidays usually run through Jan 8.
+- **Jan 7** is Orthodox Christmas, a public holiday in Russia, Serbia, Georgia and Ethiopia, among others.
+- **Lunar New Year is Saturday Feb 6, 2027.** Expect a week-long break in mainland China and multi-day holidays in Korea, Vietnam and elsewhere around it; avoid that week for first meetings with Asian partners.
+- Dec 24 and Dec 31 are half days or quiet days in many offices even where they are not official holidays.
+
+When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them and removes them in one tap.
+
 ## Regional notes
 Many teams in Japan and Korea value a firm agenda and punctual starts. In much of Latin America and the Middle East, Thursday to Saturday availability varies, and the working week differs (Friday is a weekend day in some countries). When unsure, ask instead of assuming.
 
@@ -451,6 +461,10 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. In much o
 **Should I use UTC in invites?** For engineering groups UTC works; for mixed audiences, local times with a city are friendlier.
 
 **What is the safest way to confirm a time?** Reply with date, time and city, and attach a calendar file so each person's calendar converts it automatically.
+
+**Is Monday Dec 28, 2026 a holiday?** In the UK and New Zealand, yes, and in most Australian states: Boxing Day falls on Saturday Dec 26, so the public holiday moves to Monday Dec 28. Avoid it for meetings with those countries.
+
+**When is Lunar New Year in 2027?** Saturday Feb 6, 2027. Offices in mainland China, Korea, Vietnam and other places close for several days around it, so schedule first meetings with Asian partners outside that week.
 
 **How do I avoid the back and forth?** Send an [Overlap poll](../../meet/) with candidate times; each guest sees their own zone and no one needs an account.
 
