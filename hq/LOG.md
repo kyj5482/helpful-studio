@@ -1,4 +1,3 @@
-| 2026-12-14 07:25 | PLANNER-LIGHT §25: Canada permanent DST (tzdata 2026e) → E6 factual fix queued; no prune |
 - 2026-12-14 08:25 UTC GROWTH: E6 Canada permanent DST factual fix (guide + 5 pair FAQs + dst test).
 - 2026-12-14 08:55 UTC QA: LIVE 21/21 PASS + clock names hostile-link regression guard.
 - 2026-12-14 09:25 UTC DISTRIBUTION: Monday weekly.md finalized (week 2) + Slack weekly summary.
@@ -10,3 +9,4 @@
 - 12-14 19:35 UTC DISTRIBUTION: kit link check 12/12 200; START-HERE ① description mentions clock/team clock/DST check.
 - 12-14 21:15 UTC GROWTH: llms.txt pair/hub lines = real short answers (196 lines); crawl + two-minute PASS LIVE.
 - 12-15 01:35 UTC QA: hubdst.test.py (33 hubs clock-change dates vs zoneinfo hourly scan) + site-crawl network retry; LIVE qa-all 21/22 → crawl rerun PASS.
+- 2026-12-15 02:25 UTC PLANNER: PLAN §32 (E3 tripped; X1 measurement gap), DECISIONS line, BRIEF X1 top.
