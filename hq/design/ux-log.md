@@ -1,6 +1,3 @@
-- 12-15 10:55 UTC GROWTH: content gap — product now flags Dec 25/26/Jan 1, but no guide said Monday Dec 28 is the Boxing Day substitute (UK/NZ/most AU) or when Lunar New Year 2027 is.
-  Fix: etiquette guide section 'Year-end and New Year holidays (2026–2027)' + 2 visible FAQs (in FAQ JSON-LD), links to /meet/ holiday Skip.
-  Guard: none new (crawl FAQ visible-check covers it). Idea for product: Dec 28 for UK/AU/NZ guests is a holiday the note misses (freeze → only if a guest city is London/Sydney/Auckland).
 - 12-15 12:55 UTC PRODUCT: organizer with London/Sydney guests picking 'Next week' on 12-22 got Dec 28–Jan 1 with only 'Jan 1' flagged — Mon Dec 28 is the Boxing Day substitute (UK/IE/AU/NZ), so a guest-day-off was a silent poll option.
   Fix: holiday note adds substitute days only when such a guest is in the poll ('Dec 28 (day off in London, Sydney), Jan 1 … Skip them'); no guest → unchanged.
   Guard: holiday.playwright.js 5 cases (390/1000, ±guests, Feb no-note); 390px shot read (wraps cleanly, no overflow).
@@ -10,3 +7,6 @@
 - 12-15 15:25 UTC PRODUCT: organizer on Dec 29 tapping 'Next week (Mon–Fri)' got Jan 4–8 picked, but the calendar stayed on December with 0 days marked (only the summary line showed them) — looked like nothing happened; same for 'Next 5 weekdays' on Dec 30 (1 of 5 visible).
   Fix: calendar.show() — quick-pick chips jump the calendar to the month holding most picked days (tie → earlier); Clear keeps the month.
   Guard: holiday.playwright.js +3 cases (12-29/12-30 → January 2027 with 5/4 marked; 12-15 stays December) — FAIL on pre-fix LIVE, PASS local; 390px calendar shot read.
+- 12-15 16:25 UTC QA: holiday 'day off' rules (UK/IE/AU weekend substitutes, NZ Jan 2 Mondayised) were verified only for this season's dates by clicking.
+  Fix: none needed — rules match published UK/NZ dates 2021–2028 (e.g. 2027 Dec 27+28, 2028 Jan 3; NZ 2023 Jan 3, 2028 Jan 4).
+  Guard: meet/holiday-dates.test.js (pulls functions from app.js; mutation caught) in qa-all → 26 tests.

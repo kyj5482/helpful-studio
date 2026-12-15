@@ -112,3 +112,4 @@
 - 2026-12-14 09:25 UTC DISTRIBUTION: Monday weekly.md finalized (week 2) + Slack weekly summary.
 2026-12-14 11:25 UTC | QA | LIVE 21/21 PASS; notes.csv formula-injection guard (worker + kpi export)
 2026-12-14 16:55 UTC DISTRIBUTION: START-HERE ④ +'no time everyone is awake' reply (LIVE-verified .anote); no new data
+- 12-14 19:35 UTC DISTRIBUTION: kit link check 12/12 200; START-HERE ① description mentions clock/team clock/DST check.
