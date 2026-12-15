@@ -36,7 +36,7 @@ Holiday weeks are where cross-border polls quietly fail: one region is online, a
 When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.
 
 ## Regional notes
-Many teams in Japan and Korea value a firm agenda and punctual starts. In much of Latin America and the Middle East, Thursday to Saturday availability varies, and the working week differs (Friday is a weekend day in some countries). When unsure, ask instead of assuming.
+Many teams in Japan and Korea value a firm agenda and punctual starts. The working week also differs: Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices work Sunday to Thursday (Friday and Saturday are the weekend), while the UAE has worked Monday to Friday since 2022. Monday to Thursday is the only stretch that is a workday everywhere; see [scheduling meetings with the Middle East](../scheduling-meetings-with-the-middle-east/). When unsure, ask instead of assuming.
 
 ## FAQ
 **Should I use UTC in invites?** For engineering groups UTC works; for mixed audiences, local times with a city are friendlier.
@@ -46,6 +46,8 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. In much o
 **Is Monday Dec 28, 2026 a holiday?** In the UK and New Zealand, yes, and in most Australian states: Boxing Day falls on Saturday Dec 26, so the public holiday moves to Monday Dec 28. Avoid it for meetings with those countries.
 
 **Is Monday Jan 4, 2027 a holiday?** In New Zealand and Scotland, yes: Jan 2 (their second New Year holiday) is a Saturday in 2027, so it is observed on Monday Jan 4. England, Wales, Northern Ireland and Australia have a normal working day.
+
+**Which days are safe for a meeting with the Middle East?** Monday to Thursday. Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices have a Friday–Saturday weekend and work on Sunday; the UAE works Monday to Friday.
 
 **When is Lunar New Year in 2027?** Saturday Feb 6, 2027. Offices in mainland China, Korea, Vietnam and other places close for several days around it, so schedule first meetings with Asian partners outside that week.
 
