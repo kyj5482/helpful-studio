@@ -80,13 +80,6 @@ Answers: (1) No. DAU proxy now 0 humans (12-14), gap = 10,000. Per product at +3
 Bottlenecks: ① zero discovery (0 index, 0 external links, founder silent since 12-13); ② search channel unmeasured on guides/home; ③ ~48 agent fires/day polishing a funnel with 0 visitors = diminishing returns.
 Next-week experiments (12-15→12-21): X1 (product/QA fire, NEXT): shared tiny beacon (no inline JS; external /beacon.js or extend img src at build) on home + 23 guides (page enum 'home','guide') + referrer CATEGORY only (search/ai/social/web, same enum as app.js LAND_REF) on all static beacons; worker PAGES += home,guide; privacy line + worker.test; report.py rows by page/ref. Target: shipped + LIVE-verified by 12-16; metric = first ref=search view by 12-21. X2 (growth): keep IndexNow ping per deploy; 12-18 search re-check of 3 URLs. Top lever: one external link (founder: START-HERE ①).
 
-## 35. Review 2026-12-15 09:55 UTC (12-15 1:55 AM PT) — PLANNER-LIGHT
-No new data since §34 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §34: guest-search ZPOP/UTC±N fix, guide-body links closed, LIVE qa-all 24/24, privacy source list, report.py zero-human streak (1 day, last human 12-13).
-WebSearch 1 (domain + 'meet time zone') → 0 own (43rd day). NEW competitor evidence: aback-tools (pages.dev, local-only, up to 8 people with per-person hours), Koalendar meeting-time-zone-planner (per-person hours overlaid + shareable poll link), nocal.app time-finder (state in URL). → 'organizer sees each guest's hours shaded before sending' is NOT unique; wedge must lean on the combo (shaded grid → poll → per-guest one-tap email links, no ads/cookies). Kit already avoids 'only/first'; next DIST fire: re-read ① copy against Koalendar planner, no edit unless a claim is now false.
-Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
-Agenda for FULL (first after 12-16 00:10 UTC): if 12-15 humans = 0 → propose cutting Slack to 1 digest per 2-3 h equivalent (founder directive says every fire → ask founder, don't change unilaterally) and shifting PRODUCT/QA slots to quality-only checks.
-
-
 ## 36. Review 2026-12-15 12:25 UTC (12-15 4:25 AM PT) — PLANNER-LIGHT
 No new data since §35 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §35: holiday 'Skip it' (Dec 25/26, Jan 1), etiquette holidays section, LIVE qa-all 25/25, kit ④ honest-combo wording.
 WebSearch 1 ("kyj5482.github.io" helpful-studio meet) → 0 own (44th day); no new competitor.
@@ -98,3 +91,9 @@ No new data since §36 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Sla
 WebSearch 1 (holiday-aware cross-zone poll) → 0 own (45th day); results = Doodle/Cal.com/Outlook holiday overlays (manual, organizer-side) → per-guest-city substitute-day note in the poll is a legit kit detail, still no 'only' claim.
 Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
 Agenda for FULL (first after 12-16 00:10 UTC) unchanged from §35.
+
+## 38. Review 2026-12-15 17:25 UTC (12-15 9:25 AM PT) — PLANNER-LIGHT
+No new data since §37 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §37: calendar month-jump fix, Jan 4 2027 guide/llms fact, holiday-dates test (qa-all 26), kit ② pre-send-grid title.
+WebSearch 1 (domain + 'Overlap meeting poll') → 0 own (45th day). NEW: peerlist.io 'Overlap' (shared availability grid, single link) ranks for the brand words → 3rd name collision; bare 'Overlap' is not searchable for us → every listing/kit/OG title keeps 'Overlap: Time Zone Meeting Poll' (already the rule); no rename now (no traffic to lose, decide only if a listing lands).
+Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Agenda for FULL (first after 12-16 00:10 UTC) unchanged from §35 (archived): if 12-15 humans = 0 → ask founder to cut Slack volume/cadence.
