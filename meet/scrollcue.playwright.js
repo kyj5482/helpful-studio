@@ -15,6 +15,9 @@ const { chromium } = require('playwright');
     const st = () => p.evaluate(() => { const g = document.querySelector('.days'), h = document.querySelector('.vhint'); return { over: g.scrollWidth > g.clientWidth + 4, more: g.classList.contains('more'), shown: getComputedStyle(h).display !== 'none', t: h.textContent }; });
     const s1 = await st(); const tag = vw + 'px ' + nd + 'd' + (dark ? ' dark' : '');
     if (s1.over) { ok(s1.more && s1.shown && /more day/.test(s1.t), tag + ' cue shown: ' + s1.t);
+      // 12-15: cue sat BELOW the strip → on a 390px phone the fixed 'Save my times' bar covered it on first view. Must sit above the strip, inside the viewport, clear of the bar.
+      const pos = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), h = r(document.querySelector('.vhint')), g = r(document.querySelector('.days')), b = document.querySelector('.bar'); return { hb: Math.round(h.bottom), gt: Math.round(g.top), bt: b ? Math.round(r(b).top) : innerHeight }; });
+      ok(pos.hb <= pos.gt + 1 && pos.hb <= pos.bt, tag + ' cue above the strip and not under the save bar ' + JSON.stringify(pos));
       await p.screenshot({ path: out + '/cue-' + vw + (dark ? 'd' : '') + '.png' });
       await p.evaluate(() => { const g = document.querySelector('.days'); g.scrollLeft = g.scrollWidth; }); await p.waitForTimeout(200);
       const s2 = await st(); ok(!s2.more && /back/.test(s2.t), tag + ' at end: no fade, "' + s2.t + '"');
