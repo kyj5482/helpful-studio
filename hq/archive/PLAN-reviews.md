@@ -151,3 +151,11 @@ WebSearch 1 (brand + 'overlap time zone meeting poll no sign-up') → 0 own (42n
 Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
 Skeptical note: 4 straight fires were analytics/label hygiene on 0 traffic — correct while freeze holds, but next FULL (first after 12-16 00:10 UTC) must decide whether to cut fire cadence/Slack volume if 12-15 shows 0 humans again.
 
+
+## 35. Review 2026-12-15 09:55 UTC (12-15 1:55 AM PT) — PLANNER-LIGHT
+No new data since §34 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §34: guest-search ZPOP/UTC±N fix, guide-body links closed, LIVE qa-all 24/24, privacy source list, report.py zero-human streak (1 day, last human 12-13).
+WebSearch 1 (domain + 'meet time zone') → 0 own (43rd day). NEW competitor evidence: aback-tools (pages.dev, local-only, up to 8 people with per-person hours), Koalendar meeting-time-zone-planner (per-person hours overlaid + shareable poll link), nocal.app time-finder (state in URL). → 'organizer sees each guest's hours shaded before sending' is NOT unique; wedge must lean on the combo (shaded grid → poll → per-guest one-tap email links, no ads/cookies). Kit already avoids 'only/first'; next DIST fire: re-read ① copy against Koalendar planner, no edit unless a claim is now false.
+Answers: (1) No; DAU 0 humans, gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Agenda for FULL (first after 12-16 00:10 UTC): if 12-15 humans = 0 → propose cutting Slack to 1 digest per 2-3 h equivalent (founder directive says every fire → ask founder, don't change unilaterally) and shifting PRODUCT/QA slots to quality-only checks.
+
+
