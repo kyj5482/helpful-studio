@@ -43,7 +43,7 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 ## FAQ
 **When does daylight saving time start in 2026?** In the US and Canada it starts Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
 
-**When does it end in 2026?** UK and EU on Sunday Oct 25; the US and most of eastern Canada on Sunday Nov 1. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
+**When does it end in 2026?** UK and EU on Sunday Oct 25, 2026; the US and most of eastern Canada on Sunday Nov 1, 2026. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
 
 **Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027.
 

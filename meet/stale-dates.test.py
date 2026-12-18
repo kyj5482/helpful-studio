@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""QA 12-18: year-rollover guard for guide copy.
+Every 'Weekday Mon D[, YYYY]' in built guides/llms must name the right weekday (with a year: exact check).
+A year within 90 chars before counts as that date's year. Year-less examples ('Thursday Feb 11') resolve to the nearest year (this year-1 .. +3) whose weekday matches;
+FAIL if that date is more than GRACE days in the past (stale example) or no year matches.
+Usage: python3 meet/stale-dates.test.py   (local built files; exit = #fails)"""
+import re, glob, datetime, os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+GRACE = 14
+M = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+D = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+pat = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?\.?,? (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})\b(?:,? (20\d\d))?")
+today = datetime.date.today(); fails = 0; n = 0
+files = glob.glob("blog/*/index.html") + ["llms.txt", "llms-full.txt", "index.html"]
+for f in files:
+    if not os.path.exists(f): continue
+    txt = open(f, encoding="utf8").read()
+    if 'noindex' in txt[:3000]: continue  # tax stubs
+    t = re.sub(r"<[^>]+>", " ", txt)
+    for x in pat.finditer(t):
+        wd, mo, d, y = x.groups(); n += 1
+        if not y:  # year stated just before ('2026 | Sunday March 8', 'end in 2026? … Sunday Oct 25') = dated fact, not an example
+            ctx = re.findall(r"\b(20\d\d)\b", t[max(0, x.start() - 90):x.start()])
+            if ctx: y = ctx[-1]
+        def wday(yr):
+            try: return D[datetime.date(yr, M[mo], int(d)).weekday()]
+            except ValueError: return None
+        if y:
+            if wday(int(y)) != wd: fails += 1; print(f"FAIL {f}: '{wd} {mo} {d}' (year {y}) is a {wday(int(y))}")
+            continue
+        yrs = [yr for yr in range(today.year - 1, today.year + 4) if wday(yr) == wd]
+        if not yrs: fails += 1; print(f"FAIL {f}: '{wd} {mo} {d}' matches no year {today.year-1}-{today.year+3}"); continue
+        best = min(yrs, key=lambda yr: abs((datetime.date(yr, M[mo], int(d)) - today).days))
+        dt = datetime.date(best, M[mo], int(d))
+        if (today - dt).days > GRACE: fails += 1; print(f"FAIL {f}: example '{wd} {mo} {d}' = {dt}, {(today-dt).days} days past — roll it forward")
+print(f"stale-dates: {n} weekday dates checked, {fails} fail(s)")
+raise SystemExit(fails)

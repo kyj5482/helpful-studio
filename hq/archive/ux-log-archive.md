@@ -361,3 +361,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
   Fix: autoLabel() with 0 guests → '↺ Reset to 9a–5p' + toast 'Reset to 9a–5p in your time zone. Add guest cities above to shade their hours.'; with guests unchanged.
   Guard: touch.playwright.js +2 checks (no-guest label honest; relabels to 'everyone' after + London) — FAIL on pre-fix LIVE, PASS local; local qa-all 24/24 PASS.
 - 12-15 18:55 UTC QA: privacy page claimed no page address/referrer/IP leaves the browser, yet home, guides and /feedback/ load the GoatCounter script (third party) — undisclosed.
+  Fix: privacy 'What we do not do' + GoatCounter item (what is sent, GoatCounter's no-IP-storage claim, link to its privacy page, pages that do NOT load it).
+  Guard: meet/thirdparty.test.py (repo scan of <script src> hosts vs privacy text; app/clock must stay GoatCounter-free) FAIL pre-fix / PASS post; in qa-all.
+- 12-15 20:30 UTC PRODUCT (first-guest pass, voter view, 390 light, New York guest, 4-day poll × 6 times): the '↔ 2 more days — swipe sideways →' cue sat BELOW the day strip; the fixed 'Your name / Save my times' bar (top 767px) covered it (cue 756–776px) on first view → guests may vote only on the visible days.
