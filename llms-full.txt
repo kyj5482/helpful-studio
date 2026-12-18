@@ -413,7 +413,7 @@ A common working target is at least 2 hours of shared comfortable time (roughly 
 1. Send the agenda and any reading 24 hours before.
 2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly ([how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/)).
 3. Record the call or write notes so absent people can catch up in async.
-4. Confirm the time as date plus city, for example "Thu Dec 10, 9 AM Los Angeles" (more in [time zone meeting etiquette](../time-zone-meeting-etiquette/)).
+4. Confirm the time as date plus city, for example "Thu Feb 11, 9 AM Los Angeles" (more in [time zone meeting etiquette](../time-zone-meeting-etiquette/)).
 
 ## Find the shared hour
 Create a free [Overlap poll](../../meet/): list your guests' cities, pick candidate days and your available hours, and each guest sees times in their own zone. No signup for guests.
@@ -430,10 +430,10 @@ Create a free [Overlap poll](../../meet/): list your guests' cities, pick candid
 
 # Time Zone Meeting Etiquette: Writing Invites Nobody Misreads
 
-**Short answer:** Always write the weekday, date, time and a city name, for example "Thursday Dec 10, 9:00 AM Los Angeles (5:00 PM London)". Abbreviations like EST or IST are ambiguous, and daylight saving shifts can move a recurring meeting by an hour for only some attendees.
+**Short answer:** Always write the weekday, date, time and a city name, for example "Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London)". Abbreviations like EST or IST are ambiguous, and daylight saving shifts can move a recurring meeting by an hour for only some attendees.
 
 ## Write the time so it cannot be misread
-- Include weekday and date: "Thursday Dec 10", not "tomorrow".
+- Include weekday and date: "Thursday Feb 11", not "tomorrow".
 - Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
 - Show at least two zones for small groups, or send a poll so each person sees their own local time ([step-by-step: scheduling a meeting across time zones](../how-to-schedule-a-meeting-across-time-zones/)).
 - Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
@@ -528,7 +528,7 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 ## FAQ
 **When does daylight saving time start in 2026?** In the US and Canada it starts Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
 
-**When does it end in 2026?** UK and EU on Sunday Oct 25; the US and most of eastern Canada on Sunday Nov 1. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
+**When does it end in 2026?** UK and EU on Sunday Oct 25, 2026; the US and most of eastern Canada on Sunday Nov 1, 2026. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
 
 **Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027.
 
@@ -581,7 +581,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 
 ## A safe format
 
-"Thursday Dec 10, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)". Weekday, date, city. More habits are in [time zone meeting etiquette](../time-zone-meeting-etiquette/).
+"Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)". Weekday, date, city. More habits are in [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 
 ## Skip the conversion
 
@@ -610,7 +610,7 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 Put one line in your proposal and email signature: "Calls: Tue-Thu, 9 AM-1 PM Los Angeles." A fixed window lets clients self-select and stops you from re-negotiating every call. Pick the window by checking which hours overlap with your main client regions; the [city pair guides](../../meet/time/) list the shared working hours between two cities for winter and summer.
 
 ## 2. Offer options in their time, not yours
-"Does Tuesday 9 AM my time work?" forces the client to convert. Instead write: "Tuesday Dec 15, 5:00 PM London, or Wednesday Dec 16, 4:00 PM London." If you cannot be sure of the conversion, use the [world clock](../../meet/clock/) to convert a specific date and time into several cities at once.
+"Does Tuesday 9 AM my time work?" forces the client to convert. Instead write: "Tuesday Feb 9, 5:00 PM London, or Wednesday Feb 10, 4:00 PM London." If you cannot be sure of the conversion, use the [world clock](../../meet/clock/) to convert a specific date and time into several cities at once.
 
 ## 3. Use a poll when several people are involved
 For one client, two or three options in an email is enough. For a client team, create an [Overlap poll](../../meet/): pick the cities, mark your own hours, and share the link. Each guest sees the options in their own zone and nobody needs an account.
@@ -622,7 +622,7 @@ The US and Europe change clocks on different dates, so the usual gap between, sa
 Decide in advance how many early or late calls per month you accept, and for which clients. Rotate awkward times fairly if you work with a client team, and put the rule in your contract or onboarding doc so it is not a negotiation each time.
 
 ## 6. Confirm in a safe format
-"Thursday Dec 17, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)." Attach a calendar invite so each calendar converts automatically. More habits: [time zone meeting etiquette](../time-zone-meeting-etiquette/).
+"Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)." Attach a calendar invite so each calendar converts automatically. More habits: [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 
 ## FAQ
 **How do I schedule a client call across time zones?** Share your core hours, offer two or three options written in the client's local time, and confirm with weekday, date, time and city.

@@ -115,3 +115,4 @@
 - 12-14 19:35 UTC DISTRIBUTION: kit link check 12/12 200; START-HERE ① description mentions clock/team clock/DST check.
 - 12-14 21:15 UTC GROWTH: llms.txt pair/hub lines = real short answers (196 lines); crawl + two-minute PASS LIVE.
 - 2026-12-15 02:25 UTC PLANNER: PLAN §32 (E3 tripped; X1 measurement gap), DECISIONS line, BRIEF X1 top.
+- 12-15 10:55 GROWTH: etiquette guide year-end holidays section + 2 FAQs (Dec 28 substitute, Lunar NY Feb 6 2027)

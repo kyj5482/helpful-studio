@@ -40,7 +40,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 
 ## A safe format
 
-"Thursday Dec 10, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)". Weekday, date, city. More habits are in [time zone meeting etiquette](../time-zone-meeting-etiquette/).
+"Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)". Weekday, date, city. More habits are in [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 
 ## Skip the conversion
 

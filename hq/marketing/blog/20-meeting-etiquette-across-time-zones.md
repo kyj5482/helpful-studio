@@ -6,10 +6,10 @@ topic: meet
 ---
 # Time Zone Meeting Etiquette: Writing Invites Nobody Misreads
 
-**Short answer:** Always write the weekday, date, time and a city name, for example "Thursday Dec 10, 9:00 AM Los Angeles (5:00 PM London)". Abbreviations like EST or IST are ambiguous, and daylight saving shifts can move a recurring meeting by an hour for only some attendees.
+**Short answer:** Always write the weekday, date, time and a city name, for example "Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London)". Abbreviations like EST or IST are ambiguous, and daylight saving shifts can move a recurring meeting by an hour for only some attendees.
 
 ## Write the time so it cannot be misread
-- Include weekday and date: "Thursday Dec 10", not "tomorrow".
+- Include weekday and date: "Thursday Feb 11", not "tomorrow".
 - Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
 - Show at least two zones for small groups, or send a poll so each person sees their own local time ([step-by-step: scheduling a meeting across time zones](../how-to-schedule-a-meeting-across-time-zones/)).
 - Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
