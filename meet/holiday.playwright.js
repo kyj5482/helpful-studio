@@ -27,4 +27,16 @@ for(const [w,now,btn,mon,nsel] of [[390,'2026-12-29T10:00:00','Next week (Mon–
   say(head===mon&&sel===nsel,`${w}px ${now.slice(0,10)} '${btn}': calendar shows ${head} with ${sel} picked (want ${mon}, ${nsel})`);
   if(shots&&w===390&&nsel===5&&mon.startsWith('Jan'))await p.locator('.cal').screenshot({path:`${shots}/cal-jump-390.png`}).catch(()=>{});
   await p.close();}
+// 12-18 QA: holiday note text + 'Skip' link must meet WCAG AA (4.5:1) on the tinted note in light AND dark.
+for(const scheme of ['light','dark']){
+  const p=await b.newPage({viewport:{width:390,height:900},colorScheme:scheme});await p.clock.setFixedTime(new Date('2027-02-10T10:00:00'));
+  await p.goto(base+'#/?g=America/New_York');await p.getByRole('button',{name:'Next week (Mon–Fri)'}).click();await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>{const rgb=s=>{const m=s.match(/[\d.]+/g).map(Number);return {c:m.slice(0,3),a:m.length>3?m[3]:1};};
+    const lum=c=>{const v=c.map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2];};
+    const bgOf=e=>{const st=[];for(let n=e;n;n=n.parentElement){const k=rgb(getComputedStyle(n).backgroundColor);if(k.a>0)st.push(k);if(k.a>=1)break;}
+      let c=[255,255,255];for(const k of st.reverse())c=c.map((x,i)=>x*(1-k.a)+k.c[i]*k.a);return c;};
+    const cr=e=>{if(!e)return 0;const f=rgb(getComputedStyle(e).color).c,g=bgOf(e);const a=lum(f),z=lum(g);return (Math.max(a,z)+.05)/(Math.min(a,z)+.05);};
+    const n=document.querySelector('.holn');return {txt:cr(n&&n.querySelector('span')),btn:cr(n&&n.querySelector('button'))};});
+  say(r.txt>=4.5&&r.btn>=4.5,`${scheme} 390px holiday note contrast text ${r.txt.toFixed(2)} / Skip ${r.btn.toFixed(2)} (≥4.5)`);
+  if(shots)await p.locator('.holn').screenshot({path:`${shots}/holiday-${scheme}.png`}).catch(()=>{});await p.close();}
 await b.close();console.log(ok?'HOLIDAY PASS':'HOLIDAY FAIL');process.exit(ok?0:1)})();
