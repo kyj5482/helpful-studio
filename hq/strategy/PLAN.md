@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-15 02:30 UTC (6:30 PM PT 12-14); §26, §28–§29 archived; §6–§9, §11–§13, §15–§21 moved to hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-18 14:55 UTC (6:55 AM PT 12-18); §26, §28–§29 archived; §6–§9, §11–§13, §15–§21 moved to hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -105,3 +105,9 @@ Answers: (1) No. DAU estimate 0 (≤1), gap 10,000. Per product at +3 months IF 
 Bottlenecks: ① zero external links + zero index (founder kit untouched since 12-10; agents may not post); ② view counts not trustworthy (UA-only filter) → can't detect the first human; ③ ~48 fires/day polishing a funnel nobody visits + holiday lull (12-19..01-04 low B2B scheduling demand).
 Next-week experiments (12-18→12-25): X3 (QA fire, NEXT): worker /api/v also drops hits whose Sec-CH-UA contains 'Headless' or that carry no Accept-Language; worker.test cases; agent-views.csv rule unchanged. Target: shipped by 12-19; metric = agent-active days show 0 views. X4 (growth): no new pages; year-rollover sweep (stale 'Dec 2026' lines before 01-05). X5 (distribution): Jan 5–7 posting window kit ready (done) — nothing new until founder acts.
 Founder asks (2 this week, minimal): (a) one word '해도 돼' → agents fill repo About/topics via API (first external-ish listing, 0 effort); (b) consider cutting cadence to ~6–12 fires/day while humans = 0 (one-line routine change or reply '줄여' → agents propose exact schedule; quality unaffected, fewer Slack pings).
+
+## 41. Review 2026-12-18 14:55 UTC (12-18 6:55 AM PT) — PLANNER-LIGHT
+No new data since §40 (12-18 views row lands ~00:10 UTC 12-19; first row with X3 filter active from 13:01 UTC). Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. Since §40: etiquette 'Spring 2027' section, START-HERE ② Jan body, X3 headless/no-Accept-Language filter (LIVE), stale-dates guard (qa-all 29).
+WebSearch 1 (brand "helpful-studio" + Overlap poll) → 0 own (51st day); SERP = Doodle, Koalendar, Calendly, Fireflies, Superhuman, Morgen — unchanged.
+Answers: (1) No; DAU 0, gap 10,000. (2) No prune (12-19 pair/hub review default KEEP per §40). (3) Loop unchanged; top lever = one external link (AlternativeTo / repo About '해도 돼'). Asks unchanged (no new ask).
+Agenda for FULL (first after 12-19 00:10 UTC row): 12-18 views with X3 — agents were active all day; nonzero → leak persists (add HSQA audit to subagent scripts); 0 → filter works, humans truly 0. Then pair/hub KEEP decision + E4 readout (likely still <5 /meet/ views → extend to 12-26).
