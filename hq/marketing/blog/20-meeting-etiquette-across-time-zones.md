@@ -33,6 +33,13 @@ Holiday weeks are where cross-border polls quietly fail: one region is online, a
 - **Lunar New Year is Saturday Feb 6, 2027.** Expect a week-long break in mainland China and multi-day holidays in Korea, Vietnam and elsewhere around it; avoid that week for first meetings with Asian partners.
 - Dec 24 and Dec 31 are half days or quiet days in many offices even where they are not official holidays.
 
+## Spring 2027: holidays that collide with clock changes
+- **Easter weekend is Europe's clock-change weekend.** Good Friday is **Mar 26, 2027** and Easter Monday **Mar 29**, public holidays in much of Europe, Australia and New Zealand (Scotland observes Good Friday but not Easter Monday). The UK and EU spring forward on Easter Sunday **Mar 28**, while the US already moved on **Mar 14**. So for Mar 14–27 New York is 4 hours behind London instead of 5, and the first working day after the European change is a holiday in London, Paris and Sydney.
+- **Australia and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter. A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/clock/#dst).
+- **Ramadan is expected to begin around Feb 8, 2027**, with Eid al-Fitr on about Mar 9 or 10 (exact dates depend on the moon sighting and vary by country). Many offices in the Gulf shorten working hours during Ramadan and close for several days at Eid, so keep calls with the region short and early in the local day.
+- **Japan's Golden Week:** Thursday Apr 29 and Monday May 3 to Wednesday May 5, 2027 are holidays, and many people take the whole stretch off. China's Labour Day break also falls around May 1–5.
+- **Monday May 3, 2027** is the UK's early May bank holiday; **Monday May 31** is Memorial Day in the US and the UK's spring bank holiday.
+
 When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.
 
 ## Regional notes
@@ -50,5 +57,7 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. The worki
 **Which days are safe for a meeting with the Middle East?** Monday to Thursday. Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices have a Friday–Saturday weekend and work on Sunday; the UAE works Monday to Friday.
 
 **When is Lunar New Year in 2027?** Saturday Feb 6, 2027. Offices in mainland China, Korea, Vietnam and other places close for several days around it, so schedule first meetings with Asian partners outside that week.
+
+**Is Easter 2027 on the same weekend as the European clock change?** Yes. Easter Sunday is Mar 28, 2027, the day the UK and EU move clocks forward; Good Friday (Mar 26) and Easter Monday (Mar 29) are holidays in much of Europe, Australia and New Zealand. The US changed two weeks earlier, on Mar 14.
 
 **How do I avoid the back and forth?** Send an [Overlap poll](../../meet/) with candidate times; each guest sees their own zone and no one needs an account.
