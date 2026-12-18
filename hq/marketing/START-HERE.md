@@ -1,6 +1,6 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **시간이 5분뿐이면 딱 하나: ① AlternativeTo 등록.** 사이트는 아직 검색 노출 0건이고, 외부 링크 1개가 색인을 가장 빨리 앞당겨요. 나머지는 전부 선택이에요.
-업데이트: 2026-12-15 11:30 AM PT (④ '데이터 파는 거 아냐?' 답변에 GoatCounter 사실 1문장 — 가이드·홈에만 있고 폴·시계·도시 페이지엔 외부 스크립트 0, 12-15 QA privacy 공개 기준) · 이전 2026-12-15 9:05 AM PT (② 제목을 차별 조합 쪽으로, 본문에 연말 휴일 안내 1문장 — 12-15 라이브 holiday 테스트 PASS 기준, 게시 창 12/16–17 안내) · 이전 2026-12-14 11:30 AM PT (① Description에 세계시계·팀 시계·정기 회의 서머타임 점검 한 문장 추가 — World Time Buddy 대안으로도 맞게) · 이전 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
+업데이트: 2026-12-17 11:00 PM PT (② 게시 창 12/16–17 경과 → 다음 창 1/5–1/7 오전, 1월 게시용 서머타임 문장 추가 · ①/②/④ 문구 재점검: 셰이딩 그리드를 '유일'로 암시하는 표현 없음, meetergo 등 플래너 존재는 ④에서 인정) · 이전 2026-12-15 11:30 AM PT (④ '데이터 파는 거 아냐?' 답변에 GoatCounter 사실 1문장 — 가이드·홈에만 있고 폴·시계·도시 페이지엔 외부 스크립트 0, 12-15 QA privacy 공개 기준) · 이전 2026-12-15 9:05 AM PT (② 제목을 차별 조합 쪽으로, 본문에 연말 휴일 안내 1문장 — 12-15 라이브 holiday 테스트 PASS 기준, 게시 창 12/16–17 안내) · 이전 2026-12-14 11:30 AM PT (① Description에 세계시계·팀 시계·정기 회의 서머타임 점검 한 문장 추가 — World Time Buddy 대안으로도 맞게) · 이전 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-12 라이브): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(매일 삭제 작업) · 주최자가 공유 카드 맨 아래 "Delete this poll"로 폴과 답변을 언제든 즉시 삭제 · 이메일/IP 저장 안 함.
 
@@ -30,7 +30,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - License: Free · Platform: Web
 
 ## ② Reddit r/SideProject 글 1개 (5분, 자기홍보 허용 서브)
-화~목 오전 8–10시 PT 추천. 연말 전 마지막 좋은 창은 12/16(수)·12/17(목) 오전이에요(크리스마스 주간은 레딧 반응이 줄어드는 편이라, 놓치면 1/5(화) 이후 추천). 첫 1시간 댓글에 답해 주세요 → 자주 나올 질문 답변은 아래 ④에 미리 써 뒀어요 (그 외 댓글은 Slack에 붙여 주시면 다음 실행에서 초안 작성).
+화~목 오전 8–10시 PT 추천. (12-18 갱신) 연말 전 창(12/16–17)은 지났어요 → **다음 추천 창은 1/5(화)·1/6(수)·1/7(목) 오전 8–10시 PT**. 크리스마스~새해 주간은 레딧 반응이 줄어드는 편이에요. 1/5 이후에 올리면 본문의 연말 휴일 문장(`One thing I added for this time of year…`)을 아래 '1월용 문장'으로 바꿔 주세요. 첫 1시간 댓글에 답해 주세요 → 자주 나올 질문 답변은 아래 ④에 미리 써 뒀어요 (그 외 댓글은 Slack에 붙여 주시면 다음 실행에서 초안 작성).
 제목: I built a free meeting poll that shows who'd be up at 3 AM before you send it (no signup)
 (12-15 변경: 예전 제목 "every guest sees times in their own time zone"은 Vote & Meet·SavvyCal·Morgen도 하는 기본 기능이라, 보내기 전에 보이는 그리드를 앞세웠어요. 원하면 예전 제목도 사실이에요.)
 본문:
@@ -41,6 +41,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 > https://kyj5482.github.io/helpful-studio/meet/?ref=reddit
 > I'd love blunt feedback, especially on mobile. What's the most annoying part of scheduling across time zones for you?
 (본인 상황이 다르면 첫 문장만 사실대로 바꿔 주세요 — 사실이 아닌 사연은 쓰지 않아요.)
+1월용 문장 (1/5 이후 게시 시, 휴일 문장 대신): `> One thing I added for the spring clock change: the US moves on Mar 14, 2027 and Europe on Mar 28, so recurring meetings drift for two weeks. A free checker on the same site lists the date each city's local meeting time shifts over the next 12 months: https://kyj5482.github.io/helpful-studio/meet/clock/?ref=reddit#dst` (사실 확인: 2027 미국 3월 둘째 일요일=3/14, EU 3월 마지막 일요일=3/28; #dst 카드는 12-14 dst.playwright.js로 검증, qa-all 포함)
 
 ## ③ Shorts 1개만: S16 "서울 ↔ LA, 겹치는 시간은 딱 하나" (5분 녹화)
 파일: hq/marketing/shorts/S16-seoul-la-overlap.md. 화면: https://kyj5482.github.io/helpful-studio/meet/time/los-angeles-and-seoul/ 페이지 → 겹침 표 15초 녹화 + 대본 읽기. 설명란 링크: https://kyj5482.github.io/helpful-studio/meet/?ref=shorts
