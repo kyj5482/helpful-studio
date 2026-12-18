@@ -19,3 +19,4 @@ Post Shorts S23 world clock (hq/marketing/shorts),Distribution,$0,Merged into hq
 "Fill GitHub repo About (description/website/topics) — 30s, text in START-HERE ⓪½",Distribution/GEO,$0,Open
 "(planner 12-12) Single ask this week: list Overlap on AlternativeTo (5 min, text in START-HERE) — one external link to trigger indexing",Indexing/discovery (site has 0 search footprint),$0,Open
 "(planner 12-12 05:00) Permission only: reply \"해도 돼\" in Slack to let agents fill GitHub repo About (description/homepage/topics) via API — replaces the 30-s ⓪½ task",Discovery/GEO,$0,Open
+"(planner 12-18) Reply '줄여' in Slack to cut agent fires from 48/day to ~6-12/day while human users = 0 (fewer Slack pings; same quality)",Focus/noise; 0 users to serve,$0,Open
