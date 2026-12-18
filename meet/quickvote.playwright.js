@@ -26,6 +26,9 @@ const { chromium } = require('playwright');
     const tb = await p.evaluate(() => { const t = document.getElementById('toast'), r = t.getBoundingClientRect(), lh = parseFloat(getComputedStyle(t).lineHeight) || 20; return { txt: t.textContent, lines: Math.round((r.height - 22) / lh), l: r.left, r: r.right }; }); ok(/Saved ✓ Thanks, Mina/.test(tb.txt) && tb.lines <= 1 && tb.l >= 0 && tb.r <= vw, vw + 'px save toast on one line inside viewport (' + JSON.stringify(tb) + ')');
     const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= vw, vw + 'px no horizontal overflow (' + sw + ')');
     await p.screenshot({ path: out + '/quick-done-' + vw + '.png' });
+    // 12-18 PRODUCT: voter's own picks are GREEN but the hint only explained blue → legend names both (swatches) + moon when any slot is night.
+    const lg = await p.$eval('.vlg', e => ({ t: e.textContent, sw: e.querySelectorAll('.sw').length, bg: getComputedStyle(e.querySelector('.swm')).backgroundColor })).catch(() => null);
+    ok(lg && /Green ✓ = your picks/.test(lg.t) && /darker blue = more people said yes/.test(lg.t) && lg.sw === 2 && lg.bg !== 'rgba(0, 0, 0, 0)', vw + 'px voter legend explains green picks + blue heat (' + (lg && lg.t.slice(0, 60)) + ')');
     const tip = /with a mouse/.test(await p.textContent('body')); ok(vw < 500 ? !tip : tip, vw + 'px mouse-drag tip only on hover devices (' + tip + ')');
     await p.goto(base + '#/p/abcdefabcdef?slot=0&as=Tom'); await p.waitForSelector('text=One tap to answer');
     await p.click('text=Pick other times'); ok(!(await p.$('text=One tap to answer')), vw + 'px "Pick other times" dismisses card');
