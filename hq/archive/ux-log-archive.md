@@ -366,3 +366,8 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 12-15 20:30 UTC PRODUCT (first-guest pass, voter view, 390 light, New York guest, 4-day poll × 6 times): the '↔ 2 more days — swipe sideways →' cue sat BELOW the day strip; the fixed 'Your name / Save my times' bar (top 767px) covered it (cue 756–776px) on first view → guests may vote only on the visible days.
   Fix: cue moved above the strip under 'Tap every time that works for you' (app.js order h2, vhint, grid; .vhint margin -4px 0 8px).
   Guard: scrollcue.playwright.js +'cue above the strip and not under the save bar' — FAIL on pre-fix LIVE (hb 587 > strip top 337), PASS local; local qa-all 26/26 PASS.
+- 12-18 08:20 UTC PRODUCT (first-guest pass, voter view, 390/1000, guest who can make NO time): tapping Save with nothing picked opened the browser's native confirm() ('Save anyway?') — default-looking system dialog, reads like an error on phones; guests who can't make any time are exactly the answers organizers need.
+  Fix: in-app two-tap — 1st tap: button 'None work · tap to save' + toast; 2nd tap saves an empty answer; picking any time disarms (app.js noneArm).
+  Guard: quickvote.playwright.js 'empty save' checks (no dialog event, nothing saved on 1st tap, [] saved on 2nd) — FAIL on pre-fix LIVE (2 dialogs), PASS local; LIVE qa-all 27/27 pre-change, local 26/26 post.
+- 12-18 08:55 UTC QA a11y: keyboard users could only add the FIRST matching guest city (Enter); arrows dead, no Esc. Now matches the tz picker combobox pattern (hl + aria-selected + activedescendant, wrap, Esc). Test: meet/kbd.playwright.js.
+- 12-18 12:55 UTC PRODUCT (voter view 1000/390, LIVE screenshots): every untouched slot read '0 yes' — noise that makes a fresh poll look dead and competes with the time.
