@@ -33,6 +33,14 @@ Holiday weeks are where cross-border polls quietly fail: one region is online, a
 - **Lunar New Year is Saturday Feb 6, 2027.** Expect a week-long break in mainland China and multi-day holidays in Korea, Vietnam and elsewhere around it; avoid that week for first meetings with Asian partners.
 - Dec 24 and Dec 31 are half days or quiet days in many offices even where they are not official holidays.
 
+## January–February 2027: one-country holidays that break recurring calls
+These are holidays in only one or two of your attendees' countries, so the person organizing from elsewhere rarely notices them.
+- **Monday Jan 11, 2027** is Coming of Age Day in Japan.
+- **Monday Jan 18, 2027** is Martin Luther King Jr. Day in the US. US federal offices, banks and many companies close; a Monday call with US colleagues may be half empty.
+- **Tuesday Jan 26, 2027** is Australia Day, a national public holiday in every Australian state.
+- **Monday Feb 8, 2027** is a day off in New Zealand: Waitangi Day (Feb 6) falls on a Saturday, so it is observed on Monday. The same week is Lunar New Year (Saturday Feb 6), so Asian partners may also be away.
+- **Monday Feb 15, 2027** is Presidents' Day in the US and Family Day in several Canadian provinces, including Ontario, Alberta and British Columbia.
+
 ## Spring 2027: holidays that collide with clock changes
 - **Easter weekend is Europe's clock-change weekend.** Good Friday is **Mar 26, 2027** and Easter Monday **Mar 29**, public holidays in much of Europe, Australia and New Zealand (Scotland observes Good Friday but not Easter Monday). The UK and EU spring forward on Easter Sunday **Mar 28**, while the US already moved on **Mar 14**. So for Mar 14–27 New York is 4 hours behind London instead of 5, and the first working day after the European change is a holiday in London, Paris and Sydney.
 - **Australia and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter. A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/clock/#dst).
@@ -57,6 +65,8 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. The worki
 **Which days are safe for a meeting with the Middle East?** Monday to Thursday. Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices have a Friday–Saturday weekend and work on Sunday; the UAE works Monday to Friday.
 
 **When is Lunar New Year in 2027?** Saturday Feb 6, 2027. Offices in mainland China, Korea, Vietnam and other places close for several days around it, so schedule first meetings with Asian partners outside that week.
+
+**Is Monday Feb 8, 2027 a holiday in New Zealand?** Yes. Waitangi Day (Feb 6) falls on a Saturday in 2027, so the public holiday is observed on Monday Feb 8. Avoid that Monday for calls with Auckland or Wellington.
 
 **Is Easter 2027 on the same weekend as the European clock change?** Yes. Easter Sunday is Mar 28, 2027, the day the UK and EU move clocks forward; Good Friday (Mar 26) and Easter Monday (Mar 29) are holidays in much of Europe, Australia and New Zealand. The US changed two weeks earlier, on Mar 14.
 
