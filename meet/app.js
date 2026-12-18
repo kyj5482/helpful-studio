@@ -192,9 +192,17 @@ function viewHome() {
   const subLab = d => { const y = +d.slice(0, 4), nz = st.guests.includes('Pacific/Auckland') && nzDays(y).includes(d) && !subDays(y).includes(d);
     const cs = nz ? [zlabel('Pacific/Auckland')] : st.guests.filter(z => SUBZ.test(z)).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length || (!nz && !subDays(y).includes(d))) return '';
     return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z')) + ' (day off in ' + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + ')'; };
-  const holLab = d => HOL[d.slice(5)] || subLab(d);
+  // 12-18: one-country Jan–Feb days that break recurring cross-zone meetings (MLK, Presidents'/Family Day, Coming of Age, Australia Day, Waitangi); only named when such a guest is in the poll.
+  const natDays = y => { const f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const mon = (m, n) => 1 + (8 - wd(m, 1)) % 7 + 7 * (n - 1), mz = (m, d) => { const w = wd(m, d); return f(m, w === 6 ? d + 2 : w === 0 ? d + 1 : d); };
+    return [[f(1, mon(1, 2)), 'jp'], [f(1, mon(1, 3)), 'us'], [mz(1, 26), 'au'], [mz(2, 6), 'nz'], [f(2, mon(2, 3)), 'us'], [f(2, mon(2, 3)), 'ca']]; };
+  const NATZ = { us: /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*)|Pacific\/Honolulu)$/, ca: /^America\/(Toronto|Edmonton|Vancouver|Regina|Winnipeg|Halifax)$/, jp: /^Asia\/Tokyo$/, au: /^Australia\//, nz: /^Pacific\/Auckland$/ };
+  const natLab = d => { const ks = natDays(+d.slice(0, 4)).filter(x => x[0] === d).map(x => NATZ[x[1]]); if (!ks.length) return '';
+    const cs = st.guests.filter(z => ks.some(r => r.test(z))).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length) return '';
+    return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z')) + ' (day off in ' + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + ')'; };
+  const holLab = d => HOL[d.slice(5)] || subLab(d) || natLab(d);
   const drawHol = () => { const hs = [...st.dates].sort().filter(holLab);
-    holn.replaceChildren(...(hs.length ? [el('span', {}, '🎄 ' + hs.map(holLab).join(', ') + (hs.length > 1 ? ' are holidays' : ' is a holiday') + ' for many guests.'), el('button', { type: 'button', class: 'linkb', onclick: () => { hs.forEach(d => st.dates.delete(d)); st.touched = false; cal.redraw(); refresh(true); } }, hs.length > 1 ? 'Skip them' : 'Skip it')] : []));
+    holn.replaceChildren(...(hs.length ? [el('span', {}, (hs.some(d => /-(12-2\d|01-0\d)$/.test(d)) ? '🎄 ' : '📅 ') + hs.map(holLab).join(', ') + (hs.length > 1 ? ' are holidays' : ' is a holiday') + ' for many guests.'), el('button', { type: 'button', class: 'linkb', onclick: () => { hs.forEach(d => st.dates.delete(d)); st.touched = false; cal.redraw(); refresh(true); } }, hs.length > 1 ? 'Skip them' : 'Skip it')] : []));
     holn.hidden = !hs.length; };
   const drawDsum = () => { const ds = [...st.dates].sort(), n = ds.length; const f = d => { const x = new Date(d + 'T12:00:00Z'), g = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(x); return g({ weekday: 'short' }) + ' ' + g({ month: 'short', day: 'numeric' }); };
     dsum.replaceChildren(...(n ? [el('span', {}, el('b', {}, n + (n === 1 ? ' day' : ' days')), ' · ' + f(ds[0]) + (n > 1 ? ' – ' + f(ds[n - 1]) : '')), el('button', { type: 'button', class: 'linkb', 'aria-label': 'Clear all days', onclick: () => setDays([]) }, 'Clear')] : [el('span', {}, 'No days picked yet — tap dates above.')])); };
