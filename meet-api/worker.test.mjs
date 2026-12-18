@@ -4,7 +4,7 @@ const rows = new Map();
 const VIEWS = [], NOTES = [];
 const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
 const env = { DB };
-const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua } }), env);
+const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua, 'Accept-Language': 'en-US,en;q=0.9' } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 const slot = '2027-01-04T17:00:00.000Z';
 let r = await call('GET', '/api/health'); ok(r.status === 200 && r.headers.get('X-Content-Type-Options') === 'nosniff' && r.headers.get('Cache-Control') === 'no-store', 'health 200 + nosniff + no-store');
@@ -34,6 +34,10 @@ r = await call('GET', '/api/v?p=home&r=ai', null, '7.7.7.9'); ok(VIEWS.length ==
 r = await call('GET', '/api/v?p=meet_s3&r=guide', null, '7.7.7.6'); ok(VIEWS.length === 3 && VIEWS[2][1] === 'meet_s3' && VIEWS[2][2] === 'guide', 'funnel step enum meet_s3 counted (E4)'); VIEWS.pop();
 r = await call('GET', '/api/v?p=meet', null, '7.7.7.4', 'Mozilla/5.0 HeadlessChrome/120'); ok(VIEWS.length === 2, 'headless/bot UA not counted');
 r = await call('GET', '/api/v?p=meet&r=social', null, '7.7.7.7', 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) Mobile/15E148 Safari/604.1 HSQA'); ok(VIEWS.length === 2, 'agent QA marker HSQA in UA not counted');
+{ const v = h => worker.fetch(new Request('https://x/api/v?p=meet', { headers: { 'CF-Connecting-IP': '7.7.8.' + Math.random(), 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1', ...h } }), env);
+  await v({ 'Accept-Language': 'en-US', 'Sec-CH-UA': '"Chromium";v="120", "HeadlessChrome";v="120"' }); ok(VIEWS.length === 2, 'X3 Sec-CH-UA HeadlessChrome not counted');
+  await v({}); ok(VIEWS.length === 2, 'X3 no Accept-Language not counted');
+  await v({ 'Accept-Language': 'ko-KR', 'Sec-CH-UA': '"Chromium";v="120", "Google Chrome";v="120"' }); ok(VIEWS.length === 3, 'X3 real phone with Accept-Language counted'); VIEWS.pop(); }
 for (let i = 0; i < 31; i++) await call('GET', '/api/v?p=hub', null, '7.7.7.5'); ok(VIEWS.length === 32, 'view limiter: 30/min/IP counted, rest dropped');
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60 }), '7.7.7.5'); ok(r.status === 200, 'views do not eat the write limit');
 r = await call('POST', `/api/polls/${j.id}/delete`, JSON.stringify({ orgToken: 'wrong' }), '8.8.8.1'); ok(r.status === 403 && rows.has(j.id), 'delete with wrong organizer token -> 403, poll kept');

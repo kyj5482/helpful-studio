@@ -34,6 +34,8 @@ export function cleanNote(t) {
     .replace(/^[=+\-@]/, "'$&"); // 12-14 QA: neutralize spreadsheet formula injection (notes.csv may be opened in Sheets/Excel)
 }
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios|hsqa/i; // 12-15: HSQA = agent QA marker (phone-emulated link checks inflated 12-14 views)
+// X3 12-18: UA-only filter missed spoofed-phone agent scripts. Also drop Sec-CH-UA 'Headless' and requests without Accept-Language (real browsers always send it on img/fetch).
+const agentHit = h => BOT.test(h.get('User-Agent') || '') || /headless/i.test(h.get('Sec-CH-UA') || '') || !h.get('Accept-Language');
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -41,7 +43,7 @@ export default {
     if (url.pathname === '/api/health') return json({ ok: true });
     if (url.pathname === '/api/v' && req.method === 'GET') {
       const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
-      if (PAGES.has(p) && (!r || REFS.has(r)) && !BOT.test(req.headers.get('User-Agent') || '') && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
+      if (PAGES.has(p) && (!r || REFS.has(r)) && !agentHit(req.headers) && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
         await env.DB.prepare('INSERT INTO views (day,page,ref,n) VALUES (?,?,?,1) ON CONFLICT(day,page,ref) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), p, r).run();
       return new Response(GIF, { headers: { 'Content-Type': 'image/gif', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...CORS } });
     }

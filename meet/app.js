@@ -369,7 +369,7 @@ async function viewPoll(id, q) {
     const days = {}; poll.slots.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
     const grid = el('div', { class: 'days' });
     for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz)), ...arr.map(s => { const n = (c[s] || []).length;
-      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n + ' yes')); })));
+      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n ? n + ' yes' : '\u00a0')); })));
     // Scroll cue: when days overflow sideways, fade the right edge and say how many days are hidden (only while there is more to see).
     const vhint = el('p', { class: 'vhint nohint', 'aria-live': 'polite' }, '');
     const cue = () => { const over = grid.scrollWidth - grid.clientWidth > 4, more = over && grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 4; grid.classList.toggle('more', more); vhint.classList.toggle('nohint', !over);
