@@ -87,7 +87,8 @@ PAIRS += [("madrid","new-york"),("madrid","los-angeles"),("madrid","mexico-city"
  ("warsaw","new-york"),("warsaw","london"),("warsaw","mumbai"),("warsaw","los-angeles"),("cairo","london"),("cairo","new-york"),("cairo","dubai"),("cairo","mumbai"),
  ("nairobi","london"),("nairobi","new-york"),("nairobi","dubai"),("nairobi","mumbai"),("jakarta","london"),("jakarta","sydney"),("jakarta","singapore"),("jakarta","new-york"),
  ("taipei","los-angeles"),("taipei","new-york"),("taipei","tokyo"),("taipei","london"),("buenos-aires","new-york"),("buenos-aires","london"),("buenos-aires","los-angeles"),
- ("bogota","new-york"),("bogota","los-angeles"),("bogota","london"),("bogota","madrid"),("buenos-aires","sao-paulo")]
+ ("bogota","new-york"),("bogota","los-angeles"),("bogota","london"),("bogota","madrid"),("buenos-aires","sao-paulo"),
+ ("vancouver","los-angeles")]  # 12-18 GROWTH exception (DECISIONS): SERP says "same time", tz 2026e says UTC-7 vs UTC-8
 seen=set(); P=[]
 for a,b in PAIRS:
     k=frozenset((a,b))
@@ -126,6 +127,7 @@ def sg(x): return ('+' if x>0 else '−' if x<0 else '')+sgn(x)  # signed, for t
 def sgn(x):
     h=abs(x); t=f"{int(h)}" if h==int(h) else f"{int(h)}:{int(round((h-int(h))*60)):02d}"
     return t
+def hrs(x): return f"{sgn(x)} hour{'' if abs(x)==1 else 's'}"  # 12-18: no more '1 hours'
 def fit(m): return 2 if 480<=m<1260 else (1 if 420<=m<480 or 1260<=m<1350 else 0)
 def comfy_window(za, zb, d):
     """Hours (A local, start of hour) where both are 8:00-21:00 (whole hour fits)."""
@@ -162,7 +164,7 @@ def odd_gap_txt(na,nb,za,zb,usual):
     for c,sp in spans.items():
         m=9*60+int(round(c*60)); day=" the next day" if m>=1440 else (" the previous day" if m<0 else ""); m%=1440
         t=f"{(m//60)%12 or 12}:{m%60:02d} {'AM' if m<720 else 'PM'}"
-        out.append(f"{' and '.join(sp)}, {YEAR}: the gap is {abs(c):g} hours instead (9:00 AM in {na} = {t} in {nb}{day})")
+        out.append(f"{' and '.join(sp)}, {YEAR}: the gap is {abs(c):g} hour{'' if abs(c)==1 else 's'} instead (9:00 AM in {na} = {t} in {nb}{day})")
     return (" Exception, because the two places change clocks on different dates: "+"; ".join(out)+".") if out else ""
 def clock_change_txt(n,z):
     """The hub city's own clock changes in YEAR (zoneinfo), as one GEO-quotable sentence."""
@@ -177,9 +179,12 @@ def clock_change_txt(n,z):
 def dst_note(a,b):
     na,za,_=C[a]; nb,zb,_=C[b]
     tr=transitions(za,zb)
-    if not tr: return f"The time difference between {na} and {nb} stays fixed all year ({sgn(diff_h(za,zb,dt.date(YEAR,1,20)))} hours): neither city's clock changes relative to the other, so the table below is valid in every month."
-    parts=[f"on {d.strftime('%B %-d')} the gap changes from {sgn(p)} to {sgn(c)} hours" for d,p,c in tr]
-    return f"The gap between {na} and {nb} is not constant. In {YEAR}, " + "; and ".join(parts) + ". These changes happen because the two places switch daylight saving time on different dates, so for a few weeks a year the usual overlap is off by an hour. Always check the date you are scheduling, or let a poll show each time in every guest's own zone."
+    if not tr: return f"The time difference between {na} and {nb} stays fixed all year ({hrs(diff_h(za,zb,dt.date(YEAR,1,20)))}): neither city's clock changes relative to the other, so the table below is valid in every month."
+    parts=[f"on {d.strftime('%B %-d')} the gap changes from {sgn(p)} to {hrs(c)}" for d,p,c in tr]
+    fixed=[n for n,z in ((na,za),(nb,zb)) if off(z,dt.date(YEAR,1,20))==off(z,dt.date(YEAR,7,20))]
+    why=(f"These changes happen because {fixed[0]} keeps the same clock all year while {nb if fixed[0]==na else na} switches daylight saving time, so the gap is different for months at a time." if len(fixed)==1 else
+         "These changes happen because the two places switch daylight saving time on different dates, so for a few weeks a year the usual overlap is off by an hour.")
+    return f"The gap between {na} and {nb} is not constant. In {YEAR}, " + "; and ".join(parts) + ". " + why + " Always check the date you are scheduling, or let a poll show each time in every guest's own zone."
 def page(a,b):
     na,za,ra=C[a]; nb,zb,rb=C[b]
     slug=f"{a}-and-{b}"; url=f"{BASE}/meet/time/{slug}/"
@@ -190,7 +195,7 @@ def page(a,b):
         seas.append((sn,d,dh,cw))
     s0,s1=seas
     def gap_txt(dh): 
-        return f"{nb} is {sgn(dh)} hours {'ahead of' if dh>0 else 'behind'} {na}" if dh!=0 else f"{na} and {nb} share the same time"
+        return f"{nb} is {hrs(dh)} {'ahead of' if dh>0 else 'behind'} {na}" if dh!=0 else f"{na} and {nb} share the same time"
     def cw_txt(s): 
         return range_txt(s[3])+f" {na} time" if s[3] else None
     if s0[3]: short=f"In {s0[0]} ({gap_txt(s0[2])}), the hours when both cities are within 8 AM–9 PM are {cw_txt(s0)}."
