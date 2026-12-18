@@ -1,31 +1,31 @@
 ---
-title: "Daylight Saving Time Dates 2026–2027: When Time Zone Gaps Change"
+title: "Daylight Saving Time Dates 2026–2028: When Time Zone Gaps Change"
 slug: daylight-saving-dates-2026-2027
-description: "Clock-change dates for the US, UK/EU, Australia, New Zealand and Chile in 2026 and 2027, and which city pairs get a shifted gap (and for how many weeks)."
+description: "Clock-change dates for the US, UK/EU, Australia, New Zealand and Chile in 2026, 2027 and 2028, and which city pairs get a shifted gap (and for how many weeks)."
 topic: meet
 ---
-# Daylight Saving Time Dates 2026–2027: When Time Zone Gaps Change
+# Daylight Saving Time Dates 2026–2028: When Time Zone Gaps Change
 
 **Short answer:** The US changes clocks on a different weekend than Europe, so for a few weeks each spring and autumn the gap between New York and London is 4 hours instead of 5. Australia and New Zealand change in the opposite direction (their summer is our winter). Asia, India, most of Africa and Mexico do not change at all, so their gap to the US or Europe shifts by one hour twice a year.
 
 ## Clock-change dates (verified against the IANA tz database)
-| Region | 2026 | 2027 |
-|---|---|---|
-| US, plus Ontario, Quebec and Atlantic Canada | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 |
-| British Columbia, Alberta, Manitoba | forward Mar 8, then stay on daylight time | no change (UTC−7 / −6 / −5 all year) |
-| UK and EU | forward Mar 29, back Oct 25 | forward Mar 28, back Oct 31 |
-| Sydney, Melbourne | back Apr 5, forward Oct 4 | back Apr 4, forward Oct 3 |
-| New Zealand | back Apr 5, forward Sep 27 | back Apr 4, forward Sep 26 |
-| Chile (Santiago) | back Apr 5, forward Sep 6 | back Apr 4, forward Sep 5 |
-| Japan, Korea, China, India, Singapore | no change | no change |
+| Region | 2026 | 2027 | 2028 |
+|---|---|---|---|
+| US, plus Ontario, Quebec and Atlantic Canada | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 | forward Mar 12, back Nov 5 |
+| British Columbia, Alberta, Manitoba | forward Mar 8, then stay on daylight time | no change (UTC−7 / −6 / −5 all year) | no change |
+| UK and EU | forward Mar 29, back Oct 25 | forward Mar 28, back Oct 31 | forward Mar 26, back Oct 29 |
+| Sydney, Melbourne | back Apr 5, forward Oct 4 | back Apr 4, forward Oct 3 | back Apr 2, forward Oct 1 |
+| New Zealand | back Apr 5, forward Sep 27 | back Apr 4, forward Sep 26 | back Apr 2, forward Sep 24 |
+| Chile (Santiago) | back Apr 5, forward Sep 6 | back Apr 4, forward Sep 5 | back Apr 2, forward Sep 3 |
+| Japan, Korea, China, India, Singapore | no change | no change | no change |
 
 British Columbia (Vancouver), Alberta (Edmonton, Calgary) and Manitoba (Winnipeg) moved forward on Mar 8, 2026 and did not move back on Nov 1: the IANA tz database (release 2026e) keeps them on daylight time year-round. So from November 2026 Vancouver is one hour ahead of Los Angeles all winter. If your device still shows Vancouver on PST, update its operating system.
 
 Dates are local calendar dates. The switch happens in the early hours, so a meeting that day may already be on the new offset.
 
 ## The weeks when the gap is "wrong"
-- **US vs Europe, spring:** US clocks move on Mar 8 (2026) but Europe waits until Mar 29. For three weeks New York to London is 4 hours, not 5. In 2027 the window is Mar 14 to Mar 28 (two weeks).
-- **US vs Europe, autumn:** Europe goes back Oct 25 (2026), the US on Nov 1. For one week the gap is 4 hours again. In 2027: Oct 31 to Nov 7.
+- **US vs Europe, spring:** US clocks move on Mar 8 (2026) but Europe waits until Mar 29. For three weeks New York to London is 4 hours, not 5. In 2027 the window is Mar 14 to Mar 27 (two weeks); in 2028 it is Mar 12 to Mar 25 (two weeks).
+- **US vs Europe, autumn:** Europe goes back Oct 25 (2026), the US on Nov 1. For one week the gap is 4 hours again. In 2027: Oct 31 to Nov 6; in 2028: Oct 29 to Nov 4.
 - **US vs Australia:** The gap can change in three different weeks a year because both sides move. A fixed Los Angeles evening slot lands at a different Sydney clock time after either side switches, so re-check it each time. Worked slots by season: [scheduling between the US and Australia or New Zealand](../scheduling-between-the-us-and-australia-new-zealand/).
 - **Europe vs Australia:** Both sides move, in opposite directions, so London to Sydney has three gaps in 2027: 11 hours (Jan 1 to Mar 27 and from Oct 31), 10 hours (Mar 28 to Apr 3 and Oct 3 to Oct 30) and 9 hours (Apr 4 to Oct 2). Slots that survive all three: [scheduling between Europe and Australia or New Zealand](../scheduling-between-europe-and-australia-new-zealand/).
 - **US vs Asia:** The gap changes by exactly one hour twice a year, on the US dates. Los Angeles is UTC-8 in winter and UTC-7 in summer while Seoul is always UTC+9, so Seoul is 17 hours ahead in winter and 16 hours ahead in summer. More on this pairing: [scheduling between the Americas and Asia](../scheduling-between-the-americas-and-asia/).
@@ -50,6 +50,8 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 **Why is New York only 4 hours from London some weeks?** Because the US and Europe switch on different weekends. The normal gap is 5 hours.
 
 **What is the time difference between London and Sydney in 2027?** It depends on the week: Sydney is 11 hours ahead of London until Mar 27 and again from Oct 31, 10 hours ahead Mar 28 to Apr 3 and Oct 3 to Oct 30, and 9 hours ahead Apr 4 to Oct 2.
+
+**When does daylight saving time start and end in 2028?** US and Canada (except BC, Alberta and Manitoba): forward Sunday Mar 12, back Sunday Nov 5, 2028. UK and EU: forward Sunday Mar 26, back Sunday Oct 29, 2028. So New York is 4 hours from London from Mar 12 to Mar 25 and from Oct 29 to Nov 4, 2028.
 
 **Which countries never change their clocks?** Japan, South Korea, China, India, Singapore, most of Africa and, since 2022, Mexico. Their gap to DST countries shifts by one hour twice a year instead.
 
