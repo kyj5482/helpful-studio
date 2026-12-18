@@ -1,4 +1,3 @@
-- 2026-12-15 02:25 UTC PLANNER: PLAN §32 (E3 tripped; X1 measurement gap), DECISIONS line, BRIEF X1 top.
 - 12-15 03:55 UTC QA: referrer category fix (anchored host rules; webmail=email) in v.js + app.js; ref/beacon tests +8 cases; LIVE qa-all regression.
 - 12-15 06:25 UTC QA: search-host whitelist for ref category (v.js + app.js); beacon/ref tests +11 cases; LIVE qa-all regression.
 - 12-15 06:55 DIST: report.py subtracts hq/dash/agent-views.csv (4 pre-HSQA agent views) → 12-14 DAU 0
@@ -10,3 +9,4 @@
 2026-12-15 16:25 UTC | QA | LIVE qa-all 25/25 PASS; new holiday-dates.test.js (UK/NZ substitute days 2021–2028 vs published) → qa-all 26
 - 2026-12-15T18:00:53Z PRODUCT: no-guest auto-select label honesty (app.js autoLabel) + touch test checks.
 2026-12-15 18:55 UTC | QA | privacy page discloses GoatCounter (26 pages); meet/thirdparty.test.py → qa-all 27
+2026-12-18 08:20 UTC | PRODUCT | voter empty save: native confirm → in-app two-tap; quickvote guard

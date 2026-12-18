@@ -53,6 +53,17 @@ const { chromium } = require('playwright');
     ok(/^UTC\+9 · /.test(lab.sub) && !/GMT\+/.test(lab.sub), vw + 'px zone picker line has no duplicate GMT+9 (' + lab.sub + ')');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.best li');
     const bl = await p.$$eval('.best li b', bs => bs.map(b => b.textContent)); ok(bl.length && bl.every(t => /Seoul time$/.test(t)), vw + 'px best times name the city (' + bl[0] + ')');
+    // 12-18: guest who can make none → in-app two-tap (no native confirm dialog); second tap saves an empty answer.
+    let dlg = 0; const onD = d => { dlg++; d.dismiss(); }; p.on('dialog', onD);
+    await p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('name_')).forEach(k => localStorage.removeItem(k)));
+    await p.goto(base + '#/p/fin'); await p.goto(base + '#/p/abcdefabcdef'); await p.reload(); await p.waitForSelector('.bar .big');
+    await p.fill('.bar input', 'Noah'); await p.click('.bar .big');
+    const arm = await bt(); const n0 = await p.evaluate(() => 'Noah' in JSON.parse(localStorage.getItem('meetMock')).abcdefabcdef.votes);
+    ok(dlg === 0 && /None work/.test(arm) && !n0, vw + 'px empty save: 1st tap arms in-app ("' + arm + '"), no dialog, nothing saved');
+    await p.click('.bar .big'); await p.waitForFunction(() => document.querySelector('.bar .big')?.textContent.trim() === 'Saved ✓', null, { timeout: 4000 }).catch(() => {});
+    const nv = await p.evaluate(() => JSON.parse(localStorage.getItem('meetMock')).abcdefabcdef.votes.Noah);
+    ok(dlg === 0 && Array.isArray(nv) && nv.length === 0, vw + 'px empty save: 2nd tap saves "none work" (' + JSON.stringify(nv) + ', dialogs ' + dlg + ')');
+    p.off('dialog', onD);
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
   }
