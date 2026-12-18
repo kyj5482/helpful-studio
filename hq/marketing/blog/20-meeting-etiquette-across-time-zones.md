@@ -35,6 +35,7 @@ Holiday weeks are where cross-border polls quietly fail: one region is online, a
 
 ## January–February 2027: one-country holidays that break recurring calls
 These are holidays in only one or two of your attendees' countries, so the person organizing from elsewhere rarely notices them.
+
 - **Monday Jan 11, 2027** is Coming of Age Day in Japan.
 - **Monday Jan 18, 2027** is Martin Luther King Jr. Day in the US. US federal offices, banks and many companies close; a Monday call with US colleagues may be half empty.
 - **Tuesday Jan 26, 2027** is Australia Day, a national public holiday in every Australian state.
