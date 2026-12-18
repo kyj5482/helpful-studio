@@ -31,6 +31,7 @@ const { chromium } = require('playwright');
     await p.click('text=Pick other times'); ok(!(await p.$('text=One tap to answer')), vw + 'px "Pick other times" dismisses card');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.bar .big');
     const bt = () => p.$eval('.bar .big', b => b.textContent.trim());
+    ok(!(await p.$$eval('.slot small', a => a.some(e => /^0 yes$/.test(e.textContent.trim())))), vw + 'px no "0 yes" clutter on voter slots');
     ok(await bt() === 'Saved ✓', vw + 'px returning voter: save button shows Saved ✓ (' + await bt() + ')');
     ok(await p.$eval('.bar input', i => i.autocomplete === 'name' && i.enterKeyHint === 'done'), vw + 'px name field: autocomplete=name, enterkeyhint=done');
     await p.click('.slot:not(.mine)'); ok(/^Save \d+ times?$/.test(await bt()), vw + 'px change after save → "' + await bt() + '"');

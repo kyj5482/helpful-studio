@@ -1,6 +1,3 @@
-  Fix: autoLabel() with 0 guests → '↺ Reset to 9a–5p' + toast 'Reset to 9a–5p in your time zone. Add guest cities above to shade their hours.'; with guests unchanged.
-  Guard: touch.playwright.js +2 checks (no-guest label honest; relabels to 'everyone' after + London) — FAIL on pre-fix LIVE, PASS local; local qa-all 24/24 PASS.
-- 12-15 18:55 UTC QA: privacy page claimed no page address/referrer/IP leaves the browser, yet home, guides and /feedback/ load the GoatCounter script (third party) — undisclosed.
   Fix: privacy 'What we do not do' + GoatCounter item (what is sent, GoatCounter's no-IP-storage claim, link to its privacy page, pages that do NOT load it).
   Guard: meet/thirdparty.test.py (repo scan of <script src> hosts vs privacy text; app/clock must stay GoatCounter-free) FAIL pre-fix / PASS post; in qa-all.
 - 12-15 20:30 UTC PRODUCT (first-guest pass, voter view, 390 light, New York guest, 4-day poll × 6 times): the '↔ 2 more days — swipe sideways →' cue sat BELOW the day strip; the fixed 'Your name / Save my times' bar (top 767px) covered it (cue 756–776px) on first view → guests may vote only on the visible days.
@@ -10,3 +7,6 @@
   Fix: in-app two-tap — 1st tap: button 'None work · tap to save' + toast; 2nd tap saves an empty answer; picking any time disarms (app.js noneArm).
   Guard: quickvote.playwright.js 'empty save' checks (no dialog event, nothing saved on 1st tap, [] saved on 2nd) — FAIL on pre-fix LIVE (2 dialogs), PASS local; LIVE qa-all 27/27 pre-change, local 26/26 post.
 - 12-18 08:55 UTC QA a11y: keyboard users could only add the FIRST matching guest city (Enter); arrows dead, no Esc. Now matches the tz picker combobox pattern (hl + aria-selected + activedescendant, wrap, Esc). Test: meet/kbd.playwright.js.
+- 12-18 12:55 UTC PRODUCT (voter view 1000/390, LIVE screenshots): every untouched slot read '0 yes' — noise that makes a fresh poll look dead and competes with the time.
+  Fix: count line shows only when ≥1 yes (nbsp keeps button height even); title still says 'No votes yet'.
+  Guard: quickvote.playwright.js 'no "0 yes" clutter'; also X3 analytics: worker ignores headless Sec-CH-UA / no Accept-Language views.

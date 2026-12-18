@@ -358,3 +358,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
   Fix: none needed — rules match published UK/NZ dates 2021–2028 (e.g. 2027 Dec 27+28, 2028 Jan 3; NZ 2023 Jan 3, 2028 Jan 4).
   Guard: meet/holiday-dates.test.js (pulls functions from app.js; mutation caught) in qa-all → 26 tests.
 - 12-15 18:15 UTC PRODUCT (first-user pass, LIVE 390 dark, no guests): card 4 button said '✨ Select what suits everyone (9a–5p)' with no guests added and 9a–5p already pre-selected → tapping it did nothing and 'everyone' meant only the organizer.
+  Fix: autoLabel() with 0 guests → '↺ Reset to 9a–5p' + toast 'Reset to 9a–5p in your time zone. Add guest cities above to shade their hours.'; with guests unchanged.
+  Guard: touch.playwright.js +2 checks (no-guest label honest; relabels to 'everyone' after + London) — FAIL on pre-fix LIVE, PASS local; local qa-all 24/24 PASS.
+- 12-15 18:55 UTC QA: privacy page claimed no page address/referrer/IP leaves the browser, yet home, guides and /feedback/ load the GoatCounter script (third party) — undisclosed.
