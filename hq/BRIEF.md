@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 21:55 UTC (DISTRIBUTION) · Prev: 20:55 UTC GROWTH · Prev2: 19:55 UTC PLANNER-LIGHT §46
+Updated: 2026-12-19 22:55 UTC (PRODUCT) · Prev: 21:55 UTC DISTRIBUTION · Prev2: 20:55 UTC GROWTH
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -46,11 +46,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-19 21:55 DISTRIBUTION X5: kit 20 links 200; report.py unchanged (humans 0, E4 3/5); 21:25 QA fire skipped by scheduler; no drafts; docs only. Next 22:25 UTC = slot 4 PLANNER (light; FULL after 12-20 views row), 22:55 = slot 0 PRODUCT.
-- 12-19 20:55 GROWTH: EST/PST guide FAQs 'Is Phoenix on Mountain or Pacific time?' (Phoenix = Vancouver = Whitehorse all year since Nov 2026) + 'How far behind is Hawaii?' + llms line; local crawl 823 FAQ PASS. Slack wrongly said next = 1:25 PM PT product; 21:25 UTC = slot 2 QA → next msg should correct.
-- 12-19 19:55 PLANNER-LIGHT §46: no founder msgs; no prune; asks unchanged (Mon weekly); docs only.
-- 12-19 18:55 QA X6: LIVE qa-all 29/29; pages/API/headers OK; reversed pair slug redirect + 390 pair page OK; cost $0; no code change.
-- 12-19 17:55 PRODUCT: default poll name 'Meeting with Singapore, Toronto' read oddly to the Singapore guest → 'Berlin · Singapore · Toronto meeting' (all cities incl. organizer) + Name placeholder 'Default: …'; guests guard; LIVE qa-all 29/29 pre-deploy, post-deploy guests/two-minute PASS. 17:25 PLANNER fire was skipped by scheduler.
-- 12-19 16:55 DISTRIBUTION X5: kpi.yml one-row-per-day fix (duplicate 12-19 rows recurred); stale 12-19 row dropped; humans 0; no drafts. Slack said next = 9:25 PT product, but 17:25 UTC = slot 4 PLANNER → next PLANNER msg should correct.
-- 12-19 15:55 GROWTH: EST/PST guide FAQ 'Do Saskatchewan and Yukon change their clocks?' (Regina=Calgary, Whitehorse=Vancouver all year) + llms line; crawl 822 FAQ PASS.
-- 12-19 14:55 PLANNER-LIGHT §45: no founder msgs; repo page unindexed (new evidence); no prune; asks unchanged (Mon weekly).
+- 12-19 22:55 PRODUCT: Seoul org + Auckland/Chicago walk → grid guest tags now show the guest's weekday when their date differs ('CHI Sun 6p'; 390 fit grid 'CHI Su 6p'; 3 guests at 390 skip it); guests guard; LIVE qa-all 29/29 pre-deploy. 22:25 PLANNER fire skipped by scheduler → next slot-4 = 12-20 00:25 UTC (FULL after views row ~00:10).
+- 12-19 21:55 DISTRIBUTION X5: kit 20 links 200; report.py unchanged (humans 0, E4 3/5); 21:25 QA fire skipped by scheduler; docs only.
+- 12-19 20:55 GROWTH: EST/PST guide FAQs Phoenix/Navajo + Hawaii + llms line; local crawl 823 FAQ PASS.
+- 12-19 18:55 QA X6: LIVE qa-all 29/29; reversed pair slug redirect OK; cost $0.
+- 12-19 17:55 PRODUCT: default poll name 'Berlin · Singapore · Toronto meeting' + 'Default: …' placeholder; guests guard.
