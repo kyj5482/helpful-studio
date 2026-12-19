@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 17:55 UTC (PRODUCT) · Prev: 16:55 UTC DISTRIBUTION X5 · Prev2: 15:55 UTC GROWTH fact fix
+Updated: 2026-12-19 18:55 UTC (QA) · Prev: 17:55 UTC PRODUCT · Prev2: 16:55 UTC DISTRIBUTION X5
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -45,6 +45,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 18:55 QA X6: LIVE qa-all 29/29; pages/API/headers OK; reversed pair slug redirect + 390 pair page OK; cost $0; no code change.
 - 12-19 17:55 PRODUCT: default poll name 'Meeting with Singapore, Toronto' read oddly to the Singapore guest → 'Berlin · Singapore · Toronto meeting' (all cities incl. organizer) + Name placeholder 'Default: …'; guests guard; LIVE qa-all 29/29 pre-deploy, post-deploy guests/two-minute PASS. 17:25 PLANNER fire was skipped by scheduler.
 - 12-19 16:55 DISTRIBUTION X5: kpi.yml one-row-per-day fix (duplicate 12-19 rows recurred); stale 12-19 row dropped; humans 0; no drafts. Slack said next = 9:25 PT product, but 17:25 UTC = slot 4 PLANNER → next PLANNER msg should correct.
 - 12-19 15:55 GROWTH: EST/PST guide FAQ 'Do Saskatchewan and Yukon change their clocks?' (Regina=Calgary, Whitehorse=Vancouver all year) + llms line; crawl 822 FAQ PASS.
