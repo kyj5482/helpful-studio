@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 08:55 UTC (QA X6: LIVE 29/29, no change) · Prev: 07:55 UTC PRODUCT alias-city labels · Prev2: 06:55 UTC DISTRIBUTION X5 check
+Updated: 2026-12-19 09:55 UTC (PLANNER-LIGHT §44 discovery audit) · Prev: 08:55 UTC QA X6 29/29 · Prev2: 07:55 UTC PRODUCT alias-city labels
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -31,11 +31,12 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ## State (12-19 PLANNER §43)
 - Humans: 0 (views 12-16/17/18 = 0 with working filter; last plausible human 12-12/13). Real polls 7d 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results, 52 days, site unindexed.
 - Bottleneck = discovery only (0 links, 0 index); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
+- §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
 1. X4 GROWTH (by 12-26): DONE for etiquette guide + llms (auto-expire 01-04). Remaining: scan other guides/START-HERE for winter-only lines ('this winter' Vancouver/Alberta replies valid to 03-13 — OK); verify LIVE after first deploy on/after 01-05 that year-end block is gone.
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
-3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly.
+3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log).
 5. If founder replies '해도 돼' → fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
 
@@ -43,6 +44,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 09:55 PLANNER-LIGHT §44: 0 indexed pages; root robots 404 → sitemap undiscoverable w/o Search Console; new ask queued for Mon weekly; no prune.
 - 12-19 08:55 QA X6: LIVE qa-all 29/29; API health/headers OK; note endpoint = POST /api/note (empty → 400); clock 390 OK; CI 30/30 green; cost $0.
 - 12-19 07:55 PRODUCT: typed 'mumbai' showed as Kolkata/KOL → app.js NICK/nickOf keeps alias city name (row, chip, grid tag, title; session only, zone id unchanged); guests.playwright guard; pre-deploy LIVE qa-all 29/29.
 - 12-19 06:55 DISTRIBUTION X5: kit 19 links 200; report.py humans 0 (streak 3 d); meet-kpis exact-dup row removed; no new drafts.
