@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 04:55 UTC (PLANNER FULL §43: humans 0, X3 filter confirmed, pair/hub KEEP, E4 → 01-11) · Prev: 04:10 UTC QA (LIVE 29/29) · Prev2: 03:10 UTC PRODUCT (grid tags NY)
+Updated: 2026-12-19 05:56 UTC (GROWTH X4: seasonal auto-expiry) · Prev: 04:55 UTC PLANNER FULL §43 (humans 0, pair/hub KEEP, E4 → 01-11) · Prev2: 04:10 UTC QA (LIVE 29/29)
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -11,6 +11,7 @@ Full previous BRIEF (long fact list, test catalogue details) archived in hq/arch
 - ASK HYGIENE: only PLANNER fires + Monday weekly mention founder asks; other fires' ⚠️ = '새 요청 없음' unless new/broken.
 - RULE 2 (until a human view appears): product = funnel bugs only; QA = regression only; growth = links/quality/fact fixes only, NO new pages (E3 freeze; one logged exception = vancouver-and-los-angeles).
 - WEDGE copy: 'organizer picks hours on a grid already shaded with each guest's comfortable local hours → one link → per-guest one-tap email links; no ads/cookies'. Never claim only/first (Morgen, meetergo, Koalendar, TerminFinder, Rallly, SavvyCal also do no-sign-up/own-zone). Listing name = 'Overlap: Time Zone Meeting Poll'.
+- SEASONAL COPY: wrap time-limited text in <!--until:YYYY-MM-DD-->…<!--/until--> or <!--from:…-->…<!--/from--> (guides md + build.py strings); build.py seasonal() drops/adds it at build time (CI builds every deploy). Test a future day: HS_BUILD_DATE=2027-01-05 python3 build.py.
 - CSP: strict meta CSP on generated pages; new inline <script> is BLOCKED → put JS in app.js. New static page kinds must load /v.js beacon (crawl checks).
 - Tax tools REMOVED 12-12: keep noindex stubs, never restore links. Keep googlee1b207e61060d648.html + IndexNow key.
 - Live test polls must be titled '[hs-test] …' (KPI real_* excludes them).
@@ -32,7 +33,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - Bottleneck = discovery only (0 links, 0 index); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-1. X4 GROWTH (by 12-26): year-rollover sweep — find lines that go stale before 01-05 ('Dec 2026', holiday-season, 'this winter' examples) in guides/llms/kit; add dated replacements; stale-dates guard green through 01-11. Etiquette guide Dec-holiday block: delete after 01-04 (Jan–Feb block already in place).
+1. X4 GROWTH (by 12-26): DONE for etiquette guide + llms (auto-expire 01-04). Remaining: scan other guides/START-HERE for winter-only lines ('this winter' Vancouver/Alberta replies valid to 03-13 — OK); verify LIVE after first deploy on/after 01-05 that year-end block is gone.
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly.
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log).
@@ -42,7 +43,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 05:56 GROWTH X4: build.py seasonal() until/from markers; etiquette year-end block, 2 FAQs, llms line auto-expire after 01-04; Orthodox Xmas + Lunar NY moved to Jan–Feb list. Builds 12-19/01-05 verified.
 - 12-19 04:55 PLANNER FULL §43: no founder msgs; 2 searches → 0 own; pair/hub KEEP (DECISIONS); E4 → 01-11; no prune; BRIEF compacted.
 - 12-19 04:05 QA: LIVE qa-all 29/29; kpi.yml cron skipped → dispatched → 12-18 views 0 → X3 verified.
 - 12-19 02:56 PRODUCT: grid guest tags city initials (ztag(), 'NY 4p · BER 10p'); guests.playwright guard; LIVE verified.
-- 12-19 02:05 DISTRIBUTION: START-HERE ④ reply for Calgary/Edmonton vs Denver + Winnipeg vs Chicago.
