@@ -1,12 +1,12 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 15:55 UTC (GROWTH fact fix) · Prev: 14:55 UTC PLANNER-LIGHT §45 · Prev2: 13:55 UTC QA X6
+Updated: 2026-12-19 16:55 UTC (DISTRIBUTION X5) · Prev: 15:55 UTC GROWTH fact fix · Prev2: 14:55 UTC PLANNER-LIGHT §45
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
 - DEPLOY: green deploy can serve empty pages → if 'Smoke-check live bodies' is red or crawl empty200>0, dispatch pages.yml (ref=main) and re-crawl. Pages rerun via API up to 4×.
-- KPI: kpi.yml 00:07 UTC cron is often skipped by GitHub → if the day's row is missing, dispatch kpi.yml (workflow_dispatch).
+- KPI: kpi.yml 00:07 UTC cron is often skipped by GitHub → if the day's row is missing, dispatch kpi.yml (workflow_dispatch). Since 12-19 16:55 kpi.yml keeps ONE row per UTC day (re-runs replace) → no manual dedupe needed.
 - SLACK HARVEST: #helpful-studio C0CPTF8HWQ5, oldest=$(date -d '-24 hours' +%s) (compute it; never hand-type). Skip every 🤖/[HS 에이전트] message.
 - ASK HYGIENE: only PLANNER fires + Monday weekly mention founder asks; other fires' ⚠️ = '새 요청 없음' unless new/broken.
 - RULE 2 (until a human view appears): product = funnel bugs only; QA = regression only; growth = links/quality/fact fixes only, NO new pages (E3 freeze; one logged exception = vancouver-and-los-angeles).
@@ -45,10 +45,10 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 16:55 DISTRIBUTION X5: kpi.yml one-row-per-day fix (duplicate 12-19 rows recurred); stale 12-19 row dropped; humans 0; no drafts.
 - 12-19 15:55 GROWTH: EST/PST guide FAQ 'Do Saskatchewan and Yukon change their clocks?' (Regina=Calgary, Whitehorse=Vancouver all year) + llms line; crawl 822 FAQ PASS.
 - 12-19 14:55 PLANNER-LIGHT §45: no founder msgs; repo page unindexed (new evidence); no prune; asks unchanged (Mon weekly).
 - 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0. 
 - 12-19 12:55 PRODUCT: organizer share screen hid nothing → fixed 'Your name / Save my times' bar competed with 'Copy guest link' at 0 picks → .bar.orgidle (organizer only, until a tap); quickvote guard; pre-deploy LIVE qa-all 28/29 (pwa flake, re-run PASS).
 - 12-19 11:55 DISTRIBUTION X5: kit 18 links 200; Jan 5–7 copy + Jan–Feb holiday weekdays re-verified; humans 0 (streak 3 d); no drafts.
 - 12-19 10:55 GROWTH: X4 scan done; EST/PST guide FAQ 'Is Mexico City on Central time?' (no DST since 2022) + llms line; Vancouver pairs LIVE-verified vs tz 2026e.
-- 12-19 09:55 PLANNER-LIGHT §44: 0 indexed pages; root robots 404 → sitemap undiscoverable w/o Search Console; new ask queued for Mon weekly; no prune.
