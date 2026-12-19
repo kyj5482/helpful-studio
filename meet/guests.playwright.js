@@ -20,7 +20,10 @@ const { chromium } = require('playwright');
     // Grid tags: multi-word cities use initials ('NY 8a'), never 'NEW' (reads like a 'new' badge).
     await p.fill(gi, 'new york'); await p.press(gi, 'Enter'); await p.fill(gi, 'berlin'); await p.press(gi, 'Enter'); await p.click('text=Next week (Mon–Fri)');
     const gp = await p.$$eval('.agrid .gp', a => a.slice(0, 2).map(x => x.textContent));
-    ok(/^NY \d/.test(gp[0] || '') && /^BER \d/.test(gp[1] || '') && !gp.some(t => /NEW/.test(t)), vw + 'px grid guest tags: New York = NY, Berlin = BER (' + gp.join(' | ') + ')');
+    ok(/^NY (Sun? )?\d/.test(gp[0] || '') && /^BER (Sun? )?\d/.test(gp[1] || '') && !gp.some(t => /NEW/.test(t)), vw + 'px grid guest tags: New York = NY, Berlin = BER (' + gp.join(' | ') + ')');
+    // Day shift: Seoul Mon 6 AM = New York Sun 4 PM → tag says 'NY Sun 4p' ('NY Su 4p' in the narrow 390px grid); same-day tags carry no weekday ('BER 10a').
+    const allp = await p.$$eval('.agrid .gp', a => a.map(x => x.textContent));
+    ok(/^NY Sun? 4p$/.test(gp[0] || '') && allp.some(t => /^BER \d/.test(t)), vw + 'px grid tag shows guest weekday when their date differs (' + gp[0] + ' | ' + allp.find(t => /^BER \d/.test(t)) + ')');
     // Alias city keeps the typed name: 'mumbai' → row 'Mumbai · Kolkata time', chip 'Mumbai · IST', grid tag 'MUM' (not 'Kolkata'/'KOL').
     await p.fill(gi, 'mumbai'); const mrow = (await p.textContent('.results li >> nth=0')).trim(); await p.press(gi, 'Enter');
     const chips = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent)); const gp3 = await p.$$eval('.agrid .gp', a => a.slice(0, 3).map(x => x.textContent));
