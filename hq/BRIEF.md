@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 13:55 UTC (QA X6) · Prev: 12:55 UTC PRODUCT org save-bar · Prev2: 11:55 UTC DISTRIBUTION X5
+Updated: 2026-12-19 14:55 UTC (PLANNER-LIGHT §45) · Prev: 13:55 UTC QA X6 · Prev2: 12:55 UTC PRODUCT (14:25 DISTRIBUTION fire skipped by scheduler)
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -31,6 +31,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ## State (12-19 PLANNER §43)
 - Humans: 0 (views 12-16/17/18 = 0 with working filter; last plausible human 12-12/13). Real polls 7d 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results, 52 days, site unindexed.
 - Bottleneck = discovery only (0 links, 0 index); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
+- §45 (12-19 14:55): even the github.com repo page is unindexed → README links give no discovery either.
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
@@ -44,9 +45,9 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0. (Slack said next = 6:25 PT 제품 — wrong: 14:25 UTC = slot 3 DISTRIBUTION; next fire add one-line 정정.)
+- 12-19 14:55 PLANNER-LIGHT §45: no founder msgs; repo page unindexed (new evidence); no prune; asks unchanged (Mon weekly).
+- 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0. 
 - 12-19 12:55 PRODUCT: organizer share screen hid nothing → fixed 'Your name / Save my times' bar competed with 'Copy guest link' at 0 picks → .bar.orgidle (organizer only, until a tap); quickvote guard; pre-deploy LIVE qa-all 28/29 (pwa flake, re-run PASS).
 - 12-19 11:55 DISTRIBUTION X5: kit 18 links 200; Jan 5–7 copy + Jan–Feb holiday weekdays re-verified; humans 0 (streak 3 d); no drafts.
 - 12-19 10:55 GROWTH: X4 scan done; EST/PST guide FAQ 'Is Mexico City on Central time?' (no DST since 2022) + llms line; Vancouver pairs LIVE-verified vs tz 2026e.
 - 12-19 09:55 PLANNER-LIGHT §44: 0 indexed pages; root robots 404 → sitemap undiscoverable w/o Search Console; new ask queued for Mon weekly; no prune.
-- 12-19 07:55 PRODUCT: typed 'mumbai' showed as Kolkata/KOL → app.js NICK/nickOf keeps alias city name (row, chip, grid tag, title; session only, zone id unchanged); guests.playwright guard; pre-deploy LIVE qa-all 29/29.
