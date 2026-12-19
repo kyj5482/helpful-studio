@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 06:55 UTC (DISTRIBUTION X5 check: kit links 200, KPI dup row removed) · Prev: 05:56 UTC GROWTH X4 seasonal auto-expiry · Prev2: 04:55 UTC PLANNER FULL §43
+Updated: 2026-12-19 07:55 UTC (PRODUCT: alias-city labels, Mumbai stays Mumbai) · Prev: 06:55 UTC DISTRIBUTION X5 check · Prev2: 05:56 UTC GROWTH X4 seasonal auto-expiry
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -43,6 +43,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 07:55 PRODUCT: typed 'mumbai' showed as Kolkata/KOL → app.js NICK/nickOf keeps alias city name (row, chip, grid tag, title; session only, zone id unchanged); guests.playwright guard; pre-deploy LIVE qa-all 29/29.
 - 12-19 06:55 DISTRIBUTION X5: kit 19 links 200; report.py humans 0 (streak 3 d); meet-kpis exact-dup row removed; no new drafts.
 - 12-19 05:56 GROWTH X4: build.py seasonal() until/from markers; etiquette year-end block, 2 FAQs, llms line auto-expire after 01-04; Orthodox Xmas + Lunar NY moved to Jan–Feb list. Builds 12-19/01-05 verified.
 - 12-19 04:55 PLANNER FULL §43: no founder msgs; 2 searches → 0 own; pair/hub KEEP (DECISIONS); E4 → 01-11; no prune; BRIEF compacted.
