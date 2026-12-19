@@ -386,3 +386,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 12-18 23:00 UTC PRODUCT (voter after saving, 390px): my picks turn green ✓ but the only legend said "Darker blue = more people said yes" → a first-time guest can't tell green from blue meaning.
   Fix: legend with two swatches "Green ✓ = your picks · darker blue = more people said yes" (+ "🌙 = night for you" only when a slot is at night in the voter's zone); dark-mode swatch matches .slot.mine.
   Guard: quickvote.playwright 'voter legend explains green picks + blue heat' (390/1000). Reference: When2meet legend has swatches; Doodle uses ✓ only.
+- 2026-12-19 00:05 UTC QA: LIVE 390px voter 'One tap to answer' + grid read — card, zone chip, green ✓ picks, sticky Save bar fit without overflow.
+  No new defect; legend (23:00 fire) live. Rule 2 = regression only, so no design change this fire.
+  Next look: E4 funnel drop step once /meet/ ≥5 human views.
