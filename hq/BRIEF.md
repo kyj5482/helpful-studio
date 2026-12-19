@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 19:55 UTC (PLANNER-LIGHT §46) · Prev: 18:55 UTC QA · Prev2: 17:55 UTC PRODUCT
+Updated: 2026-12-19 20:55 UTC (GROWTH) · Prev: 19:55 UTC PLANNER-LIGHT §46 · Prev2: 18:55 UTC QA
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -36,7 +36,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
-1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; next idea: Arizona/Navajo + Hawaii vs LA month table check in EST/PST guide, or Mexico border-city pair facts — facts only, no new pages).
+1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; next idea: verify 'daylight-saving-dates-2026-2027' guide lists the BC/AB/MB no-fall-back + Mexico/Arizona/Hawaii exceptions, or southern-hemisphere (Chile/Paraguay) facts — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log).
@@ -46,6 +46,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 20:55 GROWTH: EST/PST guide FAQs 'Is Phoenix on Mountain or Pacific time?' (Phoenix = Vancouver = Whitehorse all year since Nov 2026) + 'How far behind is Hawaii?' + llms line; local crawl 823 FAQ PASS.
 - 12-19 19:55 PLANNER-LIGHT §46: no founder msgs; no prune; asks unchanged (Mon weekly); docs only.
 - 12-19 18:55 QA X6: LIVE qa-all 29/29; pages/API/headers OK; reversed pair slug redirect + 390 pair page OK; cost $0; no code change.
 - 12-19 17:55 PRODUCT: default poll name 'Meeting with Singapore, Toronto' read oddly to the Singapore guest → 'Berlin · Singapore · Toronto meeting' (all cities incl. organizer) + Name placeholder 'Default: …'; guests guard; LIVE qa-all 29/29 pre-deploy, post-deploy guests/two-minute PASS. 17:25 PLANNER fire was skipped by scheduler.
@@ -53,4 +54,3 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - 12-19 15:55 GROWTH: EST/PST guide FAQ 'Do Saskatchewan and Yukon change their clocks?' (Regina=Calgary, Whitehorse=Vancouver all year) + llms line; crawl 822 FAQ PASS.
 - 12-19 14:55 PLANNER-LIGHT §45: no founder msgs; repo page unindexed (new evidence); no prune; asks unchanged (Mon weekly).
 - 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0. 
-- 12-19 12:55 PRODUCT: organizer share screen hid nothing → fixed 'Your name / Save my times' bar competed with 'Copy guest link' at 0 picks → .bar.orgidle (organizer only, until a tap); quickvote guard; pre-deploy LIVE qa-all 28/29 (pwa flake, re-run PASS).

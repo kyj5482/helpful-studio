@@ -56,6 +56,10 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 
 **Which US states do not observe daylight saving?** Arizona (except the Navajo Nation) and Hawaii stay on standard time all year, as do US territories such as Puerto Rico.
 
+**Is Phoenix on Mountain or Pacific time?** Phoenix (and most of Arizona) stays on MST, UTC−7, all year. From November to mid-March it shows the same clock time as Denver; from mid-March to early November it shows the same time as Los Angeles. The Navajo Nation in northeast Arizona does switch clocks with Denver, while the Hopi Reservation inside it does not. Since November 2026 Phoenix also matches Vancouver and Whitehorse all year (all three keep UTC−7, tz database 2026e). In an invite, write "Phoenix" or "Arizona time", not MT or PT.
+
+**How far behind is Hawaii?** Honolulu stays on HST, UTC−10, all year. That makes it 2 hours behind Los Angeles and 5 hours behind New York from November to mid-March, and 3 hours behind Los Angeles and 6 hours behind New York from mid-March to early November (next switch: March 14, 2027). A 9 AM Honolulu call is noon in Los Angeles in winter but 1 PM in summer.
+
 **Is Vancouver on PST or PDT?** Neither label fits any more. Since November 2026 British Columbia keeps UTC−7 all year (tz database 2026e), the same clock time as Los Angeles in summer but one hour ahead of it in winter. Write "9:00 AM Vancouver" and let the calendar convert; if a device still shows Vancouver on PST, update its operating system.
 
 **Is Mexico City on Central time?** Only in winter. Mexico ended daylight saving in October 2022, so Mexico City (and most of Mexico) stays on UTC−6 all year: from November to mid-March it matches Chicago, and from mid-March to early November it is one hour behind Chicago (the same clock as Denver). Cancún stays on UTC−5 all year. Border cities such as Tijuana, Ciudad Juárez and Matamoros still switch on the US dates. For a poll with Mexico City guests, write the city, not "CT" (see [Mexico City and London](../../meet/time/mexico-city-and-london/) for how the gap to Europe shifts by season).
