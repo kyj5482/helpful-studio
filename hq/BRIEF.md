@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 09:55 UTC (PLANNER-LIGHT §44 discovery audit) · Prev: 08:55 UTC QA X6 29/29 · Prev2: 07:55 UTC PRODUCT alias-city labels
+Updated: 2026-12-19 10:55 UTC (GROWTH X4 close-out + Mexico FAQ) · Prev: 09:55 UTC PLANNER-LIGHT §44 · Prev2: 08:55 UTC QA X6 29/29
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -34,7 +34,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
-1. X4 GROWTH (by 12-26): DONE for etiquette guide + llms (auto-expire 01-04). Remaining: scan other guides/START-HERE for winter-only lines ('this winter' Vancouver/Alberta replies valid to 03-13 — OK); verify LIVE after first deploy on/after 01-05 that year-end block is gone.
+1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (next idea: Saskatchewan/Regina + Yukon permanent-time line in EST/PST guide FAQ, zoneinfo-verified).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log).
@@ -44,6 +44,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 10:55 GROWTH: X4 scan done; EST/PST guide FAQ 'Is Mexico City on Central time?' (no DST since 2022) + llms line; Vancouver pairs LIVE-verified vs tz 2026e.
 - 12-19 09:55 PLANNER-LIGHT §44: 0 indexed pages; root robots 404 → sitemap undiscoverable w/o Search Console; new ask queued for Mon weekly; no prune.
 - 12-19 08:55 QA X6: LIVE qa-all 29/29; API health/headers OK; note endpoint = POST /api/note (empty → 400); clock 390 OK; CI 30/30 green; cost $0.
 - 12-19 07:55 PRODUCT: typed 'mumbai' showed as Kolkata/KOL → app.js NICK/nickOf keeps alias city name (row, chip, grid tag, title; session only, zone id unchanged); guests.playwright guard; pre-deploy LIVE qa-all 29/29.
