@@ -34,7 +34,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 
 - **Writing EST in July.** New York is on EDT in summer. Most calendar apps will still convert correctly if you send an invite, but a plain-text time will mislead people.
 - **Arizona and Hawaii do not change clocks.** Phoenix is MST all year, so in summer it matches Los Angeles (PDT), not Denver.
-- **"PT" and "MT" no longer cover western Canada.** British Columbia, Alberta and Manitoba moved forward on March 8, 2026 and did not move back on November 1, 2026 (IANA tz database 2026e). Vancouver now stays on UTC−7 all year, so from November to March it is one hour ahead of Los Angeles ([Vancouver–Los Angeles overlap table](../../meet/time/vancouver-and-los-angeles/)), and an updated phone may label it "MST". For a guest in Vancouver, Calgary or Winnipeg, name the city, not PT, MT or CT.
+- **"PT" and "MT" no longer cover western Canada.** British Columbia, Alberta and Manitoba moved forward on March 8, 2026 and did not move back on November 1, 2026 (IANA tz database 2026e). Vancouver now stays on UTC−7 all year, so from November to March it is one hour ahead of Los Angeles ([Vancouver–Los Angeles overlap table](../../meet/time/vancouver-and-los-angeles/)), and an updated phone may label it "MST". For a guest in Vancouver, Calgary or Winnipeg, name the city, not PT, MT or CT. The same shift hits Calgary and Winnipeg: from November to mid-March, Calgary is one hour ahead of Denver and Winnipeg is one hour ahead of Chicago (Winnipeg then matches New York and Toronto).
 - **CST is not only US Central.** It also means China Standard Time and Cuba Standard Time. IST can mean India, Israel or Ireland.
 - **Recurring meetings drift.** A weekly "9 AM PT" call stays at 9 AM for Los Angeles but moves by an hour for London or Berlin when only one side changes clocks.
 
@@ -57,3 +57,7 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 **Which US states do not observe daylight saving?** Arizona (except the Navajo Nation) and Hawaii stay on standard time all year, as do US territories such as Puerto Rico.
 
 **Is Vancouver on PST or PDT?** Neither label fits any more. Since November 2026 British Columbia keeps UTC−7 all year (tz database 2026e), the same clock time as Los Angeles in summer but one hour ahead of it in winter. Write "9:00 AM Vancouver" and let the calendar convert; if a device still shows Vancouver on PST, update its operating system.
+
+**Is Calgary on the same time as Denver?** Only from mid-March to early November. Since November 2026 Alberta keeps UTC−6 all year (tz database 2026e), while Denver drops back to MST (UTC−7). So Calgary is one hour ahead of Denver from November 1, 2026 to March 14, 2027 and again from November 7, 2027; between March 14 and November 7, 2027 they show the same clock time.
+
+**Is Winnipeg on the same time as Chicago?** Only in summer. Manitoba keeps UTC−5 all year since November 2026, so in winter (November 1, 2026 to March 14, 2027) Winnipeg is one hour ahead of Chicago and on the same clock time as New York and Toronto. From March 14 to November 7, 2027 Winnipeg matches Chicago again and is one hour behind New York.

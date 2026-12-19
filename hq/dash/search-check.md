@@ -109,3 +109,4 @@
 - 2026-12-18 11:05 UTC: 'meeting poll different time zones no sign up guests local working hours' → 0 own (50th day); results Calendly, Koalendar (free no-sign-up poll + separate working-hour planner = new similar tool), Zoom, Doodle, Morgen, meetergo.
 | 2026-12-18 16:05 UTC | growth | Waitangi Day 2027 Saturday Mondayised Monday 8 February | not own-visibility check (fact check): newswire.co.nz, nztax.tools, employment.govt.nz confirm observed Mon Feb 8 2027 → etiquette guide Jan–Feb 2027 section |
 - 2026-12-18 20:55 UTC GROWTH: Vancouver–LA SERP = all 'same time' (wrong since BC kept UTC−7); own 0. → added that pair page.
+- 2026-12-19 00:57 UTC GROWTH: 'Calgary Denver time difference' SERP = 24timezones/aviability 'same time' (wrong in winter); own 0. → EST/PST guide FAQs Calgary–Denver + Winnipeg–Chicago, llms line.
