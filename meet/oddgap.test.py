@@ -4,14 +4,19 @@ short answers on /meet/time/<a>-and-<b>/ pages (added 12-14 23:25 by build_meet_
 Uses only zoneinfo at 12:00 UTC per day (not the builder's math): every day inside a span has |gap| = N,
 the day before/after does not, and the 9 AM example holds mid-span. Usage: python3 meet/oddgap.test.py [siteBase]
 (no arg = local built files). Exit = number of failures (also fails if < 20 pages carry the sentence)."""
-import re, glob, sys, html, datetime as dt, urllib.request
+import re, glob, sys, html, time, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
 sys.path.insert(0, '.'); from build_meet_time import C, YEAR
 base = sys.argv[1].rstrip('/') + '/' if len(sys.argv) > 1 else None
 slugs = sorted(p.split('/')[2] for p in glob.glob('meet/time/*-and-*/index.html'))
 def get(slug):
     if not base: return open(f'meet/time/{slug}/index.html', encoding='utf-8').read()
-    return urllib.request.urlopen(f'{base}meet/time/{slug}/', timeout=20).read().decode()
+    req = urllib.request.Request(f'{base}meet/time/{slug}/', headers={'User-Agent': 'oddgap-test HSQA'})
+    for i in range(3):  # QA 12-19: one transient fetch error failed LIVE qa-all; retry before failing
+        try: return urllib.request.urlopen(req, timeout=20).read().decode()
+        except Exception:
+            if i == 2: raise
+            time.sleep(2 * (i + 1))
 def gap(za, zb, d):
     u = dt.datetime(d.year, d.month, d.day, 12, tzinfo=dt.timezone.utc)
     return (u.astimezone(ZoneInfo(zb)).utcoffset() - u.astimezone(ZoneInfo(za)).utcoffset()).total_seconds() / 3600
