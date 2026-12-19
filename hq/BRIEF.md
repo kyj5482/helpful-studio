@@ -46,7 +46,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-19 22:55 PRODUCT: Seoul org + Auckland/Chicago walk → grid guest tags now show the guest's weekday when their date differs ('CHI Sun 6p'; 390 fit grid 'CHI Su 6p'; 3 guests at 390 skip it); guests guard; LIVE qa-all 29/29 pre-deploy. 22:25 PLANNER fire skipped by scheduler → next slot-4 = 12-20 00:25 UTC (FULL after views row ~00:10).
+- 12-19 22:55 PRODUCT: Seoul org + Auckland/Chicago walk → grid guest tags now show the guest's weekday when their date differs ('CHI Sun 6p'; 390 fit grid 'CHI Su 6p'; 3 guests at 390 skip it); guests guard; LIVE qa-all 29/29 pre-deploy. 22:25 PLANNER fire skipped by scheduler → next slot-4 = 12-20 02:25 UTC (6:25 PM PT; FULL after views row ~00:10). Slack 14:55 PT msg wrongly said PLANNER 4:25 PM PT → next msg should correct.
 - 12-19 21:55 DISTRIBUTION X5: kit 20 links 200; report.py unchanged (humans 0, E4 3/5); 21:25 QA fire skipped by scheduler; docs only.
 - 12-19 20:55 GROWTH: EST/PST guide FAQs Phoenix/Navajo + Hawaii + llms line; local crawl 823 FAQ PASS.
 - 12-19 18:55 QA X6: LIVE qa-all 29/29; reversed pair slug redirect OK; cost $0.
