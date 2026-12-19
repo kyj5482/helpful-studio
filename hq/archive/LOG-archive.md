@@ -118,3 +118,4 @@
 - 12-15 10:55 GROWTH: etiquette guide year-end holidays section + 2 FAQs (Dec 28 substitute, Lunar NY Feb 6 2027)
 2026-12-15 11:25 UTC | QA | LIVE qa-all 25/25 PASS; API health/headers ok; privacy accurate; no code change
 2026-12-15 14:26 UTC | DISTRIBUTION | report.py pre-tracking poll note (7d '1' = pre-12-11 test); START-HERE ④ year-end holiday reply; holiday LIVE PASS
+2026-12-15 15:56 UTC | GROWTH | etiquette guide + llms: Mon Jan 4, 2027 holiday (NZ + Scotland) bullet + FAQ; Overlap Jan 4 Auckland flag mentioned
