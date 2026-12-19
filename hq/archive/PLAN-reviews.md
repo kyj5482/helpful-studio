@@ -166,3 +166,22 @@ WebSearch 1 ("kyj5482.github.io" helpful-studio meet) → 0 own (44th day); no n
 Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
 Agenda for FULL (first after 12-16 00:10 UTC) unchanged from §35 (cadence/Slack-volume proposal to founder if 12-15 humans = 0).
 
+
+## 37. Review 2026-12-15 14:55 UTC (12-15 6:55 AM PT) — PLANNER-LIGHT
+No new data since §36 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §36: holiday substitute days (Dec 28, NZ Jan 4), etiquette rawmd fix, LIVE qa-all 25/25, report.py pre-tracking poll note, ④ holiday reply.
+WebSearch 1 (holiday-aware cross-zone poll) → 0 own (45th day); results = Doodle/Cal.com/Outlook holiday overlays (manual, organizer-side) → per-guest-city substitute-day note in the poll is a legit kit detail, still no 'only' claim.
+Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Agenda for FULL (first after 12-16 00:10 UTC) unchanged from §35.
+
+## 38. Review 2026-12-15 17:25 UTC (12-15 9:25 AM PT) — PLANNER-LIGHT
+No new data since §37 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issue #3 moot; notes 0. Since §37: calendar month-jump fix, Jan 4 2027 guide/llms fact, holiday-dates test (qa-all 26), kit ② pre-send-grid title.
+WebSearch 1 (domain + 'Overlap meeting poll') → 0 own (45th day). NEW: peerlist.io 'Overlap' (shared availability grid, single link) ranks for the brand words → 3rd name collision; bare 'Overlap' is not searchable for us → every listing/kit/OG title keeps 'Overlap: Time Zone Meeting Poll' (already the rule); no rename now (no traffic to lose, decide only if a listing lands).
+Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Agenda for FULL (first after 12-16 00:10 UTC) unchanged from §35 (archived): if 12-15 humans = 0 → ask founder to cut Slack volume/cadence.
+
+## 39. Review 2026-12-15 19:55 UTC (12-15 11:55 AM PT) — PLANNER-LIGHT
+No new data since §38 (12-15 page×ref row lands ~00:10 UTC 12-16); founder Slack 24 h: none (all 🤖); issues none actionable; notes 0. Since §38: 'Reset to 9a–5p' honesty fix, etiquette workweek facts, GoatCounter disclosure + thirdparty guard (qa-all 27), kit ④ privacy reply.
+WebSearch 1 (free cross-zone poll, no sign-up, guests' working hours) → 0 own (45th day). NEW: meetergo 'meeting timezone planner' (free, no sign-up) takes each participant's city + working hours and lists windows where all are awake; its separate meeting poll is also no-sign-up → the pre-shaded-grid wedge is now matched by a 4th tool (after Koalendar, aback-tools, nocal). Our honest claim stays the COMBO in one flow (shaded grid → one poll link → per-guest one-tap emails → final card with local times; no ads/cookies); never 'only'. Distribution next fire: re-check START-HERE ①/② wording for any implied uniqueness of the shaded grid.
+Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
+Agenda for FULL (first after 12-16 00:10 UTC): 12-15 humans; if 0 → propose cutting cadence/Slack volume; GoatCounter dedupe (v.js already counts home/guides).
+
