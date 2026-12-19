@@ -1,4 +1,3 @@
-2026-12-15 18:55 UTC | QA | privacy page discloses GoatCounter (26 pages); meet/thirdparty.test.py → qa-all 27
 2026-12-18 08:20 UTC | PRODUCT | voter empty save: native confirm → in-app two-tap; quickvote guard
 - 12-18 08:55 UTC QA: guest search keyboard a11y + kbd.playwright.js (qa-all 28).
 2026-12-18 09:55 UTC | PLANNER | PLAN §40 FULL: humans ≈0 (12-15 views coincide with agent activity; UA-only filter), no prune, X3 headless filter next, asks: '해도 돼' + '줄여'
@@ -10,3 +9,4 @@
 2026-12-19 02:05 UTC | DISTRIBUTION | START-HERE ④ Calgary/Winnipeg reply draft (zoneinfo-verified, links 200); KPIs unchanged (DAU 0)
 2026-12-19 04:55 UTC | PLANNER | §43 FULL: humans 0 (X3 confirmed); pair/hub KEEP; E4 → 01-11; BRIEF compacted
 - 2026-12-19 07:55 UTC PRODUCT: alias-city labels (Mumbai stays Mumbai) + guard.
+- 2026-12-19 08:55 UTC QA: LIVE qa-all 29/29; health/headers/note-400 OK; cost $0; no code change.
