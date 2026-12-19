@@ -68,6 +68,13 @@ const { chromium } = require('playwright');
     const nv = await p.evaluate(() => JSON.parse(localStorage.getItem('meetMock')).abcdefabcdef.votes.Noah);
     ok(dlg === 0 && Array.isArray(nv) && nv.length === 0, vw + 'px empty save: 2nd tap saves "none work" (' + JSON.stringify(nv) + ', dialogs ' + dlg + ')');
     p.off('dialog', onD);
+    // 12-19 PRODUCT: organizer share screen → no fixed save bar until the organizer taps a time (one primary CTA: Copy guest link).
+    await p.evaluate(() => { localStorage.setItem('org_abcdefabcdef', 'x'); localStorage.removeItem('name_abcdefabcdef'); });
+    await p.goto(base + '#/p/abcdefabcdef'); await p.reload(); await p.waitForSelector('.days .slot');
+    const barVis = () => p.evaluate(() => { const b = document.querySelector('.bar'); return !!b && getComputedStyle(b).display !== 'none'; });
+    const ob1 = await barVis(); await p.click('.days .slot >> nth=0'); const ob2 = await barVis();
+    ok(!ob1 && ob2, vw + 'px organizer: save bar hidden until a time is tapped (' + ob1 + ' → ' + ob2 + ')');
+    await p.evaluate(() => localStorage.removeItem('org_abcdefabcdef'));
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
   }

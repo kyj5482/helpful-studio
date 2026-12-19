@@ -371,7 +371,8 @@ async function viewPoll(id, q) {
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
   }
   // 12-18: native confirm() on an empty save → in-app two-tap (no default-looking dialogs; guests who can make none still answer).
-  function updBar() { if (mine.size) noneArm = false; const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); saveBtn.textContent = done ? 'Saved ✓' : noneArm ? 'None work · tap to save' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
+  // 12-19 PRODUCT: organizer's share screen showed the fixed 'Your name / Save my times' bar before any pick → a 2nd primary CTA next to 'Copy guest link'. Organizer sees it only after tapping a time.
+  function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); saveBtn.textContent = done ? 'Saved ✓' : noneArm ? 'None work · tap to save' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || z.split('/').pop().replace(/_/g, ' '); }
   function finalZones() { let pz = []; try { pz = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
