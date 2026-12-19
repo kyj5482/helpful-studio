@@ -46,7 +46,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-19 20:55 GROWTH: EST/PST guide FAQs 'Is Phoenix on Mountain or Pacific time?' (Phoenix = Vancouver = Whitehorse all year since Nov 2026) + 'How far behind is Hawaii?' + llms line; local crawl 823 FAQ PASS.
+- 12-19 20:55 GROWTH: EST/PST guide FAQs 'Is Phoenix on Mountain or Pacific time?' (Phoenix = Vancouver = Whitehorse all year since Nov 2026) + 'How far behind is Hawaii?' + llms line; local crawl 823 FAQ PASS. Slack wrongly said next = 1:25 PM PT product; 21:25 UTC = slot 2 QA → next msg should correct.
 - 12-19 19:55 PLANNER-LIGHT §46: no founder msgs; no prune; asks unchanged (Mon weekly); docs only.
 - 12-19 18:55 QA X6: LIVE qa-all 29/29; pages/API/headers OK; reversed pair slug redirect + 390 pair page OK; cost $0; no code change.
 - 12-19 17:55 PRODUCT: default poll name 'Meeting with Singapore, Toronto' read oddly to the Singapore guest → 'Berlin · Singapore · Toronto meeting' (all cities incl. organizer) + Name placeholder 'Default: …'; guests guard; LIVE qa-all 29/29 pre-deploy, post-deploy guests/two-minute PASS. 17:25 PLANNER fire was skipped by scheduler.
