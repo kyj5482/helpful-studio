@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 16:55 UTC (DISTRIBUTION X5) · Prev: 15:55 UTC GROWTH fact fix · Prev2: 14:55 UTC PLANNER-LIGHT §45
+Updated: 2026-12-19 17:55 UTC (PRODUCT) · Prev: 16:55 UTC DISTRIBUTION X5 · Prev2: 15:55 UTC GROWTH fact fix
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -45,10 +45,10 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 17:55 PRODUCT: default poll name 'Meeting with Singapore, Toronto' read oddly to the Singapore guest → 'Berlin · Singapore · Toronto meeting' (all cities incl. organizer) + Name placeholder 'Default: …'; guests guard; LIVE qa-all 29/29 pre-deploy, post-deploy guests/two-minute PASS. 17:25 PLANNER fire was skipped by scheduler.
 - 12-19 16:55 DISTRIBUTION X5: kpi.yml one-row-per-day fix (duplicate 12-19 rows recurred); stale 12-19 row dropped; humans 0; no drafts. Slack said next = 9:25 PT product, but 17:25 UTC = slot 4 PLANNER → next PLANNER msg should correct.
 - 12-19 15:55 GROWTH: EST/PST guide FAQ 'Do Saskatchewan and Yukon change their clocks?' (Regina=Calgary, Whitehorse=Vancouver all year) + llms line; crawl 822 FAQ PASS.
 - 12-19 14:55 PLANNER-LIGHT §45: no founder msgs; repo page unindexed (new evidence); no prune; asks unchanged (Mon weekly).
 - 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0. 
 - 12-19 12:55 PRODUCT: organizer share screen hid nothing → fixed 'Your name / Save my times' bar competed with 'Copy guest link' at 0 picks → .bar.orgidle (organizer only, until a tap); quickvote guard; pre-deploy LIVE qa-all 28/29 (pwa flake, re-run PASS).
-- 12-19 11:55 DISTRIBUTION X5: kit 18 links 200; Jan 5–7 copy + Jan–Feb holiday weekdays re-verified; humans 0 (streak 3 d); no drafts.
 - 12-19 10:55 GROWTH: X4 scan done; EST/PST guide FAQ 'Is Mexico City on Central time?' (no DST since 2022) + llms line; Vancouver pairs LIVE-verified vs tz 2026e.
