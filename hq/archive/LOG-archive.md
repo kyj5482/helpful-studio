@@ -120,3 +120,4 @@
 2026-12-15 14:26 UTC | DISTRIBUTION | report.py pre-tracking poll note (7d '1' = pre-12-11 test); START-HERE ④ year-end holiday reply; holiday LIVE PASS
 2026-12-15 15:56 UTC | GROWTH | etiquette guide + llms: Mon Jan 4, 2027 holiday (NZ + Scotland) bullet + FAQ; Overlap Jan 4 Auckland flag mentioned
 - 2026-12-15T18:00:53Z PRODUCT: no-guest auto-select label honesty (app.js autoLabel) + touch test checks.
+2026-12-18 08:20 UTC | PRODUCT | voter empty save: native confirm → in-app two-tap; quickvote guard
