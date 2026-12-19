@@ -25,6 +25,9 @@ const { chromium } = require('playwright');
     await p.fill(gi, 'mumbai'); const mrow = (await p.textContent('.results li >> nth=0')).trim(); await p.press(gi, 'Enter');
     const chips = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent)); const gp3 = await p.$$eval('.agrid .gp', a => a.slice(0, 3).map(x => x.textContent));
     ok(/^Mumbai.*Kolkata time/.test(mrow) && chips.some(t => /^Mumbai · /.test(t)) && /^MUM \d/.test(gp3[2] || ''), vw + 'px alias city "mumbai" stays Mumbai (row ' + mrow.slice(0, 30) + ' | tag ' + gp3[2] + ')');
+    // Default poll name names every city incl. the organizer's (guest no longer reads 'Meeting with <my own city>'); placeholder previews it.
+    const ph = await p.getAttribute('#title', 'placeholder');
+    ok(ph === 'Default: Seoul · New York · Berlin · Mumbai meeting', vw + 'px title placeholder previews default name (' + ph + ')');
     const slots = ['2027-01-12T00:00:00.000Z', '2027-01-12T01:00:00.000Z'];
     await p.evaluate(s => { localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 30, finalSlot: null }, org: 'x', votes: { Mina: [s[0]] } } })); localStorage.setItem('org_abcdefabcdef', 'x'); localStorage.setItem('zones_abcdefabcdef', JSON.stringify(['Asia/Seoul', 'Europe/Berlin'])); }, slots);
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('text=Personal emails per guest');
