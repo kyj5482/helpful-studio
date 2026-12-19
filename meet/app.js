@@ -52,6 +52,9 @@ const ZINFO = {}; GEO.zones.forEach(([id, lat, lon, country]) => ZINFO[id] = { i
 if (!ZINFO[MY_TZ]) { const o = { id: MY_TZ, lat: 0, lon: 0, country: '', city: MY_TZ.split('/').pop().replace(/_/g, ' ') }; ZINFO[MY_TZ] = o; GEO.zones.push([MY_TZ, 0, 0, '']); }
 const ALIAS = { 'America/Los_Angeles': 'pst pdt pacific california seattle san francisco', 'America/New_York': 'est edt eastern new york nyc boston miami', 'America/Chicago': 'cst cdt central texas dallas houston', 'America/Denver': 'mst mdt mountain colorado utah', 'America/Phoenix': 'arizona', 'America/Anchorage': 'alaska akst', 'Pacific/Honolulu': 'hawaii hst', 'Asia/Kolkata': 'ist india delhi mumbai bangalore', 'Asia/Seoul': 'kst korea south korea', 'Asia/Tokyo': 'jst japan', 'Asia/Shanghai': 'china beijing cst', 'Asia/Singapore': 'sgt', 'Asia/Dubai': 'uae gst', 'Europe/London': 'gmt bst uk britain england', 'Europe/Paris': 'cet cest france', 'Europe/Berlin': 'germany cet', 'Australia/Sydney': 'aest aedt australia', 'UTC': 'utc gmt zulu', 'America/Toronto': 'canada', 'America/Sao_Paulo': 'brazil brt', 'Africa/Johannesburg': 'sast south africa' };
 function zlabel(id) { const z = ZINFO[id] || { city: id }; return z.city; }
+// Short grid tag per guest city: multi-word cities use initials (New York → NY, not 'NEW' which reads like a badge); dupes fall back to 4 letters.
+function ztag(id, all) { const f = c => { const w = c.split(/[\s\-]+/).filter(x => /^\p{L}/u.test(x)); return (w.length > 1 ? w.map(x => x[0]).join('').slice(0, 3) : c.slice(0, 3)).toUpperCase(); };
+  const c = zlabel(id), a = f(c); return all && all.some(o => o !== id && f(zlabel(o)) === a) ? c.replace(/\s/g, '').slice(0, 4).toUpperCase() : a; }
 function zabbr(id, when = new Date()) { try { const p = new Intl.DateTimeFormat('en-US', { timeZone: id, timeZoneName: 'short' }).formatToParts(when).find(x => x.type === 'timeZoneName'); return p ? p.value : ''; } catch { return ''; } }
 function zoff(id) { const m = TZ.offsetMin(Date.now(), id); const s = m < 0 ? '−' : '+', a = Math.abs(m); return 'UTC' + s + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''); }
 // 'GMT+5:30'-style names only repeat the UTC offset; show them as '' (picker) or as '<City> time' (voter labels).
@@ -249,7 +252,7 @@ function viewHome() {
     for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
         const f = fitFor(ms), on = st.avail.has(key(d, t));
-        const sub = gz.flatMap((g, i) => [i ? el('i', { class: 'gs' }, ' · ') : '', el('i', { class: 'gp' }, zlabel(g).slice(0, 3).toUpperCase() + ' ' + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p'))]).filter(Boolean);
+        const sub = gz.flatMap((g, i) => [i ? el('i', { class: 'gs' }, ' · ') : '', el('i', { class: 'gp' }, ztag(g, gz) + ' ' + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p'))]).filter(Boolean);
         grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub.length ? el('span', { class: 'gl' }, ...sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
     // Resize handles: drag the grip on a block's top/bottom edge to shorten or extend it (tapping cells still works).
     const handle = (b, edge, d) => { const h = el('span', { class: 'rh ' + edge, title: 'Drag to resize', 'aria-hidden': 'true' });
