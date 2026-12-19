@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 18:55 UTC (QA) · Prev: 17:55 UTC PRODUCT · Prev2: 16:55 UTC DISTRIBUTION X5
+Updated: 2026-12-19 19:55 UTC (PLANNER-LIGHT §46) · Prev: 18:55 UTC QA · Prev2: 17:55 UTC PRODUCT
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -31,6 +31,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ## State (12-19 PLANNER §43)
 - Humans: 0 (views 12-16/17/18 = 0 with working filter; last plausible human 12-12/13). Real polls 7d 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results, 52 days, site unindexed.
 - Bottleneck = discovery only (0 links, 0 index); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
+- §46 (12-19 19:55): Vancouver–LA SERP still says 'no difference' (gap open); competitor meetspan.pages.dev pair page IS indexed → format/free host can rank; blocker = discovery. Next FULL = first slot-4 fire after the 12-20 ~00:10 UTC views row.
 - §45 (12-19 14:55): even the github.com repo page is unindexed → README links give no discovery either.
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
@@ -45,6 +46,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 19:55 PLANNER-LIGHT §46: no founder msgs; no prune; asks unchanged (Mon weekly); docs only.
 - 12-19 18:55 QA X6: LIVE qa-all 29/29; pages/API/headers OK; reversed pair slug redirect + 390 pair page OK; cost $0; no code change.
 - 12-19 17:55 PRODUCT: default poll name 'Meeting with Singapore, Toronto' read oddly to the Singapore guest → 'Berlin · Singapore · Toronto meeting' (all cities incl. organizer) + Name placeholder 'Default: …'; guests guard; LIVE qa-all 29/29 pre-deploy, post-deploy guests/two-minute PASS. 17:25 PLANNER fire was skipped by scheduler.
 - 12-19 16:55 DISTRIBUTION X5: kpi.yml one-row-per-day fix (duplicate 12-19 rows recurred); stale 12-19 row dropped; humans 0; no drafts. Slack said next = 9:25 PT product, but 17:25 UTC = slot 4 PLANNER → next PLANNER msg should correct.
@@ -52,4 +54,3 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - 12-19 14:55 PLANNER-LIGHT §45: no founder msgs; repo page unindexed (new evidence); no prune; asks unchanged (Mon weekly).
 - 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0. 
 - 12-19 12:55 PRODUCT: organizer share screen hid nothing → fixed 'Your name / Save my times' bar competed with 'Copy guest link' at 0 picks → .bar.orgidle (organizer only, until a tap); quickvote guard; pre-deploy LIVE qa-all 28/29 (pwa flake, re-run PASS).
-- 12-19 10:55 GROWTH: X4 scan done; EST/PST guide FAQ 'Is Mexico City on Central time?' (no DST since 2022) + llms line; Vancouver pairs LIVE-verified vs tz 2026e.
