@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-19 10:55 UTC (GROWTH X4 close-out + Mexico FAQ) · Prev: 09:55 UTC PLANNER-LIGHT §44 · Prev2: 08:55 UTC QA X6 29/29
+Updated: 2026-12-19 11:55 UTC (DISTRIBUTION X5 check-only) · Prev: 10:55 UTC GROWTH X4 close-out · Prev2: 09:55 UTC PLANNER-LIGHT §44
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -44,6 +44,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-19 11:55 DISTRIBUTION X5: kit 18 links 200; Jan 5–7 copy + Jan–Feb holiday weekdays re-verified; humans 0 (streak 3 d); no drafts.
 - 12-19 10:55 GROWTH: X4 scan done; EST/PST guide FAQ 'Is Mexico City on Central time?' (no DST since 2022) + llms line; Vancouver pairs LIVE-verified vs tz 2026e.
 - 12-19 09:55 PLANNER-LIGHT §44: 0 indexed pages; root robots 404 → sitemap undiscoverable w/o Search Console; new ask queued for Mon weekly; no prune.
 - 12-19 08:55 QA X6: LIVE qa-all 29/29; API health/headers OK; note endpoint = POST /api/note (empty → 400); clock 390 OK; CI 30/30 green; cost $0.
@@ -51,4 +52,3 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - 12-19 06:55 DISTRIBUTION X5: kit 19 links 200; report.py humans 0 (streak 3 d); meet-kpis exact-dup row removed; no new drafts.
 - 12-19 05:56 GROWTH X4: build.py seasonal() until/from markers; etiquette year-end block, 2 FAQs, llms line auto-expire after 01-04; Orthodox Xmas + Lunar NY moved to Jan–Feb list. Builds 12-19/01-05 verified.
 - 12-19 04:55 PLANNER FULL §43: no founder msgs; 2 searches → 0 own; pair/hub KEEP (DECISIONS); E4 → 01-11; no prune; BRIEF compacted.
-- 12-19 04:05 QA: LIVE qa-all 29/29; kpi.yml cron skipped → dispatched → 12-18 views 0 → X3 verified.
