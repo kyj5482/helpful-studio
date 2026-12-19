@@ -121,3 +121,5 @@
 2026-12-15 15:56 UTC | GROWTH | etiquette guide + llms: Mon Jan 4, 2027 holiday (NZ + Scotland) bullet + FAQ; Overlap Jan 4 Auckland flag mentioned
 - 2026-12-15T18:00:53Z PRODUCT: no-guest auto-select label honesty (app.js autoLabel) + touch test checks.
 2026-12-18 08:20 UTC | PRODUCT | voter empty save: native confirm → in-app two-tap; quickvote guard
+- 12-18 08:55 UTC QA: guest search keyboard a11y + kbd.playwright.js (qa-all 28).
+2026-12-18 09:55 UTC | PLANNER | PLAN §40 FULL: humans ≈0 (12-15 views coincide with agent activity; UA-only filter), no prune, X3 headless filter next, asks: '해도 돼' + '줄여'
