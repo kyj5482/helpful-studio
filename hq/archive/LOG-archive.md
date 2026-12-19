@@ -119,3 +119,4 @@
 2026-12-15 11:25 UTC | QA | LIVE qa-all 25/25 PASS; API health/headers ok; privacy accurate; no code change
 2026-12-15 14:26 UTC | DISTRIBUTION | report.py pre-tracking poll note (7d '1' = pre-12-11 test); START-HERE ④ year-end holiday reply; holiday LIVE PASS
 2026-12-15 15:56 UTC | GROWTH | etiquette guide + llms: Mon Jan 4, 2027 holiday (NZ + Scotland) bullet + FAQ; Overlap Jan 4 Auckland flag mentioned
+- 2026-12-15T18:00:53Z PRODUCT: no-guest auto-select label honesty (app.js autoLabel) + touch test checks.
