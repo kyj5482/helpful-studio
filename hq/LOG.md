@@ -1,4 +1,3 @@
-2026-12-15 15:56 UTC | GROWTH | etiquette guide + llms: Mon Jan 4, 2027 holiday (NZ + Scotland) bullet + FAQ; Overlap Jan 4 Auckland flag mentioned
 2026-12-15 16:25 UTC | QA | LIVE qa-all 25/25 PASS; new holiday-dates.test.js (UK/NZ substitute days 2021–2028 vs published) → qa-all 26
 - 2026-12-15T18:00:53Z PRODUCT: no-guest auto-select label honesty (app.js autoLabel) + touch test checks.
 2026-12-15 18:55 UTC | QA | privacy page discloses GoatCounter (26 pages); meet/thirdparty.test.py → qa-all 27
@@ -10,3 +9,4 @@
 - 2026-12-18 17:08 UTC (9:08 AM PT 12-18 Fri) DIST: kit ④ Jan–Feb holidays reply; KPIs unchanged (0).
 2026-12-18 21:55 UTC | DISTRIBUTION | START-HERE ④ BC reply → Vancouver–LA pair link; Jan–Feb reply app-flag note; KPIs unchanged (DAU 0)
 2026-12-19 00:05 UTC | QA | LIVE qa-all 29/29 PASS; headers/API/pages OK; no code change (regression-only); cost $0
+2026-12-19 02:05 UTC | DISTRIBUTION | START-HERE ④ Calgary/Winnipeg reply draft (zoneinfo-verified, links 200); KPIs unchanged (DAU 0)
