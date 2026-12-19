@@ -58,6 +58,8 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 
 **Is Vancouver on PST or PDT?** Neither label fits any more. Since November 2026 British Columbia keeps UTC−7 all year (tz database 2026e), the same clock time as Los Angeles in summer but one hour ahead of it in winter. Write "9:00 AM Vancouver" and let the calendar convert; if a device still shows Vancouver on PST, update its operating system.
 
+**Is Mexico City on Central time?** Only in winter. Mexico ended daylight saving in October 2022, so Mexico City (and most of Mexico) stays on UTC−6 all year: from November to mid-March it matches Chicago, and from mid-March to early November it is one hour behind Chicago (the same clock as Denver). Cancún stays on UTC−5 all year. Border cities such as Tijuana, Ciudad Juárez and Matamoros still switch on the US dates. For a poll with Mexico City guests, write the city, not "CT" (see [Mexico City and London](../../meet/time/mexico-city-and-london/) for how the gap to Europe shifts by season).
+
 **Is Calgary on the same time as Denver?** Only from mid-March to early November. Since November 2026 Alberta keeps UTC−6 all year (tz database 2026e), while Denver drops back to MST (UTC−7). So Calgary is one hour ahead of Denver from November 1, 2026 to March 14, 2027 and again from November 7, 2027; between March 14 and November 7, 2027 they show the same clock time.
 
 **Is Winnipeg on the same time as Chicago?** Only in summer. Manitoba keeps UTC−5 all year since November 2026, so in winter (November 1, 2026 to March 14, 2027) Winnipeg is one hour ahead of Chicago and on the same clock time as New York and Toronto. From March 14 to November 7, 2027 Winnipeg matches Chicago again and is one hour behind New York.
