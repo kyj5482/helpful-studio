@@ -36,9 +36,12 @@ jobs:
           r=json.load(open('q.json'))[0]['results'][0]
           os.makedirs('hq/dash',exist_ok=True)
           p='hq/dash/meet-kpis.csv'
-          new=not os.path.exists(p)
-          with open(p,'a') as f:
-              if new: f.write('date_utc,polls_total,polls_24h,polls_7d,votes_24h,votes_7d,finalized_total,real_polls_24h,real_polls_7d,real_votes_24h\n')
+          hdr='date_utc,polls_total,polls_24h,polls_7d,votes_24h,votes_7d,finalized_total,real_polls_24h,real_polls_7d,real_votes_24h\n'
+          today=str(datetime.datetime.utcnow().date())
+          # one row per UTC day: a re-run (cron + dispatch) replaces today's row instead of appending a duplicate
+          rows=[l for l in open(p).readlines()[1:] if l.strip() and not l.startswith(today+',')] if os.path.exists(p) else []
+          with open(p,'w') as f:
+              f.write(hdr); f.writelines(rows)
               f.write(f"{datetime.datetime.utcnow().date()},{r['polls_total']},{r['polls_24h']},{r['polls_7d']},{r['votes_24h']},{r['votes_7d']},{r['finalized_total']},{r['real_polls_24h']},{r['real_polls_7d']},{r['real_votes_24h']}\n")
           print(r)
           PY
