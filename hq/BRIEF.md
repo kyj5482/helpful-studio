@@ -44,7 +44,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0.
+- 12-19 13:55 QA X6: LIVE qa-all 28/29 (oddgap transient fetch; re-run 4× PASS) → oddgap.test.py retries 3× + HSQA UA; API/headers/pages OK; /feedback/ 390 OK; cost $0. (Slack said next = 6:25 PT 제품 — wrong: 14:25 UTC = slot 3 DISTRIBUTION; next fire add one-line 정정.)
 - 12-19 12:55 PRODUCT: organizer share screen hid nothing → fixed 'Your name / Save my times' bar competed with 'Copy guest link' at 0 picks → .bar.orgidle (organizer only, until a tap); quickvote guard; pre-deploy LIVE qa-all 28/29 (pwa flake, re-run PASS).
 - 12-19 11:55 DISTRIBUTION X5: kit 18 links 200; Jan 5–7 copy + Jan–Feb holiday weekdays re-verified; humans 0 (streak 3 d); no drafts.
 - 12-19 10:55 GROWTH: X4 scan done; EST/PST guide FAQ 'Is Mexico City on Central time?' (no DST since 2022) + llms line; Vancouver pairs LIVE-verified vs tz 2026e.
