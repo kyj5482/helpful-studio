@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-20 12:55 UTC (PRODUCT P2) · Prev: 11:55 UTC DISTRIBUTION · Prev2: 10:55 UTC GROWTH
+Updated: 2026-12-20 13:55 UTC (QA) · Prev: 12:55 UTC PRODUCT P2 · Prev2: 11:55 UTC DISTRIBUTION
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -39,21 +39,21 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 
 ## Open items (top, in order)
 0. PLANNER LIGHT DONE 09:55 (§48). Next slot-4 = 12:25 UTC LIGHT; next FULL = first slot-4 fire after 12-21 views row (~00:10 UTC 12-21).
-0a. Next fires: 13:25 UTC GROWTH · 13:55 QA (verify clock pill LIVE 390) · 14:25 DISTRIBUTION · 14:55 PLANNER LIGHT · 15:25 PRODUCT. 12:25 PLANNER LIGHT skipped by scheduler.
+0a. Next fires: 14:25 UTC DISTRIBUTION · 14:55 PLANNER LIGHT · 15:25 PRODUCT · 15:55 GROWTH · 16:25 QA. 13:25 GROWTH skipped by scheduler. Clock pill VERIFIED LIVE 13:55.
 0b. PRODUCT: P1 DONE 07:55; P2 DONE 12:55 (clock top pill #mkpolltop above fold, pwa guard). Next PRODUCT = funnel bugs only: walk clock pill → /meet/ at 390 as first user (guest chips pre-filled? step skip clear?).
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT: DRAFT already at top of hq/dash/weekly.md (12-20 06:55) → first slot-3 fire on Mon PT re-runs report.py 7 --weekly (12-14..12-20), replaces numbers, removes '초안'; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
-4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log).
+4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log). Small: clock default cities include UTC → /meet/?ref=clock guest chip 'UTC · UTC' (drop duplicate label or skip UTC in the deep link).
 5. If founder replies '해도 돼' → fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
 
 ## Founder asks (open, hq/dash/asks.csv; mention only on PLANNER/weekly)
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-20 13:55 QA X6: LIVE qa-all 30/30; clock pill LIVE 390/1000 OK (bottom 221 px, 0 errors, deep link works); 9 pages 200; API headers OK; cost $0. No code change.
 - 12-20 12:55 PRODUCT P2: clock '📅 Make a free poll with these N cities →' pill under subtitle (above fold 390); pwa +2 checks; LIVE pwa/two-minute(14/43/57 s)/converter/fcta PASS.
 - 12-20 11:55 DISTRIBUTION: kit 20 links 200; API 200; report.py DAU proxy 7 (12-19), funnel /meet/ 10→s4 1→0 created; weekly draft untouched (not Mon PT). Docs only.
 - 12-20 10:55 GROWTH: Africa guide wrongly said Morocco switches for Ramadan → fixed (permanent GMT since 2026-09-20, tz 2026e) + FAQ + llms.txt line (in build.py idx0 — llms.txt is generated, hand edits get overwritten); crawl/stale/tz PASS.
-- 12-20 09:55 PLANNER LIGHT §48: no founder msgs; no new data; 1 search check (0 own); no prune; asks unchanged. Docs only.
 - 12-20 08:55 QA X6: LIVE qa-all 30/30; 9 pages 200; API headers OK; /meet/privacy/ 390 clean; cost $0. 08:25 GROWTH skipped. No code change.
 - 12-20 07:55 PRODUCT: P1 calendar past-day grey by chosen zone (LA browser + Seoul: Sat 19 disabled); fcta +2 checks; local + LIVE fcta/two-minute(14/43/57 s)/steps/touch/quickvote PASS.
