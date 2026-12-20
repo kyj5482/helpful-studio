@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-20 04:55 UTC (PLANNER FULL §47) · Prev: 03:55 UTC QA · Prev2: 02:55 UTC PRODUCT
+Updated: 2026-12-20 05:55 UTC (GROWTH) · Prev: 04:55 UTC PLANNER FULL §47 · Prev2: 03:55 UTC QA
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -38,8 +38,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 
 ## Open items (top, in order)
 0. PLANNER DONE 04:55 (§47). Next slot-4 = 07:25 UTC (11:25 PM PT) LIGHT; next FULL after 12-21 views row (~00:10 UTC 12-21).
-0b. PRODUCT next (§47 P1): calendar 'today/past' uses the browser date, not 'Your time zone' → a fully-past day shows as selectable (cells are '—' now); grey such days in the calendar. Then §47 P2: clock 'Make a poll with these cities' CTA above the fold at 390 (only human entry path).
-1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; next idea: check us-europe-dst-gap-weeks guide 2027 gap-week dates vs tz 2026e, or Egypt/Morocco Ramadan DST facts in Africa/Middle East guides — facts only, no new pages).
+0b. PRODUCT next (§47 P1; 05:25 PRODUCT fire skipped by scheduler): calendar 'today/past' uses the browser date, not 'Your time zone' → a fully-past day shows as selectable (cells are '—' now); grey such days in the calendar. Then §47 P2: clock 'Make a poll with these cities' CTA above the fold at 390 (only human entry path).
+1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; next idea: Egypt/Morocco Ramadan DST facts in Africa/Middle East guides — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log).
@@ -49,10 +49,9 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-20 05:55 GROWTH: gap-weeks guide 2027 dates re-verified; EU/UK FAQ wording fixed; new FAQ Canada/Mexico gap weeks (BC/AB/MB permanent DST, Mexico UTC−6); crawl/stale/tz PASS.
 - 12-20 04:55 PLANNER FULL §47: 12-19 views = 1 probable human session; DAU est 1, gap 9,999; no prune; experiments P1/P2/G1; asks unchanged. Docs only.
 - 12-20 03:55 QA X6: LIVE qa-all 30/30; 9 pages 200; API headers OK; /blog/ 390 clean; cost $0. No code change.
 - 12-20 02:55 PRODUCT: clock→poll walk → floating Create pill + no past times; LIVE fcta/two-minute/steps/touch/quickvote/a11y PASS.
 - 12-20 01:55 DISTRIBUTION: 12-19 views pre-read → plausible human (see Open 0); funnel lead 0b for PRODUCT; report.py DAU proxy 7 (12-19). Docs only.
 - 12-20 00:55 GROWTH: hub 'By city' trailing '·' removed (build_meet_time.py); DST-dates guide never-change FAQ + Brazil/Mexico border/Paraguay (tz 2026e); crawl 825 FAQ PASS; kpi.yml dispatched (12-20 row missing). Next PLANNER FULL = 02:25 UTC (6:25 PM PT).
-- 12-19 23:55 QA X6: LIVE qa-all 29/29; API /api/health 200 + headers; empty /api/note 400; hub /meet/time/ 390 OK (nit for GROWTH: trailing '·' after last city in hub 'By city' list, build.py); cost $0; KPI 12-20 row due ~00:10. Slack 3:55 PM PT msg wrongly said 4:25 PM PT = growth; it is PRODUCT (00:25 UTC slot 0); growth = 4:55 PM PT → next msg should correct.
-- 12-19 22:55 PRODUCT: Seoul org + Auckland/Chicago walk → grid guest tags now show the guest's weekday when their date differs ('CHI Sun 6p'; 390 fit grid 'CHI Su 6p'; 3 guests at 390 skip it); guests guard; LIVE qa-all 29/29 pre-deploy. 22:25 PLANNER fire skipped by scheduler → next slot-4 = 12-20 02:25 UTC (6:25 PM PT; FULL after views row ~00:10). Slack 14:55 PT msg wrongly said PLANNER 4:25 PM PT → next msg should correct.
