@@ -138,15 +138,16 @@ function zoneMap(selected, pick) {
 }
 
 // ---------- calendar ----------
-function calendar(dates, onChange) {
-  const root = el('div'); const today = new Date(); let y = today.getFullYear(), m = today.getMonth();
-  const todayKey = today.toISOString().slice(0, 10).slice(0, 8) + String(today.getDate()).padStart(2, '0');
+// 12-20 P1: 'today'/'past' follow the organizer's chosen time zone (tzOf), not the browser date — an LA browser choosing Seoul at 11 PM Sat must see Sat as past.
+function calendar(dates, onChange, tzOf) {
+  const zkey = () => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: (tzOf && tzOf()) || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); } };
+  const root = el('div'); const tk0 = zkey(); let y = +tk0.slice(0, 4), m = +tk0.slice(5, 7) - 1;
   const key = (yy, mm, dd) => yy + '-' + String(mm + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
-  const tk = key(today.getFullYear(), today.getMonth(), today.getDate());
   function draw() {
+    const tk = zkey();
     const first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
     const grid = el('div', { class: 'cal' }, ...['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => el('div', { class: 'dow' }, d)), ...Array(first).fill(0).map(() => el('div')));
-    for (let d = 1; d <= n; d++) { const k = key(y, m, d); const b = el('button', { type: 'button', class: (dates.has(k) ? 'sel ' : '') + (k < tk ? 'past ' : '') + (k === tk ? 'today' : ''), 'aria-pressed': dates.has(k), onclick: () => { dates.has(k) ? dates.delete(k) : dates.add(k); onChange(); draw(); } }, String(d)); grid.append(b); }
+    for (let d = 1; d <= n; d++) { const k = key(y, m, d); const b = el('button', { type: 'button', class: (dates.has(k) ? 'sel ' : '') + (k < tk ? 'past ' : '') + (k === tk ? 'today' : ''), 'aria-pressed': dates.has(k), ...(k < tk && !dates.has(k) ? { disabled: true, title: 'Already over in your time zone' } : {}), onclick: () => { dates.has(k) ? dates.delete(k) : dates.add(k); onChange(); draw(); } }, String(d)); grid.append(b); }
     root.replaceChildren(el('div', { class: 'calhead' }, el('button', { type: 'button', class: 'sec', 'aria-label': 'Previous month', onclick: () => { m--; if (m < 0) { m = 11; y--; } draw(); } }, '‹'), el('b', {}, new Date(y, m, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' })), el('button', { type: 'button', class: 'sec', 'aria-label': 'Next month', onclick: () => { m++; if (m > 11) { m = 0; y++; } draw(); } }, '›')), grid);
   }
   // 12-15d: quick-pick chips ('Next week' on Dec 29 → Jan 4–8) left the calendar on the old month with nothing shown selected → jump to the month holding most picked days.
@@ -178,7 +179,7 @@ function viewHome() {
     function paint() { val.textContent = durFmt(st.dur); [...chips.children].forEach((b, i) => b.classList.toggle('on', [30, 60, 90, 120][i] === st.dur)); }
     paint(); return el('div', {}, w, chips); })();
   const stepS = seg([[60, 'Every hour'], [30, 'Every 30 min']], () => st.step, v => { st.step = v; st.avail.clear(); st.touched = false; });
-  const cal = calendar(st.dates, () => refresh(true));
+  const cal = calendar(st.dates, () => refresh(true), () => st.tz);
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const setDays = list => { st.dates.clear(); list.forEach(d => st.dates.add(iso(d))); st.touched = false; cal.show(); refresh(true); };
   const wk = (offset) => { const t = new Date(); const out = []; for (let i = 1; out.length < 5 && i < 30; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); if (d.getDay() % 6) { if (offset === 0 || d.getDay() === 1 || out.length) out.push(d); } } return out; };
@@ -315,7 +316,7 @@ function viewHome() {
   const linkCue = fromLink ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.'), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : null;
   const root = el('div', {}, myPollsCard(),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), linkCue, gbox,
-      el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); refresh(true); })), 'meet_s2'),
+      el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); st.touched = false; drawG(); cal.redraw(); refresh(true); })), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal, dsum, holn), 'meet_s3'),
     card4,

@@ -31,5 +31,13 @@ const BASE = (process.argv[2] || 'http://localhost:8765/meet/').replace(/index\.
   const h = new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul', hour: 'numeric', hour12: false }) | 0;
   const past = await p.$$eval('#hours .ac[data-k]', (els, d) => els.filter(e => e.dataset.k.startsWith(d)).map(e => +e.dataset.k.split('|')[1]), new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' }));
   ok(past.every(t => t / 60 >= h), 'Seoul today: no selectable cell before ' + h + ':00 (min ' + (past.length ? Math.min(...past) / 60 : '-') + ')');
+  // 12-20 P1: calendar 'today/past' follow the chosen zone, not the browser date (LA browser, organizer zone Kiritimati UTC+14)
+  { const c2 = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 Chrome/131 HSQA' }); const q = await c2.newPage();
+    if (BASE.includes('localhost')) await q.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    await q.goto(BASE + '#/?tz=Pacific%2FKiritimati'); await q.waitForSelector('.cal button.today');
+    const kd = new Date().toLocaleDateString('en-CA', { timeZone: 'Pacific/Kiritimati' }), ld = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+    ok((await q.textContent('.cal button.today')).trim() === String(+kd.slice(8)), 'calendar today = Kiritimati date ' + kd + ' (browser ' + ld + ')');
+    if (ld < kd && ld.slice(0, 7) === kd.slice(0, 7)) { const lb = q.locator('.cal button', { hasText: new RegExp('^' + (+ld.slice(8)) + '$') }).first(); ok(await lb.isDisabled() && /past/.test(await lb.getAttribute('class')), 'browser-today ' + ld + ' is past+disabled in Kiritimati'); }
+    await c2.close(); }
   await b.close(); console.log(fail ? `FCTA TEST FAIL (${fail})` : 'FCTA TEST PASS'); process.exit(fail ? 1 : 0);
 })();
