@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-20 05:55 UTC (GROWTH) · Prev: 04:55 UTC PLANNER FULL §47 · Prev2: 03:55 UTC QA
+Updated: 2026-12-20 06:55 UTC (DISTRIBUTION) · Prev: 05:55 UTC GROWTH · Prev2: 04:55 UTC PLANNER FULL §47
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -41,7 +41,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 0b. PRODUCT next = 07:55 UTC (§47 P1; 05:25 PRODUCT fire skipped by scheduler; Slack 9:55 PM PT msg misstated slots → correct next msg): calendar 'today/past' uses the browser date, not 'Your time zone' → a fully-past day shows as selectable (cells are '—' now); grey such days in the calendar. Then §47 P2: clock 'Make a poll with these cities' CTA above the fold at 390 (only human entry path).
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; next idea: Egypt/Morocco Ramadan DST facts in Africa/Middle East guides — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
-3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
+3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT: DRAFT already at top of hq/dash/weekly.md (12-20 06:55) → first slot-3 fire on Mon PT re-runs report.py 7 --weekly (12-14..12-20), replaces numbers, removes '초안'; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log).
 5. If founder replies '해도 돼' → fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
 
@@ -49,9 +49,9 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-20 06:55 DISTRIBUTION: kit 20 links 200; report.py DAU proxy 7 (12-19); Mon weekly pre-drafted (weekly.md top, 초안). 06:25 QA skipped by scheduler. Docs only.
 - 12-20 05:55 GROWTH: gap-weeks guide 2027 dates re-verified; EU/UK FAQ wording fixed; new FAQ Canada/Mexico gap weeks (BC/AB/MB permanent DST, Mexico UTC−6); crawl/stale/tz PASS.
 - 12-20 04:55 PLANNER FULL §47: 12-19 views = 1 probable human session; DAU est 1, gap 9,999; no prune; experiments P1/P2/G1; asks unchanged. Docs only.
 - 12-20 03:55 QA X6: LIVE qa-all 30/30; 9 pages 200; API headers OK; /blog/ 390 clean; cost $0. No code change.
 - 12-20 02:55 PRODUCT: clock→poll walk → floating Create pill + no past times; LIVE fcta/two-minute/steps/touch/quickvote/a11y PASS.
-- 12-20 01:55 DISTRIBUTION: 12-19 views pre-read → plausible human (see Open 0); funnel lead 0b for PRODUCT; report.py DAU proxy 7 (12-19). Docs only.
 - 12-20 00:55 GROWTH: hub 'By city' trailing '·' removed (build_meet_time.py); DST-dates guide never-change FAQ + Brazil/Mexico border/Paraguay (tz 2026e); crawl 825 FAQ PASS; kpi.yml dispatched (12-20 row missing). Next PLANNER FULL = 02:25 UTC (6:25 PM PT).
