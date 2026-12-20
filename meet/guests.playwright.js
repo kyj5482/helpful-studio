@@ -33,6 +33,11 @@ const { chromium } = require('playwright');
     const uchips = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent));
     ok(uchips.some(t => /^UTC ✕$/.test(t.trim())) && !uchips.some(t => /UTC · UTC/.test(t)), vw + 'px UTC guest chip has no duplicate label (' + uchips.find(t => /UTC/.test(t)) + ')');
     await p.click('.chipsrow .chipb.on:has-text("UTC")');
+    // Asian chips use the local abbreviation (en-US Intl only gives 'GMT+9'): 'Tokyo · JST', 'Singapore · SGT', never 'GMT+9'.
+    for (const q of ['tokyo', 'singapore']) { await p.fill(gi, q); await p.press(gi, 'Enter'); }
+    const kchips = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent.trim()));
+    ok(kchips.includes('Tokyo · JST ✕') && kchips.includes('Singapore · SGT ✕') && !kchips.some(t => /GMT\+/.test(t)), vw + 'px Tokyo/Singapore chips show JST/SGT, not GMT+9 (' + kchips.join(' | ') + ')');
+    for (const c of ['Tokyo', 'Singapore']) await p.click('.chipsrow .chipb.on:has-text("' + c + '")');
     // Default poll name names every city incl. the organizer's (guest no longer reads 'Meeting with <my own city>'); placeholder previews it.
     const ph = await p.getAttribute('#title', 'placeholder');
     ok(ph === 'Default: Seoul · New York · Berlin · Mumbai meeting', vw + 'px title placeholder previews default name (' + ph + ')');

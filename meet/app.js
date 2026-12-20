@@ -58,7 +58,10 @@ function zlabel(id) { const z = ZINFO[id] || { city: id }; return NICK[id] || z.
 // Short grid tag per guest city: multi-word cities use initials (New York → NY, not 'NEW' which reads like a badge); dupes fall back to 4 letters.
 function ztag(id, all) { const f = c => { const w = c.split(/[\s\-]+/).filter(x => /^\p{L}/u.test(x)); return (w.length > 1 ? w.map(x => x[0]).join('').slice(0, 3) : c.slice(0, 3)).toUpperCase(); };
   const c = zlabel(id), a = f(c); return all && all.some(o => o !== id && f(zlabel(o)) === a) ? c.replace(/\s/g, '').slice(0, 4).toUpperCase() : a; }
-function zabbr(id, when = new Date()) { try { const p = new Intl.DateTimeFormat('en-US', { timeZone: id, timeZoneName: 'short' }).formatToParts(when).find(x => x.type === 'timeZoneName'); return p ? p.value : ''; } catch { return ''; } }
+// en-US gives 'GMT+9' for most non-US zones; try English locales that know the local name, then a small fixed map (applied only while the offset still matches).
+const ZFIX = { 'Asia/Seoul': ['GMT+9', 'KST'], 'Asia/Tokyo': ['GMT+9', 'JST'], 'Asia/Singapore': ['GMT+8', 'SGT'], 'Asia/Hong_Kong': ['GMT+8', 'HKT'], 'Asia/Manila': ['GMT+8', 'PHT'], 'Asia/Jakarta': ['GMT+7', 'WIB'], 'Asia/Bangkok': ['GMT+7', 'ICT'], 'Asia/Ho_Chi_Minh': ['GMT+7', 'ICT'], 'Asia/Karachi': ['GMT+5', 'PKT'], 'Europe/Moscow': ['GMT+3', 'MSK'], 'Africa/Lagos': ['GMT+1', 'WAT'], 'Africa/Nairobi': ['GMT+3', 'EAT'], 'America/Sao_Paulo': ['GMT-3', 'BRT'] };
+function zabbr1(loc, id, when) { const p = new Intl.DateTimeFormat(loc, { timeZone: id, timeZoneName: 'short' }).formatToParts(when).find(x => x.type === 'timeZoneName'); return p ? p.value : ''; }
+function zabbr(id, when = new Date()) { try { let a = zabbr1('en-US', id, when); for (const loc of ['en-GB', 'en-AU', 'en-IN']) { if (!/^GMT[+-]/.test(a)) break; const b = zabbr1(loc, id, when); if (b && !/^GMT/.test(b)) a = b; } const f = ZFIX[id]; if (f && a === f[0]) a = f[1]; return a; } catch { return ''; } }
 function zoff(id) { const m = TZ.offsetMin(Date.now(), id); const s = m < 0 ? '−' : '+', a = Math.abs(m); return 'UTC' + s + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''); }
 // 'GMT+5:30'-style names only repeat the UTC offset; show them as '' (picker) or as '<City> time' (voter labels).
 function zabbr2(id) { const a = zabbr(id); return /^GMT[+-]/.test(a) ? '' : a; }
