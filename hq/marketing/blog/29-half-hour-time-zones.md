@@ -10,7 +10,7 @@ topic: meet
 
 ## 1. The offsets
 
-| Zone | Winter UTC offset | Summer UTC offset |
+| Zone | January UTC offset | July UTC offset |
 |---|---|---|
 | Mumbai (India) | UTC+5:30 | UTC+5:30 |
 | Kathmandu (Nepal) | UTC+5:45 | UTC+5:45 |
@@ -18,7 +18,7 @@ topic: meet
 | St. John's (Newfoundland) | UTC-3:30 | UTC-2:30 |
 | Adelaide (Australia) | UTC+10:30 | UTC+9:30 |
 
-India and Nepal do not observe daylight saving, so their offset never changes; the gap to London, New York or Los Angeles changes twice a year anyway because the other side moves. Newfoundland and Adelaide do observe it, and their seasons are opposite (Adelaide is on summer time in January).
+India and Nepal do not observe daylight saving, so their offset never changes; the gap to London, New York or Los Angeles changes twice a year anyway because the other side moves. Newfoundland and Adelaide do observe it, and their seasons are opposite (Adelaide is on summer time in January). In 2027 Adelaide drops to UTC+9:30 on 4 April and returns to UTC+10:30 on 3 October; St. John's moves to UTC-2:30 on 14 March and back to UTC-3:30 on 7 November.
 
 ## 2. London at 9:00 AM
 
@@ -74,6 +74,8 @@ The [best-time pages](../../meet/time/) list overlap hours for city pairs with d
 
 **What is 9:00 AM New York in India?** 7:30 PM in winter (12 Jan 2027) and 6:30 PM in summer (14 Jul 2026), because New York changes with daylight saving and India does not.
 
-**Which other places use a half-hour or 45-minute offset?** Iran (UTC+3:30), Afghanistan (UTC+4:30), Myanmar (UTC+6:30), Newfoundland (UTC-3:30), Adelaide and Darwin (UTC+9:30), and Nepal (UTC+5:45). The Chatham Islands (UTC+12:45) are a rare example.
+**Which other places use a half-hour or 45-minute offset?** Iran (UTC+3:30), Afghanistan (UTC+4:30), Myanmar (UTC+6:30), Newfoundland (UTC-3:30, UTC-2:30 in summer), Darwin (UTC+9:30 all year), Adelaide (UTC+9:30, UTC+10:30 in its summer) and Nepal (UTC+5:45). Rarer 45-minute examples are the Chatham Islands (UTC+12:45, UTC+13:45 in its summer) and the unofficial Eucla time in Western Australia (UTC+8:45).
 
 **Should I schedule on the half hour for Indian colleagues?** Whichever clock is easier for the person with the harder slot. Always state both local times in the invite text.
+
+**When do Adelaide, Lord Howe Island and the Chatham Islands change their clocks in 2027?** All three are on summer time in January. Adelaide goes from UTC+10:30 to UTC+9:30 on 4 April 2027 and back on 3 October 2027. Lord Howe Island is unusual because its daylight saving shift is only 30 minutes: UTC+11 until 4 April 2027, UTC+10:30 until 3 October 2027. The Chatham Islands go from UTC+13:45 to UTC+12:45 on 4 April 2027 and back on 26 September 2027, one week before Australia.
