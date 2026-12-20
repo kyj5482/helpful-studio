@@ -41,5 +41,9 @@ const URL0 = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/meet/'
   const merged = await p.evaluate(() => decodeURIComponent(location.hash));
   ok(/Asia\/Tokyo/.test(merged) && /Asia\/Seoul/.test(merged) && /Europe\/London/.test(merged), 'clock #add merges a city into saved cities: ' + merged);
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs[0] : ''));
+  // New visitor in LA (fresh storage, default cities): own zone comes first and is the poll organizer zone — never every visitor = Seoul organizer.
+  { const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Los_Angeles' }); const q = await c2.newPage();
+    await q.goto(URL0 + 'clock/', { waitUntil: 'load' }); const h = await q.getAttribute('#mkpolltop', 'href');
+    ok(/#\/\?tz=America%2FLos_Angeles&g=Asia%2FSeoul/.test(h || ''), 'clock default: LA browser organizes from LA, Seoul is a guest: ' + h); await c2.close(); }
   await b.close(); console.log(fails ? `PWA: ${fails} FAIL` : 'PWA: all PASS'); process.exit(fails ? 1 : 0);
 })();
