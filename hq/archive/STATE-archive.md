@@ -468,3 +468,6 @@ Next: product next: funnel polish only — (dark .ac.f0/.tag.g0 DONE 12-12 17:55
 
 - 2026-12-19 19:55 UTC (11:55 AM PT 12-19 Sat) PLANNER-LIGHT (§46): no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). SERP for Vancouver–LA Dec 2026 still says 'no difference' (gap open); competitor meetspan.pages.dev pair page indexed → format/free host can rank; our blocker = discovery. No prune. Docs only.
 - 2026-12-19 20:55 UTC (12:55 PM PT 12-19 Sat) GROWTH fire (fact fix): no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). EST/PST guide: 2 FAQs 'Is Phoenix on Mountain or Pacific time?' (UTC−7 all year = Denver winter / LA summer; Navajo Nation switches, Hopi does not; since Nov 2026 Phoenix = Vancouver = Whitehorse all year) + 'How far behind is Hawaii?' (UTC−10; LA −2/−3 h, NY −5/−6 h; next switch Mar 14 2027); zoneinfo verified; llms line in build.py. Local crawl PASS (823 FAQ), stale-dates 0 fail, tz PASS.
+
+- 12-19 21:55 DISTRIBUTION X5: kit 20 links 200; report.py unchanged (humans 0, E4 3/5); 21:25 QA fire skipped by scheduler; docs only.
+- 12-19 20:55 GROWTH: EST/PST guide FAQs Phoenix/Navajo + Hawaii + llms line; local crawl 823 FAQ PASS.
