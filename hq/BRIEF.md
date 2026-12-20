@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-20 08:55 UTC (QA) · Prev: 07:55 UTC PRODUCT · Prev2: 06:55 UTC DISTRIBUTION
+Updated: 2026-12-20 09:55 UTC (PLANNER LIGHT) · Prev: 08:55 UTC QA · Prev2: 07:55 UTC PRODUCT
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -28,7 +28,8 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 30 tests; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
-## State (12-20 PLANNER §47)
+## State (12-20 PLANNER §48 LIGHT)
+- §48 (09:55): no new data; search 'world clock make meeting poll…' 0 own; meetergo/Koalendar pair planner+poll (same bridge as P2); AlternativeTo lists small free clocks → listing realistic. No prune. DAU est 1, gap 9,999.
 - §47: 12-19 views = ONE probable human session (clock deep link → days+hours, no create; ref none). DAU est 1 (12-19) → gap 9,999. E4 n=1 → readout stays 01-11. No prune. Search: still 0 own (54 days).
 - Humans: 0 (views 12-16/17/18 = 0 with working filter; last plausible human 12-12/13). Real polls 7d 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results, 52 days, site unindexed.
 - Bottleneck = discovery only (0 links, 0 index); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
@@ -37,8 +38,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
-0. PLANNER DONE 04:55 (§47). Next slot-4 = 07:25 UTC (11:25 PM PT) LIGHT; next FULL after 12-21 views row (~00:10 UTC 12-21).
-0a. Next fires: 09:25 UTC DISTRIBUTION · 09:55 PLANNER (LIGHT) · 10:25 PRODUCT (P2).
+0. PLANNER LIGHT DONE 09:55 (§48). Next slot-4 = 12:25 UTC LIGHT; next FULL = first slot-4 fire after 12-21 views row (~00:10 UTC 12-21).
+0a. Next fires: 10:25 UTC PRODUCT (P2) · 10:55 GROWTH · 11:25 QA · 11:55 DISTRIBUTION.
 0b. PRODUCT: P1 DONE 07:55 (calendar today/past follow chosen zone; fcta guard). Next PRODUCT fire = §47 P2: clock 'Make a poll with these cities' CTA above the fold at 390 (only human entry path). 07:25 PLANNER LIGHT was skipped by scheduler.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; next idea: Egypt/Morocco Ramadan DST facts in Africa/Middle East guides — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
@@ -50,9 +51,9 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-20 09:55 PLANNER LIGHT §48: no founder msgs; no new data; 1 search check (0 own); no prune; asks unchanged. Docs only.
 - 12-20 08:55 QA X6: LIVE qa-all 30/30; 9 pages 200; API headers OK; /meet/privacy/ 390 clean; cost $0. 08:25 GROWTH skipped. No code change.
 - 12-20 07:55 PRODUCT: P1 calendar past-day grey by chosen zone (LA browser + Seoul: Sat 19 disabled); fcta +2 checks; local + LIVE fcta/two-minute(14/43/57 s)/steps/touch/quickvote PASS.
 - 12-20 06:55 DISTRIBUTION: kit 20 links 200; report.py DAU proxy 7 (12-19); Mon weekly pre-drafted (weekly.md top, 초안). 06:25 QA skipped by scheduler. Docs only.
 - 12-20 05:55 GROWTH: gap-weeks guide 2027 dates re-verified; EU/UK FAQ wording fixed; new FAQ Canada/Mexico gap weeks (BC/AB/MB permanent DST, Mexico UTC−6); crawl/stale/tz PASS.
 - 12-20 04:55 PLANNER FULL §47: 12-19 views = 1 probable human session; DAU est 1, gap 9,999; no prune; experiments P1/P2/G1; asks unchanged. Docs only.
-- 12-20 03:55 QA X6: LIVE qa-all 30/30; 9 pages 200; API headers OK; /blog/ 390 clean; cost $0. No code change.
