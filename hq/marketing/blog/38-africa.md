@@ -62,7 +62,7 @@ Pairs with India, the Gulf and Singapore are the same all year, because none of 
 
 Pan-African teams are easier than they look. West Africa (Accra UTC+0, Lagos UTC+1), southern Africa (Johannesburg UTC+2) and East Africa (Nairobi UTC+3) span only three hours, and none of them moves. A meeting at **11 AM Lagos** is 10 AM in Accra, noon in Johannesburg and 1 PM in Nairobi every week of the year, which makes it a good default for a recurring regional call.
 
-Two exceptions to keep in mind: **Egypt** uses daylight saving time on its own dates (late April to late October), and **Morocco** sets its clocks back an hour during Ramadan. For Cairo, see the [Middle East guide](../scheduling-meetings-with-the-middle-east/); for Casablanca, check the exact switch dates each year.
+Two exceptions to keep in mind: **Egypt** uses daylight saving time on its own dates (last Friday of April to last Thursday of October; 30 April and 28 October in 2027), and **Morocco** changed its clocks for good in 2026. Casablanca left its old UTC+1 time and went back to GMT (UTC+0) on 20 September 2026, so there is no Ramadan clock change any more: it now keeps the same time as Accra all year. For Cairo, see the [Middle East guide](../scheduling-meetings-with-the-middle-east/).
 
 ## 4. A simple routine that works
 
@@ -80,6 +80,8 @@ For a single pair, see the city pages, for example [Lagos and London](https://ky
 **Does Nigeria, Kenya or South Africa use daylight saving time?** No. Nigeria (UTC+1), Kenya (UTC+3), South Africa (UTC+2) and Ghana (UTC+0) keep the same time all year. Their gap to Europe and the US changes only because Europe and the US change their clocks.
 
 **What is the best time for a meeting between Lagos and New York?** The New York morning. From mid-March to early November, 9 AM to 1 PM in New York is 2 to 6 PM in Lagos (4 shared office hours). From November to mid-March Lagos is 6 hours ahead, so 9 AM to noon in New York is 3 to 6 PM in Lagos.
+
+**Does Morocco still change its clocks for Ramadan?** No. Since 20 September 2026, Morocco (including Western Sahara) stays on GMT (UTC+0) all year, with no Ramadan or summer change. Casablanca is on the same time as London and Accra until 27 March 2027; from 28 March, when the UK moves to summer time, London is 1 hour ahead. Paris and Berlin are 1 hour ahead of Casablanca in winter and 2 hours ahead in summer. Calendars and phones that have not installed the 2026 time zone update may still show Casablanca one hour later.
 
 **Is Lagos on the same time as London?** Only from the last Sunday of March to the last Sunday of October, when the UK is on summer time (UTC+1). In winter Lagos is one hour ahead of London and on the same time as Berlin and Paris.
 
