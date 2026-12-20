@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-20 00:55 UTC (GROWTH) · Prev: 23:55 UTC QA · Prev2: 22:55 UTC PRODUCT
+Updated: 2026-12-20 01:55 UTC (DISTRIBUTION) · Prev: 00:55 UTC GROWTH · Prev2: 23:55 UTC QA
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -36,7 +36,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
-0. PLANNER 02:25 UTC: 12-19 views row = 15 non-agent-filtered views (clock (none) 4, meet←clock 7, meet_s3 1, meet_s4 1, pair 1, time 1) after 3 zero days → judge human vs agent leak (check 12-19 agent clock/meet runs, agent-views.csv); real polls still 0 (12-20 KPI row: real_polls_7d 0).
+0. PLANNER 02:25 UTC: 12-19 views row = 15 non-agent-filtered views (clock (none) 4, meet←clock 7, meet_s3 1, meet_s4 1, pair 1, time 1) after 3 zero days → DIST 01:55 pre-read (STATE): default headless = 'HeadlessChrome' UA + no Accept-Language (filtered), repo tests 0 leak (12-16..18 = 0 despite qa-all), path clock→deep-link→s3+s4 w/o s2 = natural human path → PLAUSIBLE HUMAN, 1 session; PLANNER confirms + decides. Real polls still 0.
+0b. PRODUCT next: walk clock 'Make a poll with these cities' → /meet/?ref=clock deep link at 390/1000; the 12-19 visitor tapped a day + hour but never created → is Create obvious after 'Review & create ↓'?
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; next idea: check us-europe-dst-gap-weeks guide 2027 gap-week dates vs tz 2026e, or Egypt/Morocco Ramadan DST facts in Africa/Middle East guides — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT → hq/dash/weekly.md via report.py 7 --weekly; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
@@ -47,6 +48,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-20 01:55 DISTRIBUTION: 12-19 views pre-read → plausible human (see Open 0); funnel lead 0b for PRODUCT; report.py DAU proxy 7 (12-19). Docs only.
 - 12-20 00:55 GROWTH: hub 'By city' trailing '·' removed (build_meet_time.py); DST-dates guide never-change FAQ + Brazil/Mexico border/Paraguay (tz 2026e); crawl 825 FAQ PASS; kpi.yml dispatched (12-20 row missing). Next PLANNER FULL = 02:25 UTC (6:25 PM PT).
 - 12-19 23:55 QA X6: LIVE qa-all 29/29; API /api/health 200 + headers; empty /api/note 400; hub /meet/time/ 390 OK (nit for GROWTH: trailing '·' after last city in hub 'By city' list, build.py); cost $0; KPI 12-20 row due ~00:10. Slack 3:55 PM PT msg wrongly said 4:25 PM PT = growth; it is PRODUCT (00:25 UTC slot 0); growth = 4:55 PM PT → next msg should correct.
 - 12-19 22:55 PRODUCT: Seoul org + Auckland/Chicago walk → grid guest tags now show the guest's weekday when their date differs ('CHI Sun 6p'; 390 fit grid 'CHI Su 6p'; 3 guests at 390 skip it); guests guard; LIVE qa-all 29/29 pre-deploy. 22:25 PLANNER fire skipped by scheduler → next slot-4 = 12-20 02:25 UTC (6:25 PM PT; FULL after views row ~00:10). Slack 14:55 PT msg wrongly said PLANNER 4:25 PM PT → next msg should correct.
