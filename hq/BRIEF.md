@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-20 18:10 UTC (PRODUCT) · Prev: 16:55 UTC DISTRIBUTION · Prev2: 15:55 UTC GROWTH
+Updated: 2026-12-20 19:05 UTC (QA) · Prev: 18:10 UTC PRODUCT · Prev2: 16:55 UTC DISTRIBUTION
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -40,7 +40,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 
 ## Open items (top, in order)
 0. PLANNER LIGHT DONE 14:55 (§49). Next FULL = first slot-4 fire after 12-20 views row lands (~00:10 UTC 12-21; slot-4 fires 02:25/04:55 UTC).
-0a. Next fires: 18:25 GROWTH · 18:55 QA (verify clock own-zone-first LIVE for ko/en browsers) · 19:25 DISTRIBUTION · 19:55 PLANNER LIGHT. 'UTC · UTC' chip DONE 17:55.
+0a. Next fires: 19:25 DISTRIBUTION · 19:55 PLANNER LIGHT · 20:25 PRODUCT · 20:55 GROWTH · 21:25 QA. Clock own-zone-first verified LIVE en-US/ko-KR/en-GB 18:55 (DONE).
 0b. PRODUCT: P1 DONE 07:55; P2 DONE 12:55 (clock top pill #mkpolltop above fold, pwa guard). Next PRODUCT = funnel bugs only: walk clock pill → /meet/ at 390 as first user (guest chips pre-filled? step skip clear?).
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; next idea: verify Asia/Pacific guides (e.g. half-hour/45-min guide: Nepal, Chatham, Lord Howe, Adelaide dates 2027) — scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
@@ -52,8 +52,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-20 18:55 QA: LIVE qa-all 30/30; clock pill → organizer = own zone verified LIVE (LA 1000, Seoul 390, London 390; screenshots read); 9 pages 200; API headers OK; CI 30/30; cost $0. No code change. 18:25 GROWTH skipped.
 - 12-20 17:55 PRODUCT: /meet/ UTC chip 'UTC ✕'; FUNNEL BUG fixed: clock defaults Seoul-first → every visitor's poll pill made them a Seoul organizer; now own zone first + organizer = browser zone. LIVE walk 390/1000 + pwa/guests/two-minute/fcta/touch PASS. 17:25 PLANNER skipped.
 - 12-20 16:55 DISTRIBUTION: kit 20 links 200; API 200; report.py unchanged (DAU proxy 7 12-19, funnel /meet/ 10→s4 1→0); weekly draft untouched. Docs only. 16:25 QA skipped.
 - 12-20 15:55 GROWTH: Middle East guide tables/2027 dates verified vs zoneinfo (correct); + FAQ 'Do Iran, Jordan, Syria and Lebanon change their clocks?' + llms line; crawl 827 FAQ/stale/tz PASS. 15:25 PRODUCT skipped.
 - 12-20 14:55 PLANNER LIGHT §49: no founder msgs; no new data; 1 search (clock head terms owned by WTB/savvytime; free pages.dev tool ranks); no prune. Docs only.
-- 12-20 13:55 QA X6: LIVE qa-all 30/30; clock pill LIVE 390/1000 OK (bottom 221 px, 0 errors, deep link works); 9 pages 200; API headers OK; cost $0. No code change.
