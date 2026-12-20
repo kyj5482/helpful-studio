@@ -54,7 +54,7 @@ const { chromium } = require('playwright');
     // Voter labels: 'GMT+9'-style names only repeat the offset → '<City> time' in best list/final card; picker line never shows 'GMT+9 · UTC+9'.
     const lab = await p.evaluate(() => ({ fin: document.querySelector('.final p b')?.textContent || '', sub: document.querySelector('.tzbtn small')?.textContent || '' }));
     ok(/Seoul time$/.test(lab.fin) && !/GMT\+/.test(lab.fin), vw + 'px final time names the city, not GMT+9 (' + lab.fin + ')');
-    ok(/^UTC\+9 · /.test(lab.sub) && !/GMT\+/.test(lab.sub), vw + 'px zone picker line has no duplicate GMT+9 (' + lab.sub + ')');
+    ok(/^KST · UTC\+9 · /.test(lab.sub) && !/GMT\+/.test(lab.sub), vw + 'px zone picker line reads KST · UTC+9, no GMT+9 (' + lab.sub + ')');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.best li');
     const bl = await p.$$eval('.best li b', bs => bs.map(b => b.textContent)); ok(bl.length && bl.every(t => /Seoul time$/.test(t)), vw + 'px best times name the city (' + bl[0] + ')');
     // 12-18: guest who can make none → in-app two-tap (no native confirm dialog); second tap saves an empty answer.
