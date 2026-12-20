@@ -160,3 +160,11 @@ Answers: (1) No; DAU est 1 (12-19), gap 9,999. (2) No prune (pair/hub KEEP; re-j
 Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
 Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
 
+
+## 50. Review 2026-12-20 19:55 UTC (12-20 11:55 AM PT Sun) — PLANNER-LIGHT
+No new views data since §47 (12-20 row ~00:10 UTC 12-21 → next FULL = first slot-4 fire after it, 02:25/04:55 UTC). Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: real_* 0, real polls 7d 0.
+Shipped since §49: 17:55 funnel bug (clock pill made every visitor a Seoul organizer → now browser zone) + 'UTC ✕' chip; verified LIVE 18:55 (qa-all 30/30). This was a real funnel leak on the ONLY observed human path → good use of the product slot.
+Search (1, brand/navigational): 'kyj5482.github.io helpful-studio meet' → 0 own results (unrelated github.io portfolios only). Even an exact-domain query returns nothing → confirms §44/§45: site is wholly unindexed; no organic or AI-search channel can deliver a single visit until Google/Bing learn the URL (sitemap submit or one external link).
+Answers: (1) No; DAU est 1 (12-19), gap 9,999. Per-product realistic DAU after indexing+listing (unchanged §47): poll 20–150, clock 20–200, pair/guides 50–500 → portfolio ceiling ≪ 10k without a repeatable channel. (2) No prune (pair/hub KEEP; re-judge 01-11 with first index data). (3) Loop unchanged (clock/pair → poll → guests; metric = first non-agent poll by 01-11).
+Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
+Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
