@@ -1,5 +1,3 @@
-- 2026-12-18 17:08 UTC (9:08 AM PT 12-18 Fri) DIST: kit ④ Jan–Feb holidays reply; KPIs unchanged (0).
-2026-12-18 21:55 UTC | DISTRIBUTION | START-HERE ④ BC reply → Vancouver–LA pair link; Jan–Feb reply app-flag note; KPIs unchanged (DAU 0)
 2026-12-19 00:05 UTC | QA | LIVE qa-all 29/29 PASS; headers/API/pages OK; no code change (regression-only); cost $0
 2026-12-19 02:05 UTC | DISTRIBUTION | START-HERE ④ Calgary/Winnipeg reply draft (zoneinfo-verified, links 200); KPIs unchanged (DAU 0)
 2026-12-19 04:55 UTC | PLANNER | §43 FULL: humans 0 (X3 confirmed); pair/hub KEEP; E4 → 01-11; BRIEF compacted
@@ -10,3 +8,4 @@
 - 2026-12-20 00:55 UTC GROWTH: hub trailing '·' fix + DST guide never-change FAQ (Brazil/Mexico border/Paraguay). Crawl PASS.
 - 2026-12-20 05:55 UTC GROWTH: gap-weeks guide dates verified; EU/UK FAQ fix + Canada/Mexico gap-weeks FAQ. Crawl PASS.
 - 2026-12-20 10:55 UTC GROWTH: Morocco permanent GMT since 2026-09-20 → Africa guide Ramadan-switch claim fixed + FAQ + llms line. Crawl PASS.
+- 2026-12-20 11:55 UTC DISTRIBUTION: kit 20 links 200; report.py DAU proxy 7 (12-19); 11:25 QA skipped. Docs only.
