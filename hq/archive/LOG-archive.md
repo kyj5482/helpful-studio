@@ -130,3 +130,4 @@
 2026-12-19 00:05 UTC | QA | LIVE qa-all 29/29 PASS; headers/API/pages OK; no code change (regression-only); cost $0
 2026-12-19 02:05 UTC | DISTRIBUTION | START-HERE ④ Calgary/Winnipeg reply draft (zoneinfo-verified, links 200); KPIs unchanged (DAU 0)
 2026-12-19 04:55 UTC | PLANNER | §43 FULL: humans 0 (X3 confirmed); pair/hub KEEP; E4 → 01-11; BRIEF compacted
+- 2026-12-19 07:55 UTC PRODUCT: alias-city labels (Mumbai stays Mumbai) + guard.

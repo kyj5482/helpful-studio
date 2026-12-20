@@ -1,4 +1,3 @@
-- 2026-12-19 07:55 UTC PRODUCT: alias-city labels (Mumbai stays Mumbai) + guard.
 - 2026-12-19 08:55 UTC QA: LIVE qa-all 29/29; health/headers/note-400 OK; cost $0; no code change.
 - 2026-12-19 11:55 UTC DISTRIBUTION X5 check-only: kit 18 links 200, Jan copy verified, humans 0 (streak 3 d), no drafts.
 - 2026-12-19 18:55 UTC QA: LIVE qa-all 29/29; pages/API/headers/note-400 OK; reversed-pair redirect + 390 pair page OK; cost $0; no code change.
@@ -10,3 +9,4 @@
 - 2026-12-20 16:55 UTC DISTRIBUTION: kit 20 links 200; API 200; report.py unchanged (DAU proxy 7 on 12-19); 16:25 QA skipped. Docs only.
 - 2026-12-20 17:55 UTC PRODUCT: UTC chip dedupe + clock→poll organizer zone = visitor's own zone (was Seoul for everyone). LIVE tests PASS.
 - 2026-12-20 20:55 UTC GROWTH: half-hour guide verified; Jan/July headers; 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms line. Crawl PASS.
+- 2026-12-20 21:55 UTC DISTRIBUTION X5 check-only: kit 20 links 200, API 200, report.py unchanged (DAU proxy 7 12-19), weekly draft 'next week' fixed (P1/P2 done → moved to shipped). No drafts.
