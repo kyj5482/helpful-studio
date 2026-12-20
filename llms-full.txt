@@ -932,7 +932,9 @@ The [best-time pages](../../meet/time/) list overlap hours for winter and summer
 
 **Does this affect Los Angeles and Berlin too?** Yes. The usual nine-hour difference becomes eight hours in the same weeks.
 
-**Do all countries in Europe change on the same day?** The EU members and the UK follow the same last-Sunday rules, although the UK changes at 1:00 AM UTC like the EU. Countries outside them, such as Russia and Turkey, do not change at all.
+**Do all countries in Europe change on the same day?** Yes for the EU members and the UK: they follow the same last-Sunday rules and switch at the same instant, 1:00 AM UTC (2:00 AM in London, 3:00 AM in Berlin in spring). Countries outside them, such as Russia and Turkey, do not change at all.
+
+**Do Canada and Mexico have the same gap weeks?** Toronto, Montreal and Halifax follow the US dates, so they get the same gap weeks. Vancouver, Calgary, Edmonton and Winnipeg stay on daylight time all year since November 2026 (tz release 2026e), and Mexico City has been on UTC−6 all year since 2022. For those cities nothing changes on 14 March or 7 November; the gap to London moves only on Europe's dates (Vancouver–London is 7 hours until 27 March 2027 and 8 hours from 28 March to 30 October).
 
 
 ---
