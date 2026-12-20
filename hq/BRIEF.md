@@ -51,7 +51,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-20 10:55 GROWTH: Africa guide wrongly said Morocco switches for Ramadan → fixed (permanent GMT since 2026-09-20, tz 2026e) + FAQ + llms.txt line; crawl/stale/tz PASS.
+- 12-20 10:55 GROWTH: Africa guide wrongly said Morocco switches for Ramadan → fixed (permanent GMT since 2026-09-20, tz 2026e) + FAQ + llms.txt line (in build.py idx0 — llms.txt is generated, hand edits get overwritten); crawl/stale/tz PASS.
 - 12-20 09:55 PLANNER LIGHT §48: no founder msgs; no new data; 1 search check (0 own); no prune; asks unchanged. Docs only.
 - 12-20 08:55 QA X6: LIVE qa-all 30/30; 9 pages 200; API headers OK; /meet/privacy/ 390 clean; cost $0. 08:25 GROWTH skipped. No code change.
 - 12-20 07:55 PRODUCT: P1 calendar past-day grey by chosen zone (LA browser + Seoul: Sat 19 disabled); fcta +2 checks; local + LIVE fcta/two-minute(14/43/57 s)/steps/touch/quickvote PASS.
