@@ -17,7 +17,7 @@ const fmt=(ms,tz,o)=>DF(tz,o).format(new Date(ms));
 function parts(ms,tz){const o={};for(const p of DF(tz,{hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)))o[p.type]=+p.value;return o}
 function off(ms,tz){const p=parts(ms,tz);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(ms/60000)*60000)/60000)}
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
-function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const q=new URLSearchParams();q.set('tz',zones[0]);zones.slice(1,9).forEach(z=>q.append('g',z));a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with these '+Math.min(zones.length,9)+' cities →':'Make a free meeting poll →'}
+function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const q=new URLSearchParams();q.set('tz',zones[0]);zones.slice(1,9).forEach(z=>q.append('g',z));a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with these '+Math.min(zones.length,9)+' cities →':'Make a free meeting poll →';const t=$('mkpolltop');if(t){t.setAttribute('href',a.getAttribute('href'));const sp=t.querySelector('span');if(sp)sp.textContent=zones.length>1?'Make a free poll with these '+Math.min(zones.length,9)+' cities':'Make a free meeting poll'}}
 function draw(){pollLink();
   const ms=conv?conv.ms:Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();
   zones.forEach((z,i)=>{const [,city,country]=info(z),p=parts(ms,z),o=off(ms,z),d=o-base,row=document.createElement('div');row.className='row'+(z===MY?' mine':'')+(i===0?' home':'');

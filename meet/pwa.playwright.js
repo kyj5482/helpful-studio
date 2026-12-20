@@ -30,6 +30,9 @@ const URL0 = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/meet/'
   ok(cm === 'World Clock', 'clock has its own manifest (' + cm + ')');
   const href = await p.locator('#mkpoll').getAttribute('href');
   ok(/\?ref=clock#\/\?tz=Asia%2FSeoul&g=America%2FLos_Angeles&g=Europe%2FLondon$/.test(href), 'clock "Make a poll" deep link carries cities: ' + href);
+  const top = await p.locator('#mkpolltop').evaluate(e => ({ href: e.getAttribute('href'), txt: e.innerText, bottom: e.getBoundingClientRect().bottom, vh: innerHeight }));
+  ok(top.href === href && /3 cities/.test(top.txt), 'clock top poll pill mirrors the deep link (' + top.txt.trim() + ')');
+  ok(top.bottom > 0 && top.bottom <= top.vh, 'clock top poll pill is above the fold (bottom ' + Math.round(top.bottom) + ' / ' + top.vh + ')');
   await p.click('#mkpoll'); await p.waitForTimeout(1500);
   const guests = await p.evaluate(() => document.body.innerText);
   ok(/Los Angeles/.test(guests) && /London/.test(guests), 'deep link opens /meet/ with the clock cities as guests');
