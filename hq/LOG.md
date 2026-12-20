@@ -9,3 +9,4 @@
 - 2026-12-20 05:55 UTC GROWTH: gap-weeks guide dates verified; EU/UK FAQ fix + Canada/Mexico gap-weeks FAQ. Crawl PASS.
 - 2026-12-20 10:55 UTC GROWTH: Morocco permanent GMT since 2026-09-20 → Africa guide Ramadan-switch claim fixed + FAQ + llms line. Crawl PASS.
 - 2026-12-20 11:55 UTC DISTRIBUTION: kit 20 links 200; report.py DAU proxy 7 (12-19); 11:25 QA skipped. Docs only.
+- 2026-12-20 15:55 UTC GROWTH: Middle East guide verified; + Iran/Jordan/Syria/Lebanon clock FAQ + llms line. Crawl PASS.
