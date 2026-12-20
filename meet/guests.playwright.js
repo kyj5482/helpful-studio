@@ -28,6 +28,11 @@ const { chromium } = require('playwright');
     await p.fill(gi, 'mumbai'); const mrow = (await p.textContent('.results li >> nth=0')).trim(); await p.press(gi, 'Enter');
     const chips = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent)); const gp3 = await p.$$eval('.agrid .gp', a => a.slice(0, 3).map(x => x.textContent));
     ok(/^Mumbai.*Kolkata time/.test(mrow) && chips.some(t => /^Mumbai · /.test(t)) && /^MUM \d/.test(gp3[2] || ''), vw + 'px alias city "mumbai" stays Mumbai (row ' + mrow.slice(0, 30) + ' | tag ' + gp3[2] + ')');
+    // UTC guest chip: label and abbreviation are both 'UTC' → chip reads 'UTC ✕', never 'UTC · UTC' (clock default cities include UTC).
+    await p.fill(gi, 'utc'); await p.press(gi, 'Enter');
+    const uchips = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent));
+    ok(uchips.some(t => /^UTC ✕$/.test(t.trim())) && !uchips.some(t => /UTC · UTC/.test(t)), vw + 'px UTC guest chip has no duplicate label (' + uchips.find(t => /UTC/.test(t)) + ')');
+    await p.click('.chipsrow .chipb.on:has-text("UTC")');
     // Default poll name names every city incl. the organizer's (guest no longer reads 'Meeting with <my own city>'); placeholder previews it.
     const ph = await p.getAttribute('#title', 'placeholder');
     ok(ph === 'Default: Seoul · New York · Berlin · Mumbai meeting', vw + 'px title placeholder previews default name (' + ph + ')');
