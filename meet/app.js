@@ -227,7 +227,8 @@ function viewHome() {
   const gridBox = el('div'); let paint = null;
   const cells = () => { const out = []; const rows = []; const lo = st.allHours ? 0 : 360, hi = st.allHours ? 1440 : 1380; for (let t = lo; t + (st.step === 30 ? 30 : 60) <= hi + 1; t += st.step) rows.push(t);
     return { days: [...st.dates].sort(), rows }; };
-  const cellMs = (d, t) => { const [y, m, dd] = d.split('-').map(Number); return TZ.zonedToUtc(y, m, dd, Math.floor(t / 60), t % 60, st.tz); };
+  // Past moments (e.g. 'today' 9 AM at 7 PM, or a calendar day that is already over in the chosen zone) are not offered: null = '—' cell, never auto-filled or sent.
+  const cellMs = (d, t) => { const [y, m, dd] = d.split('-').map(Number); const ms = TZ.zonedToUtc(y, m, dd, Math.floor(t / 60), t % 60, st.tz); return ms !== null && ms < Date.now() ? null : ms; };
   const key = (d, t) => d + '|' + t;
   function fitFor(ms) { return st.guests.length ? Math.min(...st.guests.map(g => fitOf(ms, g))) : 2; }
   // autoPick(): what '✨ Select' would choose (pure) → { pick, best, work }; work = the 9a–5p window was used.
@@ -294,8 +295,10 @@ function viewHome() {
     gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'anote', role: 'status' }, st.autoNote) : '', ghint, gwrap, el('p', { class: 'hint ghelp' }, matchMedia('(hover:none)').matches ? 'Tap a time to mark or unmark it; scrolling never selects. Drag the grip on a block edge to resize it. Days can have different hours.' : 'Click a time to mark or unmark it, or drag down a day to select a range (like Teams). Drag the grip on a block edge to resize it. Days can have different hours.'));
     decorate();
   }
+  // Floating 'Create poll' pill: the 24-row grid pushes the real button ~2 screens down at 390px; a clock/pair-link visitor tapped a day + hour and left (12-19). Shown only while the grid is on screen, a time is picked and the real button is off screen.
+  const fc = el('button', { type: 'button', class: 'fcta', 'aria-hidden': 'true', tabindex: '-1' }, 'Create poll →'); let vis4 = false, visGo = false; const fcUpd = () => fc.classList.toggle('show', vis4 && !visGo && st.avail.size > 0);
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
-  function countUpd() { const n = st.avail.size; summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(new Set([...st.avail].map(k => k.split('|')[0])).size) + ', in ' + zlabel(st.tz) + ' time.' : 'Tap the times you can meet in the grid.'; }
+  function countUpd() { const n = st.avail.size; summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(new Set([...st.avail].map(k => k.split('|')[0])).size) + ', in ' + zlabel(st.tz) + ' time.' : 'Tap the times you can meet in the grid.'; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
   // Default name lists EVERY city incl. the organizer's ('Berlin · Singapore · Toronto meeting'): 'Meeting with Singapore' read oddly to the Singapore guest. Shown as the placeholder so the organizer sees what guests get.
   const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + ' meeting' : 'Meeting';
   function refresh(redraw) { if (redraw) { if (!st.touched) autoFill(); drawGrid(); } drawDsum(); drawHol(); countUpd(); title.placeholder = st.guests.length ? 'Default: ' + defTitle() : 'Optional — e.g. Project kickoff'; }
@@ -317,6 +320,8 @@ function viewHome() {
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal, dsum, holn), 'meet_s3'),
     card4,
     el('div', { class: 'card' }, summary, go, msg));
+  fc.onclick = () => go.click(); document.body.append(fc);
+  if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { for (const e of es) { if (e.target === card4) vis4 = e.isIntersecting; else visGo = e.isIntersecting; } fcUpd(); }); io.observe(card4); io.observe(go); }
   setDays(wk(0));   drawG(); return root;
 }
 
@@ -471,7 +476,7 @@ async function viewPoll(id, q) {
 
 async function render() {
   const poll = /^#\/p\//.test(location.hash); document.getElementById('hero').style.display = poll ? 'none' : ''; document.getElementById('lead').style.display = poll ? 'none' : ''; document.getElementById('faq').style.display = poll ? 'none' : '';
-  document.querySelectorAll('.bar').forEach(b => b.remove());
+  document.querySelectorAll('.bar, .fcta').forEach(b => b.remove());
   const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)$/);
   $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('span', { class: 'sk w60' }), el('span', { class: 'sk w90' }), el('span', { class: 'sk w40' }), el('span', { class: 'sk blk' })));
   if (m) $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('i'), el('i'), el('i')));
