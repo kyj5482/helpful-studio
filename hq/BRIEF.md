@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 17:10 UTC (DISTRIBUTION → W6) · Prev: 16:05 UTC GROWTH W7 · Prev2: 15:05 UTC PLANNER §53
+Updated: 2026-12-21 18:15 UTC (PRODUCT) · Prev: 17:10 UTC DISTRIBUTION → W6 · Prev2: 16:05 UTC GROWTH W7
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -39,6 +39,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
+000. PRODUCT DONE 12-21 17:55: LIVE 3-zone walk → guests' final card now shows the ORGANIZER's time ('Seoul (organizer)'; polls.tz column + poll.orgTz; older polls have none → unchanged) + 'Can make it' names only. Next product idea: final-card zone list mixes 'GMT' abbr with none for Seoul/Kolkata (fmtFull strips GMT+N) → use zabbr consistently; organizer's best-times view at 390 with 5+ guests.
 00. W6 DONE 12-21 16:55 (distribution slot, 16:25 product skipped): one-tap card shows start–end ('12:00 AM–12:30 AM', poll.duration); empty-name Save already guarded → now tested in quickvote. Next product idea: guest walk on 1000px with 3+ zones; final-card local times per guest.
 00b. W7 DONE 12-21 15:55: tz 2026a–e zones (Moldova, BC, AB, Morocco, NWT, MB) scanned; only gap NWT/Nunavut → EST/PST FAQ + llms. Next growth idea: roll 'Winter (12 Jan 2027)' headers ×9 to Jan 2028 before 01-27 (stale-dates FAILs then).
 0. W4 DONE 12-21 10:55: pages.yml snapshots live sitemap pre-deploy → hq/indexnow_diff.py pings only new/lastmod-changed URLs (≤1×/day/URL; no prev → nothing). QA ✔ 12-21 13:55: deploy logs 'changed/new: 0'. Re-check Bing 01-04.
@@ -53,8 +54,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 17:55 PRODUCT: organizer zone on guests' final card + chat/ics (polls.tz migrated LIVE, API GET orgTz verified); quickvote guard FAIL→PASS; LIVE two-minute 2·8·7, quickvote PASS, 390 guest card screenshot read.
 - 12-21 16:55 DISTRIBUTION: no new KPI data (weekly final, kit frozen) → shipped W6 (one-tap card start–end + empty-name guard); quickvote pre-fix FAIL / fix PASS.
 - 12-21 15:55 GROWTH W7: tz 2026a–e fact scan; NWT/Nunavut FAQ + llms line added (crawl PASS 832 FAQ); LIVE verified (guide + llms.txt 200, new FAQ served).
 - 12-21 14:55 PLANNER-LIGHT §53: docs only; search 0 own; W6/W7 queued; no prune.
 - 12-21 13:55 QA: LIVE qa-all 29/30 → perf-budget meet/ 60.1/60 KB; fixed by lossless relative geo.js land path (−8.2 KB gz → ~52). IndexNow deploy log 'changed/new: 0' ✔; privacy claims verified; API/headers/note-400/CI/$0 OK. LIVE ✔ perf 9/9, two-minute+guests PASS, 390 map read.
-- 12-21 12:55 PRODUCT W5: guest walk LIVE 390 London/LA (poll 5n8e4f2cvnbp [hs-test]); quick card night flag shipped + LIVE verified (quickvote/two-minute 2·8·7 actions/csp PASS; test poll deleted); 12:25 PLANNER skipped.
