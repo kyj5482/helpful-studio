@@ -87,6 +87,16 @@ const { chromium } = require('playwright');
     ok(ch3.length === 1 && /^New York/.test(ch3[0]) && /London/.test(me3), vw + 'px pair link as London visitor: organizer London, guest New York (me ' + me3.trim().slice(0, 30) + ' | chips ' + ch3.join(',') + ')');
     if (vw === 390) await p3.screenshot({ path: out + '/pair-london-390.png' });
     await c3.close();
+    // City hub CTA ('Poll your London group'): a New York visitor follows the REAL hub link → organizes from New York, London is the guest (12-21 W1).
+    const c4 = await b.newContext({ timezoneId: 'America/New_York', viewport: { width: vw, height: vh } });
+    const p4 = await c4.newPage(); await p4.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    await p4.goto(base.replace(/meet\/(index\.html)?([?#].*)?$/, 'meet/time/city/london/')); const href4 = await p4.getAttribute('a.cta', 'href');
+    await p4.goto(new URL(href4, p4.url()).href); await p4.waitForSelector('.chipsrow .chipb.on');
+    const ch4 = (await p4.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent))).filter(t => /✕/.test(t));
+    const me4 = await p4.evaluate(() => { const l = [...document.querySelectorAll('label')].find(x => x.textContent.trim() === 'Your time zone'); return l && l.nextElementSibling ? l.nextElementSibling.textContent : ''; });
+    ok(ch4.length === 1 && /^London/.test(ch4[0]) && /New York/.test(me4) && /ref=pair/.test(href4), vw + 'px London hub CTA as New York visitor: organizer New York, guest London (me ' + me4.trim().slice(0, 30) + ' | chips ' + ch4.join(',') + ')');
+    if (vw === 390) await p4.screenshot({ path: out + '/hub-ny-390.png' });
+    await c4.close();
   }
   await b.close(); console.log(fail ? 'GUESTS FAIL' : 'GUESTS PASS'); process.exit(fail ? 1 : 0);
 })();
