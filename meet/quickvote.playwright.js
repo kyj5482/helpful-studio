@@ -88,6 +88,15 @@ const { chromium } = require('playwright');
     const ob1 = await barVis(); await p.click('.days .slot >> nth=0'); const ob2 = await barVis();
     ok(!ob1 && ob2, vw + 'px organizer: save bar hidden until a time is tapped (' + ob1 + ' → ' + ob2 + ')');
     await p.evaluate(() => localStorage.removeItem('org_abcdefabcdef'));
+    // 12-21 PRODUCT: a guest's final card lacked the ORGANIZER's local time (organizer never votes, so no zone) → poll stores orgTz; guest sees 'Seoul (organizer)'.
+    { const c3 = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: vw, height: vh } }); const g = await c3.newPage();
+      await g.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+      await g.goto(base); await g.evaluate(s => localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 60, finalSlot: s[0], orgTz: 'Asia/Seoul' }, org: 'x', votes: { Mina: [s[0]], Lee: [s[1]] } } })), slots);
+      await g.goto(base + '#/p/abcdefabcdef'); await g.waitForSelector('.card.final');
+      const ft = (await g.textContent('.card.final')).replace(/\s+/g, ' ');
+      ok(/Seoul \(organizer\) Tue, Jan 12, 9:00 AM/.test(ft), vw + 'px guest final card shows organizer zone (' + ft.slice(0, 160) + ')');
+      ok(/Can make it: Mina ?Can't make it: Lee/.test(ft), vw + 'px final card "Can make it" lists names only (local times are in the list below)');
+      await c3.close(); }
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
   }
