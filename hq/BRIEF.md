@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 22:10 UTC (DISTRIBUTION, W9) · Prev: 20:59 UTC GROWTH W8 · Prev2: 20:10 UTC PLANNER §54
+Updated: 2026-12-21 23:04 UTC (PRODUCT, all guest cities) · Prev: 22:10 UTC DISTRIBUTION W9 · Prev2: 20:59 UTC GROWTH W8
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -26,7 +26,7 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 - Content: meeting guides under /blog/, /meet/time/ ~164 pair pages + 33 city hubs, llms.txt/llms-full.txt, sitemap, IndexNow ping per deploy.
 
 ## Tests
-ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 30 tests; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
+ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 30 tests, run in parallel: LIVE ~2 min, local ~1.3 min; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
 ## State (12-21 PLANNER §54)
@@ -39,8 +39,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 
 ## Open items (top, in order)
 W8. DONE 12-21 21:00: example dates in guides 27/29/30/31/32 switch by themselves (until/from markers: 12 Jan 2027→11 Jan 2028 on 01-13; 13 Jul 2027→11 Jul 2028 on 07-14). + Cuba (tz 2026f: Havana UTC−4 until 2027-11-07) in DST/EST guides + llms. Next growth: roll the Feb 9–11 2027 weekday examples before ~02-23 with the same markers; check tz NEWS (https://data.iana.org/time-zones/tzdb/NEWS) for releases after 2026f.
-W9. DONE 12-21 22:05: city lists on the final card, chat copy/.ics and email snippet name every zone (GMT/BST, KST, IST, CEST; zfull → zabbr on the meeting's own date). Newer Chromium says London 'GMT+0/GMT+1' → zabbr normalizes. Shanghai/Taipei keep GMT+8 in copy, nothing on card (CST is ambiguous). Next product idea: organizer's best-times view at 390 with 5+ guests; best-times/one-tap headline says 'Seoul time' while lists say KST.
-000. PRODUCT DONE 12-21 17:55: LIVE 3-zone walk → guests' final card now shows the ORGANIZER's time ('Seoul (organizer)'; polls.tz column + poll.orgTz; older polls have none → unchanged) + 'Can make it' names only. Next product idea: final-card zone list mixes 'GMT' abbr with none for Seoul/Kolkata (fmtFull strips GMT+N) → use zabbr consistently; organizer's best-times view at 390 with 5+ guests.
+W9. DONE 12-21 22:05: city lists on the final card, chat copy/.ics and email snippet name every zone (GMT/BST, KST, IST, CEST; zfull → zabbr on the meeting's own date). Newer Chromium says London 'GMT+0/GMT+1' → zabbr normalizes. Shanghai/Taipei keep GMT+8 in copy, nothing on card (CST is ambiguous). 
+W10. DONE 12-21 22:55 PRODUCT: best times, final card/chat/.ics and email snippet list EVERY guest city (caps 5/8/6 hid a 6th guest's midnight); equal votes → fewer night cities first. Next product ideas: headline says 'Seoul time' while lists say KST; labels say 'Sao Paulo' without the accent.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly 12-21 FINALIZED (09:55 PLANNER); next weekly Mon 12-28 PT (report.py 7 --weekly for 12-21..12-27).
@@ -51,6 +51,7 @@ W9. DONE 12-21 22:05: city lists on the final card, chat copy/.ics and email sni
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-21 22:55 PRODUCT: W10 (all guest cities, night tie-break) + parallel qa-all; LIVE 30/30. 22:25 PLANNER fire left no commit.
 - 12-21 21:55 DISTRIBUTION: no new KPI data, kit frozen → shipped W9; weekly.md 'index 0' claim corrected. 21:25 QA fire left no commit.
 - 12-21 20:55 GROWTH: W8 + Cuba facts; crawl 833 FAQ, stale-dates 0 FAIL (also simulated 01-28), LIVE two-minute 2·8·7 PASS. 20:25 PRODUCT skipped.
 - 12-21 19:55 PLANNER §54: corrected site age + sitemap claims, replaced founder ask ①, queued W8/W9; docs only.
