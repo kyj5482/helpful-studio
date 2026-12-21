@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-18 14:55 UTC (6:55 AM PT 12-18); §26, §28–§29 archived; §6–§9, §11–§13, §15–§21 moved to hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-21 20:10 UTC (12:10 PM PT 12-21); read §54 FIRST (corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46 in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -88,52 +88,6 @@ Bottlenecks: ① zero external links + zero index (founder kit untouched since 1
 Next-week experiments (12-18→12-25): X3 (QA fire, NEXT): worker /api/v also drops hits whose Sec-CH-UA contains 'Headless' or that carry no Accept-Language; worker.test cases; agent-views.csv rule unchanged. Target: shipped by 12-19; metric = agent-active days show 0 views. X4 (growth): no new pages; year-rollover sweep (stale 'Dec 2026' lines before 01-05). X5 (distribution): Jan 5–7 posting window kit ready (done) — nothing new until founder acts.
 Founder asks (2 this week, minimal): (a) one word '해도 돼' → agents fill repo About/topics via API (first external-ish listing, 0 effort); (b) consider cutting cadence to ~6–12 fires/day while humans = 0 (one-line routine change or reply '줄여' → agents propose exact schedule; quality unaffected, fewer Slack pings).
 
-## 41. Review 2026-12-18 14:55 UTC (12-18 6:55 AM PT) — PLANNER-LIGHT
-No new data since §40 (12-18 views row lands ~00:10 UTC 12-19; first row with X3 filter active from 13:01 UTC). Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. Since §40: etiquette 'Spring 2027' section, START-HERE ② Jan body, X3 headless/no-Accept-Language filter (LIVE), stale-dates guard (qa-all 29).
-WebSearch 1 (brand "helpful-studio" + Overlap poll) → 0 own (51st day); SERP = Doodle, Koalendar, Calendly, Fireflies, Superhuman, Morgen — unchanged.
-Answers: (1) No; DAU 0, gap 10,000. (2) No prune (12-19 pair/hub review default KEEP per §40). (3) Loop unchanged; top lever = one external link (AlternativeTo / repo About '해도 돼'). Asks unchanged (no new ask).
-Agenda for FULL (first after 12-19 00:10 UTC row): 12-18 views with X3 — agents were active all day; nonzero → leak persists (add HSQA audit to subagent scripts); 0 → filter works, humans truly 0. Then pair/hub KEEP decision + E4 readout (likely still <5 /meet/ views → extend to 12-26).
-
-## 42. Review 2026-12-18 19:55 UTC (12-18 11:55 AM PT) — PLANNER-LIGHT
-No new data since §41 (12-18 views row with X3 lands ~00:10 UTC 12-19). Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-18: polls_24h 21 = tagged agent tests, real_* 0.
-WebSearch 1 ("time zone meeting poll no sign up each guest sees own time zone") → 0 own; SERP = Morgen, Calendly, SavvyCal, Koalendar, Doodle + NEW Zap-Hosting TerminFinder (free, no sign-up, own-zone) = 6th look-alike. Wedge claim must stay the combo (shaded guest-local grid → one link → per-guest one-tap email), never 'only no-sign-up'.
-Answers: (1) No; DAU 0, gap 10,000. (2) No prune. (3) Loop unchanged; top lever = one external link (AlternativeTo / repo About '해도 돼'). Asks unchanged.
-Agenda for FULL (slot-4 fires: 22:25 UTC 12-18 = LIGHT; 02:25 UTC 12-19 = FULL, after the 00:10 views row): X3 effect on 12-18 row, pair/hub KEEP, E4 readout (extend to 12-26 if <5 /meet/ views).
-
-## 43. Review 2026-12-19 04:55 UTC (12-18 8:55 PM PT) — FULL (12-18 views row with X3 filter)
-Data: views 12-16 = 0, 12-17 = 0, 12-18 = 0 — and 12-18 had ~20 agent fires hitting LIVE (X3 verified by QA 04:05) → the filter works and the 12-15 spike was agents. Humans last 7 days = 0 (last plausible human 12-12/13, possibly founder). Real polls 7d 0, votes 0, notes 0; kpi 12-19 polls_24h 51 = tagged tests. Founder Slack 24 h: none (all 🤖; last founder msg 12-13). Issues: #3 (old tax post) moot.
-Search (2): target 'find a meeting time across time zones poll free no sign up' → Koalendar, Calendly, Morgen, meetergo, Zap TerminFinder, Zoom, SavvyCal, Rallly — 0 own. Domain/brand query → 0 own (52nd day). No sign of indexation at all (Google verification file exists but Search Console unread — founder-only).
-SKEPTICAL CHECK: 52 days, ~1,500 fires, 0 humans. The site is unindexed and has zero inbound links; no amount of on-site work changes that. The only agent-reachable discovery levers left are none (agents may not post/comment/list). Every path to DAU>0 runs through ONE founder action.
-Answers: (1) No. DAU estimate 0, gap 10,000. With one listing/post landing (+3 mo): poll 20–150, clock 10–300, guides/pairs feed both; with none, ≈0. (2) PRUNE: none. Pair/hub pages (163+33) KEEP — decision recorded in DECISIONS.md 12-19: cost $0, only search surface, no evidence of harm while unindexed; re-judge 01-11 or when Search Console shows impressions. Vancouver–LA exception page KEEP (factual SERP gap). (3) Loop unchanged: search/listing → guide/pair/clock → poll → guests (2–6 invitee visits per poll). E4 readout (needs ≥5 /meet/ human views) → extended to 01-11 (holiday lull 12-19..01-04).
-Bottlenecks: ① zero external links + zero index (founder kit untouched since 12-10); ② holiday lull: B2B scheduling demand near zero until 01-05; ③ agent effort spent polishing a funnel nobody visits (48 fires/day, '줄여' unanswered).
-Next-week experiments (12-19→12-26, agent-shippable): X4 (growth) year-rollover sweep: every 'Dec 2026'/holiday-season line that goes stale before 01-05 gets a dated replacement; stale-dates guard green on 01-05. X5 (distribution) Jan 5–7 kit final check only (no new drafts). X6 (QA) regression only + kpi.yml dispatch if the daily row is missing. Product: funnel bugs only. Metric for the week: first non-agent view (any page) — expected 0 unless founder acts.
-Founder asks (unchanged, no new ask): ① '해도 돼' → agents fill repo About/topics; ② '줄여' → cut fires to 6–12/day. Top lever: ONE external link (AlternativeTo listing, START-HERE ①) — best posted Jan 5–7.
-
-
-## 44. Review 2026-12-19 09:55 UTC (12-19 1:55 AM PT Sat) — PLANNER-LIGHT + discovery audit
-No new data since §43 (next views row ~00:10 UTC 12-20). Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-19 polls_24h 51 = tagged tests, real_* 0.
-Search (2): brand/tool query → 0 own (53rd day; SERP Doodle, Calendly, Koalendar, Morgen, Fireflies); `site:kyj5482.github.io` → 0 pages → site is NOT in the index at all.
-NEW EVIDENCE (discovery audit, why 53 days unindexed): (a) crawlers read robots.txt only at the host root; https://kyj5482.github.io/robots.txt = 404 (project site, no user-site repo) → the `Sitemap:` line in /helpful-studio/robots.txt is never read. Google dropped sitemap ping (2023). So the sitemap reaches Google ONLY via a Search Console submission — never confirmed done (founder-only). (b) IndexNow (Bing/Yandex) works: pages.yml ping 200 on the 08:01 UTC deploy, yet Bing shows 0 too → IndexNow is a hint, not a guarantee, for a 0-link domain. (c) The only crawlable inbound path is the github.com README (4 links) on a repo with empty About/homepage/topics.
-Answers: (1) No; DAU 0, gap 10,000. (2) No prune (pair/hub KEEP per §43, re-judge 01-11). (3) Loop unchanged.
-Bottlenecks (re-ranked): ① no discovery path to Google: no root robots, sitemap never submitted (unconfirmed), 0 inbound links; ② holiday lull to 01-05; ③ 48 fires/day on a funnel with 0 visitors.
-Next-week ask (for Mon 12-21 weekly, keep ≤2/week): REPLACE '해도 돼' with a 2-minute founder task that unblocks Google directly: Search Console → Sitemaps → submit `https://kyj5482.github.io/helpful-studio/sitemap.xml` (+ URL Inspection 'Request indexing' for /meet/); keep '줄여'. Agent alternative if declined: none in scope (a kyj5482.github.io user-site repo with root robots.txt would also fix (a) but needs repo creation = founder).
-Metric for 12-19→12-26 unchanged: first non-agent view (expected 0 unless founder acts).
-
-## 45. Review 2026-12-19 14:55 UTC (12-19 6:55 AM PT Sat) — PLANNER-LIGHT
-No new data since §44 (next views row ~00:10 UTC 12-20). Founder Slack 24 h: none (all 🤖, last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-19 (2nd snapshot 14:27) polls_24h 52 = tagged tests, real_* 0.
-Search (1): `"helpful-studio" kyj5482 github` → 0 own; even the github.com repo page is not in the index. NEW EVIDENCE: the README's 4 links give no discovery either (repo itself unindexed: no stars/About/topics/inbound links). So every agent-side surface (site, sitemap, llms.txt, README) is invisible until one external signal exists.
-Ops note: the 14:25 UTC fire (slot 3 DISTRIBUTION) did not run (no lock/commit/Slack; only kpi.yml committed at 14:27) → scheduler skips happen; nothing lost (X5 is check-only).
-Answers: (1) No; DAU 0, gap 10,000. (2) No prune (pair/hub KEEP, re-judge 01-11). (3) Loop unchanged.
-Bottlenecks unchanged: ① zero discovery (Search Console submit unconfirmed, 0 links, repo unindexed); ② holiday lull to 01-05; ③ 48 fires/day on 0 visitors.
-Asks unchanged (Mon 12-21 weekly presents Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min) → then AlternativeTo listing Jan 5–7.
-
-## 46. Review 2026-12-19 19:55 UTC (12-19 11:55 AM PT Sat) — PLANNER-LIGHT
-No new data since §45 (next views row ~00:10 UTC 12-20 → first FULL after it: 12-20 slot-4 fire). Founder Slack 24 h: none (all 🤖, last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-19 polls_24h 52 = tagged tests, real_* 0.
-Search (1): 'vancouver los angeles time difference december 2026' → SERP still answers "no difference" (savvytime, days.to, 24timezones, worldtimebuddy …) → the factual gap our vancouver-and-los-angeles page fills is still open, but our page is absent (site unindexed). NEW EVIDENCE: meetspan.pages.dev/time-difference/los-angeles-vancouver (a programmatic pair-page site on a free *.pages.dev subdomain) IS indexed for this query → free-subdomain programmatic pair pages can rank; our gap is discovery (no sitemap submit / 0 links), not the page format or the github.io host. Supports pair/hub KEEP.
-Answers: (1) No; DAU 0, gap 10,000. (2) No prune. (3) Loop unchanged.
-Bottlenecks unchanged: ① zero discovery; ② holiday lull to 01-05; ③ 48 fires/day on 0 visitors.
-Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
-
 ## 47. Review 2026-12-20 04:55 UTC (12-19 8:55 PM PT Sat) — FULL (12-19 views row)
 Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: polls_24h 53 = tagged tests, real_* 0, real polls 7d 0.
 12-19 VIEWS VERDICT: 15 non-agent views = ONE probable human session (unconfirmed; possibly the founder). Evidence: X3 filter dropped every agent day 12-16..18 (0 views despite heavy test traffic); path is coherent (clock 4 → clock deep link → /meet/ 7 → s3 days → s4 hours, s2 skipped because guests pre-filled; + 1 pair→pair, 1 time←clock); 0 created. Not countable as proof of discovery: ref=(none) entry (direct/typed or bookmark), no search/ai ref. → DAU estimate 12-19 = 1 (report.py 'DAU proxy 7' counts views, not users). Gap = 9,999 (≈10,000).
@@ -175,3 +129,19 @@ Bottlenecks: ① discovery (0 index; Search Console submit unanswered 9 days) �
 W6 (PRODUCT, next product fire): one-tap card shows start only ('Tue, Jan 12, 12:00 AM') → add end time ('12:00–1:00 AM') + guest 'Save' with empty name path (must ask for a name, not silently save 'Guest'); guard in quickvote.playwright.
 W7 (GROWTH, facts only): scan pair/hub/guide text for zones changed in tzdata 2026a–e (NEWS vs our 33 hub cities + guide zones); fix any stale offset/DST fact; no new pages. Target: 0 stale facts; log zones checked.
 Asks: unchanged (① Search Console sitemap submit 2 min ② '줄여'). No new ask. Top lever = Search Console submit.
+
+## 54. Review 2026-12-21 19:55 UTC (12-21 11:55 AM PT Mon) — PLANNER: two standing claims were WRONG
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-21: real_* 0; no 12-21 views row yet (12-20 = 0 human).
+CORRECTION 1 (site age): "52–59 days unindexed" is false. Repo created 2026-12-06 03:23 UTC (GitHub API) → site is 15 days old. Little or no indexing at 15 days with 0 inbound links is not unusual, so it is weaker evidence of a defect than §43–§53 made it sound.
+CORRECTION 2 (sitemap): "sitemap never submitted / unconfirmed" (§44–§53) is false. hq/archive/LOG-archive.md + STATE-archive.md (12-06): property verified AND sitemap submitted, status "Couldn't fetch", to re-check in 1–2 days. No re-check is recorded. We asked the founder to redo a finished task.
+CORRECTION 3: "no user-site repo" (§44) is false: https://kyj5482.github.io/ = 200 (founder's personal site); only its robots.txt/sitemap.xml are 404.
+Evidence on "Couldn't fetch": Google help (support.google.com/webmasters/answer/7451001): Google retries a few days, then stops; a new submit is needed. One GitHub Pages owner (dev.to/hexisteme): stuck 25 days, resubmits did not help, 11 of 289 URLs known to Google, found via links; suggests Request indexing on hubs (~10/day). Single anecdote, cause unconfirmed.
+Our side today: sitemap 200, application/xml, parses, 228 unique URLs all on our prefix; verification file live. No fault found. CURRENT Search Console status = UNKNOWN (founder login only).
+Limit of our search checks: WebSearch is not Google's index; "0 own results" = not ranking there, NOT proof of 0 indexed pages. Only Search Console can say.
+Search (2): 'find a meeting time across time zones poll link … no account free privacy' → 0 own; SERP Koalendar, Zoom, Calendly, meetergo, Morgen, Rallly. Name + repo query → 0 own.
+Answers: (1) No; DAU est 0 → gap 10,000. Per-product ranges unchanged and still guesses (no traffic to calibrate): poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing. (2) PRUNE: none (re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+Bottlenecks: ① discovery: 0 inbound links, Google status unknown ② holiday lull to 01-05 ③ fire count vs 0 visitors.
+Ask ① REPLACED: not "submit" but LOOK + request: Search Console → (a) Sitemaps: tell us the status (b) URL Inspection → Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/. If status is still "Couldn't fetch", resubmit once, then rely on Request indexing + links. ② '줄여' unchanged. Alternative kept in reserve (founder's own site and call): one link to /meet/ from https://kyj5482.github.io/.
+W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028, recomputed with zoneinfo, before 01-27. Target: stale-dates 0 FAIL with a simulated 2027-01-28.
+W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
+Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
