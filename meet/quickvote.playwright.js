@@ -97,6 +97,20 @@ const { chromium } = require('playwright');
       ok(/Seoul \(organizer\) Tue, Jan 12, 9:00 AM/.test(ft), vw + 'px guest final card shows organizer zone (' + ft.slice(0, 160) + ')');
       ok(/Can make it: Mina ?Can't make it: Lee/.test(ft), vw + 'px final card "Can make it" lists names only (local times are in the list below)');
       await c3.close(); }
+    // 12-21 PRODUCT: 7 guest cities → best times, final card and email snippet list them all (caps of 5/8/6 hid Sydney's midnight); equal votes → fewer night cities first.
+    { const S = ['2027-01-12T00:00:00.000Z', '2027-01-12T10:00:00.000Z', '2027-01-12T13:00:00.000Z', '2027-01-13T22:00:00.000Z'];
+      const votes = [['Lee', 'Europe/London', 1, 2, 3], ['Ana', 'America/Los_Angeles', 0, 2, 3], ['Raj', 'Asia/Kolkata', 1, 2, 3], ['Alexandra', 'America/New_York', 2, 3], ['Mateo', 'America/Denver', 2], ['Yuki', 'Australia/Sydney', 0, 1], ['Hans', 'Europe/Berlin', 1, 2], ['Omar', 'Asia/Dubai'], ['Kiri', 'Pacific/Auckland']].map(([name, tz, ...i]) => ({ name, tz, slots: i.map(k => S[k]) }));
+      const cities = ['London', 'Los Angeles', 'Kolkata', 'New York', 'Denver', 'Sydney', 'Berlin', 'Dubai', 'Auckland'], miss = t => cities.filter(x => !t.includes(x)).join(',');
+      for (const fin of [null, S[2]]) { const c4 = await b.newContext({ timezoneId: 'Asia/Seoul', viewport: { width: vw, height: vh } }); const g = await c4.newPage(); g.on('pageerror', e => errs.push(e.message));
+        await g.route('**/config.js', r => r.fulfill({ body: "window.MEET_API=location.origin+'/mockapi';", contentType: 'text/javascript' }));
+        await g.route('**/mockapi/**', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ poll: { id: 'manyzones', title: 'Quarterly', slots: S, duration: 60, finalSlot: fin, orgTz: 'Asia/Seoul' }, votes }) }));
+        await g.goto(base); await g.evaluate(() => localStorage.setItem('org_manyzones', 'x')); await g.goto(base + '#/p/manyzones'); await g.waitForSelector(fin ? '.card.final' : '.best li');
+        const txt = s => g.$eval(s, e => e.textContent.replace(/\s+/g, ' '));
+        if (fin) { const m = miss(await txt('.card.final')); ok(!m, vw + 'px 9 guest cities: final card lists all (missing: ' + m + ')'); }
+        else { const li = await txt('.best li'), m = miss(li); ok(!m && /Sydney Wed 12:00\s?AM 🌙/.test(li), vw + 'px 9 guest cities: top best time lists all incl. Sydney midnight 🌙 (missing: ' + m + ')');
+          const l2 = await g.$eval('.best li:nth-child(2)', e => e.textContent); ok(/Jan 14/.test(l2), vw + 'px equal votes: slot with fewer night cities ranks first (' + l2.slice(0, 40) + ')');
+          const em = miss(await g.$eval('details textarea', e => e.value)); ok(!em, vw + 'px 9 guest cities: email snippet lists all (missing: ' + em + ')'); }
+        const w4 = await g.evaluate(() => document.documentElement.scrollWidth); ok(w4 <= vw, vw + 'px 9 guest cities: no overflow (' + w4 + ')'); await c4.close(); } }
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
   }
