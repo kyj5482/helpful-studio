@@ -141,3 +141,5 @@
 - 2026-12-20 17:55 UTC PRODUCT: UTC chip dedupe + clock→poll organizer zone = visitor's own zone (was Seoul for everyone). LIVE tests PASS.
 - 2026-12-20 20:55 UTC GROWTH: half-hour guide verified; Jan/July headers; 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms line. Crawl PASS.
 - 2026-12-20 21:55 UTC DISTRIBUTION X5 check-only: kit 20 links 200, API 200, report.py unchanged (DAU proxy 7 12-19), weekly draft 'next week' fixed (P1/P2 done → moved to shipped). No drafts.
+- 2026-12-20 23:55 UTC (3:55 PM PT 12-20 Sun) QA fire: no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). 23:25 GROWTH skipped by scheduler (RUNLOCK idle 23:04). LIVE qa-all 30/30 PASS (incl. 22:55 KST/JST abbr guards). 10 pages 200 (≤0.13 s); API /api/health 200 + no-store/nosniff/no-referrer; empty /api/note 400; CI 29/30 success (1 running); repo public → cost $0. /feedback/ 390 screenshot read (sw 390, 0 unlabelled inputs, 0 console errors). No code change (RULE 2).
+- 2026-12-21 01:55 UTC DISTRIBUTION X5: 12-20 views 0; weekly draft numbers finalized for 12-14..12-20; kit 20 links 200; API 200. Docs only.
