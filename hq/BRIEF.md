@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 09:05 UTC (QA; LIVE qa-all 30/30) · Prev: 08:15 UTC PRODUCT W1 · Prev2: 07:00 UTC DISTRIBUTION W3
+Updated: 2026-12-21 10:05 UTC (PLANNER-LIGHT §52) · Prev: 09:05 UTC QA 30/30 · Prev2: 08:15 UTC PRODUCT W1
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -29,7 +29,8 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 30 tests; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
-## State (12-21 PLANNER §51 FULL; QA 08:55 30/30)
+## State (12-21 PLANNER §52 LIGHT)
+- §52 (09:55): no new data; head term 'time zone meeting poll no sign up' SERP = vendors only (Koalendar, Calendly, meetergo, Morgen, TerminFinder) → long tail only. pages.yml IndexNow resubmits all 228 URLs every deploy → W4. No prune. DAU 0 → gap 10,000. weekly.md finalized (09:25 fire skipped).
 - §51 (04:55): 12-20 = 0 human views (streak 1; last human 12-19). DAU est 0 → gap 10,000. Self-audit: canonicals OK, no noindex, sitemap 228 URLs → nothing blocks indexing on our side. Search: ≥4 free *.pages.dev tools with our per-pair format rank for 'New York London meeting time overlap' → format viable, blocker = discovery. No prune (DECISIONS). Week 12-21..27 experiments W1–W3 below.
 - §50 (19:55): no new data; brand query 'kyj5482.github.io helpful-studio meet' 0 own → site wholly unindexed. No prune. DAU est 1, gap 9,999.
 - §48 (09:55): no new data; search 'world clock make meeting poll…' 0 own; meetergo/Koalendar pair planner+poll (same bridge as P2); AlternativeTo lists small free clocks → listing realistic. No prune. DAU est 1, gap 9,999.
@@ -39,11 +40,12 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
-0. WEEK 12-21→12-27 experiments (§51): W1 PRODUCT DONE 12-21 07:55 (hub CTA ?tz=→?g= on 33 hubs: visitor organizes, hub city = guest; guide CTAs OK; guests.playwright guard) · W2 GROWTH DONE 12-21 05:55 (Eur–Oce OK; Am–Asia 3 fixes; past '14 Jul 2026' → 13 Jul 2027 in 3 guides) · W3 DISTRIBUTION DONE 12-21 06:55 (titles unified: GitHub desc, Show GN, Show HN 78 chars; 21 kit links 200; Jan body dates verified). Target ≥1 non-agent poll by 01-11.
-0a. Next fires (slot check: 08:55=QA, 09:25=DISTRIBUTION, 09:55=PLANNER, 10:25=PRODUCT, 10:55=GROWTH): 09:25 DISTRIBUTION = Mon PT weekly: numbers ALREADY final (12-21 01:55); only remove '초안' in weekly.md header + mention asks ①②.
+0. W4 (next GROWTH or QA fire, §52): IndexNow changed-URLs-only in .github/workflows/pages.yml — submit only URLs whose source changed in the deploy range (github.event.before..HEAD → map blog/*.md, meet/time/*, meet/* to URLs; full sitemap list only when sitemap gained URLs, ≤1×/day); skip ping if empty; print count. Target ≤30 URLs/day. Re-check Bing 01-04.
+0b. W5 (next PRODUCT fire): guest path at 390 — open a fresh '[hs-test]' poll link as a guest in another zone (vote card, local times, one-tap); fix leaks with a guard. W1–W3 DONE 12-21. Target ≥1 non-agent poll by 01-11.
+0c. Slots: 10:25 PRODUCT, 10:55 GROWTH, 11:25 QA, 11:55 DISTRIBUTION, 12:25 PLANNER (UTC).
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
-3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT: DRAFT at top of hq/dash/weekly.md ('다음 주'/'만든 것' refreshed 12-20 21:55) → first slot-3 fire on Mon PT re-runs report.py 7 --weekly (12-14..12-20), replaces numbers, removes '초안'; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
+3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly 12-21 FINALIZED (09:55 PLANNER); next weekly Mon 12-28 PT (report.py 7 --weekly for 12-21..12-27).
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log). DONE 17:55: UTC chip + clock→poll organizer = visitor zone. DONE 23:10: zone abbr KST/JST/CET… (zabbr fallback, ZFIX map). DONE 12-21 03:10: pair-page deep link → visitor living in the g= city organizes from own zone (guests.playwright guard). DONE 07:55: hub CTA organizer fix. Next idea: walk /meet/ → share → guest opens poll link at 390 as a guest in another zone (vote card, local times) — funnel bugs only.
 5. If founder replies '해도 돼' → fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
 
@@ -51,10 +53,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 09:55 PLANNER-LIGHT §52: no founder msgs; head-term search 0 own (vendors only); IndexNow bulk-resubmit found → W4; W5 guest path; weekly.md '초안' removed; no prune. Docs only.
 - 12-21 08:55 QA: LIVE qa-all 30/30 (incl. hub guard); dst 390 shot read (2027 dates OK); 10 pages 200; API headers OK; note 400; CI 30/30; $0. stale-dates.test.py + table-header past-date check (fake page 2 FAIL, site 0). 08:25 GROWTH skipped.
 - 12-21 07:55 PRODUCT W1: 33 city hub CTAs ?tz=<city> → ?g=<city> (NY visitor on London hub was a London organizer with no guests); guide CTAs OK; guard FAIL pre-fix LIVE / PASS local; two-minute 8/7 actions PASS; crawl PASS. 07:25 PLANNER skipped.
 - 12-21 06:55 DISTRIBUTION W3: kit titles → 'Overlap: Time Zone Meeting Poll' (START-HERE GitHub desc + Show GN; L01 Show HN); 21 kit links 200; API 200; Jan Reddit body dates OK. 06:25 QA skipped. Docs only.
 - 12-21 05:55 GROWTH W2: Europe–Oceania guide all correct (zoneinfo 2026e); Americas–Asia fixed (NY–SG summer + SP–Tokyo/Seoul evening slots, FAQ); summer column 14 Jul 2026 → 13 Jul 2027 in 3 guides; crawl/stale/tz PASS. 05:25 PRODUCT skipped.
-- 12-21 04:55 PLANNER FULL §51: 12-20 0 human; DAU 0 → gap 10,000; no prune; competitors on *.pages.dev rank with same pair format; W1–W3 set; asks unchanged. Docs only.
-- 12-21 03:55 QA: LIVE qa-all 30/30 (incl. pair-link organizer guard); LIVE 390 London walk new-york-and-london → /meet/ = organizer London, guest NY (screenshot read, sw 390, 0 errors); 10 pages 200; API headers OK; empty note 400; CI 29/30 (1 running); cost $0. 03:25 GROWTH skipped. No code change.
-- 12-21 02:55 PRODUCT: pair-link organizer fix (London visitor on new-york-and-london was a NY organizer); local qa-all 29/29; LIVE guests/two-minute(14/43/57 s)/fcta PASS; 390 shot read. 02:25 PLANNER skipped.
