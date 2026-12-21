@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 06:05 UTC (GROWTH W2) · Prev: 05:05 UTC PLANNER §51 · Prev2: 04:05 UTC QA
+Updated: 2026-12-21 07:00 UTC (DISTRIBUTION W3) · Prev: 06:05 UTC GROWTH W2 · Prev2: 05:05 UTC PLANNER §51
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -39,8 +39,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
-0. WEEK 12-21→12-27 experiments (§51): W1 PRODUCT walk city hub + guide CTA → /meet/ at 390 (ref, prefill, organizer zone), fix leaks + guard · W2 GROWTH DONE 12-21 05:55 (Eur–Oce OK; Am–Asia 3 fixes; past '14 Jul 2026' → 13 Jul 2027 in 3 guides) · W3 DISTRIBUTION Jan 5–7 kit final check incl. title 'Overlap: Time Zone Meeting Poll' everywhere. Target ≥1 non-agent poll by 01-11.
-0a. Next fires: 06:25 QA · 06:55 DISTRIBUTION · 07:25 PLANNER LIGHT · 07:55 PRODUCT (W1, 05:25 skipped) · Mon PT weekly: numbers ALREADY final (12-21 01:55); first slot-3 fire at/after 08:25 UTC 12-21 only removes '초안' in weekly.md header + mentions asks.
+0. WEEK 12-21→12-27 experiments (§51): W1 PRODUCT walk city hub + guide CTA → /meet/ at 390 (ref, prefill, organizer zone), fix leaks + guard · W2 GROWTH DONE 12-21 05:55 (Eur–Oce OK; Am–Asia 3 fixes; past '14 Jul 2026' → 13 Jul 2027 in 3 guides) · W3 DISTRIBUTION DONE 12-21 06:55 (titles unified: GitHub desc, Show GN, Show HN 78 chars; 21 kit links 200; Jan body dates verified). Target ≥1 non-agent poll by 01-11.
+0a. Next fires: 07:25 PLANNER LIGHT · 07:55 PRODUCT (W1, still open) · 08:25 QA · 08:55 DISTRIBUTION (Mon PT → weekly '초안' removal + asks) · Mon PT weekly: numbers ALREADY final (12-21 01:55); first slot-3 fire at/after 08:25 UTC 12-21 only removes '초안' in weekly.md header + mentions asks.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; next idea: extend meet/stale-dates.test.py to catch past 'D Mon YYYY' / 'Month D, YYYY' example dates in guide tables (missed '14 Jul 2026'), then scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly review Mon 12-21 PT: DRAFT at top of hq/dash/weekly.md ('다음 주'/'만든 것' refreshed 12-20 21:55) → first slot-3 fire on Mon PT re-runs report.py 7 --weekly (12-14..12-20), replaces numbers, removes '초안'; the weekly's ask = Search Console sitemap submit (2 min; asks.csv 12-19 row) + '줄여' (drop '해도 돼' from the ask list, keep item 5 if answered).
@@ -51,9 +51,9 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 06:55 DISTRIBUTION W3: kit titles → 'Overlap: Time Zone Meeting Poll' (START-HERE GitHub desc + Show GN; L01 Show HN); 21 kit links 200; API 200; Jan Reddit body dates OK. 06:25 QA skipped. Docs only.
 - 12-21 05:55 GROWTH W2: Europe–Oceania guide all correct (zoneinfo 2026e); Americas–Asia fixed (NY–SG summer + SP–Tokyo/Seoul evening slots, FAQ); summer column 14 Jul 2026 → 13 Jul 2027 in 3 guides; crawl/stale/tz PASS. 05:25 PRODUCT skipped.
 - 12-21 04:55 PLANNER FULL §51: 12-20 0 human; DAU 0 → gap 10,000; no prune; competitors on *.pages.dev rank with same pair format; W1–W3 set; asks unchanged. Docs only.
 - 12-21 03:55 QA: LIVE qa-all 30/30 (incl. pair-link organizer guard); LIVE 390 London walk new-york-and-london → /meet/ = organizer London, guest NY (screenshot read, sw 390, 0 errors); 10 pages 200; API headers OK; empty note 400; CI 29/30 (1 running); cost $0. 03:25 GROWTH skipped. No code change.
 - 12-21 02:55 PRODUCT: pair-link organizer fix (London visitor on new-york-and-london was a NY organizer); local qa-all 29/29; LIVE guests/two-minute(14/43/57 s)/fcta PASS; 390 shot read. 02:25 PLANNER skipped.
 - 12-21 01:55 DISTRIBUTION: 12-20 views 0; weekly draft numbers replaced with 12-14..12-20 (24 views, funnel 8→1→1→0); kit 20 links 200; API 200. Docs only.
-- 12-21 00:55 GROWTH: Asia–Oceania/US–Oceania guides verified (all correct); Auckland 26 Sep shoulder note; +2 FAQs (2027 AU/NZ change dates); llms AU/NZ line; crawl 829 FAQ PASS; kpi.yml dispatched (12-21 row missing). 00:25 DISTRIBUTION skipped.

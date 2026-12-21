@@ -1,6 +1,6 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **시간이 5분뿐이면 딱 하나: ① AlternativeTo 등록.** 사이트는 아직 검색 노출 0건이고, 외부 링크 1개가 색인을 가장 빨리 앞당겨요. 나머지는 전부 선택이에요.
-업데이트: 2026-12-18 9:05 AM PT (④ 1–2월 한 나라만 쉬는 날 답변 추가 — 1/5부터 연말 답변 대신 사용) · 이전: 2026-12-18 4:00 AM PT (② 1월 게시용 본문을 통째로 준비 — 1/5 이후엔 아래 '1월판 본문'을 그대로 복붙, 수정 불필요 · ④ 연말 휴일 답변에 사용 기한(1/4까지) 표시) · 이전: 2026-12-17 11:00 PM PT (② 게시 창 12/16–17 경과 → 다음 창 1/5–1/7 오전, 1월 게시용 서머타임 문장 추가 · ①/②/④ 문구 재점검: 셰이딩 그리드를 '유일'로 암시하는 표현 없음, meetergo 등 플래너 존재는 ④에서 인정) · 이전 2026-12-15 11:30 AM PT (④ '데이터 파는 거 아냐?' 답변에 GoatCounter 사실 1문장 — 가이드·홈에만 있고 폴·시계·도시 페이지엔 외부 스크립트 0, 12-15 QA privacy 공개 기준) · 이전 2026-12-15 9:05 AM PT (② 제목을 차별 조합 쪽으로, 본문에 연말 휴일 안내 1문장 — 12-15 라이브 holiday 테스트 PASS 기준, 게시 창 12/16–17 안내) · 이전 2026-12-14 11:30 AM PT (① Description에 세계시계·팀 시계·정기 회의 서머타임 점검 한 문장 추가 — World Time Buddy 대안으로도 맞게) · 이전 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
+업데이트: 2026-12-20 10:55 PM PT (W3 최종 점검: GitHub 설명·Show GN·Show HN 제목을 전체 이름 'Overlap: Time Zone Meeting Poll'로 통일, 1월판 날짜 재확인) · 이전: 2026-12-18 9:05 AM PT (④ 1–2월 한 나라만 쉬는 날 답변 추가 — 1/5부터 연말 답변 대신 사용) · 이전: 2026-12-18 4:00 AM PT (② 1월 게시용 본문을 통째로 준비 — 1/5 이후엔 아래 '1월판 본문'을 그대로 복붙, 수정 불필요 · ④ 연말 휴일 답변에 사용 기한(1/4까지) 표시) · 이전: 2026-12-17 11:00 PM PT (② 게시 창 12/16–17 경과 → 다음 창 1/5–1/7 오전, 1월 게시용 서머타임 문장 추가 · ①/②/④ 문구 재점검: 셰이딩 그리드를 '유일'로 암시하는 표현 없음, meetergo 등 플래너 존재는 ④에서 인정) · 이전 2026-12-15 11:30 AM PT (④ '데이터 파는 거 아냐?' 답변에 GoatCounter 사실 1문장 — 가이드·홈에만 있고 폴·시계·도시 페이지엔 외부 스크립트 0, 12-15 QA privacy 공개 기준) · 이전 2026-12-15 9:05 AM PT (② 제목을 차별 조합 쪽으로, 본문에 연말 휴일 안내 1문장 — 12-15 라이브 holiday 테스트 PASS 기준, 게시 창 12/16–17 안내) · 이전 2026-12-14 11:30 AM PT (① Description에 세계시계·팀 시계·정기 회의 서머타임 점검 한 문장 추가 — World Time Buddy 대안으로도 맞게) · 이전 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-12 라이브): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(매일 삭제 작업) · 주최자가 공유 카드 맨 아래 "Delete this poll"로 폴과 답변을 언제든 즉시 삭제 · 이메일/IP 저장 안 함.
 
@@ -13,7 +13,7 @@
 
 ## ⓪½ 30초: GitHub 저장소 "About" 채우기 (로그인만, 게시 아님)
 README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오른쪽 위 About 톱니(⚙)에서 아래 3개만 붙여넣기 → GitHub 검색·AI 크롤러가 저장소를 Overlap으로 인식해요 (현재 설명·웹사이트·토픽 모두 비어 있음).
-- Description: `Overlap – free meeting poll across time zones. Pick hours on a grid shaded by each guest's comfortable local hours; no signup, no ads.`
+- Description: `Overlap: Time Zone Meeting Poll – free meeting poll across time zones. Pick hours on a grid shaded by each guest's comfortable local hours; no signup, no ads.`
 - Website: `https://kyj5482.github.io/helpful-studio/meet/`
 - Topics: `time-zones meeting-scheduler scheduling-poll world-clock privacy-first cloudflare-workers`
 
@@ -72,7 +72,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 
 ## 그 다음 (선택)
 - Show HN: hq/marketing/launch/L01 (①② 반응 확인 후, 한 번에 한 곳만)
-- 한국 커뮤니티 (선택, 한국어): GeekNews "Show GN" — 직접 만든 서비스 소개 허용. 제목: `Show GN: Overlap – 시간대가 다른 사람들과 미팅 시간 잡는 무료 투표 (가입 없음)` / 본문:
+- 한국 커뮤니티 (선택, 한국어): GeekNews "Show GN" — 직접 만든 서비스 소개 허용. 제목: `Show GN: Overlap: Time Zone Meeting Poll – 시간대가 다른 사람들과 미팅 시간 잡는 무료 투표 (가입 없음)` / 본문:
   > 해외 동료·가족과 "몇 시가 괜찮아요?"를 주고받을 때마다 시차 계산이 번거로워서 만들었습니다.
   > 게스트가 있는 도시를 먼저 넣으면, 내 가능 시간을 고르는 표에 게스트 기준 편한 시간(8시–21시)·이른/늦은 시간·자는 시간이 미리 색으로 칠해져 있어서 보내기 전에 "이 시간이면 누가 자고 있는지" 바로 보입니다. 링크를 보내면 각 게스트는 자기 현지 시간으로 보고(서머타임 반영) 되는 시간만 누르고, 결과 화면에서 시간대별로 누가 안 되는지 보입니다. 게스트별 개인 이메일 문구도 복사할 수 있는데, 그 안의 링크는 한 번 탭으로 답이 저장돼요.
   > 가입·광고·설치 없음, 이메일/IP 저장 안 함, 주최자가 언제든 직접 삭제할 수 있고 마지막 활동 후 30일 지나면 자동 삭제됩니다. 확정 시간은 구글 캘린더/.ics로 추가할 수 있어요.
