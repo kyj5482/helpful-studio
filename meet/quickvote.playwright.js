@@ -18,6 +18,8 @@ const { chromium } = require('playwright');
     ok(!(await p.$('.card.own')), vw + 'px no "make your own" link before answering');
     ok(/Mina, does this work/.test(await p.textContent('body')), vw + 'px greets guest by name');
     await p.screenshot({ path: out + '/quick-' + vw + '.png' });
+    // 12-21 W5: a night pick on the one-tap card is flagged (Seoul guest: slot 1 = 10:00 AM → no flag; London guest slot 0 = midnight → flag).
+    ok(!/night for you/.test(await p.textContent('.card')), vw + 'px day pick: no night flag on one-tap card');
     await p.click('text=Yes, save'); await p.waitForSelector('text=✓ Saved, Mina');
     const after = await p.evaluate(() => JSON.parse(localStorage.getItem('meetMock')).abcdefabcdef.votes.Mina);
     ok(after.length === 2 && after.includes(slots[1]) && after.includes(slots[2]), vw + 'px one tap saved + merged with earlier vote');
@@ -30,6 +32,11 @@ const { chromium } = require('playwright');
     const lg = await p.$eval('.vlg', e => ({ t: e.textContent, sw: e.querySelectorAll('.sw').length, bg: getComputedStyle(e.querySelector('.swm')).backgroundColor })).catch(() => null);
     ok(lg && /Green ✓ = your picks/.test(lg.t) && /darker blue = more people said yes/.test(lg.t) && lg.sw === 2 && lg.bg !== 'rgba(0, 0, 0, 0)', vw + 'px voter legend explains green picks + blue heat (' + (lg && lg.t.slice(0, 60)) + ')');
     const tip = /with a mouse/.test(await p.textContent('body')); ok(vw < 500 ? !tip : tip, vw + 'px mouse-drag tip only on hover devices (' + tip + ')');
+    { const c2 = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh } }); const q = await c2.newPage();
+      await q.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+      await q.goto(base); await q.evaluate(s => localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 30, finalSlot: null }, org: 'x', votes: {} } })), slots);
+      await q.goto(base + '#/p/abcdefabcdef?slot=0&as=Lee'); await q.waitForSelector('text=One tap to answer');
+      const qt = await q.textContent('.card'); ok(/12:00 AM/.test(qt) && /🌙 night for you/.test(qt), vw + 'px London guest: midnight pick flagged "night for you" on one-tap card (' + qt.replace(/\s+/g, ' ').slice(0, 80) + ')'); await c2.close(); }
     await p.goto(base + '#/p/abcdefabcdef?slot=0&as=Tom'); await p.waitForSelector('text=One tap to answer');
     await p.click('text=Pick other times'); ok(!(await p.$('text=One tap to answer')), vw + 'px "Pick other times" dismisses card');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.bar .big');
