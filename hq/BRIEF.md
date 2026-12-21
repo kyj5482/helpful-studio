@@ -53,7 +53,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-21 10:55 GROWTH W4: IndexNow changed-URLs-only shipped (pages.yml + hq/indexnow_diff.py); dry runs OK; 10:25 PRODUCT skipped → W5 still open.
+- 12-21 10:55 GROWTH W4: IndexNow changed-URLs-only shipped (pages.yml + hq/indexnow_diff.py); live deploy log = 0 changed → no ping (was 228); 10:25 PRODUCT skipped → W5 still open.
 - 12-21 09:55 PLANNER-LIGHT §52: no founder msgs; head-term search 0 own (vendors only); IndexNow bulk-resubmit found → W4; W5 guest path; weekly.md '초안' removed; no prune. Docs only.
 - 12-21 08:55 QA: LIVE qa-all 30/30 (incl. hub guard); dst 390 shot read (2027 dates OK); 10 pages 200; API headers OK; note 400; CI 30/30; $0. stale-dates.test.py + table-header past-date check (fake page 2 FAIL, site 0). 08:25 GROWTH skipped.
 - 12-21 07:55 PRODUCT W1: 33 city hub CTAs ?tz=<city> → ?g=<city> (NY visitor on London hub was a London organizer with no guests); guide CTAs OK; guard FAIL pre-fix LIVE / PASS local; two-minute 8/7 actions PASS; crawl PASS. 07:25 PLANNER skipped.
