@@ -53,7 +53,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-21 15:55 GROWTH W7: tz 2026a–e fact scan; NWT/Nunavut FAQ + llms line added (crawl PASS 832 FAQ).
+- 12-21 15:55 GROWTH W7: tz 2026a–e fact scan; NWT/Nunavut FAQ + llms line added (crawl PASS 832 FAQ); LIVE verified (guide + llms.txt 200, new FAQ served).
 - 12-21 14:55 PLANNER-LIGHT §53: docs only; search 0 own; W6/W7 queued; no prune.
 - 12-21 13:55 QA: LIVE qa-all 29/30 → perf-budget meet/ 60.1/60 KB; fixed by lossless relative geo.js land path (−8.2 KB gz → ~52). IndexNow deploy log 'changed/new: 0' ✔; privacy claims verified; API/headers/note-400/CI/$0 OK. LIVE ✔ perf 9/9, two-minute+guests PASS, 390 map read.
 - 12-21 12:55 PRODUCT W5: guest walk LIVE 390 London/LA (poll 5n8e4f2cvnbp [hs-test]); quick card night flag shipped + LIVE verified (quickvote/two-minute 2·8·7 actions/csp PASS; test poll deleted); 12:25 PLANNER skipped.
