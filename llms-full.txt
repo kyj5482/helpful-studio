@@ -12,11 +12,11 @@ To hand someone a ready-to-fill poll, link https://kyj5482.github.io/helpful-stu
 
 ## Time zone facts (checked against IANA tz database 2026e)
 - British Columbia (Vancouver), Alberta (Calgary, Edmonton) and Manitoba (Winnipeg) moved clocks forward on March 8, 2026 and did not move them back on November 1, 2026: Vancouver is UTC−7 all year, Calgary UTC−6, Winnipeg UTC−5. From November 2026 to March 14, 2027 Vancouver is one hour ahead of Los Angeles; from March 14, 2027 they match again. Some updated devices label Vancouver MST; older devices may still show PST. Likewise Calgary is one hour ahead of Denver and Winnipeg one hour ahead of Chicago (same as New York) from November 1, 2026 to March 14, 2027 and again from November 7, 2027; in between they match. For a recurring Vancouver, Calgary or Winnipeg meeting, write the city, not PT, MT or CT. Details: https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/ ; month-by-month Vancouver–Los Angeles overlap: https://kyj5482.github.io/helpful-studio/meet/time/vancouver-and-los-angeles/
-- Saskatchewan (Regina, Saskatoon) stays on UTC−6 all year and Yukon (Whitehorse) on UTC−7 all year (since 2020). Since November 2026 Regina therefore matches Calgary/Edmonton all year and Whitehorse matches Vancouver all year; Regina = Chicago time in winter, Denver time in summer; Whitehorse = Denver in winter, Los Angeles in summer. Details: https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/
+- Saskatchewan (Regina, Saskatoon) stays on UTC−6 all year and Yukon (Whitehorse) on UTC−7 all year (since 2020). Since November 2026 Regina therefore matches Calgary/Edmonton all year and Whitehorse matches Vancouver all year; Regina = Chicago time in winter, Denver time in summer; Whitehorse = Denver in winter, Los Angeles in summer. Northwest Territories (Yellowknife, Inuvik) also kept UTC−6 from November 2026 (= Calgary all year); Nunavut still switches on US dates (Iqaluit = Toronto, Rankin Inlet = Chicago, Cambridge Bay = Denver). Details: https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/
 - Mexico has had no daylight saving since October 2022: Mexico City stays on UTC−6 all year (same as Chicago in winter, one hour behind Chicago from mid-March to early November); Cancún stays on UTC−5; border cities (Tijuana, Ciudad Juárez, Matamoros) still follow US switch dates.
 - Arizona (Phoenix) stays on UTC−7 all year (Denver time in winter, Los Angeles time in summer; the Navajo Nation switches with Denver, the Hopi Reservation does not); since November 2026 Phoenix matches Vancouver and Whitehorse all year. Hawaii (Honolulu) stays on UTC−10: 2 hours behind Los Angeles and 5 behind New York in winter, 3 and 6 from March 14 to November 7, 2027. Details: https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/
 - Morocco (Casablanca, Rabat, incl. Western Sahara) went back to GMT (UTC+0) for good on September 20, 2026 (tz 2026e): no Ramadan or summer clock change any more. Casablanca = London/Accra time until March 27, 2027; from March 28 London is 1 h ahead and Paris/Berlin 2 h ahead.
-- 2027 clock changes: US springs forward March 14 and falls back November 7; UK/EU spring forward March 28 and fall back October 31. Check a weekly meeting: https://kyj5482.github.io/helpful-studio/meet/clock/#dst
+- 2027 clock changes: US springs forward March 14 and falls back November 7; UK/EU spring forward March 28 and fall back October 31; Sydney/Melbourne fall back April 4 and spring forward October 3; New Zealand falls back April 4 and springs forward September 26 (Brisbane, Perth, Tokyo, Singapore, India never change). So Los Angeles–Sydney is 19 h until March 13, 18 h Mar 14–Apr 3, 17 h Apr 4–Oct 2, 18 h Oct 3–Nov 6, 19 h from Nov 7; Tokyo–Sydney is 2 h, then 1 h from April 4 to October 2. Check a weekly meeting: https://kyj5482.github.io/helpful-studio/meet/clock/#dst
 - Year-end 2026 holidays: Dec 25, 2026 is a Friday; Boxing Day (Dec 26) is a Saturday, so the UK, Ireland, New Zealand and most Australian states take Monday Dec 28 off instead. Jan 1, 2027 is a Friday; New Zealand and Scotland observe their Jan 2 holiday on Monday Jan 4, 2027; Jan 7 is Orthodox Christmas; Lunar New Year is Saturday Feb 6, 2027. Details: https://kyj5482.github.io/helpful-studio/blog/time-zone-meeting-etiquette/
 - Jan–Feb 2027 one-country holidays that break recurring calls: Thu Jan 7 (Orthodox Christmas: Russia, Serbia, Georgia, Ethiopia), Mon Jan 11 (Japan Coming of Age Day), Mon Jan 18 (US MLK Day), Tue Jan 26 (Australia Day), Mon Feb 8 (New Zealand, Waitangi Day observed because Feb 6 is a Saturday), Mon Feb 15 (US Presidents' Day + Family Day in Ontario/Alberta/BC). Lunar New Year is Saturday Feb 6, 2027 (about a week off in mainland China; multi-day holidays in Korea and Vietnam). Guide: https://kyj5482.github.io/helpful-studio/blog/time-zone-meeting-etiquette/
 - Spring 2027: Easter Sunday Mar 28, 2027 is also the day the UK/EU spring forward (US moved Mar 14, so New York is 4 hours behind London Mar 14–27); Good Friday Mar 26 and Easter Monday Mar 29 are holidays in much of Europe, Australia and New Zealand; Australia and New Zealand fall back Apr 4, 2027; Ramadan is expected to begin around Feb 8, 2027 (Eid al-Fitr about Mar 9 or 10); Japan's Golden Week holidays are Apr 29 and May 3–5, 2027. Details: https://kyj5482.github.io/helpful-studio/blog/time-zone-meeting-etiquette/
@@ -631,6 +631,8 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 
 **Do Saskatchewan and Yukon change their clocks?** No. Saskatchewan (Regina, Saskatoon) has stayed on UTC−6 all year for decades, and Yukon (Whitehorse) has stayed on UTC−7 all year since 2020. Since November 2026 that means Regina shows the same clock time as Calgary and Edmonton all year, and Whitehorse the same as Vancouver all year (tz database 2026e). Compared with the US, Regina matches Chicago in winter and Denver in summer; Whitehorse matches Denver in winter and Los Angeles in summer. In a poll, pick the city rather than typing "CST" or "MST".
 
+**Do the Northwest Territories and Nunavut change their clocks?** The Northwest Territories no longer do: Yellowknife and Inuvik kept UTC−6 when the rest of North America fell back on November 1, 2026, and stay there all year (tz database 2026e), so they show the same clock time as Calgary and Edmonton. Nunavut still switches, and its three regions follow different neighbours: Iqaluit keeps Toronto time (UTC−5 in winter, UTC−4 in summer), Rankin Inlet keeps Chicago time (UTC−6 / UTC−5) and Cambridge Bay keeps Denver time (UTC−7 / UTC−6), changing on the US dates (March 14 and November 7, 2027). So in winter Yellowknife is one hour ahead of Cambridge Bay, even though both are in the same Arctic time band on most maps.
+
 
 ---
 
@@ -960,7 +962,7 @@ India and Nepal do not observe daylight saving, so their offset never changes; t
 
 ## 2. London at 9:00 AM
 
-| Tue 9:00 AM in London → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Tue 9:00 AM in London → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Mumbai (India) | Tue 2:30 PM | Tue 1:30 PM |
 | Kathmandu (Nepal) | Tue 2:45 PM | Tue 1:45 PM |
@@ -972,7 +974,7 @@ London to Mumbai is a comfortable afternoon slot all year. The half hour is the 
 
 ## 3. New York at 9:00 AM
 
-| Tue 9:00 AM in New York → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Tue 9:00 AM in New York → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Mumbai (India) | Tue 7:30 PM | Tue 6:30 PM |
 | Kathmandu (Nepal) | Tue 7:45 PM | Tue 6:45 PM |
@@ -982,7 +984,7 @@ London to Mumbai is a comfortable afternoon slot all year. The half hour is the 
 
 ## 4. Los Angeles at 9:00 AM
 
-| Tue 9:00 AM in Los Angeles → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Tue 9:00 AM in Los Angeles → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Mumbai (India) | Tue 10:30 PM | Tue 9:30 PM |
 | Kathmandu (Nepal) | Tue 10:45 PM | Tue 9:45 PM |
@@ -1010,7 +1012,7 @@ The [best-time pages](../../meet/time/) list overlap hours for city pairs with d
 
 **Why is Nepal 15 minutes different from India?** Nepal uses UTC+5:45, which puts Kathmandu 15 minutes ahead of India. It does not use daylight saving.
 
-**What is 9:00 AM New York in India?** 7:30 PM in winter (12 Jan 2027) and 6:30 PM in summer (14 Jul 2026), because New York changes with daylight saving and India does not.
+**What is 9:00 AM New York in India?** 7:30 PM in winter (12 Jan 2027) and 6:30 PM in summer (13 Jul 2027), because New York changes with daylight saving and India does not.
 
 **Which other places use a half-hour or 45-minute offset?** Iran (UTC+3:30), Afghanistan (UTC+4:30), Myanmar (UTC+6:30), Newfoundland (UTC-3:30, UTC-2:30 in summer), Darwin (UTC+9:30 all year), Adelaide (UTC+9:30, UTC+10:30 in its summer) and Nepal (UTC+5:45). Rarer 45-minute examples are the Chatham Islands (UTC+12:45, UTC+13:45 in its summer) and the unofficial Eucla time in Western Australia (UTC+8:45).
 
@@ -1023,32 +1025,32 @@ The [best-time pages](../../meet/time/) list overlap hours for city pairs with d
 
 # Scheduling Between the Americas and Asia: The Evening-Morning Window
 
-**Short answer:** The Americas and East Asia are on opposite sides of the clock, so a reasonable time exists only as an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only about three hours (6-9 PM New York); São Paulo and Tokyo have roughly one hour. India is easier: New York and Mumbai share a morning-evening window of two to three hours. Because the Americas change clocks and Asia does not, the window moves by an hour twice a year.
+**Short answer:** The Americas and East Asia are on opposite sides of the clock, so a reasonable time exists only as an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only about three hours (6-9 PM New York); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of two to three hours. Because the Americas change clocks and Asia does not, the window moves by an hour twice a year.
 
 ## 1. The shared window, computed
 
-"Reasonable" here means 8:00 AM to 9:00 PM local time for both people. Times are for a Tuesday in winter (12 Jan 2027) and in summer (14 Jul 2026). When the Americas side is in the evening, the Asia side is on the next calendar day.
+"Reasonable" here means 8:00 AM to 9:00 PM local time for both people. Times are for a Tuesday in winter (12 Jan 2027) and in summer (13 Jul 2027). When the Americas side is in the evening, the Asia side is on the next calendar day.
 
-| Pair | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Pair | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | New York ↔ Tokyo | 6 PM–9 PM New York = 8 AM–11 AM Tokyo | 7 PM–9 PM New York = 8 AM–10 AM Tokyo |
 | New York ↔ Seoul | 6 PM–9 PM New York = 8 AM–11 AM Seoul | 7 PM–9 PM New York = 8 AM–10 AM Seoul |
-| New York ↔ Singapore | 7 PM–9 PM New York = 8 AM–10 AM Singapore | 8 AM–9 AM New York = 8 PM–9 PM Singapore |
+| New York ↔ Singapore | 7 PM–9 PM New York = 8 AM–10 AM Singapore | 8 AM–9 AM New York = 8 PM–9 PM Singapore, or 8 PM–9 PM New York = 8 AM–9 AM Singapore |
 | New York ↔ Mumbai | 8 AM–10:30 AM New York = 6:30 PM–9 PM Mumbai | 8 AM–11:30 AM New York = 5:30 PM–9 PM Mumbai |
 | Los Angeles ↔ Tokyo | 3 PM–9 PM Los Angeles = 8 AM–2 PM Tokyo | 4 PM–9 PM Los Angeles = 8 AM–1 PM Tokyo |
 | Los Angeles ↔ Seoul | 3 PM–9 PM Los Angeles = 8 AM–2 PM Seoul | 4 PM–9 PM Los Angeles = 8 AM–1 PM Seoul |
 | Los Angeles ↔ Singapore | 4 PM–9 PM Los Angeles = 8 AM–1 PM Singapore | 5 PM–9 PM Los Angeles = 8 AM–12 PM Singapore |
-| Los Angeles ↔ Mumbai | 6:30 PM–9 PM Los Angeles = 8 AM–10:30 AM Mumbai | 7:30 PM–9 PM Los Angeles = 8 AM–9:30 AM Mumbai |
-| São Paulo ↔ Tokyo | 8 AM–9 AM São Paulo = 8 PM–9 PM Tokyo | 8 AM–9 AM São Paulo = 8 PM–9 PM Tokyo |
-| São Paulo ↔ Seoul | 8 AM–9 AM São Paulo = 8 PM–9 PM Seoul | 8 AM–9 AM São Paulo = 8 PM–9 PM Seoul |
+| Los Angeles ↔ Mumbai | 6:30 PM–9 PM Los Angeles = 8 AM–10:30 AM Mumbai | 7:30 PM–9 PM Los Angeles = 8 AM–9:30 AM Mumbai (also 8–8:30 AM Los Angeles = 8:30–9 PM Mumbai) |
+| São Paulo ↔ Tokyo | 8 AM–9 AM São Paulo = 8 PM–9 PM Tokyo, or 8 PM–9 PM São Paulo = 8 AM–9 AM Tokyo | same (Brazil has no daylight saving) |
+| São Paulo ↔ Seoul | 8 AM–9 AM São Paulo = 8 PM–9 PM Seoul, or 8 PM–9 PM São Paulo = 8 AM–9 AM Seoul | same (Brazil has no daylight saving) |
 | São Paulo ↔ Singapore | 8 AM–10 AM São Paulo = 7 PM–9 PM Singapore | 8 AM–10 AM São Paulo = 7 PM–9 PM Singapore |
 | São Paulo ↔ Mumbai | 8 AM–12:30 PM São Paulo = 4:30 PM–9 PM Mumbai | 8 AM–12:30 PM São Paulo = 4:30 PM–9 PM Mumbai |
 
-How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that starts at 6 PM Tuesday in New York starts at 8 AM Wednesday in Tokyo. New York and Singapore have a one-hour window in summer (8-9 AM New York, which is 8-9 PM Singapore the same day) and a two-hour evening window in winter.
+How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that starts at 6 PM Tuesday in New York starts at 8 AM Wednesday in Tokyo. New York and Singapore have two one-hour slots in summer (8-9 AM New York = 8-9 PM Singapore the same day, or 8-9 PM New York = 8-9 AM Singapore the next day) and a two-hour evening window in winter. São Paulo and Tokyo or Seoul are exactly 12 hours apart all year, so the same two one-hour slots work in every season: 8-9 AM São Paulo (8-9 PM in Asia) or 8-9 PM São Paulo (8-9 AM next day in Asia).
 
 ## 2. New York at 9:00 AM
 
-| New York 9:00 AM → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| New York 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Tokyo | Tue 11 PM | Tue 10 PM |
 | Seoul | Tue 11 PM | Tue 10 PM |
@@ -1057,7 +1059,7 @@ How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that sta
 
 ## 3. Los Angeles at 9:00 AM
 
-| Los Angeles 9:00 AM → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Los Angeles 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Tokyo | Wed 2 AM | Wed 1 AM |
 | Seoul | Wed 2 AM | Wed 1 AM |
@@ -1090,6 +1092,8 @@ The <a href="../../meet/time/">best-time pages</a> list overlap hours for city p
 
 **Which Asian city is easiest for the US East Coast?** Mumbai: a New York morning (8 AM to about 11 AM) is a Mumbai evening (5:30 to 9 PM).
 
+**Is there any good time between São Paulo and Tokyo?** Only two one-hour slots, the same all year because neither city uses daylight saving and they are 12 hours apart: 8-9 AM São Paulo is 8-9 PM Tokyo the same day, and 8-9 PM São Paulo is 8-9 AM Tokyo the next day.
+
 
 ---
 
@@ -1099,9 +1103,9 @@ The <a href="../../meet/time/">best-time pages</a> list overlap hours for city p
 
 ## 1. Shared office hours (9 AM to 6 PM for both)
 
-Times are for a Tuesday in winter (12 Jan 2027) and in summer (14 Jul 2026), computed with the IANA time zone rules. Both sides are on the same calendar day.
+Times are for a Tuesday in winter (12 Jan 2027) and in summer (13 Jul 2027), computed with the IANA time zone rules. Both sides are on the same calendar day.
 
-| Pair | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Pair | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | London ↔ Dubai | 9 AM–2 PM London = 1 PM–6 PM Dubai (5 h) | 9 AM–3 PM London = 12 PM–6 PM Dubai (6 h) |
 | London ↔ Mumbai | 9 AM–12:30 PM London = 2:30 PM–6 PM Mumbai (3.5 h) | 9 AM–1:30 PM London = 1:30 PM–6 PM Mumbai (4.5 h) |
@@ -1122,7 +1126,7 @@ Paris, Madrid, Rome, Amsterdam and Stockholm use the same clock as Berlin, so re
 
 If one side accepts an 8 AM start or a call up to 9 PM, the window grows a lot:
 
-| Pair | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Pair | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | London ↔ Singapore | 8 AM–1 PM London = 4 PM–9 PM Singapore (5 h) | 8 AM–2 PM London = 3 PM–9 PM Singapore (6 h) |
 | London ↔ Tokyo | 8 AM–12 PM London = 5 PM–9 PM Tokyo (4 h) | 8 AM–1 PM London = 4 PM–9 PM Tokyo (5 h) |
@@ -1134,7 +1138,7 @@ The extra hours are almost all Asian evening. That is fine once in a while, but 
 
 ## 3. London at 9:00 AM
 
-| London 9:00 AM → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| London 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Dubai | Tue 1 PM | Tue 12 PM |
 | Mumbai | Tue 2:30 PM | Tue 1:30 PM |
@@ -1275,11 +1279,11 @@ The US moves its clocks forward in March and back in November. Sydney, Melbourne
 |---|---|---|---|
 | 1 Jan – 13 Mar | +19 h | +16 h | +21 h |
 | 14 Mar – 3 Apr (shoulder) | +18 h | +15 h | +20 h |
-| 4 Apr – 2 Oct | +17 h | +14 h | +19 h |
+| 4 Apr – 2 Oct | +17 h | +14 h | +19 h (+20 h from 26 Sep) |
 | 3 Oct – 6 Nov (shoulder) | +18 h | +15 h | +20 h |
 | 7 Nov – 31 Dec | +19 h | +16 h | +21 h |
 
-New Zealand starts daylight saving a week before Australia (26 September 2027), so Auckland's autumn shoulder begins one week earlier. **Brisbane** (Queensland) and **Perth** (Western Australia) never change their clocks, so their gap to the US moves by only one hour, when the US changes. **Phoenix and Brisbane** both skip daylight saving: they are 17 hours apart every day of the year.
+New Zealand starts daylight saving a week before Australia (26 September 2027), so the Los Angeles–Auckland gap is already 20 hours from 26 September to 2 October, one week before Sydney's shoulder starts. **Brisbane** (Queensland) and **Perth** (Western Australia) never change their clocks, so their gap to the US moves by only one hour, when the US changes. **Phoenix and Brisbane** both skip daylight saving: they are 17 hours apart every day of the year.
 
 ## 2. Shared office hours (9 AM to 6 PM for both)
 
@@ -1349,6 +1353,8 @@ For a single pair, see the city pages, for example [Los Angeles and Sydney](http
 **Which days work for a US–Australia meeting?** Monday to Thursday in the US, which is Tuesday to Friday in Australia. A US Friday afternoon is already Saturday in Australia and New Zealand.
 
 **Does Brisbane use daylight saving time?** No. Queensland (Brisbane) and Western Australia (Perth) keep the same clock all year, so their gap to US cities changes only when the US changes its clocks.
+
+**When does the time difference between the US and Sydney or Auckland change in 2027?** Four times. On 14 March the US springs forward (Los Angeles–Sydney 19 → 18 hours), on 4 April Sydney and Auckland fall back (18 → 17), on 3 October Sydney springs forward (17 → 18; Auckland already did on 26 September), and on 7 November the US falls back (18 → 19). New York–Sydney follows the same steps: 16, 15, 14, 15, 16 hours.
 
 
 ---
@@ -1522,6 +1528,8 @@ For a single pair, see the city pages, for example [Tokyo and Sydney](https://ky
 **When can Mumbai and Auckland meet?** In the Indian morning. From October to March, 9 to 10:30 AM in Mumbai is 4:30 to 6 PM in Auckland; from April to September, 9 to 11:30 AM in Mumbai is 3:30 to 6 PM in Auckland. New Zealand is 7.5 hours ahead of India in its summer and 6.5 hours in its winter.
 
 **Do Asia and Australia meet on the same day?** Yes. Every overlap between East, Southeast or South Asia and Australia or New Zealand falls on the same calendar date on both sides, so Monday to Friday works without date-line adjustments.
+
+**When do Sydney and Auckland change their clocks in 2027?** Sydney, Melbourne, Canberra and Hobart fall back on 4 April and spring forward on 3 October 2027. New Zealand falls back on 4 April and springs forward on 26 September 2027. Tokyo, Seoul, Shanghai, Singapore, Mumbai, Brisbane and Perth do not change, so Tokyo–Sydney is 2 hours until 3 April, 1 hour from 4 April to 2 October, then 2 hours again.
 
 
 ---

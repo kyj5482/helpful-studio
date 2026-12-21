@@ -16,11 +16,11 @@ The US moves its clocks forward in March and back in November. Sydney, Melbourne
 |---|---|---|---|
 | 1 Jan – 13 Mar | +19 h | +16 h | +21 h |
 | 14 Mar – 3 Apr (shoulder) | +18 h | +15 h | +20 h |
-| 4 Apr – 2 Oct | +17 h | +14 h | +19 h |
+| 4 Apr – 2 Oct | +17 h | +14 h | +19 h (+20 h from 26 Sep) |
 | 3 Oct – 6 Nov (shoulder) | +18 h | +15 h | +20 h |
 | 7 Nov – 31 Dec | +19 h | +16 h | +21 h |
 
-New Zealand starts daylight saving a week before Australia (26 September 2027), so Auckland's autumn shoulder begins one week earlier. **Brisbane** (Queensland) and **Perth** (Western Australia) never change their clocks, so their gap to the US moves by only one hour, when the US changes. **Phoenix and Brisbane** both skip daylight saving: they are 17 hours apart every day of the year.
+New Zealand starts daylight saving a week before Australia (26 September 2027), so the Los Angeles–Auckland gap is already 20 hours from 26 September to 2 October, one week before Sydney's shoulder starts. **Brisbane** (Queensland) and **Perth** (Western Australia) never change their clocks, so their gap to the US moves by only one hour, when the US changes. **Phoenix and Brisbane** both skip daylight saving: they are 17 hours apart every day of the year.
 
 ## 2. Shared office hours (9 AM to 6 PM for both)
 
@@ -90,3 +90,5 @@ For a single pair, see the city pages, for example [Los Angeles and Sydney](http
 **Which days work for a US–Australia meeting?** Monday to Thursday in the US, which is Tuesday to Friday in Australia. A US Friday afternoon is already Saturday in Australia and New Zealand.
 
 **Does Brisbane use daylight saving time?** No. Queensland (Brisbane) and Western Australia (Perth) keep the same clock all year, so their gap to US cities changes only when the US changes its clocks.
+
+**When does the time difference between the US and Sydney or Auckland change in 2027?** Four times. On 14 March the US springs forward (Los Angeles–Sydney 19 → 18 hours), on 4 April Sydney and Auckland fall back (18 → 17), on 3 October Sydney springs forward (17 → 18; Auckland already did on 26 September), and on 7 November the US falls back (18 → 19). New York–Sydney follows the same steps: 16, 15, 14, 15, 16 hours.

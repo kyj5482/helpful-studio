@@ -33,5 +33,21 @@ for f in files:
         best = min(yrs, key=lambda yr: abs((datetime.date(yr, M[mo], int(d)) - today).days))
         dt = datetime.date(best, M[mo], int(d))
         if (today - dt).days > GRACE: fails += 1; print(f"FAIL {f}: example '{wd} {mo} {d}' = {dt}, {(today-dt).days} days past — roll it forward")
+# QA 12-21: example-column headers with a full date ('Summer (14 Jul 2026)', 'July 4, 2026') must not be past (missed 12-21 in 3 guides)
+MF = {m.lower(): i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
+hd = re.compile(r"\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (20\d\d)\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}),? (20\d\d)\b")
+nh = 0
+for f in files:
+    if not os.path.exists(f) or not f.endswith(".html"): continue
+    txt = open(f, encoding="utf8").read()
+    if 'noindex' in txt[:3000]: continue
+    for th in re.findall(r"<th[^>]*>(.*?)</th>", txt, re.S):
+        for x in hd.finditer(re.sub(r"<[^>]+>", " ", th)):
+            g = x.groups(); nh += 1
+            d, mo, y = (g[0], g[1], g[2]) if g[0] else (g[4], g[3], g[5])
+            try: dt = datetime.date(int(y), M[mo], int(d))
+            except ValueError: fails += 1; print(f"FAIL {f}: header date '{x.group(0)}' invalid"); continue
+            if (today - dt).days > GRACE: fails += 1; print(f"FAIL {f}: table header date '{x.group(0)}' = {dt}, {(today-dt).days} days past — roll it forward")
+print(f"stale-dates: {nh} table-header dates checked")
 print(f"stale-dates: {n} weekday dates checked, {fails} fail(s)")
 raise SystemExit(fails)

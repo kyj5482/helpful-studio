@@ -1,12 +1,9 @@
-- 2026-12-19 08:55 UTC QA: LIVE qa-all 29/29; health/headers/note-400 OK; cost $0; no code change.
-- 2026-12-19 11:55 UTC DISTRIBUTION X5 check-only: kit 18 links 200, Jan copy verified, humans 0 (streak 3 d), no drafts.
-- 2026-12-19 18:55 UTC QA: LIVE qa-all 29/29; pages/API/headers/note-400 OK; reversed-pair redirect + 390 pair page OK; cost $0; no code change.
-- 2026-12-20 00:55 UTC GROWTH: hub trailing '·' fix + DST guide never-change FAQ (Brazil/Mexico border/Paraguay). Crawl PASS.
-- 2026-12-20 05:55 UTC GROWTH: gap-weeks guide dates verified; EU/UK FAQ fix + Canada/Mexico gap-weeks FAQ. Crawl PASS.
-- 2026-12-20 10:55 UTC GROWTH: Morocco permanent GMT since 2026-09-20 → Africa guide Ramadan-switch claim fixed + FAQ + llms line. Crawl PASS.
-- 2026-12-20 11:55 UTC DISTRIBUTION: kit 20 links 200; report.py DAU proxy 7 (12-19); 11:25 QA skipped. Docs only.
-- 2026-12-20 15:55 UTC GROWTH: Middle East guide verified; + Iran/Jordan/Syria/Lebanon clock FAQ + llms line. Crawl PASS.
-- 2026-12-20 16:55 UTC DISTRIBUTION: kit 20 links 200; API 200; report.py unchanged (DAU proxy 7 on 12-19); 16:25 QA skipped. Docs only.
-- 2026-12-20 17:55 UTC PRODUCT: UTC chip dedupe + clock→poll organizer zone = visitor's own zone (was Seoul for everyone). LIVE tests PASS.
-- 2026-12-20 20:55 UTC GROWTH: half-hour guide verified; Jan/July headers; 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms line. Crawl PASS.
-- 2026-12-20 21:55 UTC DISTRIBUTION X5 check-only: kit 20 links 200, API 200, report.py unchanged (DAU proxy 7 12-19), weekly draft 'next week' fixed (P1/P2 done → moved to shipped). No drafts.
+- 2026-12-21 06:55 UTC DISTRIBUTION W3: kit titles unified to full name (START-HERE GitHub desc + Show GN, L01 Show HN); 21 kit links 200; Jan body dates verified. Docs only.
+- 2026-12-21 07:55 UTC PRODUCT W1: city hub CTA ?tz= → ?g= (visitor organizes, hub city = guest) on 33 hubs; guests.playwright guard (fails pre-fix LIVE).
+- 2026-12-21 08:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/cost OK; stale-dates.test.py now checks past dates in table headers (gap from 12-21 05:55).
+- 2026-12-21 09:55 UTC PLANNER §52: no prune; W1–W3 done → W4 IndexNow changed-URLs-only, W5 guest path 390; weekly.md finalized.
+- 2026-12-21 12:55 UTC PRODUCT W5: guest path 390 LIVE (London/LA) OK; one-tap email card now flags night picks '🌙 night for you' + quickvote guard.
+- 2026-12-21 13:55 UTC (5:55 AM PT Mon) QA fire: no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). LIVE qa-all 29/30: perf-budget FAIL meet/ 60.1/60 KB gz (12:55 night-cue pushed it over). Fix: geo.js land path absolute → relative coords (integer tenths, decode-verified identical points; raster diff 395/255k px, all ≤25% alpha = antialias only) → −8.2 KB gz (geo 25.1→16.9) → meet ≈ 52/60. Local two-minute/guests/kbd/csp/a11y/pwa PASS. IndexNow deploy logs 13:02/13:06 'changed/new: 0' (fetch-depth 0 keeps git lastmod stable). 10 pages 200 ≤0.12 s; /meet/privacy/ 200 + claims verified (GoatCounter only on home/blog/guides/feedback, none on /meet/, clock, pair, hub); API health 200 no-store/nosniff/no-referrer; empty note 400; CI 29/30 success (1 running); repo public → $0.
+- 2026-12-21 15:55 UTC GROWTH W7: tz 2026a–e scan → NWT/Nunavut FAQ (EST/PST guide) + llms line; crawl PASS.
+- 2026-12-21 17:55 UTC PRODUCT: organizer zone on guests' final card (polls.tz/orgTz) + names-only 'Can make it'.
+- 2026-12-21 18:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/note-400 OK; CI 30/30; cost $0. No code change.

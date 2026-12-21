@@ -18,6 +18,8 @@ const { chromium } = require('playwright');
     ok(!(await p.$('.card.own')), vw + 'px no "make your own" link before answering');
     ok(/Mina, does this work/.test(await p.textContent('body')), vw + 'px greets guest by name');
     await p.screenshot({ path: out + '/quick-' + vw + '.png' });
+    // 12-21 W5: a night pick on the one-tap card is flagged (Seoul guest: slot 1 = 10:00 AM → no flag; London guest slot 0 = midnight → flag).
+    ok(!/night for you/.test(await p.textContent('.card')), vw + 'px day pick: no night flag on one-tap card');
     await p.click('text=Yes, save'); await p.waitForSelector('text=✓ Saved, Mina');
     const after = await p.evaluate(() => JSON.parse(localStorage.getItem('meetMock')).abcdefabcdef.votes.Mina);
     ok(after.length === 2 && after.includes(slots[1]) && after.includes(slots[2]), vw + 'px one tap saved + merged with earlier vote');
@@ -30,6 +32,17 @@ const { chromium } = require('playwright');
     const lg = await p.$eval('.vlg', e => ({ t: e.textContent, sw: e.querySelectorAll('.sw').length, bg: getComputedStyle(e.querySelector('.swm')).backgroundColor })).catch(() => null);
     ok(lg && /Green ✓ = your picks/.test(lg.t) && /darker blue = more people said yes/.test(lg.t) && lg.sw === 2 && lg.bg !== 'rgba(0, 0, 0, 0)', vw + 'px voter legend explains green picks + blue heat (' + (lg && lg.t.slice(0, 60)) + ')');
     const tip = /with a mouse/.test(await p.textContent('body')); ok(vw < 500 ? !tip : tip, vw + 'px mouse-drag tip only on hover devices (' + tip + ')');
+    { const c2 = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh } }); const q = await c2.newPage();
+      await q.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+      await q.goto(base); await q.evaluate(s => localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 30, finalSlot: null }, org: 'x', votes: {} } })), slots);
+      await q.goto(base + '#/p/abcdefabcdef?slot=0&as=Lee'); await q.waitForSelector('text=One tap to answer');
+      const qt = await q.textContent('.card'); ok(/12:00 AM/.test(qt) && /🌙 night for you/.test(qt), vw + 'px London guest: midnight pick flagged "night for you" on one-tap card (' + qt.replace(/\s+/g, ' ').slice(0, 80) + ')');
+      // 12-21 W6: one-tap card shows the whole block (start–end), not just the start.
+      ok(/12:00\s?AM–12:30\s?AM/.test(qt), vw + 'px London guest: one-tap card shows start–end (12:00 AM–12:30 AM)');
+      // 12-21 W6: guest with no name taps a time + Save → asked for a name, nothing saved.
+      await q.goto(base + '#/p/abcdefabcdef'); await q.waitForSelector('.bar .big'); await q.click('.slot[data-s]'); await q.click('.bar .big');
+      const en = await q.evaluate(() => ({ t: document.getElementById('toast').textContent, f: document.activeElement && document.activeElement.getAttribute('aria-label'), v: Object.keys(JSON.parse(localStorage.getItem('meetMock')).abcdefabcdef.votes).length }));
+      ok(/Enter your name first/.test(en.t) && en.f === 'Your name' && en.v === 0, vw + 'px empty-name Save asks for a name, focuses it, saves nothing (' + JSON.stringify(en) + ')'); await c2.close(); }
     await p.goto(base + '#/p/abcdefabcdef?slot=0&as=Tom'); await p.waitForSelector('text=One tap to answer');
     await p.click('text=Pick other times'); ok(!(await p.$('text=One tap to answer')), vw + 'px "Pick other times" dismisses card');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.bar .big');
@@ -54,7 +67,7 @@ const { chromium } = require('playwright');
     // Voter labels: 'GMT+9'-style names only repeat the offset → '<City> time' in best list/final card; picker line never shows 'GMT+9 · UTC+9'.
     const lab = await p.evaluate(() => ({ fin: document.querySelector('.final p b')?.textContent || '', sub: document.querySelector('.tzbtn small')?.textContent || '' }));
     ok(/Seoul time$/.test(lab.fin) && !/GMT\+/.test(lab.fin), vw + 'px final time names the city, not GMT+9 (' + lab.fin + ')');
-    ok(/^UTC\+9 · /.test(lab.sub) && !/GMT\+/.test(lab.sub), vw + 'px zone picker line has no duplicate GMT+9 (' + lab.sub + ')');
+    ok(/^KST · UTC\+9 · /.test(lab.sub) && !/GMT\+/.test(lab.sub), vw + 'px zone picker line reads KST · UTC+9, no GMT+9 (' + lab.sub + ')');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.best li');
     const bl = await p.$$eval('.best li b', bs => bs.map(b => b.textContent)); ok(bl.length && bl.every(t => /Seoul time$/.test(t)), vw + 'px best times name the city (' + bl[0] + ')');
     // 12-18: guest who can make none → in-app two-tap (no native confirm dialog); second tap saves an empty answer.
@@ -75,6 +88,15 @@ const { chromium } = require('playwright');
     const ob1 = await barVis(); await p.click('.days .slot >> nth=0'); const ob2 = await barVis();
     ok(!ob1 && ob2, vw + 'px organizer: save bar hidden until a time is tapped (' + ob1 + ' → ' + ob2 + ')');
     await p.evaluate(() => localStorage.removeItem('org_abcdefabcdef'));
+    // 12-21 PRODUCT: a guest's final card lacked the ORGANIZER's local time (organizer never votes, so no zone) → poll stores orgTz; guest sees 'Seoul (organizer)'.
+    { const c3 = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: vw, height: vh } }); const g = await c3.newPage();
+      await g.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+      await g.goto(base); await g.evaluate(s => localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 60, finalSlot: s[0], orgTz: 'Asia/Seoul' }, org: 'x', votes: { Mina: [s[0]], Lee: [s[1]] } } })), slots);
+      await g.goto(base + '#/p/abcdefabcdef'); await g.waitForSelector('.card.final');
+      const ft = (await g.textContent('.card.final')).replace(/\s+/g, ' ');
+      ok(/Seoul \(organizer\) Tue, Jan 12, 9:00 AM/.test(ft), vw + 'px guest final card shows organizer zone (' + ft.slice(0, 160) + ')');
+      ok(/Can make it: Mina ?Can't make it: Lee/.test(ft), vw + 'px final card "Can make it" lists names only (local times are in the list below)');
+      await c3.close(); }
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
   }

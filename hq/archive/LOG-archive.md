@@ -131,3 +131,17 @@
 2026-12-19 02:05 UTC | DISTRIBUTION | START-HERE ④ Calgary/Winnipeg reply draft (zoneinfo-verified, links 200); KPIs unchanged (DAU 0)
 2026-12-19 04:55 UTC | PLANNER | §43 FULL: humans 0 (X3 confirmed); pair/hub KEEP; E4 → 01-11; BRIEF compacted
 - 2026-12-19 07:55 UTC PRODUCT: alias-city labels (Mumbai stays Mumbai) + guard.
+- 2026-12-19 11:55 UTC DISTRIBUTION X5 check-only: kit 18 links 200, Jan copy verified, humans 0 (streak 3 d), no drafts.
+- 2026-12-19 18:55 UTC QA: LIVE qa-all 29/29; pages/API/headers/note-400 OK; reversed-pair redirect + 390 pair page OK; cost $0; no code change.
+- 2026-12-20 05:55 UTC GROWTH: gap-weeks guide dates verified; EU/UK FAQ fix + Canada/Mexico gap-weeks FAQ. Crawl PASS.
+- 2026-12-20 10:55 UTC GROWTH: Morocco permanent GMT since 2026-09-20 → Africa guide Ramadan-switch claim fixed + FAQ + llms line. Crawl PASS.
+- 2026-12-20 11:55 UTC DISTRIBUTION: kit 20 links 200; report.py DAU proxy 7 (12-19); 11:25 QA skipped. Docs only.
+- 2026-12-20 15:55 UTC GROWTH: Middle East guide verified; + Iran/Jordan/Syria/Lebanon clock FAQ + llms line. Crawl PASS.
+- 2026-12-20 16:55 UTC DISTRIBUTION: kit 20 links 200; API 200; report.py unchanged (DAU proxy 7 on 12-19); 16:25 QA skipped. Docs only.
+- 2026-12-20 17:55 UTC PRODUCT: UTC chip dedupe + clock→poll organizer zone = visitor's own zone (was Seoul for everyone). LIVE tests PASS.
+- 2026-12-20 20:55 UTC GROWTH: half-hour guide verified; Jan/July headers; 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms line. Crawl PASS.
+- 2026-12-20 21:55 UTC DISTRIBUTION X5 check-only: kit 20 links 200, API 200, report.py unchanged (DAU proxy 7 12-19), weekly draft 'next week' fixed (P1/P2 done → moved to shipped). No drafts.
+- 2026-12-20 23:55 UTC (3:55 PM PT 12-20 Sun) QA fire: no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). 23:25 GROWTH skipped by scheduler (RUNLOCK idle 23:04). LIVE qa-all 30/30 PASS (incl. 22:55 KST/JST abbr guards). 10 pages 200 (≤0.13 s); API /api/health 200 + no-store/nosniff/no-referrer; empty /api/note 400; CI 29/30 success (1 running); repo public → cost $0. /feedback/ 390 screenshot read (sw 390, 0 unlabelled inputs, 0 console errors). No code change (RULE 2).
+- 2026-12-21 01:55 UTC DISTRIBUTION X5: 12-20 views 0; weekly draft numbers finalized for 12-14..12-20; kit 20 links 200; API 200. Docs only.
+- 2026-12-21 03:55 UTC QA: LIVE qa-all 30/30; pair-link fix verified LIVE as London visitor (390 shot read); pages/API/headers/note-400 OK; CI 29/30; cost $0.
+- 2026-12-21 05:55 UTC GROWTH W2: Europe–Oceania verified OK; Americas–Asia guide 2026→2027 summer date + missing NY–SG / SP–Tokyo/Seoul second slots + FAQ. Crawl PASS.

@@ -10,9 +10,9 @@ topic: meet
 
 ## 1. Shared office hours (9 AM to 6 PM for both)
 
-Times are for a Tuesday in winter (12 Jan 2027) and in summer (14 Jul 2026), computed with the IANA time zone rules. Both sides are on the same calendar day.
+Times are for a Tuesday in winter (12 Jan 2027) and in summer (13 Jul 2027), computed with the IANA time zone rules. Both sides are on the same calendar day.
 
-| Pair | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Pair | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | London ↔ Dubai | 9 AM–2 PM London = 1 PM–6 PM Dubai (5 h) | 9 AM–3 PM London = 12 PM–6 PM Dubai (6 h) |
 | London ↔ Mumbai | 9 AM–12:30 PM London = 2:30 PM–6 PM Mumbai (3.5 h) | 9 AM–1:30 PM London = 1:30 PM–6 PM Mumbai (4.5 h) |
@@ -33,7 +33,7 @@ Paris, Madrid, Rome, Amsterdam and Stockholm use the same clock as Berlin, so re
 
 If one side accepts an 8 AM start or a call up to 9 PM, the window grows a lot:
 
-| Pair | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Pair | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | London ↔ Singapore | 8 AM–1 PM London = 4 PM–9 PM Singapore (5 h) | 8 AM–2 PM London = 3 PM–9 PM Singapore (6 h) |
 | London ↔ Tokyo | 8 AM–12 PM London = 5 PM–9 PM Tokyo (4 h) | 8 AM–1 PM London = 4 PM–9 PM Tokyo (5 h) |
@@ -45,7 +45,7 @@ The extra hours are almost all Asian evening. That is fine once in a while, but 
 
 ## 3. London at 9:00 AM
 
-| London 9:00 AM → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| London 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Dubai | Tue 1 PM | Tue 12 PM |
 | Mumbai | Tue 2:30 PM | Tue 1:30 PM |
