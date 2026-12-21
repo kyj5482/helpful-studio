@@ -317,7 +317,7 @@ def hub(c):
 <h1>Best Time to Meet With {n}</h1>
 <h2>Which cities overlap best with {n} working hours?</h2>
 <p><strong>Short answer:</strong> {esc(short)}</p>
-<p><a class="cta" href="../../../?ref=pair#/?tz={z}">Poll your {n} group in 2 minutes →</a></p>
+<p><a class="cta" href="../../../?ref=pair#/?g={z}">Poll your {n} group in 2 minutes →</a></p>
 <h2>Time now in {n}</h2>
 <p>{n} is on {utc_txt}. <a href="../../../clock/#add={z}">See the current time in {n} next to your own clock →</a> (free world clock, works offline, no sign-up)</p>
 <h2>{n} vs {len(partners)} cities</h2>
