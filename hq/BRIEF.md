@@ -53,7 +53,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
-- 12-21 13:55 QA: LIVE qa-all 29/30 → perf-budget meet/ 60.1/60 KB; fixed by lossless relative geo.js land path (−8.2 KB gz → ~52). IndexNow deploy log 'changed/new: 0' ✔; privacy claims verified; API/headers/note-400/CI/$0 OK. VERIFY next fire: LIVE perf-budget meet/ ≈52 + map renders.
+- 12-21 13:55 QA: LIVE qa-all 29/30 → perf-budget meet/ 60.1/60 KB; fixed by lossless relative geo.js land path (−8.2 KB gz → ~52). IndexNow deploy log 'changed/new: 0' ✔; privacy claims verified; API/headers/note-400/CI/$0 OK. LIVE ✔ perf 9/9, two-minute+guests PASS, 390 map read.
 - 12-21 12:55 PRODUCT W5: guest walk LIVE 390 London/LA (poll 5n8e4f2cvnbp [hs-test]); quick card night flag shipped + LIVE verified (quickvote/two-minute 2·8·7 actions/csp PASS; test poll deleted); 12:25 PLANNER skipped.
 - 12-21 11:55 DISTRIBUTION: report.py funnel fixed to 'reached ≥ step' (deep links skip s2 beacon → raw s2 0 < s3 1); kit 20 links 200; API 200; 11:25 QA skipped (IndexNow 'changed/new' check still pending for next QA).
 - 12-21 10:55 GROWTH W4: IndexNow changed-URLs-only shipped (pages.yml + hq/indexnow_diff.py); live deploy log = 0 changed → no ping (was 228); 10:25 PRODUCT skipped → W5 still open.
