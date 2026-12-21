@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 12:05 UTC (DISTRIBUTION) · Prev: 11:05 UTC GROWTH W4 · Prev2: 10:05 UTC PLANNER-LIGHT §52
+Updated: 2026-12-21 13:15 UTC (PRODUCT W5) · Prev: 12:05 UTC DISTRIBUTION · Prev2: 11:05 UTC GROWTH W4
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -41,7 +41,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 
 ## Open items (top, in order)
 0. W4 DONE 12-21 10:55: pages.yml snapshots live sitemap pre-deploy → hq/indexnow_diff.py pings only new/lastmod-changed URLs (≤1×/day/URL; no prev → nothing). QA: check deploy log line 'changed/new: N' is small. Re-check Bing 01-04.
-0b. W5 (next PRODUCT fire): guest path at 390 — open a fresh '[hs-test]' poll link as a guest in another zone (vote card, local times, one-tap); fix leaks with a guard. W1–W3 DONE 12-21. Target ≥1 non-agent poll by 01-11.
+0b. W5 DONE 12-21 12:55: LIVE guest walk 390 (London/LA) OK; one-tap email card lacked night cue → '🌙 night for you' + quickvote guard. Next product idea: slot buttons show start only ('12:00 AM') for 1-hr polls — consider end time on the one-tap card; guest 'Save' with empty name path. Target ≥1 non-agent poll by 01-11.
 0c. Slots: 10:25 PRODUCT, 10:55 GROWTH, 11:25 QA, 11:55 DISTRIBUTION, 12:25 PLANNER (UTC).
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
@@ -53,8 +53,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 12:55 PRODUCT W5: guest walk LIVE 390 London/LA (poll 5n8e4f2cvnbp [hs-test]); quick card night flag shipped + LIVE verified (quickvote/two-minute 2·8·7 actions/csp PASS; test poll deleted); 12:25 PLANNER skipped.
 - 12-21 11:55 DISTRIBUTION: report.py funnel fixed to 'reached ≥ step' (deep links skip s2 beacon → raw s2 0 < s3 1); kit 20 links 200; API 200; 11:25 QA skipped (IndexNow 'changed/new' check still pending for next QA).
 - 12-21 10:55 GROWTH W4: IndexNow changed-URLs-only shipped (pages.yml + hq/indexnow_diff.py); live deploy log = 0 changed → no ping (was 228); 10:25 PRODUCT skipped → W5 still open.
 - 12-21 09:55 PLANNER-LIGHT §52: no founder msgs; head-term search 0 own (vendors only); IndexNow bulk-resubmit found → W4; W5 guest path; weekly.md '초안' removed; no prune. Docs only.
 - 12-21 08:55 QA: LIVE qa-all 30/30 (incl. hub guard); dst 390 shot read (2027 dates OK); 10 pages 200; API headers OK; note 400; CI 30/30; $0. stale-dates.test.py + table-header past-date check (fake page 2 FAIL, site 0). 08:25 GROWTH skipped.
-- 12-21 07:55 PRODUCT W1: 33 city hub CTAs ?tz=<city> → ?g=<city> (NY visitor on London hub was a London organizer with no guests); guide CTAs OK; guard FAIL pre-fix LIVE / PASS local; two-minute 8/7 actions PASS; crawl PASS. 07:25 PLANNER skipped.
