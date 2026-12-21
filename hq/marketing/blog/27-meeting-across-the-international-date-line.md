@@ -10,7 +10,7 @@ topic: meet
 
 ## 1. Same moment, two dates
 
-The table shows one meeting that starts Tuesday at 9:00 AM local time in the Asia-Pacific city. The winter column uses 12 January 2027, the summer column 14 July 2026 (both are Tuesdays).
+The table shows one meeting that starts Tuesday at 9:00 AM local time in the Asia-Pacific city. The winter columns use <!--until:2027-01-12-->12 January 2027<!--/until--><!--from:2027-01-13-->11 January 2028<!--/from-->, the summer columns <!--until:2027-07-13-->13 July 2027<!--/until--><!--from:2027-07-14-->11 July 2028<!--/from--> (both are Tuesdays).
 
 | Starts Tue 9:00 AM in | Winter in Los Angeles | Winter in New York | Summer in Los Angeles | Summer in New York |
 |---|---|---|---|---|

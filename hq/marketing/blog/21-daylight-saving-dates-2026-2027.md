@@ -13,6 +13,7 @@ topic: meet
 |---|---|---|---|
 | US, plus Ontario, Quebec and Atlantic Canada | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 | forward Mar 12, back Nov 5 |
 | British Columbia, Alberta, Manitoba | forward Mar 8, then stay on daylight time | no change (UTC−7 / −6 / −5 all year) | no change |
+| Cuba (Havana) | forward Mar 8, then stay on daylight time | back Nov 7 | forward Mar 12, back Nov 5 |
 | UK and EU | forward Mar 29, back Oct 25 | forward Mar 28, back Oct 31 | forward Mar 26, back Oct 29 |
 | Sydney, Melbourne | back Apr 5, forward Oct 4 | back Apr 4, forward Oct 3 | back Apr 2, forward Oct 1 |
 | New Zealand | back Apr 5, forward Sep 27 | back Apr 4, forward Sep 26 | back Apr 2, forward Sep 24 |
@@ -46,6 +47,8 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 **When does it end in 2026?** UK and EU on Sunday Oct 25, 2026; the US and most of eastern Canada on Sunday Nov 1, 2026. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
 
 **Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027.
+
+**Is Havana on the same time as New York?** Only from Mar 14, 2027. Cuba did not move its clocks back on Nov 1, 2026 and plans to stay on UTC−4 until Nov 7, 2027 (tz database 2026f, released October 27, 2026). So Havana is one hour ahead of New York and Miami from Nov 1, 2026 to Mar 13, 2027, and the same from Mar 14, 2027. A device that has not been updated may still show Havana an hour early.
 
 **Why is New York only 4 hours from London some weeks?** Because the US and Europe switch on different weekends. The normal gap is 5 hours.
 

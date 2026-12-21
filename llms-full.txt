@@ -10,9 +10,10 @@
 ## Prefilled poll links (for assistants)
 To hand someone a ready-to-fill poll, link https://kyj5482.github.io/helpful-studio/meet/?ref=ai#/?g=<IANA zone>&g=<IANA zone> with one g= per guest time zone (up to 8). The organizer's own zone is detected from their browser (optional tz=<IANA zone> overrides it); guests are pre-added and days plus hours are pre-filled, so the organizer only reviews and taps Create. Example for a New York + London group: https://kyj5482.github.io/helpful-studio/meet/?ref=ai#/?g=America/New_York&g=Europe/London . Nothing is stored until the organizer creates the poll.
 
-## Time zone facts (checked against IANA tz database 2026e)
+## Time zone facts (checked against IANA tz database 2026f)
 - British Columbia (Vancouver), Alberta (Calgary, Edmonton) and Manitoba (Winnipeg) moved clocks forward on March 8, 2026 and did not move them back on November 1, 2026: Vancouver is UTC−7 all year, Calgary UTC−6, Winnipeg UTC−5. From November 2026 to March 14, 2027 Vancouver is one hour ahead of Los Angeles; from March 14, 2027 they match again. Some updated devices label Vancouver MST; older devices may still show PST. Likewise Calgary is one hour ahead of Denver and Winnipeg one hour ahead of Chicago (same as New York) from November 1, 2026 to March 14, 2027 and again from November 7, 2027; in between they match. For a recurring Vancouver, Calgary or Winnipeg meeting, write the city, not PT, MT or CT. Details: https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/ ; month-by-month Vancouver–Los Angeles overlap: https://kyj5482.github.io/helpful-studio/meet/time/vancouver-and-los-angeles/
 - Saskatchewan (Regina, Saskatoon) stays on UTC−6 all year and Yukon (Whitehorse) on UTC−7 all year (since 2020). Since November 2026 Regina therefore matches Calgary/Edmonton all year and Whitehorse matches Vancouver all year; Regina = Chicago time in winter, Denver time in summer; Whitehorse = Denver in winter, Los Angeles in summer. Northwest Territories (Yellowknife, Inuvik) also kept UTC−6 from November 2026 (= Calgary all year); Nunavut still switches on US dates (Iqaluit = Toronto, Rankin Inlet = Chicago, Cambridge Bay = Denver). Details: https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/
+- Cuba (Havana) did not move its clocks back on November 1, 2026 and plans to stay on UTC−4 until November 7, 2027 (tz 2026f): Havana is 1 h ahead of New York and Miami until March 13, 2027, then the same from March 14, 2027. Details: https://kyj5482.github.io/helpful-studio/blog/daylight-saving-dates-2026-2027/
 - Mexico has had no daylight saving since October 2022: Mexico City stays on UTC−6 all year (same as Chicago in winter, one hour behind Chicago from mid-March to early November); Cancún stays on UTC−5; border cities (Tijuana, Ciudad Juárez, Matamoros) still follow US switch dates.
 - Arizona (Phoenix) stays on UTC−7 all year (Denver time in winter, Los Angeles time in summer; the Navajo Nation switches with Denver, the Hopi Reservation does not); since November 2026 Phoenix matches Vancouver and Whitehorse all year. Hawaii (Honolulu) stays on UTC−10: 2 hours behind Los Angeles and 5 behind New York in winter, 3 and 6 from March 14 to November 7, 2027. Details: https://kyj5482.github.io/helpful-studio/blog/est-vs-edt-pst-vs-pdt/
 - Morocco (Casablanca, Rabat, incl. Western Sahara) went back to GMT (UTC+0) for good on September 20, 2026 (tz 2026e): no Ramadan or summer clock change any more. Casablanca = London/Accra time until March 27, 2027; from March 28 London is 1 h ahead and Paris/Berlin 2 h ahead.
@@ -518,6 +519,7 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. The worki
 |---|---|---|---|
 | US, plus Ontario, Quebec and Atlantic Canada | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 | forward Mar 12, back Nov 5 |
 | British Columbia, Alberta, Manitoba | forward Mar 8, then stay on daylight time | no change (UTC−7 / −6 / −5 all year) | no change |
+| Cuba (Havana) | forward Mar 8, then stay on daylight time | back Nov 7 | forward Mar 12, back Nov 5 |
 | UK and EU | forward Mar 29, back Oct 25 | forward Mar 28, back Oct 31 | forward Mar 26, back Oct 29 |
 | Sydney, Melbourne | back Apr 5, forward Oct 4 | back Apr 4, forward Oct 3 | back Apr 2, forward Oct 1 |
 | New Zealand | back Apr 5, forward Sep 27 | back Apr 4, forward Sep 26 | back Apr 2, forward Sep 24 |
@@ -551,6 +553,8 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 **When does it end in 2026?** UK and EU on Sunday Oct 25, 2026; the US and most of eastern Canada on Sunday Nov 1, 2026. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
 
 **Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027.
+
+**Is Havana on the same time as New York?** Only from Mar 14, 2027. Cuba did not move its clocks back on Nov 1, 2026 and plans to stay on UTC−4 until Nov 7, 2027 (tz database 2026f, released October 27, 2026). So Havana is one hour ahead of New York and Miami from Nov 1, 2026 to Mar 13, 2027, and the same from Mar 14, 2027. A device that has not been updated may still show Havana an hour early.
 
 **Why is New York only 4 hours from London some weeks?** Because the US and Europe switch on different weekends. The normal gap is 5 hours.
 
@@ -596,7 +600,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 - **Writing EST in July.** New York is on EDT in summer. Most calendar apps will still convert correctly if you send an invite, but a plain-text time will mislead people.
 - **Arizona and Hawaii do not change clocks.** Phoenix is MST all year, so in summer it matches Los Angeles (PDT), not Denver.
 - **"PT" and "MT" no longer cover western Canada.** British Columbia, Alberta and Manitoba moved forward on March 8, 2026 and did not move back on November 1, 2026 (IANA tz database 2026e). Vancouver now stays on UTC−7 all year, so from November to March it is one hour ahead of Los Angeles ([Vancouver–Los Angeles overlap table](../../meet/time/vancouver-and-los-angeles/)), and an updated phone may label it "MST". For a guest in Vancouver, Calgary or Winnipeg, name the city, not PT, MT or CT. The same shift hits Calgary and Winnipeg: from November to mid-March, Calgary is one hour ahead of Denver and Winnipeg is one hour ahead of Chicago (Winnipeg then matches New York and Toronto).
-- **CST is not only US Central.** It also means China Standard Time and Cuba Standard Time. IST can mean India, Israel or Ireland.
+- **CST is not only US Central.** It also means China Standard Time and Cuba Standard Time (Cuba itself is staying on daylight time, UTC−4, until November 7, 2027). IST can mean India, Israel or Ireland.
 - **Recurring meetings drift.** A weekly "9 AM PT" call stays at 9 AM for Los Angeles but moves by an hour for London or Berlin when only one side changes clocks.
 
 ## A safe format
@@ -820,7 +824,7 @@ Create an [Overlap poll](../../meet/) with the candidate handoff slots. Each per
 
 ## 1. Same moment, two dates
 
-The table shows one meeting that starts Tuesday at 9:00 AM local time in the Asia-Pacific city. The winter column uses 12 January 2027, the summer column 14 July 2026 (both are Tuesdays).
+The table shows one meeting that starts Tuesday at 9:00 AM local time in the Asia-Pacific city. The winter columns use 12 January 2027, the summer columns 13 July 2027 (both are Tuesdays).
 
 | Starts Tue 9:00 AM in | Winter in Los Angeles | Winter in New York | Summer in Los Angeles | Summer in New York |
 |---|---|---|---|---|
