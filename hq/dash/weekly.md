@@ -22,7 +22,7 @@
 - 목표: 1/11까지 사람이 만든 폴 1개
 
 ## 창업자 요청 (이번 주 이것만)
-1. **2분**: Google Search Console → Sitemaps → `https://kyj5482.github.io/helpful-studio/sitemap.xml` 제출 + /meet/ '색인 생성 요청' (도메인 루트 robots.txt가 404라 이것 말고는 구글이 사이트맵을 못 찾아요)
+1. **3분** (12-21 정정: 사이트맵은 12-06에 이미 제출돼 있었어요): Google Search Console → ① Sitemaps에 표시된 상태를 알려주기 (12-06에는 "Couldn't fetch") ② URL 검사에서 /meet/, /meet/clock/, /meet/time/, /blog/ '색인 생성 요청'
 2. (선택) Slack에 **"줄여"** 한 단어 → 사용자 0명인 동안 실행 횟수를 하루 6~12회로 줄이는 구체안을 드려요
 
 ---
