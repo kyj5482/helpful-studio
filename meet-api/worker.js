@@ -76,7 +76,8 @@ export default {
       if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(s => typeof s === 'string' && ISO.test(s))) return err('Invalid slots');
       if (!Number.isInteger(duration) || duration % 15 || duration < 15 || duration > 240) return err('Invalid duration'); // UI stepper: 15-min steps up to 4 h
       const pid = rid(12), org = rid(16), ref = REFS.has(body.ref) ? body.ref : null;
-      await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated,ref) VALUES (?,?,?,?,?,NULL,?,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now, ref).run();
+      const otz = /^[A-Za-z0-9_\/+-]{1,40}$/.test(String(body.tz || '')) ? String(body.tz) : null; // organizer's zone: guests' final card shows the organizer's local time too
+      await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated,ref,tz) VALUES (?,?,?,?,?,NULL,?,?,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now, ref, otz).run();
       return json({ id: pid, orgToken: org });
     }
     if (!id) return err('Not found', 404);
@@ -86,7 +87,7 @@ export default {
 
     if (req.method === 'GET' && !sub) {
       const v = await env.DB.prepare('SELECT name,slots,tz FROM votes WHERE poll_id=? ORDER BY updated').bind(id).all();
-      return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot }, votes: v.results.map(r => ({ name: r.name, tz: r.tz || null, slots: JSON.parse(r.slots) })) });
+      return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot, orgTz: row.tz || null }, votes: v.results.map(r => ({ name: r.name, tz: r.tz || null, slots: JSON.parse(r.slots) })) });
     }
     if (req.method === 'PUT' && sub === 'votes') {
       const name = String(body.name || '').trim().slice(0, 40);
