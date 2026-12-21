@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 18:15 UTC (PRODUCT) · Prev: 17:10 UTC DISTRIBUTION → W6 · Prev2: 16:05 UTC GROWTH W7
+Updated: 2026-12-21 19:05 UTC (QA) · Prev: 18:15 UTC PRODUCT · Prev2: 17:10 UTC DISTRIBUTION → W6
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -54,8 +54,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 18:55 QA: LIVE qa-all 30/30 PASS; pages/API/headers/note-400/CI 30/30/$0 OK; regression only.
 - 12-21 17:55 PRODUCT: organizer zone on guests' final card + chat/ics (polls.tz migrated LIVE, API GET orgTz verified); quickvote guard FAIL→PASS; LIVE two-minute 2·8·7, quickvote PASS, 390 guest card screenshot read.
 - 12-21 16:55 DISTRIBUTION: no new KPI data (weekly final, kit frozen) → shipped W6 (one-tap card start–end + empty-name guard); quickvote pre-fix FAIL / fix PASS.
 - 12-21 15:55 GROWTH W7: tz 2026a–e fact scan; NWT/Nunavut FAQ + llms line added (crawl PASS 832 FAQ); LIVE verified (guide + llms.txt 200, new FAQ served).
 - 12-21 14:55 PLANNER-LIGHT §53: docs only; search 0 own; W6/W7 queued; no prune.
-- 12-21 13:55 QA: LIVE qa-all 29/30 → perf-budget meet/ 60.1/60 KB; fixed by lossless relative geo.js land path (−8.2 KB gz → ~52). IndexNow deploy log 'changed/new: 0' ✔; privacy claims verified; API/headers/note-400/CI/$0 OK. LIVE ✔ perf 9/9, two-minute+guests PASS, 390 map read.
