@@ -7,3 +7,6 @@
 - 2026-12-21 13:10 UTC PRODUCT (W5): LIVE guest walk at 390 (fresh '[hs-test]' poll, Seoul-morning slots) as London (en-GB) and Los Angeles guests, plain link + personal email link ?slot=&as=. Local times, auto zone, 🌙 on grid, no overflow/console errors — OK.
   Leak: the one-tap email card read just 'Tue, Jan 12, 12:00 AM PST' with no night cue (grid has 🌙, card did not) → a guest could one-tap a midnight answer unnoticed, or the organizer gets a 'yes' nobody will attend.
   Fix: quick card adds '🌙 night for you' (warn colour) after a night pick. Guard: quickvote.playwright 'London guest: midnight pick flagged' (FAIL pre-fix, PASS fix). Reference: Google Calendar shows the guest's local time with a working-hours warning.
+- 2026-12-21 17:10 UTC DISTRIBUTION slot → took Open item W6 (16:25 PRODUCT fire skipped by scheduler; no distribution work due: kit frozen until founder posts, weekly final).
+  Leak: one-tap email card showed only the start ('Tue, Jan 12, 12:00 AM PST') → a guest could not see how long the block runs before one tap. Fix: card shows 'Tue, Jan 12, 12:00 AM–12:30 AM GMT' (poll.duration; zfmtSpan helper).
+  Empty-name Save was already guarded (toast 'Enter your name first' + focus) but untested → quickvote now guards it (nothing saved). Guard end-time: FAIL pre-fix, PASS fix; local quickvote/two-minute/guests/csp/tz PASS.
