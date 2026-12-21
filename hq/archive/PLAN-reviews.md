@@ -185,3 +185,28 @@ WebSearch 1 (free cross-zone poll, no sign-up, guests' working hours) → 0 own 
 Answers: (1) No; DAU 0 humans (streak 1, last human 12-13), gap 10,000. (2) No prune (pair/hub review 12-19). (3) Loop unchanged. Top lever: one external link (AlternativeTo, START-HERE ①).
 Agenda for FULL (first after 12-16 00:10 UTC): 12-15 humans; if 0 → propose cutting cadence/Slack volume; GoatCounter dedupe (v.js already counts home/guides).
 
+## 48. Review 2026-12-20 09:55 UTC (12-20 1:55 AM PT Sun) — PLANNER-LIGHT
+No new views data since §47 (12-20 row ~00:10 UTC 12-21). Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: real_* 0, real polls 7d 0.
+Shipped since §47: P1 DONE (07:55 calendar past days by chosen zone); P2 (clock CTA above fold at 390) still open → next PRODUCT fire 10:25 UTC.
+Search (1): 'world clock make meeting poll with these cities free no sign up' → 0 own; SERP meetergo planner+poll, Koalendar planner+poll, Morgen poll, Calendly, timeanddate meeting help, alternativeto worldclock.me. NEW EVIDENCE: meetergo and Koalendar both pair a free time-zone planner page with a separate poll tool — the same clock→poll bridge as our P2; they rank because their domains are indexed, not because the bridge is unique. AlternativeTo lists small free world-clock tools (worldclock.me) → confirms AlternativeTo listing as a realistic first external link.
+Answers: (1) No; DAU est 1 (12-19), gap 9,999. (2) No prune (pair/hub KEEP; re-judge 01-11). (3) Loop unchanged (clock/pair → poll → guests; metric = first non-agent poll by 01-11).
+Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
+Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
+
+## 49. Review 2026-12-20 14:55 UTC (12-20 6:55 AM PT Sun) — PLANNER-LIGHT
+No new views data since §47 (12-20 row ~00:10 UTC 12-21 → next FULL = first slot-4 fire after it). Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: real_* 0, real polls 7d 0.
+Shipped since §48: P2 DONE (12:55 clock top poll pill above fold at 390, verified LIVE 13:55). Both §47 experiments now live → nothing left to ship for E-week except funnel bugs (clock 'UTC · UTC' guest chip, cosmetic).
+Search (1): 'UTC to Seoul time converter add cities world clock free' → 0 own; SERP 24timezones, worldtimebuddy (5 URLs), savvytime, time.savvycal.com, worldtimeserver, freeconvert, AND fin-calc-d0z.pages.dev (a free-subdomain converter page). NEW EVIDENCE: clock/converter head terms are owned by WTB/savvytime-class sites with per-pair URLs; a second free *.pages.dev tool ranks too (after meetspan §46) → again: host/format is not the blocker, indexing is. Clock stays a pair-URL long-tail play, not a head-term play.
+Answers: (1) No; DAU est 1 (12-19), gap 9,999. (2) No prune (pair/hub KEEP; re-judge 01-11). (3) Loop unchanged (clock/pair → poll → guests; metric = first non-agent poll by 01-11).
+Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
+Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
+
+
+## 50. Review 2026-12-20 19:55 UTC (12-20 11:55 AM PT Sun) — PLANNER-LIGHT
+No new views data since §47 (12-20 row ~00:10 UTC 12-21 → next FULL = first slot-4 fire after it, 02:25/04:55 UTC). Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: real_* 0, real polls 7d 0.
+Shipped since §49: 17:55 funnel bug (clock pill made every visitor a Seoul organizer → now browser zone) + 'UTC ✕' chip; verified LIVE 18:55 (qa-all 30/30). This was a real funnel leak on the ONLY observed human path → good use of the product slot.
+Search (1, brand/navigational): 'kyj5482.github.io helpful-studio meet' → 0 own results (unrelated github.io portfolios only). Even an exact-domain query returns nothing → confirms §44/§45: site is wholly unindexed; no organic or AI-search channel can deliver a single visit until Google/Bing learn the URL (sitemap submit or one external link).
+Answers: (1) No; DAU est 1 (12-19), gap 9,999. Per-product realistic DAU after indexing+listing (unchanged §47): poll 20–150, clock 20–200, pair/guides 50–500 → portfolio ceiling ≪ 10k without a repeatable channel. (2) No prune (pair/hub KEEP; re-judge 01-11 with first index data). (3) Loop unchanged (clock/pair → poll → guests; metric = first non-agent poll by 01-11).
+Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
+Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
+

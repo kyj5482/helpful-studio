@@ -144,31 +144,6 @@ Bottlenecks: ① discovery (0 index, 0 links, sitemap submit unconfirmed); ② h
 Next-week experiments (agent-shippable, 12-20→12-27): P1 product: calendar greys days fully past in 'Your time zone' (browser date bug, BRIEF 0b) + guard; P2 product: clock page 'Make a poll with these cities' CTA visible above the fold at 390 (the only human entry path) — measure clock→meet click share; G1 growth: facts only (us-europe gap-week 2027 dates vs tz 2026e). Target: ≥1 non-agent poll created by 01-11.
 Asks: unchanged — Mon 12-21 weekly presents ① Search Console sitemap submit (2 min) ② '줄여'. No new ask.
 
-## 48. Review 2026-12-20 09:55 UTC (12-20 1:55 AM PT Sun) — PLANNER-LIGHT
-No new views data since §47 (12-20 row ~00:10 UTC 12-21). Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: real_* 0, real polls 7d 0.
-Shipped since §47: P1 DONE (07:55 calendar past days by chosen zone); P2 (clock CTA above fold at 390) still open → next PRODUCT fire 10:25 UTC.
-Search (1): 'world clock make meeting poll with these cities free no sign up' → 0 own; SERP meetergo planner+poll, Koalendar planner+poll, Morgen poll, Calendly, timeanddate meeting help, alternativeto worldclock.me. NEW EVIDENCE: meetergo and Koalendar both pair a free time-zone planner page with a separate poll tool — the same clock→poll bridge as our P2; they rank because their domains are indexed, not because the bridge is unique. AlternativeTo lists small free world-clock tools (worldclock.me) → confirms AlternativeTo listing as a realistic first external link.
-Answers: (1) No; DAU est 1 (12-19), gap 9,999. (2) No prune (pair/hub KEEP; re-judge 01-11). (3) Loop unchanged (clock/pair → poll → guests; metric = first non-agent poll by 01-11).
-Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
-Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
-
-## 49. Review 2026-12-20 14:55 UTC (12-20 6:55 AM PT Sun) — PLANNER-LIGHT
-No new views data since §47 (12-20 row ~00:10 UTC 12-21 → next FULL = first slot-4 fire after it). Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: real_* 0, real polls 7d 0.
-Shipped since §48: P2 DONE (12:55 clock top poll pill above fold at 390, verified LIVE 13:55). Both §47 experiments now live → nothing left to ship for E-week except funnel bugs (clock 'UTC · UTC' guest chip, cosmetic).
-Search (1): 'UTC to Seoul time converter add cities world clock free' → 0 own; SERP 24timezones, worldtimebuddy (5 URLs), savvytime, time.savvycal.com, worldtimeserver, freeconvert, AND fin-calc-d0z.pages.dev (a free-subdomain converter page). NEW EVIDENCE: clock/converter head terms are owned by WTB/savvytime-class sites with per-pair URLs; a second free *.pages.dev tool ranks too (after meetspan §46) → again: host/format is not the blocker, indexing is. Clock stays a pair-URL long-tail play, not a head-term play.
-Answers: (1) No; DAU est 1 (12-19), gap 9,999. (2) No prune (pair/hub KEEP; re-judge 01-11). (3) Loop unchanged (clock/pair → poll → guests; metric = first non-agent poll by 01-11).
-Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
-Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
-
-
-## 50. Review 2026-12-20 19:55 UTC (12-20 11:55 AM PT Sun) — PLANNER-LIGHT
-No new views data since §47 (12-20 row ~00:10 UTC 12-21 → next FULL = first slot-4 fire after it, 02:25/04:55 UTC). Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-20: real_* 0, real polls 7d 0.
-Shipped since §49: 17:55 funnel bug (clock pill made every visitor a Seoul organizer → now browser zone) + 'UTC ✕' chip; verified LIVE 18:55 (qa-all 30/30). This was a real funnel leak on the ONLY observed human path → good use of the product slot.
-Search (1, brand/navigational): 'kyj5482.github.io helpful-studio meet' → 0 own results (unrelated github.io portfolios only). Even an exact-domain query returns nothing → confirms §44/§45: site is wholly unindexed; no organic or AI-search channel can deliver a single visit until Google/Bing learn the URL (sitemap submit or one external link).
-Answers: (1) No; DAU est 1 (12-19), gap 9,999. Per-product realistic DAU after indexing+listing (unchanged §47): poll 20–150, clock 20–200, pair/guides 50–500 → portfolio ceiling ≪ 10k without a repeatable channel. (2) No prune (pair/hub KEEP; re-judge 01-11 with first index data). (3) Loop unchanged (clock/pair → poll → guests; metric = first non-agent poll by 01-11).
-Bottlenecks unchanged: ① discovery (0 index, 0 links); ② holiday lull to 01-05; ③ 48 fires/day on ~0 visitors.
-Asks unchanged (Mon 12-21 weekly: Search Console sitemap submit + '줄여'). Top lever = Search Console submit (2 min).
-
 ## 51. Review 2026-12-21 04:55 UTC (12-20 8:55 PM PT Sun) — FULL (12-20 views row)
 Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-21: real_* 0, real polls 7d 0.
 12-20 VIEWS VERDICT: 0 non-agent views → zero-human streak 1 day (last human 12-19, one session). Week 12-14..12-20 = 24 views (2 human-ish days), /meet/ 8 → s3 1 → s4 1 → created 0; search/AI refs 0. DAU estimate 12-20 = 0; 7-day average ≈ 0.3 → gap 10,000 (≈9,999.7).
@@ -189,3 +164,14 @@ Bottlenecks: ① discovery (0 index, 0 links; Search Console submit unanswered) 
 W4 (GROWTH or QA, next fire): IndexNow = changed URLs only — pages.yml computes URLs whose source files changed in the deploy's commit range (git diff of HEAD~1 or github.event.before; full list only if sitemap.xml itself gained URLs, max 1×/day), skip ping when list empty; log submitted count. Target: ≤ 30 URLs/day submitted; re-check Bing ('site:' via search) 01-04.
 W5 (PRODUCT): guest path at 390 — open a poll link as a guest in another zone (vote card, local times, one-tap) and fix leaks with a guard (BRIEF item 4 idea).
 Asks: unchanged (① Search Console sitemap submit 2 min ② '줄여'). Top lever = Search Console submit.
+
+## 53. Review 2026-12-21 14:55 UTC (12-21 6:55 AM PT Mon) — PLANNER-LIGHT
+Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-21: real_* 0, real polls 7d 0; 12-21 views row not in yet (12-20 = 0 human, streak 1).
+Week status: W4 (IndexNow changed-only, deploy log 'changed/new: 0') + W5 (guest walk 390, night cue) DONE on day 1. Again experiments too small → queue W6/W7 below.
+Search (1, long tail, our exact format): 'best time to meet Seoul and London overlap table' → 0 own; SERP = universaltimedate (×6 URLs incl. best-time-to-meet/seoul-and-london), routine.co, 24timezones, days.to, timeanddate, worldtimeserver, distancefyi. Small programmatic sites with per-pair URLs rank page-1 → confirms §51: format works, blocker = Google has never fetched us (0 index, 59 days).
+Self-check: invitee loop exists (guest 'Make your own poll' card after voting, ref=invite) → no missing viral hook; README already links /meet/, clock, pairs, guides (repo is public, but repo About/homepage still empty → ask ①).
+Answers: (1) No; DAU est 0 → gap 10,000. Per-product realistic DAU unchanged (§47/§51): poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing. (2) PRUNE: none (pair/hub KEEP until first index data, re-judge 01-11; GoatCounter-redundancy stays a candidate, value ≈ 0 while traffic = 0). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+Bottlenecks: ① discovery (0 index; Search Console submit unanswered 9 days) ② holiday lull to 01-05 ③ fire count vs 0 visitors ('줄여' unanswered).
+W6 (PRODUCT, next product fire): one-tap card shows start only ('Tue, Jan 12, 12:00 AM') → add end time ('12:00–1:00 AM') + guest 'Save' with empty name path (must ask for a name, not silently save 'Guest'); guard in quickvote.playwright.
+W7 (GROWTH, facts only): scan pair/hub/guide text for zones changed in tzdata 2026a–e (NEWS vs our 33 hub cities + guide zones); fix any stale offset/DST fact; no new pages. Target: 0 stale facts; log zones checked.
+Asks: unchanged (① Search Console sitemap submit 2 min ② '줄여'). No new ask. Top lever = Search Console submit.

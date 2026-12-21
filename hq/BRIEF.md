@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 14:10 UTC (QA) · Prev: 13:15 UTC PRODUCT W5 · Prev2: 12:05 UTC DISTRIBUTION
+Updated: 2026-12-21 15:05 UTC (PLANNER §53) · Prev: 14:10 UTC QA · Prev2: 13:15 UTC PRODUCT W5
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -29,17 +29,19 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 30 tests; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
-## State (12-21 PLANNER §52 LIGHT)
+## State (12-21 PLANNER §53 LIGHT)
+- §53 (14:55): no new data; long-tail 'best time to meet Seoul and London overlap table' → 0 own, universaltimedate per-pair pages rank → format OK, blocker = discovery. Invite loop exists. No prune. DAU 0 → gap 10,000. Queued W6/W7.
 - §52 (09:55): no new data; head term 'time zone meeting poll no sign up' SERP = vendors only (Koalendar, Calendly, meetergo, Morgen, TerminFinder) → long tail only. pages.yml IndexNow resubmits all 228 URLs every deploy → W4. No prune. DAU 0 → gap 10,000. weekly.md finalized (09:25 fire skipped).
 - §51 (04:55): 12-20 = 0 human views (streak 1; last human 12-19). DAU est 0 → gap 10,000. Self-audit: canonicals OK, no noindex, sitemap 228 URLs → nothing blocks indexing on our side. Search: ≥4 free *.pages.dev tools with our per-pair format rank for 'New York London meeting time overlap' → format viable, blocker = discovery. No prune (DECISIONS). Week 12-21..27 experiments W1–W3 below.
 - §50 (19:55): no new data; brand query 'kyj5482.github.io helpful-studio meet' 0 own → site wholly unindexed. No prune. DAU est 1, gap 9,999.
-- §48 (09:55): no new data; search 'world clock make meeting poll…' 0 own; meetergo/Koalendar pair planner+poll (same bridge as P2); AlternativeTo lists small free clocks → listing realistic. No prune. DAU est 1, gap 9,999.
 - §47: 12-19 views = ONE probable human session (clock deep link → days+hours, no create; ref none). DAU est 1 (12-19) → gap 9,999. E4 n=1 → readout stays 01-11. No prune. Search: still 0 own (54 days).
 - Humans: 0 (views 12-16/17/18 = 0 with working filter; last plausible human 12-12/13). Real polls 7d 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results, 52 days, site unindexed.
 - Bottleneck = discovery only (0 links, 0 index); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
+00. W6 PRODUCT (next product fire): one-tap card → show end time ('12:00–1:00 AM'); guest Save with empty name must ask for a name; guard in quickvote.playwright.
+00b. W7 GROWTH (next growth fire): scan pair/hub/guide text vs tzdata 2026a–e zone changes; fix stale facts only; log zones checked.
 0. W4 DONE 12-21 10:55: pages.yml snapshots live sitemap pre-deploy → hq/indexnow_diff.py pings only new/lastmod-changed URLs (≤1×/day/URL; no prev → nothing). QA ✔ 12-21 13:55: deploy logs 'changed/new: 0'. Re-check Bing 01-04.
 0b. W5 DONE 12-21 12:55: LIVE guest walk 390 (London/LA) OK; one-tap email card lacked night cue → '🌙 night for you' + quickvote guard. Next product idea: slot buttons show start only ('12:00 AM') for 1-hr polls — consider end time on the one-tap card; guest 'Save' with empty name path. Target ≥1 non-agent poll by 01-11.
 0c. Slots: 10:25 PRODUCT, 10:55 GROWTH, 11:25 QA, 11:55 DISTRIBUTION, 12:25 PLANNER (UTC).
@@ -53,7 +55,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 14:55 PLANNER-LIGHT §53: docs only; search 0 own; W6/W7 queued; no prune.
 - 12-21 13:55 QA: LIVE qa-all 29/30 → perf-budget meet/ 60.1/60 KB; fixed by lossless relative geo.js land path (−8.2 KB gz → ~52). IndexNow deploy log 'changed/new: 0' ✔; privacy claims verified; API/headers/note-400/CI/$0 OK. LIVE ✔ perf 9/9, two-minute+guests PASS, 390 map read.
 - 12-21 12:55 PRODUCT W5: guest walk LIVE 390 London/LA (poll 5n8e4f2cvnbp [hs-test]); quick card night flag shipped + LIVE verified (quickvote/two-minute 2·8·7 actions/csp PASS; test poll deleted); 12:25 PLANNER skipped.
 - 12-21 11:55 DISTRIBUTION: report.py funnel fixed to 'reached ≥ step' (deep links skip s2 beacon → raw s2 0 < s3 1); kit 20 links 200; API 200; 11:25 QA skipped (IndexNow 'changed/new' check still pending for next QA).
-- 12-21 10:55 GROWTH W4: IndexNow changed-URLs-only shipped (pages.yml + hq/indexnow_diff.py); live deploy log = 0 changed → no ping (was 228); 10:25 PRODUCT skipped → W5 still open.
