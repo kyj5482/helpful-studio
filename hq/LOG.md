@@ -6,3 +6,4 @@
 - 2026-12-21 07:55 UTC PRODUCT W1: city hub CTA ?tz= → ?g= (visitor organizes, hub city = guest) on 33 hubs; guests.playwright guard (fails pre-fix LIVE).
 - 2026-12-21 08:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/cost OK; stale-dates.test.py now checks past dates in table headers (gap from 12-21 05:55).
 - 2026-12-21 09:55 UTC PLANNER §52: no prune; W1–W3 done → W4 IndexNow changed-URLs-only, W5 guest path 390; weekly.md finalized.
+- 2026-12-21 12:55 UTC PRODUCT W5: guest path 390 LIVE (London/LA) OK; one-tap email card now flags night picks '🌙 night for you' + quickvote guard.
