@@ -7,3 +7,4 @@
 - 2026-12-21 15:55 UTC GROWTH W7: tz 2026a–e scan → NWT/Nunavut FAQ (EST/PST guide) + llms line; crawl PASS.
 - 2026-12-21 17:55 UTC PRODUCT: organizer zone on guests' final card (polls.tz/orgTz) + names-only 'Can make it'.
 - 2026-12-21 18:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/note-400 OK; CI 30/30; cost $0. No code change.
+- 2026-12-21 20:59 UTC GROWTH: W8 self-rolling guide example dates + Cuba tz 2026f facts; no new pages.
