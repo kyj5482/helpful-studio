@@ -76,7 +76,16 @@ const { chromium } = require('playwright');
     const zl = await p2.$$eval('.zl li', a => a.map(x => x.textContent.replace(/\u00a0/g, ' ')));
     ok(zl.length === 3 && zl.every(t => !/GMT[+-]/.test(t)), vw + 'px final card city rows have no GMT±N code (' + zl.join(' | ') + ')');
     ok(/London.*3:00 AM.*🌙/.test(zl[0]) && !/🌙/.test(zl[1]), vw + 'px final card marks London 3 AM 🌙, Seoul noon not');
+    // 12-21 W9: every city row names its zone (was 'GMT' for London, nothing for Seoul/Kolkata); chat copy + email snippet use the same names.
+    ok(/3:00\sAM GMT 🌙/.test(zl[0]) && /12:00\sPM KST/.test(zl[1]) && /8:30\sAM IST/.test(zl[2]), vw + 'px final card names every zone (GMT/KST/IST)');
+    const share = await p2.evaluate(async () => { let t = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async x => { t = x; } } }); [...document.querySelectorAll('.final button')].find(b => /Copy times/.test(b.textContent)).click(); await new Promise(r => setTimeout(r, 50)); return t + '\n' + [...document.querySelectorAll('textarea[readonly]')].map(x => x.value).join('\n'); });
+    ok((share.match(/12:00\sPM KST/g) || []).length === 2 && (share.match(/8:30\sAM IST/g) || []).length === 2 && !/GMT\+/.test(share), vw + 'px chat copy + email snippet say KST/IST, no GMT+N');
     if (vw === 390) await p2.screenshot({ path: out + '/final-far-390.png' });
+    // Summer date: names follow the meeting's own date (London BST, New York EDT), not today's.
+    await p2.evaluate(s => { const m = JSON.parse(localStorage.getItem('meetMock')), q = m.fffffffff001; q.poll.slots = [s]; q.poll.finalSlot = s; q.votes = { Tom: [s] }; localStorage.setItem('meetMock', JSON.stringify(m)); localStorage.setItem('zones_fffffffff001', JSON.stringify(['Europe/London', 'America/New_York'])); }, '2027-07-13T15:00:00.000Z');
+    await p2.reload(); await p2.waitForSelector('.zl li');
+    const zs = await p2.$$eval('.zl li', a => a.map(x => x.textContent.replace(/\u00a0/g, ' ')));
+    ok(/4:00\sPM BST/.test(zs[0]) && /11:00\sAM EDT/.test(zs[1]), vw + 'px July final card uses summer names (' + zs.join(' | ') + ')');
     await c2.close();
     // Pair-page deep link '?tz=New_York&g=London' opened by a London visitor: they organize from London, New York is the guest (12-21 PRODUCT).
     const c3 = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh } });
