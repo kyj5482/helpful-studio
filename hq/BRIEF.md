@@ -58,4 +58,3 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - 12-21 17:55 PRODUCT: organizer zone on guests' final card + chat/ics (polls.tz migrated LIVE, API GET orgTz verified); quickvote guard FAIL→PASS; LIVE two-minute 2·8·7, quickvote PASS, 390 guest card screenshot read.
 - 12-21 16:55 DISTRIBUTION: no new KPI data (weekly final, kit frozen) → shipped W6 (one-tap card start–end + empty-name guard); quickvote pre-fix FAIL / fix PASS.
 - 12-21 15:55 GROWTH W7: tz 2026a–e fact scan; NWT/Nunavut FAQ + llms line added (crawl PASS 832 FAQ); LIVE verified (guide + llms.txt 200, new FAQ served).
-- 12-21 14:55 PLANNER-LIGHT §53: docs only; search 0 own; W6/W7 queued; no prune.
