@@ -1,4 +1,3 @@
-- 2026-12-20 11:55 UTC DISTRIBUTION: kit 20 links 200; report.py DAU proxy 7 (12-19); 11:25 QA skipped. Docs only.
 - 2026-12-20 15:55 UTC GROWTH: Middle East guide verified; + Iran/Jordan/Syria/Lebanon clock FAQ + llms line. Crawl PASS.
 - 2026-12-20 16:55 UTC DISTRIBUTION: kit 20 links 200; API 200; report.py unchanged (DAU proxy 7 on 12-19); 16:25 QA skipped. Docs only.
 - 2026-12-20 17:55 UTC PRODUCT: UTC chip dedupe + clock→poll organizer zone = visitor's own zone (was Seoul for everyone). LIVE tests PASS.
@@ -10,3 +9,4 @@
 - 2026-12-21 05:55 UTC GROWTH W2: Europe–Oceania verified OK; Americas–Asia guide 2026→2027 summer date + missing NY–SG / SP–Tokyo/Seoul second slots + FAQ. Crawl PASS.
 - 2026-12-21 06:55 UTC DISTRIBUTION W3: kit titles unified to full name (START-HERE GitHub desc + Show GN, L01 Show HN); 21 kit links 200; Jan body dates verified. Docs only.
 - 2026-12-21 07:55 UTC PRODUCT W1: city hub CTA ?tz= → ?g= (visitor organizes, hub city = guest) on 33 hubs; guests.playwright guard (fails pre-fix LIVE).
+- 2026-12-21 08:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/cost OK; stale-dates.test.py now checks past dates in table headers (gap from 12-21 05:55).
