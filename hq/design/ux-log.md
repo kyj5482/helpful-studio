@@ -1,6 +1,3 @@
-- 2026-12-21 13:10 UTC PRODUCT (W5): LIVE guest walk at 390 (fresh '[hs-test]' poll, Seoul-morning slots) as London (en-GB) and Los Angeles guests, plain link + personal email link ?slot=&as=. Local times, auto zone, 🌙 on grid, no overflow/console errors — OK.
-  Leak: the one-tap email card read just 'Tue, Jan 12, 12:00 AM PST' with no night cue (grid has 🌙, card did not) → a guest could one-tap a midnight answer unnoticed, or the organizer gets a 'yes' nobody will attend.
-  Fix: quick card adds '🌙 night for you' (warn colour) after a night pick. Guard: quickvote.playwright 'London guest: midnight pick flagged' (FAIL pre-fix, PASS fix). Reference: Google Calendar shows the guest's local time with a working-hours warning.
 - 2026-12-21 17:10 UTC DISTRIBUTION slot → took Open item W6 (16:25 PRODUCT fire skipped by scheduler; no distribution work due: kit frozen until founder posts, weekly final).
   Leak: one-tap email card showed only the start ('Tue, Jan 12, 12:00 AM PST') → a guest could not see how long the block runs before one tap. Fix: card shows 'Tue, Jan 12, 12:00 AM–12:30 AM GMT' (poll.duration; zfmtSpan helper).
   Empty-name Save was already guarded (toast 'Enter your name first' + focus) but untested → quickvote now guards it (nothing saved). Guard end-time: FAIL pre-fix, PASS fix; local quickvote/two-minute/guests/csp/tz PASS.
@@ -10,3 +7,6 @@
 - 2026-12-21 22:05 UTC DISTRIBUTION slot → took W9 (final card, 390 screenshot read; LA organizer, London/Seoul/Kolkata).
   Leak: only some rows named their zone; chat copy + email snippet said 'GMT+9'/'GMT+5:30' and, in this Chromium, London 'GMT+0' → guests had to do offset math.
   Fix: zfull() uses the local name on the meeting's own date (KST, IST, GMT/BST). Guard: guests.playwright winter + July cases, chat + email text (FAIL pre-fix, PASS fix).
+- 2026-12-21 23:04 UTC PRODUCT: organizer view, 7 guest zones (Seoul organizer) at 390/1000, best-times + final cards.
+  Leak: 'Best times so far' stopped at 5 cities → #1 suggestion looked fine while Sydney was at 12:00 AM 🌙 and Berlin was missing; final card stopped at 8, email snippet at 6 (a 7th guest could not find their city). Equal votes were ordered by date only.
+  Fix: list every city; equal votes → fewer cities asleep first. 390 stays tidy (3-4 small lines per option, no overflow). Guard: quickvote '9 guest cities' + 'equal votes' (FAIL pre-fix, PASS fix).
