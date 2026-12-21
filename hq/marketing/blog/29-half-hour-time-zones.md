@@ -22,7 +22,7 @@ India and Nepal do not observe daylight saving, so their offset never changes; t
 
 ## 2. London at 9:00 AM
 
-| Tue 9:00 AM in London → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
+| Tue 9:00 AM in London → | Winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) | Summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->) |
 |---|---|---|
 | Mumbai (India) | Tue 2:30 PM | Tue 1:30 PM |
 | Kathmandu (Nepal) | Tue 2:45 PM | Tue 1:45 PM |
@@ -34,7 +34,7 @@ London to Mumbai is a comfortable afternoon slot all year. The half hour is the 
 
 ## 3. New York at 9:00 AM
 
-| Tue 9:00 AM in New York → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
+| Tue 9:00 AM in New York → | Winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) | Summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->) |
 |---|---|---|
 | Mumbai (India) | Tue 7:30 PM | Tue 6:30 PM |
 | Kathmandu (Nepal) | Tue 7:45 PM | Tue 6:45 PM |
@@ -44,7 +44,7 @@ London to Mumbai is a comfortable afternoon slot all year. The half hour is the 
 
 ## 4. Los Angeles at 9:00 AM
 
-| Tue 9:00 AM in Los Angeles → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
+| Tue 9:00 AM in Los Angeles → | Winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) | Summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->) |
 |---|---|---|
 | Mumbai (India) | Tue 10:30 PM | Tue 9:30 PM |
 | Kathmandu (Nepal) | Tue 10:45 PM | Tue 9:45 PM |
@@ -72,7 +72,7 @@ The [best-time pages](../../meet/time/) list overlap hours for city pairs with d
 
 **Why is Nepal 15 minutes different from India?** Nepal uses UTC+5:45, which puts Kathmandu 15 minutes ahead of India. It does not use daylight saving.
 
-**What is 9:00 AM New York in India?** 7:30 PM in winter (12 Jan 2027) and 6:30 PM in summer (13 Jul 2027), because New York changes with daylight saving and India does not.
+**What is 9:00 AM New York in India?** 7:30 PM in winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) and 6:30 PM in summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->), because New York changes with daylight saving and India does not.
 
 **Which other places use a half-hour or 45-minute offset?** Iran (UTC+3:30), Afghanistan (UTC+4:30), Myanmar (UTC+6:30), Newfoundland (UTC-3:30, UTC-2:30 in summer), Darwin (UTC+9:30 all year), Adelaide (UTC+9:30, UTC+10:30 in its summer) and Nepal (UTC+5:45). Rarer 45-minute examples are the Chatham Islands (UTC+12:45, UTC+13:45 in its summer) and the unofficial Eucla time in Western Australia (UTC+8:45).
 

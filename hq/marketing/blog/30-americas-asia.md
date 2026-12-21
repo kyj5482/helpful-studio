@@ -10,9 +10,9 @@ topic: meet
 
 ## 1. The shared window, computed
 
-"Reasonable" here means 8:00 AM to 9:00 PM local time for both people. Times are for a Tuesday in winter (12 Jan 2027) and in summer (13 Jul 2027). When the Americas side is in the evening, the Asia side is on the next calendar day.
+"Reasonable" here means 8:00 AM to 9:00 PM local time for both people. Times are for a Tuesday in winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) and in summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->). When the Americas side is in the evening, the Asia side is on the next calendar day.
 
-| Pair | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
+| Pair | Winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) | Summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->) |
 |---|---|---|
 | New York ↔ Tokyo | 6 PM–9 PM New York = 8 AM–11 AM Tokyo | 7 PM–9 PM New York = 8 AM–10 AM Tokyo |
 | New York ↔ Seoul | 6 PM–9 PM New York = 8 AM–11 AM Seoul | 7 PM–9 PM New York = 8 AM–10 AM Seoul |
@@ -31,7 +31,7 @@ How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that sta
 
 ## 2. New York at 9:00 AM
 
-| New York 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
+| New York 9:00 AM → | Winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) | Summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->) |
 |---|---|---|
 | Tokyo | Tue 11 PM | Tue 10 PM |
 | Seoul | Tue 11 PM | Tue 10 PM |
@@ -40,7 +40,7 @@ How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that sta
 
 ## 3. Los Angeles at 9:00 AM
 
-| Los Angeles 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
+| Los Angeles 9:00 AM → | Winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) | Summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->) |
 |---|---|---|
 | Tokyo | Wed 2 AM | Wed 1 AM |
 | Seoul | Wed 2 AM | Wed 1 AM |

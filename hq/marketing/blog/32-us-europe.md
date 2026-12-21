@@ -10,7 +10,7 @@ topic: meet
 
 ## 1. Shared office hours (9 AM to 6 PM for both)
 
-Computed with the IANA time zone rules for a Tuesday in winter (12 Jan 2027) and in summer (13 Jul 2027). The result was identical on both dates, so one column covers most of the year.
+Computed with the IANA time zone rules for a Tuesday in winter (<!--until:2027-01-12-->12 Jan 2027<!--/until--><!--from:2027-01-13-->11 Jan 2028<!--/from-->) and in summer (<!--until:2027-07-13-->13 Jul 2027<!--/until--><!--from:2027-07-14-->11 Jul 2028<!--/from-->). The result was identical on both dates, so one column covers most of the year.
 
 | Pair | Shared hours (winter and summer) |
 |---|---|

@@ -10,7 +10,7 @@ GRACE = 14
 M = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 D = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 pat = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?\.?,? (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})\b(?:,? (20\d\d))?")
-today = datetime.date.today(); fails = 0; n = 0
+today = datetime.date.fromisoformat(os.environ.get("HS_BUILD_DATE") or datetime.date.today().isoformat()); fails = 0; n = 0
 files = glob.glob("blog/*/index.html") + ["llms.txt", "llms-full.txt", "index.html"]
 for f in files:
     if not os.path.exists(f): continue
