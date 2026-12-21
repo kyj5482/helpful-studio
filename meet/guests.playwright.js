@@ -78,6 +78,15 @@ const { chromium } = require('playwright');
     ok(/London.*3:00 AM.*🌙/.test(zl[0]) && !/🌙/.test(zl[1]), vw + 'px final card marks London 3 AM 🌙, Seoul noon not');
     if (vw === 390) await p2.screenshot({ path: out + '/final-far-390.png' });
     await c2.close();
+    // Pair-page deep link '?tz=New_York&g=London' opened by a London visitor: they organize from London, New York is the guest (12-21 PRODUCT).
+    const c3 = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh } });
+    const p3 = await c3.newPage(); await p3.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    await p3.goto(base.replace(/#.*$/, '') + '?ref=pair#/?tz=America/New_York&g=Europe/London'); await p3.waitForSelector('.chipsrow .chipb.on');
+    const ch3 = (await p3.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent))).filter(t => /✕/.test(t));
+    const me3 = await p3.evaluate(() => { const l = [...document.querySelectorAll('label')].find(x => x.textContent.trim() === 'Your time zone'); return l && l.nextElementSibling ? l.nextElementSibling.textContent : ''; });
+    ok(ch3.length === 1 && /^New York/.test(ch3[0]) && /London/.test(me3), vw + 'px pair link as London visitor: organizer London, guest New York (me ' + me3.trim().slice(0, 30) + ' | chips ' + ch3.join(',') + ')');
+    if (vw === 390) await p3.screenshot({ path: out + '/pair-london-390.png' });
+    await c3.close();
   }
   await b.close(); console.log(fail ? 'GUESTS FAIL' : 'GUESTS PASS'); process.exit(fail ? 1 : 0);
 })();

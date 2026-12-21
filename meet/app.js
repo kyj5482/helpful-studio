@@ -170,6 +170,8 @@ function viewHome() {
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
     const tzp = pq.get('tz'); if (tzp && okz(tzp)) st.tz = CANON[tzp] || tzp;
     st.guests = pq.getAll('g').filter(z => okz(z)).map(z => CANON[z] || z).filter((z, i, a) => z !== st.tz && a.indexOf(z) === i).slice(0, 8);
+    // Pair pages link '?tz=A&g=B': a visitor who lives in B organizes from B (A becomes the guest), never a guest of themselves.
+    const me = CANON[MY_TZ] || MY_TZ; if (st.guests.includes(me)) { st.guests = [st.tz, ...st.guests.filter(z => z !== me)]; st.tz = me; }
   } catch {}
   const fromLink = st.guests.length > 0;
   const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, id: 'title', 'aria-label': 'Meeting name (optional)' });
