@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 11:05 UTC (GROWTH W4) · Prev: 10:05 UTC PLANNER-LIGHT §52 · Prev2: 09:05 UTC QA 30/30
+Updated: 2026-12-21 12:05 UTC (DISTRIBUTION) · Prev: 11:05 UTC GROWTH W4 · Prev2: 10:05 UTC PLANNER-LIGHT §52
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -27,7 +27,7 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 
 ## Tests
 ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 30 tests; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
-KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
+KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
 ## State (12-21 PLANNER §52 LIGHT)
 - §52 (09:55): no new data; head term 'time zone meeting poll no sign up' SERP = vendors only (Koalendar, Calendly, meetergo, Morgen, TerminFinder) → long tail only. pages.yml IndexNow resubmits all 228 URLs every deploy → W4. No prune. DAU 0 → gap 10,000. weekly.md finalized (09:25 fire skipped).
@@ -53,6 +53,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 11:55 DISTRIBUTION: report.py funnel fixed to 'reached ≥ step' (deep links skip s2 beacon → raw s2 0 < s3 1); kit 20 links 200; API 200; 11:25 QA skipped (IndexNow 'changed/new' check still pending for next QA).
 - 12-21 10:55 GROWTH W4: IndexNow changed-URLs-only shipped (pages.yml + hq/indexnow_diff.py); live deploy log = 0 changed → no ping (was 228); 10:25 PRODUCT skipped → W5 still open.
 - 12-21 09:55 PLANNER-LIGHT §52: no founder msgs; head-term search 0 own (vendors only); IndexNow bulk-resubmit found → W4; W5 guest path; weekly.md '초안' removed; no prune. Docs only.
 - 12-21 08:55 QA: LIVE qa-all 30/30 (incl. hub guard); dst 390 shot read (2027 dates OK); 10 pages 200; API headers OK; note 400; CI 30/30; $0. stale-dates.test.py + table-header past-date check (fake page 2 FAIL, site 0). 08:25 GROWTH skipped.

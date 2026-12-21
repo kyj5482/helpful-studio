@@ -12,6 +12,20 @@ WEEKLY = '--weekly' in sys.argv  # also print Korean lines for weekly.md '지표
 days = int(args[0]) if args else 7
 
 
+
+def reached_steps(days, by_day, steps):
+    """Funnel counts as 'reached at least this step', per day: a session that fired s3 passed s2 even when
+    a clock/pair deep link prefilled cards 1-2 and no s2 beacon fired (12-19 human session: s2 0, s3 1).
+    Returns (reached, raw) Counters."""
+    reached, raw = collections.Counter(), collections.Counter()
+    for d in days:
+        run = 0
+        for st, _ in reversed(steps):
+            raw[st] += by_day[d][st]
+            run = max(run, by_day[d][st])
+            reached[st] += run
+    return reached, raw
+
 def rows(name):
     p = os.path.join(D, name)
     return list(csv.DictReader(open(p))) if os.path.exists(p) else []
@@ -108,10 +122,7 @@ else:
     if not sd:
         out.append('- Funnel steps (E4): no completed day since beacons went live (12-13) yet')
     else:
-        tot_s = collections.Counter()
-        for d in sd:
-            for s, _ in steps:
-                tot_s[s] += by_day[d][s]
+        tot_s, raw_s = reached_steps(sd, by_day, steps)
         out.append(f"| funnel step ({len(sd)} day(s) with step data) | count | % of /meet/ views | % of previous |")
         out.append('|---|---|---|---|')
         prev = None
@@ -121,6 +132,8 @@ else:
             pp = f"{100 * n / prev:.0f}%" if prev else '-'
             out.append(f"| {label} | {n} | {pm} | {pp} |")
             prev = n
+        if raw_s != tot_s:
+            out.append("- Counts = sessions that reached AT LEAST this step (a deep link prefills cards 1-2, so s2 can be skipped). Raw beacons: " + ', '.join(f"{s} {raw_s[s]}" for s, _ in steps))
         drops = [(tot_s[a] - tot_s[b], lb) for (a, _), (b, lb) in zip(steps, steps[1:])]
         worst = max(drops)
         if tot_s['meet'] >= 5 and worst[0] > 0:
@@ -153,10 +166,7 @@ else:
         zero = [d for d in vd if not any(by_day[d][pg] for pg in allp)]
         out.append(f"- 방문 0인 날: {', '.join(d[5:] for d in zero) or '없음'} (E3: 연속 3일 0이면 페이지 작업 중단)")
         if sd:
-            fs = collections.Counter()
-            for d in sd:
-                for st, _ in steps:
-                    fs[st] += by_day[d][st]
+            fs, _ = reached_steps(sd, by_day, steps)
             out.append(f"- 폴 생성 단계(E4, {sd[0][5:]}~{sd[-1][5:]}): 방문 {fs['meet']} → 게스트·이름 {fs['meet_s2']} → 날짜 {fs['meet_s3']} → 내 시간 {fs['meet_s4']} → 생성 {fs['meet_share']}" + ('' if fs['meet'] >= 5 else ' (표본 부족: /meet/ 방문 5회 미만)'))
 
 print('\n'.join(out))
