@@ -1,8 +1,3 @@
-- 2026-12-20 15:55 UTC GROWTH: Middle East guide verified; + Iran/Jordan/Syria/Lebanon clock FAQ + llms line. Crawl PASS.
-- 2026-12-20 16:55 UTC DISTRIBUTION: kit 20 links 200; API 200; report.py unchanged (DAU proxy 7 on 12-19); 16:25 QA skipped. Docs only.
-- 2026-12-20 17:55 UTC PRODUCT: UTC chip dedupe + clock→poll organizer zone = visitor's own zone (was Seoul for everyone). LIVE tests PASS.
-- 2026-12-20 20:55 UTC GROWTH: half-hour guide verified; Jan/July headers; 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms line. Crawl PASS.
-- 2026-12-20 21:55 UTC DISTRIBUTION X5 check-only: kit 20 links 200, API 200, report.py unchanged (DAU proxy 7 12-19), weekly draft 'next week' fixed (P1/P2 done → moved to shipped). No drafts.
 - 2026-12-20 23:55 UTC (3:55 PM PT 12-20 Sun) QA fire: no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). 23:25 GROWTH skipped by scheduler (RUNLOCK idle 23:04). LIVE qa-all 30/30 PASS (incl. 22:55 KST/JST abbr guards). 10 pages 200 (≤0.13 s); API /api/health 200 + no-store/nosniff/no-referrer; empty /api/note 400; CI 29/30 success (1 running); repo public → cost $0. /feedback/ 390 screenshot read (sw 390, 0 unlabelled inputs, 0 console errors). No code change (RULE 2).
 - 2026-12-21 01:55 UTC DISTRIBUTION X5: 12-20 views 0; weekly draft numbers finalized for 12-14..12-20; kit 20 links 200; API 200. Docs only.
 - 2026-12-21 03:55 UTC QA: LIVE qa-all 30/30; pair-link fix verified LIVE as London visitor (390 shot read); pages/API/headers/note-400 OK; CI 29/30; cost $0.
@@ -10,3 +5,4 @@
 - 2026-12-21 06:55 UTC DISTRIBUTION W3: kit titles unified to full name (START-HERE GitHub desc + Show GN, L01 Show HN); 21 kit links 200; Jan body dates verified. Docs only.
 - 2026-12-21 07:55 UTC PRODUCT W1: city hub CTA ?tz= → ?g= (visitor organizes, hub city = guest) on 33 hubs; guests.playwright guard (fails pre-fix LIVE).
 - 2026-12-21 08:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/cost OK; stale-dates.test.py now checks past dates in table headers (gap from 12-21 05:55).
+- 2026-12-21 09:55 UTC PLANNER §52: no prune; W1–W3 done → W4 IndexNow changed-URLs-only, W5 guest path 390; weekly.md finalized.
