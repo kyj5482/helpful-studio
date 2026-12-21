@@ -85,3 +85,5 @@ For a single pair, see the city pages, for example [Tokyo and Sydney](https://ky
 **When can Mumbai and Auckland meet?** In the Indian morning. From October to March, 9 to 10:30 AM in Mumbai is 4:30 to 6 PM in Auckland; from April to September, 9 to 11:30 AM in Mumbai is 3:30 to 6 PM in Auckland. New Zealand is 7.5 hours ahead of India in its summer and 6.5 hours in its winter.
 
 **Do Asia and Australia meet on the same day?** Yes. Every overlap between East, Southeast or South Asia and Australia or New Zealand falls on the same calendar date on both sides, so Monday to Friday works without date-line adjustments.
+
+**When do Sydney and Auckland change their clocks in 2027?** Sydney, Melbourne, Canberra and Hobart fall back on 4 April and spring forward on 3 October 2027. New Zealand falls back on 4 April and springs forward on 26 September 2027. Tokyo, Seoul, Shanghai, Singapore, Mumbai, Brisbane and Perth do not change, so Tokyo–Sydney is 2 hours until 3 April, 1 hour from 4 April to 2 October, then 2 hours again.
