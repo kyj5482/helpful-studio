@@ -36,7 +36,13 @@ const { chromium } = require('playwright');
       await q.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
       await q.goto(base); await q.evaluate(s => localStorage.setItem('meetMock', JSON.stringify({ abcdefabcdef: { poll: { id: 'abcdefabcdef', title: 'Kickoff', slots: s, duration: 30, finalSlot: null }, org: 'x', votes: {} } })), slots);
       await q.goto(base + '#/p/abcdefabcdef?slot=0&as=Lee'); await q.waitForSelector('text=One tap to answer');
-      const qt = await q.textContent('.card'); ok(/12:00 AM/.test(qt) && /🌙 night for you/.test(qt), vw + 'px London guest: midnight pick flagged "night for you" on one-tap card (' + qt.replace(/\s+/g, ' ').slice(0, 80) + ')'); await c2.close(); }
+      const qt = await q.textContent('.card'); ok(/12:00 AM/.test(qt) && /🌙 night for you/.test(qt), vw + 'px London guest: midnight pick flagged "night for you" on one-tap card (' + qt.replace(/\s+/g, ' ').slice(0, 80) + ')');
+      // 12-21 W6: one-tap card shows the whole block (start–end), not just the start.
+      ok(/12:00\s?AM–12:30\s?AM/.test(qt), vw + 'px London guest: one-tap card shows start–end (12:00 AM–12:30 AM)');
+      // 12-21 W6: guest with no name taps a time + Save → asked for a name, nothing saved.
+      await q.goto(base + '#/p/abcdefabcdef'); await q.waitForSelector('.bar .big'); await q.click('.slot[data-s]'); await q.click('.bar .big');
+      const en = await q.evaluate(() => ({ t: document.getElementById('toast').textContent, f: document.activeElement && document.activeElement.getAttribute('aria-label'), v: Object.keys(JSON.parse(localStorage.getItem('meetMock')).abcdefabcdef.votes).length }));
+      ok(/Enter your name first/.test(en.t) && en.f === 'Your name' && en.v === 0, vw + 'px empty-name Save asks for a name, focuses it, saves nothing (' + JSON.stringify(en) + ')'); await c2.close(); }
     await p.goto(base + '#/p/abcdefabcdef?slot=0&as=Tom'); await p.waitForSelector('text=One tap to answer');
     await p.click('text=Pick other times'); ok(!(await p.$('text=One tap to answer')), vw + 'px "Pick other times" dismisses card');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.bar .big');
