@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 15:05 UTC (PLANNER §53) · Prev: 14:10 UTC QA · Prev2: 13:15 UTC PRODUCT W5
+Updated: 2026-12-21 16:05 UTC (GROWTH W7) · Prev: 15:05 UTC PLANNER §53 · Prev2: 14:10 UTC QA
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -33,7 +33,6 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - §53 (14:55): no new data; long-tail 'best time to meet Seoul and London overlap table' → 0 own, universaltimedate per-pair pages rank → format OK, blocker = discovery. Invite loop exists. No prune. DAU 0 → gap 10,000. Queued W6/W7.
 - §52 (09:55): no new data; head term 'time zone meeting poll no sign up' SERP = vendors only (Koalendar, Calendly, meetergo, Morgen, TerminFinder) → long tail only. pages.yml IndexNow resubmits all 228 URLs every deploy → W4. No prune. DAU 0 → gap 10,000. weekly.md finalized (09:25 fire skipped).
 - §51 (04:55): 12-20 = 0 human views (streak 1; last human 12-19). DAU est 0 → gap 10,000. Self-audit: canonicals OK, no noindex, sitemap 228 URLs → nothing blocks indexing on our side. Search: ≥4 free *.pages.dev tools with our per-pair format rank for 'New York London meeting time overlap' → format viable, blocker = discovery. No prune (DECISIONS). Week 12-21..27 experiments W1–W3 below.
-- §50 (19:55): no new data; brand query 'kyj5482.github.io helpful-studio meet' 0 own → site wholly unindexed. No prune. DAU est 1, gap 9,999.
 - §47: 12-19 views = ONE probable human session (clock deep link → days+hours, no create; ref none). DAU est 1 (12-19) → gap 9,999. E4 n=1 → readout stays 01-11. No prune. Search: still 0 own (54 days).
 - Humans: 0 (views 12-16/17/18 = 0 with working filter; last plausible human 12-12/13). Real polls 7d 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results, 52 days, site unindexed.
 - Bottleneck = discovery only (0 links, 0 index); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
@@ -41,7 +40,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 
 ## Open items (top, in order)
 00. W6 PRODUCT (next product fire): one-tap card → show end time ('12:00–1:00 AM'); guest Save with empty name must ask for a name; guard in quickvote.playwright.
-00b. W7 GROWTH (next growth fire): scan pair/hub/guide text vs tzdata 2026a–e zone changes; fix stale facts only; log zones checked.
+00b. W7 DONE 12-21 15:55: tz 2026a–e zones (Moldova, BC, AB, Morocco, NWT, MB) scanned; only gap NWT/Nunavut → EST/PST FAQ + llms. Next growth idea: roll 'Winter (12 Jan 2027)' headers ×9 to Jan 2028 before 01-27 (stale-dates FAILs then).
 0. W4 DONE 12-21 10:55: pages.yml snapshots live sitemap pre-deploy → hq/indexnow_diff.py pings only new/lastmod-changed URLs (≤1×/day/URL; no prev → nothing). QA ✔ 12-21 13:55: deploy logs 'changed/new: 0'. Re-check Bing 01-04.
 0b. W5 DONE 12-21 12:55: LIVE guest walk 390 (London/LA) OK; one-tap email card lacked night cue → '🌙 night for you' + quickvote guard. Next product idea: slot buttons show start only ('12:00 AM') for 1-hr polls — consider end time on the one-tap card; guest 'Save' with empty name path. Target ≥1 non-agent poll by 01-11.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
@@ -54,6 +53,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 15:55 GROWTH W7: tz 2026a–e fact scan; NWT/Nunavut FAQ + llms line added (crawl PASS 832 FAQ).
 - 12-21 14:55 PLANNER-LIGHT §53: docs only; search 0 own; W6/W7 queued; no prune.
 - 12-21 13:55 QA: LIVE qa-all 29/30 → perf-budget meet/ 60.1/60 KB; fixed by lossless relative geo.js land path (−8.2 KB gz → ~52). IndexNow deploy log 'changed/new: 0' ✔; privacy claims verified; API/headers/note-400/CI/$0 OK. LIVE ✔ perf 9/9, two-minute+guests PASS, 390 map read.
 - 12-21 12:55 PRODUCT W5: guest walk LIVE 390 London/LA (poll 5n8e4f2cvnbp [hs-test]); quick card night flag shipped + LIVE verified (quickvote/two-minute 2·8·7 actions/csp PASS; test poll deleted); 12:25 PLANNER skipped.
