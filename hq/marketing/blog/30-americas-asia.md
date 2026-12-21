@@ -6,32 +6,32 @@ topic: meet
 ---
 # Scheduling Between the Americas and Asia: The Evening-Morning Window
 
-**Short answer:** The Americas and East Asia are on opposite sides of the clock, so a reasonable time exists only as an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only about three hours (6-9 PM New York); São Paulo and Tokyo have roughly one hour. India is easier: New York and Mumbai share a morning-evening window of two to three hours. Because the Americas change clocks and Asia does not, the window moves by an hour twice a year.
+**Short answer:** The Americas and East Asia are on opposite sides of the clock, so a reasonable time exists only as an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only about three hours (6-9 PM New York); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of two to three hours. Because the Americas change clocks and Asia does not, the window moves by an hour twice a year.
 
 ## 1. The shared window, computed
 
-"Reasonable" here means 8:00 AM to 9:00 PM local time for both people. Times are for a Tuesday in winter (12 Jan 2027) and in summer (14 Jul 2026). When the Americas side is in the evening, the Asia side is on the next calendar day.
+"Reasonable" here means 8:00 AM to 9:00 PM local time for both people. Times are for a Tuesday in winter (12 Jan 2027) and in summer (13 Jul 2027). When the Americas side is in the evening, the Asia side is on the next calendar day.
 
-| Pair | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Pair | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | New York ↔ Tokyo | 6 PM–9 PM New York = 8 AM–11 AM Tokyo | 7 PM–9 PM New York = 8 AM–10 AM Tokyo |
 | New York ↔ Seoul | 6 PM–9 PM New York = 8 AM–11 AM Seoul | 7 PM–9 PM New York = 8 AM–10 AM Seoul |
-| New York ↔ Singapore | 7 PM–9 PM New York = 8 AM–10 AM Singapore | 8 AM–9 AM New York = 8 PM–9 PM Singapore |
+| New York ↔ Singapore | 7 PM–9 PM New York = 8 AM–10 AM Singapore | 8 AM–9 AM New York = 8 PM–9 PM Singapore, or 8 PM–9 PM New York = 8 AM–9 AM Singapore |
 | New York ↔ Mumbai | 8 AM–10:30 AM New York = 6:30 PM–9 PM Mumbai | 8 AM–11:30 AM New York = 5:30 PM–9 PM Mumbai |
 | Los Angeles ↔ Tokyo | 3 PM–9 PM Los Angeles = 8 AM–2 PM Tokyo | 4 PM–9 PM Los Angeles = 8 AM–1 PM Tokyo |
 | Los Angeles ↔ Seoul | 3 PM–9 PM Los Angeles = 8 AM–2 PM Seoul | 4 PM–9 PM Los Angeles = 8 AM–1 PM Seoul |
 | Los Angeles ↔ Singapore | 4 PM–9 PM Los Angeles = 8 AM–1 PM Singapore | 5 PM–9 PM Los Angeles = 8 AM–12 PM Singapore |
-| Los Angeles ↔ Mumbai | 6:30 PM–9 PM Los Angeles = 8 AM–10:30 AM Mumbai | 7:30 PM–9 PM Los Angeles = 8 AM–9:30 AM Mumbai |
-| São Paulo ↔ Tokyo | 8 AM–9 AM São Paulo = 8 PM–9 PM Tokyo | 8 AM–9 AM São Paulo = 8 PM–9 PM Tokyo |
-| São Paulo ↔ Seoul | 8 AM–9 AM São Paulo = 8 PM–9 PM Seoul | 8 AM–9 AM São Paulo = 8 PM–9 PM Seoul |
+| Los Angeles ↔ Mumbai | 6:30 PM–9 PM Los Angeles = 8 AM–10:30 AM Mumbai | 7:30 PM–9 PM Los Angeles = 8 AM–9:30 AM Mumbai (also 8–8:30 AM Los Angeles = 8:30–9 PM Mumbai) |
+| São Paulo ↔ Tokyo | 8 AM–9 AM São Paulo = 8 PM–9 PM Tokyo, or 8 PM–9 PM São Paulo = 8 AM–9 AM Tokyo | same (Brazil has no daylight saving) |
+| São Paulo ↔ Seoul | 8 AM–9 AM São Paulo = 8 PM–9 PM Seoul, or 8 PM–9 PM São Paulo = 8 AM–9 AM Seoul | same (Brazil has no daylight saving) |
 | São Paulo ↔ Singapore | 8 AM–10 AM São Paulo = 7 PM–9 PM Singapore | 8 AM–10 AM São Paulo = 7 PM–9 PM Singapore |
 | São Paulo ↔ Mumbai | 8 AM–12:30 PM São Paulo = 4:30 PM–9 PM Mumbai | 8 AM–12:30 PM São Paulo = 4:30 PM–9 PM Mumbai |
 
-How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that starts at 6 PM Tuesday in New York starts at 8 AM Wednesday in Tokyo. New York and Singapore have a one-hour window in summer (8-9 AM New York, which is 8-9 PM Singapore the same day) and a two-hour evening window in winter.
+How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that starts at 6 PM Tuesday in New York starts at 8 AM Wednesday in Tokyo. New York and Singapore have two one-hour slots in summer (8-9 AM New York = 8-9 PM Singapore the same day, or 8-9 PM New York = 8-9 AM Singapore the next day) and a two-hour evening window in winter. São Paulo and Tokyo or Seoul are exactly 12 hours apart all year, so the same two one-hour slots work in every season: 8-9 AM São Paulo (8-9 PM in Asia) or 8-9 PM São Paulo (8-9 AM next day in Asia).
 
 ## 2. New York at 9:00 AM
 
-| New York 9:00 AM → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| New York 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Tokyo | Tue 11 PM | Tue 10 PM |
 | Seoul | Tue 11 PM | Tue 10 PM |
@@ -40,7 +40,7 @@ How to read a row: "6 PM-9 PM New York = 8 AM-11 AM Tokyo" means a call that sta
 
 ## 3. Los Angeles at 9:00 AM
 
-| Los Angeles 9:00 AM → | Winter (12 Jan 2027) | Summer (14 Jul 2026) |
+| Los Angeles 9:00 AM → | Winter (12 Jan 2027) | Summer (13 Jul 2027) |
 |---|---|---|
 | Tokyo | Wed 2 AM | Wed 1 AM |
 | Seoul | Wed 2 AM | Wed 1 AM |
@@ -72,3 +72,5 @@ The <a href="../../meet/time/">best-time pages</a> list overlap hours for city p
 **Why does the window change during the year?** New York and Los Angeles change clocks for daylight saving while Tokyo, Seoul, Singapore and Mumbai do not, so the gap shifts by one hour.
 
 **Which Asian city is easiest for the US East Coast?** Mumbai: a New York morning (8 AM to about 11 AM) is a Mumbai evening (5:30 to 9 PM).
+
+**Is there any good time between São Paulo and Tokyo?** Only two one-hour slots, the same all year because neither city uses daylight saving and they are 12 hours apart: 8-9 AM São Paulo is 8-9 PM Tokyo the same day, and 8-9 PM São Paulo is 8-9 AM Tokyo the next day.
