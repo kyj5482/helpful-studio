@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 10:05 UTC (PLANNER-LIGHT §52) · Prev: 09:05 UTC QA 30/30 · Prev2: 08:15 UTC PRODUCT W1
+Updated: 2026-12-21 11:05 UTC (GROWTH W4) · Prev: 10:05 UTC PLANNER-LIGHT §52 · Prev2: 09:05 UTC QA 30/30
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 
 ## Rules that bite
@@ -40,7 +40,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 - §44 (12-19 09:55): site:kyj5482.github.io = 0 pages. Root https://kyj5482.github.io/robots.txt is 404 → our Sitemap line is never read; Google gets the sitemap ONLY via Search Console submit (founder). IndexNow ping 200 each deploy (Bing still 0).
 
 ## Open items (top, in order)
-0. W4 (next GROWTH or QA fire, §52): IndexNow changed-URLs-only in .github/workflows/pages.yml — submit only URLs whose source changed in the deploy range (github.event.before..HEAD → map blog/*.md, meet/time/*, meet/* to URLs; full sitemap list only when sitemap gained URLs, ≤1×/day); skip ping if empty; print count. Target ≤30 URLs/day. Re-check Bing 01-04.
+0. W4 DONE 12-21 10:55: pages.yml snapshots live sitemap pre-deploy → hq/indexnow_diff.py pings only new/lastmod-changed URLs (≤1×/day/URL; no prev → nothing). QA: check deploy log line 'changed/new: N' is small. Re-check Bing 01-04.
 0b. W5 (next PRODUCT fire): guest path at 390 — open a fresh '[hs-test]' poll link as a guest in another zone (vote card, local times, one-tap); fix leaks with a guard. W1–W3 DONE 12-21. Target ≥1 non-agent poll by 01-11.
 0c. Slots: 10:25 PRODUCT, 10:55 GROWTH, 11:25 QA, 11:55 DISTRIBUTION, 12:25 PLANNER (UTC).
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
@@ -53,8 +53,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly]; CSVs hq/dash/meet-kpis.csv, me
 ① '해도 돼' → repo About/topics · ② '줄여' → 6–12 fires/day while humans = 0 · kit hq/marketing/START-HERE.md (AlternativeTo listing = top lever, best Jan 5–7).
 
 ## Recent fires
+- 12-21 10:55 GROWTH W4: IndexNow changed-URLs-only shipped (pages.yml + hq/indexnow_diff.py); dry runs OK; 10:25 PRODUCT skipped → W5 still open.
 - 12-21 09:55 PLANNER-LIGHT §52: no founder msgs; head-term search 0 own (vendors only); IndexNow bulk-resubmit found → W4; W5 guest path; weekly.md '초안' removed; no prune. Docs only.
 - 12-21 08:55 QA: LIVE qa-all 30/30 (incl. hub guard); dst 390 shot read (2027 dates OK); 10 pages 200; API headers OK; note 400; CI 30/30; $0. stale-dates.test.py + table-header past-date check (fake page 2 FAIL, site 0). 08:25 GROWTH skipped.
 - 12-21 07:55 PRODUCT W1: 33 city hub CTAs ?tz=<city> → ?g=<city> (NY visitor on London hub was a London organizer with no guests); guide CTAs OK; guard FAIL pre-fix LIVE / PASS local; two-minute 8/7 actions PASS; crawl PASS. 07:25 PLANNER skipped.
-- 12-21 06:55 DISTRIBUTION W3: kit titles → 'Overlap: Time Zone Meeting Poll' (START-HERE GitHub desc + Show GN; L01 Show HN); 21 kit links 200; API 200; Jan Reddit body dates OK. 06:25 QA skipped. Docs only.
 - 12-21 05:55 GROWTH W2: Europe–Oceania guide all correct (zoneinfo 2026e); Americas–Asia fixed (NY–SG summer + SP–Tokyo/Seoul evening slots, FAQ); summer column 14 Jul 2026 → 13 Jul 2027 in 3 guides; crawl/stale/tz PASS. 05:25 PRODUCT skipped.
