@@ -1,9 +1,10 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 20:10 UTC (PLANNER §54) · Prev: 19:05 UTC QA · Prev2: 18:15 UTC PRODUCT
+Updated: 2026-12-21 20:59 UTC (GROWTH W8) · Prev: 20:10 UTC PLANNER §54 · Prev2: 19:05 UTC QA
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
+- SYNC FIRST: the sandbox checkout can be a day old. `git fetch origin main` ALONE (adding a missing branch name aborts the fetch), check that BRIEF 'Updated' matches the latest Slack fire; 'unrelated histories' = shallow clone → `git fetch --deepen=300 origin main`.
 - DEPLOY: green deploy can serve empty pages → if 'Smoke-check live bodies' is red or crawl empty200>0, dispatch pages.yml (ref=main) and re-crawl. Pages rerun via API up to 4×.
 - KPI: kpi.yml 00:07 UTC cron is often skipped by GitHub → if the day's row is missing, dispatch kpi.yml (workflow_dispatch). Since 12-19 16:55 kpi.yml keeps ONE row per UTC day (re-runs replace) → no manual dedupe needed.
 - SLACK HARVEST: #helpful-studio C0CPTF8HWQ5, oldest=$(date -d '-24 hours' +%s) (compute it; never hand-type). Skip every 🤖/[HS 에이전트] message.
@@ -11,7 +12,7 @@ Full previous BRIEF (long fact list, test catalogue details) archived in hq/arch
 - RULE 2 (until a human view appears): product = funnel bugs only; QA = regression only; growth = links/quality/fact fixes only, NO new pages (E3 freeze; one logged exception = vancouver-and-los-angeles).
 - NAME: 'Overlap' collides with overlap-site.pages.dev → listings/titles always 'Overlap: Time Zone Meeting Poll'.
 - WEDGE copy: 'organizer picks hours on a grid already shaded with each guest's comfortable local hours → one link → per-guest one-tap email links; no ads/cookies'. Never claim only/first (Morgen, meetergo, Koalendar, TerminFinder, Rallly, SavvyCal also do no-sign-up/own-zone). Listing name = 'Overlap: Time Zone Meeting Poll'.
-- SEASONAL COPY: wrap time-limited text in <!--until:YYYY-MM-DD-->…<!--/until--> or <!--from:…-->…<!--/from--> (guides md + build.py strings); build.py seasonal() drops/adds it at build time (CI builds every deploy). Test a future day: HS_BUILD_DATE=2027-01-05 python3 build.py.
+- SEASONAL COPY: wrap time-limited text in <!--until:YYYY-MM-DD-->…<!--/until--> or <!--from:…-->…<!--/from--> (guides md + build.py strings); build.py seasonal() drops/adds it at build time (CI builds every deploy). Test a future day: HS_BUILD_DATE=2027-01-05 python3 build.py. stale-dates.test.py honours HS_BUILD_DATE too (since 12-21).
 - CSP: strict meta CSP on generated pages; new inline <script> is BLOCKED → put JS in app.js. New static page kinds must load /v.js beacon (crawl checks).
 - Tax tools REMOVED 12-12: keep noindex stubs, never restore links. Keep googlee1b207e61060d648.html + IndexNow key.
 - Live test polls must be titled '[hs-test] …' (KPI real_* excludes them).
@@ -37,12 +38,10 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-W8. GROWTH next: roll 'Winter (12 Jan 2027)' headers (guides hq/marketing/blog/29,30,31) to Jan 2028, recompute with zoneinfo, before 01-27; stale-dates must pass for a simulated 2027-01-28.
+W8. DONE 12-21 21:00: example dates in guides 27/29/30/31/32 switch by themselves (until/from markers: 12 Jan 2027→11 Jan 2028 on 01-13; 13 Jul 2027→11 Jul 2028 on 07-14). + Cuba (tz 2026f: Havana UTC−4 until 2027-11-07) in DST/EST guides + llms. Next growth: roll the Feb 9–11 2027 weekday examples before ~02-23 with the same markers; check tz NEWS (https://data.iana.org/time-zones/tzdb/NEWS) for releases after 2026f.
 W9. PRODUCT next: final-card zone list → zabbr for every city (London shows 'GMT', Seoul/Kolkata nothing); quickvote guard FAIL→PASS.
 000. PRODUCT DONE 12-21 17:55: LIVE 3-zone walk → guests' final card now shows the ORGANIZER's time ('Seoul (organizer)'; polls.tz column + poll.orgTz; older polls have none → unchanged) + 'Can make it' names only. Next product idea: final-card zone list mixes 'GMT' abbr with none for Seoul/Kolkata (fmtFull strips GMT+N) → use zabbr consistently; organizer's best-times view at 390 with 5+ guests.
 00. W6 DONE 12-21 16:55 (distribution slot, 16:25 product skipped): one-tap card shows start–end ('12:00 AM–12:30 AM', poll.duration); empty-name Save already guarded → now tested in quickvote. Next product idea: guest walk on 1000px with 3+ zones; final-card local times per guest.
-00b. W7 DONE 12-21 15:55: tz 2026a–e zones (Moldova, BC, AB, Morocco, NWT, MB) scanned; only gap NWT/Nunavut → EST/PST FAQ + llms. Next growth idea: roll 'Winter (12 Jan 2027)' headers ×9 to Jan 2028 before 01-27 (stale-dates FAILs then).
-0. W4 DONE 12-21 10:55: pages.yml snapshots live sitemap pre-deploy → hq/indexnow_diff.py pings only new/lastmod-changed URLs (≤1×/day/URL; no prev → nothing). QA ✔ 12-21 13:55: deploy logs 'changed/new: 0'. Re-check Bing 01-04.
 0b. W5 DONE 12-21 12:55: LIVE guest walk 390 (London/LA) OK; one-tap email card lacked night cue → '🌙 night for you' + quickvote guard. Next product idea: slot buttons show start only ('12:00 AM') for 1-hr polls — consider end time on the one-tap card; guest 'Save' with empty name path. Target ≥1 non-agent poll by 01-11.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
@@ -54,7 +53,7 @@ W9. PRODUCT next: final-card zone list → zabbr for every city (London shows 'G
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-21 20:55 GROWTH: W8 + Cuba facts; crawl 833 FAQ, stale-dates 0 FAIL (also simulated 01-28), LIVE two-minute 2·8·7 PASS. 20:25 PRODUCT skipped.
 - 12-21 19:55 PLANNER §54: corrected site age + sitemap claims, replaced founder ask ①, queued W8/W9; docs only.
 - 12-21 18:55 QA: LIVE qa-all 30/30 PASS; pages/API/headers/note-400/CI 30/30/$0 OK; regression only.
 - 12-21 17:55 PRODUCT: organizer zone on guests' final card + chat/ics (polls.tz migrated LIVE, API GET orgTz verified); quickvote guard FAIL→PASS; LIVE two-minute 2·8·7, quickvote PASS, 390 guest card screenshot read.
-- 12-21 16:55 DISTRIBUTION: no new KPI data (weekly final, kit frozen) → shipped W6 (one-tap card start–end + empty-name guard); quickvote pre-fix FAIL / fix PASS.
