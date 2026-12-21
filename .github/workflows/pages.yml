@@ -22,6 +22,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install markdown && python3 build.py
+      # W4 (PLAN §52): remember what is live NOW so IndexNow only gets new/changed URLs after deploy
+      - name: Snapshot live sitemap (for IndexNow diff)
+        continue-on-error: true
+        run: curl -fsS -A hs-smoke --max-time 30 "https://kyj5482.github.io/helpful-studio/sitemap.xml?snap=$(date +%s)" -o /tmp/prev-sitemap.xml || rm -f /tmp/prev-sitemap.xml
       - uses: actions/configure-pages@v5
         with: { enablement: true }
       - run: mkdir _site && cp -r index.html deductions overtime car-loan w4-deductions feedback meet tipped-occupations blog robots.txt sitemap.xml llms.txt llms-full.txt googlee1b207e61060d648.html 86996c2b254ee11b1465930b7606db48.txt 404.html v.js .nojekyll _site/
@@ -65,14 +69,6 @@ jobs:
               if not bad: break
           raise SystemExit(1 if bad else 0)
           PY
-      - name: Notify IndexNow (Bing, Yandex etc.) of updated URLs
+      - name: Notify IndexNow (Bing, Yandex etc.) of NEW or CHANGED URLs only
         continue-on-error: true
-        run: |
-          python3 - <<'PY'
-          import re,json,urllib.request
-          base="https://kyj5482.github.io/helpful-studio/"
-          urls=re.findall(r"<loc>(.*?)</loc>",open("sitemap.xml").read())
-          body=json.dumps({"host":"kyj5482.github.io","key":"86996c2b254ee11b1465930b7606db48","keyLocation":base+"86996c2b254ee11b1465930b7606db48.txt","urlList":urls}).encode()
-          req=urllib.request.Request("https://api.indexnow.org/indexnow",body,{"Content-Type":"application/json"})
-          print(urllib.request.urlopen(req,timeout=30).status)
-          PY
+        run: python3 hq/indexnow_diff.py /tmp/prev-sitemap.xml sitemap.xml --send
