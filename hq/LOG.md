@@ -1,4 +1,3 @@
-- 2026-12-22 10:55 UTC GROWTH (took PRODUCT item W15): shared city list for both pickers, 50/50 big cities found, no silent empty search. LIVE 33/33.
 - 2026-12-22 11:55 UTC DISTRIBUTION (took W16): clock poll links keep the typed city names on /meet/; Mumbai pages open the poll with Mumbai. LIVE 33/33.
 - 2026-12-22 12:55 UTC PRODUCT: W17 passed times are no longer offered, ranked, e-mailed or pickable; dated test fixtures pinned. LIVE 34/34.
 - 2026-12-22 13:55 UTC QA/TRUST: API refuses passed/impossible times and keeps a guest's answers for passed times on re-save. LIVE 34/34.
@@ -10,3 +9,4 @@
 - 2026-12-22 19:55 UTC PLANNER (§58): W22 decided: warn with the closing date (W22-A), retention stays 30 days. No prune. DAU 0.
 - 2026-12-22 20:55 UTC GROWTH (took W22-A): poll pages say when they close if that is before a meeting time. LIVE 37/37.
 - 2026-12-22 21:55 UTC DISTRIBUTION (took the product walk, W23): copy buttons work without a clipboard API or say so; email times cover every day. LIVE 38/38. W24 queued.
+- 2026-12-22 22:55 UTC PRODUCT (W24): a guest can correct their own name without becoming two people; names alone can never remove an answer. LIVE 39/39.
