@@ -435,3 +435,7 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-21 18:10 UTC PRODUCT: LIVE 3-zone walk ('[hs-test]' poll, organizer Seoul; guests London/LA/Kolkata voted via API; finalized at 1000; organizer + LA guest views at 1000/390, screenshots read). No overflow/errors; best-times lines show every guest city + 🌙.
   Leak: a GUEST's final card listed London + Kolkata but NOT the organizer's city (organizer never votes → no zone known) → guests could not see what time it is for the person who invited them; chat copy/.ics lacked it too. 'Can make it' repeated every local time already listed below (4 wrapped lines at 390).
   Fix: poll stores organizer zone (polls.tz, ALTER in meet-api.yml; POST tz: st.tz; GET poll.orgTz) → final card 'Seoul (organizer) …', best-times lines and chat/ics include it; 'Can make it' = names only. Guard: quickvote (FAIL pre-fix, PASS fix). Reference: Google Calendar shows the event in the organizer's and each attendee's zone.
+
+- 2026-12-21 22:05 UTC DISTRIBUTION slot → took W9 (final card, 390 screenshot read; LA organizer, London/Seoul/Kolkata).
+  Leak: only some rows named their zone; chat copy + email snippet said 'GMT+9'/'GMT+5:30' and, in this Chromium, London 'GMT+0' → guests had to do offset math.
+  Fix: zfull() uses the local name on the meeting's own date (KST, IST, GMT/BST). Guard: guests.playwright winter + July cases, chat + email text (FAIL pre-fix, PASS fix).
