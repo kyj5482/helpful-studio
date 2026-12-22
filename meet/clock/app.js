@@ -40,11 +40,11 @@ function draw(){pollLink();
     box.append(row)});
   $('shl').textContent=conv?'Showing the converted time (move the slider to go back to now)':'Time shift: '+(shift===0?'now':(shift>0?'+':'−')+Math.floor(Math.abs(shift)/60)+' h'+(Math.abs(shift)%60?' '+Math.abs(shift)%60+' min':''));$('sh').value=shift}
 const q=$('q'),res=$('res');let hl=0,list=[];
-const typed=(c,s)=>cityFold(c[1]).startsWith(cityFold(s))||c[3].split(' ').includes(cityFold(s))?'':cityHit(c[0],s);// other city of this zone that was typed, or ''
-function find(s){const f=cityFold(s);if(!f)return[];return CITIES.map((c,i)=>{const n=cityFold(c[1]),h=cityFold(cityHit(c[0],s)),hay=cityFold(c[1]+' '+c[2]+' '+c[3]+' '+c[0]);return[n===f||h===f||cityFold(c[3]).split(' ').includes(f)?0:n.startsWith(f)||h?1:hay.includes(f)?2:9,i,c]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
-function search(){const s=q.value.trim(),all=find(s),top=all[0],full=zones.length>=12;list=full?[]:all.filter(c=>!zones.includes(c[0])).slice(0,8);
+const typed=(c,s)=>cityMatch(c[0],s,c[1])[1];// other city of this zone that was typed, or ''
+function find(s){return cityFind(CITIES.map(c=>[c[0],c[1],c[2],'',Math.round(off(Date.now(),c[0]))]),s).map(x=>Object.assign([],CITIES.find(c=>c[0]===x[1]),{sc:x[0]}))}// ranking: ../cities.js
+function search(){const s=q.value.trim(),all=find(s),top=all[0],full=zones.length>=12;had=top&&zones.includes(top[0]);list=full?[]:all.filter(c=>!zones.includes(c[0])&&!(had&&top.sc<3&&c.sc>2)).slice(0,8);
   // The best match is already on the clock: say so instead of showing nothing (or only weaker matches).
-  let msg='';if(s.length>=2){if(!top){if(s.length>=3)msg='No city found. Try a big nearby city or a zone like CET, IST'}else if(full)msg='12 cities is the maximum. Remove one first';else if(zones.includes(top[0])&&(!list.length||cityHit(top[0],s)&&cityFold(cityHit(top[0],s))===cityFold(s)||cityFold(info(top[0])[1])===cityFold(s))){const n=typed(top,s)||top[1],l=info(top[0])[1];msg=n===l?l+' is already in your list':n+' has the same time as '+l+', already in your list'}}
+  let msg='';if(s){if(!top)msg='No city found. Try a big nearby city or a zone like CET, IST';else if(full)msg='12 cities is the maximum. Remove one first';else if(had&&(!list.length||top.sc<3)){const n=typed(top,s)||top[1],l=info(top[0])[1];msg=n===l?l+' is already in your list':n+' has the same time as '+l+', already in your list'}}
   res.replaceChildren(...list.map((c,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=(typed(c,s)||c[1])+' · '+c[2]+' · '+fmt(Date.now(),c[0],{hour:'numeric',minute:'2-digit'});li.onclick=()=>add(c[0]);if(i===hl)li.className='hl';return li}));
   if(msg){const li=document.createElement('li');li.className='nomatch';li.setAttribute('role','status');li.textContent=msg;res.prepend(li)}
   res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!list.length)}
