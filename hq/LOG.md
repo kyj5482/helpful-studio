@@ -1,4 +1,3 @@
-- 2026-12-21 23:55 UTC QA: privacy page and /meet/ now disclose organizer zone + every stored field; schema-vs-privacy guard; meet-refs.csv dedupe. LIVE 30/30 (pre-change), post-deploy checks PASS.
 - 2026-12-22 00:55 UTC GROWTH: northwestern Ontario permanent UTC−5 facts (2 guides + llms); Feb/spring 2027 example dates roll automatically. LIVE two-minute + crawl PASS.
 - 2026-12-22 01:55 UTC DISTRIBUTION: kit fact audit; S16 script no longer contradicts its page; storage claims in kit + guide 17 complete, guarded. Local 29/29.
 - 2026-12-22 02:55 UTC PRODUCT: organizer key removed from the address bar; same-name answers need a second tap to replace; share.playwright.js added. LIVE 31/31.
@@ -10,3 +9,4 @@
 - 2026-12-22 08:55 UTC QA/TRUST: regression clean; W14 one-country holiday notes through Dec 2027 incl. Korea; Korea's Lunar New Year date fixed (Feb 7). LIVE 32/32.
 - 2026-12-22 10:55 UTC GROWTH (took PRODUCT item W15): shared city list for both pickers, 50/50 big cities found, no silent empty search. LIVE 33/33.
 - 2026-12-22 11:55 UTC DISTRIBUTION (took W16): clock poll links keep the typed city names on /meet/; Mumbai pages open the poll with Mumbai. LIVE 33/33.
+- 2026-12-22 12:55 UTC PRODUCT: W17 passed times are no longer offered, ranked, e-mailed or pickable; dated test fixtures pinned. LIVE 34/34.
