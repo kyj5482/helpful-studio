@@ -170,4 +170,4 @@ Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lu
 W15 (PRODUCT, next product fire; before the Jan 5–7 posting window): one shared city → IANA zone list (~150 cities) used by BOTH pickers; label keeps the typed name ('Calgary', zone America/Edmonton); clock says 'already in your list' / 'no city found'. Never map to a zone with a different clock (check with zoneinfo, winter + summer). Watch: /meet/ weight ≤ 60 KB; CITYALIAS/NICK labels; sw.js cache if a file is added. Target: 0 of 50 missing on both, guard FAIL→PASS in guests + converter playwright, LIVE qa-all green.
 W16 (GROWTH, after W15): the same city names on pair/hub 'poll these cities' links and llms.txt only where a fact is wrong; no new pages (E3 freeze stays).
 Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W15.
-STATUS 12-22 11:05 UTC: W15 DONE (0 of 50 missing on both, LIVE 33/33). W16 now starts with the clock → poll link, which drops the typed city name.
+STATUS 12-22 11:05 UTC: W15 DONE (0 of 50 missing on both, LIVE 33/33). W16 DONE 12:00 (clock → poll link keeps the typed city name).

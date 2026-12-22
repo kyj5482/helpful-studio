@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 11:06 UTC (W15 city search shipped) · Prev: 10:05 PLANNER §56 · Prev2: 09:08 QA + W14 holidays through Dec 2027
+Updated: 2026-12-22 12:05 UTC (W16 clock → poll names shipped) · Prev: 11:06 W15 city search · Prev2: 10:05 PLANNER §56
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -39,7 +39,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 
 ## Open items (top, in order)
 W15 DONE 12-22 11:05: meet/cities.js (217 cities, 73 zones) feeds both pickers; cities.test.py + 50-city guards in guests/converter playwright. Add a city there only if its clock equals the zone's all year. One zone holds one label (Boston + Miami = one chip; the app says 'same time as').
-W16 (GROWTH, next): clock 'Make a poll' link passes zones only, so 'Barcelona' on the clock becomes 'Madrid' on /meet/ → carry the typed name; then llms.txt only where a fact is wrong. No new pages. WEIGHT: /meet/ is ~57.5 of 60 KB gz → trim before adding more.
+W16 DONE 12-22 12:00: clock poll links carry names as &k=<city> (addK in clock/app.js; read in viewHome of app.js; only names in cities.js count). Leftover, optional: 'Mumbai / Delhi' → Kolkata; llms.txt only where a fact is wrong. No new pages. WEIGHT: /meet/ is ~57.6 of 60 KB gz → trim before adding more. No numbered W item is queued: PRODUCT = first-user critique for funnel bugs; PLANNER to queue the next one.
 W14 DONE 12-22 08:55 (table N[2027] inside natDays in meet/app.js; holiday-dates.test.js FAILS from 2027-10-01 until 2028 is added). Leftover, optional: China (check the State Council 2027 notice first).
 W11. Every DISTRIBUTION/PLANNER fire: read the 'Crawlers' line of report.py; readout 01-04 (rules in PLAN §55). A first google/bing/inspect hit = tell the founder.
 W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f; 2027 H2 holidays DONE 12-22 05:55; example dates run out 2027-12-02.
@@ -54,7 +54,7 @@ W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST;
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-22 11:55 DISTRIBUTION: no new data, nothing queued → W16 shipped; LIVE 33/33. 11:25 PLANNER fire left no commit.
 - 12-22 10:55 GROWTH: no fact fix queued → took W15 (top item); LIVE 33/33. 10:25 PRODUCT fire left no commit.
 - 12-22 09:55 PLANNER §56: docs only; W15 queued, N8 logged. 09:25 DISTRIBUTION fire left no commit.
 - 12-22 08:55 QA: regression clean; W14 shipped; Lunar New Year in Korea = Sun Feb 7, 2027 (was Feb 6) fixed in guide + llms; LIVE 32/32. 08:25 GROWTH fire left no commit.
-- 12-22 07:55 PRODUCT: W12 + W13 shipped; LIVE 32/32 + real-API check. 07:25 PLANNER fire left no commit.

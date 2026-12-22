@@ -157,3 +157,4 @@
 - 2026-12-21 18:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/note-400 OK; CI 30/30; cost $0. No code change.
 - 2026-12-21 20:59 UTC GROWTH: W8 self-rolling guide example dates + Cuba tz 2026f facts; no new pages.
 - 2026-12-21 21:55 UTC DISTRIBUTION: W9 zone names in final card/chat/email (GMT/BST/KST/IST); weekly.md index claim corrected.
+- 2026-12-21 22:55 UTC PRODUCT: every guest city listed in best times/final card/email (caps 5/8/6 removed); ties → fewer night cities; qa-all parallel. LIVE 30/30.
