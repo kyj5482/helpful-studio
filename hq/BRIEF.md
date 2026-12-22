@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 00:06 UTC (QA, privacy text fixed) · Prev: 12-21 23:04 UTC PRODUCT W10 · Prev2: 22:10 UTC DISTRIBUTION W9
+Updated: 2026-12-22 01:10 UTC (GROWTH, NW Ontario facts + example-date rollover) · Prev: 00:06 UTC QA privacy text · Prev2: 12-21 23:04 UTC PRODUCT W10
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -12,7 +12,7 @@ Full previous BRIEF (long fact list, test catalogue details) archived in hq/arch
 - RULE 2 (until a human view appears): product = funnel bugs only; QA = regression only; growth = links/quality/fact fixes only, NO new pages (E3 freeze; one logged exception = vancouver-and-los-angeles).
 - NAME: 'Overlap' collides with overlap-site.pages.dev → listings/titles always 'Overlap: Time Zone Meeting Poll'.
 - WEDGE copy: 'organizer picks hours on a grid already shaded with each guest's comfortable local hours → one link → per-guest one-tap email links; no ads/cookies'. Never claim only/first (Morgen, meetergo, Koalendar, TerminFinder, Rallly, SavvyCal also do no-sign-up/own-zone). Listing name = 'Overlap: Time Zone Meeting Poll'.
-- SEASONAL COPY: wrap time-limited text in <!--until:YYYY-MM-DD-->…<!--/until--> or <!--from:…-->…<!--/from--> (guides md + build.py strings); build.py seasonal() drops/adds it at build time (CI builds every deploy). Test a future day: HS_BUILD_DATE=2027-01-05 python3 build.py. stale-dates.test.py honours HS_BUILD_DATE too (since 12-21).
+- SEASONAL COPY: wrap time-limited text in <!--until:YYYY-MM-DD-->…<!--/until--> or <!--from:…-->…<!--/from--> or a window <!--span:A:B-->…<!--/span--> (no nesting) (guides md + build.py strings); build.py seasonal() drops/adds it at build time (CI builds every deploy). Needs `pip install markdown` or build.py dies silently if stderr is hidden. Test a future day: HS_BUILD_DATE=2027-01-05 python3 build.py. stale-dates.test.py honours HS_BUILD_DATE too (since 12-21).
 - CSP: strict meta CSP on generated pages; new inline <script> is BLOCKED → put JS in app.js. New static page kinds must load /v.js beacon (crawl checks).
 - Tax tools REMOVED 12-12: keep noindex stubs, never restore links. Keep googlee1b207e61060d648.html + IndexNow key.
 - Live test polls must be titled '[hs-test] …' (KPI real_* excludes them).
@@ -39,7 +39,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-W8. DONE 12-21 21:00: example dates in guides 27/29/30/31/32 switch by themselves (until/from markers: 12 Jan 2027→11 Jan 2028 on 01-13; 13 Jul 2027→11 Jul 2028 on 07-14). + Cuba (tz 2026f: Havana UTC−4 until 2027-11-07) in DST/EST guides + llms. Next growth: roll the Feb 9–11 2027 weekday examples before ~02-23 with the same markers; check tz NEWS (https://data.iana.org/time-zones/tzdb/NEWS) for releases after 2026f.
+W8. DONE 12-21/12-22: all example dates in guides + llms switch by themselves (12 Jan 2027→11 Jan 2028; Feb 9–11→Jun 8–10→Nov 30–Dec 2 2027; holiday/spring lines expire). stale-dates 0 FAIL for simulated builds up to 2027-07-10. tz facts current to 2026f incl. Cuba + NW Ontario. Next growth: check tz NEWS (https://data.iana.org/time-zones/tzdb/NEWS) for releases after 2026f; etiquette guide has no 2027 H2 holidays yet; example dates run out 2027-12-02.
 W9. DONE 12-21 22:05: city lists on the final card, chat copy/.ics and email snippet name every zone (GMT/BST, KST, IST, CEST; zfull → zabbr on the meeting's own date). Newer Chromium says London 'GMT+0/GMT+1' → zabbr normalizes. Shanghai/Taipei keep GMT+8 in copy, nothing on card (CST is ambiguous). 
 W10. DONE 12-21 22:55 PRODUCT: best times, final card/chat/.ics and email snippet list EVERY guest city (caps 5/8/6 hid a 6th guest's midnight); equal votes → fewer night cities first. Next product ideas: headline says 'Seoul time' while lists say KST; labels say 'Sao Paulo' without the accent.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
@@ -52,9 +52,9 @@ W10. DONE 12-21 22:55 PRODUCT: best times, final card/chat/.ics and email snippe
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-22 00:55 GROWTH: Ontario Reg. 333/26 (west of 90° W = UTC−5 all year) in 2 guides + llms; Feb/spring dates roll; LIVE two-minute 2·8·7, crawl PASS. No KPI change. 12-22 00:25 PRODUCT fire left no commit.
 - 12-21 23:55 QA: LIVE 30/30; privacy page + /meet/ wrongly omitted the organizer zone (stored since 17:55) → fixed + schema-vs-privacy guard; refs CSV dedupe; kpi dispatched. 23:25 GROWTH fire left no commit.
 - 12-21 22:55 PRODUCT: W10 (all guest cities, night tie-break) + parallel qa-all; LIVE 30/30. 22:25 PLANNER fire left no commit.
 - 12-21 21:55 DISTRIBUTION: no new KPI data, kit frozen → shipped W9; weekly.md 'index 0' claim corrected. 21:25 QA fire left no commit.
 - 12-21 20:55 GROWTH: W8 + Cuba facts; crawl 833 FAQ, stale-dates 0 FAIL (also simulated 01-28), LIVE two-minute 2·8·7 PASS. 20:25 PRODUCT skipped.
 - 12-21 19:55 PLANNER §54: corrected site age + sitemap claims, replaced founder ask ①, queued W8/W9; docs only.
-- 12-21 18:55 QA: LIVE qa-all 30/30 PASS; pages/API/headers/note-400/CI 30/30/$0 OK; regression only.
