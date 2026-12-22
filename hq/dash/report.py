@@ -169,4 +169,12 @@ else:
             fs, _ = reached_steps(sd, by_day, steps)
             out.append(f"- 폴 생성 단계(E4, {sd[0][5:]}~{sd[-1][5:]}): 방문 {fs['meet']} → 게스트·이름 {fs['meet_s2']} → 날짜 {fs['meet_s3']} → 내 시간 {fs['meet_s4']} → 생성 {fs['meet_share']}" + ('' if fs['meet'] >= 5 else ' (표본 부족: /meet/ 방문 5회 미만)'))
 
+# W11 12-22: search-engine renders seen by our own beacon (Search Console-free signal; absence is not proof)
+if not os.path.exists(os.path.join(D, 'crawls.csv')):
+    out.append('- Crawlers (W11): no export yet')
+else:
+    cr = rows('crawls.csv'); bots = {}
+    for r in cr: bots.setdefault(r['bot'], []).append(r)
+    out.append('- Crawlers seen rendering our pages (since 12-22): ' + ('; '.join(f"{b} {sum(int(r['hits']) for r in x)} hit(s), pages {'/'.join(sorted({r['page'] for r in x}))}, last {max(r['day_utc'] for r in x)}" for b, x in sorted(bots.items())) or 'none (not proof that none crawled)'))
+
 print('\n'.join(out))

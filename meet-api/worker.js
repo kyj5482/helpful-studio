@@ -36,6 +36,15 @@ export function cleanNote(t) {
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios|hsqa/i; // 12-15: HSQA = agent QA marker (phone-emulated link checks inflated 12-14 views)
 // X3 12-18: UA-only filter missed spoofed-phone agent scripts. Also drop Sec-CH-UA 'Headless' and requests without Accept-Language (real browsers always send it on img/fetch).
 const agentHit = h => BOT.test(h.get('User-Agent') || '') || /headless/i.test(h.get('Sec-CH-UA') || '') || !h.get('Accept-Language');
+// W11 12-22: did a search engine ever RENDER our pages? Google/Bing run page JS, so their view beacon reaches us; it is dropped from
+// views but tallied separately as (UTC day, crawler enum, page enum) += 1. The user agent alone is spoofable -> the network (ASN) must match too.
+// 'inspect' = Search Console URL Inspection / Request indexing live test. No hit is NOT proof of no crawl (renderers may skip images).
+export function crawler(req) {
+  const ua = req.headers.get('User-Agent') || '', asn = req.cf && req.cf.asn;
+  if (/hsqa/i.test(ua)) return '';
+  if (asn === 15169) return /Google-InspectionTool/.test(ua) ? 'inspect' : /Googlebot/.test(ua) ? 'google' : '';
+  return asn === 8075 && /bingbot/i.test(ua) ? 'bing' : '';
+}
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -45,6 +54,8 @@ export default {
       const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
       if (PAGES.has(p) && (!r || REFS.has(r)) && !agentHit(req.headers) && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
         await env.DB.prepare('INSERT INTO views (day,page,ref,n) VALUES (?,?,?,1) ON CONFLICT(day,page,ref) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), p, r).run();
+      const c = PAGES.has(p) ? crawler(req) : '';
+      if (c) { try { await env.DB.prepare('INSERT INTO crawls (day,bot,page,n) VALUES (?,?,?,1) ON CONFLICT(day,bot,page) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), c, p).run(); } catch {} }
       return new Response(GIF, { headers: { 'Content-Type': 'image/gif', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...CORS } });
     }
     if (url.pathname === '/api/note' && req.method === 'POST') {
