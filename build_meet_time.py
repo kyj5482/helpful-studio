@@ -98,6 +98,8 @@ YEAR = 2027
 SEASONS = [("January", dt.date(YEAR,1,20)), ("July", dt.date(YEAR,7,20))]
 US_Z={"America/New_York","America/Toronto","America/Chicago","America/Denver","America/Los_Angeles"}
 EU_Z={"Europe/London","Europe/Berlin","Europe/Paris","Europe/Amsterdam","Europe/Madrid","Europe/Warsaw"}
+# W16 (12-22): a page about Mumbai opens the poll with "Mumbai", not the zone name "Kolkata"; /meet/ accepts names listed in meet/cities.js only.
+def kq(c): return "" if C[c][1].split("/")[-1].lower().replace("_","-")==c else "&k="+C[c][0].replace(" ","%20")
 def guide_for(za,zb):
     """Regional guide (slug, label) for a zone pair, or None."""
     rg={za.split("/")[0],zb.split("/")[0]}
@@ -230,7 +232,7 @@ def page(a,b):
     rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
     relhtml=f'<li><a href="../city/{a}/">{na}: meeting times with every city</a></li><li><a href="../city/{b}/">{nb}: meeting times with every city</a></li>'
     relhtml+="".join(f'<li><a href="../{x}-and-{y}/">{C[x][0]} and {C[y][0]}</a></li>' for x,y in rel)
-    link=f"../../?ref=pair#/?tz={za}&g={zb}"
+    link=f"../../?ref=pair#/?tz={za}&g={zb}"+kq(a)+kq(b)
     guide=guide_for(za,zb)
     relhtml+=f'<li><a href="{BASE}/blog/{guide[0]}/">{guide[1]}</a></li>' if guide else ""
     # 12-14 growth: contextual links for the 3 weakest-linked guides, only where the pair actually has that problem
@@ -317,7 +319,7 @@ def hub(c):
 <h1>Best Time to Meet With {n}</h1>
 <h2>Which cities overlap best with {n} working hours?</h2>
 <p><strong>Short answer:</strong> {esc(short)}</p>
-<p><a class="cta" href="../../../?ref=pair#/?g={z}">Poll your {n} group in 2 minutes →</a></p>
+<p><a class="cta" href="../../../?ref=pair#/?g={z}{kq(c).replace("&","&amp;")}">Poll your {n} group in 2 minutes →</a></p>
 <h2>Time now in {n}</h2>
 <p>{n} is on {utc_txt}. <a href="../../../clock/#add={z}">See the current time in {n} next to your own clock →</a> (free world clock, works offline, no sign-up)</p>
 <h2>{n} vs {len(partners)} cities</h2>

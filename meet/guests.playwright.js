@@ -104,6 +104,10 @@ const { chromium } = require('playwright');
     ok(ch3.length === 1 && /^New York/.test(ch3[0]) && /London/.test(me3), vw + 'px pair link as London visitor: organizer London, guest New York (me ' + me3.trim().slice(0, 30) + ' | chips ' + ch3.join(',') + ')');
     if (vw === 390) await p3.screenshot({ path: out + '/pair-london-390.png' });
     await c3.close();
+    // W16: the Mumbai pair and hub pages open the poll with 'Mumbai', not the zone name 'Kolkata' (REAL page links).
+    for (const pg of ['los-angeles-and-mumbai/', 'city/mumbai/']) { const c5 = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: vw, height: vh } }), p5 = await c5.newPage(); await p5.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+      await p5.goto(base.replace(/meet\/(index\.html)?([?#].*)?$/, 'meet/time/' + pg)); const h5 = await p5.getAttribute('a.cta', 'href'); await p5.goto(new URL(h5, p5.url()).href); await p5.waitForSelector('.linkcue');
+      const t5 = await p5.innerText('.linkcue'); ok(/Mumbai/.test(t5) && !/Kolkata/.test(t5), vw + 'px ' + pg + ' opens the poll with Mumbai (' + t5.split('\n')[0] + ')'); await c5.close(); }
     // City hub CTA ('Poll your London group'): a New York visitor follows the REAL hub link → organizes from New York, London is the guest (12-21 W1).
     const c4 = await b.newContext({ timezoneId: 'America/New_York', viewport: { width: vw, height: vh } });
     const p4 = await c4.newPage(); await p4.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
