@@ -205,18 +205,21 @@ function viewHome() {
     pair(12, 25, wd(12, 25)); const j = wd(1, 1); if (j === 6) o.push(f(1, 3)); else if (j === 0) o.push(f(1, 2)); return o; };
   // 12-15c QA: NZ also keeps Jan 2 (Day after New Year's Day), Mondayised: 2027 Jan 2 Sat → Mon Jan 4 off in Auckland only.
   const nzDays = y => { const j = new Date(Date.UTC(y, 0, 1)).getUTCDay(), f = d => y + '-01-0' + d; return j >= 1 && j <= 4 ? [f(2)] : j === 5 ? [f(4)] : j === 6 ? [f(4)] : [f(3)]; };
-  const subLab = d => { const y = +d.slice(0, 4), nz = st.guests.includes('Pacific/Auckland') && nzDays(y).includes(d) && !subDays(y).includes(d);
-    const cs = nz ? [zlabel('Pacific/Auckland')] : st.guests.filter(z => SUBZ.test(z)).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length || (!nz && !subDays(y).includes(d))) return '';
-    return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z')) + ' (day off in ' + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + ')'; };
-  // 12-18: one-country Jan–Feb days that break recurring cross-zone meetings (MLK, Presidents'/Family Day, Coming of Age, Australia Day, Waitangi); only named when such a guest is in the poll.
+  // One-country days that break cross-zone meetings; only named when such a guest is in the poll. Yearly rules cover Jan–Feb;
+  // N[year] lists the rest (12-22 W14: gov.uk, Japan Cabinet Office, nsw.gov.au, Korean 2027 almanac). US Columbus/Veterans Day left out: most companies work.
   const natDays = y => { const f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-    const mon = (m, n) => 1 + (8 - wd(m, 1)) % 7 + 7 * (n - 1), mz = (m, d) => { const w = wd(m, d); return f(m, w === 6 ? d + 2 : w === 0 ? d + 1 : d); };
-    return [[f(1, mon(1, 2)), 'jp'], [f(1, mon(1, 3)), 'us'], [mz(1, 26), 'au'], [mz(2, 6), 'nz'], [f(2, mon(2, 3)), 'us'], [f(2, mon(2, 3)), 'ca']]; };
-  const NATZ = { us: /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*)|Pacific\/Honolulu)$/, ca: /^America\/(Toronto|Edmonton|Vancouver|Regina|Winnipeg|Halifax)$/, jp: /^Asia\/Tokyo$/, au: /^Australia\//, nz: /^Pacific\/Auckland$/ };
-  const natLab = d => { const ks = natDays(+d.slice(0, 4)).filter(x => x[0] === d).map(x => NATZ[x[1]]); if (!ks.length) return '';
-    const cs = st.guests.filter(z => ks.some(r => r.test(z))).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length) return '';
+    const mon = (m, n) => 1 + (8 - wd(m, 1)) % 7 + 7 * (n - 1), mz = (m, d) => { const w = wd(m, d); return f(m, w === 6 ? d + 2 : w === 0 ? d + 1 : d); }, js = d => f(2, wd(2, d) ? d : d + 1);
+    const N = { 2027: { us: '0531 0618 0705 0906 1125 1126', ca: '0326 0524 0701 0906 1011', uk: '0326 0329 0503 0531 0830', jp: '0322 0429 0503 0504 0505 0719 0811 0920 0923 1011 1103 1123',
+      kr: '0208 0209 0301 0503 0505 0513 0719 0816 0914 0915 0916 1004 1011 1227', au: '0326 0329', syd: '0426 1004', kb: '0614', nz: '0326 0329 0426 0607 0625 1025', gf: '0326', em: '0329' } }[y] || {};
+    return [[f(1, mon(1, 2)), 'jp'], [f(1, mon(1, 3)), 'us'], [mz(1, 26), 'au'], [mz(2, 6), 'nz'], [js(11), 'jp'], [f(2, mon(2, 3)), 'us'], [f(2, mon(2, 3)), 'ca'], [js(23), 'jp'],
+      ...Object.keys(N).flatMap(c => N[c].split(' ').map(k => [y + '-' + k.slice(0, 2) + '-' + k.slice(2), c]))]; };
+  const NATZ = { us: /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*)|Pacific\/Honolulu)$/, ca: /^America\/(Toronto|Edmonton|Vancouver|Regina|Winnipeg|Halifax)$/, jp: /^Asia\/Tokyo$/, au: /^Australia\//, nz: /^Pacific\/Auckland$/,
+    uk: /^Europe\/London$/, kr: /^Asia\/Seoul$/, syd: /^Australia\/Sydney$/, kb: /^Australia\/(Sydney|Melbourne)$/, gf: /^Europe\/(Berlin|Zurich|Stockholm|Copenhagen|Oslo)$/, em: /^Europe\/(Dublin|Paris|Berlin|Zurich|Stockholm|Copenhagen|Oslo|Amsterdam|Brussels|Rome|Vienna|Warsaw)$/ };
+  // Every guest city off that day, whichever list it comes from (Dec 27, 2027 = London and Seoul).
+  const offLab = d => { const y = +d.slice(0, 4), sub = subDays(y).includes(d), nz = nzDays(y).includes(d), ks = natDays(y).filter(x => x[0] === d).map(x => NATZ[x[1]]);
+    const cs = st.guests.filter(z => (sub && SUBZ.test(z)) || (nz && z === 'Pacific/Auckland') || ks.some(r => r.test(z))).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length) return '';
     return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z')) + ' (day off in ' + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + ')'; };
-  const holLab = d => HOL[d.slice(5)] || subLab(d) || natLab(d);
+  const holLab = d => HOL[d.slice(5)] || offLab(d);
   const drawHol = () => { const hs = [...st.dates].sort().filter(holLab);
     holn.replaceChildren(...(hs.length ? [el('span', {}, (hs.some(d => /-(12-2\d|01-0\d)$/.test(d)) ? '🎄 ' : '📅 ') + hs.map(holLab).join(', ') + (hs.some(d => HOL[d.slice(5)]) ? (hs.length > 1 ? ' are holidays' : ' is a holiday') + ' for many guests.' : (hs.length > 1 ? ' are local holidays' : ' is a local holiday') + ' for some guests.')), el('button', { type: 'button', class: 'linkb', onclick: () => { hs.forEach(d => st.dates.delete(d)); st.touched = false; cal.redraw(); refresh(true); } }, hs.length > 1 ? 'Skip them' : 'Skip it')] : []));
     holn.hidden = !hs.length; };
