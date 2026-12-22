@@ -31,4 +31,8 @@ for t, body in re.findall(r"CREATE TABLE IF NOT EXISTS (\w+) \((.*?)\n\);", (R /
 if "not sent anywhere until you vote" in priv: print("FAIL privacy page says the zone is only sent when voting, but creating a poll sends it too"); fails += 1
 for m in re.findall(r"[^.>\"]*\bstore only\b[^.<\"]*", (R / "meet/index.html").read_text()):
     if "time zone" not in m: print(f"FAIL /meet/ 'store only' claim omits time zones: {m.strip()[:90]}"); fails += 1
+# Same claim repeated in guides and the founder's paste-ready kit must name the organizer's zone too (12-22: both still listed voters' zones only).
+for f in ["hq/marketing/START-HERE.md", *[str(p.relative_to(R)) for p in sorted((R / "hq/marketing/blog").glob("*.md"))]]:
+    for m in re.findall(r"(?:Overlap|It) stores (?!no )[^.]*\.", (R / f).read_text()):
+        if "organizer" not in m: print(f"FAIL {f}: storage claim omits the organizer's time zone: {m[:90]}"); fails += 1
 print(f"thirdparty: {len(hosts)} host(s), {fails} fail(s)"); sys.exit(1 if fails else 0)

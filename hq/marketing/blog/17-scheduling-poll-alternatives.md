@@ -80,4 +80,4 @@ Every tool that converts automatically has to guess the voter's zone, usually fr
 
 **Why does my poll show the wrong time for someone in another country?** Usually the poll used weekdays instead of dates, the options span a daylight-saving change, or the voter's device is set to the wrong zone. Check one option from that voter's zone before sending.
 
-**How long does Overlap keep a poll?** Polls are deleted 30 days after the last activity. Overlap stores the title, the options, and the names and votes people type, plus each voter's time zone; it stores no emails and no IP addresses.
+**How long does Overlap keep a poll?** Polls are deleted 30 days after the last activity. Overlap stores the title, meeting length, time options and final time, the names and votes people type, the time zones of the organizer and each voter, and one general word for how the organizer found it (such as search or reddit). It stores no emails and no IP addresses. The privacy page lists every field.
