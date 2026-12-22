@@ -39,5 +39,12 @@ const has=async m=>{const r=await rows();ok(r.some(t=>t.startsWith('Calgary'))&&
 const url=p.url();if(out)await p.screenshot({path:`${out}/conv-cities-${w}.png`,fullPage:true});
 await p.goto(base.replace(/#.*/,'')+'?r=1');await p.waitForSelector('#list .row');await has('after reload');
 const c2=await b.newContext({timezoneId:'Europe/London',viewport:{width:w,height:844}}),p2=await c2.newPage();await p2.goto(url);await p2.waitForSelector('#list .row');const r2=await p2.$$eval('#list .row .city',l=>l.map(x=>x.innerText.split('\n')[0]));ok(r2.some(t=>t.startsWith('Calgary')),w+' share link carries typed names ('+r2.join(' | ')+')');await c2.close();
-ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=w,w+' no overflow');await p.close()}
+ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=w,w+' no overflow');
+// W16 (12-22): both poll links keep the city names shown on the clock; an unknown name in a link is ignored.
+await p.fill('#q','Tel Aviv');await p.press('#q','Enter');
+for(const id of ['mkpoll','dstpoll']){const href=await p.locator('#'+id).evaluate(a=>a.href);const c3=await b.newContext({timezoneId:'Asia/Seoul',viewport:{width:w,height:844}}),p3=await c3.newPage();await p3.goto(href);await p3.waitForSelector('.linkcue');const t=await p3.innerText('.linkcue');
+ok(['Calgary','Barcelona','Tel Aviv'].every(x=>t.includes(x))&&!/Madrid|Edmonton|Jerusalem/.test(t),w+' '+id+' keeps city names on /meet/ ('+t.split('\n')[0]+')');ok(await p3.evaluate(()=>document.documentElement.scrollWidth)<=w,w+' '+id+' /meet/ no overflow');
+if(out&&id==='mkpoll')await p3.screenshot({path:`${out}/conv-topoll-${w}.png`,fullPage:true});await c3.close();
+const c4=await b.newContext({timezoneId:'Asia/Seoul'}),p4=await c4.newPage();await p4.goto(href.replace('Barcelona','Evilville'));await p4.waitForSelector('.linkcue');const u=await p4.innerText('.linkcue');ok(u.includes('Madrid')&&!u.includes('Evilville'),w+' '+id+' ignores a name not on our list');await c4.close()}
+await p.close()}
 await b.close();process.exit(fails)})();
