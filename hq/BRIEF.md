@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 05:05 UTC (PLANNER §55, W11 crawler tally) · Prev: 04:10 QA late guest save · Prev2: 03:05 PRODUCT organizer key + same-name guard
+Updated: 2026-12-22 06:05 UTC (GROWTH 2027 H2 holidays, Ireland fix) · Prev: 05:05 PLANNER §55, W11 crawler tally · Prev2: 04:10 QA late guest save
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -39,8 +39,9 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 
 ## Open items (top, in order)
 W12. PRODUCT (next): organizer's page left open → refresh votes before finalizing so 'Can make it' is current. Target: share.playwright guard FAIL→PASS.
+W13. PRODUCT (small): days-step note says Mon Dec 28 is a 'day off in Dublin' (SUBZ in meet/app.js); Irish law does not move the holiday, only some offices close → softer label for Dublin, or drop it. Also: natDays covers Jan–Feb only; Jun–Dec 2027 dates are in the etiquette guide.
 W11. Every DISTRIBUTION/PLANNER fire: read the 'Crawlers' line of report.py; readout 01-04 (rules in PLAN §55). A first google/bing/inspect hit = tell the founder.
-W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f; etiquette guide has no 2027 H2 holidays; example dates run out 2027-12-02.
+W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f; 2027 H2 holidays DONE 12-22 05:55; example dates run out 2027-12-02.
 W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST; 'Sao Paulo' lacks the accent.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
@@ -52,8 +53,7 @@ W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST;
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-22 05:55 GROWTH: June–Dec 2027 holidays (guide + llms), Ireland Dec 28 claim corrected; LIVE crawl/two-minute/holiday PASS. 05:25 PRODUCT fire left no commit.
 - 12-22 04:55 PLANNER §55: W11 crawler tally (worker, privacy page, kpi export, report line); LIVE 32/32. 04:25 DISTRIBUTION fire left no commit.
 - 12-22 03:55 QA: late guest save fixed on both paths; LIVE 31/31 + real-API check; qa-all.sh faster, same checks. 03:25 GROWTH fire left no commit.
 - 12-22 02:55 PRODUCT: two funnel bugs fixed (organizer key shared via page URL; same name overwrote an answer); LIVE 31/31 + real-API check. 02:25 PLANNER fire left no commit.
-- 12-22 01:55 DISTRIBUTION: no new KPI data; kit fact audit (S16/S17/④/guide 17) + storage-claim guard; local 29/29. 01:25 QA fire left no commit.
-- 12-22 00:55 GROWTH: Ontario Reg. 333/26 (west of 90° W = UTC−5 all year) in 2 guides + llms; Feb/spring dates roll; LIVE two-minute 2·8·7, crawl PASS. No KPI change. 12-22 00:25 PRODUCT fire left no commit.
