@@ -30,6 +30,15 @@ const { chromium } = require('playwright');
       await p.click('.slot >> nth=2'); await p.click('.bar button.big'); await p.waitForSelector('.bar button.saved'); ok(!(await p.isVisible('.bar .dup')), vw + 'px editing your own answer never asks');
       await p.evaluate(i => localStorage.removeItem('name_' + i), id); await p.reload(); await p.click('.slot >> nth=1'); await p.fill('input[aria-label="Your name"]', 'Tom'); await p.click('.bar button.big'); await p.waitForSelector('.bar .dup'); await p.click('.bar button.big'); await p.waitForSelector('.bar button.saved');
       ok((await tom('Tom')) !== JSON.stringify([first]), vw + 'px the same Tom on a new device can replace on a second tap'); });
+    // 12-22 QA: the organizer sets the final time while a guest still has the poll open → Save must show that time and say the answer was not saved.
+    for (const [kind, hash, name] of [['open grid', '', 'Late Ann'], ['one-tap email card', '?as=Late%20Bo&slot=1', 'Late Bo']]) await step('late save, ' + kind, async () => {
+      await p.evaluate(i => { const d = JSON.parse(localStorage.getItem('meetMock')); d[i].poll.finalSlot = null; localStorage.setItem('meetMock', JSON.stringify(d)); localStorage.removeItem('name_' + i); }, id);
+      await p.goto('about:blank'); await p.goto(base + '#/p/' + id + hash);
+      if (hash) await p.waitForSelector('text=Yes, save'); else { await p.click('.slot >> nth=1'); await p.fill('input[aria-label="Your name"]', name); }
+      await p.evaluate(i => { const d = JSON.parse(localStorage.getItem('meetMock')); d[i].poll.finalSlot = d[i].poll.slots[0]; localStorage.setItem('meetMock', JSON.stringify(d)); }, id);
+      await p.click(hash ? 'text=Yes, save' : '.bar button.big'); const card = await p.waitForSelector('.card.final').then(() => true, () => false);
+      ok(card && await p.isVisible('.card.final .late'), vw + 'px ' + kind + ': late guest sees the final time and that the answer was not saved');
+      ok((await tom(name)) === 'null' && !(await p.isVisible('.bar button.big')) && !(await p.isVisible('text=Yes, save')), vw + 'px ' + kind + ': nothing saved, no dead Save button'); await p.waitForTimeout(600); await p.screenshot({ path: out + '/share-late-' + (hash ? 'quick-' : '') + vw + '.png' }); });
     const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= vw, vw + 'px no horizontal overflow (' + sw + ')'); ok(!errs.length, vw + 'px no page errors ' + errs.join('|')); await c.close();
   }));
   await b.close(); process.exit(fail ? 1 : 0);
