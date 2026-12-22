@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 20:05 UTC (PLANNER §58, W22 decided) · Prev: 19:05 QA W21 · Prev2: 18:05 PRODUCT W20
+Updated: 2026-12-22 19:58 UTC (PLANNER §58, W22 decided) · Prev: 19:05 QA W21 · Prev2: 18:05 PRODUCT W20
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -36,7 +36,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-W22 = TOP PRODUCT ITEM, DECIDED 12-22 20:05 (spec: PLAN §58 'W22-A SPEC'): API GET returns `closes` (updated + 30 days, nothing new stored); share/organizer card and final card say the page closes on <date> ONLY when a time is later than that. Retention stays 30 days: option B (keep until the last date + 30 days, as Rallly/Doodle do) needs the founder's yes → reopen at the first real poll >30 days out.
+W22 = TOP PRODUCT ITEM, DECIDED 12-22 19:58 (spec: PLAN §58 'W22-A SPEC'): API GET returns `closes` (updated + 30 days, nothing new stored); share/organizer card and final card say the page closes on <date> ONLY when a time is later than that. Retention stays 30 days: option B (keep until the last date + 30 days, as Rallly/Doodle do) needs the founder's yes → reopen at the first real poll >30 days out.
 W21 DONE 12-22 19:05: api() errors carry e.gone only for a real 404; loadFail() in meet/app.js shows 'We couldn’t load this poll' + Try again (auto-retry when back online). Guard: lost.playwright.js (all API calls faked).
 W19 DONE 12-22 17:00: hq/slim_js.py strips whole-line // comments from _site at deploy; /meet/ 56.9 of 60 KB gz LIVE after W20 (~3 KB free). Local test of what visitors get: copy the site as pages.yml does, run slim_js.py on the copy, serve it on 8765. cities.js is skipped (template literal). TOP PRODUCT ITEM NOW = W22-A; then walk create → share → guest → final on LIVE at 390/1000 and fix the first funnel bug found; if none, say so.
 W18 DONE 12-22 16:04: cityFind()/cityMatch()/SYN in meet/cities.js rank both pickers (exact > other word > country/abbr > start > word start > substring from 4 letters > one typing slip). Add a word people type = one 'word=City,City' entry in SYN; a state with two clocks lists a city for each. Guard: search.playwright.js (75 words × 2 pickers × 390/1000).
