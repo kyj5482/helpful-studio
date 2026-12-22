@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-22 14:57 UTC; read §54, §56 and §57 FIRST (corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46, §52, §53 in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-22 20:05 UTC; read §54, §57 and §58 FIRST (corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46, §52, §53 in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -124,17 +124,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 55. Review 2026-12-22 04:55 UTC (12-21 8:55 PM PT Mon) — PLANNER: measure the bottleneck ourselves
-Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-22: real polls 7d 0; 12-21 = 0 human views (streak 2, last human 12-19).
-GAP FOUND: bottleneck ① ("has Google ever fetched us?") was answerable only by the founder. But our view beacon is a GET image to our own Worker, and Google/Bing run page JS when they render → their hits already reached us and were thrown away by the bot filter. W11 now tallies them apart: crawls(day, bot, page, n), bot = google | inspect (Search Console inspection) | bing; user agent AND network (ASN 15169 / 8075) must match; never mixed into views. Export: hq/dash/crawls.csv (kpi.yml), line 'Crawlers' in report.py. LIMITS: only from 12-22 on; renderers may skip images and render days after the crawl → a hit proves rendering, NO hit proves nothing. blog/index.html has no beacon.
-Search (2): 'free group meeting poll across time zones shows each guest's local hours no signup' → 0 own; SERP Koalendar, Calendly (×4), Zoom (×5 locales), TerminFinder, meetergo, Doodle, Kukkee, samay, SavvyCal, Morgen = vendors + two GitHub repos. 'github.io sitemap Couldn't fetch, move host' → no evidence that moving helps: astro-paper #185 reports the same status on pages.dev (2023) and on Vercel (2026); dev.to/hexisteme (GitHub Pages) got its early pages in via links + Request indexing, never tried another host.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged and still guesses: poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing (sum 90–850: even the top end is under a tenth of the goal). (2) PRUNE: none (re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
-HOST MOVE (pages.dev / workers.dev): NOT now; evidence above does not support it, and it would need a new Search Console property (founder). Reopen only if the founder reports 'Couldn't fetch' after a resubmit AND URL Inspection cannot fetch live pages.
-Bottlenecks: ① discovery (0 known inbound links; Google status unknown, now partly observable) ② holiday lull to 01-05 ③ fire count vs 0 visitors.
-W11 readout 01-04 (14 days; earlier if a hit appears): google hit on pair/guide/clock → Google renders us → next problem is ranking/links, keep content. inspect hit only → the founder's request arrived. No hit of any kind → unknown, ask ① stays the lever.
-W12 (PRODUCT): when the organizer finalizes from a page left open, refresh votes first so 'Can make it' is current. Target: share.playwright guard FAIL→PASS.
-Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①.
-
 ## 56. Review 2026-12-22 09:55 UTC (12-22 1:55 AM PT Tue) — PLANNER: the first step cannot find big cities
 Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-22 unchanged: real polls 7d 0; 12-21 = 0 human views (streak 2); Crawlers: none yet (day 1 of 14).
 FOUND (LIVE, 390 px, typed 50 well-known cities into each picker): **30 of 50 not findable on /meet/, 30 of 50 on /meet/clock/.** Cause: only IANA zone cities + a short alias list are searchable.
@@ -164,3 +153,19 @@ Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lu
 W18 (PRODUCT, next product fire; before the Jan 5–7 posting window): one ranking for both pickers: exact alias/abbreviation > name starts with > word starts with > substring, and NO substring hits for queries of ≤ 3 letters. If the best match is already in the list, say so first instead of offering a weaker one. Add aliases ET/CT/MT/PT, UK, SF, 'Central European', states/provinces that keep ONE clock all year (New Jersey, California, Queensland, Bavaria), local names (München, Köln, Praha, Wien, Roma, Москва, 서울, 東京, 北京), common misspellings. States with two zones (Florida, Texas, Ontario): show the cities, never silently pick one zone. Every non-empty query with no match shows the 'No city found' text.
  Watch: /meet/ is 58.0 of 60 KB gz → put shared aliases in cities.js and trim first. Target: 0 wrong first rows and 0 silent results for the 55 queries on both; guard in guests + converter playwright FAIL→PASS; LIVE qa-all green.
 Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W18.
+
+## 58. Review 2026-12-22 19:55 UTC (12-22 11:55 AM PT Tue) — PLANNER: W22 decided (poll can close before the meeting)
+(§55 moved to hq/archive/PLAN-reviews.md; its W11 readout rules stay valid: 01-04, a hit proves rendering, no hit proves nothing.)
+Founder Slack 26 h: none (all 🤖); issues: #3 moot. kpi row 12-22 unchanged: real polls 7d 0; 12-21 = 0 human views (streak 2); Crawlers none (day 1 of 14).
+W22 FACTS (code read, not reproduced LIVE): worker.js closes a poll 30 days after `updated`; only creating, voting and picking the final time set it, opening the page does not. The month calendar has no upper limit. So a final time set today for 02-15 has a dead link from about 01-21; the calendar entry (.ics / Google) keeps the time but its poll link is dead.
+COMPETITORS (help pages read 12-22): Rallly deletes when all dates are past AND no activity for 30+ days; Doodle free = 30 days after the last date or last access, whichever is later. We are the outlier: both keep a poll until its dates have passed.
+DECISION: ship option A now; option B (keep until the last offered time + 30 days, like both) = better product, but it lengthens a published deletion promise → founder's yes needed. NOT asked now: 0 real polls, and the ask slot belongs to Search Console. Reopen B at the first real poll with a time >30 days out.
+W22-A SPEC (PRODUCT; ~3 KB gz free on /meet/): GET /api/polls/:id also returns `closes` (= updated + 30 days; nothing new stored).
+ - Share card and organizer view: if any offered time is later than `closes`: 'This poll page closes on <date> unless someone answers or you pick a time before then.'
+ - Final card (organizer and guest): if the meeting is later than `closes`: 'This page closes on <date>, before the meeting. Add it to your calendar now.' No text otherwise.
+ - A missing `closes` (old worker for a minute after deploy) → show nothing.
+ Target: new playwright guard FAIL→PASS (31+ days shows, 10 days does not; 390/1000), worker.test.mjs covers `closes`, LIVE qa-all green. Privacy text unchanged.
+Search (2): 'free meeting poll for different time zones no sign up … comfortable hours' → 0 own; SERP Calendly, Koalendar, Zap-Hosting, Morgen, meetergo, Doodle, SavvyCal. Exact listing name + repo → 0 own.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ fire count vs 0 visitors. W22-A fixes trust, it brings no traffic.
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W22-A.
