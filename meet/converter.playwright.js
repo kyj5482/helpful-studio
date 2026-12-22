@@ -19,4 +19,12 @@ const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,'no
 ok(errs.length===0,'no console errors '+errs.join('|'));
 if(out){await p.locator('#conv').screenshot({path:`${out}/conv-${w}.png`});}
 await p.close()}
+// 12-22: every zone named in the half-hour guide (it links here) can be added; browsers that report old zone names (Chrome in India = Asia/Calcutta) get one correctly named row.
+{const p=await b.newPage({viewport:{width:390,height:844},timezoneId:'Asia/Calcutta'});await p.goto(base);await p.waitForSelector('#list .row');
+const rows=()=>p.$$eval('#list .row .city',l=>l.map(x=>x.innerText.split('\n')[0]));
+ok(/^Mumbai \/ Delhi/.test((await rows())[0]),'India visitor sees Mumbai / Delhi first: '+(await rows())[0]);
+await p.fill('#q','India');await p.waitForTimeout(200);ok(await p.locator('#res li').count()===0,'India not offered twice');
+for(const [q,name] of [['Nepal','Kathmandu'],['Iran','Tehran'],['Adelaide','Adelaide'],['Newfoundland',"St. John's"],['Taipei','Taipei']]){await p.fill('#q',q);await p.waitForTimeout(200);const n=await p.locator('#res li').count();if(n)await p.locator('#res li').first().click();ok(n>0&&(await rows()).some(t=>t.startsWith(name)),'can add '+name+' by typing '+q)}
+if(out)await p.screenshot({path:`${out}/conv-halfhour-390.png`,fullPage:true});
+await p.close()}
 await b.close();process.exit(fails)})();
