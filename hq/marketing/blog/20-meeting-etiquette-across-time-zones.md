@@ -30,7 +30,7 @@ Holiday weeks are where cross-border polls quietly fail: one region is online, a
 - **Jan 1, 2027 is a Friday.** Many people in Japan are off from about Dec 29 to Jan 3, and Russia's New Year holidays usually run through Jan 8.
 - **Monday Jan 4, 2027 is a day off in New Zealand and Scotland.** Their second New Year holiday (Jan 2) falls on a Saturday, so it moves to Monday. A "first Monday of the year" kickoff with Auckland or Edinburgh lands on a holiday; England, Wales and Australia work that day.
 - **Jan 7** is Orthodox Christmas, a public holiday in Russia, Serbia, Georgia and Ethiopia, among others.
-- **Lunar New Year is Saturday Feb 6, 2027.** Expect a week-long break in mainland China and multi-day holidays in Korea, Vietnam and elsewhere around it; avoid that week for first meetings with Asian partners.
+- **Lunar New Year is Saturday Feb 6, 2027** in China and Vietnam, and **Sunday Feb 7** in Korea (the new moon falls just after midnight there). Expect a week-long break in mainland China, several days off in Vietnam, and Korea off through Tuesday Feb 9; avoid that week for first meetings with Asian partners.
 - Dec 24 and Dec 31 are half days or quiet days in many offices even where they are not official holidays.
 <!--/until-->
 ## January–February 2027: one-country holidays that break recurring calls
@@ -40,7 +40,7 @@ These are holidays in only one or two of your attendees' countries, so the perso
 - **Monday Jan 11, 2027** is Coming of Age Day in Japan.
 - **Monday Jan 18, 2027** is Martin Luther King Jr. Day in the US. US federal offices, banks and many companies close; a Monday call with US colleagues may be half empty.
 - **Tuesday Jan 26, 2027** is Australia Day, a national public holiday in every Australian state.
-- **Monday Feb 8, 2027** is a day off in New Zealand: Waitangi Day (Feb 6) falls on a Saturday, so it is observed on Monday. The same week is Lunar New Year (Saturday Feb 6, 2027): expect a week-long break in mainland China and multi-day holidays in Korea and Vietnam, so Asian partners may also be away.
+- **Monday Feb 8, 2027** is a day off in New Zealand: Waitangi Day (Feb 6) falls on a Saturday, so it is observed on Monday. Lunar New Year is that weekend (Saturday Feb 6 in China and Vietnam, Sunday Feb 7 in Korea): expect a week-long break in mainland China, several days off in Vietnam, and Korea off on Monday Feb 8 and Tuesday Feb 9, so Asian partners may also be away.
 - **Monday Feb 15, 2027** is Presidents' Day in the US and Family Day in several Canadian provinces, including Ontario, Alberta and British Columbia.
 
 ## Spring 2027: holidays that collide with clock changes
@@ -50,7 +50,7 @@ These are holidays in only one or two of your attendees' countries, so the perso
 <!--until:2027-05-05-->- **Japan's Golden Week:** Thursday Apr 29 and Monday May 3 to Wednesday May 5, 2027 are holidays, and many people take the whole stretch off. China's Labour Day break also falls around May 1–5.
 <!--/until-->- **Monday May 3, 2027** is the UK's early May bank holiday; **Monday May 31** is Memorial Day in the US and the UK's spring bank holiday.
 
-<!--until:2027-01-04-->When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.<!--/until--><!--from:2027-01-05-->When you build a poll in [Overlap](../../meet/), the days step flags the one-country holidays above (Jan 11, Jan 18, Jan 26, Feb 8, Feb 15) when a guest is in that country, and removes them in one tap.<!--/from-->
+<!--until:2027-01-04-->When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.<!--/until--><!--from:2027-01-05-->When you build a poll in [Overlap](../../meet/), the days step flags national holidays in 2027 when a guest is in the US, Canada, the UK, Japan, Korea, Australia or New Zealand (not US Columbus Day or Veterans Day, when most companies work), and removes them in one tap.<!--/from-->
 
 <!--until:2028-01-04-->## June–December 2027: holidays that move, and days several countries share
 <!--/until--><!--until:2027-07-19-->- **The US takes two days off that are not on the printed date.** Juneteenth (Jun 19) is a Saturday, so it is observed on **Friday Jun 18, 2027**; Independence Day (Jul 4) is a Sunday, so the day off is **Monday Jul 5, 2027**. Canada Day is Thursday Jul 1. New Zealand has Matariki on Friday Jun 25.
@@ -76,7 +76,7 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. The worki
 
 <!--/until-->**Which days are safe for a meeting with the Middle East?** Monday to Thursday. Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices have a Friday–Saturday weekend and work on Sunday; the UAE works Monday to Friday.
 
-**When is Lunar New Year in 2027?** Saturday Feb 6, 2027. Offices in mainland China, Korea, Vietnam and other places close for several days around it, so schedule first meetings with Asian partners outside that week.
+**When is Lunar New Year in 2027?** Saturday Feb 6, 2027 in China and Vietnam; Sunday Feb 7, 2027 in Korea, where Monday Feb 8 and Tuesday Feb 9 are also days off. Offices in mainland China, Vietnam and other places close for several days around it too, so schedule first meetings with Asian partners outside that week.
 
 **Is Monday Feb 8, 2027 a holiday in New Zealand?** Yes. Waitangi Day (Feb 6) falls on a Saturday in 2027, so the public holiday is observed on Monday Feb 8. Avoid that Monday for calls with Auckland or Wellington.
 

@@ -18,11 +18,15 @@ for (const y of Object.keys(UK)) {
   if (got !== want) { console.log(`FAIL subDays(${y}) = [${got}] want [${want}]`); fails++; } else console.log(`ok   subDays(${y}) [${got}]`);
   const nz = nzDays(+y); if (nz.length !== 1 || nz[0] !== NZ2[y]) { console.log(`FAIL nzDays(${y}) = [${nz}] want [${NZ2[y]}]`); fails++; } else console.log(`ok   nzDays(${y}) ${nz[0]}`);
 }
-// 12-18: one-country Jan–Feb days (published calendars: US OPM federal holidays, Japan Cabinet Office, AU/NZ Mondayised observances).
-const NAT = { 2025: ['2025-01-13 jp', '2025-01-20 us', '2025-01-27 au', '2025-02-06 nz', '2025-02-17 us', '2025-02-17 ca'],
-  2026: ['2026-01-12 jp', '2026-01-19 us', '2026-01-26 au', '2026-02-06 nz', '2026-02-16 us', '2026-02-16 ca'],
-  2027: ['2027-01-11 jp', '2027-01-18 us', '2027-01-26 au', '2027-02-08 nz', '2027-02-15 us', '2027-02-15 ca'],
-  2028: ['2028-01-10 jp', '2028-01-17 us', '2028-01-26 au', '2028-02-07 nz', '2028-02-21 us', '2028-02-21 ca'] };
-for (const y of Object.keys(NAT)) { const got = natDays(+y).map(x => x.join(' ')).join(','), want = NAT[y].join(',');
+// 12-18 / 12-22: one-country days. Jan–Feb by rule for any year; 2027 Mar–Dec from a table (published calendars: OPM, gov.uk, Japan Cabinet Office csv,
+// nsw.gov.au, Korean 2027 almanac as reported in the press; NZ/CA/Easter from the python 'holidays' package). Written per country so a typo in app.js shows up.
+const RULE = { 2025: 'jp 01-13 02-11 02-24|us 01-20 02-17|ca 02-17|au 01-27|nz 02-06', 2026: 'jp 01-12 02-11 02-23|us 01-19 02-16|ca 02-16|au 01-26|nz 02-06',
+  2027: 'jp 01-11 02-11 02-23 03-22 04-29 05-03 05-04 05-05 07-19 08-11 09-20 09-23 10-11 11-03 11-23|us 01-18 02-15 05-31 06-18 07-05 09-06 11-25 11-26|ca 02-15 03-26 05-24 07-01 09-06 10-11'
+    + '|uk 03-26 03-29 05-03 05-31 08-30|kr 02-08 02-09 03-01 05-03 05-05 05-13 07-19 08-16 09-14 09-15 09-16 10-04 10-11 12-27|au 01-26 03-26 03-29|syd 04-26 10-04|kb 06-14|nz 02-08 03-26 03-29 04-26 06-07 06-25 10-25|gf 03-26|em 03-29',
+  2028: 'jp 01-10 02-11 02-23|us 01-17 02-21|ca 02-21|au 01-26|nz 02-07' };
+for (const y of Object.keys(RULE)) { const got = natDays(+y).map(x => x.join(' ')).sort().join(','), want = RULE[y].split('|').flatMap(r => { const [c, ...ds] = r.split(' '); return ds.map(d => `${y}-${d} ${c}`); }).sort().join(',');
   if (got !== want) { console.log(`FAIL natDays(${y}) = [${got}] want [${want}]`); fails++; } else console.log(`ok   natDays(${y})`); }
+const wk = natDays(2027).filter(x => [0, 6].includes(new Date(x[0] + 'T12:00:00Z').getUTCDay())); if (wk.length) { console.log('FAIL 2027 days on a weekend: ' + wk.join(' ')); fails++; }
+// The table is per year: from Oct 2027 organizers pick 2028 dates, so 2028 must be filled in by then.
+if (new Date().toISOString() >= '2027-10' && natDays(2028).length < 20) { console.log('FAIL add the 2028 one-country days to natDays() in app.js'); fails++; }
 console.log(fails ? `HOLIDAY-DATES: ${fails} FAIL` : 'HOLIDAY-DATES: PASS'); process.exit(fails);
