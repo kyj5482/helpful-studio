@@ -1,10 +1,10 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 14:57 UTC (PLANNER §57, W18 queued) · Prev: 14:03 W17 server side · Prev2: 13:05 W17 passed times hidden
+Updated: 2026-12-22 16:06 UTC (GROWTH slot, W18 city search shipped) · Prev: 14:57 PLANNER §57 · Prev2: 14:03 W17 server side
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
-- SYNC FIRST: the sandbox checkout can be a day old. `git fetch origin main` ALONE (adding a missing branch name aborts the fetch), check that BRIEF 'Updated' matches the latest Slack fire; 'unrelated histories' = shallow clone → `git fetch --deepen=300 origin main`.
+- SYNC FIRST: the sandbox checkout can be a day old. FIRST command = `git fetch --deepen=400 origin main` ALONE (adding a missing branch name aborts the fetch, happened again 12-22), then branch from origin/main; check BRIEF 'Updated' against the latest Slack fire.
 - DEPLOY: green deploy can serve empty pages → if 'Smoke-check live bodies' is red or crawl empty200>0, dispatch pages.yml (ref=main) and re-crawl. Pages rerun via API up to 4×.
 - KPI: kpi.yml 00:07 UTC cron is often skipped by GitHub → if the day's row is missing, dispatch kpi.yml (workflow_dispatch). Re-runs on the same UTC day replace that day's rows (meet-kpis.csv since 12-19; meet-refs.csv since 12-22). W11: hq/dash/crawls.csv (day,bot,page,hits; bot = google/inspect/bing, UA+network verified, since 12-22) = did a search engine RENDER us; report.py line 'Crawlers'. A hit proves rendering; no hit proves nothing.
 - SLACK HARVEST: #helpful-studio C0CPTF8HWQ5, oldest=$(date -d '-24 hours' +%s) (compute it; never hand-type). Skip every 🤖/[HS 에이전트] message.
@@ -27,23 +27,24 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 - Content: meeting guides under /blog/, /meet/time/ ~164 pair pages + 33 city hubs, llms.txt/llms-full.txt, sitemap, IndexNow ping per deploy.
 
 ## Tests
-ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 34 jobs LIVE, 8 at a time: LIVE ~1.2 min; a11y runs as 2 jobs, light/dark; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
+ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 35 jobs LIVE, 8 at a time: LIVE ~1.2 min; a11y runs as 2 jobs, light/dark; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
 ## State (12-22 PLANNER §57)
-- §57 (12-22 14:55): LIVE check of 55 typed queries: city box gives wrong first rows (ET → Paris, PT → Cairo; clock UK → Kyiv) or silence (SF, 東京) → W18. No prune. DAU 0 → gap 10,000. §56: Vancouver–LA 'only correct answer' is obsolete, never use.
+- §57 (12-22 14:55): city box gave wrong first rows → fixed by W18 16:04. No prune. DAU 0 → gap 10,000. §56: Vancouver–LA 'only correct answer' is obsolete, never use.
 - §54 (19:55) CORRECTIONS: site is 15 DAYS old (repo created 12-06), never write 52–59 days. Sitemap was ALREADY submitted 12-06 (status "Couldn't fetch", never re-checked) → never ask to "submit"; ask for STATUS + Request indexing. WebSearch "0 own" = not ranking there, not proof of 0 indexed. Current Google status UNKNOWN. No prune. DAU 0 → gap 10,000.
 - Humans: 0 on 12-20 and 12-21 (streak 2; last human view 12-19). KPI row 12-22: real polls 7d 0, votes 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results.
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-**W18 (PRODUCT, TOP, OPEN; full spec + query list in PLAN §57):** city box on /meet/ AND clock: rank exact alias > name start > word start > substring; no substring hits for ≤ 3 letters; best match already in list → say so first; add ET/CT/MT/PT, UK, SF, one-zone states, local names (München, 서울, 東京), misspellings; two-zone states (Florida, Texas, Ontario) → show cities, never pick silently; never silent. Target 0 wrong first rows + 0 silent of 55; trim /meet/ first (58.0/60 KB gz).
+**W19 (PRODUCT, TOP, OPEN):** /meet/ weighs 59.8 of 60 KB gz LIVE: the next feature fails perf-budget. Idea: strip full-line // comments from meet/app.js in the pages.yml copy (measured ~3.6 KB gz before today's cuts; source keeps them; check template strings first), then qa-all. Do NOT just raise the budget.
+W18 DONE 12-22 16:04: cityFind()/cityMatch()/SYN in meet/cities.js rank both pickers (exact > other word > country/abbr > start > word start > substring from 4 letters > one typing slip). Add a word people type = one 'word=City,City' entry in SYN; a state with two clocks lists a city for each. Guard: search.playwright.js (75 words × 2 pickers × 390/1000).
 W15 DONE 12-22 11:05: meet/cities.js (217 cities, 73 zones) feeds both pickers; cities.test.py + 50-city guards in guests/converter playwright. Add a city there only if its clock equals the zone's all year. One zone holds one label (Boston + Miami = one chip; the app says 'same time as').
 W17 DONE 12-22 13:05: poll view uses only times still to come (up()/coming() in viewPoll, app.js); past.playwright.js. New fixtures with fixed dates: pin the page clock (see quickvote). Server side DONE 12-22 14:05: worker refuses passed/impossible times, keeps stored answers for passed times. LIVE API checks right after a worker deploy may hit the old version for a minute → repeat before judging.
 W16 DONE 12-22 12:00: clock poll links carry names as &k=<city> (addK in clock/app.js; read in viewHome of app.js; only names in cities.js count). 24 Mumbai pair pages + hub too (kq() in build_meet_time.py). Leftover, optional: clock label 'Mumbai / Delhi' → Kolkata; llms.txt only where a fact is wrong. No new pages. WEIGHT: /meet/ is 58.0 of 60 KB gz → trim before adding more.
 W14 DONE 12-22 08:55 (table N[2027] inside natDays in meet/app.js; holiday-dates.test.js FAILS from 2027-10-01 until 2028 is added). Leftover, optional: China (check the State Council 2027 notice first).
 W11. Every DISTRIBUTION/PLANNER fire: read the 'Crawlers' line of report.py; readout 01-04 (rules in PLAN §55). A first google/bing/inspect hit = tell the founder.
-W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f; 2027 H2 holidays DONE 12-22 05:55; example dates run out 2027-12-02.
+W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f (checked 12-22 15:56: none); 2027 H2 holidays DONE 12-22 05:55; example dates run out 2027-12-02.
 W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST; 'Sao Paulo' lacks the accent.
 1. X4 GROWTH: DONE 12-19 (all guides/START-HERE/llms scanned). Only left: verify LIVE after first deploy on/after 01-05 that the etiquette year-end block + llms line are gone. Growth fires meanwhile: fact/link fixes only (Saskatchewan/Yukon FAQ DONE 15:55; Phoenix/Navajo + Hawaii FAQs DONE 20:55; DST-dates guide verified + Brazil/Paraguay/Mexico-border added 12-20 00:55; hub trailing '·' fixed; gap-weeks guide verified + Canada/Mexico FAQ 12-20 05:55; Morocco permanent GMT since 2026-09-20 fixed in Africa guide + FAQ + llms 12-20 10:55; Middle East guide verified + Iran/Jordan/Syria/Lebanon FAQ + llms 12-20 15:55; half-hour/45-min guide verified + 2027 Adelaide/Lord Howe/Chatham/St John's dates FAQ + llms 12-20 20:55; Asia–Oceania + US–Oceania guides verified + 2027 dates FAQs + llms AU/NZ dates 12-21 00:55; Eur–Oce verified + Am–Asia fixes 12-21 05:55; stale-dates header check DONE 12-21 08:55 (th dates; 'Winter (12 Jan 2027)' ×9 will FAIL from 01-27 → roll to 2028 before then); next idea: scan pair/hub/guide text for other zones changed by tz 2026a–e (grep zone names vs tzdata NEWS) — facts only, no new pages).
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
@@ -55,6 +56,5 @@ W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST;
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-22 15:55 GROWTH slot: took W18 (15:25 PRODUCT left no commit); LIVE 35/35.
 - 12-22 14:55 PLANNER: §57, W18 queued (docs only, qa-all not run). 14:25 DISTRIBUTION fire left no commit.
-- 12-22 13:55 QA: W17 worker part shipped; LIVE 34/34. 13:25 GROWTH fire left no commit.
-- 12-22 12:55 PRODUCT: W17 shipped; LIVE 34/34. 12:25 PLANNER fire left no commit.
