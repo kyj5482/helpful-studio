@@ -12,7 +12,7 @@ topic: meet
 Put one line in your proposal and email signature: "Calls: Tue-Thu, 9 AM-1 PM Los Angeles." A fixed window lets clients self-select and stops you from re-negotiating every call. Pick the window by checking which hours overlap with your main client regions; the [city pair guides](../../meet/time/) list the shared working hours between two cities for winter and summer.
 
 ## 2. Offer options in their time, not yours
-"Does Tuesday 9 AM my time work?" forces the client to convert. Instead write: "Tuesday Feb 9, 5:00 PM London, or Wednesday Feb 10, 4:00 PM London." If you cannot be sure of the conversion, use the [world clock](../../meet/clock/) to convert a specific date and time into several cities at once.
+"Does Tuesday 9 AM my time work?" forces the client to convert. Instead write: "Tuesday <!--until:2027-02-11-->Feb 9<!--/until--><!--span:2027-02-12:2027-06-10-->Jun 8<!--/span--><!--from:2027-06-11-->Nov 30<!--/from-->, 5:00 PM London, or Wednesday <!--until:2027-02-11-->Feb 10<!--/until--><!--span:2027-02-12:2027-06-10-->Jun 9<!--/span--><!--from:2027-06-11-->Dec 1<!--/from-->, 4:00 PM London." If you cannot be sure of the conversion, use the [world clock](../../meet/clock/) to convert a specific date and time into several cities at once.
 
 ## 3. Use a poll when several people are involved
 For one client, two or three options in an email is enough. For a client team, create an [Overlap poll](../../meet/): pick the cities, mark your own hours, and share the link. Each guest sees the options in their own zone and nobody needs an account.
@@ -24,7 +24,7 @@ The US and Europe change clocks on different dates, so the usual gap between, sa
 Decide in advance how many early or late calls per month you accept, and for which clients. Rotate awkward times fairly if you work with a client team, and put the rule in your contract or onboarding doc so it is not a negotiation each time.
 
 ## 6. Confirm in a safe format
-"Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)." Attach a calendar invite so each calendar converts automatically. More habits: [time zone meeting etiquette](../time-zone-meeting-etiquette/).
+"Thursday <!--until:2027-02-11-->Feb 11<!--/until--><!--span:2027-02-12:2027-06-10-->Jun 10<!--/span--><!--from:2027-06-11-->Dec 2<!--/from-->, 9:00 AM Los Angeles (5:00 PM London, <!--until:2027-02-11-->2:00 AM Seoul<!--/until--><!--span:2027-02-12:2027-06-10-->1:00 AM Seoul<!--/span--><!--from:2027-06-11-->2:00 AM Seoul<!--/from--> next day)." Attach a calendar invite so each calendar converts automatically. More habits: [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 
 ## FAQ
 **How do I schedule a client call across time zones?** Share your core hours, offer two or three options written in the client's local time, and confirm with weekday, date, time and city.

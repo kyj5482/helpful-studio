@@ -24,7 +24,7 @@ A common working target is at least 2 hours of shared comfortable time (roughly 
 1. Send the agenda and any reading 24 hours before.
 2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly ([how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/)).
 3. Record the call or write notes so absent people can catch up in async.
-4. Confirm the time as date plus city, for example "Thu Feb 11, 9 AM Los Angeles" (more in [time zone meeting etiquette](../time-zone-meeting-etiquette/)).
+4. Confirm the time as date plus city, for example "Thu <!--until:2027-02-11-->Feb 11<!--/until--><!--span:2027-02-12:2027-06-10-->Jun 10<!--/span--><!--from:2027-06-11-->Dec 2<!--/from-->, 9 AM Los Angeles" (more in [time zone meeting etiquette](../time-zone-meeting-etiquette/)).
 
 ## Find the shared hour
 Create a free [Overlap poll](../../meet/): list your guests' cities, pick candidate days and your available hours, and each guest sees times in their own zone. No signup for guests.

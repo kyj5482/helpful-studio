@@ -11,8 +11,8 @@ topic: meet
 ## Clock-change dates (verified against the IANA tz database)
 | Region | 2026 | 2027 | 2028 |
 |---|---|---|---|
-| US, plus Ontario, Quebec and Atlantic Canada | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 | forward Mar 12, back Nov 5 |
-| British Columbia, Alberta, Manitoba | forward Mar 8, then stay on daylight time | no change (UTC−7 / −6 / −5 all year) | no change |
+| US, plus most of Ontario, Quebec and Atlantic Canada | forward Mar 8, back Nov 1 | forward Mar 14, back Nov 7 | forward Mar 12, back Nov 5 |
+| British Columbia, Alberta, Manitoba (and Ontario west of 90° W) | forward Mar 8, then stay on daylight time | no change (UTC−7 / −6 / −5 all year) | no change |
 | Cuba (Havana) | forward Mar 8, then stay on daylight time | back Nov 7 | forward Mar 12, back Nov 5 |
 | UK and EU | forward Mar 29, back Oct 25 | forward Mar 28, back Oct 31 | forward Mar 26, back Oct 29 |
 | Sydney, Melbourne | back Apr 5, forward Oct 4 | back Apr 4, forward Oct 3 | back Apr 2, forward Oct 1 |
@@ -20,7 +20,7 @@ topic: meet
 | Chile (Santiago) | back Apr 5, forward Sep 6 | back Apr 4, forward Sep 5 | back Apr 2, forward Sep 3 |
 | Japan, Korea, China, India, Singapore | no change | no change | no change |
 
-British Columbia (Vancouver), Alberta (Edmonton, Calgary) and Manitoba (Winnipeg) moved forward on Mar 8, 2026 and did not move back on Nov 1: the IANA tz database (release 2026e) keeps them on daylight time year-round. So from November 2026 Vancouver is one hour ahead of Los Angeles all winter. If your device still shows Vancouver on PST, update its operating system.
+British Columbia (Vancouver), Alberta (Edmonton, Calgary) and Manitoba (Winnipeg) moved forward on Mar 8, 2026 and did not move back on Nov 1: the IANA tz database (release 2026e) keeps them on daylight time year-round. So from November 2026 Vancouver is one hour ahead of Los Angeles all winter. If your device still shows Vancouver on PST, update its operating system. Northwestern Ontario west of 90° W (Kenora, Dryden, Fort Frances) made the same move as Manitoba and stays on UTC−5; Thunder Bay and Toronto still switch.
 
 Dates are local calendar dates. The switch happens in the early hours, so a meeting that day may already be on the new offset.
 
@@ -54,7 +54,7 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 
 **What is the time difference between London and Sydney in 2027?** It depends on the week: Sydney is 11 hours ahead of London until Mar 27 and again from Oct 31, 10 hours ahead Mar 28 to Apr 3 and Oct 3 to Oct 30, and 9 hours ahead Apr 4 to Oct 2.
 
-**When does daylight saving time start and end in 2028?** US and Canada (except BC, Alberta and Manitoba): forward Sunday Mar 12, back Sunday Nov 5, 2028. UK and EU: forward Sunday Mar 26, back Sunday Oct 29, 2028. So New York is 4 hours from London from Mar 12 to Mar 25 and from Oct 29 to Nov 4, 2028.
+**When does daylight saving time start and end in 2028?** US and most of eastern Canada (BC, Alberta, Manitoba, Saskatchewan, Yukon, the Northwest Territories and Ontario west of 90° W do not change): forward Sunday Mar 12, back Sunday Nov 5, 2028. UK and EU: forward Sunday Mar 26, back Sunday Oct 29, 2028. So New York is 4 hours from London from Mar 12 to Mar 25 and from Oct 29 to Nov 4, 2028.
 
 **Which countries never change their clocks?** Japan, South Korea, China, India, Singapore, most of Africa, Brazil (since 2019), Mexico (since 2022, except some border cities) and Paraguay (since October 2024, UTC−3 all year, so Asunción now matches São Paulo year-round). Their gap to DST countries shifts by one hour twice a year instead.
 
