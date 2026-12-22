@@ -26,7 +26,7 @@ The US and Europe change clocks on different dates, so the gap between New York 
 <!--until:2027-01-04-->## Year-end and New Year holidays (2026–2027)
 Holiday weeks are where cross-border polls quietly fail: one region is online, another is closed.
 
-- **Dec 25, 2026 is a Friday.** Boxing Day (Dec 26) falls on a Saturday, so the UK, New Zealand and most Australian states give the public holiday on **Monday Dec 28** instead. A "next Monday" call with London or Sydney lands on a day off.
+- **Dec 25, 2026 is a Friday.** Boxing Day (Dec 26) falls on a Saturday, so the UK, New Zealand and most Australian states give the public holiday on **Monday Dec 28** instead. A "next Monday" call with London or Sydney lands on a day off. In Ireland the law does not move the holiday, but some offices close that Monday too, so ask.
 - **Jan 1, 2027 is a Friday.** Many people in Japan are off from about Dec 29 to Jan 3, and Russia's New Year holidays usually run through Jan 8.
 - **Monday Jan 4, 2027 is a day off in New Zealand and Scotland.** Their second New Year holiday (Jan 2) falls on a Saturday, so it moves to Monday. A "first Monday of the year" kickoff with Auckland or Edinburgh lands on a holiday; England, Wales and Australia work that day.
 - **Jan 7** is Orthodox Christmas, a public holiday in Russia, Serbia, Georgia and Ethiopia, among others.
@@ -52,7 +52,17 @@ These are holidays in only one or two of your attendees' countries, so the perso
 
 <!--until:2027-01-04-->When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.<!--/until--><!--from:2027-01-05-->When you build a poll in [Overlap](../../meet/), the days step flags the one-country holidays above (Jan 11, Jan 18, Jan 26, Feb 8, Feb 15) when a guest is in that country, and removes them in one tap.<!--/from-->
 
-## Regional notes
+<!--until:2028-01-04-->## June–December 2027: holidays that move, and days several countries share
+<!--/until--><!--until:2027-07-19-->- **The US takes two days off that are not on the printed date.** Juneteenth (Jun 19) is a Saturday, so it is observed on **Friday Jun 18, 2027**; Independence Day (Jul 4) is a Sunday, so the day off is **Monday Jul 5, 2027**. Canada Day is Thursday Jul 1. New Zealand has Matariki on Friday Jun 25.
+- **Monday Jul 19, 2027** is a holiday in both Japan (Marine Day) and Korea (substitute for Constitution Day, a public holiday again since 2026).
+<!--/until--><!--until:2027-09-06-->- **Monday Aug 16, 2027** is a day off in Korea (Liberation Day falls on a Sunday). **Monday Aug 30** is the summer bank holiday in England, Wales and Northern Ireland; Scotland's is Aug 2. **Monday Sep 6** is Labor Day in the US and Canada.
+<!--/until--><!--until:2027-09-23-->- **Chuseok is Tuesday Sep 14 to Thursday Sep 16, 2027**, so expect Korean teams to be away most of that week. The next week Japan is off on Monday Sep 20 and Thursday Sep 23.
+<!--/until--><!--until:2027-10-11-->- **The first week of October:** China's National Day break usually covers Oct 1–7, Korea is off on Monday Oct 4, 2027, and so is Sydney (Labour Day in New South Wales).
+- **Monday Oct 11, 2027 is a holiday in four countries at once:** Columbus Day / Indigenous Peoples' Day in the US (federal offices and banks; many companies work), Thanksgiving in Canada, Sports Day in Japan and the Hangul Day substitute in Korea. It is the worst Monday of the season for a US–Asia call.
+<!--/until--><!--until:2027-11-26-->- **Diwali is Friday Oct 29, 2027**; many teams in India take that day or the days around it off. Thursday Nov 11 is Veterans Day in the US and Armistice Day in France. **US Thanksgiving is Thursday Nov 25, 2027**, and many offices also close on Friday Nov 26.
+<!--/until--><!--until:2028-01-04-->- **Christmas 2027 falls on a weekend, and countries move it in opposite directions.** Dec 25, 2027 is a Saturday. US federal offices take the Friday before (**Dec 24**, and **Dec 31** for New Year's Day). The UK, New Zealand and most of Australia take **Monday Dec 27** and **Tuesday Dec 28**, then **Monday Jan 3, 2028**; Scotland and New Zealand are also off on Tuesday Jan 4. Korea is off on Monday Dec 27, 2027.
+
+<!--/until-->## Regional notes
 Many teams in Japan and Korea value a firm agenda and punctual starts. The working week also differs: Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices work Sunday to Thursday (Friday and Saturday are the weekend), while the UAE has worked Monday to Friday since 2022. Monday to Thursday is the only stretch that is a workday everywhere; see [scheduling meetings with the Middle East](../scheduling-meetings-with-the-middle-east/). When unsure, ask instead of assuming.
 
 ## FAQ
@@ -72,4 +82,8 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. The worki
 
 **Is Easter 2027 on the same weekend as the European clock change?** Yes. Easter Sunday is Mar 28, 2027, the day the UK and EU move clocks forward; Good Friday (Mar 26) and Easter Monday (Mar 29) are holidays in much of Europe, Australia and New Zealand. The US changed two weeks earlier, on Mar 14.
 
-**How do I avoid the back and forth?** Send an [Overlap poll](../../meet/) with candidate times; each guest sees their own zone and no one needs an account.
+<!--until:2027-10-11-->**Is Monday Oct 11, 2027 a holiday?** Yes, in four countries: the US (Columbus Day / Indigenous Peoples' Day, mainly federal offices and banks), Canada (Thanksgiving), Japan (Sports Day) and Korea (Hangul Day substitute). The UK, India, China and Australia have a normal working day.
+
+<!--/until--><!--until:2028-01-04-->**Which days are off for Christmas 2027?** Dec 25, 2027 is a Saturday. US federal offices close on Friday Dec 24; the UK, New Zealand and most of Australia close on Monday Dec 27 and Tuesday Dec 28 instead. For New Year, the US observes Friday Dec 31, 2027 and the UK, Australia and New Zealand Monday Jan 3, 2028.
+
+<!--/until-->**How do I avoid the back and forth?** Send an [Overlap poll](../../meet/) with candidate times; each guest sees their own zone and no one needs an account.
