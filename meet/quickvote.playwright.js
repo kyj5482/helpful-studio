@@ -66,12 +66,12 @@ const { chromium } = require('playwright');
     const nw = await p.evaluate(() => { const e = document.querySelector('.final p .nw'); if (!e) return null; const r = e.getClientRects(); return { lines: r.length, t: e.textContent }; });
     ok(nw && nw.lines === 1 && /^\(1 hr 15 min\)$/.test(nw.t), vw + 'px final card: meeting length never splits across lines ' + JSON.stringify(nw));
     await p.screenshot({ path: out + '/quick-final-' + vw + '.png', fullPage: true });
-    // Voter labels: 'GMT+9'-style names only repeat the offset → '<City> time' in best list/final card; picker line never shows 'GMT+9 · UTC+9'.
+    // Voter labels: 'GMT+9'-style names only repeat the offset → the local zone name (KST), same as the other-zones list, or '<City> time' where none is clear; picker line never shows 'GMT+9 · UTC+9'.
     const lab = await p.evaluate(() => ({ fin: document.querySelector('.final p b')?.textContent || '', sub: document.querySelector('.tzbtn small')?.textContent || '' }));
-    ok(/Seoul time$/.test(lab.fin) && !/GMT\+/.test(lab.fin), vw + 'px final time names the city, not GMT+9 (' + lab.fin + ')');
+    ok(/ KST$/.test(lab.fin), vw + 'px final time says KST like the other lists, not GMT+9 (' + lab.fin + ')');
     ok(/^KST · UTC\+9 · /.test(lab.sub) && !/GMT\+/.test(lab.sub), vw + 'px zone picker line reads KST · UTC+9, no GMT+9 (' + lab.sub + ')');
     await p.goto(base + '#/p/abcdefabcdef'); await p.waitForSelector('.best li');
-    const bl = await p.$$eval('.best li b', bs => bs.map(b => b.textContent)); ok(bl.length && bl.every(t => /Seoul time$/.test(t)), vw + 'px best times name the city (' + bl[0] + ')');
+    const bl = await p.$$eval('.best li b', bs => bs.map(b => b.textContent)); ok(bl.length && bl.every(t => / KST$/.test(t)), vw + 'px best times say KST (' + bl[0] + ')');
     // 12-18: guest who can make none → in-app two-tap (no native confirm dialog); second tap saves an empty answer.
     let dlg = 0; const onD = d => { dlg++; d.dismiss(); }; p.on('dialog', onD);
     await p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('name_')).forEach(k => localStorage.removeItem(k)));

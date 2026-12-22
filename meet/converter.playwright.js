@@ -46,5 +46,11 @@ for(const id of ['mkpoll','dstpoll']){const href=await p.locator('#'+id).evaluat
 ok(['Calgary','Barcelona','Tel Aviv'].every(x=>t.includes(x))&&!/Madrid|Edmonton|Jerusalem/.test(t),w+' '+id+' keeps city names on /meet/ ('+t.split('\n')[0]+')');ok(await p3.evaluate(()=>document.documentElement.scrollWidth)<=w,w+' '+id+' /meet/ no overflow');
 if(out&&id==='mkpoll')await p3.screenshot({path:`${out}/conv-topoll-${w}.png`,fullPage:true});await c3.close();
 const c4=await b.newContext({timezoneId:'Asia/Seoul'}),p4=await c4.newPage();await p4.goto(href.replace('Barcelona','Evilville'));await p4.waitForSelector('.linkcue');const u=await p4.innerText('.linkcue');ok(u.includes('Madrid')&&!u.includes('Evilville'),w+' '+id+' ignores a name not on our list');await c4.close()}
+// W20 (12-22): real spelling of zone cities; the clock's own 'Mumbai / Delhi' opens the poll as Mumbai, not Kolkata; a zone without a clear short name says the city.
+{const c5=await b.newContext({timezoneId:'Asia/Seoul',viewport:{width:w,height:844}}),p5=await c5.newPage();await p5.goto(base.replace(/#.*/,'')+'#c=Asia/Seoul,Asia/Kolkata,America/Sao_Paulo,America/Cancun');await p5.waitForSelector('#list .row');
+const l=await p5.innerText('#list');ok(/Cancún/.test(l)&&/São Paulo/.test(l),w+' clock spells Cancún, São Paulo');
+await p5.goto(await p5.locator('#mkpoll').evaluate(a=>a.href));await p5.waitForSelector('.linkcue');const t=await p5.innerText('.linkcue');ok(/Mumbai/.test(t)&&!/Kolkata/.test(t)&&/São Paulo/.test(t)&&/Cancún/.test(t),w+' clock → poll says Mumbai, São Paulo, Cancún ('+t.split('\n')[0]+')');
+ok(await p5.evaluate(()=>document.documentElement.scrollWidth)<=w,w+' accented names: no overflow');
+const s=await p5.evaluate(()=>[zfmt('2027-01-12T00:00:00Z','Asia/Seoul'),zfmt('2027-01-12T00:00:00Z','Asia/Shanghai'),zfmt('2027-07-13T00:00:00Z','Europe/London')]);ok(/KST$/.test(s[0])&&/Shanghai time$/.test(s[1])&&/BST$/.test(s[2]),w+' zone names in voter labels: '+s.join(' | '));await c5.close()}
 await p.close()}
 await b.close();process.exit(fails)})();
