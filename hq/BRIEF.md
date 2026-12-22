@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 14:03 UTC (W17 server side) · Prev: 13:05 W17 passed times hidden · Prev2: 12:05 W16 clock → poll names
+Updated: 2026-12-22 14:57 UTC (PLANNER §57, W18 queued) · Prev: 14:03 W17 server side · Prev2: 13:05 W17 passed times hidden
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -30,17 +30,17 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 34 jobs LIVE, 8 at a time: LIVE ~1.2 min; a11y runs as 2 jobs, light/dark; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
-## State (12-22 PLANNER §56)
-- §56 (12-22 09:55): LIVE check: 30 of 50 big cities not findable on /meet/ (Calgary, Barcelona, Osaka…), 30 of 50 on the clock → W15 (FIXED 11:05). No prune. DAU 0 → gap 10,000. 'Only correct answer' for Vancouver–LA is obsolete (savvytime is right too).
-- §55 (12-22 04:55): 12-21 = 0 humans (streak 2). DAU 0 → gap 10,000. No prune, no host move (pages.dev and Vercel report 'Couldn't fetch' too). W11 shipped: crawler tally, readout 01-04.
+## State (12-22 PLANNER §57)
+- §57 (12-22 14:55): LIVE check of 55 typed queries: city box gives wrong first rows (ET → Paris, PT → Cairo; clock UK → Kyiv) or silence (SF, 東京) → W18. No prune. DAU 0 → gap 10,000. §56: Vancouver–LA 'only correct answer' is obsolete, never use.
 - §54 (19:55) CORRECTIONS: site is 15 DAYS old (repo created 12-06), never write 52–59 days. Sitemap was ALREADY submitted 12-06 (status "Couldn't fetch", never re-checked) → never ask to "submit"; ask for STATUS + Request indexing. WebSearch "0 own" = not ranking there, not proof of 0 indexed. Current Google status UNKNOWN. No prune. DAU 0 → gap 10,000.
 - Humans: 0 on 12-20 and 12-21 (streak 2; last human view 12-19). KPI row 12-22: real polls 7d 0, votes 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results.
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
+**W18 (PRODUCT, TOP, OPEN; full spec + query list in PLAN §57):** city box on /meet/ AND clock: rank exact alias > name start > word start > substring; no substring hits for ≤ 3 letters; best match already in list → say so first; add ET/CT/MT/PT, UK, SF, one-zone states, local names (München, 서울, 東京), misspellings; two-zone states (Florida, Texas, Ontario) → show cities, never pick silently; never silent. Target 0 wrong first rows + 0 silent of 55; trim /meet/ first (58.0/60 KB gz).
 W15 DONE 12-22 11:05: meet/cities.js (217 cities, 73 zones) feeds both pickers; cities.test.py + 50-city guards in guests/converter playwright. Add a city there only if its clock equals the zone's all year. One zone holds one label (Boston + Miami = one chip; the app says 'same time as').
 W17 DONE 12-22 13:05: poll view uses only times still to come (up()/coming() in viewPoll, app.js); past.playwright.js. New fixtures with fixed dates: pin the page clock (see quickvote). Server side DONE 12-22 14:05: worker refuses passed/impossible times, keeps stored answers for passed times. LIVE API checks right after a worker deploy may hit the old version for a minute → repeat before judging.
-W16 DONE 12-22 12:00: clock poll links carry names as &k=<city> (addK in clock/app.js; read in viewHome of app.js; only names in cities.js count). 24 Mumbai pair pages + hub too (kq() in build_meet_time.py). Leftover, optional: clock label 'Mumbai / Delhi' → Kolkata; llms.txt only where a fact is wrong. No new pages. WEIGHT: /meet/ is 58.0 of 60 KB gz → trim before adding more. No numbered W item is queued: PRODUCT = first-user critique for funnel bugs; PLANNER to queue the next one.
+W16 DONE 12-22 12:00: clock poll links carry names as &k=<city> (addK in clock/app.js; read in viewHome of app.js; only names in cities.js count). 24 Mumbai pair pages + hub too (kq() in build_meet_time.py). Leftover, optional: clock label 'Mumbai / Delhi' → Kolkata; llms.txt only where a fact is wrong. No new pages. WEIGHT: /meet/ is 58.0 of 60 KB gz → trim before adding more.
 W14 DONE 12-22 08:55 (table N[2027] inside natDays in meet/app.js; holiday-dates.test.js FAILS from 2027-10-01 until 2028 is added). Leftover, optional: China (check the State Council 2027 notice first).
 W11. Every DISTRIBUTION/PLANNER fire: read the 'Crawlers' line of report.py; readout 01-04 (rules in PLAN §55). A first google/bing/inspect hit = tell the founder.
 W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f; 2027 H2 holidays DONE 12-22 05:55; example dates run out 2027-12-02.
@@ -55,6 +55,6 @@ W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST;
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-22 14:55 PLANNER: §57, W18 queued (docs only, qa-all not run). 14:25 DISTRIBUTION fire left no commit.
 - 12-22 13:55 QA: W17 worker part shipped; LIVE 34/34. 13:25 GROWTH fire left no commit.
 - 12-22 12:55 PRODUCT: W17 shipped; LIVE 34/34. 12:25 PLANNER fire left no commit.
-- 12-22 11:55 DISTRIBUTION: no new data, nothing queued → W16 shipped; LIVE 33/33. 11:25 PLANNER fire left no commit.
