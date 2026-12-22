@@ -24,6 +24,15 @@ const trackStep = (card, p) => { for (const ev of ['click', 'pointerup', 'input'
 if (!window.MEET_API) document.getElementById('modeNote').textContent = 'Preview mode: polls are saved only in this browser until the server is connected.';
 const BASE = location.origin + location.pathname;
 let toastT; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
+// 12-22 W23: many in-app browsers have no clipboard API or refuse it. Try it, then the old copy command; true only when something was really copied.
+async function copyOut(plain, html) {
+  try { if (html) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); else await navigator.clipboard.writeText(plain); return true; } catch {}
+  const t = el('textarea', { readOnly: true, value: plain, style: 'position:fixed;top:0;left:0;opacity:0' }), back = document.activeElement; let hit = false;
+  const on = e => { e.preventDefault(); e.clipboardData.setData('text/plain', plain); if (html) e.clipboardData.setData('text/html', html); hit = true; };
+  document.body.append(t); t.focus({ preventScroll: true }); t.setSelectionRange(0, plain.length); document.addEventListener('copy', on);
+  try { hit = document.execCommand('copy') && hit; } catch { hit = false; }
+  document.removeEventListener('copy', on); t.remove(); back?.focus?.({ preventScroll: true }); return hit;
+}
 const flash = (b, txt) => { const o = b.textContent; b.textContent = txt; setTimeout(() => b.textContent = o, 1400); };
 
 // ---------- API (real or mock) ----------
@@ -458,7 +467,7 @@ async function viewPoll(id, q) {
       outlives([poll.finalSlot]) ? el('p', { class: 'newans closes' }, 'This page closes on ' + closeDay() + ', before the meeting. Add it to your calendar now.') : '',
       (() => { const oz = finalZones().filter(z => z !== tz); return oz.length ? el('div', { class: 'hint fz' }, el('p', {}, (new Set([tz, poll.orgTz, ...votes.map(v => v.tz)].filter(Boolean)).size > 1 ? 'For everyone else:' : 'In other zones:')), el('ul', { class: 'zl' }, oz.map(z => el('li', {}, el('span', { class: 'zc' }, zcity(z) + (!isOrg && z === poll.orgTz ? ' (organizer)' : '')), ' ', zfull(poll.finalSlot, z).replace(/ GMT[+-][\d:]+$/, '') + (fitOf(Date.parse(poll.finalSlot), z) === 0 ? ' 🌙' : ''))))) : ''; })(),
       el('div', { class: 'calrow' }, el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id, finalText(false), BASE + '#/p/' + id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'),
-      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&details=' + encodeURIComponent(finalText(false)) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'), el('button', { type: 'button', class: 'sec', onclick: async () => { const t = finalText(true); try { await navigator.clipboard.writeText(t); toast('Copied — paste it in chat or email'); } catch (e) { toast('Copy not allowed here'); } } }, 'Copy times for chat')), el('p', { class: 'hint fbk' }, el('a', { href: '../feedback/?from=poll' }, '💬 How did scheduling go? Send a one-line note (anonymous)'))) : '';
+      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&details=' + encodeURIComponent(finalText(false)) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'), el('button', { type: 'button', class: 'sec', onclick: async () => { toast(await copyOut(finalText(true)) ? 'Copied — paste it in chat or email' : 'Copy not allowed here'); } }, 'Copy times for chat')), el('p', { class: 'hint fbk' }, el('a', { href: '../feedback/?from=poll' }, '💬 How did scheduling go? Send a one-line note (anonymous)'))) : '';
     root.replaceChildren(
       isOrg && !poll.finalSlot && live.length ? organizerPanel() : '',
       quickCard(),
@@ -499,26 +508,39 @@ async function viewPoll(id, q) {
     const okZ = z => { try { TZ.fmtFull(poll.slots[0] || new Date().toISOString(), z); return true; } catch { return false; } };
     const own = [...new Set([MY_TZ, ...pz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => typeof z === 'string' && okZ(z));
     const zones = (own.length > 1 ? own : [...new Set([MY_TZ, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'UTC'])]);
-    const mkHtml = (who) => { const as = who ? '&as=' + encodeURIComponent(who) : ''; const rows = poll.slots.map((s, i) => [s, i]).filter(x => up(x[0])).slice(0, 8).map(([s, i]) => '<tr><td>' + zones.map(z => zcity(z).replace(/</g, '&lt;') + ': ' + zfull(s, z)).join('<br>') + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
-      return '<p>' + (who ? 'Hi ' + who.replace(/</g, '&lt;') + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title.replace(/</g, '&lt;') + '"</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + link + '">See all options and add more</a> (shown in your own time zone).</p>'; };
+    // The email holds at most 8 times: spread over the days (12-22 W23: the first 8 could all be on day one).
+    const mailSlots = () => {
+      const all = poll.slots.map((s, i) => [s, i]).filter(x => up(x[0])); if (all.length <= 8) return all;
+      const by = {}; all.forEach(x => (by[TZ.dateKey(x[0], MY_TZ)] ||= []).push(x)); const spread = (a, k) => Array.from({ length: k }, (_, i) => a[Math.floor((i + 0.5) * a.length / k)]);
+      let ds = Object.values(by); if (ds.length > 8) ds = spread(ds, 8); const n = ds.map(() => 0);
+      for (let left = 8, i = 0; left; i = (i + 1) % ds.length) if (n[i] < ds[i].length) { n[i]++; left--; } else if (ds.every((d, j) => n[j] >= d.length)) break;
+      return ds.flatMap((d, i) => spread(d, n[i])); };
+    const mkHtml = (who) => { const as = who ? '&as=' + encodeURIComponent(who) : ''; const total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + zones.map(z => zcity(z).replace(/</g, '&lt;') + ': ' + zfull(s, z)).join('<br>') + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
+      return '<p>' + (who ? 'Hi ' + who.replace(/</g, '&lt;') + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title.replace(/</g, '&lt;') + '"</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + link + '">See all ' + (total > 8 ? total + ' ' : '') + 'options and add more</a> (shown in your own time zone).</p>'; };
     const ta = el('textarea', { readOnly: true, value: mkHtml() });
-    const copyLink = el('button', { type: 'button', class: 'big', onclick: async () => { await navigator.clipboard.writeText(link).catch(() => {}); flash(copyLink, 'Copied ✓'); toast('Guest link copied'); } }, 'Copy guest link');
-    const copyOrg = el('button', { type: 'button', class: 'sec', onclick: async () => { try { await navigator.clipboard.writeText(link + '?o=' + org); flash(copyOrg, 'Copied ✓'); toast('Private organizer link copied'); } catch { toast('Copy not allowed here'); } } }, 'Copy organizer link');
-    const copySnip = el('button', { type: 'button', class: 'sec', onclick: async () => { const html = mkHtml(); try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([link], { type: 'text/plain' }) })]); } catch { ta.select(); document.execCommand('copy'); } flash(copySnip, 'Copied ✓'); toast('Email snippet copied — paste it into your email'); } }, 'Copy email snippet');
+    const manual = el('div', { role: 'status' });
+    // Copying blocked → show the text, already selected, instead of claiming 'Copied'.
+    const share = async (b, msg, plain, html) => {
+      if (await copyOut(plain, html)) { manual.replaceChildren(); flash(b, 'Copied ✓'); return toast(msg); }
+      const t = el('textarea', { readOnly: true, value: plain, 'aria-label': 'Text to copy', class: 'mancopy', onfocus: () => t.select() });
+      manual.replaceChildren(el('p', { class: 'newans' }, 'This browser blocks copying. Press and hold the text below (or press Ctrl+C) to copy it.'), t); t.focus(); t.setSelectionRange(0, plain.length); };
+    const copyLink = el('button', { type: 'button', class: 'big', onclick: () => share(copyLink, 'Guest link copied', link) }, 'Copy guest link');
+    const copyOrg = el('button', { type: 'button', class: 'sec', onclick: () => share(copyOrg, 'Private organizer link copied', link + '?o=' + org) }, 'Copy organizer link');
+    const copySnip = el('button', { type: 'button', class: 'sec', onclick: () => share(copySnip, 'Email snippet copied — paste it into your email', link, mkHtml()) }, 'Copy email snippet');
     const gKey = 'guests_' + id; let saved = ''; try { saved = localStorage.getItem(gKey) || ''; } catch {}
     const inv = el('textarea', { placeholder: 'Guest names, one per line (e.g. Mina, Tom)', 'aria-label': 'Guest names, one per line', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' });
-    const copyHtml = async (html, plain, btn) => { try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); } catch { await navigator.clipboard.writeText(plain).catch(() => {}); } flash(btn, 'Copied ✓'); toast('Personal email copied — paste it into an email to this guest'); };
+    const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
     const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
     const renderGuests = () => { const ns = [...new Set(inv.value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 60);
       try { inv.value.trim() ? localStorage.setItem(gKey, inv.value) : localStorage.removeItem(gKey); } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
-      const all = el('button', { type: 'button', onclick: async () => { const t = (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n'); try { await navigator.clipboard.writeText(t); flash(all, 'Copied ✓'); toast('Personal links copied — paste each line to that guest'); } catch { toast('Copy not allowed here'); } } }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
+      const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
       allRow.replaceChildren(...(ns.length ? [all, el('span', { class: 'hint' }, ns.length - wait.length + ' of ' + ns.length + ' replied')] : [])); };
     inv.addEventListener('input', renderGuests); renderGuests();
-    const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip),
+    const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual,
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
-      el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. The email snippet lists each option in your guests’ cities with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
+      el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in your guests’ cities with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
       el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. ✓ marks guests who replied; names stay on this device.'), inv, allRow, out),
       el('p', { class: 'hint' }, 'This browser remembers that you organize this poll. To ' + (poll.finalSlot ? 'manage it' : 'pick the final time') + ' from another device, keep your private organizer link. Don’t send it to guests.'),
       el('div', { class: 'chipsrow' }, copyOrg),
