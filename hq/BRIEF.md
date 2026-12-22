@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 07:15 UTC (DISTRIBUTION Shorts fact check, clock cities) · Prev: 06:05 GROWTH 2027 H2 holidays · Prev2: 05:05 PLANNER §55
+Updated: 2026-12-22 07:01 UTC (DISTRIBUTION Shorts fact check, clock cities) · Prev: 06:05 GROWTH 2027 H2 holidays · Prev2: 05:05 PLANNER §55
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
