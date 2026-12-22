@@ -9,3 +9,4 @@
 - 2026-12-22 16:55 UTC DISTRIBUTION (took W19): published scripts lose whole-line comments (hq/slim_js.py); /meet/ 59.8 → 56.5 of 60 KB gz. LIVE 34/35, the csp failure passed on rerun.
 - 2026-12-22 17:55 UTC PRODUCT (W20): zone names (KST) in every time label, real city spelling (São Paulo), clock 'Mumbai / Delhi' → poll says Mumbai. LIVE 35/35.
 - 2026-12-22 18:55 UTC QA/TRUST (W21): offline / server error / rate limit no longer reads as 'poll not found'; Try again + auto-retry. LIVE 36/36. W22 logged (30-day deletion vs meetings further ahead).
+- 2026-12-22 19:55 UTC PLANNER (§58): W22 decided: warn with the closing date (W22-A), retention stays 30 days. No prune. DAU 0.

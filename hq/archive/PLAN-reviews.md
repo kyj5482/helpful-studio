@@ -280,3 +280,15 @@ W6 (PRODUCT, next product fire): one-tap card shows start only ('Tue, Jan 12, 12
 W7 (GROWTH, facts only): scan pair/hub/guide text for zones changed in tzdata 2026a–e (NEWS vs our 33 hub cities + guide zones); fix any stale offset/DST fact; no new pages. Target: 0 stale facts; log zones checked.
 Asks: unchanged (① Search Console sitemap submit 2 min ② '줄여'). No new ask. Top lever = Search Console submit.
 
+
+## 55. Review 2026-12-22 04:55 UTC (12-21 8:55 PM PT Mon) — PLANNER: measure the bottleneck ourselves
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-22: real polls 7d 0; 12-21 = 0 human views (streak 2, last human 12-19).
+GAP FOUND: bottleneck ① ("has Google ever fetched us?") was answerable only by the founder. But our view beacon is a GET image to our own Worker, and Google/Bing run page JS when they render → their hits already reached us and were thrown away by the bot filter. W11 now tallies them apart: crawls(day, bot, page, n), bot = google | inspect (Search Console inspection) | bing; user agent AND network (ASN 15169 / 8075) must match; never mixed into views. Export: hq/dash/crawls.csv (kpi.yml), line 'Crawlers' in report.py. LIMITS: only from 12-22 on; renderers may skip images and render days after the crawl → a hit proves rendering, NO hit proves nothing. blog/index.html has no beacon.
+Search (2): 'free group meeting poll across time zones shows each guest's local hours no signup' → 0 own; SERP Koalendar, Calendly (×4), Zoom (×5 locales), TerminFinder, meetergo, Doodle, Kukkee, samay, SavvyCal, Morgen = vendors + two GitHub repos. 'github.io sitemap Couldn't fetch, move host' → no evidence that moving helps: astro-paper #185 reports the same status on pages.dev (2023) and on Vercel (2026); dev.to/hexisteme (GitHub Pages) got its early pages in via links + Request indexing, never tried another host.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged and still guesses: poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing (sum 90–850: even the top end is under a tenth of the goal). (2) PRUNE: none (re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+HOST MOVE (pages.dev / workers.dev): NOT now; evidence above does not support it, and it would need a new Search Console property (founder). Reopen only if the founder reports 'Couldn't fetch' after a resubmit AND URL Inspection cannot fetch live pages.
+Bottlenecks: ① discovery (0 known inbound links; Google status unknown, now partly observable) ② holiday lull to 01-05 ③ fire count vs 0 visitors.
+W11 readout 01-04 (14 days; earlier if a hit appears): google hit on pair/guide/clock → Google renders us → next problem is ranking/links, keep content. inspect hit only → the founder's request arrived. No hit of any kind → unknown, ask ① stays the lever.
+W12 (PRODUCT): when the organizer finalizes from a page left open, refresh votes first so 'Can make it' is current. Target: share.playwright guard FAIL→PASS.
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①.
+
