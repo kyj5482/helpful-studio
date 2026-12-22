@@ -50,10 +50,9 @@ const svgEl = (tag, attrs = {}) => { const e = document.createElementNS('http://
 // ---------- time zone helpers & picker ----------
 const ZINFO = {}; GEO.zones.forEach(([id, lat, lon, country]) => ZINFO[id] = { id, lat, lon, country, city: id.split('/').pop().replace(/_/g, ' ') });
 if (!ZINFO[MY_TZ]) { const o = { id: MY_TZ, lat: 0, lon: 0, country: '', city: MY_TZ.split('/').pop().replace(/_/g, ' ') }; ZINFO[MY_TZ] = o; GEO.zones.push([MY_TZ, 0, 0, '']); }
-const ALIAS = { 'America/Los_Angeles': 'pst pdt pacific california la', 'America/New_York': 'est edt eastern new york nyc', 'America/Chicago': 'cst cdt central texas', 'America/Denver': 'mst mdt mountain colorado utah', 'America/Phoenix': 'arizona', 'America/Anchorage': 'alaska akst', 'Pacific/Honolulu': 'hawaii hst', 'Asia/Kolkata': 'ist india', 'Asia/Seoul': 'kst korea south korea', 'Asia/Tokyo': 'jst japan', 'Asia/Shanghai': 'china cst', 'Asia/Singapore': 'sgt', 'Asia/Dubai': 'uae gst', 'Europe/London': 'gmt bst uk britain england', 'Europe/Paris': 'cet cest france', 'Europe/Berlin': 'germany cet', 'Australia/Sydney': 'aest aedt australia', 'UTC': 'utc gmt zulu', 'America/Toronto': 'canada', 'America/Sao_Paulo': 'brazil brt', 'Africa/Johannesburg': 'sast south africa' };
-// 12-19: a guest typed as a city of another zone ('mumbai' → Asia/Kolkata) keeps that name in labels for this session. 12-22 W15: ~200 cities from cities.js, shared with the clock.
+// A guest typed as another city of a zone ('mumbai' → Asia/Kolkata) keeps that name in labels (cities.js, shared with the clock).
 const NICK = {};
-const nickOf = (id, q) => { const f = cityFold(q), own = cityFold(ZINFO[id] && ZINFO[id].city); return f.length > 1 && own.startsWith(f) || (ALIAS[id] || '').split(' ').includes(f) ? '' : cityHit(id, q); };
+const nickOf = (id, q) => cityHit(id, q);
 const setNick = (id, q) => { const n = nickOf(id, q); if (n) NICK[id] = n; else delete NICK[id]; };
 function zlabel(id) { const z = ZINFO[id] || { city: id }; return NICK[id] || z.city; }
 // Short grid tag per guest city: multi-word cities use initials (New York → NY, not 'NEW' which reads like a badge); dupes fall back to 4 letters.
@@ -69,24 +68,18 @@ function zabbr2(id) { const a = zabbr(id); return /^GMT[+-]/.test(a) ? '' : a; }
 function zfmt(iso, id) { return TZ.fmtFull(iso, id).replace(/ GMT[+-][\d:]+$/, ' ' + zlabel(id) + ' time'); }
 // 12-21 W6: one-tap card showed only the start ('12:00 AM PST') → add the end ('12:00 AM–1:00 AM PST') so a guest sees the whole block before one tap.
 function zfmtSpan(iso, id, min) { const a = TZ.fmtTime(iso, id), b = TZ.fmtTime(new Date(Date.parse(iso) + (min || 60) * 60000).toISOString(), id), f = zfmt(iso, id); return f.includes(a) ? f.replace(a, a + '–' + b) : f; }
-// 12-21 W9: city lists mixed 'GMT' (London) with 'GMT+9' or nothing (Seoul, Kolkata) → local name on the meeting's own date (KST, IST, CEST); 'GMT+8' stays only where no clear name exists.
+// Local zone name on the meeting's own date (KST, IST, CEST); 'GMT+8' stays only where no clear name exists.
 function zfull(iso, id) { return TZ.fmtFull(iso, id).replace(/ GMT[+-][\d:]+$/, m => ' ' + (zabbr(id, new Date(iso)) || m.trim())); }
 function znow(id) { return new Intl.DateTimeFormat('en-US', { timeZone: id, weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date()); }
 // Most-used zones first: ties in search and map bands go to the city people most likely mean ('sao' → São Paulo, not São Tomé).
 const ZPOP = ['America/Los_Angeles','America/New_York','America/Chicago','America/Denver','Europe/London','Europe/Paris','Europe/Berlin','Asia/Kolkata','Asia/Tokyo','Asia/Seoul','Asia/Shanghai','Asia/Singapore','Asia/Dubai','Australia/Sydney','Pacific/Auckland','America/Sao_Paulo','America/Toronto','America/Mexico_City','Africa/Johannesburg','Africa/Cairo','Africa/Lagos','Europe/Moscow','Asia/Karachi','Asia/Dhaka','Asia/Bangkok','Asia/Jakarta','Asia/Manila','Asia/Hong_Kong','Pacific/Honolulu','America/Anchorage','America/Phoenix','America/Halifax','America/Vancouver','America/Bogota','America/Lima','America/Argentina/Buenos_Aires','Europe/Madrid','Europe/Rome','Europe/Istanbul','Asia/Tehran','Asia/Kathmandu','Australia/Perth','Australia/Brisbane','Atlantic/Reykjavik','UTC'];
 const zrank = id => { const i = ZPOP.indexOf(id); return i < 0 ? 999 : i; };
+let ZROWS; // matching rules live in cities.js, shared with the clock
 function zsearch(q) {
-  q = q.trim().toLowerCase().replace(/\s+/g, ' ').replace(/^(utc|gmt) ?([+\-−])/, 'utc$2').replace('−', '-'); if (!q) return [];
-  const f = cityFold(q) || q, out = [];
-  for (const [id, , , country] of GEO.zones) {
-    const off = zoff(id).toLowerCase().replace('−', '-'); // 'utc+3', 'utc-5', 'utc+5:30'
-    const hay = (id.replace(/_/g, ' ') + ' ' + country + ' ' + (ALIAS[id] || '') + ' ' + zabbr(id) + ' ' + off).toLowerCase();
-    const city = cityFold((ZINFO[id] || { city: id }).city), hit = cityFold(cityHit(id, q));
-    let sc = -1; if (city === f || hit === f || (ALIAS[id] || '').split(' ').includes(q) || zabbr(id).toLowerCase() === q || off === q) sc = 0; else if (city.startsWith(f) || hit) sc = 1; else if (hay.includes(q) || cityFold(hay).includes(f)) sc = 2;
-    if (sc >= 0) out.push([sc, id]);
-  }
-  return out.sort((a, b) => a[0] - b[0] || zrank(a[1]) - zrank(b[1]) || a[1].localeCompare(b[1])).slice(0, 8).map(x => x[1]);
+  ZROWS = ZROWS || GEO.zones.map(z => z[0]).sort((a, b) => zrank(a) - zrank(b) || a.localeCompare(b)).map(id => [id, ZINFO[id].city, ZINFO[id].country, zabbr(id), TZ.offsetMin(Date.now(), id)]);
+  return cityFind(ZROWS, q).slice(0, 8).map(x => x[1]);
 }
+const NOCITY = 'No city found — try a big nearby city or a zone like CET, IST, UTC+3';
 function tzPicker(value, onChange) {
   const root = el('div'); let open = false, cur = value;
   const btn = el('button', { type: 'button', class: 'tzbtn', onclick: () => { open = !open; draw(); if (open) setTimeout(() => root.querySelector('input')?.focus(), 30); } });
@@ -99,7 +92,7 @@ function tzPicker(value, onChange) {
     const input = el('input', { type: 'text', placeholder: 'Search city, country or abbreviation (Seoul, KST, India, Pacific…)', autocomplete: 'off', 'aria-label': 'Search time zones' });
     const list = el('ul', { class: 'results', role: 'listbox' }); let hl = 0, res = [];
     const mine = el('button', { type: 'button', class: 'sec', onclick: () => pick(MY_TZ) }, 'Use my device time zone (' + zlabel(MY_TZ) + ')');
-    const showRes = () => { res = zsearch(input.value); hl = 0; list.replaceChildren(...res.map((id, i) => el('li', { class: i === hl ? 'hl' : '', role: 'option', onclick: () => pick(id, false, input.value) }, el('span', {}, el('b', {}, nickOf(id, input.value) || ZINFO[id].city), ' ', el('small', {}, (nickOf(id, input.value) ? ZINFO[id].city + ' time · ' : '') + ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); list.style.display = res.length ? '' : 'none'; };
+    const showRes = () => { res = zsearch(input.value); hl = 0; list.replaceChildren(...res.map((id, i) => el('li', { class: i === hl ? 'hl' : '', role: 'option', onclick: () => pick(id, false, input.value) }, el('span', {}, el('b', {}, nickOf(id, input.value) || ZINFO[id].city), ' ', el('small', {}, (nickOf(id, input.value) ? ZINFO[id].city + ' time · ' : '') + ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); if (!res.length && input.value.trim()) list.replaceChildren(el('li', { class: 'nomatch', 'aria-live': 'polite' }, NOCITY)); list.style.display = list.children.length ? '' : 'none'; };
     input.addEventListener('input', showRes);
     input.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + res.length) % Math.max(res.length, 1); [...list.children].forEach((c, i) => c.classList.toggle('hl', i === hl)); } else if (e.key === 'Enter' && res[hl]) { e.preventDefault(); pick(res[hl], false, input.value); } else if (e.key === 'Escape') { open = false; draw(); btn.focus(); } });
     list.style.display = 'none';
@@ -158,7 +151,7 @@ function calendar(dates, onChange, tzOf) {
     for (let d = 1; d <= n; d++) { const k = key(y, m, d); const b = el('button', { type: 'button', class: (dates.has(k) ? 'sel ' : '') + (k < tk ? 'past ' : '') + (k === tk ? 'today' : ''), 'aria-pressed': dates.has(k), ...(k < tk && !dates.has(k) ? { disabled: true, title: 'Already over in your time zone' } : {}), onclick: () => { dates.has(k) ? dates.delete(k) : dates.add(k); onChange(); draw(); } }, String(d)); grid.append(b); }
     root.replaceChildren(el('div', { class: 'calhead' }, el('button', { type: 'button', class: 'sec', 'aria-label': 'Previous month', onclick: () => { m--; if (m < 0) { m = 11; y--; } draw(); } }, '‹'), el('b', {}, new Date(y, m, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' })), el('button', { type: 'button', class: 'sec', 'aria-label': 'Next month', onclick: () => { m++; if (m > 11) { m = 0; y++; } draw(); } }, '›')), grid);
   }
-  // 12-15d: quick-pick chips ('Next week' on Dec 29 → Jan 4–8) left the calendar on the old month with nothing shown selected → jump to the month holding most picked days.
+  // Quick picks jump the calendar to the month holding most picked days.
   root.show = () => { const c = {}; [...dates].forEach(k => c[k.slice(0, 7)] = (c[k.slice(0, 7)] || 0) + 1); const best = Object.keys(c).sort((p, q) => c[q] - c[p] || (p < q ? -1 : 1))[0]; if (best) { y = +best.slice(0, 4); m = +best.slice(5, 7) - 1; } draw(); };
   draw(); root.redraw = draw; return root;
 }
@@ -200,7 +193,7 @@ function viewHome() {
   // Holiday note (12-15): 'Next week' in late Dec silently included Dec 25 → guests can't attend. Widely observed days only; one tap skips them.
   const HOL = { '12-25': 'Dec 25', '12-26': 'Dec 26', '01-01': 'Jan 1' };
   const holn = el('p', { class: 'holn', 'aria-live': 'polite' });
-  // 12-15b: UK/AU/NZ move weekend Christmas/Boxing/New Year days to the next Mon/Tue (2026: Boxing Day Sat → Mon Dec 28 off). Only when such a guest is in the poll. Not Ireland: its law does not move a weekend holiday (12-22 W13).
+  // UK/AU/NZ move weekend holidays to the next Mon/Tue; only when such a guest is in the poll. Not Ireland (its law does not).
   const SUBZ = /^(Europe\/London$|Australia\/|Pacific\/Auckland$)/;
   const subDays = y => { const wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay(), f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), o = [];
     const pair = (m, a, w) => { if (w === 6) o.push(f(m, a + 2), f(m, a + 3)); else if (w === 0) o.push(f(m, a + 2)); else if (w === 5) o.push(f(m, a + 3)); };
@@ -233,7 +226,7 @@ function viewHome() {
   const quickBtns = [];
   const drawG = () => { quickBtns.forEach(b => { const on = st.guests.includes(b.dataset.z); b.textContent = (on ? '✓ ' : '+ ') + zlabel(b.dataset.z); b.classList.toggle('added', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Added — tap to remove' : 'Add'; }); gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, (zabbr(id) && zabbr(id) !== zlabel(id) ? zlabel(id) + ' · ' + zabbr(id) : zlabel(id)) + ' ✕'))) };
   const ghlSet = n => { ghl = n; [...gres.children].forEach((c, k) => { const on = k === ghl && !c.classList.contains('nomatch'); c.classList.toggle('hl', on); c.setAttribute('aria-selected', on); }); const a = gres.children[ghl]; if (a && a.id) { gin.setAttribute('aria-activedescendant', a.id); a.scrollIntoView({ block: 'nearest' }); } else gin.removeAttribute('aria-activedescendant'); };
-  gin.addEventListener('input', () => { const r = gr = zsearch(gin.value); gres.replaceChildren(...r.map((id, k) => el('li', { id: 'gopt' + k, role: 'option', onclick: () => addG(id, gin.value) }, el('span', {}, el('b', {}, nickOf(id, gin.value) || ZINFO[id].city), ' ', el('small', {}, nickOf(id, gin.value) ? ZINFO[id].city + ' time · ' + ZINFO[id].country : ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); if (!r.length && gin.value.trim().length >= 3) gres.replaceChildren(el('li', { class: 'nomatch', 'aria-live': 'polite' }, 'No city found — try a big nearby city or a zone like CET, IST, UTC+3')); gres.style.display = gres.children.length ? '' : 'none'; gin.setAttribute('aria-expanded', !!r.length); ghlSet(0); });
+  gin.addEventListener('input', () => { const r = gr = zsearch(gin.value); gres.replaceChildren(...r.map((id, k) => el('li', { id: 'gopt' + k, role: 'option', onclick: () => addG(id, gin.value) }, el('span', {}, el('b', {}, nickOf(id, gin.value) || ZINFO[id].city), ' ', el('small', {}, nickOf(id, gin.value) ? ZINFO[id].city + ' time · ' + ZINFO[id].country : ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); if (!r.length && gin.value.trim()) gres.replaceChildren(el('li', { class: 'nomatch', 'aria-live': 'polite' }, NOCITY)); gres.style.display = gres.children.length ? '' : 'none'; gin.setAttribute('aria-expanded', !!r.length); ghlSet(0); });
   gin.addEventListener('keydown', e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && gr.length && gres.style.display !== 'none') { e.preventDefault(); ghlSet((ghl + (e.key === 'ArrowDown' ? 1 : -1) + gr.length) % gr.length); } else if (e.key === 'Enter') { const r = gres.style.display !== 'none' && gr.length ? gr : zsearch(gin.value); const id = r[r === gr ? ghl : 0]; if (id) { e.preventDefault(); addG(id, gin.value); } } else if (e.key === 'Escape' && gres.style.display !== 'none') { e.preventDefault(); gres.style.display = 'none'; gin.setAttribute('aria-expanded', 'false'); gin.removeAttribute('aria-activedescendant'); } });
   let recent = []; try { recent = JSON.parse(localStorage.getItem('recentGuests') || '[]'); } catch {}
   const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => { const b = el('button', { type: 'button', class: 'chipb', 'data-z': z, 'aria-pressed': 'false', onclick: () => { if (st.guests.includes(z)) { st.guests = st.guests.filter(x => x !== z); st.touched = false; drawG(); refresh(true); } else addG(z); } }, '+ ' + zlabel(z)); quickBtns.push(b); return b; });
@@ -310,11 +303,11 @@ function viewHome() {
     gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'anote', role: 'status' }, st.autoNote) : '', ghint, gwrap, el('p', { class: 'hint ghelp' }, matchMedia('(hover:none)').matches ? 'Tap a time to mark or unmark it; scrolling never selects. Drag the grip on a block edge to resize it. Days can have different hours.' : 'Click a time to mark or unmark it, or drag down a day to select a range (like Teams). Drag the grip on a block edge to resize it. Days can have different hours.'));
     decorate();
   }
-  // Floating 'Create poll' pill: the 24-row grid pushes the real button ~2 screens down at 390px; a clock/pair-link visitor tapped a day + hour and left (12-19). Shown only while the grid is on screen, a time is picked and the real button is off screen.
+  // Floating 'Create poll' pill: shown while the grid is on screen, a time is picked and the real button is off screen.
   const fc = el('button', { type: 'button', class: 'fcta', 'aria-hidden': 'true', tabindex: '-1' }, 'Create poll →'); let vis4 = false, visGo = false; const fcUpd = () => fc.classList.toggle('show', vis4 && !visGo && st.avail.size > 0);
   function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
   function countUpd() { const n = st.avail.size; summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(new Set([...st.avail].map(k => k.split('|')[0])).size) + ', in ' + zlabel(st.tz) + ' time.' : 'Tap the times you can meet in the grid.'; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
-  // Default name lists EVERY city incl. the organizer's ('Berlin · Singapore · Toronto meeting'): 'Meeting with Singapore' read oddly to the Singapore guest. Shown as the placeholder so the organizer sees what guests get.
+  // Default name lists every city incl. the organizer's; shown as the placeholder so the organizer sees what guests get.
   const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + ' meeting' : 'Meeting';
   function refresh(redraw) { if (redraw) { if (!st.touched) autoFill(); drawGrid(); } drawDsum(); drawHol(); countUpd(); title.placeholder = st.guests.length ? 'Default: ' + defTitle() : 'Optional — e.g. Project kickoff'; }
   const go = el('button', { type: 'button', class: 'big', onclick: async () => {
@@ -366,7 +359,7 @@ async function viewPoll(id, q) {
   let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { return el('div', { class: 'card err' }, 'Poll not found or expired. ' + e.message); }
   const poll = data.poll; let votes = data.votes;
   const org = q.get('o') || localStorage.getItem('org_' + id); const isOrg = !!org;
-  // 12-22: the organizer key stayed in the address bar → sharing the page URL (or the phone's Share button) let guests pick the final time or delete the poll. Once this browser holds the key, the bar shows the plain guest link.
+  // Once this browser holds the organizer key, the address bar shows the plain guest link: a shared page URL must never carry the key.
   if (q.get('o')) try { if (!localStorage.getItem('org_' + id)) localStorage.setItem('org_' + id, org); const h = '#/p/' + id; if (localStorage.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
   try { if (isOrg || localStorage.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
   let tz = MY_TZ; const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
@@ -378,7 +371,7 @@ async function viewPoll(id, q) {
   const sig = () => name.value.trim() + '|' + [...mine].sort().join(','); let savedSig = ''; pre.forEach(i => up(poll.slots[i]) && mine.add(poll.slots[i]));
   let quick = !isOrg && !!q.get('as') && pre.some(i => up(poll.slots[i])) && !poll.finalSlot ? 'ask' : '';
   const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => updBar() });
-  // 12-22: answers are stored per name → a 2nd 'Tom' silently replaced the first Tom's times. A name that is not known to be yours is checked first; replacing takes a second tap.
+  // Answers are stored per name: a name not known to be yours is checked first; replacing takes a second tap.
   let dupName = ''; const dupMsg = el('p', { class: 'dup', role: 'status' });
   const isMe = n => { try { return n === q.get('as') || n === localStorage.getItem('name_' + id); } catch { return n === q.get('as'); } };
   if (mv && !pre.length) savedSig = sig();
@@ -386,7 +379,7 @@ async function viewPoll(id, q) {
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
   let paint = null, noneArm = false;
   function setSlot(b, on) { const s = b.dataset.s; if (!s) return; on ? mine.add(s) : mine.delete(s); b.classList.toggle('mine', on); b.setAttribute('aria-pressed', on); updBar(); }
-  // 12-22 QA: a guest who saved after the organizer set the final time only got a 'This poll is closed' toast on a dead grid → show the final time and say the answer was not saved.
+  // Guest saved after the final time was set → show the final time and say the answer was not saved.
   let late = false;
   async function closedNow() {
     let d; try { d = await api('GET', '/api/polls/' + id); } catch { return false; } if (!d.poll.finalSlot) return false;
@@ -410,9 +403,9 @@ async function viewPoll(id, q) {
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''))),
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
   }
-  // 12-21 PRODUCT W5: LA guest's email link for a Seoul-morning slot read just '12:00 AM PST' → one tap saved a midnight answer unnoticed; quick card now flags night picks.
+  // Quick card flags night picks, so nobody one-taps a midnight answer unnoticed.
   // 12-18: native confirm() on an empty save → in-app two-tap (no default-looking dialogs; guests who can make none still answer).
-  // 12-19 PRODUCT: organizer's share screen showed the fixed 'Your name / Save my times' bar before any pick → a 2nd primary CTA next to 'Copy guest link'. Organizer sees it only after tapping a time.
+  // Organizer sees the name/save bar only after tapping a time (else a 2nd primary CTA next to 'Copy guest link').
   function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupName && dupName === name.value.trim() && !isMe(dupName); dupMsg.textContent = dup ? dupName + ' already answered this poll. Not you? Add an initial to your name.' : ''; dupMsg.hidden = !dup; saveBtn.textContent = done ? 'Saved ✓' : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || z.split('/').pop().replace(/_/g, ' '); }
@@ -466,7 +459,7 @@ async function viewPoll(id, q) {
       ownCard());
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar();
   }
-  // 12-22 W12: the pick used the answers loaded with the page → 'Can make it' could be hours old, and a time set on another device was overwritten. Re-read first; stop only when a new answer cannot make the picked time.
+  // Re-read answers before setting the final time; stop only when a new answer cannot make it.
   let news = '';
   const voteKey = v => v.name + '|' + [...v.slots].sort().join(',');
   async function pull() { const d = await api('GET', '/api/polls/' + id), old = new Set(votes.map(voteKey)); votes = d.votes; Object.assign(poll, d.poll); return votes.filter(v => !old.has(voteKey(v))); }

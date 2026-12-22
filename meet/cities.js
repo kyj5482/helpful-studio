@@ -2,13 +2,13 @@
 // zone: [country, 'City,City,…'] — '' = the zone's own city only (the clock adds it). Rule: a city goes under a zone ONLY if both have the same clock all year
 // (Calgary = Edmonton, never Denver). meet/cities.test.py checks zone ids, duplicates and clocks.
 window.CITY2={
-'America/New_York':['USA','Boston,Miami,Atlanta,Washington,Philadelphia,Pittsburgh,Orlando,Tampa,Charlotte,Raleigh,Baltimore,Cleveland,Columbus,Cincinnati,Jacksonville,Buffalo'],
+'America/New_York':['USA','Boston,Miami,Atlanta,Washington,Philadelphia,Pittsburgh,Orlando,Tampa,Charlotte,Raleigh,Baltimore,Cleveland,Columbus,Cincinnati,Jacksonville,Buffalo,Newark,Knoxville,Charleston'],
 'America/Detroit':['USA',''],
-'America/Chicago':['USA','Dallas,Houston,Austin,San Antonio,Fort Worth,Minneapolis,St. Louis,Kansas City,New Orleans,Nashville,Memphis,Milwaukee,Oklahoma City,Omaha'],
-'America/Denver':['USA','Salt Lake City,Albuquerque,Colorado Springs,El Paso'],
+'America/Chicago':['USA','Dallas,Houston,Austin,San Antonio,Fort Worth,Minneapolis,St. Louis,Kansas City,New Orleans,Nashville,Memphis,Milwaukee,Oklahoma City,Omaha,Pensacola,Wichita,Evansville,Bowling Green,Fargo,Sioux Falls'],
+'America/Denver':['USA','Salt Lake City,Albuquerque,Colorado Springs,El Paso,Rapid City,Scottsbluff'],
 'America/Phoenix':['USA','Tucson,Scottsdale'],
-'America/Los_Angeles':['USA','San Francisco,Seattle,San Diego,Las Vegas,San Jose,Portland,Sacramento,Oakland,Palo Alto,Reno'],
-'America/Edmonton':['Canada','Calgary'],'America/Winnipeg':['Canada',''],'America/Regina':['Canada','Saskatoon'],
+'America/Los_Angeles':['USA','San Francisco,Seattle,San Diego,Las Vegas,San Jose,Portland,Sacramento,Oakland,Palo Alto,Reno,Coeur d’Alene'],
+'America/Edmonton':['Canada','Calgary'],'America/Winnipeg':['Canada','Kenora'],'America/Regina':['Canada','Saskatoon'],
 'America/Toronto':['Canada','Montreal,Ottawa,Quebec City,Mississauga,Waterloo'],
 'America/Vancouver':['Canada','Victoria,Surrey'],
 'America/Mexico_City':['Mexico','Guadalajara,Puebla,Queretaro'],'America/Monterrey':['Mexico',''],'America/Tijuana':['Mexico',''],
@@ -41,7 +41,28 @@ window.CITY2={
 'Asia/Manila':['Philippines','Cebu,Davao,Makati,Quezon City'],
 'Australia/Melbourne':['Australia',''],'Australia/Sydney':['Australia','Canberra,Newcastle'],'Australia/Brisbane':['Australia','Gold Coast,Cairns'],'Australia/Darwin':['Australia',''],'Australia/Hobart':['Australia',''],
 'Pacific/Auckland':['New Zealand','Wellington,Christchurch']};
+// Other words people type → the cities they mean, best first (W18, 12-22). A state with two clocks lists a city for each: never pick one silently.
+(()=>{const SYN={};`et,est,edt,eastern=New York,Toronto|ct,cdt,central=Chicago|cst=Chicago,Shanghai|mt,mdt,mountain=Denver|mst=Denver,Phoenix|pt,pst,pdt,pacific=Los Angeles|akst,akdt,alaska=Anchorage|hst,hawaii=Honolulu|ast=Halifax|nst,ndt,newfoundland=St Johns
+gmt=London,UTC|bst,uk,gb,britain,great britain,england=London|utc,zulu=UTC|cet,cest,central european=Paris,Berlin,Madrid,Rome|eet,eest=Athens,Helsinki,Kyiv|wet=Lisbon|msk=Moscow|ist=Kolkata,Dublin,Jerusalem|gst,uae=Dubai|npt=Kathmandu|sgt=Singapore|hkt=Hong Kong|jst=Tokyo|kst,korea,south korea=Seoul|sast=Johannesburg|brt=Sao Paulo
+aest=Sydney,Brisbane|aedt=Sydney|acst=Adelaide,Darwin|acdt=Adelaide|awst=Perth|nzst,nzdt=Auckland|usa,us,united states=New York,Chicago,Denver,Los Angeles
+la=Los Angeles|ny,nyc=New York|sf,san fran,bay area=San Francisco|dc,virginia,maryland=Washington|washington=Washington,Seattle|philly,pennsylvania,delaware=Philadelphia|new jersey,nj=Newark|massachusetts=Boston|connecticut,maine,vermont,new hampshire,rhode island,west virginia=New York|georgia=Atlanta,Tbilisi|ohio=Columbus|north carolina=Charlotte|south carolina=Charleston|michigan=Detroit,Menominee|florida=Miami,Pensacola|tennessee=Nashville,Knoxville|kentucky=Louisville,Bowling Green|indiana=Indianapolis,Evansville
+texas=Dallas,El Paso|illinois,iowa,arkansas,mississippi,alabama=Chicago|wisconsin=Milwaukee|minnesota=Minneapolis|missouri=St. Louis|louisiana=New Orleans|kansas=Wichita,Denver|nebraska=Omaha,Scottsbluff|north dakota=Fargo,Denver|south dakota=Sioux Falls,Rapid City|colorado,wyoming,montana=Denver|utah=Salt Lake City|new mexico=Albuquerque|arizona=Phoenix|idaho=Boise,Coeur d’Alene|california=Los Angeles|nevada=Las Vegas|oregon=Portland,Boise
+ontario=Toronto,Kenora|quebec=Montreal|alberta=Edmonton|manitoba=Winnipeg|saskatchewan=Regina|bc,british columbia=Vancouver|nova scotia=Halifax|new brunswick=Moncton|scotland=Edinburgh|wales=Cardiff|northern ireland=Belfast|bavaria,bayern,münchen=Munich|holland=Amsterdam|nsw,new south wales=Sydney|victoria=Victoria,Melbourne|queensland=Brisbane|tasmania=Hobart|south australia=Adelaide|western australia=Perth|northern territory=Darwin
+köln=Cologne|praha=Prague|wien=Vienna|roma=Rome|milano=Milan|napoli=Naples|torino=Turin|firenze=Florence|venezia=Venice|genève,genf=Geneva|warszawa=Warsaw|lisboa=Lisbon|sevilla=Seville|københavn=Copenhagen|bruxelles,brussel=Brussels|den haag=The Hague|kiev,київ,киев=Kyiv|москва,moskva=Moscow|bombay=Mumbai|madras=Chennai|calcutta=Kolkata|burma,rangoon=Yangon
+서울,한국,首尔,首爾,ソウル=Seoul|부산=Busan|東京,东京,日本,도쿄=Tokyo|大阪,오사카=Osaka|京都=Kyoto|北京,베이징=Beijing|上海,中国,中國,상하이=Shanghai|香港,홍콩=Hong Kong|台北,臺北=Taipei|深圳=Shenzhen|广州,廣州=Guangzhou|新加坡,싱가포르=Singapore|뉴욕,纽约=New York|런던,伦敦=London|파리,巴黎=Paris|로스앤젤레스=Los Angeles|시드니=Sydney`.split(/[|\n]/).forEach(x=>{const[k,v]=x.split('=');k.split(',').forEach(a=>SYN[cityFold(a)]=v.split(',').map(cityFold))});
 // 'São', 'Zürich', 'Kraków', 'Łódź' = 'sao', 'zurich', 'krakow', 'lodz'
-window.cityFold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/[.'’]/g,'').replace(/\s+/g,' ').trim();
-// The city in this zone that the typed text means: exact name, else a name starting with it (2+ letters), else ''.
-window.cityHit=(zone,q)=>{q=cityFold(q);const c=CITY2[zone];if(!c||!c[1]||q.length<2)return '';const l=c[1].split(',');return l.find(x=>cityFold(x)===q)||l.find(x=>cityFold(x).startsWith(q))||''};
+function cityFold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/ø/g,'o').replace(/[.'’]/g,'').replace(/\s+/g,' ').trim()}
+const FC={},fc=s=>FC[s]??=cityFold(s);
+// One typing slip: a wrong, missing, extra or swapped letter ('sidney', 'newyork').
+const near=(a,b)=>{let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x===y.slice(1)||x.slice(1)===y||x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)};
+// How well typed text means this zone → [score, city]; lower is better, 9 = no match, city '' = the zone's own name.
+// 0 exact name · 1 other word for it · 3 name starts so · 4 a later word starts so · 5 start of an other word · 8 one typing slip
+const cityMatch=window.cityMatch=(zone,q,name)=>{const f=cityFold(q),c=CITY2[zone],own=[name||'',zone.split('/').pop().replace(/_/g,' ')].filter(Boolean).map(x=>[fc(x),'']),all=own.concat(c&&c[1]&&f.length>1?c[1].split(',').map(x=>[fc(x),x]):[]);
+  if(!f)return[9,''];const by=(n,t)=>{const h=all.find(x=>t(x[0]));return h&&[n,h[1]]},syn=(n,l)=>{for(let i=0;l&&i<l.length;i++){const h=by(n+i/100,x=>x===l[i]);if(h)return h}};
+  return by(0,x=>x===f)||syn(1,Object.hasOwn(SYN,f)&&SYN[f])||by(3,x=>x.startsWith(f))||by(4,x=>x.includes(' '+f))||f.length>2&&syn(5,SYN[Object.keys(SYN).find(k=>k.startsWith(f))])||f.length>4&&by(8,x=>near(f,x))||[9,'']};
+window.cityHit=(zone,q)=>cityMatch(zone,q)[1];
+// Search shared by both pickers. rows: [zone, name, country, abbreviation, UTC offset in minutes], most-used first → [[score, zone]…], best first.
+window.cityFind=(rows,q)=>{q=q.trim().replace(/−/g,'-').replace(/[+-]$/,'');const f=cityFold(q),m=/^(?:utc|gmt)? ?([+-]) ?(\d\d?)(?::?(\d\d))?:?$/i.exec(q),o=m&&(m[1]+1)*(m[2]*60+ +(m[3]||0));if(!f)return[];
+  const out=rows.map((r,i)=>{if(m)return[r[4]===o?0:9,r[0],i];let s=cityMatch(r[0],q,r[1])[0];const c=fc(r[2]);
+    if(s>2&&(c===f||r[3].toLowerCase()===f))s=2;else if(s>4&&c.split(/[^\p{L}\d]+/u).some(w=>w.startsWith(f)))s=4;else if(s>6&&f.length>3&&(fc(r[1])+' '+c+' '+fc(r[0].replace(/_/g,' '))).includes(f))s=6;return[s,r[0],i]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[2]-b[2]);
+  return out.length&&out[0][0]<8?out.filter(x=>x[0]<8):out};window.cityFold=cityFold})();
