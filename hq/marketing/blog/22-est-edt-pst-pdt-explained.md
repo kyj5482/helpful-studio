@@ -40,7 +40,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 
 ## A safe format
 
-"Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London, 2:00 AM Seoul next day)". Weekday, date, city. More habits are in [time zone meeting etiquette](../time-zone-meeting-etiquette/).
+"Thursday <!--until:2027-02-11-->Feb 11<!--/until--><!--span:2027-02-12:2027-06-10-->Jun 10<!--/span--><!--from:2027-06-11-->Dec 2<!--/from-->, 9:00 AM Los Angeles (5:00 PM London, <!--until:2027-02-11-->2:00 AM Seoul<!--/until--><!--span:2027-02-12:2027-06-10-->1:00 AM Seoul<!--/span--><!--from:2027-06-11-->2:00 AM Seoul<!--/from--> next day)". Weekday, date, city. More habits are in [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 
 ## Skip the conversion
 
@@ -67,6 +67,8 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 **Is Calgary on the same time as Denver?** Only from mid-March to early November. Since November 2026 Alberta keeps UTC−6 all year (tz database 2026e), while Denver drops back to MST (UTC−7). So Calgary is one hour ahead of Denver from November 1, 2026 to March 14, 2027 and again from November 7, 2027; between March 14 and November 7, 2027 they show the same clock time.
 
 **Is Winnipeg on the same time as Chicago?** Only in summer. Manitoba keeps UTC−5 all year since November 2026, so in winter (November 1, 2026 to March 14, 2027) Winnipeg is one hour ahead of Chicago and on the same clock time as New York and Toronto. From March 14 to November 7, 2027 Winnipeg matches Chicago again and is one hour behind New York.
+
+**Does northwestern Ontario still change its clocks?** Not west of 90° W. Ontario Regulation 333/26 keeps that part of the province (Kenora, Dryden, Sioux Lookout, Fort Frances) on UTC−5 all year from November 1, 2026, in step with Manitoba. Thunder Bay and the rest of Ontario still switch with Toronto. So Kenora shows the same clock time as Thunder Bay and Toronto in winter, and is one hour behind them from March 14 to November 7, 2027 (tz database 2026f notes). Kenora also matches Winnipeg all year, so pick Winnipeg if your calendar does not list it.
 
 **Do Saskatchewan and Yukon change their clocks?** No. Saskatchewan (Regina, Saskatoon) has stayed on UTC−6 all year for decades, and Yukon (Whitehorse) has stayed on UTC−7 all year since 2020. Since November 2026 that means Regina shows the same clock time as Calgary and Edmonton all year, and Whitehorse the same as Vancouver all year (tz database 2026e). Compared with the US, Regina matches Chicago in winter and Denver in summer; Whitehorse matches Denver in winter and Los Angeles in summer. In a poll, pick the city rather than typing "CST" or "MST".
 

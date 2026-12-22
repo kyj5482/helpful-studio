@@ -6,10 +6,10 @@ topic: meet
 ---
 # Time Zone Meeting Etiquette: Writing Invites Nobody Misreads
 
-**Short answer:** Always write the weekday, date, time and a city name, for example "Thursday Feb 11, 9:00 AM Los Angeles (5:00 PM London)". Abbreviations like EST or IST are ambiguous, and daylight saving shifts can move a recurring meeting by an hour for only some attendees.
+**Short answer:** Always write the weekday, date, time and a city name, for example "Thursday <!--until:2027-02-11-->Feb 11<!--/until--><!--span:2027-02-12:2027-06-10-->Jun 10<!--/span--><!--from:2027-06-11-->Dec 2<!--/from-->, 9:00 AM Los Angeles (5:00 PM London)". Abbreviations like EST or IST are ambiguous, and daylight saving shifts can move a recurring meeting by an hour for only some attendees.
 
 ## Write the time so it cannot be misread
-- Include weekday and date: "Thursday Feb 11", not "tomorrow".
+- Include weekday and date: "Thursday <!--until:2027-02-11-->Feb 11<!--/until--><!--span:2027-02-12:2027-06-10-->Jun 10<!--/span--><!--from:2027-06-11-->Dec 2<!--/from-->", not "tomorrow".
 - Name a city, not an abbreviation. "IST" can mean India, Israel or Ireland; "CST" can mean US Central or China. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
 - Show at least two zones for small groups, or send a poll so each person sees their own local time ([step-by-step: scheduling a meeting across time zones](../how-to-schedule-a-meeting-across-time-zones/)).
 - Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
@@ -44,11 +44,11 @@ These are holidays in only one or two of your attendees' countries, so the perso
 - **Monday Feb 15, 2027** is Presidents' Day in the US and Family Day in several Canadian provinces, including Ontario, Alberta and British Columbia.
 
 ## Spring 2027: holidays that collide with clock changes
-- **Easter weekend is Europe's clock-change weekend.** Good Friday is **Mar 26, 2027** and Easter Monday **Mar 29**, public holidays in much of Europe, Australia and New Zealand (Scotland observes Good Friday but not Easter Monday). The UK and EU spring forward on Easter Sunday **Mar 28**, while the US already moved on **Mar 14**. So for Mar 14–27 New York is 4 hours behind London instead of 5, and the first working day after the European change is a holiday in London, Paris and Sydney.
-- **Australia and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter. A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/clock/#dst).
+<!--until:2027-03-29-->- **Easter weekend is Europe's clock-change weekend.** Good Friday is **Mar 26, 2027** and Easter Monday **Mar 29**, public holidays in much of Europe, Australia and New Zealand (Scotland observes Good Friday but not Easter Monday). The UK and EU spring forward on Easter Sunday **Mar 28**, while the US already moved on **Mar 14**. So for Mar 14–27 New York is 4 hours behind London instead of 5, and the first working day after the European change is a holiday in London, Paris and Sydney.
+<!--/until-->- **Australia and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter. A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/clock/#dst).
 - **Ramadan is expected to begin around Feb 8, 2027**, with Eid al-Fitr on about Mar 9 or 10 (exact dates depend on the moon sighting and vary by country). Many offices in the Gulf shorten working hours during Ramadan and close for several days at Eid, so keep calls with the region short and early in the local day.
-- **Japan's Golden Week:** Thursday Apr 29 and Monday May 3 to Wednesday May 5, 2027 are holidays, and many people take the whole stretch off. China's Labour Day break also falls around May 1–5.
-- **Monday May 3, 2027** is the UK's early May bank holiday; **Monday May 31** is Memorial Day in the US and the UK's spring bank holiday.
+<!--until:2027-05-05-->- **Japan's Golden Week:** Thursday Apr 29 and Monday May 3 to Wednesday May 5, 2027 are holidays, and many people take the whole stretch off. China's Labour Day break also falls around May 1–5.
+<!--/until-->- **Monday May 3, 2027** is the UK's early May bank holiday; **Monday May 31** is Memorial Day in the US and the UK's spring bank holiday.
 
 <!--until:2027-01-04-->When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.<!--/until--><!--from:2027-01-05-->When you build a poll in [Overlap](../../meet/), the days step flags the one-country holidays above (Jan 11, Jan 18, Jan 26, Feb 8, Feb 15) when a guest is in that country, and removes them in one tap.<!--/from-->
 
