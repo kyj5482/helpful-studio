@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 09:08 UTC (QA + W14 holidays through Dec 2027) · Prev: 08:04 PRODUCT W12+W13 fresh answers before finalizing · Prev2: 07:01 DISTRIBUTION Shorts fact check, clock cities
+Updated: 2026-12-22 10:05 UTC (PLANNER §56: city search gap → W15) · Prev: 09:08 QA + W14 holidays through Dec 2027 · Prev2: 08:04 PRODUCT W12+W13
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -30,15 +30,15 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 32 jobs, 8 at a time: LIVE ~1.2 min; a11y runs as 2 jobs, light/dark; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
-## State (12-22 PLANNER §55)
+## State (12-22 PLANNER §56)
+- §56 (12-22 09:55): LIVE check: 30 of 50 big cities not findable on /meet/ (Calgary, Barcelona, Osaka…), 30 of 50 on the clock → W15. No prune. DAU 0 → gap 10,000. 'Only correct answer' for Vancouver–LA is obsolete (savvytime is right too).
 - §55 (12-22 04:55): 12-21 = 0 humans (streak 2). DAU 0 → gap 10,000. No prune, no host move (pages.dev and Vercel report 'Couldn't fetch' too). W11 shipped: crawler tally, readout 01-04.
 - §54 (19:55) CORRECTIONS: site is 15 DAYS old (repo created 12-06), never write 52–59 days. Sitemap was ALREADY submitted 12-06 (status "Couldn't fetch", never re-checked) → never ask to "submit"; ask for STATUS + Request indexing. WebSearch "0 own" = not ranking there, not proof of 0 indexed. Current Google status UNKNOWN. No prune. DAU 0 → gap 10,000.
-- §53 (14:55): no new data; long-tail 'best time to meet Seoul and London overlap table' → 0 own, universaltimedate per-pair pages rank → format OK, blocker = discovery. Invite loop exists. No prune. DAU 0 → gap 10,000. Queued W6/W7.
 - Humans: 0 on 12-20 and 12-21 (streak 2; last human view 12-19). KPI row 12-22: real polls 7d 0, votes 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results.
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-W12/W13 DONE 12-22 07:55 (fresh answers before the final time; Dublin dropped from Dec 28).
+W15 (PRODUCT, TOP, before Jan 5): one shared city→zone list (~150) for BOTH pickers, label keeps the typed name; clock gets 'already in your list'/'no city found' text; never map to a zone with a different clock (Calgary = America/Edmonton, not Denver). Target 0 of 50 missing + guards FAIL→PASS; city list, limits and traps in PLAN §56. W12/W13 DONE.
 W14 DONE 12-22 08:55 (table N[2027] inside natDays in meet/app.js; holiday-dates.test.js FAILS from 2027-10-01 until 2028 is added). Leftover, optional: China (check the State Council 2027 notice first).
 W11. Every DISTRIBUTION/PLANNER fire: read the 'Crawlers' line of report.py; readout 01-04 (rules in PLAN §55). A first google/bing/inspect hit = tell the founder.
 W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f; 2027 H2 holidays DONE 12-22 05:55; example dates run out 2027-12-02.
@@ -53,7 +53,7 @@ W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST;
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-22 09:55 PLANNER §56: docs only; W15 queued, N8 logged. 09:25 DISTRIBUTION fire left no commit.
 - 12-22 08:55 QA: regression clean; W14 shipped; Lunar New Year in Korea = Sun Feb 7, 2027 (was Feb 6) fixed in guide + llms; LIVE 32/32. 08:25 GROWTH fire left no commit.
 - 12-22 07:55 PRODUCT: W12 + W13 shipped; LIVE 32/32 + real-API check. 07:25 PLANNER fire left no commit.
 - 12-22 06:55 DISTRIBUTION: Shorts S18–S33 corrected; world clock +9 cities (Nepal, Iran, Adelaide…) and India's old zone name fixed; LIVE 32/32. 06:25 QA fire left no commit.
-- 12-22 05:55 GROWTH: June–Dec 2027 holidays (guide + llms), Ireland Dec 28 claim corrected; LIVE crawl/two-minute/holiday PASS. 05:25 PRODUCT fire left no commit.
