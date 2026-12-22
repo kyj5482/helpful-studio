@@ -166,3 +166,4 @@
 - 2026-12-22 04:55 UTC PLANNER §55: W11 crawler tally shipped; no prune, no host move; W12 queued. LIVE 32/32.
 - 2026-12-22 05:55 UTC GROWTH: June–December 2027 holidays in etiquette guide + llms; Ireland Dec 28 claim corrected (llms, kit ④). LIVE crawl, two-minute, holiday PASS.
 - 2026-12-22 06:55 UTC DISTRIBUTION: Shorts S18–S33 fact check (fixes in files); world clock +9 cities and old zone names fixed. LIVE 32/32.
+- 2026-12-22 07:55 UTC PRODUCT: W12 answers re-read before the final time is set, never overwrites a time set elsewhere; W13 no Dec 28 day off for Dublin. LIVE 32/32.
