@@ -31,6 +31,8 @@ jobs:
       - run: mkdir _site && cp -r index.html deductions overtime car-loan w4-deductions feedback meet tipped-occupations blog robots.txt sitemap.xml llms.txt llms-full.txt googlee1b207e61060d648.html 86996c2b254ee11b1465930b7606db48.txt 404.html v.js .nojekyll _site/
       # dev-only files (tests, QA scripts, screenshots) are not part of the public site
       - run: find _site -type f \( -name '*.playwright.js' -o -name '*.test.js' -o -name '*.test.mjs' -o -name '*.py' -o -name '*.sh' -o -path '*/shots/*' \) -print -delete
+      # whole-line // comments stay in the repo but are not sent to visitors (W19: ~3.6 KB gz off /meet/)
+      - run: python3 hq/slim_js.py _site
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       # deploy-pages sometimes cannot see the just-uploaded artifact yet
