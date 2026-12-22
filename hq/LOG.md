@@ -1,4 +1,3 @@
-- 2026-12-21 15:55 UTC GROWTH W7: tz 2026a–e scan → NWT/Nunavut FAQ (EST/PST guide) + llms line; crawl PASS.
 - 2026-12-21 17:55 UTC PRODUCT: organizer zone on guests' final card (polls.tz/orgTz) + names-only 'Can make it'.
 - 2026-12-21 18:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/note-400 OK; CI 30/30; cost $0. No code change.
 - 2026-12-21 20:59 UTC GROWTH: W8 self-rolling guide example dates + Cuba tz 2026f facts; no new pages.
@@ -10,3 +9,4 @@
 - 2026-12-22 02:55 UTC PRODUCT: organizer key removed from the address bar; same-name answers need a second tap to replace; share.playwright.js added. LIVE 31/31.
 - 2026-12-22 03:55 UTC QA: late guest save (after the final time is set) now shows the final time and says the answer was not added; guard in share.playwright.js; qa-all.sh faster, same checks. LIVE 31/31.
 - 2026-12-22 04:55 UTC PLANNER §55: W11 crawler tally shipped; no prune, no host move; W12 queued. LIVE 32/32.
+- 2026-12-22 05:55 UTC GROWTH: June–December 2027 holidays in etiquette guide + llms; Ireland Dec 28 claim corrected (llms, kit ④). LIVE crawl, two-minute, holiday PASS.
