@@ -14,6 +14,7 @@ r = await call('POST', '/api/polls', 'null', '2.2.2.3'); ok(r.status === 400, 'J
 r = await call('POST', '/api/polls', '{bad', '2.2.2.4'); ok(r.status === 400, 'bad JSON -> 400');
 const big = Array.from({ length: 200 }, (_, i) => new Date(BASE + i * 1800000).toISOString());
 r = await call('POST', '/api/polls', JSON.stringify({ title: 'T'.repeat(120), slots: big, duration: 60 }), '3.3.3.3'); const j = await r.json(); ok(r.status === 200 && j.id, 'max legit poll (200 slots, 120-char title) accepted');
+r = await call('GET', `/api/polls/${j.id}`, null, '3.3.3.6'); { const p = (await r.json()).poll; ok(Date.parse(p.closes) === rows.get(j.id).updated + 30 * 86400000 && !('closes' in rows.get(j.id)), 'poll tells when it closes (last activity + 30 days), nothing new stored'); }
 r = await call('PUT', `/api/polls/${j.id}/votes`, JSON.stringify({ name: 'A', slots: Array(401).fill(slot) }), '3.3.3.4'); ok(r.status === 400, 'vote with >400 slots -> 400');
 r = await call('PUT', `/api/polls/${j.id}/votes`, JSON.stringify({ name: 'A', slots: big, tz: 'Asia/Seoul' }), '3.3.3.5'); ok(r.status === 200, 'legit vote accepted');
 for (const d of [15, 75, 105, 225, 240]) { r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: d }), '4.4.4.' + d); ok(r.status === 200, `stepper length ${d} min accepted`); }
