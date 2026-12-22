@@ -1,6 +1,3 @@
-- 2026-12-22 08:02 UTC PRODUCT: organizer page left open while a guest answers, then 'Pick this time'; 390/1000 screenshots read, real API too.
-  Leak: the time was set from old answers; a guest who had just said no was missing from 'Can't make it', and a time set on another device was replaced.
-  Fix: re-read first; a new 'can't' stops the pick with a named notice above the list, second tap sets it; tab return refreshes. Guard: share.playwright (FAIL pre-fix, PASS fix).
 - 2026-12-22 09:05 UTC QA: days step with Seoul / Tokyo + Seoul + Toronto guests at 390/1000, screenshots read.
   Leak: 'Next week' over Korea's Lunar New Year or any 2027 holiday after February gave no warning; a day off in two countries could name only one.
   Fix: 2027 holiday table incl. Korea, one label with every affected guest city; Skip still removes them in one tap. Guard: holiday.playwright + holiday-dates (FAIL pre-fix, PASS fix).
@@ -13,3 +10,6 @@
 - 2026-12-22 13:05 UTC PRODUCT/W17: opened a poll a day late as guest, email guest and organizer; 390/1000 screenshots read.
   Leak: yesterday's times looked like any other and led 'Best times' with a 'Pick this time' button.
   Fix: only coming times, a line saying how many are hidden, plain words when all are gone. Guard: past.playwright (FAIL pre-fix, PASS fix).
+- 2026-12-22 14:03 UTC QA/W17 server side: real API poll whose first time passed during the test, guest saves again; 390/1000 screenshots read.
+  Leak: re-saving silently wiped the guest's earlier yes for the passed time; the API took a final time in the past.
+  Fix: passed answers frozen as stored, past final time refused in plain words. Guard: worker.test.mjs (FAIL pre-fix, PASS fix).
