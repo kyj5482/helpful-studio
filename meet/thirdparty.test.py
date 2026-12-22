@@ -23,6 +23,7 @@ for f in ("meet/index.html", "meet/clock/index.html"):
 DISCLOSE = {"polls": {"title": "Poll title", "slots": "time options offered", "duration": "meeting length", "org_hash": "scrambled (hashed) copy of the organizer key", "final_slot": "final time", "created": "when the poll was created", "updated": "last updated", "ref": "how the organizer found Overlap", "tz": "organizer's time zone", "id": "poll ID"},
   "votes": {"name": "Guest names", "slots": "votes", "tz": "guest's time zone", "updated": "each answer were last updated", "poll_id": "poll ID"},
   "views": {"day": "date", "page": "page type", "ref": "one-word source", "n": "daily tally"},
+  "crawls": {"day": "date", "bot": "crawler name", "page": "page type", "n": "daily tally"},
   "notes": {"id": "Anonymous notes", "day": "date", "page": "which page you came from", "text": "note text"}}
 for t, body in re.findall(r"CREATE TABLE IF NOT EXISTS (\w+) \((.*?)\n\);", (R / "meet-api/schema.sql").read_text(), re.S):
     for c in re.findall(r"(?:^|,)\s*(\w+) (?:TEXT|INTEGER|REAL|BLOB)", body):

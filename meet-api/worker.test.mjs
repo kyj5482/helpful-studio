@@ -1,8 +1,8 @@
 // Offline checks for the Overlap API worker (no Cloudflare needed): node meet-api/worker.test.mjs
 import worker, { cleanNote } from './worker.js';
 const rows = new Map();
-const VIEWS = [], NOTES = [];
-const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
+const VIEWS = [], NOTES = [], CRAWLS = [];
+const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO crawls')) CRAWLS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
 const env = { DB };
 const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua, 'Accept-Language': 'en-US,en;q=0.9' } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
@@ -38,6 +38,13 @@ r = await call('GET', '/api/v?p=meet&r=social', null, '7.7.7.7', 'Mozilla/5.0 (i
   await v({ 'Accept-Language': 'en-US', 'Sec-CH-UA': '"Chromium";v="120", "HeadlessChrome";v="120"' }); ok(VIEWS.length === 2, 'X3 Sec-CH-UA HeadlessChrome not counted');
   await v({}); ok(VIEWS.length === 2, 'X3 no Accept-Language not counted');
   await v({ 'Accept-Language': 'ko-KR', 'Sec-CH-UA': '"Chromium";v="120", "Google Chrome";v="120"' }); ok(VIEWS.length === 3, 'X3 real phone with Accept-Language counted'); VIEWS.pop(); }
+{ const hit = async (ua, asn, q = 'p=pair') => { const req = new Request('https://x/api/v?' + q, { headers: { 'CF-Connecting-IP': '7.7.8.1', 'User-Agent': ua } }); Object.defineProperty(req, 'cf', { value: { asn } }); return (await worker.fetch(req, env)).status; };
+  const G = 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/141.0 Safari/537.36', V = VIEWS.length;
+  await hit(G, 15169); ok(CRAWLS.length === 1 && CRAWLS[0][1] === 'google' && CRAWLS[0][2] === 'pair', 'W11 Googlebot from Google network tallied');
+  await hit('Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)', 15169); ok(CRAWLS[1]?.[1] === 'inspect', 'W11 Search Console inspection tallied apart');
+  await hit('Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)', 8075); ok(CRAWLS[2]?.[1] === 'bing', 'W11 bingbot tallied');
+  await hit(G, 396982); await hit(G, undefined); await hit(G + ' HSQA', 15169); await hit('Mozilla/5.0 Chrome/141', 15169); await hit(G, 15169, 'p=evil'); ok(CRAWLS.length === 3, 'W11 spoofed UA / agent / plain browser / unknown page not tallied');
+  ok(VIEWS.length === V, 'W11 crawlers never count as human views'); }
 for (let i = 0; i < 31; i++) await call('GET', '/api/v?p=hub', null, '7.7.7.5'); ok(VIEWS.length === 32, 'view limiter: 30/min/IP counted, rest dropped');
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60 }), '7.7.7.5'); ok(r.status === 200, 'views do not eat the write limit');
 r = await call('POST', `/api/polls/${j.id}/delete`, JSON.stringify({ orgToken: 'wrong' }), '8.8.8.1'); ok(r.status === 403 && rows.has(j.id), 'delete with wrong organizer token -> 403, poll kept');
