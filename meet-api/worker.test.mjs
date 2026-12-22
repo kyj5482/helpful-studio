@@ -2,7 +2,7 @@
 import worker, { cleanNote } from './worker.js';
 const rows = new Map(), VOTES = new Map();
 const VIEWS = [], NOTES = [], CRAWLS = [];
-const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('UPDATE polls SET final_slot')) rows.get(a[2]).final_slot = a[0]; if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO crawls')) CRAWLS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM votes WHERE poll_id=? AND name=?') ? VOTES.get(a.join('|')) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('INSERT INTO votes')) VOTES.set(q.a[0] + '|' + q.a[1], { slots: q.a[2] }); else if (q.sql.startsWith('UPDATE polls SET updated')) rows.get(q.a[1]).updated = q.a[0]; else if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
+const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('UPDATE polls SET final_slot')) rows.get(a[2]).final_slot = a[0]; if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO crawls')) CRAWLS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM votes WHERE poll_id=? AND name=?') ? VOTES.get(a.join('|')) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('INSERT INTO votes')) VOTES.set(q.a[0] + '|' + q.a[1], { slots: q.a[2], updated: q.a[3] }); else if (q.sql.startsWith('DELETE FROM votes WHERE poll_id=? AND name=?')) { const k = q.a[0] + '|' + q.a[1]; if (VOTES.get(k)?.updated === q.a[2]) VOTES.delete(k); } else if (q.sql.startsWith('UPDATE polls SET updated')) rows.get(q.a[1]).updated = q.a[0]; else if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
 const env = { DB };
 const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua, 'Accept-Language': 'en-US,en;q=0.9' } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
@@ -81,5 +81,24 @@ while (NOTES.length < 50) NOTES.push(['d', 'meet', 'x']); r = await call('POST',
     v = await vote(p.id, 'Bo', [s[0], s[1]]); ok(v[0] === 200 && v[1].join() === s[1], 'new yes for a passed time not stored');
     const r1 = await fin(p, s[0]); ok(r1.status === 400 && /passed/.test((await r1.json()).error) && !rows.get(p.id).final_slot, 'final time in the past -> 400, poll still open');
     const r2 = await fin(p, s[1]); ok(r2.status === 200 && rows.get(p.id).final_slot === s[1], 'coming final time accepted');
+  } finally { Date.now = realNow; } }
+{ // W24: a guest can fix their own name; nobody can remove an answer by knowing a name
+  let n = 0, t = Date.now(); const realNow = Date.now, H = 3600000, s = [0, 1, 2].map(i => new Date(BASE + i * 24 * H).toISOString());
+  const p = await (await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: s, duration: 60 }), '12.0.0.1')).json();
+  const put = async b => { t += 1000; Date.now = () => t; const r = await call('PUT', `/api/polls/${p.id}/votes`, JSON.stringify(b), '12.0.1.' + ++n); return r.json(); };
+  const has = x => VOTES.has(p.id + '|' + x), of = x => JSON.parse(VOTES.get(p.id + '|' + x).slots).sort().join();
+  try {
+    const a = await put({ name: 'Tmo', slots: [s[0], s[1]] }); ok(/^[0-9a-f]{64}$/.test(a.key || ''), 'W24 first save returns a key');
+    let b = await put({ name: 'Tom', slots: [s[1]], was: 'Tmo', key: a.key }); ok(b.renamed && b.key && !has('Tmo') && of('Tom') === s[1], 'W24 own key: name fixed, one answer left');
+    const c = await put({ name: 'Eve', slots: [], was: 'Tom' }), d = await put({ name: 'Eve2', slots: [], was: 'Tom', key: c.key }), e = await put({ name: 'Eve3', slots: [], was: 'Tom', key: a.key });
+    ok(!c.renamed && !d.renamed && !e.renamed && has('Tom') && of('Tom') === s[1], 'W24 no key, own key of another name, old key: Tom stays');
+    const f = await put({ name: 'Tom', slots: [s[2]] }); ok(!f.key && of('Tom') === s[2], 'W24 replacing by name alone (as before) gives no key');
+    const g = await put({ name: 'Tim', slots: [], was: 'Tom', key: b.key }); ok(!g.renamed && has('Tom'), 'W24 key is dead once the answer was replaced');
+    const z1 = await put({ name: 'Zed', slots: [] }); await put({ name: 'Zoe', slots: [], was: 'Zed', key: z1.key }); await put({ name: 'Zed', slots: [s[0]] });
+    const h = await put({ name: 'X', slots: [], was: 'Zed', key: z1.key }); ok(!h.renamed && has('Zed'), 'W24 key from an earlier use of the same name cannot remove the later guest');
+    const i = await put({ name: 'Ina', slots: [s[0], s[1]] }), i2 = await put({ name: 'Ina', slots: [s[0]], was: 'Ina', key: i.key }); ok(i2.key && i2.key !== i.key && !i2.renamed, 'W24 saving again under the same name renews the key');
+    t = BASE + H; const j2 = await put({ name: 'Ines', slots: [s[2]], was: 'Ina', key: i2.key }); ok(j2.renamed && !has('Ina') && of('Ines') === [s[0], s[2]].join(), 'W24 picks for passed times move with the name');
+    for (const bad of [{ was: 5, key: 'x' }, { was: 'Ines', key: {} }, { was: 'Nobody', key: j2.key }]) { const r = await put({ name: 'Q', slots: [], ...bad }); ok(r.ok && !r.renamed && has('Ines'), 'W24 malformed proof ignored'); }
+    const raw = await (await call('GET', `/api/polls/${p.id}`, null, '12.0.2.1')).text(); ok(!/org_hash|updated|key/.test(raw), 'W24 the poll answer exposes nothing a key is made of');
   } finally { Date.now = realNow; } }
 console.log(fail ? `WORKER TEST FAIL (${fail})` : 'WORKER TEST PASS'); process.exit(fail ? 1 : 0);

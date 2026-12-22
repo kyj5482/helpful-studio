@@ -7,6 +7,9 @@ const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALPH
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
+// W24 12-22: proof that this answer is yours, so a guest can fix a typo in their name. Names are public to everyone with the link, so a name alone
+// must never remove an answer. Computed, not stored: the organizer hash never leaves the server, and the save time makes each key die with the next save.
+const voteKey = (poll, name, updated) => sha(['vote', poll.org_hash, poll.id, updated, name].join('|'));
 const realTime = s => typeof s === 'string' && ISO.test(s) && Number.isFinite(Date.parse(s)); // '2027-13-40T…' fits the pattern but is no date; formatting it throws
 // Coarse acquisition channel (enum only, no URL/referrer/PII) so the founder can see which posts bring real organizers
 const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web']);
@@ -112,14 +115,19 @@ export default {
       if (!mine) return err('Invalid slots');
       const vtz = /^[A-Za-z0-9_\/+-]{1,40}$/.test(String(body.tz || '')) ? String(body.tz) : null;
       const cnt = await env.DB.prepare('SELECT COUNT(*) c FROM votes WHERE poll_id=?').bind(id).first();
-      const exists = await env.DB.prepare('SELECT slots FROM votes WHERE poll_id=? AND name=?').bind(id, name).first();
-      if (!exists && cnt.c >= 60) return err('This poll has reached its 60-person limit');
+      const find = n => env.DB.prepare('SELECT slots,updated FROM votes WHERE poll_id=? AND name=?').bind(id, n).first();
+      const exists = await find(name), was = typeof body.was === 'string' ? body.was : '';
+      const old = !was || !body.key ? null : was === name ? exists : await find(was);
+      const owner = !!old && body.key === await voteKey(row, was, old.updated), renamed = owner && was !== name;
+      if (!exists && !renamed && cnt.c >= 60) return err('This poll has reached its 60-person limit');
       // 12-22: the page shows only coming times, so a re-save used to wipe the guest's picks for passed ones. Passed answers are frozen: kept as stored, never added.
-      if (exists) mine.push(...JSON.parse(exists.slots).filter(s => !up(s)));
+      for (const r of [exists, renamed && old]) if (r) mine.push(...JSON.parse(r.slots).filter(s => !up(s) && !mine.includes(s)));
       await env.DB.batch([
         env.DB.prepare('INSERT INTO votes (poll_id,name,slots,updated,tz) VALUES (?,?,?,?,?) ON CONFLICT(poll_id,name) DO UPDATE SET slots=excluded.slots, updated=excluded.updated, tz=excluded.tz').bind(id, name, JSON.stringify(mine), now, vtz),
+        ...(renamed ? [env.DB.prepare('DELETE FROM votes WHERE poll_id=? AND name=? AND updated=?').bind(id, was, old.updated)] : []),
         env.DB.prepare('UPDATE polls SET updated=? WHERE id=?').bind(now, id)]);
-      return json({ ok: true });
+      // A key only for a new name or its proven owner: replacing someone's answer by name must not also hand over the right to remove it.
+      return json({ ok: true, renamed, ...(!exists || (owner && !renamed) ? { key: await voteKey(row, name, now) } : {}) });
     }
     if (req.method === 'POST' && sub === 'finalize') {
       if (!body.orgToken || await sha(String(body.orgToken)) !== row.org_hash) return err('Not the organizer', 403);
