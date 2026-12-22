@@ -163,3 +163,6 @@
 - 2026-12-22 01:55 UTC DISTRIBUTION: kit fact audit; S16 script no longer contradicts its page; storage claims in kit + guide 17 complete, guarded. Local 29/29.
 - 2026-12-22 02:55 UTC PRODUCT: organizer key removed from the address bar; same-name answers need a second tap to replace; share.playwright.js added. LIVE 31/31.
 - 2026-12-22 03:55 UTC QA: late guest save (after the final time is set) now shows the final time and says the answer was not added; guard in share.playwright.js; qa-all.sh faster, same checks. LIVE 31/31.
+- 2026-12-22 04:55 UTC PLANNER §55: W11 crawler tally shipped; no prune, no host move; W12 queued. LIVE 32/32.
+- 2026-12-22 05:55 UTC GROWTH: June–December 2027 holidays in etiquette guide + llms; Ireland Dec 28 claim corrected (llms, kit ④). LIVE crawl, two-minute, holiday PASS.
+- 2026-12-22 06:55 UTC DISTRIBUTION: Shorts S18–S33 fact check (fixes in files); world clock +9 cities and old zone names fixed. LIVE 32/32.
