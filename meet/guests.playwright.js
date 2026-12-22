@@ -16,6 +16,14 @@ const { chromium } = require('playwright');
     ok(/^Sao Paulo/.test(first.trim()), vw + 'px search "sao": first result is Sao Paulo (' + first.trim().slice(0, 20) + ')');
     await p.fill(gi, 'xyzq'); ok(await p.isVisible('.results li.nomatch'), vw + 'px search with no match shows a "No city found" hint');
     for (const [qq, want] of [['utc+3', 'Moscow'], ['UTC -5', ''], ['ist', 'Kolkata']]) { await p.fill(gi, qq); const t = (await p.textContent('.results li >> nth=0')).trim(); ok(!/No city found/.test(t) && t.includes(want), vw + 'px search "' + qq + '" finds a zone (' + t.slice(0, 24) + ')'); }
+    // W15 (12-22): 50 big cities are all found and the first row carries the typed name (30 of 50 were missing).
+    const miss = []; for (const c of ['Calgary','Ottawa','Montreal','Atlanta','Austin','Washington','Philadelphia','Las Vegas','Salt Lake City','Hyderabad','Chennai','Pune','Shenzhen','Hanoi','Munich','Barcelona','Milan','Geneva','Edinburgh','Manchester','Tel Aviv','Abu Dhabi','Doha','Cape Town','Rio de Janeiro','Osaka','Busan','Cebu','Lahore','Krakow','Edmonton','Winnipeg','Kuala Lumpur','Seattle','Boston','Mumbai','Beijing','Toronto','Vancouver','Mexico City','Bogota','Lima','Berlin','Zurich','Warsaw','Istanbul','Nairobi','Jakarta','Melbourne','Auckland']) { await p.fill(gi, c); const t = (await p.textContent('.results li >> nth=0')).trim(); if (!t.startsWith(c)) miss.push(c + '→' + t.slice(0, 20)); }
+    ok(!miss.length, vw + 'px 50 big cities found by name (missing ' + miss.length + ': ' + miss.join(', ') + ')');
+    for (const [qq, want] of [['kraków', 'Krakow'], ['são paulo', 'Sao Paulo'], ['barc', 'Barcelona']]) { await p.fill(gi, qq); const t = (await p.textContent('.results li >> nth=0')).trim(); ok(t.startsWith(want), vw + 'px search "' + qq + '" → ' + want + ' (' + t.slice(0, 24) + ')'); }
+    await p.fill(gi, 'busan'); await p.press(gi, 'Enter'); ok(/Busan has the same time as Seoul/.test(await p.textContent('#toast')), vw + 'px a city in your own zone says so (' + await p.textContent('#toast') + ')');
+    await p.fill(gi, 'calgary'); if (out) await p.screenshot({ path: out + '/calgary-' + vw + '.png' }); await p.press(gi, 'Enter');
+    const cal = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent)); ok(cal.some(t => /^Calgary/.test(t)), vw + 'px chip keeps the typed name Calgary (' + cal.join('|') + ')');
+    if (cal.some(t => /^Calgary/.test(t))) await p.click('.chipsrow .chipb.on:has-text("Calgary")');
     await p.fill(gi, '');
     // Grid tags: multi-word cities use initials ('NY 8a'), never 'NEW' (reads like a 'new' badge).
     await p.fill(gi, 'new york'); await p.press(gi, 'Enter'); await p.fill(gi, 'berlin'); await p.press(gi, 'Enter'); await p.click('text=Next week (Mon–Fri)');
