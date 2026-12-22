@@ -1,9 +1,3 @@
-- 2026-12-21 17:10 UTC DISTRIBUTION slot → took Open item W6 (16:25 PRODUCT fire skipped by scheduler; no distribution work due: kit frozen until founder posts, weekly final).
-  Leak: one-tap email card showed only the start ('Tue, Jan 12, 12:00 AM PST') → a guest could not see how long the block runs before one tap. Fix: card shows 'Tue, Jan 12, 12:00 AM–12:30 AM GMT' (poll.duration; zfmtSpan helper).
-  Empty-name Save was already guarded (toast 'Enter your name first' + focus) but untested → quickvote now guards it (nothing saved). Guard end-time: FAIL pre-fix, PASS fix; local quickvote/two-minute/guests/csp/tz PASS.
-- 2026-12-21 18:10 UTC PRODUCT: LIVE 3-zone walk ('[hs-test]' poll, organizer Seoul; guests London/LA/Kolkata voted via API; finalized at 1000; organizer + LA guest views at 1000/390, screenshots read). No overflow/errors; best-times lines show every guest city + 🌙.
-  Leak: a GUEST's final card listed London + Kolkata but NOT the organizer's city (organizer never votes → no zone known) → guests could not see what time it is for the person who invited them; chat copy/.ics lacked it too. 'Can make it' repeated every local time already listed below (4 wrapped lines at 390).
-  Fix: poll stores organizer zone (polls.tz, ALTER in meet-api.yml; POST tz: st.tz; GET poll.orgTz) → final card 'Seoul (organizer) …', best-times lines and chat/ics include it; 'Can make it' = names only. Guard: quickvote (FAIL pre-fix, PASS fix). Reference: Google Calendar shows the event in the organizer's and each attendee's zone.
 - 2026-12-21 22:05 UTC DISTRIBUTION slot → took W9 (final card, 390 screenshot read; LA organizer, London/Seoul/Kolkata).
   Leak: only some rows named their zone; chat copy + email snippet said 'GMT+9'/'GMT+5:30' and, in this Chromium, London 'GMT+0' → guests had to do offset math.
   Fix: zfull() uses the local name on the meeting's own date (KST, IST, GMT/BST). Guard: guests.playwright winter + July cases, chat + email text (FAIL pre-fix, PASS fix).
@@ -13,3 +7,6 @@
 - 2026-12-22 03:05 UTC PRODUCT: LIVE create → share → guest at 390/1000, screenshots read.
   Leak: page URL after Create carried the organizer key (phone Share button = guests can finalize/delete); a 2nd guest named Tom erased the first Tom's answer with no message.
   Fix: address bar = plain guest link, separate 'Copy organizer link'; same name → notice above the bar + 'Replace that answer'. Guard: share.playwright (FAIL pre-fix, PASS fix).
+- 2026-12-22 04:05 UTC QA: guest saves after the organizer set the final time (open grid + one-tap email card), 390/1000 screenshots read.
+  Leak: Save flashed 'This poll is closed' and left a dead grid; the guest never saw the chosen time.
+  Fix: final card opens with 'your answer was not added' + calendar buttons. Guard: share.playwright (FAIL pre-fix, PASS fix).
