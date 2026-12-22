@@ -8,3 +8,4 @@
 - 2026-12-21 21:55 UTC DISTRIBUTION: W9 zone names in final card/chat/email (GMT/BST/KST/IST); weekly.md index claim corrected.
 - 2026-12-21 22:55 UTC PRODUCT: every guest city listed in best times/final card/email (caps 5/8/6 removed); ties → fewer night cities; qa-all parallel. LIVE 30/30.
 - 2026-12-21 23:55 UTC QA: privacy page and /meet/ now disclose organizer zone + every stored field; schema-vs-privacy guard; meet-refs.csv dedupe. LIVE 30/30 (pre-change), post-deploy checks PASS.
+- 2026-12-22 00:55 UTC GROWTH: northwestern Ontario permanent UTC−5 facts (2 guides + llms); Feb/spring 2027 example dates roll automatically. LIVE two-minute + crawl PASS.
