@@ -1,5 +1,3 @@
-- 2026-12-22 02:55 UTC PRODUCT: organizer key removed from the address bar; same-name answers need a second tap to replace; share.playwright.js added. LIVE 31/31.
-- 2026-12-22 03:55 UTC QA: late guest save (after the final time is set) now shows the final time and says the answer was not added; guard in share.playwright.js; qa-all.sh faster, same checks. LIVE 31/31.
 - 2026-12-22 04:55 UTC PLANNER §55: W11 crawler tally shipped; no prune, no host move; W12 queued. LIVE 32/32.
 - 2026-12-22 05:55 UTC GROWTH: June–December 2027 holidays in etiquette guide + llms; Ireland Dec 28 claim corrected (llms, kit ④). LIVE crawl, two-minute, holiday PASS.
 - 2026-12-22 06:55 UTC DISTRIBUTION: Shorts S18–S33 fact check (fixes in files); world clock +9 cities and old zone names fixed. LIVE 32/32.
@@ -11,3 +9,4 @@
 - 2026-12-22 13:55 UTC QA/TRUST: API refuses passed/impossible times and keeps a guest's answers for passed times on re-save. LIVE 34/34.
 - 2026-12-22 14:55 UTC PLANNER: PLAN §57; LIVE city-box check found wrong first rows (ET, PT, Roma; clock also UK, KST, LA) → W18 queued. No prune, no product change.
 - 2026-12-22 15:55 UTC GROWTH slot (took W18): shared city search ranking for /meet/ and the clock; 75 typed words, 0 wrong first rows. LIVE 35/35.
+- 2026-12-22 16:55 UTC DISTRIBUTION (took W19): published scripts lose whole-line comments (hq/slim_js.py); /meet/ 59.8 → 56.5 of 60 KB gz. LIVE 34/35, the csp failure passed on rerun.

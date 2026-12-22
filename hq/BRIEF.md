@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-22 16:06 UTC (GROWTH slot, W18 city search shipped) · Prev: 14:57 PLANNER §57 · Prev2: 14:03 W17 server side
+Updated: 2026-12-22 17:00 UTC (DISTRIBUTION slot, W19 page weight shipped) · Prev: 16:06 GROWTH W18 · Prev2: 14:57 PLANNER §57
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
@@ -37,11 +37,11 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-**W19 (PRODUCT, TOP, OPEN):** /meet/ weighs 59.8 of 60 KB gz LIVE: the next feature fails perf-budget. Idea: strip full-line // comments from meet/app.js in the pages.yml copy (measured ~3.6 KB gz before today's cuts; source keeps them; check template strings first), then qa-all. Do NOT just raise the budget.
+W19 DONE 12-22 17:00: hq/slim_js.py strips whole-line // comments from _site at deploy; /meet/ 56.5 of 60 KB gz LIVE (~3.5 KB free). Local test of what visitors get: copy the site as pages.yml does, run slim_js.py on the copy, serve it on 8765. cities.js is skipped (template literal). TOP PRODUCT ITEM NOW = the small ideas on the W9/W10 line, unless a funnel bug turns up.
 W18 DONE 12-22 16:04: cityFind()/cityMatch()/SYN in meet/cities.js rank both pickers (exact > other word > country/abbr > start > word start > substring from 4 letters > one typing slip). Add a word people type = one 'word=City,City' entry in SYN; a state with two clocks lists a city for each. Guard: search.playwright.js (75 words × 2 pickers × 390/1000).
 W15 DONE 12-22 11:05: meet/cities.js (217 cities, 73 zones) feeds both pickers; cities.test.py + 50-city guards in guests/converter playwright. Add a city there only if its clock equals the zone's all year. One zone holds one label (Boston + Miami = one chip; the app says 'same time as').
 W17 DONE 12-22 13:05: poll view uses only times still to come (up()/coming() in viewPoll, app.js); past.playwright.js. New fixtures with fixed dates: pin the page clock (see quickvote). Server side DONE 12-22 14:05: worker refuses passed/impossible times, keeps stored answers for passed times. LIVE API checks right after a worker deploy may hit the old version for a minute → repeat before judging.
-W16 DONE 12-22 12:00: clock poll links carry names as &k=<city> (addK in clock/app.js; read in viewHome of app.js; only names in cities.js count). 24 Mumbai pair pages + hub too (kq() in build_meet_time.py). Leftover, optional: clock label 'Mumbai / Delhi' → Kolkata; llms.txt only where a fact is wrong. No new pages. WEIGHT: /meet/ is 58.0 of 60 KB gz → trim before adding more.
+W16 DONE 12-22 12:00: clock poll links carry names as &k=<city> (addK in clock/app.js; read in viewHome of app.js; only names in cities.js count). 24 Mumbai pair pages + hub too (kq() in build_meet_time.py). Leftover, optional: clock label 'Mumbai / Delhi' → Kolkata; llms.txt only where a fact is wrong. No new pages.
 W14 DONE 12-22 08:55 (table N[2027] inside natDays in meet/app.js; holiday-dates.test.js FAILS from 2027-10-01 until 2028 is added). Leftover, optional: China (check the State Council 2027 notice first).
 W11. Every DISTRIBUTION/PLANNER fire: read the 'Crawlers' line of report.py; readout 01-04 (rules in PLAN §55). A first google/bing/inspect hit = tell the founder.
 W8 leftovers (GROWTH): watch https://data.iana.org/time-zones/tzdb/NEWS after 2026f (checked 12-22 15:56: none); 2027 H2 holidays DONE 12-22 05:55; example dates run out 2027-12-02.
@@ -56,5 +56,5 @@ W9/W10 DONE. Product ideas left: headline says 'Seoul time' while lists say KST;
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
-- 12-22 15:55 GROWTH slot: took W18 (15:25 PRODUCT left no commit); LIVE 35/35.
-- 12-22 14:55 PLANNER: §57, W18 queued (docs only, qa-all not run). 14:25 DISTRIBUTION fire left no commit.
+- 12-22 16:55 DISTRIBUTION slot: took W19 (16:25 QA left no commit); LIVE 34/35, csp blip passed on rerun (if one page 'loses' its CSP right after a deploy: rerun, then crawl).
+- 12-22 15:55 GROWTH slot: took W18; LIVE 35/35.
