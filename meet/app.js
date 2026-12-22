@@ -50,10 +50,11 @@ const svgEl = (tag, attrs = {}) => { const e = document.createElementNS('http://
 // ---------- time zone helpers & picker ----------
 const ZINFO = {}; GEO.zones.forEach(([id, lat, lon, country]) => ZINFO[id] = { id, lat, lon, country, city: id.split('/').pop().replace(/_/g, ' ') });
 if (!ZINFO[MY_TZ]) { const o = { id: MY_TZ, lat: 0, lon: 0, country: '', city: MY_TZ.split('/').pop().replace(/_/g, ' ') }; ZINFO[MY_TZ] = o; GEO.zones.push([MY_TZ, 0, 0, '']); }
-const ALIAS = { 'America/Los_Angeles': 'pst pdt pacific california seattle san francisco', 'America/New_York': 'est edt eastern new york nyc boston miami', 'America/Chicago': 'cst cdt central texas dallas houston', 'America/Denver': 'mst mdt mountain colorado utah', 'America/Phoenix': 'arizona', 'America/Anchorage': 'alaska akst', 'Pacific/Honolulu': 'hawaii hst', 'Asia/Kolkata': 'ist india delhi new delhi mumbai bangalore bengaluru', 'Asia/Seoul': 'kst korea south korea', 'Asia/Tokyo': 'jst japan', 'Asia/Shanghai': 'china beijing cst', 'Asia/Singapore': 'sgt', 'Asia/Dubai': 'uae gst', 'Europe/London': 'gmt bst uk britain england', 'Europe/Paris': 'cet cest france', 'Europe/Berlin': 'germany cet', 'Australia/Sydney': 'aest aedt australia', 'UTC': 'utc gmt zulu', 'America/Toronto': 'canada', 'America/Sao_Paulo': 'brazil brt', 'Africa/Johannesburg': 'sast south africa' };
-// 12-19: a guest typed as an alias city ('mumbai' → Asia/Kolkata) keeps that name in labels for this session, so chips/grid tags/title say Mumbai, not Kolkata.
-const CITYALIAS = ['seattle', 'san francisco', 'boston', 'miami', 'dallas', 'houston', 'delhi', 'new delhi', 'mumbai', 'bangalore', 'bengaluru', 'beijing'], NICK = {};
-const nickOf = (id, q) => { q = (q || '').trim().toLowerCase().replace(/\s+/g, ' '); return CITYALIAS.includes(q) && (' ' + (ALIAS[id] || '') + ' ').includes(' ' + q + ' ') ? q.replace(/(^| )\p{L}/gu, c => c.toUpperCase()) : ''; };
+const ALIAS = { 'America/Los_Angeles': 'pst pdt pacific california la', 'America/New_York': 'est edt eastern new york nyc', 'America/Chicago': 'cst cdt central texas', 'America/Denver': 'mst mdt mountain colorado utah', 'America/Phoenix': 'arizona', 'America/Anchorage': 'alaska akst', 'Pacific/Honolulu': 'hawaii hst', 'Asia/Kolkata': 'ist india', 'Asia/Seoul': 'kst korea south korea', 'Asia/Tokyo': 'jst japan', 'Asia/Shanghai': 'china cst', 'Asia/Singapore': 'sgt', 'Asia/Dubai': 'uae gst', 'Europe/London': 'gmt bst uk britain england', 'Europe/Paris': 'cet cest france', 'Europe/Berlin': 'germany cet', 'Australia/Sydney': 'aest aedt australia', 'UTC': 'utc gmt zulu', 'America/Toronto': 'canada', 'America/Sao_Paulo': 'brazil brt', 'Africa/Johannesburg': 'sast south africa' };
+// 12-19: a guest typed as a city of another zone ('mumbai' → Asia/Kolkata) keeps that name in labels for this session. 12-22 W15: ~200 cities from cities.js, shared with the clock.
+const NICK = {};
+const nickOf = (id, q) => { const f = cityFold(q), own = cityFold(ZINFO[id] && ZINFO[id].city); return f.length > 1 && own.startsWith(f) || (ALIAS[id] || '').split(' ').includes(f) ? '' : cityHit(id, q); };
+const setNick = (id, q) => { const n = nickOf(id, q); if (n) NICK[id] = n; else delete NICK[id]; };
 function zlabel(id) { const z = ZINFO[id] || { city: id }; return NICK[id] || z.city; }
 // Short grid tag per guest city: multi-word cities use initials (New York → NY, not 'NEW' which reads like a badge); dupes fall back to 4 letters.
 function ztag(id, all) { const f = c => { const w = c.split(/[\s\-]+/).filter(x => /^\p{L}/u.test(x)); return (w.length > 1 ? w.map(x => x[0]).join('').slice(0, 3) : c.slice(0, 3)).toUpperCase(); };
@@ -76,12 +77,12 @@ const ZPOP = ['America/Los_Angeles','America/New_York','America/Chicago','Americ
 const zrank = id => { const i = ZPOP.indexOf(id); return i < 0 ? 999 : i; };
 function zsearch(q) {
   q = q.trim().toLowerCase().replace(/\s+/g, ' ').replace(/^(utc|gmt) ?([+\-−])/, 'utc$2').replace('−', '-'); if (!q) return [];
-  const out = [];
+  const f = cityFold(q) || q, out = [];
   for (const [id, , , country] of GEO.zones) {
     const off = zoff(id).toLowerCase().replace('−', '-'); // 'utc+3', 'utc-5', 'utc+5:30'
     const hay = (id.replace(/_/g, ' ') + ' ' + country + ' ' + (ALIAS[id] || '') + ' ' + zabbr(id) + ' ' + off).toLowerCase();
-    const city = (ZINFO[id] || { city: id }).city.toLowerCase();
-    let sc = -1; if (city === q || (ALIAS[id] || '').split(' ').includes(q) || zabbr(id).toLowerCase() === q || off === q) sc = 0; else if (city.startsWith(q)) sc = 1; else if (hay.includes(q)) sc = 2;
+    const city = cityFold((ZINFO[id] || { city: id }).city), hit = cityFold(cityHit(id, q));
+    let sc = -1; if (city === f || hit === f || (ALIAS[id] || '').split(' ').includes(q) || zabbr(id).toLowerCase() === q || off === q) sc = 0; else if (city.startsWith(f) || hit) sc = 1; else if (hay.includes(q) || cityFold(hay).includes(f)) sc = 2;
     if (sc >= 0) out.push([sc, id]);
   }
   return out.sort((a, b) => a[0] - b[0] || zrank(a[1]) - zrank(b[1]) || a[1].localeCompare(b[1])).slice(0, 8).map(x => x[1]);
@@ -90,7 +91,7 @@ function tzPicker(value, onChange) {
   const root = el('div'); let open = false, cur = value;
   const btn = el('button', { type: 'button', class: 'tzbtn', onclick: () => { open = !open; draw(); if (open) setTimeout(() => root.querySelector('input')?.focus(), 30); } });
   const panel = el('div');
-  function pick(id, keep) { cur = id; if (!keep) open = false; onChange(id); draw(); toast('Time zone: ' + zlabel(id)); }
+  function pick(id, keep, q) { cur = id; if (q !== undefined) setNick(id, q); if (!keep) open = false; onChange(id); draw(); toast('Time zone: ' + zlabel(id)); }
   function draw() {
     btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), cur === MY_TZ ? el('span', { class: 'badge' }, 'auto', el('span', { class: 'bl' }, '-detected')) : '', el('small', {}, [zabbr2(cur), zoff(cur), znow(cur)].filter(Boolean).join(' · '))), el('span', { class: 'chev', 'aria-hidden': 'true' }, open ? 'Close ▲' : 'Change ▼'));
     btn.setAttribute('aria-expanded', open);
@@ -98,9 +99,9 @@ function tzPicker(value, onChange) {
     const input = el('input', { type: 'text', placeholder: 'Search city, country or abbreviation (Seoul, KST, India, Pacific…)', autocomplete: 'off', 'aria-label': 'Search time zones' });
     const list = el('ul', { class: 'results', role: 'listbox' }); let hl = 0, res = [];
     const mine = el('button', { type: 'button', class: 'sec', onclick: () => pick(MY_TZ) }, 'Use my device time zone (' + zlabel(MY_TZ) + ')');
-    const showRes = () => { res = zsearch(input.value); hl = 0; list.replaceChildren(...res.map((id, i) => el('li', { class: i === hl ? 'hl' : '', role: 'option', onclick: () => pick(id) }, el('span', {}, el('b', {}, zlabel(id)), ' ', el('small', {}, ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); list.style.display = res.length ? '' : 'none'; };
+    const showRes = () => { res = zsearch(input.value); hl = 0; list.replaceChildren(...res.map((id, i) => el('li', { class: i === hl ? 'hl' : '', role: 'option', onclick: () => pick(id, false, input.value) }, el('span', {}, el('b', {}, nickOf(id, input.value) || ZINFO[id].city), ' ', el('small', {}, (nickOf(id, input.value) ? ZINFO[id].city + ' time · ' : '') + ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); list.style.display = res.length ? '' : 'none'; };
     input.addEventListener('input', showRes);
-    input.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + res.length) % Math.max(res.length, 1); [...list.children].forEach((c, i) => c.classList.toggle('hl', i === hl)); } else if (e.key === 'Enter' && res[hl]) { e.preventDefault(); pick(res[hl]); } else if (e.key === 'Escape') { open = false; draw(); btn.focus(); } });
+    input.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hl = (hl + (e.key === 'ArrowDown' ? 1 : -1) + res.length) % Math.max(res.length, 1); [...list.children].forEach((c, i) => c.classList.toggle('hl', i === hl)); } else if (e.key === 'Enter' && res[hl]) { e.preventDefault(); pick(res[hl], false, input.value); } else if (e.key === 'Escape') { open = false; draw(); btn.focus(); } });
     list.style.display = 'none';
     panel.append(el('div', { class: 'tzpanel' }, input, list, el('p', { class: 'hint' }, 'Tap a column on the map — each column is one time zone (green dot = your device) — then tap a city. Or use the ◀ ▶ buttons.'), zoneMap(cur, id => pick(id, true)), el('p', {}, mine)));
   }
@@ -227,7 +228,7 @@ function viewHome() {
     dsum.replaceChildren(...(n ? [el('span', {}, el('b', {}, n + (n === 1 ? ' day' : ' days')), ' · ' + f(ds[0]) + (n > 1 ? ' – ' + f(ds[n - 1]) : '')), el('button', { type: 'button', class: 'linkb', 'aria-label': 'Clear all days', onclick: () => setDays([]) }, 'Clear')] : [el('span', {}, 'No days picked yet — tap dates above.')])); };
   // --- guests' time zones ---
   const gbox = el('div'), gchips = el('div', { class: 'chipsrow' }), gin = el('input', { type: 'text', placeholder: 'Or type a city or zone — Seoul, KST…', autocomplete: 'off', 'aria-label': 'Add guest time zone', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'gres' }), gres = el('ul', { class: 'results', id: 'gres', role: 'listbox', style: 'display:none' }); let ghl = 0, gr = [];
-  const addG = (id, q) => { if (id !== st.tz && !st.guests.includes(id)) { st.guests.push(id); st.touched = false; const n = nickOf(id, q); if (n) NICK[id] = n; else delete NICK[id]; } gin.value = ''; gres.style.display = 'none'; gr = []; gin.setAttribute('aria-expanded', 'false'); gin.removeAttribute('aria-activedescendant'); drawG(); refresh(true); };
+  const addG = (id, q) => { if (id !== st.tz && !st.guests.includes(id)) { st.guests.push(id); st.touched = false; setNick(id, q); } else { const n = nickOf(id, q) || ZINFO[id].city, l = zlabel(id); toast(n === l ? l + (id === st.tz ? ' is your own time zone' : ' is already added') : n + ' has the same time as ' + l + ', already included'); } gin.value = ''; gres.style.display = 'none'; gr = []; gin.setAttribute('aria-expanded', 'false'); gin.removeAttribute('aria-activedescendant'); drawG(); refresh(true); };
   const quickBtns = [];
   const drawG = () => { quickBtns.forEach(b => { const on = st.guests.includes(b.dataset.z); b.textContent = (on ? '✓ ' : '+ ') + zlabel(b.dataset.z); b.classList.toggle('added', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Added — tap to remove' : 'Add'; }); gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { st.guests = st.guests.filter(x => x !== id); st.touched = false; drawG(); refresh(true); } }, (zabbr(id) && zabbr(id) !== zlabel(id) ? zlabel(id) + ' · ' + zabbr(id) : zlabel(id)) + ' ✕'))) };
   const ghlSet = n => { ghl = n; [...gres.children].forEach((c, k) => { const on = k === ghl && !c.classList.contains('nomatch'); c.classList.toggle('hl', on); c.setAttribute('aria-selected', on); }); const a = gres.children[ghl]; if (a && a.id) { gin.setAttribute('aria-activedescendant', a.id); a.scrollIntoView({ block: 'nearest' }); } else gin.removeAttribute('aria-activedescendant'); };
