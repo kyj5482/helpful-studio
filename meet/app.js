@@ -38,7 +38,7 @@ async function api(method, path, body) {
   if (method === 'POST' && !m[1]) { const id = rid(12), org = rid(16); db[id] = { poll: { id, title: body.title, slots: body.slots, duration: body.duration, finalSlot: null, orgTz: body.tz || null }, org, votes: {} }; mock.save(db); return { id, orgToken: org }; }
   const p = db[m[1]]; if (!p) throw new Error('Poll not found');
   if (method === 'GET') return { poll: p.poll, votes: Object.entries(p.votes).map(([name, slots]) => ({ name, slots })) };
-  if (m[2] === 'votes') { p.votes[body.name] = body.slots; mock.save(db); return { ok: true }; }
+  if (m[2] === 'votes') { if (p.poll.finalSlot) throw new Error('This poll is closed'); p.votes[body.name] = body.slots; mock.save(db); return { ok: true }; }
   if (m[2] === 'finalize') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); p.poll.finalSlot = body.slot; mock.save(db); return { ok: true }; }
   if (m[2] === 'delete') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); delete db[m[1]]; mock.save(db); return { ok: true }; }
 }
@@ -379,9 +379,16 @@ async function viewPoll(id, q) {
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
   let paint = null, noneArm = false;
   function setSlot(b, on) { const s = b.dataset.s; if (!s) return; on ? mine.add(s) : mine.delete(s); b.classList.toggle('mine', on); b.setAttribute('aria-pressed', on); updBar(); }
+  // 12-22 QA: a guest who saved after the organizer set the final time only got a 'This poll is closed' toast on a dead grid → show the final time and say the answer was not saved.
+  let late = false;
+  async function closedNow() {
+    let d; try { d = await api('GET', '/api/polls/' + id); } catch { return false; } if (!d.poll.finalSlot) return false;
+    votes = d.votes; Object.assign(poll, d.poll); late = true; quick = ''; draw(); showFinal(); return true;
+  }
+  const showFinal = () => { const fc = document.querySelector('.card.final'); if (fc) fc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try { if (!isMe(n) && dupName !== n && (await api('GET', '/api/polls/' + id)).votes.some(v => v.name === n)) { dupName = n; saveBtn.disabled = false; return updBar(); }
-      await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig(); toast('Saved ✓ Thanks, ' + n); } catch (e) { toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+      await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, n); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig(); toast('Saved ✓ Thanks, ' + n); } catch (e) { if (await closedNow()) { saveBtn.disabled = false; return; } toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
   // Voter → organizer loop: after answering (or once a time is final) a guest sees one quiet link to start their own poll; attribution stays the session's 'invite' word.
   let voted = (() => { try { return !isOrg && !!localStorage.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
@@ -390,7 +397,7 @@ async function viewPoll(id, q) {
     const picks = pre.map(i => poll.slots[i]).filter(Boolean);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + asName), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
-      try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; voted = true; savedSig = sig(); toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
+      try { await api('PUT', '/api/polls/' + id + '/votes', { name: asName, tz: RAW_TZ, slots: [...mine] }); localStorage.setItem('name_' + id, asName); const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); quick = 'done'; voted = true; savedSig = sig(); toast('Saved ✓ Thanks, ' + asName); draw(); } catch (e) { if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''))),
@@ -433,7 +440,7 @@ async function viewPoll(id, q) {
     const ranked = Object.entries(c).sort((a, b) => b[1].length - a[1].length || nights(a[0]) - nights(b[0]) || a[0].localeCompare(b[0])).slice(0, 5);
     const gline = s => gzs.length ? el('span', { class: 'gz' }, gzs.map(z => zcity(z) + ' ' + (TZ.dateKey(s, z) !== TZ.dateKey(s, tz) ? TZ.fmtDay(s, z).split(',')[0] + ' ' : '') + TZ.fmtTime(s, z) + (fitOf(Date.parse(s), z) === 0 ? ' 🌙' : '')).map(t => t.replace(/ /g, '\u00a0')).join(' · ')) : '';
     const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), isOrg && !poll.finalSlot ? el('button', { type: 'button', class: 'sec', onclick: () => finalize(s) }, 'Pick this time') : '')));
-    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' ', el('span', { class: 'nw' }, '(' + durFmt(poll.duration) + ')')),
+    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), late ? el('p', { class: 'late', role: 'status' }, 'The organizer set the final time before you saved, so your answer was not added. If this time does not work for you, tell the organizer.') : '', el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' ', el('span', { class: 'nw' }, '(' + durFmt(poll.duration) + ')')),
       el('p', {}, 'Can make it: ', el('b', {}, votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name).join(', ') || 'nobody voted for this exact time')),
       (() => { const no = votes.filter(v => !(v.slots || []).includes(poll.finalSlot)).map(v => v.name); return no.length ? el('p', { class: 'cant' }, 'Can\'t make it: ' + no.join(', ')) : ''; })(),
       (() => { const oz = finalZones().filter(z => z !== tz); return oz.length ? el('div', { class: 'hint fz' }, el('p', {}, (new Set([tz, poll.orgTz, ...votes.map(v => v.tz)].filter(Boolean)).size > 1 ? 'For everyone else:' : 'In other zones:')), el('ul', { class: 'zl' }, oz.map(z => el('li', {}, el('span', { class: 'zc' }, zcity(z) + (!isOrg && z === poll.orgTz ? ' (organizer)' : '')), ' ', zfull(poll.finalSlot, z).replace(/ GMT[+-][\d:]+$/, '') + (fitOf(Date.parse(poll.finalSlot), z) === 0 ? ' 🌙' : ''))))) : ''; })(),
@@ -451,7 +458,7 @@ async function viewPoll(id, q) {
       ownCard());
     bar.replaceChildren(...(poll.finalSlot ? [] : [dupMsg, el('div', {}, name, saveBtn)])); bar.style.display = poll.finalSlot ? 'none' : ''; updBar();
   }
-  async function finalize(s) { try { await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s }); poll.finalSlot = s; toast('Final time set ✓'); draw(); const fc = document.querySelector('.card.final'); if (fc) fc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { toast(e.message); } }
+  async function finalize(s) { try { await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s }); poll.finalSlot = s; toast('Final time set ✓'); draw(); showFinal(); } catch (e) { toast(e.message); } }
   function organizerPanel() {
     const link = BASE + '#/p/' + id; let names = '';
     let pz = []; try { pz = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
