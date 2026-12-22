@@ -1,6 +1,3 @@
-- 2026-12-21 23:04 UTC PRODUCT: organizer view, 7 guest zones (Seoul organizer) at 390/1000, best-times + final cards.
-  Leak: 'Best times so far' stopped at 5 cities → #1 suggestion looked fine while Sydney was at 12:00 AM 🌙 and Berlin was missing; final card stopped at 8, email snippet at 6 (a 7th guest could not find their city). Equal votes were ordered by date only.
-  Fix: list every city; equal votes → fewer cities asleep first. 390 stays tidy (3-4 small lines per option, no overflow). Guard: quickvote '9 guest cities' + 'equal votes' (FAIL pre-fix, PASS fix).
 - 2026-12-22 03:05 UTC PRODUCT: LIVE create → share → guest at 390/1000, screenshots read.
   Leak: page URL after Create carried the organizer key (phone Share button = guests can finalize/delete); a 2nd guest named Tom erased the first Tom's answer with no message.
   Fix: address bar = plain guest link, separate 'Copy organizer link'; same name → notice above the bar + 'Replace that answer'. Guard: share.playwright (FAIL pre-fix, PASS fix).
@@ -13,3 +10,6 @@
 - 2026-12-22 08:02 UTC PRODUCT: organizer page left open while a guest answers, then 'Pick this time'; 390/1000 screenshots read, real API too.
   Leak: the time was set from old answers; a guest who had just said no was missing from 'Can't make it', and a time set on another device was replaced.
   Fix: re-read first; a new 'can't' stops the pick with a named notice above the list, second tap sets it; tab return refreshes. Guard: share.playwright (FAIL pre-fix, PASS fix).
+- 2026-12-22 09:05 UTC QA: days step with Seoul / Tokyo + Seoul + Toronto guests at 390/1000, screenshots read.
+  Leak: 'Next week' over Korea's Lunar New Year or any 2027 holiday after February gave no warning; a day off in two countries could name only one.
+  Fix: 2027 holiday table incl. Korea, one label with every affected guest city; Skip still removes them in one tap. Guard: holiday.playwright + holiday-dates (FAIL pre-fix, PASS fix).

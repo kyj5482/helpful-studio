@@ -439,3 +439,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-21 22:05 UTC DISTRIBUTION slot → took W9 (final card, 390 screenshot read; LA organizer, London/Seoul/Kolkata).
   Leak: only some rows named their zone; chat copy + email snippet said 'GMT+9'/'GMT+5:30' and, in this Chromium, London 'GMT+0' → guests had to do offset math.
   Fix: zfull() uses the local name on the meeting's own date (KST, IST, GMT/BST). Guard: guests.playwright winter + July cases, chat + email text (FAIL pre-fix, PASS fix).
+- 2026-12-21 23:04 UTC PRODUCT: organizer view, 7 guest zones (Seoul organizer) at 390/1000, best-times + final cards.
+  Leak: 'Best times so far' stopped at 5 cities → #1 suggestion looked fine while Sydney was at 12:00 AM 🌙 and Berlin was missing; final card stopped at 8, email snippet at 6 (a 7th guest could not find their city). Equal votes were ordered by date only.
+  Fix: list every city; equal votes → fewer cities asleep first. 390 stays tidy (3-4 small lines per option, no overflow). Guard: quickvote '9 guest cities' + 'equal votes' (FAIL pre-fix, PASS fix).
