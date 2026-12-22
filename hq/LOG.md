@@ -1,6 +1,3 @@
-- 2026-12-21 06:55 UTC DISTRIBUTION W3: kit titles unified to full name (START-HERE GitHub desc + Show GN, L01 Show HN); 21 kit links 200; Jan body dates verified. Docs only.
-- 2026-12-21 07:55 UTC PRODUCT W1: city hub CTA ?tz= → ?g= (visitor organizes, hub city = guest) on 33 hubs; guests.playwright guard (fails pre-fix LIVE).
-- 2026-12-21 08:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/cost OK; stale-dates.test.py now checks past dates in table headers (gap from 12-21 05:55).
 - 2026-12-21 09:55 UTC PLANNER §52: no prune; W1–W3 done → W4 IndexNow changed-URLs-only, W5 guest path 390; weekly.md finalized.
 - 2026-12-21 12:55 UTC PRODUCT W5: guest path 390 LIVE (London/LA) OK; one-tap email card now flags night picks '🌙 night for you' + quickvote guard.
 - 2026-12-21 13:55 UTC (5:55 AM PT Mon) QA fire: no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). LIVE qa-all 29/30: perf-budget FAIL meet/ 60.1/60 KB gz (12:55 night-cue pushed it over). Fix: geo.js land path absolute → relative coords (integer tenths, decode-verified identical points; raster diff 395/255k px, all ≤25% alpha = antialias only) → −8.2 KB gz (geo 25.1→16.9) → meet ≈ 52/60. Local two-minute/guests/kbd/csp/a11y/pwa PASS. IndexNow deploy logs 13:02/13:06 'changed/new: 0' (fetch-depth 0 keeps git lastmod stable). 10 pages 200 ≤0.12 s; /meet/privacy/ 200 + claims verified (GoatCounter only on home/blog/guides/feedback, none on /meet/, clock, pair, hub); API health 200 no-store/nosniff/no-referrer; empty note 400; CI 29/30 success (1 running); repo public → $0.
@@ -10,3 +7,4 @@
 - 2026-12-21 20:59 UTC GROWTH: W8 self-rolling guide example dates + Cuba tz 2026f facts; no new pages.
 - 2026-12-21 21:55 UTC DISTRIBUTION: W9 zone names in final card/chat/email (GMT/BST/KST/IST); weekly.md index claim corrected.
 - 2026-12-21 22:55 UTC PRODUCT: every guest city listed in best times/final card/email (caps 5/8/6 removed); ties → fewer night cities; qa-all parallel. LIVE 30/30.
+- 2026-12-21 23:55 UTC QA: privacy page and /meet/ now disclose organizer zone + every stored field; schema-vs-privacy guard; meet-refs.csv dedupe. LIVE 30/30 (pre-change), post-deploy checks PASS.
