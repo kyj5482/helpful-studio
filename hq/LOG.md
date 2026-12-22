@@ -1,4 +1,3 @@
-- 2026-12-21 13:55 UTC (5:55 AM PT Mon) QA fire: no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). LIVE qa-all 29/30: perf-budget FAIL meet/ 60.1/60 KB gz (12:55 night-cue pushed it over). Fix: geo.js land path absolute → relative coords (integer tenths, decode-verified identical points; raster diff 395/255k px, all ≤25% alpha = antialias only) → −8.2 KB gz (geo 25.1→16.9) → meet ≈ 52/60. Local two-minute/guests/kbd/csp/a11y/pwa PASS. IndexNow deploy logs 13:02/13:06 'changed/new: 0' (fetch-depth 0 keeps git lastmod stable). 10 pages 200 ≤0.12 s; /meet/privacy/ 200 + claims verified (GoatCounter only on home/blog/guides/feedback, none on /meet/, clock, pair, hub); API health 200 no-store/nosniff/no-referrer; empty note 400; CI 29/30 success (1 running); repo public → $0.
 - 2026-12-21 15:55 UTC GROWTH W7: tz 2026a–e scan → NWT/Nunavut FAQ (EST/PST guide) + llms line; crawl PASS.
 - 2026-12-21 17:55 UTC PRODUCT: organizer zone on guests' final card (polls.tz/orgTz) + names-only 'Can make it'.
 - 2026-12-21 18:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/note-400 OK; CI 30/30; cost $0. No code change.
@@ -10,3 +9,4 @@
 - 2026-12-22 01:55 UTC DISTRIBUTION: kit fact audit; S16 script no longer contradicts its page; storage claims in kit + guide 17 complete, guarded. Local 29/29.
 - 2026-12-22 02:55 UTC PRODUCT: organizer key removed from the address bar; same-name answers need a second tap to replace; share.playwright.js added. LIVE 31/31.
 - 2026-12-22 03:55 UTC QA: late guest save (after the final time is set) now shows the final time and says the answer was not added; guard in share.playwright.js; qa-all.sh faster, same checks. LIVE 31/31.
+- 2026-12-22 04:55 UTC PLANNER §55: W11 crawler tally shipped; no prune, no host move; W12 queued. LIVE 32/32.
