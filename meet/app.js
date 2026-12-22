@@ -48,8 +48,9 @@ const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag)
 const svgEl = (tag, attrs = {}) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 
 // ---------- time zone helpers & picker ----------
-const ZINFO = {}; GEO.zones.forEach(([id, lat, lon, country]) => ZINFO[id] = { id, lat, lon, country, city: id.split('/').pop().replace(/_/g, ' ') });
-if (!ZINFO[MY_TZ]) { const o = { id: MY_TZ, lat: 0, lon: 0, country: '', city: MY_TZ.split('/').pop().replace(/_/g, ' ') }; ZINFO[MY_TZ] = o; GEO.zones.push([MY_TZ, 0, 0, '']); }
+const zname = id => (window.ZNAME || {})[id] || id.split('/').pop().replace(/_/g, ' ');
+const ZINFO = {}; GEO.zones.forEach(([id, lat, lon, country]) => ZINFO[id] = { id, lat, lon, country, city: zname(id) });
+if (!ZINFO[MY_TZ]) { const o = { id: MY_TZ, lat: 0, lon: 0, country: '', city: zname(MY_TZ) }; ZINFO[MY_TZ] = o; GEO.zones.push([MY_TZ, 0, 0, '']); }
 // A guest typed as another city of a zone ('mumbai' → Asia/Kolkata) keeps that name in labels (cities.js, shared with the clock).
 const NICK = {};
 const nickOf = (id, q) => cityHit(id, q);
@@ -63,9 +64,9 @@ const ZFIX = { 'Europe/London': ['GMT+1', 'BST'], 'Asia/Seoul': ['GMT+9', 'KST']
 function zabbr1(loc, id, when) { const p = new Intl.DateTimeFormat(loc, { timeZone: id, timeZoneName: 'short' }).formatToParts(when).find(x => x.type === 'timeZoneName'); return p ? p.value : ''; }
 function zabbr(id, when = new Date()) { try { let a = zabbr1('en-US', id, when); for (const loc of ['en-GB', 'en-AU', 'en-IN']) { if (!/^GMT[+-]/.test(a)) break; const b = zabbr1(loc, id, when); if (b && !/^GMT/.test(b)) a = b; } const f = ZFIX[id]; if (f && a === f[0]) a = f[1]; return a === 'GMT+0' ? 'GMT' : a; } catch { return ''; } }
 function zoff(id) { const m = TZ.offsetMin(Date.now(), id); const s = m < 0 ? '−' : '+', a = Math.abs(m); return 'UTC' + s + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''); }
-// 'GMT+5:30'-style names only repeat the UTC offset; show them as '' (picker) or as '<City> time' (voter labels).
+// 'GMT+5:30'-style names only repeat the UTC offset; show them as '' (picker). Voter labels use the zone's own name on that date (KST), else '<City> time'.
 function zabbr2(id) { const a = zabbr(id); return /^GMT[+-]/.test(a) ? '' : a; }
-function zfmt(iso, id) { return TZ.fmtFull(iso, id).replace(/ GMT[+-][\d:]+$/, ' ' + zlabel(id) + ' time'); }
+function zfmt(iso, id) { return zfull(iso, id).replace(/ GMT[+-][\d:]+$/, () => ' ' + zlabel(id) + ' time'); }
 // 12-21 W6: one-tap card showed only the start ('12:00 AM PST') → add the end ('12:00 AM–1:00 AM PST') so a guest sees the whole block before one tap.
 function zfmtSpan(iso, id, min) { const a = TZ.fmtTime(iso, id), b = TZ.fmtTime(new Date(Date.parse(iso) + (min || 60) * 60000).toISOString(), id), f = zfmt(iso, id); return f.includes(a) ? f.replace(a, a + '–' + b) : f; }
 // Local zone name on the meeting's own date (KST, IST, CEST); 'GMT+8' stays only where no clear name exists.
@@ -408,7 +409,7 @@ async function viewPoll(id, q) {
   // Organizer sees the name/save bar only after tapping a time (else a 2nd primary CTA next to 'Copy guest link').
   function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupName && dupName === name.value.trim() && !isMe(dupName); dupMsg.textContent = dup ? dupName + ' already answered this poll. Not you? Add an initial to your name.' : ''; dupMsg.hidden = !dup; saveBtn.textContent = done ? 'Saved ✓' : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
-  function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || z.split('/').pop().replace(/_/g, ' '); }
+  function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || zname(z); }
   function finalZones() { let pz = []; try { pz = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const zs = [...new Set([tz, poll.orgTz, ...votes.map(v => v.tz), ...pz].filter(z => typeof z === 'string' && z))].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
     return zs.length > 1 ? zs : [...new Set([tz, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'])].slice(0, 5); }

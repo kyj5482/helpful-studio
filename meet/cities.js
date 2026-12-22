@@ -1,6 +1,8 @@
 // Big cities that are not IANA zone names → the zone whose clock they use. Shared by the /meet/ picker and /meet/clock/ (W15, 12-22).
 // zone: [country, 'City,City,…'] — '' = the zone's own city only (the clock adds it). Rule: a city goes under a zone ONLY if both have the same clock all year
 // (Calgary = Edmonton, never Denver). meet/cities.test.py checks zone ids, duplicates and clocks.
+// Zone ids are plain ASCII; show the real spelling (search ignores accents and dots, so typing 'sao paulo' still works).
+window.ZNAME={'America/Sao_Paulo':'São Paulo','America/Bogota':'Bogotá','America/Asuncion':'Asunción','America/Cancun':'Cancún','America/Merida':'Mérida','America/Ciudad_Juarez':'Ciudad Juárez','America/Mazatlan':'Mazatlán','America/Bahia_Banderas':'Bahía de Banderas','America/Argentina/Cordoba':'Córdoba','America/Belem':'Belém','America/Maceio':'Maceió','America/Cuiaba':'Cuiabá','America/Araguaina':'Araguaína','America/Eirunepe':'Eirunepé','America/Curacao':'Curaçao','America/St_Johns':'St. John’s','America/St_Lucia':'St. Lucia','America/St_Kitts':'St. Kitts','America/St_Vincent':'St. Vincent','America/St_Thomas':'St. Thomas','America/St_Barthelemy':'St. Barthélemy','Atlantic/St_Helena':'St. Helena','Africa/Sao_Tome':'São Tomé','Africa/Lome':'Lomé','Indian/Reunion':'Réunion','Indian/Mahe':'Mahé','Pacific/Noumea':'Nouméa','Asia/Ho_Chi_Minh':'Ho Chi Minh City','Antarctica/DumontDUrville':'Dumont d’Urville'};
 window.CITY2={
 'America/New_York':['USA','Boston,Miami,Atlanta,Washington,Philadelphia,Pittsburgh,Orlando,Tampa,Charlotte,Raleigh,Baltimore,Cleveland,Columbus,Cincinnati,Jacksonville,Buffalo,Newark,Knoxville,Charleston'],
 'America/Detroit':['USA',''],
