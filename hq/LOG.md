@@ -1,6 +1,3 @@
-- 2026-12-22 04:55 UTC PLANNER §55: W11 crawler tally shipped; no prune, no host move; W12 queued. LIVE 32/32.
-- 2026-12-22 05:55 UTC GROWTH: June–December 2027 holidays in etiquette guide + llms; Ireland Dec 28 claim corrected (llms, kit ④). LIVE crawl, two-minute, holiday PASS.
-- 2026-12-22 06:55 UTC DISTRIBUTION: Shorts S18–S33 fact check (fixes in files); world clock +9 cities and old zone names fixed. LIVE 32/32.
 - 2026-12-22 07:55 UTC PRODUCT: W12 answers re-read before the final time is set, never overwrites a time set elsewhere; W13 no Dec 28 day off for Dublin. LIVE 32/32.
 - 2026-12-22 08:55 UTC QA/TRUST: regression clean; W14 one-country holiday notes through Dec 2027 incl. Korea; Korea's Lunar New Year date fixed (Feb 7). LIVE 32/32.
 - 2026-12-22 10:55 UTC GROWTH (took PRODUCT item W15): shared city list for both pickers, 50/50 big cities found, no silent empty search. LIVE 33/33.
@@ -10,3 +7,4 @@
 - 2026-12-22 14:55 UTC PLANNER: PLAN §57; LIVE city-box check found wrong first rows (ET, PT, Roma; clock also UK, KST, LA) → W18 queued. No prune, no product change.
 - 2026-12-22 15:55 UTC GROWTH slot (took W18): shared city search ranking for /meet/ and the clock; 75 typed words, 0 wrong first rows. LIVE 35/35.
 - 2026-12-22 16:55 UTC DISTRIBUTION (took W19): published scripts lose whole-line comments (hq/slim_js.py); /meet/ 59.8 → 56.5 of 60 KB gz. LIVE 34/35, the csp failure passed on rerun.
+- 2026-12-22 17:55 UTC PRODUCT (W20): zone names (KST) in every time label, real city spelling (São Paulo), clock 'Mumbai / Delhi' → poll says Mumbai. LIVE 35/35.
