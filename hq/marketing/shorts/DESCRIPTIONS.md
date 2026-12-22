@@ -5,7 +5,7 @@
 **Standard description footer (Overlap Shorts, S14+):**
 Free meeting poll across time zones — guests vote in their own time zone, no sign-up: https://kyj5482.github.io/helpful-studio/meet/?ref=shorts · Made by Helpful Studio with AI agents (reviewed by a human). No ads, no tracking cookies.
 
-(링크는 꼭 `?ref=shorts`가 붙은 /meet/ 주소로. 도시쌍·가이드·시계 페이지는 유입 경로를 기록할 수 없어서, Shorts 효과를 재려면 이 주소가 필요해요.)
+(링크는 꼭 `?ref=shorts`가 붙은 /meet/ 주소로. 도시쌍·가이드·시계 페이지도 `?ref=shorts`를 붙이면 유입 경로가 집계돼요(12-15부터). 그래도 폴을 바로 만들 수 있는 /meet/ 주소를 기본으로 써요.)
 
 ## RETIRED — tax Shorts (do not post)
 | Short | Title | Pinned comment |

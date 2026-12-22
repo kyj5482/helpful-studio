@@ -1,12 +1,15 @@
-- 2026-12-21 08:10 UTC PRODUCT (W1): walk city hub /meet/time/city/london/ 'Poll your London group' CTA as a NEW YORK visitor (390, screenshot read). Link was ?tz=Europe/London → 'Your time zone' opened as LONDON with NO guests: every non-local hub visitor organized from the hub city (wrong grid, London not a guest). Guide CTAs (g= only) and pair CTAs already OK.
-  Fix: all 33 hub CTAs → ?ref=pair#/?g=<hub zone> (build_meet_time.hub): visitor organizes from own zone, hub city pre-filled as guest; a visitor living in the hub city gets an empty guest list (own zone), not a self-guest.
-  Guard: guests.playwright 'London hub CTA as New York visitor' follows the REAL hub href (FAILS vs pre-fix LIVE, PASS on fix). Reference: World Time Buddy/timeanddate start from the visitor's location and add the looked-up city.
-- 2026-12-21 13:10 UTC PRODUCT (W5): LIVE guest walk at 390 (fresh '[hs-test]' poll, Seoul-morning slots) as London (en-GB) and Los Angeles guests, plain link + personal email link ?slot=&as=. Local times, auto zone, 🌙 on grid, no overflow/console errors — OK.
-  Leak: the one-tap email card read just 'Tue, Jan 12, 12:00 AM PST' with no night cue (grid has 🌙, card did not) → a guest could one-tap a midnight answer unnoticed, or the organizer gets a 'yes' nobody will attend.
-  Fix: quick card adds '🌙 night for you' (warn colour) after a night pick. Guard: quickvote.playwright 'London guest: midnight pick flagged' (FAIL pre-fix, PASS fix). Reference: Google Calendar shows the guest's local time with a working-hours warning.
-- 2026-12-21 17:10 UTC DISTRIBUTION slot → took Open item W6 (16:25 PRODUCT fire skipped by scheduler; no distribution work due: kit frozen until founder posts, weekly final).
-  Leak: one-tap email card showed only the start ('Tue, Jan 12, 12:00 AM PST') → a guest could not see how long the block runs before one tap. Fix: card shows 'Tue, Jan 12, 12:00 AM–12:30 AM GMT' (poll.duration; zfmtSpan helper).
-  Empty-name Save was already guarded (toast 'Enter your name first' + focus) but untested → quickvote now guards it (nothing saved). Guard end-time: FAIL pre-fix, PASS fix; local quickvote/two-minute/guests/csp/tz PASS.
-- 2026-12-21 18:10 UTC PRODUCT: LIVE 3-zone walk ('[hs-test]' poll, organizer Seoul; guests London/LA/Kolkata voted via API; finalized at 1000; organizer + LA guest views at 1000/390, screenshots read). No overflow/errors; best-times lines show every guest city + 🌙.
-  Leak: a GUEST's final card listed London + Kolkata but NOT the organizer's city (organizer never votes → no zone known) → guests could not see what time it is for the person who invited them; chat copy/.ics lacked it too. 'Can make it' repeated every local time already listed below (4 wrapped lines at 390).
-  Fix: poll stores organizer zone (polls.tz, ALTER in meet-api.yml; POST tz: st.tz; GET poll.orgTz) → final card 'Seoul (organizer) …', best-times lines and chat/ics include it; 'Can make it' = names only. Guard: quickvote (FAIL pre-fix, PASS fix). Reference: Google Calendar shows the event in the organizer's and each attendee's zone.
+- 2026-12-22 09:05 UTC QA: days step with Seoul / Tokyo + Seoul + Toronto guests at 390/1000, screenshots read.
+  Leak: 'Next week' over Korea's Lunar New Year or any 2027 holiday after February gave no warning; a day off in two countries could name only one.
+  Fix: 2027 holiday table incl. Korea, one label with every affected guest city; Skip still removes them in one tap. Guard: holiday.playwright + holiday-dates (FAIL pre-fix, PASS fix).
+- 2026-12-22 11:05 UTC GROWTH/W15: typed 50 big cities into both pickers at 390/1000, screenshots read.
+  Leak: Calgary, Barcelona, Osaka, Busan… not findable; the clock answered a failed or duplicate search with nothing.
+  Fix: shared 217-city list, typed name kept, plain-words message. Guard: guests + converter playwright, cities.test.py (FAIL pre-fix, PASS fix).
+- 2026-12-22 12:00 UTC DISTRIBUTION/W16: clock with Calgary, Barcelona, Tel Aviv → both poll links → /meet/ at 390/1000, screenshots read.
+  Leak: the poll page greeted the visitor with 'Edmonton + Madrid + Jerusalem', cities they never typed.
+  Fix: names travel in the link, only names on our list accepted. Guard: converter.playwright (FAIL pre-fix, PASS fix).
+- 2026-12-22 13:05 UTC PRODUCT/W17: opened a poll a day late as guest, email guest and organizer; 390/1000 screenshots read.
+  Leak: yesterday's times looked like any other and led 'Best times' with a 'Pick this time' button.
+  Fix: only coming times, a line saying how many are hidden, plain words when all are gone. Guard: past.playwright (FAIL pre-fix, PASS fix).
+- 2026-12-22 14:03 UTC QA/W17 server side: real API poll whose first time passed during the test, guest saves again; 390/1000 screenshots read.
+  Leak: re-saving silently wiped the guest's earlier yes for the passed time; the API took a final time in the past.
+  Fix: passed answers frozen as stored, past final time refused in plain words. Guard: worker.test.mjs (FAIL pre-fix, PASS fix).

@@ -19,4 +19,32 @@ const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,'no
 ok(errs.length===0,'no console errors '+errs.join('|'));
 if(out){await p.locator('#conv').screenshot({path:`${out}/conv-${w}.png`});}
 await p.close()}
+// 12-22: every zone named in the half-hour guide (it links here) can be added; browsers that report old zone names (Chrome in India = Asia/Calcutta) get one correctly named row.
+{const p=await b.newPage({viewport:{width:390,height:844},timezoneId:'Asia/Calcutta'});await p.goto(base);await p.waitForSelector('#list .row');
+const rows=()=>p.$$eval('#list .row .city',l=>l.map(x=>x.innerText.split('\n')[0]));
+ok(/^Mumbai \/ Delhi/.test((await rows())[0]),'India visitor sees Mumbai / Delhi first: '+(await rows())[0]);
+await p.fill('#q','India');await p.waitForTimeout(200);ok(await p.locator('#res li[role=option]').count()===0,'India not offered twice');
+for(const [q,name] of [['Nepal','Kathmandu'],['Iran','Tehran'],['Adelaide','Adelaide'],['Newfoundland',"St. John's"],['Taipei','Taipei']]){await p.fill('#q',q);await p.waitForTimeout(200);const n=await p.locator('#res li').count();if(n)await p.locator('#res li').first().click();ok(n>0&&(await rows()).some(t=>t.startsWith(name)),'can add '+name+' by typing '+q)}
+if(out)await p.screenshot({path:`${out}/conv-halfhour-390.png`,fullPage:true});
+await p.close()}
+// W15 (12-22): 50 big cities found by name; typed name stays on the row, survives reload and the share link; no silent empty search.
+for(const w of [390,1000]){const p=await b.newPage({viewport:{width:w,height:844},timezoneId:'Asia/Seoul'});await p.goto(base+'#c=Asia/Seoul,Pacific/Tahiti');await p.waitForSelector('#list .row');
+const rows=()=>p.$$eval('#list .row .city',l=>l.map(x=>x.innerText.split('\n')[0]));const miss=[];
+for(const c of ['Calgary','Ottawa','Montreal','Atlanta','Austin','Washington','Philadelphia','Las Vegas','Salt Lake City','Hyderabad','Chennai','Pune','Shenzhen','Hanoi','Munich','Barcelona','Milan','Geneva','Edinburgh','Manchester','Tel Aviv','Abu Dhabi','Doha','Cape Town','Rio de Janeiro','Osaka','Busan','Cebu','Lahore','Krakow','Edmonton','Winnipeg','Kuala Lumpur','Seattle','Boston','Mumbai','Beijing','Toronto','Vancouver','Mexico City','Bogota','Lima','Berlin','Zurich','Warsaw','Istanbul','Nairobi','Jakarta','Melbourne','Auckland']){await p.fill('#q',c);const t=await p.evaluate(()=>document.getElementById('res').innerText);if(!t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').startsWith(c))miss.push(c)}
+ok(!miss.length,w+' 50 big cities found by name (missing '+miss.length+': '+miss.join(', ')+')');
+for(const [s,re] of [['Seoul',/Seoul is already in your list/],['Busan',/Busan has the same time as Seoul/],['xyzq',/No city found/]]){await p.fill('#q',s);const t=await p.innerText('#res').catch(()=>'');ok(re.test(t),w+' "'+s+'" is answered in words ('+t.split('\n')[0]+')')}
+await p.fill('#q','la');ok(/^Los Angeles/.test(await p.innerText('#res')),w+' "la" = Los Angeles, not Las Vegas');
+for(const c of ['Calgary','Barcelona']){await p.fill('#q',c);await p.press('#q','Enter')}
+const has=async m=>{const r=await rows();ok(r.some(t=>t.startsWith('Calgary'))&&r.some(t=>t.startsWith('Barcelona')),w+' rows keep typed names '+m+' ('+r.join(' | ')+')')};await has('after adding');
+const url=p.url();if(out)await p.screenshot({path:`${out}/conv-cities-${w}.png`,fullPage:true});
+await p.goto(base.replace(/#.*/,'')+'?r=1');await p.waitForSelector('#list .row');await has('after reload');
+const c2=await b.newContext({timezoneId:'Europe/London',viewport:{width:w,height:844}}),p2=await c2.newPage();await p2.goto(url);await p2.waitForSelector('#list .row');const r2=await p2.$$eval('#list .row .city',l=>l.map(x=>x.innerText.split('\n')[0]));ok(r2.some(t=>t.startsWith('Calgary')),w+' share link carries typed names ('+r2.join(' | ')+')');await c2.close();
+ok(await p.evaluate(()=>document.documentElement.scrollWidth)<=w,w+' no overflow');
+// W16 (12-22): both poll links keep the city names shown on the clock; an unknown name in a link is ignored.
+await p.fill('#q','Tel Aviv');await p.press('#q','Enter');
+for(const id of ['mkpoll','dstpoll']){const href=await p.locator('#'+id).evaluate(a=>a.href);const c3=await b.newContext({timezoneId:'Asia/Seoul',viewport:{width:w,height:844}}),p3=await c3.newPage();await p3.goto(href);await p3.waitForSelector('.linkcue');const t=await p3.innerText('.linkcue');
+ok(['Calgary','Barcelona','Tel Aviv'].every(x=>t.includes(x))&&!/Madrid|Edmonton|Jerusalem/.test(t),w+' '+id+' keeps city names on /meet/ ('+t.split('\n')[0]+')');ok(await p3.evaluate(()=>document.documentElement.scrollWidth)<=w,w+' '+id+' /meet/ no overflow');
+if(out&&id==='mkpoll')await p3.screenshot({path:`${out}/conv-topoll-${w}.png`,fullPage:true});await c3.close();
+const c4=await b.newContext({timezoneId:'Asia/Seoul'}),p4=await c4.newPage();await p4.goto(href.replace('Barcelona','Evilville'));await p4.waitForSelector('.linkcue');const u=await p4.innerText('.linkcue');ok(u.includes('Madrid')&&!u.includes('Evilville'),w+' '+id+' ignores a name not on our list');await c4.close()}
+await p.close()}
 await b.close();process.exit(fails)})();

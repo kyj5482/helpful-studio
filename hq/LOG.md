@@ -1,10 +1,12 @@
-- 2026-12-21 06:55 UTC DISTRIBUTION W3: kit titles unified to full name (START-HERE GitHub desc + Show GN, L01 Show HN); 21 kit links 200; Jan body dates verified. Docs only.
-- 2026-12-21 07:55 UTC PRODUCT W1: city hub CTA ?tz= → ?g= (visitor organizes, hub city = guest) on 33 hubs; guests.playwright guard (fails pre-fix LIVE).
-- 2026-12-21 08:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/cost OK; stale-dates.test.py now checks past dates in table headers (gap from 12-21 05:55).
-- 2026-12-21 09:55 UTC PLANNER §52: no prune; W1–W3 done → W4 IndexNow changed-URLs-only, W5 guest path 390; weekly.md finalized.
-- 2026-12-21 12:55 UTC PRODUCT W5: guest path 390 LIVE (London/LA) OK; one-tap email card now flags night picks '🌙 night for you' + quickvote guard.
-- 2026-12-21 13:55 UTC (5:55 AM PT Mon) QA fire: no founder msgs (Slack 24 h agent only; issue #3 moot; notes 0). LIVE qa-all 29/30: perf-budget FAIL meet/ 60.1/60 KB gz (12:55 night-cue pushed it over). Fix: geo.js land path absolute → relative coords (integer tenths, decode-verified identical points; raster diff 395/255k px, all ≤25% alpha = antialias only) → −8.2 KB gz (geo 25.1→16.9) → meet ≈ 52/60. Local two-minute/guests/kbd/csp/a11y/pwa PASS. IndexNow deploy logs 13:02/13:06 'changed/new: 0' (fetch-depth 0 keeps git lastmod stable). 10 pages 200 ≤0.12 s; /meet/privacy/ 200 + claims verified (GoatCounter only on home/blog/guides/feedback, none on /meet/, clock, pair, hub); API health 200 no-store/nosniff/no-referrer; empty note 400; CI 29/30 success (1 running); repo public → $0.
-- 2026-12-21 15:55 UTC GROWTH W7: tz 2026a–e scan → NWT/Nunavut FAQ (EST/PST guide) + llms line; crawl PASS.
-- 2026-12-21 17:55 UTC PRODUCT: organizer zone on guests' final card (polls.tz/orgTz) + names-only 'Can make it'.
-- 2026-12-21 18:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/note-400 OK; CI 30/30; cost $0. No code change.
-- 2026-12-21 20:59 UTC GROWTH: W8 self-rolling guide example dates + Cuba tz 2026f facts; no new pages.
+- 2026-12-22 02:55 UTC PRODUCT: organizer key removed from the address bar; same-name answers need a second tap to replace; share.playwright.js added. LIVE 31/31.
+- 2026-12-22 03:55 UTC QA: late guest save (after the final time is set) now shows the final time and says the answer was not added; guard in share.playwright.js; qa-all.sh faster, same checks. LIVE 31/31.
+- 2026-12-22 04:55 UTC PLANNER §55: W11 crawler tally shipped; no prune, no host move; W12 queued. LIVE 32/32.
+- 2026-12-22 05:55 UTC GROWTH: June–December 2027 holidays in etiquette guide + llms; Ireland Dec 28 claim corrected (llms, kit ④). LIVE crawl, two-minute, holiday PASS.
+- 2026-12-22 06:55 UTC DISTRIBUTION: Shorts S18–S33 fact check (fixes in files); world clock +9 cities and old zone names fixed. LIVE 32/32.
+- 2026-12-22 07:55 UTC PRODUCT: W12 answers re-read before the final time is set, never overwrites a time set elsewhere; W13 no Dec 28 day off for Dublin. LIVE 32/32.
+- 2026-12-22 08:55 UTC QA/TRUST: regression clean; W14 one-country holiday notes through Dec 2027 incl. Korea; Korea's Lunar New Year date fixed (Feb 7). LIVE 32/32.
+- 2026-12-22 10:55 UTC GROWTH (took PRODUCT item W15): shared city list for both pickers, 50/50 big cities found, no silent empty search. LIVE 33/33.
+- 2026-12-22 11:55 UTC DISTRIBUTION (took W16): clock poll links keep the typed city names on /meet/; Mumbai pages open the poll with Mumbai. LIVE 33/33.
+- 2026-12-22 12:55 UTC PRODUCT: W17 passed times are no longer offered, ranked, e-mailed or pickable; dated test fixtures pinned. LIVE 34/34.
+- 2026-12-22 13:55 UTC QA/TRUST: API refuses passed/impossible times and keeps a guest's answers for passed times on re-save. LIVE 34/34.
+- 2026-12-22 14:55 UTC PLANNER: PLAN §57; LIVE city-box check found wrong first rows (ET, PT, Roma; clock also UK, KST, LA) → W18 queued. No prune, no product change.

@@ -1,17 +1,18 @@
 // Offline checks for the Overlap API worker (no Cloudflare needed): node meet-api/worker.test.mjs
 import worker, { cleanNote } from './worker.js';
-const rows = new Map();
-const VIEWS = [], NOTES = [];
-const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
+const rows = new Map(), VOTES = new Map();
+const VIEWS = [], NOTES = [], CRAWLS = [];
+const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('UPDATE polls SET final_slot')) rows.get(a[2]).final_slot = a[0]; if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO crawls')) CRAWLS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM votes WHERE poll_id=? AND name=?') ? VOTES.get(a.join('|')) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('INSERT INTO votes')) VOTES.set(q.a[0] + '|' + q.a[1], { slots: q.a[2] }); else if (q.sql.startsWith('UPDATE polls SET updated')) rows.get(q.a[1]).updated = q.a[0]; else if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
 const env = { DB };
 const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua, 'Accept-Language': 'en-US,en;q=0.9' } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
-const slot = '2027-01-04T17:00:00.000Z';
+const BASE = Math.ceil(Date.now() / 86400000) * 86400000 + 7 * 86400000; // always a week ahead: the API refuses polls whose times have all passed
+const slot = new Date(BASE + 17 * 3600000).toISOString();
 let r = await call('GET', '/api/health'); ok(r.status === 200 && r.headers.get('X-Content-Type-Options') === 'nosniff' && r.headers.get('Cache-Control') === 'no-store', 'health 200 + nosniff + no-store');
 r = await call('POST', '/api/polls', 'x'.repeat(20000), '2.2.2.2'); ok(r.status === 413, 'oversized body -> 413');
 r = await call('POST', '/api/polls', 'null', '2.2.2.3'); ok(r.status === 400, 'JSON null -> 400 (not 500)');
 r = await call('POST', '/api/polls', '{bad', '2.2.2.4'); ok(r.status === 400, 'bad JSON -> 400');
-const big = Array.from({ length: 200 }, (_, i) => new Date(Date.UTC(2027, 0, 4, 0, 0) + i * 1800000).toISOString());
+const big = Array.from({ length: 200 }, (_, i) => new Date(BASE + i * 1800000).toISOString());
 r = await call('POST', '/api/polls', JSON.stringify({ title: 'T'.repeat(120), slots: big, duration: 60 }), '3.3.3.3'); const j = await r.json(); ok(r.status === 200 && j.id, 'max legit poll (200 slots, 120-char title) accepted');
 r = await call('PUT', `/api/polls/${j.id}/votes`, JSON.stringify({ name: 'A', slots: Array(401).fill(slot) }), '3.3.3.4'); ok(r.status === 400, 'vote with >400 slots -> 400');
 r = await call('PUT', `/api/polls/${j.id}/votes`, JSON.stringify({ name: 'A', slots: big, tz: 'Asia/Seoul' }), '3.3.3.5'); ok(r.status === 200, 'legit vote accepted');
@@ -38,6 +39,13 @@ r = await call('GET', '/api/v?p=meet&r=social', null, '7.7.7.7', 'Mozilla/5.0 (i
   await v({ 'Accept-Language': 'en-US', 'Sec-CH-UA': '"Chromium";v="120", "HeadlessChrome";v="120"' }); ok(VIEWS.length === 2, 'X3 Sec-CH-UA HeadlessChrome not counted');
   await v({}); ok(VIEWS.length === 2, 'X3 no Accept-Language not counted');
   await v({ 'Accept-Language': 'ko-KR', 'Sec-CH-UA': '"Chromium";v="120", "Google Chrome";v="120"' }); ok(VIEWS.length === 3, 'X3 real phone with Accept-Language counted'); VIEWS.pop(); }
+{ const hit = async (ua, asn, q = 'p=pair') => { const req = new Request('https://x/api/v?' + q, { headers: { 'CF-Connecting-IP': '7.7.8.1', 'User-Agent': ua } }); Object.defineProperty(req, 'cf', { value: { asn } }); return (await worker.fetch(req, env)).status; };
+  const G = 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/141.0 Safari/537.36', V = VIEWS.length;
+  await hit(G, 15169); ok(CRAWLS.length === 1 && CRAWLS[0][1] === 'google' && CRAWLS[0][2] === 'pair', 'W11 Googlebot from Google network tallied');
+  await hit('Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)', 15169); ok(CRAWLS[1]?.[1] === 'inspect', 'W11 Search Console inspection tallied apart');
+  await hit('Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)', 8075); ok(CRAWLS[2]?.[1] === 'bing', 'W11 bingbot tallied');
+  await hit(G, 396982); await hit(G, undefined); await hit(G + ' HSQA', 15169); await hit('Mozilla/5.0 Chrome/141', 15169); await hit(G, 15169, 'p=evil'); ok(CRAWLS.length === 3, 'W11 spoofed UA / agent / plain browser / unknown page not tallied');
+  ok(VIEWS.length === V, 'W11 crawlers never count as human views'); }
 for (let i = 0; i < 31; i++) await call('GET', '/api/v?p=hub', null, '7.7.7.5'); ok(VIEWS.length === 32, 'view limiter: 30/min/IP counted, rest dropped');
 r = await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [slot], duration: 60 }), '7.7.7.5'); ok(r.status === 200, 'views do not eat the write limit');
 r = await call('POST', `/api/polls/${j.id}/delete`, JSON.stringify({ orgToken: 'wrong' }), '8.8.8.1'); ok(r.status === 403 && rows.has(j.id), 'delete with wrong organizer token -> 403, poll kept');
@@ -56,4 +64,21 @@ r = await call('POST', '/api/note', 'x'.repeat(3000), '10.0.0.5'); ok(r.status =
 r = await call('POST', '/api/note', JSON.stringify({ text: '=HYPERLINK("x","y")' }), '10.0.0.7'); ok(r.status === 200 && NOTES[NOTES.length-1][2].startsWith("'="), 'formula-looking note neutralized: ' + NOTES[NOTES.length-1][2]);
 r = await call('POST', '/api/note', JSON.stringify({ text: '@SUM(1) +x -y' }), '10.0.0.8'); ok(NOTES[NOTES.length-1][2].startsWith("'@"), 'leading @ neutralized');
 while (NOTES.length < 50) NOTES.push(['d', 'meet', 'x']); r = await call('POST', '/api/note', JSON.stringify({ text: 'one more' }), '10.0.0.6'); ok(r.status === 429 && NOTES.length === 50, '51st note of the day -> 429');
+{ // W17 server side: passed times (clock moved forward, as when a poll is opened days later)
+  const H = 3600000, s = [0, 1, 2].map(i => new Date(BASE + i * 24 * H).toISOString()), realNow = Date.now; let n = 0; const ip = () => '11.0.0.' + ++n;
+  const make = async slots => call('POST', '/api/polls', JSON.stringify({ title: 't', slots, duration: 60 }), ip());
+  const vote = async (id, name, slots) => { const r = await call('PUT', `/api/polls/${id}/votes`, JSON.stringify({ name, slots }), ip()); return [r.status, JSON.parse(VOTES.get(id + '|' + name)?.slots || 'null')]; };
+  const fin = (p, slot) => call('POST', `/api/polls/${p.id}/finalize`, JSON.stringify({ orgToken: p.orgToken, slot }), ip());
+  ok((await make(['2027-13-40T10:00:00.000Z', s[0]])).status === 400, 'impossible date -> 400');
+  ok((await make(['2020-01-01T10:00:00.000Z'])).status === 400, 'poll with only passed times -> 400');
+  ok((await make(['2020-01-01T10:00:00.000Z', s[0]])).status === 200, 'poll with one coming time accepted');
+  const p = await (await make(s)).json();
+  let v = await vote(p.id, 'Ana', [s[0], s[1]]); ok(v[0] === 200 && v[1].join() === [s[0], s[1]].join(), 'votes for coming times stored');
+  try { Date.now = () => BASE + H; // s[0] has passed
+    v = await vote(p.id, 'Ana', [s[2]]); ok(v[0] === 200 && [...v[1]].sort().join() === [s[0], s[2]].join(), 're-save keeps the passed pick, replaces the coming ones');
+    v = await vote(p.id, 'Ana', [s[0], s[1]]); ok([...v[1]].sort().join() === [s[0], s[1]].join(), 'passed pick sent again is not doubled');
+    v = await vote(p.id, 'Bo', [s[0], s[1]]); ok(v[0] === 200 && v[1].join() === s[1], 'new yes for a passed time not stored');
+    const r1 = await fin(p, s[0]); ok(r1.status === 400 && /passed/.test((await r1.json()).error) && !rows.get(p.id).final_slot, 'final time in the past -> 400, poll still open');
+    const r2 = await fin(p, s[1]); ok(r2.status === 200 && rows.get(p.id).final_slot === s[1], 'coming final time accepted');
+  } finally { Date.now = realNow; } }
 console.log(fail ? `WORKER TEST FAIL (${fail})` : 'WORKER TEST PASS'); process.exit(fail ? 1 : 0);

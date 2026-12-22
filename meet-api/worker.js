@@ -7,6 +7,7 @@ const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALPH
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
+const realTime = s => typeof s === 'string' && ISO.test(s) && Number.isFinite(Date.parse(s)); // '2027-13-40T…' fits the pattern but is no date; formatting it throws
 // Coarse acquisition channel (enum only, no URL/referrer/PII) so the founder can see which posts bring real organizers
 const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web']);
 const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
@@ -36,6 +37,15 @@ export function cleanNote(t) {
 const BOT = /bot|crawl|spider|slurp|headless|preview|lighthouse|curl|wget|python|java\/|go-http|node-fetch|axios|hsqa/i; // 12-15: HSQA = agent QA marker (phone-emulated link checks inflated 12-14 views)
 // X3 12-18: UA-only filter missed spoofed-phone agent scripts. Also drop Sec-CH-UA 'Headless' and requests without Accept-Language (real browsers always send it on img/fetch).
 const agentHit = h => BOT.test(h.get('User-Agent') || '') || /headless/i.test(h.get('Sec-CH-UA') || '') || !h.get('Accept-Language');
+// W11 12-22: did a search engine ever RENDER our pages? Google/Bing run page JS, so their view beacon reaches us; it is dropped from
+// views but tallied separately as (UTC day, crawler enum, page enum) += 1. The user agent alone is spoofable -> the network (ASN) must match too.
+// 'inspect' = Search Console URL Inspection / Request indexing live test. No hit is NOT proof of no crawl (renderers may skip images).
+export function crawler(req) {
+  const ua = req.headers.get('User-Agent') || '', asn = req.cf && req.cf.asn;
+  if (/hsqa/i.test(ua)) return '';
+  if (asn === 15169) return /Google-InspectionTool/.test(ua) ? 'inspect' : /Googlebot/.test(ua) ? 'google' : '';
+  return asn === 8075 && /bingbot/i.test(ua) ? 'bing' : '';
+}
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -45,6 +55,8 @@ export default {
       const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
       if (PAGES.has(p) && (!r || REFS.has(r)) && !agentHit(req.headers) && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
         await env.DB.prepare('INSERT INTO views (day,page,ref,n) VALUES (?,?,?,1) ON CONFLICT(day,page,ref) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), p, r).run();
+      const c = PAGES.has(p) ? crawler(req) : '';
+      if (c) { try { await env.DB.prepare('INSERT INTO crawls (day,bot,page,n) VALUES (?,?,?,1) ON CONFLICT(day,bot,page) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), c, p).run(); } catch {} }
       return new Response(GIF, { headers: { 'Content-Type': 'image/gif', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...CORS } });
     }
     if (url.pathname === '/api/note' && req.method === 'POST') {
@@ -73,7 +85,8 @@ export default {
     if (req.method === 'POST' && !id) {
       const title = String(body.title || '').trim().slice(0, 120), slots = body.slots, duration = +body.duration;
       if (!title) return err('Title required');
-      if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(s => typeof s === 'string' && ISO.test(s))) return err('Invalid slots');
+      if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(realTime)) return err('Invalid slots');
+      if (!slots.some(s => Date.parse(s) > now)) return err('These times have already passed');
       if (!Number.isInteger(duration) || duration % 15 || duration < 15 || duration > 240) return err('Invalid duration'); // UI stepper: 15-min steps up to 4 h
       const pid = rid(12), org = rid(16), ref = REFS.has(body.ref) ? body.ref : null;
       const otz = /^[A-Za-z0-9_\/+-]{1,40}$/.test(String(body.tz || '')) ? String(body.tz) : null; // organizer's zone: guests' final card shows the organizer's local time too
@@ -93,12 +106,14 @@ export default {
       const name = String(body.name || '').trim().slice(0, 40);
       if (!name) return err('Name required');
       if (row.final_slot) return err('This poll is closed');
-      const set = new Set(slots); const mine = Array.isArray(body.slots) && body.slots.length <= 400 ? [...new Set(body.slots)].filter(s => set.has(s)) : null;
+      const up = s => Date.parse(s) > now, set = new Set(slots.filter(up)); const mine = Array.isArray(body.slots) && body.slots.length <= 400 ? [...new Set(body.slots)].filter(s => set.has(s)) : null;
       if (!mine) return err('Invalid slots');
       const vtz = /^[A-Za-z0-9_\/+-]{1,40}$/.test(String(body.tz || '')) ? String(body.tz) : null;
       const cnt = await env.DB.prepare('SELECT COUNT(*) c FROM votes WHERE poll_id=?').bind(id).first();
-      const exists = await env.DB.prepare('SELECT 1 x FROM votes WHERE poll_id=? AND name=?').bind(id, name).first();
+      const exists = await env.DB.prepare('SELECT slots FROM votes WHERE poll_id=? AND name=?').bind(id, name).first();
       if (!exists && cnt.c >= 60) return err('This poll has reached its 60-person limit');
+      // 12-22: the page shows only coming times, so a re-save used to wipe the guest's picks for passed ones. Passed answers are frozen: kept as stored, never added.
+      if (exists) mine.push(...JSON.parse(exists.slots).filter(s => !up(s)));
       await env.DB.batch([
         env.DB.prepare('INSERT INTO votes (poll_id,name,slots,updated,tz) VALUES (?,?,?,?,?) ON CONFLICT(poll_id,name) DO UPDATE SET slots=excluded.slots, updated=excluded.updated, tz=excluded.tz').bind(id, name, JSON.stringify(mine), now, vtz),
         env.DB.prepare('UPDATE polls SET updated=? WHERE id=?').bind(now, id)]);
@@ -107,6 +122,7 @@ export default {
     if (req.method === 'POST' && sub === 'finalize') {
       if (!body.orgToken || await sha(String(body.orgToken)) !== row.org_hash) return err('Not the organizer', 403);
       if (!slots.includes(body.slot)) return err('Invalid slot');
+      if (!(Date.parse(body.slot) > now)) return err('That time has already passed');
       await env.DB.prepare('UPDATE polls SET final_slot=?, updated=? WHERE id=?').bind(body.slot, now, id).run();
       return json({ ok: true });
     }

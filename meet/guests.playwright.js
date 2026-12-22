@@ -5,6 +5,8 @@ const { chromium } = require('playwright');
   const base = process.argv[2] || 'http://localhost:8765/meet/index.html', out = process.argv[3] || 'shots'; let fail = 0;
   const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
   const b = await chromium.launch();
+  // Fixtures use slots on 2027-01-12…: the app hides passed times, so the page clock is pinned before them.
+  { const nc = b.newContext.bind(b); b.newContext = async o => { const x = await nc(o); await x.clock.setFixedTime(new Date(process.env.HS_PAGE_NOW || '2026-12-22T12:00:00Z')); return x; }; }
   for (const [vw, vh] of [[1000, 1100], [390, 844]]) {
     const c = await b.newContext({ timezoneId: 'Asia/Seoul', viewport: { width: vw, height: vh } }); await c.grantPermissions(['clipboard-read', 'clipboard-write']);
     const p = await c.newPage(); await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
@@ -16,6 +18,14 @@ const { chromium } = require('playwright');
     ok(/^Sao Paulo/.test(first.trim()), vw + 'px search "sao": first result is Sao Paulo (' + first.trim().slice(0, 20) + ')');
     await p.fill(gi, 'xyzq'); ok(await p.isVisible('.results li.nomatch'), vw + 'px search with no match shows a "No city found" hint');
     for (const [qq, want] of [['utc+3', 'Moscow'], ['UTC -5', ''], ['ist', 'Kolkata']]) { await p.fill(gi, qq); const t = (await p.textContent('.results li >> nth=0')).trim(); ok(!/No city found/.test(t) && t.includes(want), vw + 'px search "' + qq + '" finds a zone (' + t.slice(0, 24) + ')'); }
+    // W15 (12-22): 50 big cities are all found and the first row carries the typed name (30 of 50 were missing).
+    const miss = []; for (const c of ['Calgary','Ottawa','Montreal','Atlanta','Austin','Washington','Philadelphia','Las Vegas','Salt Lake City','Hyderabad','Chennai','Pune','Shenzhen','Hanoi','Munich','Barcelona','Milan','Geneva','Edinburgh','Manchester','Tel Aviv','Abu Dhabi','Doha','Cape Town','Rio de Janeiro','Osaka','Busan','Cebu','Lahore','Krakow','Edmonton','Winnipeg','Kuala Lumpur','Seattle','Boston','Mumbai','Beijing','Toronto','Vancouver','Mexico City','Bogota','Lima','Berlin','Zurich','Warsaw','Istanbul','Nairobi','Jakarta','Melbourne','Auckland']) { await p.fill(gi, c); const t = (await p.textContent('.results li >> nth=0')).trim(); if (!t.startsWith(c)) miss.push(c + '→' + t.slice(0, 20)); }
+    ok(!miss.length, vw + 'px 50 big cities found by name (missing ' + miss.length + ': ' + miss.join(', ') + ')');
+    for (const [qq, want] of [['kraków', 'Krakow'], ['são paulo', 'Sao Paulo'], ['barc', 'Barcelona']]) { await p.fill(gi, qq); const t = (await p.textContent('.results li >> nth=0')).trim(); ok(t.startsWith(want), vw + 'px search "' + qq + '" → ' + want + ' (' + t.slice(0, 24) + ')'); }
+    await p.fill(gi, 'busan'); await p.press(gi, 'Enter'); ok(/Busan has the same time as Seoul/.test(await p.textContent('#toast')), vw + 'px a city in your own zone says so (' + await p.textContent('#toast') + ')');
+    await p.fill(gi, 'calgary'); if (out) await p.screenshot({ path: out + '/calgary-' + vw + '.png' }); await p.press(gi, 'Enter');
+    const cal = await p.$$eval('.chipsrow .chipb.on', a => a.map(x => x.textContent)); ok(cal.some(t => /^Calgary/.test(t)), vw + 'px chip keeps the typed name Calgary (' + cal.join('|') + ')');
+    if (cal.some(t => /^Calgary/.test(t))) await p.click('.chipsrow .chipb.on:has-text("Calgary")');
     await p.fill(gi, '');
     // Grid tags: multi-word cities use initials ('NY 8a'), never 'NEW' (reads like a 'new' badge).
     await p.fill(gi, 'new york'); await p.press(gi, 'Enter'); await p.fill(gi, 'berlin'); await p.press(gi, 'Enter'); await p.click('text=Next week (Mon–Fri)');
@@ -76,7 +86,16 @@ const { chromium } = require('playwright');
     const zl = await p2.$$eval('.zl li', a => a.map(x => x.textContent.replace(/\u00a0/g, ' ')));
     ok(zl.length === 3 && zl.every(t => !/GMT[+-]/.test(t)), vw + 'px final card city rows have no GMT±N code (' + zl.join(' | ') + ')');
     ok(/London.*3:00 AM.*🌙/.test(zl[0]) && !/🌙/.test(zl[1]), vw + 'px final card marks London 3 AM 🌙, Seoul noon not');
+    // 12-21 W9: every city row names its zone (was 'GMT' for London, nothing for Seoul/Kolkata); chat copy + email snippet use the same names.
+    ok(/3:00\sAM GMT 🌙/.test(zl[0]) && /12:00\sPM KST/.test(zl[1]) && /8:30\sAM IST/.test(zl[2]), vw + 'px final card names every zone (GMT/KST/IST)');
+    const share = await p2.evaluate(async () => { let t = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async x => { t = x; } } }); [...document.querySelectorAll('.final button')].find(b => /Copy times/.test(b.textContent)).click(); await new Promise(r => setTimeout(r, 50)); return t + '\n' + [...document.querySelectorAll('textarea[readonly]')].map(x => x.value).join('\n'); });
+    ok((share.match(/12:00\sPM KST/g) || []).length === 2 && (share.match(/8:30\sAM IST/g) || []).length === 2 && !/GMT\+/.test(share), vw + 'px chat copy + email snippet say KST/IST, no GMT+N');
     if (vw === 390) await p2.screenshot({ path: out + '/final-far-390.png' });
+    // Summer date: names follow the meeting's own date (London BST, New York EDT), not today's.
+    await p2.evaluate(s => { const m = JSON.parse(localStorage.getItem('meetMock')), q = m.fffffffff001; q.poll.slots = [s]; q.poll.finalSlot = s; q.votes = { Tom: [s] }; localStorage.setItem('meetMock', JSON.stringify(m)); localStorage.setItem('zones_fffffffff001', JSON.stringify(['Europe/London', 'America/New_York'])); }, '2027-07-13T15:00:00.000Z');
+    await p2.reload(); await p2.waitForSelector('.zl li');
+    const zs = await p2.$$eval('.zl li', a => a.map(x => x.textContent.replace(/\u00a0/g, ' ')));
+    ok(/4:00\sPM BST/.test(zs[0]) && /11:00\sAM EDT/.test(zs[1]), vw + 'px July final card uses summer names (' + zs.join(' | ') + ')');
     await c2.close();
     // Pair-page deep link '?tz=New_York&g=London' opened by a London visitor: they organize from London, New York is the guest (12-21 PRODUCT).
     const c3 = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh } });
@@ -87,6 +106,10 @@ const { chromium } = require('playwright');
     ok(ch3.length === 1 && /^New York/.test(ch3[0]) && /London/.test(me3), vw + 'px pair link as London visitor: organizer London, guest New York (me ' + me3.trim().slice(0, 30) + ' | chips ' + ch3.join(',') + ')');
     if (vw === 390) await p3.screenshot({ path: out + '/pair-london-390.png' });
     await c3.close();
+    // W16: the Mumbai pair and hub pages open the poll with 'Mumbai', not the zone name 'Kolkata' (REAL page links).
+    for (const pg of ['los-angeles-and-mumbai/', 'city/mumbai/']) { const c5 = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: vw, height: vh } }), p5 = await c5.newPage(); await p5.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+      await p5.goto(base.replace(/meet\/(index\.html)?([?#].*)?$/, 'meet/time/' + pg)); const h5 = await p5.getAttribute('a.cta', 'href'); await p5.goto(new URL(h5, p5.url()).href); await p5.waitForSelector('.linkcue');
+      const t5 = await p5.innerText('.linkcue'); ok(/Mumbai/.test(t5) && !/Kolkata/.test(t5), vw + 'px ' + pg + ' opens the poll with Mumbai (' + t5.split('\n')[0] + ')'); await c5.close(); }
     // City hub CTA ('Poll your London group'): a New York visitor follows the REAL hub link → organizes from New York, London is the guest (12-21 W1).
     const c4 = await b.newContext({ timezoneId: 'America/New_York', viewport: { width: vw, height: vh } });
     const p4 = await c4.newPage(); await p4.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));

@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-21 20:10 UTC (12:10 PM PT 12-21); read §54 FIRST (corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46 in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-22 14:57 UTC; read §54, §56 and §57 FIRST (corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46, §52, §53 in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -108,28 +108,6 @@ Bottlenecks: ① discovery (0 index, 0 links; sitemap submit unconfirmed, 15 day
 Next-week experiments (12-21→12-27, agent-shippable): W1 PRODUCT funnel: walk a city hub + one guide CTA → /meet/ at 390 as first user (ref, prefill, organizer zone) — fix leaks with a guard; W2 GROWTH facts: Europe–Oceania + Americas–Asia guide tables vs tz 2026e (no new pages); W3 DISTRIBUTION: Jan 5–7 kit final check incl. 'Overlap: Time Zone Meeting Poll' title everywhere (name collision). Target: ≥1 non-agent poll by 01-11; ≥1 indexed page in a site: query by 01-11 (only if founder submits).
 Asks: unchanged (Mon 12-21 weekly: ① Search Console sitemap submit 2 min ② '줄여'). No new ask. Top lever = Search Console submit.
 
-## 52. Review 2026-12-21 09:55 UTC (12-21 1:55 AM PT Mon) — PLANNER-LIGHT
-Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-21: real_* 0, real polls 7d 0. Views: no 12-21 row yet; 12-20 = 0 human (streak 1).
-Week status: W1/W2/W3 ALL DONE on day 1 (12-21 05:55–07:55) → experiments were too small for a week; 6 days left with no queued experiment.
-Search (1, head term): 'time zone meeting poll no sign up' → 0 own; SERP = Koalendar, Calendly (×4), Zap-Hosting TerminFinder, meetergo, Morgen (×4 locales), Zoom, Doodle — all established vendor domains. Head term is unwinnable for a new unindexed github.io site → long-tail pair pages + one directory listing stay the only credible organic path (confirms §51).
-Self-audit (IndexNow, agent-fixable): pages.yml pings ALL 228 sitemap URLs on EVERY deploy (~8–10 deploys/day → ~2,000 URL submissions/day for an unchanged site). IndexNow guidance = submit only added/changed URLs; repeated bulk resubmits of unchanged URLs are a plausible reason Bing still shows 0 after ~3 weeks of 200 responses (200 = received, not accepted). Key file 200, keyLocation correct.
-Answers: (1) No; DAU est 0 (12-20), gap 10,000. Per-product realistic DAU unchanged (§47/§51): poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing. (2) PRUNE: none (pair/hub KEEP until first index data; re-judge 01-11). (3) Loop unchanged; new W4 below.
-Bottlenecks: ① discovery (0 index, 0 links; Search Console submit unanswered) ② holiday lull to 01-05 ③ 48 fires/day on 0 visitors, ~half skipped by the scheduler anyway.
-W4 (GROWTH or QA, next fire): IndexNow = changed URLs only — pages.yml computes URLs whose source files changed in the deploy's commit range (git diff of HEAD~1 or github.event.before; full list only if sitemap.xml itself gained URLs, max 1×/day), skip ping when list empty; log submitted count. Target: ≤ 30 URLs/day submitted; re-check Bing ('site:' via search) 01-04.
-W5 (PRODUCT): guest path at 390 — open a poll link as a guest in another zone (vote card, local times, one-tap) and fix leaks with a guard (BRIEF item 4 idea).
-Asks: unchanged (① Search Console sitemap submit 2 min ② '줄여'). Top lever = Search Console submit.
-
-## 53. Review 2026-12-21 14:55 UTC (12-21 6:55 AM PT Mon) — PLANNER-LIGHT
-Founder Slack 24 h: none (all 🤖; last founder msg 12-13); issues: #3 moot; notes 0. kpi 12-21: real_* 0, real polls 7d 0; 12-21 views row not in yet (12-20 = 0 human, streak 1).
-Week status: W4 (IndexNow changed-only, deploy log 'changed/new: 0') + W5 (guest walk 390, night cue) DONE on day 1. Again experiments too small → queue W6/W7 below.
-Search (1, long tail, our exact format): 'best time to meet Seoul and London overlap table' → 0 own; SERP = universaltimedate (×6 URLs incl. best-time-to-meet/seoul-and-london), routine.co, 24timezones, days.to, timeanddate, worldtimeserver, distancefyi. Small programmatic sites with per-pair URLs rank page-1 → confirms §51: format works, blocker = Google has never fetched us (0 index, 59 days).
-Self-check: invitee loop exists (guest 'Make your own poll' card after voting, ref=invite) → no missing viral hook; README already links /meet/, clock, pairs, guides (repo is public, but repo About/homepage still empty → ask ①).
-Answers: (1) No; DAU est 0 → gap 10,000. Per-product realistic DAU unchanged (§47/§51): poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing. (2) PRUNE: none (pair/hub KEEP until first index data, re-judge 01-11; GoatCounter-redundancy stays a candidate, value ≈ 0 while traffic = 0). (3) Loop unchanged: clock/pair → poll → guests → invite card.
-Bottlenecks: ① discovery (0 index; Search Console submit unanswered 9 days) ② holiday lull to 01-05 ③ fire count vs 0 visitors ('줄여' unanswered).
-W6 (PRODUCT, next product fire): one-tap card shows start only ('Tue, Jan 12, 12:00 AM') → add end time ('12:00–1:00 AM') + guest 'Save' with empty name path (must ask for a name, not silently save 'Guest'); guard in quickvote.playwright.
-W7 (GROWTH, facts only): scan pair/hub/guide text for zones changed in tzdata 2026a–e (NEWS vs our 33 hub cities + guide zones); fix any stale offset/DST fact; no new pages. Target: 0 stale facts; log zones checked.
-Asks: unchanged (① Search Console sitemap submit 2 min ② '줄여'). No new ask. Top lever = Search Console submit.
-
 ## 54. Review 2026-12-21 19:55 UTC (12-21 11:55 AM PT Mon) — PLANNER: two standing claims were WRONG
 Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-21: real_* 0; no 12-21 views row yet (12-20 = 0 human).
 CORRECTION 1 (site age): "52–59 days unindexed" is false. Repo created 2026-12-06 03:23 UTC (GitHub API) → site is 15 days old. Little or no indexing at 15 days with 0 inbound links is not unusual, so it is weaker evidence of a defect than §43–§53 made it sound.
@@ -145,3 +123,44 @@ Ask ① REPLACED: not "submit" but LOOK + request: Search Console → (a) Sitema
 W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028, recomputed with zoneinfo, before 01-27. Target: stale-dates 0 FAIL with a simulated 2027-01-28.
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
+
+## 55. Review 2026-12-22 04:55 UTC (12-21 8:55 PM PT Mon) — PLANNER: measure the bottleneck ourselves
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-22: real polls 7d 0; 12-21 = 0 human views (streak 2, last human 12-19).
+GAP FOUND: bottleneck ① ("has Google ever fetched us?") was answerable only by the founder. But our view beacon is a GET image to our own Worker, and Google/Bing run page JS when they render → their hits already reached us and were thrown away by the bot filter. W11 now tallies them apart: crawls(day, bot, page, n), bot = google | inspect (Search Console inspection) | bing; user agent AND network (ASN 15169 / 8075) must match; never mixed into views. Export: hq/dash/crawls.csv (kpi.yml), line 'Crawlers' in report.py. LIMITS: only from 12-22 on; renderers may skip images and render days after the crawl → a hit proves rendering, NO hit proves nothing. blog/index.html has no beacon.
+Search (2): 'free group meeting poll across time zones shows each guest's local hours no signup' → 0 own; SERP Koalendar, Calendly (×4), Zoom (×5 locales), TerminFinder, meetergo, Doodle, Kukkee, samay, SavvyCal, Morgen = vendors + two GitHub repos. 'github.io sitemap Couldn't fetch, move host' → no evidence that moving helps: astro-paper #185 reports the same status on pages.dev (2023) and on Vercel (2026); dev.to/hexisteme (GitHub Pages) got its early pages in via links + Request indexing, never tried another host.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged and still guesses: poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing (sum 90–850: even the top end is under a tenth of the goal). (2) PRUNE: none (re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+HOST MOVE (pages.dev / workers.dev): NOT now; evidence above does not support it, and it would need a new Search Console property (founder). Reopen only if the founder reports 'Couldn't fetch' after a resubmit AND URL Inspection cannot fetch live pages.
+Bottlenecks: ① discovery (0 known inbound links; Google status unknown, now partly observable) ② holiday lull to 01-05 ③ fire count vs 0 visitors.
+W11 readout 01-04 (14 days; earlier if a hit appears): google hit on pair/guide/clock → Google renders us → next problem is ranking/links, keep content. inspect hit only → the founder's request arrived. No hit of any kind → unknown, ask ① stays the lever.
+W12 (PRODUCT): when the organizer finalizes from a page left open, refresh votes first so 'Can make it' is current. Target: share.playwright guard FAIL→PASS.
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①.
+
+## 56. Review 2026-12-22 09:55 UTC (12-22 1:55 AM PT Tue) — PLANNER: the first step cannot find big cities
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-22 unchanged: real polls 7d 0; 12-21 = 0 human views (streak 2); Crawlers: none yet (day 1 of 14).
+FOUND (LIVE, 390 px, typed 50 well-known cities into each picker): **30 of 50 not findable on /meet/, 30 of 50 on /meet/clock/.** Cause: only IANA zone cities + a short alias list are searchable.
+ - /meet/ missing: Calgary, Ottawa, Montreal, Atlanta, Austin, Washington, Philadelphia, Las Vegas, Salt Lake City, Hyderabad, Chennai, Pune, Shenzhen, Hanoi, Munich, Barcelona, Milan, Geneva, Edinburgh, Manchester, Tel Aviv, Abu Dhabi, Doha, Cape Town, Rio de Janeiro, Osaka, Busan, Cebu, Lahore, Krakow. Shows 'No city found — try a big nearby city…'.
+ - /meet/clock/ missing: same list minus Hanoi, Tel Aviv, Abu Dhabi, plus Edmonton, Winnipeg, Kuala Lumpur (their zones are absent). Shows NOTHING at all: no 'not found' text; a city already listed (Seoul) also gives silence.
+ - Why it matters: step 1 is where 7 of 8 /meet/ views stopped (E4). n=8, so this is NOT proof of cause, but it breaks the core promise for any visitor from those cities. It will not create traffic by itself.
+ - A nearest-city workaround is also WRONG for Calgary now: Denver is 1 h behind it in winter.
+Search (3): name + repo query → 0 own (Koalendar, Doodle, Calendly, flaviocopes, abacktools…). 'Vancouver Los Angeles time difference now…' → 0 own; savvytime now states the correct 1 h gap → the 12-18 claim 'we are the only correct answer' (DECISIONS) is OBSOLETE; never reuse it in copy. 'recurring meeting rotate times fairly … free tool' → 0 own; see NEEDS N8.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ step-1 city search (NEW, agent-fixable).
+W15 (PRODUCT, next product fire; before the Jan 5–7 posting window): one shared city → IANA zone list (~150 cities) used by BOTH pickers; label keeps the typed name ('Calgary', zone America/Edmonton); clock says 'already in your list' / 'no city found'. Never map to a zone with a different clock (check with zoneinfo, winter + summer). Watch: /meet/ weight ≤ 60 KB; CITYALIAS/NICK labels; sw.js cache if a file is added. Target: 0 of 50 missing on both, guard FAIL→PASS in guests + converter playwright, LIVE qa-all green.
+W16 (GROWTH, after W15): the same city names on pair/hub 'poll these cities' links and llms.txt only where a fact is wrong; no new pages (E3 freeze stays).
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W15.
+STATUS 12-22 11:05 UTC: W15 DONE (0 of 50 missing on both, LIVE 33/33). W16 DONE 12:00 (clock → poll link keeps the typed city name).
+
+## 57. Review 2026-12-22 14:55 UTC (12-22 6:55 AM PT Tue) — PLANNER: the city box gives wrong first answers
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-22 unchanged: real polls 7d 0; 12-21 = 0 human views (streak 2); Crawlers none (day 1 of 14).
+FOUND (LIVE, 390 px, browser in LA, 55 typed queries per picker; W15 covered only English city names):
+ - WRONG FIRST ROW. /meet/: 'ET' → Paris, 'PT' → Cairo, 'Roma' → Bucharest. Clock: 'ET' → Ho Chi Minh City, 'PT' → Kathmandu, 'Roma' → Bucharest, 'UK' → Kyiv, 'KST' → Anchorage, 'LA' → Lahore. Cause (from the code + results, not debugged): plain substring match on names/zone abbreviations; 'ET'/'PT' are not aliases. On the clock the right city was already in the list for UK, KST and LA, so it was dropped and a weaker match took its place.
+ - NOTHING FOUND, both: Florida, New Jersey, Ontario, Bavaria, Queensland, Central European, München, Köln, Москва, Praha, Wien, 'Los Angelos', 'Sidney', 'Newyork'; clock also California, Texas, GMT+1.
+ - SILENT (no text at all), both: SF, 東京, 北京; /meet/ also 서울; clock also +9.
+ - Fine: all 15 country names on /meet/; 14 of 15 on the clock (UK is the miss).
+ - Limits: a fixed query list chosen by us, not what visitors typed (we do not log it). It shows defects, not how many people meet them. It will not create traffic.
+Search (2): 'free meeting time poll for people in different countries, no sign up …' → 0 own; SERP Koalendar, Calendly, TerminFinder, Morgen, meetergo, Zoom, Doodle, SavvyCal. Name + repo query → 0 own (iOS app 'Overlap' by Moleskine Studio holds the name).
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ city box: wrong or silent answers (agent-fixable).
+W18 (PRODUCT, next product fire; before the Jan 5–7 posting window): one ranking for both pickers: exact alias/abbreviation > name starts with > word starts with > substring, and NO substring hits for queries of ≤ 3 letters. If the best match is already in the list, say so first instead of offering a weaker one. Add aliases ET/CT/MT/PT, UK, SF, 'Central European', states/provinces that keep ONE clock all year (New Jersey, California, Queensland, Bavaria), local names (München, Köln, Praha, Wien, Roma, Москва, 서울, 東京, 北京), common misspellings. States with two zones (Florida, Texas, Ontario): show the cities, never silently pick one zone. Every non-empty query with no match shows the 'No city found' text.
+ Watch: /meet/ is 58.0 of 60 KB gz → put shared aliases in cities.js and trim first. Target: 0 wrong first rows and 0 silent results for the 55 queries on both; guard in guests + converter playwright FAIL→PASS; LIVE qa-all green.
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W18.
