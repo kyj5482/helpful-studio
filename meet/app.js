@@ -31,12 +31,14 @@ const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abc
 const mock = { load() { try { return JSON.parse(localStorage.getItem('meetMock') || '{}'); } catch { return {}; } }, save(d) { localStorage.setItem('meetMock', JSON.stringify(d)); } };
 async function api(method, path, body) {
   if (window.MEET_API) {
-    const r = await fetch(window.MEET_API + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Request failed'); return j;
+    // A lost connection or a server error is not a missing poll: e.gone is set only for a real 404.
+    const no = (m, gone) => Object.assign(new Error(m), { gone });
+    let r; try { r = await fetch(window.MEET_API + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); } catch { throw no('No connection to our server. Check your internet and try again.'); }
+    const j = await r.json().catch(() => null); if (!r.ok || !j) throw no(j && j.error || 'Our server had a problem. Please try again in a minute.', r.status === 404); return j;
   }
   const db = mock.load(); const m = path.match(/^\/api\/polls(?:\/([a-z0-9]+))?(?:\/(votes|finalize|delete))?$/);
   if (method === 'POST' && !m[1]) { const id = rid(12), org = rid(16); db[id] = { poll: { id, title: body.title, slots: body.slots, duration: body.duration, finalSlot: null, orgTz: body.tz || null }, org, votes: {} }; mock.save(db); return { id, orgToken: org }; }
-  const p = db[m[1]]; if (!p) throw new Error('Poll not found');
+  const p = db[m[1]]; if (!p) throw Object.assign(new Error('Poll not found'), { gone: true });
   if (method === 'GET') return { poll: p.poll, votes: Object.entries(p.votes).map(([name, slots]) => ({ name, slots })) };
   if (m[2] === 'votes') { if (p.poll.finalSlot) throw new Error('This poll is closed'); p.votes[body.name] = body.slots; mock.save(db); return { ok: true }; }
   if (m[2] === 'finalize') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); p.poll.finalSlot = body.slot; mock.save(db); return { ok: true }; }
@@ -356,8 +358,15 @@ function myPollsCard() {
 }
 
 // ---------- poll view ----------
+function loadFail(e) {
+  if (e.gone) return el('div', { class: 'card' }, el('h2', {}, 'Poll not found or expired'), el('p', {}, 'Check that the whole link was copied, or ask the organizer for a new one. Polls are deleted 30 days after the last activity.'), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll'));
+  const again = () => { if (box.isConnected) render(); };
+  const box = el('div', { class: 'card', role: 'alert' }, el('h2', {}, 'We couldn’t load this poll'), el('p', {}, e.message), el('p', { class: 'hint' }, 'This does not mean the poll is gone.'), el('button', { type: 'button', class: 'big', onclick: again }, 'Try again'));
+  addEventListener('online', again, { once: true });
+  return box;
+}
 async function viewPoll(id, q) {
-  let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { return el('div', { class: 'card err' }, 'Poll not found or expired. ' + e.message); }
+  let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { return loadFail(e); }
   const poll = data.poll; let votes = data.votes;
   const org = q.get('o') || localStorage.getItem('org_' + id); const isOrg = !!org;
   // Once this browser holds the organizer key, the address bar shows the plain guest link: a shared page URL must never carry the key.
