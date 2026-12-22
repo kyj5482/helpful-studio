@@ -8,7 +8,7 @@ const PAGES = process.env.A11Y_ONLY ? [process.env.A11Y_ONLY] : ['meet/', 'meet/
 const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
 (async () => {
   const b = await chromium.launch(); let fail = 0;
-  for (const scheme of ['light', 'dark']) for (const vp of VIEWS) for (const path of PAGES) {
+  for (const scheme of process.env.A11Y_SCHEME ? [process.env.A11Y_SCHEME] : ['light', 'dark']) for (const vp of VIEWS) for (const path of PAGES) {
     const ctx = await b.newContext({ viewport: vp, colorScheme: scheme }); const p = await ctx.newPage();
     let bytes = 0, reqs = 0; p.on('response', async r => { reqs++; try { bytes += (await r.body()).length } catch (e) {} });
     await p.goto(BASE + path, { waitUntil: 'networkidle' });
