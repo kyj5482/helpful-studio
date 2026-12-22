@@ -1,12 +1,12 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-21 23:04 UTC (PRODUCT, all guest cities) · Prev: 22:10 UTC DISTRIBUTION W9 · Prev2: 20:59 UTC GROWTH W8
+Updated: 2026-12-22 00:06 UTC (QA, privacy text fixed) · Prev: 12-21 23:04 UTC PRODUCT W10 · Prev2: 22:10 UTC DISTRIBUTION W9
 Full previous BRIEF (long fact list, test catalogue details) archived in hq/archive/STATE-archive.md ('BRIEF snapshot replaced 2026-12-19').
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
 - SYNC FIRST: the sandbox checkout can be a day old. `git fetch origin main` ALONE (adding a missing branch name aborts the fetch), check that BRIEF 'Updated' matches the latest Slack fire; 'unrelated histories' = shallow clone → `git fetch --deepen=300 origin main`.
 - DEPLOY: green deploy can serve empty pages → if 'Smoke-check live bodies' is red or crawl empty200>0, dispatch pages.yml (ref=main) and re-crawl. Pages rerun via API up to 4×.
-- KPI: kpi.yml 00:07 UTC cron is often skipped by GitHub → if the day's row is missing, dispatch kpi.yml (workflow_dispatch). Since 12-19 16:55 kpi.yml keeps ONE row per UTC day (re-runs replace) → no manual dedupe needed.
+- KPI: kpi.yml 00:07 UTC cron is often skipped by GitHub → if the day's row is missing, dispatch kpi.yml (workflow_dispatch). Re-runs on the same UTC day replace that day's rows (meet-kpis.csv since 12-19; meet-refs.csv since 12-22).
 - SLACK HARVEST: #helpful-studio C0CPTF8HWQ5, oldest=$(date -d '-24 hours' +%s) (compute it; never hand-type). Skip every 🤖/[HS 에이전트] message.
 - ASK HYGIENE: only PLANNER fires + Monday weekly mention founder asks; other fires' ⚠️ = '새 요청 없음' unless new/broken.
 - RULE 2 (until a human view appears): product = funnel bugs only; QA = regression only; growth = links/quality/fact fixes only, NO new pages (E3 freeze; one logged exception = vancouver-and-los-angeles).
@@ -16,6 +16,7 @@ Full previous BRIEF (long fact list, test catalogue details) archived in hq/arch
 - CSP: strict meta CSP on generated pages; new inline <script> is BLOCKED → put JS in app.js. New static page kinds must load /v.js beacon (crawl checks).
 - Tax tools REMOVED 12-12: keep noindex stubs, never restore links. Keep googlee1b207e61060d648.html + IndexNow key.
 - Live test polls must be titled '[hs-test] …' (KPI real_* excludes them).
+- PRIVACY: a new stored column/field = update meet/privacy/ (+ 'store only' lines on /meet/) in the SAME commit + Trust review in DECISIONS; thirdparty.test.py fails otherwise.
 
 ## Company
 Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000 DAU. Budget ≤ $300/mo (now $0). Growth = SEO/GEO + founder-posted kit. Charter hq/CHARTER.md; OS hq/COMPANY.md (slot = (UTC hour*2 + (min>=30)) mod 5: 0 product, 1 SEO/GEO, 2 QA, 3 distribution+KPI (+Mon weekly), 4 PLANNER → hq/strategy/PLAN.md, prunes in hq/DECISIONS.md). Korean founder text, PT times.
@@ -34,7 +35,7 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - §53 (14:55): no new data; long-tail 'best time to meet Seoul and London overlap table' → 0 own, universaltimedate per-pair pages rank → format OK, blocker = discovery. Invite loop exists. No prune. DAU 0 → gap 10,000. Queued W6/W7.
 - §51 (04:55): 12-20 = 0 human views (streak 1; last human 12-19). DAU est 0 → gap 10,000. Self-audit: canonicals OK, no noindex, sitemap 228 URLs → nothing blocks indexing on our side. Search: ≥4 free *.pages.dev tools with our per-pair format rank for 'New York London meeting time overlap' → format viable, blocker = discovery. No prune (DECISIONS). Week 12-21..27 experiments W1–W3 below.
 - §47: 12-19 views = ONE probable human session (clock deep link → days+hours, no create; ref none). DAU est 1 (12-19) → gap 9,999. E4 n=1 → readout stays 01-11. No prune. Search: still 0 own.
-- Humans: 0 (views 12-16/17/18 = 0 with working filter; last plausible human 12-12/13). Real polls 7d 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results.
+- Humans: 0 on 12-20 and 12-21 (streak 2; last human view 12-19). KPI row 12-22: real polls 7d 0, votes 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results.
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
@@ -51,9 +52,9 @@ W10. DONE 12-21 22:55 PRODUCT: best times, final card/chat/.ics and email snippe
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 
 ## Recent fires
+- 12-21 23:55 QA: LIVE 30/30; privacy page + /meet/ wrongly omitted the organizer zone (stored since 17:55) → fixed + schema-vs-privacy guard; refs CSV dedupe; kpi dispatched. 23:25 GROWTH fire left no commit.
 - 12-21 22:55 PRODUCT: W10 (all guest cities, night tie-break) + parallel qa-all; LIVE 30/30. 22:25 PLANNER fire left no commit.
 - 12-21 21:55 DISTRIBUTION: no new KPI data, kit frozen → shipped W9; weekly.md 'index 0' claim corrected. 21:25 QA fire left no commit.
 - 12-21 20:55 GROWTH: W8 + Cuba facts; crawl 833 FAQ, stale-dates 0 FAIL (also simulated 01-28), LIVE two-minute 2·8·7 PASS. 20:25 PRODUCT skipped.
 - 12-21 19:55 PLANNER §54: corrected site age + sitemap claims, replaced founder ask ①, queued W8/W9; docs only.
 - 12-21 18:55 QA: LIVE qa-all 30/30 PASS; pages/API/headers/note-400/CI 30/30/$0 OK; regression only.
-- 12-21 17:55 PRODUCT: organizer zone on guests' final card + chat/ics (polls.tz migrated LIVE, API GET orgTz verified); quickvote guard FAIL→PASS; LIVE two-minute 2·8·7, quickvote PASS, 390 guest card screenshot read.

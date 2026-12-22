@@ -145,3 +145,6 @@
 - 2026-12-21 01:55 UTC DISTRIBUTION X5: 12-20 views 0; weekly draft numbers finalized for 12-14..12-20; kit 20 links 200; API 200. Docs only.
 - 2026-12-21 03:55 UTC QA: LIVE qa-all 30/30; pair-link fix verified LIVE as London visitor (390 shot read); pages/API/headers/note-400 OK; CI 29/30; cost $0.
 - 2026-12-21 05:55 UTC GROWTH W2: Europe–Oceania verified OK; Americas–Asia guide 2026→2027 summer date + missing NY–SG / SP–Tokyo/Seoul second slots + FAQ. Crawl PASS.
+- 2026-12-21 06:55 UTC DISTRIBUTION W3: kit titles unified to full name (START-HERE GitHub desc + Show GN, L01 Show HN); 21 kit links 200; Jan body dates verified. Docs only.
+- 2026-12-21 07:55 UTC PRODUCT W1: city hub CTA ?tz= → ?g= (visitor organizes, hub city = guest) on 33 hubs; guests.playwright guard (fails pre-fix LIVE).
+- 2026-12-21 08:55 UTC QA: LIVE qa-all 30/30; pages/API/headers/cost OK; stale-dates.test.py now checks past dates in table headers (gap from 12-21 05:55).
