@@ -4,6 +4,8 @@ const { chromium } = require('playwright');
 (async () => {
   const base = process.argv[2] || 'http://localhost:8765/meet/index.html', out = process.argv[3] || require('os').tmpdir(); let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
   const b = await chromium.launch();
+  // Fixtures use slots on 2027-01-12…: the app hides passed times, so the page clock is pinned before them.
+  { const nc = b.newContext.bind(b); b.newContext = async o => { const x = await nc(o); await x.clock.setFixedTime(new Date(process.env.HS_PAGE_NOW || '2026-12-22T12:00:00Z')); return x; }; }
   for (const [vw, vh, nd, dark] of [[390, 844, 5, 0], [390, 844, 5, 1], [1000, 900, 5, 0], [390, 844, 2, 0]]) {
     const c = await b.newContext({ timezoneId: 'Asia/Seoul', viewport: { width: vw, height: vh }, colorScheme: dark ? 'dark' : 'light' }); const p = await c.newPage();
     await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));

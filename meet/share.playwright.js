@@ -14,7 +14,8 @@ const { chromium } = require('playwright');
     ok(new RegExp('#/p/' + id + '$').test(p.url()), vw + 'px address bar after create is the plain guest link');
     await p.reload(); ok(await p.waitForSelector('text=Your poll is ready').then(() => true, () => false), vw + 'px reload keeps organizer controls');
     await step('private organizer link', async () => {
-      await p.click('button:has-text("Copy organizer link")'); const l = await p.evaluate(() => navigator.clipboard.readText());
+      let l = ''; // both widths run at once and share one clipboard → copy again if the other one's link landed in between
+      for (let i = 0; i < 5 && !l.includes('#/p/' + id); i++) { await p.click('button:has-text("Copy organizer link")'); l = await p.evaluate(() => navigator.clipboard.readText()); }
       ok(l.includes('#/p/' + id + '?o='), vw + 'px organizer link is still available on purpose');
       await p.evaluate(i => localStorage.removeItem('org_' + i), id); await p.goto('about:blank'); await p.goto(base + l.slice(l.indexOf('#'))); await p.waitForSelector('text=Your poll is ready');
       ok(!/[?&]o=/.test(p.url()), vw + 'px opening the organizer link on another device works and drops the key from the address bar'); });
