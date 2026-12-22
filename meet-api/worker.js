@@ -97,10 +97,12 @@ export default {
     const row = await env.DB.prepare('SELECT * FROM polls WHERE id=?').bind(id).first();
     if (!row || row.updated < now - 30 * DAY) return err('Poll not found or expired', 404);
     const slots = JSON.parse(row.slots);
+    // 12-22 W22: when the page stops opening if nothing else happens (computed, not stored), so the page can warn when a meeting is later than that.
+    const closes = t => new Date(t + 30 * DAY).toISOString();
 
     if (req.method === 'GET' && !sub) {
       const v = await env.DB.prepare('SELECT name,slots,tz FROM votes WHERE poll_id=? ORDER BY updated').bind(id).all();
-      return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot, orgTz: row.tz || null }, votes: v.results.map(r => ({ name: r.name, tz: r.tz || null, slots: JSON.parse(r.slots) })) });
+      return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot, orgTz: row.tz || null, closes: closes(row.updated) }, votes: v.results.map(r => ({ name: r.name, tz: r.tz || null, slots: JSON.parse(r.slots) })) });
     }
     if (req.method === 'PUT' && sub === 'votes') {
       const name = String(body.name || '').trim().slice(0, 40);
@@ -124,7 +126,7 @@ export default {
       if (!slots.includes(body.slot)) return err('Invalid slot');
       if (!(Date.parse(body.slot) > now)) return err('That time has already passed');
       await env.DB.prepare('UPDATE polls SET final_slot=?, updated=? WHERE id=?').bind(body.slot, now, id).run();
-      return json({ ok: true });
+      return json({ ok: true, closes: closes(now) });
     }
     if (req.method === 'POST' && sub === 'delete') { // organizer self-delete: poll + all votes, no GitHub issue needed
       if (!body.orgToken || await sha(String(body.orgToken)) !== row.org_hash) return err('Not the organizer', 403);
