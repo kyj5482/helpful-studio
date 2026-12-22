@@ -66,10 +66,10 @@ jobs:
           python3 - <<'PY2'
           import json,datetime,os
           rows=json.load(open('r.json'))[0]['results']
-          p='hq/dash/meet-refs.csv'; new=not os.path.exists(p)
-          with open(p,'a') as f:
-              if new: f.write('date_utc,ref,real_polls_7d\n')
-              d=datetime.datetime.utcnow().date()
+          p='hq/dash/meet-refs.csv'; d=datetime.datetime.utcnow().date()
+          old=[l for l in open(p).read().splitlines()[1:] if l and not l.startswith(f"{d},")] if os.path.exists(p) else []  # re-run on the same UTC day replaces that day's rows
+          with open(p,'w') as f:
+              f.write('\n'.join(['date_utc,ref,real_polls_7d',*old])+'\n')
               for r in rows or [{'ref':'(none)','polls_7d':0}]: f.write(f"{d},{r['ref']},{r['polls_7d']}\n")
           print(rows)
           v=json.load(open('v.json'))[0]['results']; p='hq/dash/meet-views.csv'; new=not os.path.exists(p)
