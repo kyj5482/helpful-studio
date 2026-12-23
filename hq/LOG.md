@@ -10,3 +10,4 @@
 - 2026-12-23 03:55 UTC QA (W30): a guest answering again on another device can keep the earlier times; 'mina' and 'Mina' are one guest. LIVE 43/43.
 - 2026-12-23 04:55 UTC PLANNER §59: BC clock-change review found → W31 queued; no prune; DAU 0 → gap 10,000. Docs only.
 - 2026-12-23 05:55 UTC GROWTH (W31 + W32): dated 'BC is reviewing this, nothing decided' note everywhere we state the BC rule, + guard; a cut-off organizer link explains itself and no longer blocks the full link. LIVE 45/45.
+- 2026-12-23 07:55 UTC PRODUCT: W34 picked time zone kept per poll, sent with the answer, used on the final card; LIVE 47/47.
