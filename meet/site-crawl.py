@@ -4,17 +4,17 @@ import re,json,urllib.request,urllib.parse,concurrent.futures as cf,ssl
 B="https://kyj5482.github.io/helpful-studio/"
 import os, time
 ctx=ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else None))
-def get(u,tries=2):
-    # 12-15 QA: one retry on network errors only (proxy resets/timeouts made a LIVE run report 5 false failures);
+def get(u,tries=4):
+    # 12-15 QA: retries on network errors only (12-23: 4 tries of 8 s; a normal answer takes 0.3 s, a hung connection never answers) (proxy resets/timeouts made a LIVE run report 5 false failures);
     # real HTTP status codes (404/500) are never retried, so broken pages still fail.
     for i in range(tries):
         try:
-            r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"hs-qa"}),context=ctx,timeout=30)
+            r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"hs-qa"}),context=ctx,timeout=8)
             return r.status,r.read().decode("utf-8","replace")
         except urllib.error.HTTPError as e: return e.code,""
         except Exception as e:
             if i==tries-1: return str(e),""
-            time.sleep(2)
+            time.sleep(1)
 st,sm=get(B+"sitemap.xml"); urls=re.findall(r"<loc>(.*?)</loc>",sm)
 print("sitemap",st,len(urls))
 pages={}
