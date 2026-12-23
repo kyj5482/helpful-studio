@@ -1,0 +1,6 @@
+{
+  "name": "hs-minify",
+  "private": true,
+  "description": "Deploy-time only: terser for the published copy of our scripts. Nothing here is sent to visitors.",
+  "dependencies": { "terser": "5.51.4" }
+}

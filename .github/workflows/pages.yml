@@ -33,6 +33,8 @@ jobs:
       - run: find _site -type f \( -name '*.playwright.js' -o -name '*.test.js' -o -name '*.test.mjs' -o -name '*.py' -o -name '*.sh' -o -path '*/shots/*' \) -print -delete
       # whole-line // comments stay in the repo but are not sent to visitors (W19: ~3.6 KB gz off /meet/)
       - run: python3 hq/slim_js.py _site
+      # W48: terser (pinned by hash) shortens local names in the published copy: ~5 KB gz off /meet/. A failure keeps the file above.
+      - run: bash hq/minify/run.sh _site
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       # deploy-pages sometimes cannot see the just-uploaded artifact yet
