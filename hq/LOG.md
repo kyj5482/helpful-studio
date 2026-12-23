@@ -10,3 +10,4 @@
 - 2026-12-22 21:55 UTC DISTRIBUTION (took the product walk, W23): copy buttons work without a clipboard API or say so; email times cover every day. LIVE 38/38. W24 queued.
 - 2026-12-22 22:55 UTC PRODUCT (W24): a guest can correct their own name without becoming two people; names alone can never remove an answer. LIVE 39/39.
 - 2026-12-22 23:55 UTC QA/TRUST (W25): organizer sees replies that are not on the invite list, so a guest who fixed their name is not reminded again. LIVE 39/39.
+- 2026-12-23 00:55 UTC GROWTH (W26): right times for zones whose clock rules changed in 2026, even in browsers without the update. LIVE 40/40.
