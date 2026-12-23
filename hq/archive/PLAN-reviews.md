@@ -337,3 +337,21 @@ Search (2): 'free meeting poll for different time zones no sign up … comfortab
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ fire count vs 0 visitors. W22-A fixes trust, it brings no traffic.
 Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W22-A.
+
+## 59. Review 2026-12-23 04:55 UTC (12-22 8:55 PM PT Tue) — PLANNER: BC may bring the clock change back; our copy says "all year" without a caveat
+(§56, §57 moved to hq/archive/PLAN-reviews.md; W15, W16, W18 are done.)
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-23: real polls 7d 0; 12-22 = 0 human views (streak 3, last 12-19); Crawlers none (day 2 of 14).
+FOUND (web, 12-23): CTV/CP24 2026-12-02 (cp24.com/news/canada/2026/12/02/bc-reconsiders-skipping-time-change-but-alberta-has-no-plans-to-follow-suit/): BC's new Conservative government is reconsidering the end of clock changes; minister Bruce Banman: will monitor, another change has costs. NOT decided, no date given; nothing newer found. Alberta: no plans to change. gov.bc.ca page (dated 10-30) still says March 8, 2026 was the final change; tz 2026f = newest release, no BC reversal.
+ - Our facts are RIGHT today (Vancouver UTC−7). What is missing: every BC line says 'all year' as if settled: llms.txt (build.py), guides 21 + 22 (check 28 too), the FAQ on the Vancouver pair pages (build_meet_time.py ~231) and START-HERE ④, which the founder would paste in public Jan 5–7.
+ - Drift risk: pair TABLES follow tz data at build, the sentences are hardcoded. If tz data changes, page and table would contradict each other and no test would notice.
+ - meet/cities.js (W26): Vancouver correction has no end date. Up-to-date browsers are not touched while Jan 15, 2027 stays UTC−7; if BC falls back later, the line needs an end date for old browsers. Nothing to change now.
+W31 (GROWTH, next growth fire; before Jan 5):
+ (a) add one short dated caveat to the BC lines in the places above, e.g. 'As of December 2026 BC's new government is reviewing this; no change has been decided.' Link the news source in guides only. BC only: do not extend it to Alberta or Manitoba.
+ (b) START-HERE BC answer: same caveat; drop the note that top results are all wrong (obsolete since 12-22: savvytime is correct).
+ (c) guard: a test that FAILS if installed tz data no longer gives Vancouver −7, Edmonton −6, Winnipeg −5 on 2027-01-15, 2027-07-15 and 2027-12-15 while the text says so; message names the files to edit.
+ (d) growth fires: with the tz NEWS check, one search 'B.C. time change' per week (not per fire). Next: 12-30.
+ Target: caveat LIVE in all places by 01-04; guard passes now and FAILS with a simulated offset; no new pages.
+Search (3): listing name + repo → 0 own (Doodle, Koalendar, Calendly, Phoca). 'Vancouver Calgary time difference winter 2026…' → 0 own; news + gov.bc.ca. 'Morocco permanent GMT … Casablanca Paris' → 0 own; time.is, moroccoworldnews. Rule-change queries are held by news and government sites, so they are a trust duty for us, not a traffic channel.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ fire count vs 0 visitors: W12–W30 are real fixes, but no visitor has met them. W31 protects trust, it brings no traffic.
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W31.

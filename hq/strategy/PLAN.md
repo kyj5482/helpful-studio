@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-23 09:55 UTC; read §54, §59 and §60 FIRST (§54 corrects site age + sitemap claim in §14–§53; §60 corrects '48 fires/day'); older reviews incl. §41–§46, §52, §53, §55–§58 in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-23 14:55 UTC; read §54, §60 and §61 FIRST (§54 corrects site age + sitemap claim in §14–§53; §60 corrects '48 fires/day'); older reviews incl. §41–§46, §52, §53, §55–§59 in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -124,24 +124,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 59. Review 2026-12-23 04:55 UTC (12-22 8:55 PM PT Tue) — PLANNER: BC may bring the clock change back; our copy says "all year" without a caveat
-(§56, §57 moved to hq/archive/PLAN-reviews.md; W15, W16, W18 are done.)
-Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-23: real polls 7d 0; 12-22 = 0 human views (streak 3, last 12-19); Crawlers none (day 2 of 14).
-FOUND (web, 12-23): CTV/CP24 2026-12-02 (cp24.com/news/canada/2026/12/02/bc-reconsiders-skipping-time-change-but-alberta-has-no-plans-to-follow-suit/): BC's new Conservative government is reconsidering the end of clock changes; minister Bruce Banman: will monitor, another change has costs. NOT decided, no date given; nothing newer found. Alberta: no plans to change. gov.bc.ca page (dated 10-30) still says March 8, 2026 was the final change; tz 2026f = newest release, no BC reversal.
- - Our facts are RIGHT today (Vancouver UTC−7). What is missing: every BC line says 'all year' as if settled: llms.txt (build.py), guides 21 + 22 (check 28 too), the FAQ on the Vancouver pair pages (build_meet_time.py ~231) and START-HERE ④, which the founder would paste in public Jan 5–7.
- - Drift risk: pair TABLES follow tz data at build, the sentences are hardcoded. If tz data changes, page and table would contradict each other and no test would notice.
- - meet/cities.js (W26): Vancouver correction has no end date. Up-to-date browsers are not touched while Jan 15, 2027 stays UTC−7; if BC falls back later, the line needs an end date for old browsers. Nothing to change now.
-W31 (GROWTH, next growth fire; before Jan 5):
- (a) add one short dated caveat to the BC lines in the places above, e.g. 'As of December 2026 BC's new government is reviewing this; no change has been decided.' Link the news source in guides only. BC only: do not extend it to Alberta or Manitoba.
- (b) START-HERE BC answer: same caveat; drop the note that top results are all wrong (obsolete since 12-22: savvytime is correct).
- (c) guard: a test that FAILS if installed tz data no longer gives Vancouver −7, Edmonton −6, Winnipeg −5 on 2027-01-15, 2027-07-15 and 2027-12-15 while the text says so; message names the files to edit.
- (d) growth fires: with the tz NEWS check, one search 'B.C. time change' per week (not per fire). Next: 12-30.
- Target: caveat LIVE in all places by 01-04; guard passes now and FAILS with a simulated offset; no new pages.
-Search (3): listing name + repo → 0 own (Doodle, Koalendar, Calendly, Phoca). 'Vancouver Calgary time difference winter 2026…' → 0 own; news + gov.bc.ca. 'Morocco permanent GMT … Casablanca Paris' → 0 own; time.is, moroccoworldnews. Rule-change queries are held by news and government sites, so they are a trust duty for us, not a traffic channel.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ fire count vs 0 visitors: W12–W30 are real fixes, but no visitor has met them. W31 protects trust, it brings no traffic.
-Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W31.
-
 ## 60. Review 2026-12-23 09:55 UTC (12-23 1:55 AM PT Wed) — PLANNER: the zero is real, and two of our own numbers were off
 (§58 moved to hq/archive/PLAN-reviews.md; W22-A is done, option B still waits for a real poll >30 days out.)
 Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none).
@@ -154,3 +136,21 @@ W36 (any fire, only after '해도 돼'): set description 'Overlap: Time Zone Mee
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (0 known links; Google status unknown; repo About empty) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors: more funnel fixes cannot change the DAU number until someone arrives.
 Agents next: top product item in BRIEF (prefill 'Make a new poll'). Top lever = Search Console status + Request indexing.
+
+## 61. Review 2026-12-23 14:55 UTC (12-23 6:55 AM PT Wed) — PLANNER: a search check with a control; our repo is found, but as a TAX project
+(§59 moved to hq/archive/PLAN-reviews.md; W31 is done.)
+Founder Slack 24 h: none (all 🤖); #3 moot (an open tax pull request); notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none).
+METHOD: until now we searched head terms and got '0 own', which mixes 'not in the index' with 'ranks low'. WebSearch can be limited to one host (allowed_domains), so an empty answer means more. Run it with a control site.
+ - kyj5482.github.io: 3 different queries → 'No links found' (no page at all, the founder's root page included).
+ - CONTROL junpingkoch-web.github.io (a free time zone planner in a github.io subfolder, like ours): 2 pages found. So the method works.
+ - All of github.io, 'time zone meeting planner…': 10 results, among them Zone Meet, remote-meet (subfolder too) and meetandsync.github.io (free no-sign-up poll, own time zone: a direct competitor on the same free host).
+ → None of our pages is in this tool's index; similar github.io tools are. The host and the subfolder are not the obstacle (supports 'no host move', §55). Limit: this tool is not Google; only Search Console shows Google.
+ - Our side, fetched with a Googlebot user agent: 6 page kinds 200, right canonical, no noindex, 167–1,046 words without JavaScript. No fault found.
+FOUND: github.com/kyj5482/helpful-studio IS in this index, but as the old project ('Free, private tools for everyday US money questions') plus three tax pull requests (#1, #2, #4). The tax tools were removed 12-12, so that copy is old and will be replaced only when the page is crawled again. This corrects §60: the repo page is not missing, it is described wrongly.
+WHAT THE CONTROL HAS THAT WE LACK: its root page is indexed and lists the tool. One example, cause not proven. Our root page (the founder's personal site) has no link to us, and is not in this index either, so a link there may do little → stays in reserve, not asked.
+DONE now: README title = the listing name 'Overlap: Time Zone Meeting Poll'; pair count 166 → 164. It helps only after a new crawl.
+W41 (PLANNER fires, at most once per UTC day): host-only check, 2 queries: ours + the control. Log in hq/dash/search-check.md. Replaces head-term checks. If the control is empty, the check says nothing. First hit of ours = tell the founder. Readout 01-11 with W11 (crawls) and E4.
+W36 unchanged, better reason: the About text is the short description next to a repo page that searchers can already reach. Extra target: the repo's search copy no longer talks about US money within 14 days of the change.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery: no page of ours in the index we can check, Google status unknown ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two (① Search Console status + Request indexing ② '해도 돼'). Top lever = ①.
