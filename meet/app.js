@@ -158,11 +158,20 @@ function zoneMap(selected, pick) {
 
 // ---------- calendar ----------
 // 12-20 P1: 'today'/'past' follow the organizer's chosen time zone (tzOf), not the browser date — an LA browser choosing Seoul at 11 PM Sat must see Sat as past.
+// 12-23 W43: both time grids listened to pointer events only, so Space, Enter and a screen reader's click could not mark a time.
+// A click that follows a pointer press was already handled there; any other click flips the cell.
+function keyClicks(grid, sel, flip) { let pt = -1e9; for (const ev of ['pointerdown', 'pointerup']) grid.addEventListener(ev, e => { pt = e.timeStamp; }, true);
+  grid.addEventListener('click', e => { e.preventDefault(); const b = e.target.closest(sel); if (b && e.timeStamp - pt > 800) flip(b); }); }
+// Redrawing removes the focused button, which sent keyboard users back to the top of the page: focus the button in the same place again.
+function held(root, fn) { const i = [...root.querySelectorAll('button')].indexOf(document.activeElement); fn(); if (i >= 0) root.querySelectorAll('button')[i]?.focus({ preventScroll: true }); }
+function land(sel) { const x = document.querySelector(sel); if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); } }
+
 function calendar(dates, onChange, tzOf) {
   const zkey = () => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: (tzOf && tzOf()) || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); } };
   const root = el('div'); const tk0 = zkey(); let y = +tk0.slice(0, 4), m = +tk0.slice(5, 7) - 1;
   const key = (yy, mm, dd) => yy + '-' + String(mm + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
-  function draw() {
+  const draw = () => held(root, draw0);
+  function draw0() {
     const tk = zkey();
     const first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
     const grid = el('div', { class: 'cal' }, ...['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => el('div', { class: 'dow' }, d)), ...Array(first).fill(0).map(() => el('div')));
@@ -273,7 +282,8 @@ function viewHome() {
   function autoFill() { st.avail.clear(); st.autoNote = ''; const { pick, best } = autoPick(); if (best < 0) return;
     pick.forEach(([d, t]) => st.avail.add(key(d, t)));
     if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is in everyone\u2019s comfortable daytime, so we pre-selected the early/late hours that come closest. Adjust before sharing.' : 'Someone is asleep at every hour here, so we pre-selected the hours with the fewest guests asleep. Adjust before sharing, or try \u201cShow all 24 hours\u201d.'; }
-  function drawGrid() {
+  function drawGrid() { held(gridBox, drawGrid0); }
+  function drawGrid0() {
     const { days, rows } = cells(); gridBox.replaceChildren();
     if (!days.length) { gridBox.append(el('p', { class: 'hint' }, 'Pick at least one day above to see the grid.')); return; }
     for (const k of [...st.avail]) { const [d, t] = k.split('|'); if (!st.dates.has(d)) st.avail.delete(k); }
@@ -284,11 +294,12 @@ function viewHome() {
     const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep')] : '');
     const grid = el('div', { class: 'agrid' + (days.length <= 5 && innerWidth < 640 ? ' fit' : ''), style: 'grid-template-columns:' + (days.length <= 5 && innerWidth < 640 ? '46px repeat(' + days.length + ',minmax(0,1fr))' : '70px repeat(' + days.length + ',minmax(104px,1fr))') });
     grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => { const dt = new Date(d + 'T12:00:00Z'), f = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(dt); return el('div', { class: 'ah', title: f({ weekday: 'long', month: 'long', day: 'numeric' }) }, el('small', {}, f({ weekday: 'short' })), el('span', {}, f({ month: 'short', day: 'numeric' }))); }));
+    const dn = {}, dayName = d => dn[d] ||= new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
     for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
         const f = fitFor(ms), on = st.avail.has(key(d, t));
         const sub = gz.flatMap((g, i) => [i ? el('i', { class: 'gs' }, ' · ') : '', el('i', { class: 'gp' }, ztag(g, gz) + ' ' + gday(ms, d, g) + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p'))]).filter(Boolean);
-        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub.length ? el('span', { class: 'gl' }, ...sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
+        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-label': dayName(d) + ', ' + fmtH(t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub.length ? el('span', { class: 'gl' }, ...sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
     // Resize handles: drag the grip on a block's top/bottom edge to shorten or extend it (tapping cells still works).
     const handle = (b, edge, d) => { const h = el('span', { class: 'rh ' + edge, title: 'Drag to resize', 'aria-hidden': 'true' });
       h.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const t0 = +b.dataset.k.split('|')[1];
@@ -311,6 +322,7 @@ function viewHome() {
     grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setCell(o.b, !st.avail.has(o.b.dataset.k)); });
     grid.addEventListener('pointercancel', () => { tp = null; });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
+    keyClicks(grid, '.ac[data-k]', b => setCell(b, !st.avail.has(b.dataset.k)));
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
     const autoLbl = autoLabel(autoPick());
     const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec autosel', onclick: () => { autoFill(); st.touched = true; drawGrid(); countUpd(); toast(autoLbl[1]); } }, autoLbl[0]), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; drawGrid(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
@@ -455,15 +467,15 @@ async function viewPoll(id, q) {
     root.replaceChildren(el('div', { class: 'card', role: 'alert' }, el('h2', {}, 'This poll was deleted'), el('p', {}, (answer ? 'Your answer was not saved. ' : '') + (isOrg ? 'It was deleted in another tab or on another device, or it closed after 30 days without activity.' : 'The organizer deleted it, or it closed after 30 days without activity. Ask them for a new link.')), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll')));
     scrollTo(0, 0); return true;
   }
-  const showFinal = () => { const fc = document.querySelector('.card.final'); if (fc) fc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { let n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
+  const showFinal = () => { const fc = document.querySelector('.card.final'); if (!fc) return; land('.card.final h2'); fc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try {
       if (dupFor === n) n = dupName;
       else if (!isMe(n)) {
         const vs = (await api('GET', '/api/polls/' + id)).votes, v = seek(vs, n);
         if (v && !(mode === 'fix' && v.name === ls('name'))) { if (isMe(v.name)) n = v.name; else { votes = vs; dupName = v.name; dupFor = n; saveBtn.disabled = false; return updBar(); } }
       }
-      name.value = n; await send(n); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) { saveBtn.disabled = false; return; } toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+      name.value = n; await send(n); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) { saveBtn.disabled = false; return; } toast(e.message); } saveBtn.disabled = false; draw(); if (kb) saveBtn.focus({ preventScroll: true }); } }, 'Save my times');
   // Voter → organizer loop: after answering (or once a time is final) a guest sees one quiet link to start their own poll; attribution stays the session's 'invite' word.
   let voted = (() => { try { return !isOrg && !!LS.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
@@ -472,8 +484,8 @@ async function viewPoll(id, q) {
     const picks = pre.map(i => poll.slots[i]).filter(up);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + (ls('name') || asName)), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
-      try { await send(asName); quick = 'done'; draw(); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
-    const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
+      try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
+    const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''))),
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
@@ -499,11 +511,12 @@ async function viewPoll(id, q) {
       if (await copyOut(msg)) return toast('Copied. Send it to the organizer'); box.value = msg; box.hidden = false; box.focus(); box.select(); toast('This browser blocks copying. Copy the text below'); } }, 'Copy a message for the organizer')), box); };
   const change = on => { chg = on; draw(); if (!on) return showFinal(); const h = document.querySelector('.chg'); h.scrollIntoView({ block: 'start' }); h.querySelector('button').focus({ preventScroll: true }); };
   function draw() {
+    const f = document.activeElement, fs = root.contains(f) && (f.dataset.s ? '[data-s="' + f.dataset.s + '"]' : f.closest('.tzbtn, .tzpanel') ? '.tzbtn' : '');
     seen(); const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
     const live = coming(), gone = poll.slots.length - live.length; const days = {}; live.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
     const grid = el('div', { class: 'days' });
     for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz)), ...arr.map(s => { const n = (c[s] || []).length;
-      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n ? n + ' yes' : '\u00a0')); })));
+      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-label': TZ.fmtDay(s, tz) + ', ' + TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ', night for you' : '') + (n ? ', ' + n + ' yes' : ''), 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, TZ.fmtTime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n ? n + ' yes' : '\u00a0')); })));
     // Scroll cue: when days overflow sideways, fade the right edge and say how many days are hidden (only while there is more to see).
     const vhint = el('p', { class: 'vhint nohint', 'aria-live': 'polite' }, '');
     const cue = () => { const over = grid.scrollWidth - grid.clientWidth > 4, more = over && grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 4; grid.classList.toggle('more', more); vhint.classList.toggle('nohint', !over);
@@ -516,7 +529,7 @@ async function viewPoll(id, q) {
     grid.addEventListener('pointercancel', () => { tp = null; });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slot'); if (b && mine.has(b.dataset.s) !== paint) setSlot(b, paint); });
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
-    grid.addEventListener('click', e => e.preventDefault());
+    keyClicks(grid, '.slot', b => setSlot(b, !mine.has(b.dataset.s)));
     // Guest cities under each best time (organizer's saved guest zones + voters' zones): pick a final time knowing who'd be up at night.
     let gz0 = []; try { gz0 = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(gz0)) gz0 = [];
     const gzs = [...new Set([poll.orgTz, ...gz0, ...votes.map(v => v.tz)].filter(z => typeof z === 'string' && z !== tz))].filter(z => { try { TZ.fmtTime(poll.slots[0], z); return true; } catch { return false; } });
@@ -526,7 +539,7 @@ async function viewPoll(id, q) {
     const alt = poll.finalSlot && !chg;
     const ranked = Object.entries(c).filter(e => up(e[0]) && !(alt && e[0] === poll.finalSlot)).sort((a, b) => b[1].length - a[1].length || nights(a[0]) - nights(b[0]) || a[0].localeCompare(b[0])).slice(0, 5);
     const gline = s => gzs.length ? el('span', { class: 'gz' }, gzs.map(z => zcity(z) + ' ' + (TZ.dateKey(s, z) !== TZ.dateKey(s, tz) ? TZ.fmtDay(s, z).split(',')[0] + ' ' : '') + TZ.fmtTime(s, z) + (fitOf(Date.parse(s), z) === 0 ? ' 🌙' : '')).map(t => t.replace(/ /g, '\u00a0')).join(' · ')) : '';
-    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone who replied (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), chg && s === poll.finalSlot ? el('span', { class: 'gz' }, 'This is the final time now.') : isOrg && (chg || !poll.finalSlot) ? el('button', { type: 'button', class: 'sec', onclick: e => finalize(s, e.currentTarget) }, 'Pick this time') : '')));
+    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone who replied (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), chg && s === poll.finalSlot ? el('span', { class: 'gz' }, 'This is the final time now.') : isOrg && (chg || !poll.finalSlot) ? el('button', { type: 'button', class: 'sec', 'aria-label': 'Pick this time: ' + zfmt(s, tz), onclick: e => finalize(s, e.currentTarget) }, 'Pick this time') : '')));
     const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), late ? el('p', { class: 'late', role: 'status' }, 'The organizer set the final time before you saved, so your answer was not added. If this time does not work for you, tell the organizer.') : '', el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' ', el('span', { class: 'nw' }, '(' + durFmt(poll.duration) + ')'), up(poll.finalSlot) && fitOf(Date.parse(poll.finalSlot), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''),
       moved ? el('p', { class: 'newans moved', role: 'status' }, 'The time changed. It was ' + zfmt(moved, tz) + '. ' + (isOrg ? 'Tell your guests: “Copy times for chat” has the new time. ' : '') + 'If the old time is in your calendar, remove it and add this one.') : '',
       el('p', {}, 'Can make it: ', el('b', {}, votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name).join(', ') || 'nobody voted for this exact time')),
@@ -555,7 +568,7 @@ async function viewPoll(id, q) {
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       ownCard());
-    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar();
+    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) root.querySelector(fs)?.focus({ preventScroll: true });
   }
   // Re-read answers before setting the final time; stop only when a new answer cannot make it.
   let news = '';
@@ -567,7 +580,7 @@ async function viewPoll(id, q) {
       const fresh = await pull(), no = fresh.filter(v => !v.slots.includes(s)).map(v => v.name);
       if (poll.finalSlot !== was) { chg = false; toast(was ? 'The final time was already changed' : 'A final time was already set'); draw(); return showFinal(); }
       if (!up(s)) { toast('That time has already passed'); return draw(); }
-      if (no.length) { news = 'New since you opened this page: ' + no.join(', ') + ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'; draw(); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
+      if (no.length) { news = 'New since you opened this page: ' + no.join(', ') + ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'; draw(); land('.news'); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
       poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; chg = false; news = ''; try { LS.setItem('org_' + id, org); } catch {} toast(was ? 'Final time changed ✓' : 'Final time set ✓'); draw(); showFinal();
     } catch (e) { if (goneNow(e)) return; if (!refused(e)) toast(e.message); b.disabled = false; }
   }
