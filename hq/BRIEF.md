@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-23 03:10 UTC (PRODUCT fire, W28 + W29 done) · Prev: 02:05 DISTRIBUTION W27 · Prev2: 01:06 GROWTH W26
+Updated: 2026-12-23 04:05 UTC (QA fire, W30 done) · Prev: 03:10 PRODUCT W28 + W29 · Prev2: 02:05 DISTRIBUTION W27
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
@@ -24,7 +24,7 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 - Content: meeting guides under /blog/, /meet/time/ ~164 pair pages + 33 city hubs, llms.txt/llms-full.txt, sitemap, IndexNow ping per deploy.
 
 ## Tests
-ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 42 jobs LIVE, 8 at a time: ~1.2 min; split it: SHARD=1/4…4/4 with JOBS=2 side by side in one call = same load, or 1/2 + 2/2 with JOBS=4; a11y runs as 2 jobs, light/dark; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 (kill your old one first: a taken port silently serves the old folder) → base http://localhost:8765/.
+ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 43 jobs LIVE, 8 at a time: ~1.2 min; split it: SHARD=1/4…4/4 with JOBS=2 side by side in one call = same load, or 1/2 + 2/2 with JOBS=4; a11y runs as 2 jobs, light/dark; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 (kill your old one first: a taken port silently serves the old folder) → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
 ## State (12-22 PLANNER §58)
@@ -34,7 +34,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-TOP PRODUCT ITEM NOW: no bug queued → walk one path not walked lately on LIVE at 390/1000 (guest changes an answer later · 3+ guests with split answers · organizer on a second device) and fix the first real funnel bug. A walk script must delete its own polls: open the 'Delete this poll' details first, and print the poll id + key before anything can fail.
+TOP PRODUCT ITEM NOW: no bug queued → walk one path not walked lately on LIVE at 390/1000 (organizer on a second device: open the private link, param is ?o=KEY, not ?org= · 3+ guests with split answers · guest answers after a final time) and fix the first real funnel bug. A walk script must delete its own polls in a finally block (POST /api/polls/ID/delete {orgToken}) and print the poll id + key first.
+W30 DONE 12-23 04:03: seek() in viewPoll (app.js) = the one way to find an answer by name (exact, else other capitals). 'That's me: keep those too' puts saved times back on the grid; dupFor = what was typed, dupName = spelling in the poll. Guard: samename.playwright.js.
 W28/W29 DONE 12-23 03:05: /meet/ 54.7 of 60 KB gz LIVE (5.3 free). meet/geo.js is packed: build_meet_data.py pack() writes it; it rebuilds GEO at load, coordinates are 0. slim_js.py strips cities.js too. Organizer with replies: best-times card first (`lead` in viewPoll, set on load/tab return only), then 'Share it with more guests'. Guard: orgback.playwright.js.
 W27 DONE 12-23 02:05: slotsList() in meet/app.js offers a start only if the whole meeting fits in the marked block; a shorter block = one start; countUpd() shows the number really sent. It runs on every marked cell: keep it cheap (cellMs remembers conversions). Guard: fits.playwright.js.
 W26 DONE 12-23 01:04: browsers without the 2026 clock rules were 1 h off for Vancouver/Calgary/Winnipeg/NWT/Havana/Casablanca on /meet/ and the clock. End of meet/cities.js checks the browser once and corrects only then, + a note (.zold) if the visitor's OWN zone is one. Next tz release that changes a zone = add one line there + in oldrules.playwright.js. Not covered: changes before 2026.
@@ -56,5 +57,5 @@ W20 DONE 12-22 18:03: voter labels use the zone name of the meeting date (zfmt �
 ## Founder asks (open, hq/dash/asks.csv; mention only on PLANNER/weekly)
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 ## Recent fires
+- 12-23 03:55 QA slot: W30; LIVE 43/43 after deploy (03:25 GROWTH left no commit).
 - 12-23 02:55 PRODUCT slot: W28 + W29 (02:25 PLANNER left no commit).
-- 12-23 01:55 DISTRIBUTION slot: W27; LIVE 41/41 after deploy (01:25 QA left no commit).
