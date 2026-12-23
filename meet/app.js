@@ -341,7 +341,7 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
@@ -397,8 +397,10 @@ async function viewPoll(id, q) {
   // Once this browser holds the organizer key, the address bar shows the plain guest link: a shared page URL must never carry the key.
   if (q.get('o')) try { if (!LS.getItem('org_' + id)) LS.setItem('org_' + id, org); const h = '#/p/' + id; if (!LS.mem && LS.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
   try { if (isOrg || LS.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
-  let tz = MY_TZ; const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
+  const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
   const ls = (k, v) => { try { if (v === undefined) return LS.getItem(k + '_' + id) || ''; v ? LS.setItem(k + '_' + id, v) : LS.removeItem(k + '_' + id); } catch {} return ''; };
+  // W34: a zone picked under 'Times shown in' is kept for this poll (a reload went back to the device zone, also on the final card) and is the zone sent with the answer.
+  let [tz, nk] = ls('tz').split('|'); try { TZ.fmtTime(poll.slots[0], tz); if (!ZINFO[tz]) throw 0; if (nk && cityHit(tz, nk) === nk) NICK[tz] = nk; } catch { tz = MY_TZ; }
   // A guest who fixed the name from the invite link stays under the fixed name when that link is opened again.
   if (q.get('as') && q.get('as') === ls('was') && ls('name')) q.set('as', ls('name'));
   // W30: 'mina' and 'Mina' are one guest: an exact name wins, else the same letters in another case; the spelling already in the poll is kept.
@@ -411,7 +413,7 @@ async function viewPoll(id, q) {
   const outlives = a => !!poll.closes && a.some(s => Date.parse(s) > Date.parse(poll.closes)), closeDay = () => TZ.fmtDay(poll.closes, tz);
   const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.filter(up).forEach(s => mine.add(s));
   // Saved state: the bar shows 'Saved ✓' while name + picks equal what the server has; any change turns it back into 'Save N times'.
-  const sig = () => name.value.trim() + '|' + [...mine].sort().join(','); let savedSig = ''; pre.forEach(i => up(poll.slots[i]) && mine.add(poll.slots[i]));
+  const sig = () => name.value.trim() + '|' + [...mine].sort().join(',') + '|' + tz; let savedSig = ''; pre.forEach(i => up(poll.slots[i]) && mine.add(poll.slots[i]));
   let quick = !isOrg && !!q.get('as') && pre.some(i => up(poll.slots[i])) && !poll.finalSlot ? 'ask' : '';
   const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => { mode = ''; updBar(); } });
   // Answers are stored per name: a name not known to be yours is checked first; replacing takes a second tap.
@@ -422,7 +424,7 @@ async function viewPoll(id, q) {
   let mode = ''; const fixFrom = () => { const o = ls('name'), n = name.value.trim(); return mode !== 'add' && n && o && n !== o && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
   const fixTxt = el('span'), fixMsg = el('p', { class: 'dup fix', role: 'status' }, fixTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => { mode = 'add'; saveBtn.click(); } }, 'Someone else? Add them too'));
   async function send(n) {
-    const o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: RAW_TZ, slots: [...mine], ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
+    const o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: tz === MY_TZ ? RAW_TZ : tz, slots: [...mine], ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
     if (r.renamed) ls('was', o); ls('name', n); ls('vkey', r.key || '');
     const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig();
     toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
@@ -520,7 +522,8 @@ async function viewPoll(id, q) {
       isOrg && !poll.finalSlot && live.length ? organizerPanel() : '',
       quickCard(),
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
-        el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; draw(); })),
+        el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); }),
+        !isOrg && !poll.finalSlot && live.length && tz !== MY_TZ ? el('p', { class: 'hint tzn' }, 'Saving your times also tells the organizer you are on ' + zlabel(tz) + ' time.') : ''),
       fin,
       poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll') : '')
         : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', vhint, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), 'Green ✓ = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), 'darker blue = more people said yes' + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you.' : '.') + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
@@ -560,12 +563,12 @@ async function viewPoll(id, q) {
     const link = BASE + '#/p/' + id; let names = '';
     let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const okZ = z => { try { TZ.fmtFull(poll.slots[0] || new Date().toISOString(), z); return true; } catch { return false; } };
-    const own = [...new Set([MY_TZ, ...pz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => typeof z === 'string' && okZ(z));
-    const zones = (own.length > 1 ? own : [...new Set([MY_TZ, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'UTC'])]);
+    const me = poll.orgTz && okZ(poll.orgTz) ? poll.orgTz : MY_TZ, own = [...new Set([me, ...pz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => typeof z === 'string' && okZ(z));
+    const zones = (own.length > 1 ? own : [...new Set([me, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'UTC'])]);
     // The email holds at most 8 times: spread over the days (12-22 W23: the first 8 could all be on day one).
     const mailSlots = () => {
       const all = poll.slots.map((s, i) => [s, i]).filter(x => up(x[0])); if (all.length <= 8) return all;
-      const by = {}; all.forEach(x => (by[TZ.dateKey(x[0], MY_TZ)] ||= []).push(x)); const spread = (a, k) => Array.from({ length: k }, (_, i) => a[Math.floor((i + 0.5) * a.length / k)]);
+      const by = {}; all.forEach(x => (by[TZ.dateKey(x[0], me)] ||= []).push(x)); const spread = (a, k) => Array.from({ length: k }, (_, i) => a[Math.floor((i + 0.5) * a.length / k)]);
       let ds = Object.values(by); if (ds.length > 8) ds = spread(ds, 8); const n = ds.map(() => 0);
       for (let left = 8, i = 0; left; i = (i + 1) % ds.length) if (n[i] < ds[i].length) { n[i]++; left--; } else if (ds.every((d, j) => n[j] >= d.length)) break;
       return ds.flatMap((d, i) => spread(d, n[i])); };
@@ -610,7 +613,7 @@ async function viewPoll(id, q) {
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
     try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!goneNow(x) && !refused(x)) toast(x.message); return; }
-    try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
+    try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
     toast('Poll deleted'); location.hash = '#/';
   }
   draw(); const wrap = el('div', {}, badKey ? el('p', { class: 'newans', role: 'alert' }, badKey) : '', root); badKey = ''; document.body.append(bar); return wrap;
