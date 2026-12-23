@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-23 04:57 UTC; read §54, §58 and §59 FIRST (§54 corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46, §52, §53, §55–§57 in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-23 09:55 UTC; read §54, §59 and §60 FIRST (§54 corrects site age + sitemap claim in §14–§53; §60 corrects '48 fires/day'); older reviews incl. §41–§46, §52, §53, §55–§58 in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -124,22 +124,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 58. Review 2026-12-22 19:55 UTC (12-22 11:55 AM PT Tue) — PLANNER: W22 decided (poll can close before the meeting)
-(§55 moved to hq/archive/PLAN-reviews.md; its W11 readout rules stay valid: 01-04, a hit proves rendering, no hit proves nothing.)
-Founder Slack 26 h: none (all 🤖); issues: #3 moot. kpi row 12-22 unchanged: real polls 7d 0; 12-21 = 0 human views (streak 2); Crawlers none (day 1 of 14).
-W22 FACTS (code read, not reproduced LIVE): worker.js closes a poll 30 days after `updated`; only creating, voting and picking the final time set it, opening the page does not. The month calendar has no upper limit. So a final time set today for 02-15 has a dead link from about 01-21; the calendar entry (.ics / Google) keeps the time but its poll link is dead.
-COMPETITORS (help pages read 12-22): Rallly deletes when all dates are past AND no activity for 30+ days; Doodle free = 30 days after the last date or last access, whichever is later. We are the outlier: both keep a poll until its dates have passed.
-DECISION: ship option A now; option B (keep until the last offered time + 30 days, like both) = better product, but it lengthens a published deletion promise → founder's yes needed. NOT asked now: 0 real polls, and the ask slot belongs to Search Console. Reopen B at the first real poll with a time >30 days out.
-W22-A SPEC (PRODUCT; ~3 KB gz free on /meet/): GET /api/polls/:id also returns `closes` (= updated + 30 days; nothing new stored).
- - Share card and organizer view: if any offered time is later than `closes`: 'This poll page closes on <date> unless someone answers or you pick a time before then.'
- - Final card (organizer and guest): if the meeting is later than `closes`: 'This page closes on <date>, before the meeting. Add it to your calendar now.' No text otherwise.
- - A missing `closes` (old worker for a minute after deploy) → show nothing.
- Target: new playwright guard FAIL→PASS (31+ days shows, 10 days does not; 390/1000), worker.test.mjs covers `closes`, LIVE qa-all green. Privacy text unchanged.
-Search (2): 'free meeting poll for different time zones no sign up … comfortable hours' → 0 own; SERP Calendly, Koalendar, Zap-Hosting, Morgen, meetergo, Doodle, SavvyCal. Exact listing name + repo → 0 own.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ fire count vs 0 visitors. W22-A fixes trust, it brings no traffic.
-Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W22-A.
-
 ## 59. Review 2026-12-23 04:55 UTC (12-22 8:55 PM PT Tue) — PLANNER: BC may bring the clock change back; our copy says "all year" without a caveat
 (§56, §57 moved to hq/archive/PLAN-reviews.md; W15, W16, W18 are done.)
 Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-23: real polls 7d 0; 12-22 = 0 human views (streak 3, last 12-19); Crawlers none (day 2 of 14).
@@ -157,3 +141,16 @@ Search (3): listing name + repo → 0 own (Doodle, Koalendar, Calendly, Phoca). 
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ fire count vs 0 visitors: W12–W30 are real fixes, but no visitor has met them. W31 protects trust, it brings no traffic.
 Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W31.
+
+## 60. Review 2026-12-23 09:55 UTC (12-23 1:55 AM PT Wed) — PLANNER: the zero is real, and two of our own numbers were off
+(§58 moved to hq/archive/PLAN-reviews.md; W22-A is done, option B still waits for a real poll >30 days out.)
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none).
+CHECK 1, is the counter broken? The streak began right before many page changes (W17–W35), so a silent break was possible. LIVE, 7 page kinds x 390/1000 (HSQA UA): 14/14 loads sent exactly one /api/v with the right page word (and ref=search when given), HTTP 200, no console error. worker.test PASS. The filter that is live since 12-18 did count the 12-19 session. Limit: HSQA hits are dropped by design, so the last step (row written for a normal visitor) was not exercised today. Conclusion: 0 most likely means nobody came.
+CHECK 2, fires per day: hq/RUNLOCK history since 12-22 00:00 UTC has a lock every hour at :55 and none at :25. So the real cadence is ~24/day, not 48 as §32–§59 and asks.csv say. Cause of the silent :25 schedule unknown (agents cannot see it).
+CHECK 3, how much is an AlternativeTo listing worth? TimeOverlap (same job as ours, listed there 2026-03-07) has 0 likes and 0 comments after 9 months. One listing; traffic is not shown. So treat a listing as a link, not as a visitor source. The '+ 1 listing' ranges below stay unproven guesses.
+FOUND, search (2): own URL + name → 0 own; 5 of 9 results are GitHub repo pages with the same job (overlap-planner, meeting-poll, overlapwhen, two named 'overlap'), i.e. repo pages do surface for this query. Ours has no description, homepage or topics (API today: null, null, []). 'When2meet alternative different time zones no sign up' → 0 own; roundups (ClickUp, cal.com, Jotform, Rallly) + AlternativeTo pages.
+DECISION: the second founder ask is again the one word '해도 돼' (repo About), replacing '줄여' in messages; '줄여' stays open in asks.csv. Reason: it is the only discovery step agents can finish after one word. No proof it will rank: the evidence is that similar repos do.
+W36 (any fire, only after '해도 돼'): set description 'Overlap: Time Zone Meeting Poll. Free, no sign-up; every guest sees the times in their own zone', homepage /meet/, topics (meeting-poll, timezone, scheduling, when2meet-alternative, world-clock). Target: repo or site appears for the own-URL query within 14 days; if not, record that it did not help.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (0 known links; Google status unknown; repo About empty) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors: more funnel fixes cannot change the DAU number until someone arrives.
+Agents next: top product item in BRIEF (prefill 'Make a new poll'). Top lever = Search Console status + Request indexing.
