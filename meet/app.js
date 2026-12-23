@@ -181,17 +181,19 @@ function fitOf(ms, tz) { const m = localMin(ms, tz); return (m >= 480 && m < 126
 const FITNAME = ['night', 'early/late', 'comfortable'];
 const durFmt = m => (m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min');
 function viewHome() {
-  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false };
+  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '';
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
     const tzp = pq.get('tz'); if (tzp && okz(tzp)) st.tz = CANON[tzp] || tzp;
     st.guests = pq.getAll('g').filter(z => okz(z)).map(z => CANON[z] || z).filter((z, i, a) => z !== st.tz && a.indexOf(z) === i).slice(0, 8);
     // Pair pages link '?tz=A&g=B': a visitor who lives in B organizes from B (A becomes the guest), never a guest of themselves.
-    const me = CANON[MY_TZ] || MY_TZ; if (st.guests.includes(me)) { st.guests = [st.tz, ...st.guests.filter(z => z !== me)]; st.tz = me; }
+    const me = CANON[MY_TZ] || MY_TZ; if (!pq.get('d') && st.guests.includes(me)) { st.guests = [st.tz, ...st.guests.filter(z => z !== me)]; st.tz = me; }
+    // W37: 'Make a new poll' from a poll brings its name and length along (againLink in viewPoll).
+    const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; again = (pq.get('t') || '').slice(0, 120);
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   const fromLink = st.guests.length > 0;
-  const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, id: 'title', 'aria-label': 'Meeting name (optional)' });
+  const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, id: 'title', value: again, 'aria-label': 'Meeting name (optional)' });
   const summary = el('p', { class: 'hint' }), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
   const seg = (opts, get, set) => { const w = el('div', { class: 'seg', role: 'group' }); const paint = () => [...w.children].forEach((b, i) => { b.classList.toggle('on', opts[i][0] === get()); b.setAttribute('aria-pressed', opts[i][0] === get()); }); opts.forEach(([v, t]) => w.append(el('button', { type: 'button', onclick: () => { set(v); paint(); refresh(true); } }, t))); paint(); return w; };
@@ -429,6 +431,11 @@ async function viewPoll(id, q) {
     const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig();
     toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
+  // W37: a new poll for the same people starts with their cities, the length and the name; an automatic name ('Seoul · London meeting') is left to be made again.
+  const againLink = () => { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
+    const o = CANON[poll.orgTz] || poll.orgTz || tz, g = [...new Set([...pz, ...votes.map(v => v.tz)].map(z => CANON[z] || z))].filter(z => ZINFO[z] && z !== o).slice(0, 8), u = new URLSearchParams({ tz: o, d: poll.duration });
+    g.forEach(z => u.append('g', z)); [o, ...g].forEach(z => NICK[z] && u.append('k', NICK[z])); if (!/^Meeting$| · .* meeting$/.test(poll.title)) u.append('t', poll.title);
+    return el('a', { href: BASE + '#/?' + u, class: 'calbtn' }, 'Make a new poll'); };
   const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === LS.getItem('name_' + id); } catch { return n === q.get('as'); } };
   if (mv && !pre.length) savedSig = sig();
   const root = el('div'); const bar = el('div', { class: 'bar' });
@@ -518,7 +525,7 @@ async function viewPoll(id, q) {
     const first = lead && !poll.finalSlot && live.length > 0;
     // W35: everyone answered 'none work' → say so and offer the organizer a next step ('No yes yet' read like nobody had answered).
     const noneFit = live.length > 0 && !poll.finalSlot && votes.every(v => !v.slots.length);
-    const bestCard = votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), first ? el('p', { class: 'hint' }, poll.title) : '', news && !poll.finalSlot ? el('p', { class: 'newans news', role: 'status' }, news) : '', ranked.length ? best : noneFit ? el('div', { class: 'nofit' }, el('p', {}, votes.length === 1 ? 'None of these times work for ' + votes[0].name + '.' : 'None of these times work for anyone who replied (' + votes.length + ').'), isOrg ? el('p', {}, 'Offer other days or hours: ', el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll')) : '') : el('p', {}, live.length ? 'No yes yet for the times still to come.' : 'Every time people said yes to has passed.'), el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '';
+    const bestCard = votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), first ? el('p', { class: 'hint' }, poll.title) : '', news && !poll.finalSlot ? el('p', { class: 'newans news', role: 'status' }, news) : '', ranked.length ? best : noneFit ? el('div', { class: 'nofit' }, el('p', {}, votes.length === 1 ? 'None of these times work for ' + votes[0].name + '.' : 'None of these times work for anyone who replied (' + votes.length + ').'), isOrg ? el('p', {}, 'Offer other days or hours: ', againLink()) : '') : el('p', {}, live.length ? 'No yes yet for the times still to come.' : 'Every time people said yes to has passed.'), el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '';
     root.replaceChildren(
       first ? bestCard : '',
       isOrg && !poll.finalSlot && live.length ? organizerPanel() : '',
@@ -527,7 +534,7 @@ async function viewPoll(id, q) {
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); }),
         !isOrg && !poll.finalSlot && live.length && tz !== MY_TZ ? el('p', { class: 'hint tzn' }, 'Saving your times also tells the organizer you are on ' + zlabel(tz) + ' time.') : ''),
       fin,
-      poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll') : '')
+      poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? againLink() : '')
         : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', vhint, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), 'Green ✓ = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), 'darker blue = more people said yes' + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you.' : '.') + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
       first ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
