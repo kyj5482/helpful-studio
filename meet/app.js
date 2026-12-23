@@ -382,6 +382,8 @@ function loadFail(e) {
   addEventListener('online', again, { once: true });
   return box;
 }
+// W32: a cut-off organizer link looks fine until the server refuses its key. Then the key is forgotten (or the one saved here is used) and the page says why.
+let badKey = '';
 async function viewPoll(id, q) {
   let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { return loadFail(e); }
   const poll = data.poll; let votes = data.votes;
@@ -526,8 +528,14 @@ async function viewPoll(id, q) {
       if (poll.finalSlot) { toast('A final time was already set'); draw(); return showFinal(); }
       if (!up(s)) { toast('That time has already passed'); return draw(); }
       if (no.length) { news = 'New since you opened this page: ' + no.join(', ') + ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'; draw(); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
-      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; toast('Final time set ✓'); draw(); showFinal();
-    } catch (e) { toast(e.message); b.disabled = false; }
+      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; try { localStorage.setItem('org_' + id, org); } catch {} toast('Final time set ✓'); draw(); showFinal();
+    } catch (e) { if (!refused(e)) toast(e.message); b.disabled = false; }
+  }
+  function refused(e) {
+    if (!/not the organizer/i.test(e.message)) return false;
+    let own; try { const k = 'org_' + id; if (localStorage.getItem(k) === org) { localStorage.removeItem(k); localStorage.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } own = localStorage.getItem(k); } catch {}
+    badKey = 'That organizer link did not work: its private key is wrong or was cut off. Nothing was changed. ' + (own ? 'This browser has another key for this poll and uses it now, so please try again.' : 'You can still answer as a guest. To manage the poll, open the full link: on the device where you made it, use “Copy organizer link”.');
+    history.replaceState(null, '', '#/p/' + id); render().then(() => scrollTo(0, 0)); return true;
   }
   // Coming back to an open organizer tab shows the answers that arrived meanwhile (never while typing in a field).
   const onBack = async () => {
@@ -589,11 +597,11 @@ async function viewPoll(id, q) {
   }
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
-    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { toast(x.message); return; }
+    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!refused(x)) toast(x.message); return; }
     try { localStorage.removeItem('org_' + id); localStorage.removeItem('zones_' + id); localStorage.removeItem('guests_' + id); MYP.hide(id); } catch {}
     toast('Poll deleted'); location.hash = '#/';
   }
-  draw(); const wrap = el('div', {}, root); document.body.append(bar); return wrap;
+  draw(); const wrap = el('div', {}, badKey ? el('p', { class: 'newans', role: 'alert' }, badKey) : '', root); badKey = ''; document.body.append(bar); return wrap;
 }
 
 async function render() {
