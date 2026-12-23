@@ -68,3 +68,17 @@ window.cityFind=(rows,q)=>{q=q.trim().replace(/−/g,'-').replace(/[+-]$/,'');co
   const out=rows.map((r,i)=>{if(m)return[r[4]===o?0:9,r[0],i];let s=cityMatch(r[0],q,r[1])[0];const c=fc(r[2]);
     if(s>2&&(c===f||r[3].toLowerCase()===f))s=2;else if(s>4&&c.split(/[^\p{L}\d]+/u).some(w=>w.startsWith(f)))s=4;else if(s>6&&f.length>3&&(fc(r[1])+' '+c+' '+fc(r[0].replace(/_/g,' '))).includes(f))s=6;return[s,r[0],i]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[2]-b[2]);
   return out.length&&out[0][0]<8?out.filter(x=>x[0]<8):out};window.cityFold=cityFold})();
+// W26: a browser without the 2026 clock rules (tz 2026b–f) is an hour off for these zones → use a zone that has the new offset between the two dates.
+// Each line: zones, stand-in, from, until (UTC). Browsers with the new rules are left alone. Guard: oldrules.playwright.js
+(()=>{const N=Intl.DateTimeFormat,R={},T=Date.UTC;for(const[zs,fix,a,b]of[
+['America/Vancouver Canada/Pacific','America/Phoenix',T(2026,10,1,9)],
+['America/Edmonton America/Yellowknife America/Inuvik Canada/Mountain','America/Regina',T(2026,10,1,8)],
+['America/Winnipeg America/Rainy_River Canada/Central','America/Panama',T(2026,10,1,7)],
+['America/Havana Cuba','America/Puerto_Rico',T(2026,10,1,5),T(2027,10,7,5)],
+['Africa/Casablanca Africa/El_Aaiun','Africa/Abidjan',T(2026,8,20,1)]]){
+const at=z=>new N('en',{timeZone:z,hour:'numeric'}).format(T(2027,0,15,12));for(const z of zs.split(' '))try{if(at(z)!==at(fix))R[z]=[fix,a,b||1/0]}catch{}}
+if(!Object.keys(R).length)return;
+const F=function(l,o){const n=new N(l,o),r=o&&R[o.timeZone];if(!r)return n;const x=new N(l,{...o,timeZone:r[0]}),y=new N(l,o),pick=d=>{const t=d===undefined?Date.now():+d;return t>=r[1]&&t<r[2]?x:y};
+Object.defineProperty(n,'format',{value:d=>pick(d).format(d)});n.formatToParts=d=>pick(d).formatToParts(d);return n};F.prototype=N.prototype;F.supportedLocalesOf=N.supportedLocalesOf;Intl.DateTimeFormat=F;
+const me=new N().resolvedOptions().timeZone,m=globalThis.document&&document.querySelector('main');if(!R[me]||!m)return;const p=document.createElement('p');p.className='zold';p.setAttribute('role','note');p.style.cssText='margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:.92rem';
+p.textContent='This browser has old clock rules for '+(window.ZNAME[me]||me.split('/').pop().replace(/_/g,' '))+'. Times on this page use the current ones, so your device’s clock or calendar may be an hour off until you update it.';m.prepend(p)})();
