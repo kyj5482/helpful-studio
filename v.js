@@ -5,7 +5,7 @@
 const R=['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web'];
 let r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!R.includes(r))r='';
 if(!r&&document.referrer){const u=new URL(document.referrer),h=u.hostname;
-r=h===location.hostname?(/\/meet\/time\//.test(u.pathname)?'pair':/\/meet\/clock\//.test(u.pathname)?'clock':/\/blog\//.test(u.pathname)?'guide':'')
+r=h===location.hostname?(/\/meet\/time\//.test(u.pathname)?'pair':/\/meet\/clock\//.test(u.pathname)?'clock':/\/meet\/dst\//.test(u.pathname)?'dst':/\/blog\//.test(u.pathname)?'guide':'')
 :/(^|\.)reddit\.com$/.test(h)?'reddit':/(^|\.)alternativeto\.net$/.test(h)?'alt':/(^|\.)hada\.io$/.test(h)?'gn':/(^|\.)ycombinator\.com$/.test(h)?'hn':/(^|\.)producthunt\.com$/.test(h)?'ph'
 :/(^|\.)(youtube\.com|youtu\.be)$/.test(h)?'shorts':/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(h)?'ai'
 :/^(mail\.google\.com|outlook\.(live|office|office365)\.com|mail\.yahoo\.com|mail\.naver\.com|mail\.daum\.net|mail\.proton\.me|calendar\.google\.com)$/.test(h)?'email'

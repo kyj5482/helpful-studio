@@ -7,7 +7,7 @@ const BASE = (process.argv[2] || 'https://kyj5482.github.io/helpful-studio/').re
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
 (async () => {
   const b = await chromium.launch();
-  for (const path of ['meet/', 'meet/clock/', 'meet/privacy/', 'meet/time/', 'meet/time/los-angeles-and-seoul/', 'meet/time/city/london/', 'blog/scheduling-meetings-with-africa/', 'blog/find-a-meeting-time-for-three-time-zones/', '', 'blog/', 'feedback/']) {
+  for (const path of ['meet/', 'meet/clock/', 'meet/dst/', 'meet/privacy/', 'meet/time/', 'meet/time/los-angeles-and-seoul/', 'meet/time/city/london/', 'blog/scheduling-meetings-with-africa/', 'blog/find-a-meeting-time-for-three-time-zones/', '', 'blog/', 'feedback/']) {
     const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
     const bad = []; p.on('console', m => { if (/Content.Security.Policy|Refused to/i.test(m.text())) bad.push(m.text().slice(0, 120)); });
     p.on('pageerror', e => bad.push('pageerror ' + e.message.slice(0, 120)));

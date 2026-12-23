@@ -84,7 +84,7 @@ beaconbad=[]
 for u,(s_,b) in pages.items():
     if s_!=200 or "noindex" in b or not u.endswith("/"): continue
     k=("home" if u==B else "guide" if re.match(re.escape(B)+r"blog/[^/]+/$",u) else "hub" if "/meet/time/city/" in u
-       else "time" if u==B+"meet/time/" else "pair" if "/meet/time/" in u else "clock" if u==B+"meet/clock/" else None)
+       else "time" if u==B+"meet/time/" else "pair" if "/meet/time/" in u else "clock" if u==B+"meet/clock/" else "dst" if u==B+"meet/dst/" else None)
     if k and not re.search(r'<script src="[./]*v\.js" data-p="'+k+'"',b): beaconbad.append((u,k))
 print("beacon checked, bad",len(beaconbad),beaconbad[:4])
 # 12-15 growth: markdown list without a blank line before it renders as raw "- " lines inside <p> (etiquette guide holiday list shipped that way)

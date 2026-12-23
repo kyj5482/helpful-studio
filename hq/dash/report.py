@@ -64,7 +64,7 @@ if refs:
 # views
 E4_LIVE = '2026-12-13'
 DISCOVERY = ('search', 'ai')
-ALLP = ['meet', 'poll', 'clock', 'pair', 'hub', 'time', 'home', 'guide']  # every counted page kind (home/guide via v.js since 12-15)  # meet_s* step beacons live from this UTC day
+ALLP = ['meet', 'poll', 'clock', 'dst', 'pair', 'hub', 'time', 'home', 'guide']  # every counted page kind (home/guide via v.js since 12-15)  # meet_s* step beacons live from this UTC day
 v = rows('meet-views.csv')
 if not v:
     out.append('- Page views: no rows yet (first completed UTC day lands on the next kpi.yml run)')
