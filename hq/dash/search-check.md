@@ -110,3 +110,4 @@
 | 2026-12-18 16:05 UTC | growth | Waitangi Day 2027 Saturday Mondayised Monday 8 February | not own-visibility check (fact check): newswire.co.nz, nztax.tools, employment.govt.nz confirm observed Mon Feb 8 2027 → etiquette guide Jan–Feb 2027 section |
 - 2026-12-18 20:55 UTC GROWTH: Vancouver–LA SERP = all 'same time' (wrong since BC kept UTC−7); own 0. → added that pair page.
 - 2026-12-19 00:57 UTC GROWTH: 'Calgary Denver time difference' SERP = 24timezones/aviability 'same time' (wrong in winter); own 0. → EST/PST guide FAQs Calgary–Denver + Winnipeg–Chicago, llms line.
+- 2026-12-23 05:00 UTC PLANNER: name + repo; 'Vancouver Calgary time difference winter 2026 2027…'; 'Morocco permanent GMT … Casablanca Paris' → 0 own in all three (Doodle/Koalendar/Calendly; CTV + gov.bc.ca; time.is + moroccoworldnews).

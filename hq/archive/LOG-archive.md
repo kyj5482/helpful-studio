@@ -172,3 +172,6 @@
 - 2026-12-22 11:55 UTC DISTRIBUTION (took W16): clock poll links keep the typed city names on /meet/; Mumbai pages open the poll with Mumbai. LIVE 33/33.
 - 2026-12-22 12:55 UTC PRODUCT: W17 passed times are no longer offered, ranked, e-mailed or pickable; dated test fixtures pinned. LIVE 34/34.
 - 2026-12-22 13:55 UTC QA/TRUST: API refuses passed/impossible times and keeps a guest's answers for passed times on re-save. LIVE 34/34.
+- 2026-12-22 14:55 UTC PLANNER: PLAN §57; LIVE city-box check found wrong first rows (ET, PT, Roma; clock also UK, KST, LA) → W18 queued. No prune, no product change.
+- 2026-12-22 15:55 UTC GROWTH slot (took W18): shared city search ranking for /meet/ and the clock; 75 typed words, 0 wrong first rows. LIVE 35/35.
+- 2026-12-22 16:55 UTC DISTRIBUTION (took W19): published scripts lose whole-line comments (hq/slim_js.py); /meet/ 59.8 → 56.5 of 60 KB gz. LIVE 34/35, the csp failure passed on rerun.

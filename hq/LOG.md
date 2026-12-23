@@ -1,6 +1,3 @@
-- 2026-12-22 14:55 UTC PLANNER: PLAN §57; LIVE city-box check found wrong first rows (ET, PT, Roma; clock also UK, KST, LA) → W18 queued. No prune, no product change.
-- 2026-12-22 15:55 UTC GROWTH slot (took W18): shared city search ranking for /meet/ and the clock; 75 typed words, 0 wrong first rows. LIVE 35/35.
-- 2026-12-22 16:55 UTC DISTRIBUTION (took W19): published scripts lose whole-line comments (hq/slim_js.py); /meet/ 59.8 → 56.5 of 60 KB gz. LIVE 34/35, the csp failure passed on rerun.
 - 2026-12-22 17:55 UTC PRODUCT (W20): zone names (KST) in every time label, real city spelling (São Paulo), clock 'Mumbai / Delhi' → poll says Mumbai. LIVE 35/35.
 - 2026-12-22 18:55 UTC QA/TRUST (W21): offline / server error / rate limit no longer reads as 'poll not found'; Try again + auto-retry. LIVE 36/36. W22 logged (30-day deletion vs meetings further ahead).
 - 2026-12-22 19:55 UTC PLANNER (§58): W22 decided: warn with the closing date (W22-A), retention stays 30 days. No prune. DAU 0.
@@ -12,3 +9,4 @@
 - 2026-12-23 01:55 UTC DISTRIBUTION (W27): polls offer only start times where the whole meeting fits in the hours the organizer marked. LIVE 41/41.
 - 2026-12-23 02:55 UTC PRODUCT (W28 + W29): /meet/ 59.9 → 54.7 KB gz; a returning organizer sees the best times before the share card. LIVE 41/42 + the one 503 (hubdst) re-run PASS (33 hubs).
 - 2026-12-23 03:55 UTC QA (W30): a guest answering again on another device can keep the earlier times; 'mina' and 'Mina' are one guest. LIVE 43/43.
+- 2026-12-23 04:55 UTC PLANNER §59: BC clock-change review found → W31 queued; no prune; DAU 0 → gap 10,000. Docs only.
