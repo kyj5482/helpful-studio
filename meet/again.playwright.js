@@ -33,6 +33,13 @@ const { chromium } = require('playwright');
       ok(/Seoul/.test(r.on) && !/New York/.test(r.on), w + ' all passed, other device: cities come from the replies, own city left out (' + r.on + ')');
       ok(r.title === '' && /New York · Seoul meeting/.test(r.ph), w + ' all passed: an automatic name is made again, not frozen (' + r.ph + ')'); ok(/1.*30|90/.test(r.len), w + ' all passed: length kept (' + r.len + ')');
     });
+    // W47: 'Every 30 min' is carried over too, judged on the organizer's own clock (10:00 in India is :30 in UTC, still hourly).
+    const seg = () => p.locator('.seg button.on').textContent();
+    await step('half hours', async () => { const keep = T.slice();
+      T.splice(0, 9, '2027-01-12T15:00:00.000Z', '2027-01-12T15:30:00.000Z'); await walk('2027-02-01T17:00:00Z', { title: 'Half', duration: 30 }, [], [Z, 'Asia/Seoul'], 'half');
+      ok(await seg() === 'Every 30 min' && await p.locator('.ac[data-k$="|570"]').count() > 0, w + ' half hours: Every 30 min kept, grid has 9:30');
+      T.splice(0, 9, '2027-01-12T04:30:00.000Z', '2027-01-12T05:30:00.000Z'); await walk('2027-02-01T17:00:00Z', { title: 'India', duration: 60, orgTz: 'Asia/Kolkata' }, [], ['Asia/Kolkata', 'Asia/Seoul'], 'india');
+      ok(await seg() === 'Every hour', w + ' half hours: hourly times in India stay hourly'); T.splice(0, 9, ...keep); });
     await step('bad values', async () => { await p.goto('about:blank'); await p.goto(U + '#/?tz=Nope/Zone&d=7&g=x&t=%3Cimg%20src%3Dx%3E'); await p.waitForSelector('#title');
       ok(/^1 h/.test(await p.textContent('.stval')) && await p.inputValue('#title') === '<img src=x>' && !await p.locator('#app img').count(), w + ' a hand-edited link: bad length ignored, name stays plain text'); });
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow'); ok(!errs.length, w + ' no page errors ' + errs.join()); await c.close();
