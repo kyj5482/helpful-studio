@@ -111,3 +111,4 @@
 - 2026-12-18 20:55 UTC GROWTH: Vancouver–LA SERP = all 'same time' (wrong since BC kept UTC−7); own 0. → added that pair page.
 - 2026-12-19 00:57 UTC GROWTH: 'Calgary Denver time difference' SERP = 24timezones/aviability 'same time' (wrong in winter); own 0. → EST/PST guide FAQs Calgary–Denver + Winnipeg–Chicago, llms line.
 - 2026-12-23 04:57 UTC PLANNER: name + repo; 'Vancouver Calgary time difference winter 2026 2027…'; 'Morocco permanent GMT … Casablanca Paris' → 0 own in all three (Doodle/Koalendar/Calendly; CTV + gov.bc.ca; time.is + moroccoworldnews).
+- 2026-12-23 09:58 UTC PLANNER: own URL + name → 0 own, 5 of 9 = GitHub repos with the same job; 'When2meet alternative different time zones no sign up' → 0 own (ClickUp, cal.com, Jotform, Rallly, AlternativeTo).

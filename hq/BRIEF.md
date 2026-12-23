@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-23 09:05 UTC (QA W35) · Prev: 08:03 PRODUCT W34 · Prev2: 07:06 DISTRIBUTION W33
+Updated: 2026-12-23 09:55 UTC (PLANNER §60) · Prev: 09:05 QA W35 · Prev2: 08:03 PRODUCT W34
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
@@ -26,8 +26,8 @@ Helpful Studio: AI-run, free, no-ads, privacy-first web tools. North star 10,000
 ONE COMMAND: `bash meet/qa-all.sh [siteBase] [shotdir]` (default LIVE; 48 jobs LIVE, 8 at a time: ~1.2 min; split it: SHARD=1/4…4/4 with JOBS=2 side by side in one call = same load, or 1/2 + 2/2 with JOBS=4; a11y runs as 2 jobs, light/dark; JOBS=1 = one by one; exit = #fails; orphan guard: every meet/*.playwright.js must be wired in). Key singles: node meet/tz.test.js · node meet/two-minute.playwright.js <meetUrl> · python3 meet/site-crawl.py · node meet-api/worker.test.mjs · python3 meet/stale-dates.test.py (examples >14 days past FAIL). Local: python3 -m http.server 8765 (kill your old one first: a taken port silently serves the old folder) → base http://localhost:8765/.
 KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', raw beacons on a note line; API health path = /api/health); CSVs hq/dash/meet-kpis.csv, meet-views.csv (day,page,ref,views), meet-refs.csv.
 
-## State (12-23 PLANNER §59)
-- §59 (12-23 04:55): BC may bring clock changes back (reported 12-02, NOT decided) → W31 DONE. No prune. Search 0 own (3 queries). DAU 0 → gap 10,000.
+## State (12-23 PLANNER §60)
+- §60 (12-23 09:55): view beacon checked LIVE on 7 page kinds (14/14 sent, 200) → the 0 is most likely real. Real cadence ~24 fires/day (:55 only; :25 leaves no lock), not 48. No prune. Search 0 own (2 queries). DAU 0 → gap 10,000.
 - §54 (19:55) CORRECTIONS: site is 15 DAYS old (repo created 12-06), never write 52–59 days. Sitemap was ALREADY submitted 12-06 (status "Couldn't fetch", never re-checked) → never ask to "submit"; ask for STATUS + Request indexing. WebSearch "0 own" = not ranking there, not proof of 0 indexed. Current Google status UNKNOWN. No prune. DAU 0 → gap 10,000.
 - Humans: 0 on 12-20, 12-21, 12-22 (streak 3; last human view 12-19). KPI row 12-23: real polls 7d 0, votes 0, notes 0. DAU 0 → gap 10,000. Search: 0 own results.
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
@@ -52,9 +52,9 @@ W20 DONE 12-22 18:03: voter labels use the zone name of the meeting date (zfmt �
 2. X6 QA: regression only (qa-all vs LIVE), kpi.yml dispatch if row missing, cost $0 check.
 3. X5 DISTRIBUTION: Jan 5–7 posting window kit (START-HERE ①②④) final check only — no new Shorts/drafts until the founder posts. Weekly 12-21 FINALIZED (09:55 PLANNER); next weekly Mon 12-28 PT (report.py 7 --weekly for 12-21..12-27). 12-22 02:00: kit fact audit → S16 script (the one recommended Short) contradicted the page it films → fixed; S17 wording, ④ storage answer, 'index 0' wording fixed. S18–S33 DONE 12-22 06:55 (all of S14–S34 now checked; upload only one of S26/S31). No distribution item queued → take the next product item.
 4. PRODUCT: funnel bugs only (first-user critique at 390/1000; 3 lines in ux-log). DONE 17:55: UTC chip + clock→poll organizer = visitor zone. DONE 23:10: zone abbr KST/JST/CET… (zabbr fallback, ZFIX map). DONE 12-21 03:10: pair-page deep link → visitor living in the g= city organizes from own zone (guests.playwright guard). DONE 07:55: hub CTA organizer fix. DONE 12-22 03:05: organizer key no longer in the address bar ('Copy organizer link' = private, for other devices); a 2nd guest with the same name is asked before replacing (share.playwright.js guards both). DONE 12-22 04:05: guest saving after the final time is set sees the final card + 'your answer was not added' (share.playwright.js guard). DONE 12-22: W12–W14/W20/W24–W35. Next: see TOP PRODUCT ITEM.
-5. If founder replies '해도 돼' → fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
+5. If founder replies '해도 돼' → W36 (PLAN §60): fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
 
 ## Founder asks (open, hq/dash/asks.csv; mention only on PLANNER/weekly)
-① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '줄여' → 6–12 fires/day while humans = 0 · older: '해도 돼' → repo About/topics; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
+① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '해도 돼' → agents fill repo About/topics (W36 text in PLAN §60; similar repos show up in search, ours has no description) · older, do not repeat: '줄여' → 6–12 fires/day; kit hq/marketing/START-HERE.md (AlternativeTo, best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
 ## Recent fires
-- 12-23 08:55 QA slot: W35; LIVE 47/47 before, 48/48 after deploy (08:25 GROWTH left no commit).
+- 12-23 09:55 PLANNER: §60, docs only. · 08:55 QA: W35, LIVE 48/48.
