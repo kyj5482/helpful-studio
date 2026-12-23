@@ -487,9 +487,13 @@ async function viewPoll(id, q) {
   function finalZones() { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const zs = [...new Set([tz, poll.orgTz, ...votes.map(v => v.tz), ...pz].filter(z => typeof z === 'string' && z))].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
     return zs.length > 1 ? zs : [...new Set([tz, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'])].slice(0, 5); }
-  function finalText(withTitle) { return (withTitle ? poll.title + ' (' + durFmt(poll.duration) + ')\n' : '') + finalZones().map(z => zcity(z) + ': ' + zfull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
+  function finalText(withTitle) { return (withTitle ? poll.title + ' (' + durFmt(poll.duration) + ')\n' + (moved ? 'New time (it was ' + zfull(moved, tz) + '):\n' : '') : '') + finalZones().map(z => zcity(z) + ': ' + zfull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
+  // W39: the organizer can change the final time. 'fin_<id>' = 'last seen|the one before' in this browser only, so whoever saw the old time is told it moved.
+  let chg = false, moved = '';
+  const seen = () => { if (!poll.finalSlot) return; let [cur, old] = ls('fin').split('|'); if (cur !== poll.finalSlot) { old = cur; ls('fin', poll.finalSlot + '|' + (old || '')); } moved = old && !isNaN(Date.parse(old)) ? old : ''; };
+  const change = on => { chg = on; draw(); if (!on) return showFinal(); const h = document.querySelector('.chg'); h.scrollIntoView({ block: 'start' }); h.querySelector('button').focus({ preventScroll: true }); };
   function draw() {
-    const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
+    seen(); const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
     const live = coming(), gone = poll.slots.length - live.length; const days = {}; live.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
     const grid = el('div', { class: 'days' });
     for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz)), ...arr.map(s => { const n = (c[s] || []).length;
@@ -514,18 +518,21 @@ async function viewPoll(id, q) {
     const nights = s => [tz, ...gzs].filter(z => fitOf(Date.parse(s), z) === 0).length;
     const ranked = Object.entries(c).filter(e => up(e[0])).sort((a, b) => b[1].length - a[1].length || nights(a[0]) - nights(b[0]) || a[0].localeCompare(b[0])).slice(0, 5);
     const gline = s => gzs.length ? el('span', { class: 'gz' }, gzs.map(z => zcity(z) + ' ' + (TZ.dateKey(s, z) !== TZ.dateKey(s, tz) ? TZ.fmtDay(s, z).split(',')[0] + ' ' : '') + TZ.fmtTime(s, z) + (fitOf(Date.parse(s), z) === 0 ? ' 🌙' : '')).map(t => t.replace(/ /g, '\u00a0')).join(' · ')) : '';
-    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone who replied (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), isOrg && !poll.finalSlot ? el('button', { type: 'button', class: 'sec', onclick: e => finalize(s, e.currentTarget) }, 'Pick this time') : '')));
+    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone who replied (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), chg && s === poll.finalSlot ? el('span', { class: 'gz' }, 'This is the final time now.') : isOrg && (chg || !poll.finalSlot) ? el('button', { type: 'button', class: 'sec', onclick: e => finalize(s, e.currentTarget) }, 'Pick this time') : '')));
     const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), late ? el('p', { class: 'late', role: 'status' }, 'The organizer set the final time before you saved, so your answer was not added. If this time does not work for you, tell the organizer.') : '', el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' ', el('span', { class: 'nw' }, '(' + durFmt(poll.duration) + ')')),
+      moved ? el('p', { class: 'newans moved', role: 'status' }, 'The time changed. It was ' + zfmt(moved, tz) + '. ' + (isOrg ? 'Tell your guests: “Copy times for chat” has the new time. ' : '') + 'If the old time is in your calendar, remove it and add this one.') : '',
       el('p', {}, 'Can make it: ', el('b', {}, votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name).join(', ') || 'nobody voted for this exact time')),
       (() => { const no = votes.filter(v => !(v.slots || []).includes(poll.finalSlot)).map(v => v.name); return no.length ? el('p', { class: 'cant' }, 'Can\'t make it: ' + no.join(', ')) : ''; })(),
       outlives([poll.finalSlot]) ? el('p', { class: 'newans closes' }, 'This page closes on ' + closeDay() + ', before the meeting. Add it to your calendar now.') : '',
       (() => { const oz = finalZones().filter(z => z !== tz); return oz.length ? el('div', { class: 'hint fz' }, el('p', {}, (new Set([tz, poll.orgTz, ...votes.map(v => v.tz)].filter(Boolean)).size > 1 ? 'For everyone else:' : 'In other zones:')), el('ul', { class: 'zl' }, oz.map(z => el('li', {}, el('span', { class: 'zc' }, zcity(z) + (!isOrg && z === poll.orgTz ? ' (organizer)' : '')), ' ', zfull(poll.finalSlot, z).replace(/ GMT[+-][\d:]+$/, '') + (fitOf(Date.parse(poll.finalSlot), z) === 0 ? ' 🌙' : ''))))) : ''; })(),
       el('div', { class: 'calrow' }, el('button', { type: 'button', onclick: () => { const blob = new Blob([TZ.makeIcs(poll.title, poll.finalSlot, poll.duration, id, finalText(false), BASE + '#/p/' + id)], { type: 'text/calendar' }); const a = el('a', { href: URL.createObjectURL(blob), download: 'meeting.ics' }); a.click(); } }, 'Download .ics'),
-      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&details=' + encodeURIComponent(finalText(false)) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'), el('button', { type: 'button', class: 'sec', onclick: async () => { toast(await copyOut(finalText(true)) ? 'Copied — paste it in chat or email' : 'Copy not allowed here'); } }, 'Copy times for chat')), el('p', { class: 'hint fbk' }, el('a', { href: '../feedback/?from=poll' }, '💬 How did scheduling go? Send a one-line note (anonymous)'))) : '';
+      el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&details=' + encodeURIComponent(finalText(false)) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'), el('button', { type: 'button', class: 'sec', onclick: async () => { toast(await copyOut(finalText(true)) ? 'Copied — paste it in chat or email' : 'Copy not allowed here'); } }, 'Copy times for chat')), isOrg && live.length && !chg ? el('p', { class: 'hint' }, 'Wrong time, or plans changed? ', el('button', { type: 'button', class: 'linkb', onclick: () => change(true) }, 'Change the time')) : '', el('p', { class: 'hint fbk' }, el('a', { href: '../feedback/?from=poll' }, '💬 How did scheduling go? Send a one-line note (anonymous)'))) : '';
     const first = lead && !poll.finalSlot && live.length > 0;
     // W35: everyone answered 'none work' → say so and offer the organizer a next step ('No yes yet' read like nobody had answered).
     const noneFit = live.length > 0 && !poll.finalSlot && votes.every(v => !v.slots.length);
-    const bestCard = votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), first ? el('p', { class: 'hint' }, poll.title) : '', news && !poll.finalSlot ? el('p', { class: 'newans news', role: 'status' }, news) : '', ranked.length ? best : noneFit ? el('div', { class: 'nofit' }, el('p', {}, votes.length === 1 ? 'None of these times work for ' + votes[0].name + '.' : 'None of these times work for anyone who replied (' + votes.length + ').'), isOrg ? el('p', {}, 'Offer other days or hours: ', againLink()) : '') : el('p', {}, live.length ? 'No yes yet for the times still to come.' : 'Every time people said yes to has passed.'), el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '';
+    const other = ranked.some(e => e[0] !== poll.finalSlot);
+    const bestCard = chg ? el('div', { class: 'card chg' }, el('h2', {}, 'Pick a different time'), news ? el('p', { class: 'newans news', role: 'status' }, news) : '', el('p', { class: 'hint' }, other ? 'Nothing changes until you pick. Guests are not notified, so tell them the new time.' : 'Nobody said yes to another time that is still to come.'), best,
+      el('p', {}, el('button', { type: 'button', class: 'sec', onclick: () => change(false) }, 'Keep the current time')), el('p', { class: 'hint' }, 'Need other days or hours? ', againLink())) : votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), first ? el('p', { class: 'hint' }, poll.title) : '', news && !poll.finalSlot ? el('p', { class: 'newans news', role: 'status' }, news) : '', ranked.length ? best : noneFit ? el('div', { class: 'nofit' }, el('p', {}, votes.length === 1 ? 'None of these times work for ' + votes[0].name + '.' : 'None of these times work for anyone who replied (' + votes.length + ').'), isOrg ? el('p', {}, 'Offer other days or hours: ', againLink()) : '') : el('p', {}, live.length ? 'No yes yet for the times still to come.' : 'Every time people said yes to has passed.'), el('p', { class: 'hint' }, 'Replied: ' + votes.map(v => v.name).join(', '))) : '';
     root.replaceChildren(
       first ? bestCard : '',
       isOrg && !poll.finalSlot && live.length ? organizerPanel() : '',
@@ -533,10 +540,10 @@ async function viewPoll(id, q) {
       el('div', { class: 'card' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
         el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); }),
         !isOrg && !poll.finalSlot && live.length && tz !== MY_TZ ? el('p', { class: 'hint tzn' }, 'Saving your times also tells the organizer you are on ' + zlabel(tz) + ' time.') : ''),
-      fin,
+      chg ? bestCard : '', fin,
       poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? againLink() : '')
         : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', vhint, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), 'Green ✓ = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), 'darker blue = more people said yes' + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you.' : '.') + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
-      first ? '' : bestCard,
+      first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       ownCard());
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar();
@@ -546,13 +553,13 @@ async function viewPoll(id, q) {
   const voteKey = v => v.name + '|' + [...v.slots].sort().join(',');
   async function pull() { const d = await api('GET', '/api/polls/' + id), old = new Set(votes.map(voteKey)); votes = d.votes; Object.assign(poll, d.poll); return votes.filter(v => !old.has(voteKey(v))); }
   async function finalize(s, b) {
-    b.disabled = true;
+    b.disabled = true; const was = poll.finalSlot;
     try {
       const fresh = await pull(), no = fresh.filter(v => !v.slots.includes(s)).map(v => v.name);
-      if (poll.finalSlot) { toast('A final time was already set'); draw(); return showFinal(); }
+      if (poll.finalSlot !== was) { chg = false; toast(was ? 'The final time was already changed' : 'A final time was already set'); draw(); return showFinal(); }
       if (!up(s)) { toast('That time has already passed'); return draw(); }
       if (no.length) { news = 'New since you opened this page: ' + no.join(', ') + ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'; draw(); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
-      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; try { LS.setItem('org_' + id, org); } catch {} toast('Final time set ✓'); draw(); showFinal();
+      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; chg = false; news = ''; try { LS.setItem('org_' + id, org); } catch {} toast(was ? 'Final time changed ✓' : 'Final time set ✓'); draw(); showFinal();
     } catch (e) { if (goneNow(e)) return; if (!refused(e)) toast(e.message); b.disabled = false; }
   }
   function refused(e) {
@@ -564,10 +571,11 @@ async function viewPoll(id, q) {
   // Coming back to an open organizer tab shows the answers that arrived meanwhile (never while typing in a field).
   const onBack = async () => {
     if (!root.isConnected) return document.removeEventListener('visibilitychange', onBack);
-    if (document.hidden || poll.finalSlot || root.contains(document.activeElement) && document.activeElement.matches('input, textarea')) return;
-    try { if ((await pull()).length || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
+    if (document.hidden || !isOrg && !poll.finalSlot || root.contains(document.activeElement) && document.activeElement.matches('input, textarea')) return;
+    const was = poll.finalSlot;
+    try { const n = (await pull()).length; if (was) { if (poll.finalSlot !== was) { chg = false; draw(); } } else if (n || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
   };
-  if (isOrg) document.addEventListener('visibilitychange', onBack);
+  document.addEventListener('visibilitychange', onBack);
   function organizerPanel() {
     const link = BASE + '#/p/' + id; let names = '';
     let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
@@ -624,7 +632,7 @@ async function viewPoll(id, q) {
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
     try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!goneNow(x) && !refused(x)) toast(x.message); return; }
-    try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
+    try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('fin_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
     toast('Poll deleted'); location.hash = '#/';
   }
   draw(); const wrap = el('div', {}, badKey ? el('p', { class: 'newans', role: 'alert' }, badKey) : '', root); badKey = ''; document.body.append(bar); return wrap;
