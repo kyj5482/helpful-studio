@@ -25,6 +25,13 @@ const { chromium } = require('playwright');
       await p.click(SAVE); await saved(); ok((await names()) === 'Tom', vw + 'px second tap: one answer'); });
     await step('email link', async () => { await open('?as=Tmo&slot=1'); await p.click('text=Yes, save'); await saved(); await p.fill(NAME, 'Tom'); await p.click(SAVE); await saved(); ok((await names()) === 'Tom' && /Saved, Tom/.test(await p.innerText('#app')), vw + 'px one-tap answer: name fixed');
       await open('?as=Tmo&slot=2', null); await p.click('text=Yes, save'); await saved(); ok((await names()) === 'Tom', vw + 'px the same email link later does not bring Tmo back (' + await names() + ')'); });
+    // W25: the organizer invited 'Tmo', who answered as 'Tom': say so, and correcting the list settles it.
+    await step('organizer list', async () => { const U = '.unlisted', L = 'textarea[aria-label^="Guest names"]', reply = async (list, votes, me = '') => { await p.evaluate(([i, l, v, m]) => { const d = JSON.parse(localStorage.getItem('meetMock')); d[i].votes = v; localStorage.setItem('meetMock', JSON.stringify(d)); localStorage.setItem('org_' + i, d[i].org); localStorage.setItem('guests_' + i, l); m ? localStorage.setItem('name_' + i, m) : localStorage.removeItem('name_' + i); }, [id, list, votes, me]); await p.goto('about:blank'); await p.goto(base + '#/p/' + id); await p.waitForSelector(L); };
+      await reply('Tmo\nAnn', { Tom: [], Ann: [] }); const said = await p.isVisible(U) ? await p.innerText(U) : ''; ok(/: Tom\./.test(said), vw + 'px organizer sees that Tom replied but is not on the list (' + said + ')');
+      await p.locator(L).scrollIntoViewIfNeeded(); await p.screenshot({ path: out + '/unlisted-' + vw + '.png' });
+      await p.fill(L, 'Tom\nAnn'); ok(!(await p.isVisible(U)) && await p.isVisible('text=2 of 2 replied'), vw + 'px correcting the list: 2 of 2 replied, note gone');
+      await reply('tom\nBo', { Tom: [] }); ok(!(await p.isVisible(U)), vw + 'px no note when every reply is on the list');
+      await reply('Bo', { Jin: [] }, 'Jin'); ok(!(await p.isVisible(U)), vw + 'px the organizer\'s own answer is not listed'); });
     const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= vw, vw + 'px no horizontal overflow'); ok(!errs.length, vw + 'px no page errors ' + errs.join('|')); await c.close();
   }));
   await b.close(); process.exit(fail ? 1 : 0);
