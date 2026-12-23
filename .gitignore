@@ -2,3 +2,4 @@ __pycache__/
 /*.png
 /http:/
 meet/shots/
+node_modules/
