@@ -184,3 +184,4 @@
 - 2026-12-22 23:55 UTC QA/TRUST (W25): organizer sees replies that are not on the invite list, so a guest who fixed their name is not reminded again. LIVE 39/39.
 - 2026-12-23 00:55 UTC GROWTH (W26): right times for zones whose clock rules changed in 2026, even in browsers without the update. LIVE 40/40.
 - 2026-12-23 01:55 UTC DISTRIBUTION (W27): polls offer only start times where the whole meeting fits in the hours the organizer marked. LIVE 41/41.
+- 2026-12-23 02:55 UTC PRODUCT (W28 + W29): /meet/ 59.9 → 54.7 KB gz; a returning organizer sees the best times before the share card. LIVE 41/42 + the one 503 (hubdst) re-run PASS (33 hubs).
