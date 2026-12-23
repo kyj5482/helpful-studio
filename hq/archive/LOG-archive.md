@@ -170,3 +170,4 @@
 - 2026-12-22 08:55 UTC QA/TRUST: regression clean; W14 one-country holiday notes through Dec 2027 incl. Korea; Korea's Lunar New Year date fixed (Feb 7). LIVE 32/32.
 - 2026-12-22 10:55 UTC GROWTH (took PRODUCT item W15): shared city list for both pickers, 50/50 big cities found, no silent empty search. LIVE 33/33.
 - 2026-12-22 11:55 UTC DISTRIBUTION (took W16): clock poll links keep the typed city names on /meet/; Mumbai pages open the poll with Mumbai. LIVE 33/33.
+- 2026-12-22 12:55 UTC PRODUCT: W17 passed times are no longer offered, ranked, e-mailed or pickable; dated test fixtures pinned. LIVE 34/34.
