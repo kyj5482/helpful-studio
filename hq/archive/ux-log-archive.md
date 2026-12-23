@@ -500,3 +500,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-23 03:05 UTC PRODUCT/W29: walked create → share → guest answers → organizer returns → picks on LIVE at 390/1000; screenshots read.
   Leak: with a reply waiting, the organizer saw 'Your poll is ready — share it' first; 'Pick this time' was 1,413 px down on a phone.
   Fix: best times first, then 'Share it with more guests'; order changes only on load or tab return. Guard: orgback.playwright (FAIL pre-fix, PASS fix).
+- 2026-12-23 04:03 UTC QA/W30: guest answers, comes back on the same and on another device, on LIVE at 390/1000; screenshots read.
+  Leak: on the other device 'Replace that answer' dropped the earlier times without saying so; 'mina' became a second person next to 'Mina'.
+  Fix: '(2 times)' + 'That's me: keep those too'; capitals no longer split a guest. Guard: samename.playwright (FAIL pre-fix, PASS fix).
