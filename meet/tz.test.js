@@ -26,3 +26,7 @@ assert.strictEqual(T.dateKey('2026-12-07T22:00:00.000Z','America/Los_Angeles'),'
 const ics = T.makeIcs('Sync, team','2026-12-07T17:00:00.000Z',30,'abc');
 assert(ics.includes('DTSTART:20261207T170000Z') && ics.includes('DTEND:20261207T173000Z') && ics.includes('SUMMARY:Sync\\, team'));
 console.log('tz tests passed');
+{ // W39: backslash in a title is escaped (RFC 5545 3.3.11), and a later file has a higher SEQUENCE so calendars update the same event
+  const a = require('assert'), t = T.makeIcs('Plan C:\\new; a,b', '2026-12-07T17:00:00.000Z', 30, 'abc');
+  a(t.includes('SUMMARY:Plan C:\\\\new\\; a\\,b'), 'ics escapes backslash'); a(/^SEQUENCE:\d+$/m.test(t.replace(/\r/g, '')) && +t.match(/SEQUENCE:(\d+)/)[1] < 2 ** 31, 'ics SEQUENCE');
+}
