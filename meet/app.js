@@ -594,10 +594,12 @@ async function viewPoll(id, q) {
     const copyOrg = el('button', { type: 'button', class: 'sec', onclick: () => share(copyOrg, 'Private organizer link copied', link + '?o=' + org) }, 'Copy organizer link');
     const copySnip = el('button', { type: 'button', class: 'sec', onclick: () => share(copySnip, 'Email snippet copied — paste it into your email', link, mkHtml()) }, 'Copy email snippet');
     const gKey = 'guests_' + id; let saved = ''; try { saved = LS.getItem(gKey) || ''; } catch {}
-    const inv = el('textarea', { placeholder: 'Guest names, one per line (e.g. Mina, Tom)', 'aria-label': 'Guest names, one per line', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' }); const unl = el('p', { class: 'unlisted', role: 'status', hidden: true });
+    const inv = el('textarea', { placeholder: 'Guest names, e.g. Mina, Tom', 'aria-label': 'Guest names, separated by commas or new lines', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' }); const unl = el('p', { class: 'unlisted', role: 'status', hidden: true });
     const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
     const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
-    const renderGuests = () => { const ns = [...new Set(inv.value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 60);
+    // W38: 'Mina, Tom' on one line is two guests (a line that is exactly a reply's name stays whole); addresses pasted as 'Mina <m@x.com>' keep only the name; 'mina' = 'Mina'.
+    const guestNames = () => { const m = new Map(); for (const l of inv.value.split('\n')) for (const x of replied.has(l.trim().toLowerCase()) ? [l] : l.replace(/<[^>]*>/g, '').split(/[,;，、]/)) { const n = x.trim().slice(0, 40).trim(), k = n.toLowerCase(); if (n && !m.has(k)) m.set(k, n); } return [...m.values()].slice(0, 60); };
+    const renderGuests = () => { const ns = guestNames();
       try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
