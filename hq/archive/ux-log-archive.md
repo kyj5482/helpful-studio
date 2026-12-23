@@ -530,3 +530,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-23 16:05 UTC GROWTH/W42: a poll with 30-min starts after the final time is set, organizer and guest (faked API), 390/1000; screenshots read.
   Leak: 'Best times so far' stayed under the final card, headed by a time that was not the final one.
   Fix: folded 'Other times people said yes to', marked not chosen, final time left out. Guard: others.playwright (FAIL pre-fix, PASS fix). Open: keyboard only from opening a poll to the final card; creation with 30-min starts not walked.
+- 2026-12-23 17:09 UTC DISTRIBUTION/W43: whole poll by keyboard only, create → answer → final → change (faked API), 390/1000; screenshots read.
+  Leak: Space/Enter did nothing on both time grids; focus jumped to the page top after each step; slots were named only '2:00 PM'.
+  Fix: any click flips a cell, focus stays or lands on the result, names carry the day. Guard: keyboard.playwright (FAIL pre-fix, PASS fix). Open: guest chips and the time zone panel by keyboard; real screen reader.
