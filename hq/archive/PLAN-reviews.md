@@ -292,3 +292,32 @@ W11 readout 01-04 (14 days; earlier if a hit appears): google hit on pair/guide/
 W12 (PRODUCT): when the organizer finalizes from a page left open, refresh votes first so 'Can make it' is current. Target: share.playwright guard FAIL→PASS.
 Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①.
 
+## 56. Review 2026-12-22 09:55 UTC (12-22 1:55 AM PT Tue) — PLANNER: the first step cannot find big cities
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-22 unchanged: real polls 7d 0; 12-21 = 0 human views (streak 2); Crawlers: none yet (day 1 of 14).
+FOUND (LIVE, 390 px, typed 50 well-known cities into each picker): **30 of 50 not findable on /meet/, 30 of 50 on /meet/clock/.** Cause: only IANA zone cities + a short alias list are searchable.
+ - /meet/ missing: Calgary, Ottawa, Montreal, Atlanta, Austin, Washington, Philadelphia, Las Vegas, Salt Lake City, Hyderabad, Chennai, Pune, Shenzhen, Hanoi, Munich, Barcelona, Milan, Geneva, Edinburgh, Manchester, Tel Aviv, Abu Dhabi, Doha, Cape Town, Rio de Janeiro, Osaka, Busan, Cebu, Lahore, Krakow. Shows 'No city found — try a big nearby city…'.
+ - /meet/clock/ missing: same list minus Hanoi, Tel Aviv, Abu Dhabi, plus Edmonton, Winnipeg, Kuala Lumpur (their zones are absent). Shows NOTHING at all: no 'not found' text; a city already listed (Seoul) also gives silence.
+ - Why it matters: step 1 is where 7 of 8 /meet/ views stopped (E4). n=8, so this is NOT proof of cause, but it breaks the core promise for any visitor from those cities. It will not create traffic by itself.
+ - A nearest-city workaround is also WRONG for Calgary now: Denver is 1 h behind it in winter.
+Search (3): name + repo query → 0 own (Koalendar, Doodle, Calendly, flaviocopes, abacktools…). 'Vancouver Los Angeles time difference now…' → 0 own; savvytime now states the correct 1 h gap → the 12-18 claim 'we are the only correct answer' (DECISIONS) is OBSOLETE; never reuse it in copy. 'recurring meeting rotate times fairly … free tool' → 0 own; see NEEDS N8.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ step-1 city search (NEW, agent-fixable).
+W15 (PRODUCT, next product fire; before the Jan 5–7 posting window): one shared city → IANA zone list (~150 cities) used by BOTH pickers; label keeps the typed name ('Calgary', zone America/Edmonton); clock says 'already in your list' / 'no city found'. Never map to a zone with a different clock (check with zoneinfo, winter + summer). Watch: /meet/ weight ≤ 60 KB; CITYALIAS/NICK labels; sw.js cache if a file is added. Target: 0 of 50 missing on both, guard FAIL→PASS in guests + converter playwright, LIVE qa-all green.
+W16 (GROWTH, after W15): the same city names on pair/hub 'poll these cities' links and llms.txt only where a fact is wrong; no new pages (E3 freeze stays).
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W15.
+STATUS 12-22 11:05 UTC: W15 DONE (0 of 50 missing on both, LIVE 33/33). W16 DONE 12:00 (clock → poll link keeps the typed city name).
+
+## 57. Review 2026-12-22 14:55 UTC (12-22 6:55 AM PT Tue) — PLANNER: the city box gives wrong first answers
+Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi row 12-22 unchanged: real polls 7d 0; 12-21 = 0 human views (streak 2); Crawlers none (day 1 of 14).
+FOUND (LIVE, 390 px, browser in LA, 55 typed queries per picker; W15 covered only English city names):
+ - WRONG FIRST ROW. /meet/: 'ET' → Paris, 'PT' → Cairo, 'Roma' → Bucharest. Clock: 'ET' → Ho Chi Minh City, 'PT' → Kathmandu, 'Roma' → Bucharest, 'UK' → Kyiv, 'KST' → Anchorage, 'LA' → Lahore. Cause (from the code + results, not debugged): plain substring match on names/zone abbreviations; 'ET'/'PT' are not aliases. On the clock the right city was already in the list for UK, KST and LA, so it was dropped and a weaker match took its place.
+ - NOTHING FOUND, both: Florida, New Jersey, Ontario, Bavaria, Queensland, Central European, München, Köln, Москва, Praha, Wien, 'Los Angelos', 'Sidney', 'Newyork'; clock also California, Texas, GMT+1.
+ - SILENT (no text at all), both: SF, 東京, 北京; /meet/ also 서울; clock also +9.
+ - Fine: all 15 country names on /meet/; 14 of 15 on the clock (UK is the miss).
+ - Limits: a fixed query list chosen by us, not what visitors typed (we do not log it). It shows defects, not how many people meet them. It will not create traffic.
+Search (2): 'free meeting time poll for people in different countries, no sign up …' → 0 own; SERP Koalendar, Calendly, TerminFinder, Morgen, meetergo, Zoom, Doodle, SavvyCal. Name + repo query → 0 own (iOS app 'Overlap' by Moleskine Studio holds the name).
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, still guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
+Bottlenecks: ① discovery (0 known links; Google status unknown) ② holiday lull to 01-05 ③ city box: wrong or silent answers (agent-fixable).
+W18 (PRODUCT, next product fire; before the Jan 5–7 posting window): one ranking for both pickers: exact alias/abbreviation > name starts with > word starts with > substring, and NO substring hits for queries of ≤ 3 letters. If the best match is already in the list, say so first instead of offering a weaker one. Add aliases ET/CT/MT/PT, UK, SF, 'Central European', states/provinces that keep ONE clock all year (New Jersey, California, Queensland, Bavaria), local names (München, Köln, Praha, Wien, Roma, Москва, 서울, 東京, 北京), common misspellings. States with two zones (Florida, Texas, Ontario): show the cities, never silently pick one zone. Every non-empty query with no match shows the 'No city found' text.
+ Watch: /meet/ is 58.0 of 60 KB gz → put shared aliases in cities.js and trim first. Target: 0 wrong first rows and 0 silent results for the 55 queries on both; guard in guests + converter playwright FAIL→PASS; LIVE qa-all green.
+Asks: unchanged (① Search Console status + Request indexing, 3 min ② '줄여'). No new ask. Top lever = ①; top agent lever = W18.
