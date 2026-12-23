@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """meet/cities.js: every zone id exists (IANA + meet/geo.js), no city listed twice, and each city's real clock
 (expected zone below, independent of the file) matches its mapped zone in winter and summer. Exit = failures."""
-import json, os, re, sys
+import os, re, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo, available_timezones
 D = os.path.dirname(os.path.abspath(__file__)); src = open(D + '/cities.js').read()
 rows = re.findall(r"'([A-Za-z_]+/[A-Za-z_/]+)':\['([^']*)','([^']*)'\]", src)
-geo = {z[0] for z in json.loads(re.search(r'"zones":(\[.*\])', open(D + '/geo.js').read()).group(1))}
+geo = {z.split('=')[0] for z in re.search(r'zones:"([^"]*)"', open(D + '/geo.js').read()).group(1).split('|')}
 fails = 0
 def bad(m):
     global fails; fails += 1; print('FAIL', m)
