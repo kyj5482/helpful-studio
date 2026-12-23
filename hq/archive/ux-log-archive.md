@@ -494,3 +494,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-23 01:05 UTC GROWTH/W26: /meet/ poll and clock with simulated pre-2026 clock rules at 390/1000; screenshots read.
   Leak: a Vancouver guest saw the final time as 9:00 AM; it is 10:00 AM. Clock rows for Havana and Casablanca were 1 h off too.
   Fix: corrected in old browsers only, with a short note at the top when it is the visitor's own zone. Guard: oldrules.playwright (FAIL pre-fix, PASS fix).
+- 2026-12-23 02:05 UTC DISTRIBUTION/W27: walked create → share → guest view on LIVE at 390/1000, then created polls with 2 hr, 1 hr 30 min and 'Every 30 min'; screenshots read.
+  Leak: '9 AM–5 PM' offered a 2 hr meeting at 4 PM, an hour past what the organizer marked.
+  Fix: only starts that leave room for the whole meeting; one line above 'Create poll' says so. Guard: fits.playwright (FAIL pre-fix, PASS fix).
