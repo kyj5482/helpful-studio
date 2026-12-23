@@ -1,5 +1,3 @@
-- 2026-12-22 23:55 UTC QA/TRUST (W25): organizer sees replies that are not on the invite list, so a guest who fixed their name is not reminded again. LIVE 39/39.
-- 2026-12-23 00:55 UTC GROWTH (W26): right times for zones whose clock rules changed in 2026, even in browsers without the update. LIVE 40/40.
 - 2026-12-23 01:55 UTC DISTRIBUTION (W27): polls offer only start times where the whole meeting fits in the hours the organizer marked. LIVE 41/41.
 - 2026-12-23 02:55 UTC PRODUCT (W28 + W29): /meet/ 59.9 → 54.7 KB gz; a returning organizer sees the best times before the share card. LIVE 41/42 + the one 503 (hubdst) re-run PASS (33 hubs).
 - 2026-12-23 03:55 UTC QA (W30): a guest answering again on another device can keep the earlier times; 'mina' and 'Mina' are one guest. LIVE 43/43.
@@ -11,3 +9,4 @@
 - 2026-12-23 12:55 UTC PRODUCT: W39 the organizer can change the final time and guests who saw the old one are told; LIVE 51/51.
 - 2026-12-23 13:55 UTC QA/TRUST: regression clean; W40 late guests are told answers are closed and get a message for the organizer; LIVE 52/52.
 - 2026-12-23 14:55 UTC PLANNER §61: host-only search check with a control: 0 pages of ours, 2 of the control; our GitHub repo is found but described as the old tax project; README title fixed; no prune.
+- 2026-12-23 15:55 UTC GROWTH: no fact fix due; W42 other times are folded under the final time; LIVE 53/53.
