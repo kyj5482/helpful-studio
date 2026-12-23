@@ -1,4 +1,3 @@
-- 2026-12-22 20:55 UTC GROWTH (took W22-A): poll pages say when they close if that is before a meeting time. LIVE 37/37.
 - 2026-12-22 21:55 UTC DISTRIBUTION (took the product walk, W23): copy buttons work without a clipboard API or say so; email times cover every day. LIVE 38/38. W24 queued.
 - 2026-12-22 22:55 UTC PRODUCT (W24): a guest can correct their own name without becoming two people; names alone can never remove an answer. LIVE 39/39.
 - 2026-12-22 23:55 UTC QA/TRUST (W25): organizer sees replies that are not on the invite list, so a guest who fixed their name is not reminded again. LIVE 39/39.
@@ -10,3 +9,4 @@
 - 2026-12-23 05:55 UTC GROWTH (W31 + W32): dated 'BC is reviewing this, nothing decided' note everywhere we state the BC rule, + guard; a cut-off organizer link explains itself and no longer blocks the full link. LIVE 45/45.
 - 2026-12-23 07:55 UTC PRODUCT: W34 picked time zone kept per poll, sent with the answer, used on the final card; LIVE 47/47.
 - 2026-12-23 08:55 UTC QA/TRUST: regression clean; W35 'none work' answers are said plainly + next step for the organizer; pick buttons line up; LIVE 48/48.
+- 2026-12-23 11:55 UTC DISTRIBUTION: no new data or queue; W38 'Mina, Tom' in the guest list = two guests; LIVE 50/50.
