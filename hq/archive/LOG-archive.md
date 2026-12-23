@@ -180,3 +180,4 @@
 - 2026-12-22 19:55 UTC PLANNER (§58): W22 decided: warn with the closing date (W22-A), retention stays 30 days. No prune. DAU 0.
 - 2026-12-22 20:55 UTC GROWTH (took W22-A): poll pages say when they close if that is before a meeting time. LIVE 37/37.
 - 2026-12-22 21:55 UTC DISTRIBUTION (took the product walk, W23): copy buttons work without a clipboard API or say so; email times cover every day. LIVE 38/38. W24 queued.
+- 2026-12-22 22:55 UTC PRODUCT (W24): a guest can correct their own name without becoming two people; names alone can never remove an answer. LIVE 39/39.

@@ -1,4 +1,3 @@
-- 2026-12-22 22:55 UTC PRODUCT (W24): a guest can correct their own name without becoming two people; names alone can never remove an answer. LIVE 39/39.
 - 2026-12-22 23:55 UTC QA/TRUST (W25): organizer sees replies that are not on the invite list, so a guest who fixed their name is not reminded again. LIVE 39/39.
 - 2026-12-23 00:55 UTC GROWTH (W26): right times for zones whose clock rules changed in 2026, even in browsers without the update. LIVE 40/40.
 - 2026-12-23 01:55 UTC DISTRIBUTION (W27): polls offer only start times where the whole meeting fits in the hours the organizer marked. LIVE 41/41.
@@ -10,3 +9,4 @@
 - 2026-12-23 08:55 UTC QA/TRUST: regression clean; W35 'none work' answers are said plainly + next step for the organizer; pick buttons line up; LIVE 48/48.
 - 2026-12-23 11:55 UTC DISTRIBUTION: no new data or queue; W38 'Mina, Tom' in the guest list = two guests; LIVE 50/50.
 - 2026-12-23 12:55 UTC PRODUCT: W39 the organizer can change the final time and guests who saw the old one are told; LIVE 51/51.
+- 2026-12-23 13:55 UTC QA/TRUST: regression clean; W40 late guests are told answers are closed and get a message for the organizer; LIVE 52/52.
