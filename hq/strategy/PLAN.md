@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-23 05:10 UTC; read §54, §58 and §59 FIRST (§54 corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46, §52, §53, §55–§57 in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-23 04:57 UTC; read §54, §58 and §59 FIRST (§54 corrects site age + sitemap claim in §14–§53); older reviews incl. §41–§46, §52, §53, §55–§57 in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**

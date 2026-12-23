@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-23 05:10 UTC (PLANNER §59, W31 queued) · Prev: 04:05 QA W30 · Prev2: 03:10 PRODUCT W28 + W29
+Updated: 2026-12-23 04:57 UTC (PLANNER §59, W31 queued) · Prev: 04:05 QA W30 · Prev2: 03:10 PRODUCT W28 + W29
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
