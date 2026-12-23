@@ -20,7 +20,7 @@ topic: meet
 | Chile (Santiago) | back Apr 5, forward Sep 6 | back Apr 4, forward Sep 5 | back Apr 2, forward Sep 3 |
 | Japan, Korea, China, India, Singapore | no change | no change | no change |
 
-British Columbia (Vancouver), Alberta (Edmonton, Calgary) and Manitoba (Winnipeg) moved forward on Mar 8, 2026 and did not move back on Nov 1: the IANA tz database (release 2026e) keeps them on daylight time year-round. So from November 2026 Vancouver is one hour ahead of Los Angeles all winter. If your device still shows Vancouver on PST, update its operating system. Northwestern Ontario west of 90° W (Kenora, Dryden, Fort Frances) made the same move as Manitoba and stays on UTC−5; Thunder Bay and Toronto still switch.
+British Columbia (Vancouver), Alberta (Edmonton, Calgary) and Manitoba (Winnipeg) moved forward on Mar 8, 2026 and did not move back on Nov 1: the IANA tz database (release 2026e) keeps them on daylight time year-round. So from November 2026 Vancouver is one hour ahead of Los Angeles all winter. As of December 2026, BC's new government is [taking another look at the end of clock changes](https://www.cp24.com/news/canada/2026/12/02/bc-reconsiders-skipping-time-change-but-alberta-has-no-plans-to-follow-suit/); no reversal has been decided. If your device still shows Vancouver on PST, update its operating system. Northwestern Ontario west of 90° W (Kenora, Dryden, Fort Frances) made the same move as Manitoba and stays on UTC−5; Thunder Bay and Toronto still switch.
 
 Dates are local calendar dates. The switch happens in the early hours, so a meeting that day may already be on the new offset.
 
@@ -46,7 +46,7 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 
 **When does it end in 2026?** UK and EU on Sunday Oct 25, 2026; the US and most of eastern Canada on Sunday Nov 1, 2026. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
 
-**Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027.
+**Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027. As of December 2026, BC's new government is taking another look at the end of clock changes; no reversal has been decided.
 
 **Is Havana on the same time as New York?** Only from Mar 14, 2027. Cuba did not move its clocks back on Nov 1, 2026 and plans to stay on UTC−4 until Nov 7, 2027 (tz database 2026f, released October 27, 2026). So Havana is one hour ahead of New York and Miami from Nov 1, 2026 to Mar 13, 2027, and the same from Mar 14, 2027. A device that has not been updated may still show Havana an hour early.
 
