@@ -21,7 +21,7 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3];
     const y = await p.locator('text=Pick this time').first().evaluate(e => e.getBoundingClientRect().bottom); ok(y < 844, w + ' "Pick this time" is on the first screen (bottom at ' + Math.round(y) + ' px of 844)');
     ok(/everyone who replied \(2\)/.test(await p.textContent('.best li')), w + ' "everyone who replied", not "everyone"'); ok(/Kickoff/.test(await p.textContent('.card')), w + ' first card names the poll'); ok(await p.locator('.best').count() === 1, w + ' best times shown once');
     if (S) await p.screenshot({ path: S + '/orgback-' + w + '.png', fullPage: true });
-    await p.locator('text=Pick this time').first().click(); await p.waitForSelector('.card.final'); h = await heads(); ok(at(h, /Final time/) >= 0 && at(h, /Final time/) < at(h, /Best times/), w + ' picking works; final time comes before the list');
+    await p.locator('text=Pick this time').first().click(); await p.waitForSelector('.card.final'); h = await heads(); ok(at(h, /Final time/) >= 0 && at(h, /Best times/) < 0 && !(await p.locator('.card.final').evaluate(f => [...document.querySelectorAll('.best')].some(b => f.compareDocumentPosition(b) & 2))), w + ' picking works; no list above the final time, none called best (W42)');
     await open({ Mina: [T[0]] }, false); h = await heads(); ok(at(h, /Tap every time/) >= 0 && at(h, /Tap every time/) < at(h, /Best times/), w + ' guests still answer first');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow'); ok(!errs.length, w + ' no page errors ' + errs.join()); await c.close();
   }));
