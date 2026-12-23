@@ -60,7 +60,7 @@ const { chromium } = require('playwright');
     const em = await p.inputValue('textarea[readonly]');
     ok(/Seoul: /.test(em) && /Berlin: /.test(em) && !/New York|Los Angeles/.test(em), vw + 'px email snippet uses the poll\'s guest cities (Seoul+Berlin), not fixed US/UK zones');
     await p.click('summary:has-text("Personal emails per guest")');
-    await p.fill('textarea[aria-label="Guest names, one per line"]', 'Mina\nTom\nAna');
+    await p.fill('textarea[aria-label^="Guest names"]', 'Mina\nTom\nAna');
     ok(await p.isVisible('button:has-text("✓ Copy email for Mina")'), vw + 'px Mina marked replied');
     ok(await p.isVisible('button:has-text("Copy email for Tom")') && !(await p.isVisible('button:has-text("✓ Copy email for Tom")')), vw + 'px Tom not marked');
     ok(/1 of 3 replied/.test(await p.textContent('body')), vw + 'px shows 1 of 3 replied');
@@ -72,7 +72,7 @@ const { chromium } = require('playwright');
     await p.screenshot({ path: out + '/guests-' + vw + '.png' });
     // redraw (time zone change) and full reload keep the list
     await p.reload(); await p.waitForSelector('text=Personal emails per guest');
-    ok((await p.inputValue('textarea[aria-label="Guest names, one per line"]')) === 'Mina\nTom\nAna', vw + 'px names survive reload');
+    ok((await p.inputValue('textarea[aria-label^="Guest names"]')) === 'Mina\nTom\nAna', vw + 'px names survive reload');
     ok(await p.isVisible('button:has-text("Copy email for Ana")'), vw + 'px details reopened with buttons');
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
