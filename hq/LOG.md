@@ -1,4 +1,3 @@
-- 2026-12-23 03:55 UTC QA (W30): a guest answering again on another device can keep the earlier times; 'mina' and 'Mina' are one guest. LIVE 43/43.
 - 2026-12-23 04:55 UTC PLANNER §59: BC clock-change review found → W31 queued; no prune; DAU 0 → gap 10,000. Docs only.
 - 2026-12-23 05:55 UTC GROWTH (W31 + W32): dated 'BC is reviewing this, nothing decided' note everywhere we state the BC rule, + guard; a cut-off organizer link explains itself and no longer blocks the full link. LIVE 45/45.
 - 2026-12-23 07:55 UTC PRODUCT: W34 picked time zone kept per poll, sent with the answer, used on the final card; LIVE 47/47.
@@ -10,3 +9,4 @@
 - 2026-12-23 15:55 UTC GROWTH: no fact fix due; W42 other times are folded under the final time; LIVE 53/53.
 - 2026-12-23 16:55 UTC DISTRIBUTION: no new data; W43 both time grids work with keyboard and screen-reader clicks, focus stays in place; LIVE 52/54 + 2 network re-runs PASS.
 - 2026-12-23 17:55 UTC PRODUCT: W44 'Every 30 min' keeps the organizer's marked hours, no hidden night times are sent, focus stays put while creating a poll; LIVE 55/55.
+- 2026-12-23 18:55 UTC QA/TRUST: regression clean; W45 hours marked by hand survive guest, zone and day changes, an added day gets hours; LIVE 55/56 + 1 slow page load re-run PASS.
