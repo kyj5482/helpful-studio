@@ -44,7 +44,7 @@ Europe switches on the last Sunday of March and October, so the New York to Lond
 
 ## Skip the conversion
 
-With an [Overlap poll](../../meet/) every guest sees the options in their own zone automatically, and the [world clock](../../meet/clock/) converts a specific date and time between cities. If the meeting repeats weekly, the [recurring-meeting DST check](../../meet/clock/#dst) shows the dates when EST becomes EDT (and back) shift each attendee's local time. For two cities, the [city pair guides](../../meet/time/) show the overlap hours for winter and summer.
+With an [Overlap poll](../../meet/) every guest sees the options in their own zone automatically, and the [world clock](../../meet/clock/) converts a specific date and time between cities. If the meeting repeats weekly, the [recurring-meeting DST check](../../meet/dst/) shows the dates when EST becomes EDT (and back) shift each attendee's local time. For two cities, the [city pair guides](../../meet/time/) show the overlap hours for winter and summer.
 
 ## FAQ
 

@@ -33,6 +33,7 @@ r = await call('GET', '/api/v?p=meet&r=reddit', null, '7.7.7.2'); ok(VIEWS.lengt
 for (const q of ['p=evil', 'p=meet&r=https://x.example/?e=a@b']) { r = await call('GET', '/api/v?' + q, null, '7.7.7.3'); ok(r.status === 200 && VIEWS.length === 2, 'view beacon ignores unknown ' + q.split('&').pop().slice(0, 12)); }
 r = await call('GET', '/api/v?p=guide&r=search', null, '7.7.7.8'); ok(VIEWS.length === 3 && VIEWS[2][1] === 'guide' && VIEWS[2][2] === 'search', 'X1 guide view + search category counted'); VIEWS.pop();
 r = await call('GET', '/api/v?p=home&r=ai', null, '7.7.7.9'); ok(VIEWS.length === 3 && VIEWS[2][1] === 'home' && VIEWS[2][2] === 'ai', 'X1 home view + ai category counted'); VIEWS.pop();
+r = await call('GET', '/api/v?p=dst&r=search', null, '7.7.7.9'); ok(VIEWS.length === 3 && VIEWS[2][1] === 'dst' && VIEWS[2][2] === 'search', 'W46 dst page view counted'); VIEWS.pop();
 r = await call('GET', '/api/v?p=meet_s3&r=guide', null, '7.7.7.6'); ok(VIEWS.length === 3 && VIEWS[2][1] === 'meet_s3' && VIEWS[2][2] === 'guide', 'funnel step enum meet_s3 counted (E4)'); VIEWS.pop();
 r = await call('GET', '/api/v?p=meet', null, '7.7.7.4', 'Mozilla/5.0 HeadlessChrome/120'); ok(VIEWS.length === 2, 'headless/bot UA not counted');
 r = await call('GET', '/api/v?p=meet&r=social', null, '7.7.7.7', 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) Mobile/15E148 Safari/604.1 HSQA'); ok(VIEWS.length === 2, 'agent QA marker HSQA in UA not counted');

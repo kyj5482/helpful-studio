@@ -17,7 +17,7 @@ for h, pages in sorted(hosts.items()):
     if not name: print(f"FAIL unknown third-party script host {h} on {len(pages)} page(s) e.g. {pages[0]} (add to KNOWN + disclose on meet/privacy/)"); fails += 1
     elif name not in priv or h not in priv: print(f"FAIL {h} ({name}) loads on {len(pages)} page(s) but privacy page does not name it + host"); fails += 1
     else: print(f"PASS {h} ({name}) on {len(pages)} page(s) is disclosed")
-for f in ("meet/index.html", "meet/clock/index.html"):
+for f in ("meet/index.html", "meet/clock/index.html", "meet/dst/index.html"):
     if "gc.zgo.at" in (R / f).read_text(): print(f"FAIL {f} loads GoatCounter but privacy page says the app/clock do not"); fails += 1
 # Every column the server stores must be described on the privacy page (12-21: polls.tz shipped while the page still said the organizer's zone was never sent).
 DISCLOSE = {"polls": {"title": "Poll title", "slots": "time options offered", "duration": "meeting length", "org_hash": "scrambled (hashed) copy of the organizer key", "final_slot": "final time", "created": "when the poll was created", "updated": "last updated", "ref": "how the organizer found Overlap", "tz": "organizer's time zone", "id": "poll ID"},

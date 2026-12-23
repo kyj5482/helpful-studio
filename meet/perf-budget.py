@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlparse
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://kyj5482.github.io/helpful-studio/').rstrip('/') + '/'
 # page -> gzip KB budget (HTML + local JS/CSS). 12-21: meet hit 60.1 → geo.js land path made relative (lossless, −8.2 KB gz) → ~52. Clock 12.3, pair 4.2, hub 3.6.
-PAGES = {'': 15, 'meet/': 60, 'meet/clock/': 30, 'meet/time/': 15, 'meet/time/los-angeles-and-seoul/': 12,
+PAGES = {'': 15, 'meet/': 60, 'meet/clock/': 30, 'meet/dst/': 25, 'meet/time/': 15, 'meet/time/los-angeles-and-seoul/': 12,
          'meet/time/city/london/': 12, 'meet/privacy/': 12, 'blog/': 15,
          'blog/when2meet-doodle-alternatives/': 25}
 ALLOWED_3P = {'gc.zgo.at'}

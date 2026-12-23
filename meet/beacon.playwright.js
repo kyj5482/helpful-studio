@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const BASE = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/';
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
-const CASES = [['', 'home'], ['blog/time-zone-meeting-etiquette/', 'guide'], ['meet/time/new-york-and-london/', 'pair'], ['meet/time/city/london/', 'hub'], ['meet/time/', 'time'], ['meet/clock/', 'clock']];
+const CASES = [['', 'home'], ['blog/time-zone-meeting-etiquette/', 'guide'], ['meet/time/new-york-and-london/', 'pair'], ['meet/time/city/london/', 'hub'], ['meet/time/', 'time'], ['meet/clock/', 'clock'], ['meet/dst/', 'dst']];
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ userAgent: (await (await b.newContext()).newPage().then(p => p.evaluate(() => navigator.userAgent))) + ' HSQA' });

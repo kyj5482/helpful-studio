@@ -1,0 +1,45 @@
+// /meet/dst/ (W46, 12-23): the recurring-meeting DST check on its own page. City list, time helpers and dstMoves(): ../zones.js.
+// Nothing is saved: the choice lives in the address (#c=…&d=…&t=…), written only after the visitor changes something.
+const $=id=>document.getElementById(id),MAX=9;// 9 = organizer + 8 guests, the most a poll link can carry
+let zs=[],pin='',day=3,min=540;
+function read(){const h=new URLSearchParams(location.hash.slice(1)),k=(h.get('k')||'').split(',');zs=[];for(const z in nick)delete nick[z];
+  (h.get('c')||'').split(',').forEach((z,i)=>{z=canon(z);try{if(!z)return;Intl.DateTimeFormat('en',{timeZone:z});if(zs.length<MAX&&!zs.includes(z)){zs.push(z);const n=okNick(z,k[i]);if(n)nick[z]=n}}catch{}});
+  if(!zs.length)zs=[...new Set([MY,'America/New_York','Europe/London','Asia/Seoul'])];
+  pin=zs[0];const d=h.get('d'),t=h.get('t');day=/^[0-6]$/.test(d)?+d:3;min=/^\d{1,4}$/.test(t)&&+t<1440?+t:540}
+const name=z=>info(z)[1],el=(t,p)=>Object.assign(document.createElement(t),p);
+const link=()=>location.origin+location.pathname+dstHash([pin,...zs.filter(z=>z!==pin)],day,min);
+const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+let text='';
+function changed(){history.replaceState(null,'',link().slice(location.origin.length));draw()}
+$('days').append(...WD.map((n,i)=>el('button',{type:'button',textContent:n,onclick:()=>{day=i;changed()}})));
+function draw(){[...$('days').children].forEach((b,i)=>{b.className=i===day?'on':'';b.setAttribute('aria-pressed',i===day)});$('t').textContent=clockTxt(min);
+  $('zs').replaceChildren(...zs.map(z=>{const w=el('span',{className:'cz'}),b=el('button',{type:'button',textContent:name(z),className:z===pin?'on':'',onclick:()=>{pin=z;changed();$('zs').querySelector('.on').focus()}});b.setAttribute('aria-pressed',z===pin);w.append(b);
+    if(zs.length>1){const x=el('button',{type:'button',className:'x',textContent:'✕',onclick:()=>{zs=zs.filter(y=>y!==z);delete nick[z];if(pin===z)pin=zs[0];changed();$('q').focus()}});x.setAttribute('aria-label','Remove '+name(z));w.append(x)}return w}));
+  const others=zs.filter(z=>z!==pin),out=dstMoves(pin,day,min,others),sum='Every '+WD[day]+' at '+clockTxt(min)+' '+name(pin)+' time',who=[...new Set(out.flatMap(o=>o.moves.map(m=>m.z)))].map(name);
+  $('sum').textContent=sum;
+  $('verdict').textContent=!others.length?'Add a second city to compare.':!out.length?'No. Nobody’s local time moves in the next 12 months.':'Yes. It moves for '+and(who)+', first on '+out[0].day+'.';
+  $('list').replaceChildren(...out.map(o=>{const li=el('li',{});li.append(el('b',{textContent:'From '+o.day}),...o.moves.map(m=>el('span',{textContent:name(m.z)+': '+m.was+' → '+m.now})));return li}));
+  $('tip').textContent=out.length?'The invite stays at '+clockTxt(min)+' in '+name(pin)+', so the others move. Tap another city above to see what happens if the invite is set there.':'';
+  $('cpd').hidden=!out.length;
+  text=sum+'. Local times that change:\n'+out.map(o=>'From '+o.day+': '+o.moves.map(m=>name(m.z)+' '+m.was+' → '+m.now).join('; ')).join('\n');
+  const q=new URLSearchParams(),gs=others.slice(0,8);q.set('tz',pin);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);$('poll').href='../?ref=dst#/?'+q}
+$('tm').onclick=()=>{min=(min+1410)%1440;changed()};$('tp').onclick=()=>{min=(min+30)%1440;changed()};
+async function copy(b,t){const was=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}
+  catch{const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();b.focus();b.textContent=ok?'Copied ✓':'Could not copy'}
+  setTimeout(()=>b.textContent=was,1800)}
+$('cpd').onclick=e=>copy(e.currentTarget,text+'\nCheck: '+link());$('cpl').onclick=e=>copy(e.currentTarget,link());
+// City picker: same ranking as /meet/ and the clock (cityFind in ../cities.js).
+const q=$('q'),res=$('res');let hits=[],hl=0;
+function search(){const s=q.value.trim();let msg='';hits=[];
+  if(s){const all=cityFind(CITIES.map(c=>[c[0],c[1],c[2],'',Math.round(off(Date.now(),c[0]))]),s).map(x=>[x[1],cityHit(x[1],s)||CITIES.find(c=>c[0]===x[1])[1],CITIES.find(c=>c[0]===x[1])[2]]);
+    if(!all.length)msg='No city found. Try a big nearby city or a zone like CET, IST';else if(zs.length>=MAX)msg=MAX+' cities is the maximum. Remove one first';
+    else{hits=all.filter(c=>!zs.includes(c[0])).slice(0,8);if(zs.includes(all[0][0]))msg=all[0][1]===name(all[0][0])?name(all[0][0])+' is already in your list':all[0][1]+' has the same time as '+name(all[0][0])+', already in your list'}}
+  hl=Math.max(0,Math.min(hl,hits.length-1));
+  res.replaceChildren(...hits.map(([z,n,c],i)=>{const li=el('li',{id:'o'+i,textContent:n+' · '+c,className:i===hl?'hl':'',onclick:()=>add(i)});li.setAttribute('role','option');li.setAttribute('aria-selected',i===hl);return li}));
+  if(msg){const li=el('li',{className:'nomatch',textContent:msg});li.setAttribute('role','status');res.prepend(li)}
+  res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!hits.length);if(hits.length)q.setAttribute('aria-activedescendant','o'+hl);else q.removeAttribute('aria-activedescendant')}
+function add(i){const[z,n]=hits[i];zs.push(z);const k=okNick(z,n);if(k)nick[z]=k;q.value='';hl=0;search();changed();q.focus()}
+q.oninput=()=>{hl=0;search()};
+q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){hl+=e.key==='ArrowDown'?1:-1;search();e.preventDefault()}else if(e.key==='Enter'&&hits[hl]){e.preventDefault();add(hl)}else if(e.key==='Escape'){q.value='';search()}};
+addEventListener('hashchange',()=>{read();draw()});
+read();draw();$('tool').hidden=false;
