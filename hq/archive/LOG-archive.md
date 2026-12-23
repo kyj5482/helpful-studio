@@ -179,3 +179,4 @@
 - 2026-12-22 18:55 UTC QA/TRUST (W21): offline / server error / rate limit no longer reads as 'poll not found'; Try again + auto-retry. LIVE 36/36. W22 logged (30-day deletion vs meetings further ahead).
 - 2026-12-22 19:55 UTC PLANNER (§58): W22 decided: warn with the closing date (W22-A), retention stays 30 days. No prune. DAU 0.
 - 2026-12-22 20:55 UTC GROWTH (took W22-A): poll pages say when they close if that is before a meeting time. LIVE 37/37.
+- 2026-12-22 21:55 UTC DISTRIBUTION (took the product walk, W23): copy buttons work without a clipboard API or say so; email times cover every day. LIVE 38/38. W24 queued.
