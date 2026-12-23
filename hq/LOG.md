@@ -1,4 +1,3 @@
-- 2026-12-22 17:55 UTC PRODUCT (W20): zone names (KST) in every time label, real city spelling (São Paulo), clock 'Mumbai / Delhi' → poll says Mumbai. LIVE 35/35.
 - 2026-12-22 18:55 UTC QA/TRUST (W21): offline / server error / rate limit no longer reads as 'poll not found'; Try again + auto-retry. LIVE 36/36. W22 logged (30-day deletion vs meetings further ahead).
 - 2026-12-22 19:55 UTC PLANNER (§58): W22 decided: warn with the closing date (W22-A), retention stays 30 days. No prune. DAU 0.
 - 2026-12-22 20:55 UTC GROWTH (took W22-A): poll pages say when they close if that is before a meeting time. LIVE 37/37.
@@ -10,3 +9,4 @@
 - 2026-12-23 02:55 UTC PRODUCT (W28 + W29): /meet/ 59.9 → 54.7 KB gz; a returning organizer sees the best times before the share card. LIVE 41/42 + the one 503 (hubdst) re-run PASS (33 hubs).
 - 2026-12-23 03:55 UTC QA (W30): a guest answering again on another device can keep the earlier times; 'mina' and 'Mina' are one guest. LIVE 43/43.
 - 2026-12-23 04:55 UTC PLANNER §59: BC clock-change review found → W31 queued; no prune; DAU 0 → gap 10,000. Docs only.
+- 2026-12-23 05:55 UTC GROWTH (W31 + W32): dated 'BC is reviewing this, nothing decided' note everywhere we state the BC rule, + guard; a cut-off organizer link explains itself and no longer blocks the full link. LIVE 45/45.
