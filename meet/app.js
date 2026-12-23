@@ -248,7 +248,7 @@ function viewHome() {
   const cells = () => { const out = []; const rows = []; const lo = st.allHours ? 0 : 360, hi = st.allHours ? 1440 : 1380; for (let t = lo; t + (st.step === 30 ? 30 : 60) <= hi + 1; t += st.step) rows.push(t);
     return { days: [...st.dates].sort(), rows }; };
   // Past moments (e.g. 'today' 9 AM at 7 PM, or a calendar day that is already over in the chosen zone) are not offered: null = '—' cell, never auto-filled or sent.
-  const cellMs = (d, t) => { const [y, m, dd] = d.split('-').map(Number); const ms = TZ.zonedToUtc(y, m, dd, Math.floor(t / 60), t % 60, st.tz); return ms !== null && ms < Date.now() ? null : ms; };
+  const msMemo = {}, cellMs = (d, t) => { const [y, m, dd] = d.split('-').map(Number), k = st.tz + d + '|' + t, ms = k in msMemo ? msMemo[k] : (msMemo[k] = TZ.zonedToUtc(y, m, dd, Math.floor(t / 60), t % 60, st.tz)); return ms !== null && ms < Date.now() ? null : ms; };
   const key = (d, t) => d + '|' + t;
   function fitFor(ms) { return st.guests.length ? Math.min(...st.guests.map(g => fitOf(ms, g))) : 2; }
   // autoPick(): what '✨ Select' would choose (pure) → { pick, best, work }; work = the 9a–5p window was used.
@@ -317,8 +317,16 @@ function viewHome() {
   }
   // Floating 'Create poll' pill: shown while the grid is on screen, a time is picked and the real button is off screen.
   const fc = el('button', { type: 'button', class: 'fcta', 'aria-hidden': 'true', tabindex: '-1' }, 'Create poll →'); let vis4 = false, visGo = false; const fcUpd = () => fc.classList.toggle('show', vis4 && !visGo && st.avail.size > 0);
-  function slotsList() { const out = []; for (const k of st.avail) { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) out.push(new Date(ms).toISOString()); } return out.sort(); }
-  function countUpd() { const n = st.avail.size; summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(new Set([...st.avail].map(k => k.split('|')[0])).size) + ', in ' + zlabel(st.tz) + ' time.' : 'Tap the times you can meet in the grid.'; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
+  // 12-23 W27: marked cells are hours the organizer is free, not just start times: '9 AM–5 PM' offered a 2 hr meeting at 4 PM (ending 6 PM).
+  // A start is offered only when the whole meeting fits in its block; a block shorter than the meeting (one tapped cell) stays one start.
+  // Blocks are joined by real time, so one that runs past midnight into the next marked day counts as one block.
+  function slotsList() {
+    const dayOf = {}, days = new Set(), on = [...st.avail].map(k => { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) dayOf[ms] = d; return ms; }).filter(x => x !== null).sort((a, b) => a - b), S = st.step * 6e4, L = st.dur * 6e4, out = []; out.short = false;
+    for (let i = 0, j; i < on.length; i = j) { for (j = i + 1; j < on.length && on[j] - on[j - 1] <= S;) j++; const end = on[j - 1] + S; if (on[i] + L > end) out.short = true;
+      for (let k = i; k < j; k++) if (k === i || on[k] + L <= end) { out.push(new Date(on[k]).toISOString()); days.add(dayOf[on[k]]); } }
+    out.cut = on.length > out.length; out.days = days.size; return out; }
+  function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur);
+    summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(s.days) + ', in ' + zlabel(st.tz) + ' time.' + (s.short ? ' Where you marked less than ' + m + ', the meeting starts there and runs longer.' : s.cut ? ' Each ' + m + ' meeting ends within the hours you marked.' : '') : 'Tap the times you can meet in the grid.'; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
   // Default name lists every city incl. the organizer's; shown as the placeholder so the organizer sees what guests get.
   const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + ' meeting' : 'Meeting';
   function refresh(redraw) { if (redraw) { if (!st.touched) autoFill(); drawGrid(); } drawDsum(); drawHol(); countUpd(); title.placeholder = st.guests.length ? 'Default: ' + defTitle() : 'Optional — e.g. Project kickoff'; }
