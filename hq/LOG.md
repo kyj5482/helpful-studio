@@ -1,4 +1,3 @@
-- 2026-12-23 04:55 UTC PLANNER §59: BC clock-change review found → W31 queued; no prune; DAU 0 → gap 10,000. Docs only.
 - 2026-12-23 05:55 UTC GROWTH (W31 + W32): dated 'BC is reviewing this, nothing decided' note everywhere we state the BC rule, + guard; a cut-off organizer link explains itself and no longer blocks the full link. LIVE 45/45.
 - 2026-12-23 07:55 UTC PRODUCT: W34 picked time zone kept per poll, sent with the answer, used on the final card; LIVE 47/47.
 - 2026-12-23 08:55 UTC QA/TRUST: regression clean; W35 'none work' answers are said plainly + next step for the organizer; pick buttons line up; LIVE 48/48.
@@ -12,3 +11,4 @@
 - 2026-12-23 18:55 UTC QA/TRUST: regression clean; W45 hours marked by hand survive guest, zone and day changes, an added day gets hours; LIVE 55/56 + 1 slow page load re-run PASS.
 - 2026-12-23 19:55 UTC PLANNER §62: no equal found to our recurring-meeting DST check → own page /meet/dst/ queued as W46 (one exception to the page freeze); docs only.
 - 2026-12-23 20:55 GROWTH: W46 /meet/dst/ live, shared logic in meet/zones.js; LIVE 57/57.
+- 2026-12-23 21:55 UTC DISTRIBUTION: no new data or queue; W47 a picked day without times is said out loud, 'Every 30 min' carried to a new poll; LIVE 58/58 after a test fix.
