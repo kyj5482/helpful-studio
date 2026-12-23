@@ -1,5 +1,5 @@
 """Builds meet/geo.js: world land outline (Natural Earth 110m via world-atlas, public domain) + IANA zone coordinates (tzdata zone.tab)."""
-import json,sys
+import json,re,sys
 land=json.load(open(sys.argv[1]))
 sc,tr=land['transform']['scale'],land['transform']['translate']
 arcs=[]
@@ -54,5 +54,20 @@ for l in open('/usr/share/zoneinfo/zone.tab'):
     if l.startswith('#') or not l.strip(): continue
     c,co,z,*_=l.rstrip('\n').split('\t'); la,lo=coord(co); zones.append([z,la,lo,iso.get(c,c)])
 zones.append(['UTC',0,0,'Coordinated Universal Time'])
-open('meet/geo.js','w').write('window.GEO='+json.dumps({'land':''.join(d),'zones':zones},separators=(',',':'))+';')
-print(len(d),'rings',len(zones),'zones')
+# Sent small, same GEO object in the page (W28, 12-23): the outline as whole tenths with relative steps, zones without coordinates
+# (nothing reads them; the two 0s keep the [id, lat, lon, country] shape). geo.js turns both back at load, so app.js needs no change.
+def pack(land, zones):
+    tenth=lambda t:[round(float(x)*10) for x in re.findall(r'-?\d*\.?\d+',t)]
+    join=lambda ns:''.join(str(n) if n<0 or i==0 else f' {n}' for i,n in enumerate(ns))
+    path=[]
+    for cmd,body in re.findall(r'([A-Za-z])([^A-Za-z]*)',land):
+        n=tenth(body)
+        if cmd=='M' and len(n)>2:  # absolute ring from above -> first point + relative steps
+            path.append('M'+join(n[:2])+'l'+join([n[i]-n[i-2] for i in range(2,len(n))]))
+        else: path.append(cmd+join(n))
+    z='|'.join(f'{a}={c}' for a,_,_,c in zones)
+    assert "'" not in ''.join(path) and all(ch not in c+a for a,_,_,c in zones for ch in '|="\\') and z.count('|')==len(zones)-1
+    return ('window.GEO={land:"'+''.join(path)+'".replace(/\\d+/g,n=>n/10),zones:"'+z+'".split("|").map(s=>{const[i,c]=s.split("=");return[i,0,0,c]})};\n')
+if __name__=='__main__':
+    open('meet/geo.js','w').write(pack(''.join(d),zones))
+    print(len(d),'rings',len(zones),'zones')

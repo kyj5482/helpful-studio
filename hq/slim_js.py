@@ -4,16 +4,23 @@ Usage: python3 hq/slim_js.py <siteDir>   (pages.yml runs it on _site; never run 
 
 Only lines whose first non-blank characters are // go, so code, strings and trailing comments stay byte for byte.
 That is safe only while no string or comment can span lines, so a file with a template literal, a block comment or a
-line-continuation backslash in its code is published as it is and reported. Exit 1 = a result does not parse."""
+line-continuation backslash in its code is published as it is and reported. One exception (W28): template literals without
+${} are fine when every // line sits outside them (an even number of backticks before it, none in it). Exit 1 = a result does not parse."""
 import re, subprocess, sys
 from pathlib import Path
 
 def slim(src):
     """Returns (text, None), or (src, reason) when dropping comment lines cannot be proven safe."""
+    ticks, outside = 0, '${' not in src
+    for l in src.split('\n'):
+        if re.match(r'\s*//', l): outside &= ticks % 2 == 0 and '`' not in l
+        else: ticks += l.count('`')
+    outside &= ticks % 2 == 0
     keep = [l for l in src.split('\n') if not re.match(r'\s*//', l)]
     code = '\n'.join(keep)
     # Checked on src minus comment lines: a construct hidden inside a dropped line would have to be opened on a kept one.
     for why, pat in (('template literal', '`'), ('block comment', r'/\*'), ('line continuation', r'\\\r?\n')):
+        if why == 'template literal' and outside: continue
         if re.search(pat, code): return src, why
     return code, None
 
