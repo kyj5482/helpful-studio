@@ -37,7 +37,13 @@ const flash = (b, txt) => { const o = b.textContent; b.textContent = txt; setTim
 
 // ---------- API (real or mock) ----------
 const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
-const mock = { load() { try { return JSON.parse(localStorage.getItem('meetMock') || '{}'); } catch { return {}; } }, save(d) { localStorage.setItem('meetMock', JSON.stringify(d)); } };
+// W33: a browser that blocks site storage throws on every read: guests saw an empty page. Then LS keeps things in memory, for this tab only (LS.mem).
+const LS = (() => {
+  const m = new Map(), mem = { mem: true, get length() { return m.size; }, key: i => [...m.keys()][i], getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); } };
+  try { const l = window.localStorage; try { l.setItem('hs_t', '1'); l.removeItem('hs_t'); return l; } catch { for (let i = 0; i < l.length; i++) m.set(l.key(i), l.getItem(l.key(i))); } } catch {}
+  return mem;
+})();
+const mock = { load() { try { return JSON.parse(LS.getItem('meetMock') || '{}'); } catch { return {}; } }, save(d) { LS.setItem('meetMock', JSON.stringify(d)); } };
 async function api(method, path, body) {
   if (window.MEET_API) {
     // A lost connection or a server error is not a missing poll: e.gone is set only for a real 404.
@@ -240,7 +246,7 @@ function viewHome() {
   const ghlSet = n => { ghl = n; [...gres.children].forEach((c, k) => { const on = k === ghl && !c.classList.contains('nomatch'); c.classList.toggle('hl', on); c.setAttribute('aria-selected', on); }); const a = gres.children[ghl]; if (a && a.id) { gin.setAttribute('aria-activedescendant', a.id); a.scrollIntoView({ block: 'nearest' }); } else gin.removeAttribute('aria-activedescendant'); };
   gin.addEventListener('input', () => { const r = gr = zsearch(gin.value); gres.replaceChildren(...r.map((id, k) => el('li', { id: 'gopt' + k, role: 'option', onclick: () => addG(id, gin.value) }, el('span', {}, el('b', {}, nickOf(id, gin.value) || ZINFO[id].city), ' ', el('small', {}, nickOf(id, gin.value) ? ZINFO[id].city + ' time · ' + ZINFO[id].country : ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); if (!r.length && gin.value.trim()) gres.replaceChildren(el('li', { class: 'nomatch', 'aria-live': 'polite' }, NOCITY)); gres.style.display = gres.children.length ? '' : 'none'; gin.setAttribute('aria-expanded', !!r.length); ghlSet(0); });
   gin.addEventListener('keydown', e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && gr.length && gres.style.display !== 'none') { e.preventDefault(); ghlSet((ghl + (e.key === 'ArrowDown' ? 1 : -1) + gr.length) % gr.length); } else if (e.key === 'Enter') { const r = gres.style.display !== 'none' && gr.length ? gr : zsearch(gin.value); const id = r[r === gr ? ghl : 0]; if (id) { e.preventDefault(); addG(id, gin.value); } } else if (e.key === 'Escape' && gres.style.display !== 'none') { e.preventDefault(); gres.style.display = 'none'; gin.setAttribute('aria-expanded', 'false'); gin.removeAttribute('aria-activedescendant'); } });
-  let recent = []; try { recent = JSON.parse(localStorage.getItem('recentGuests') || '[]'); } catch {}
+  let recent = []; try { recent = JSON.parse(LS.getItem('recentGuests') || '[]'); } catch {}
   const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => { const b = el('button', { type: 'button', class: 'chipb', 'data-z': z, 'aria-pressed': 'false', onclick: () => { if (st.guests.includes(z)) { st.guests = st.guests.filter(x => x !== z); st.touched = false; drawG(); refresh(true); } else addG(z); } }, '+ ' + zlabel(z)); quickBtns.push(b); return b; });
   gbox.append(el('div', { class: 'chipsrow' }, ...quick), gin, gres, gchips);
   // --- availability grid ---
@@ -335,7 +341,7 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); localStorage.setItem('org_' + r.id, r.orgToken); try { if (st.guests.length) localStorage.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { localStorage.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(localStorage.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
@@ -355,12 +361,12 @@ function viewHome() {
 
 // ---------- "Your polls on this device" (localStorage only; nothing is sent anywhere) ----------
 const MYP = {
-  load() { let l = []; try { l = JSON.parse(localStorage.getItem('myPolls') || '[]'); } catch {} if (!Array.isArray(l)) l = [];
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), mm = /^(org|name)_([a-z0-9]+)$/.exec(k || ''); if (mm && !l.some(x => x.id === mm[2])) l.push({ id: mm[2], title: '', ts: 0, org: mm[1] === 'org' }); } } catch {}
-    let hid = []; try { hid = JSON.parse(localStorage.getItem('myPollsHidden') || '[]'); } catch {}
+  load() { let l = []; try { l = JSON.parse(LS.getItem('myPolls') || '[]'); } catch {} if (!Array.isArray(l)) l = [];
+    try { for (let i = 0; i < LS.length; i++) { const k = LS.key(i), mm = /^(org|name)_([a-z0-9]+)$/.exec(k || ''); if (mm && !l.some(x => x.id === mm[2])) l.push({ id: mm[2], title: '', ts: 0, org: mm[1] === 'org' }); } } catch {}
+    let hid = []; try { hid = JSON.parse(LS.getItem('myPollsHidden') || '[]'); } catch {}
     return l.filter(x => x && /^[a-z0-9]+$/.test(x.id) && !hid.includes(x.id)).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 20); },
-  put(e) { try { const l = MYP.load().filter(x => x.id !== e.id); const old = MYP.load().find(x => x.id === e.id) || {}; l.unshift({ ...old, ...e, ts: Date.now() }); localStorage.setItem('myPolls', JSON.stringify(l.slice(0, 20))); } catch {} },
-  hide(id) { try { const h = JSON.parse(localStorage.getItem('myPollsHidden') || '[]'); h.push(id); localStorage.setItem('myPollsHidden', JSON.stringify(h.slice(-50))); localStorage.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } catch {} },
+  put(e) { try { const l = MYP.load().filter(x => x.id !== e.id); const old = MYP.load().find(x => x.id === e.id) || {}; l.unshift({ ...old, ...e, ts: Date.now() }); LS.setItem('myPolls', JSON.stringify(l.slice(0, 20))); } catch {} },
+  hide(id) { try { const h = JSON.parse(LS.getItem('myPollsHidden') || '[]'); h.push(id); LS.setItem('myPollsHidden', JSON.stringify(h.slice(-50))); LS.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } catch {} },
 };
 function myPollsCard() {
   const list = MYP.load(); if (!list.length) return null;
@@ -385,14 +391,14 @@ function loadFail(e) {
 // W32: a cut-off organizer link looks fine until the server refuses its key. Then the key is forgotten (or the one saved here is used) and the page says why.
 let badKey = '';
 async function viewPoll(id, q) {
-  let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { return loadFail(e); }
+  let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { if (e.gone) MYP.hide(id); return loadFail(e); }
   const poll = data.poll; let votes = data.votes;
-  const org = q.get('o') || localStorage.getItem('org_' + id); const isOrg = !!org;
+  const org = q.get('o') || LS.getItem('org_' + id); const isOrg = !!org;
   // Once this browser holds the organizer key, the address bar shows the plain guest link: a shared page URL must never carry the key.
-  if (q.get('o')) try { if (!localStorage.getItem('org_' + id)) localStorage.setItem('org_' + id, org); const h = '#/p/' + id; if (localStorage.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
-  try { if (isOrg || localStorage.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
+  if (q.get('o')) try { if (!LS.getItem('org_' + id)) LS.setItem('org_' + id, org); const h = '#/p/' + id; if (!LS.mem && LS.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
+  try { if (isOrg || LS.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
   let tz = MY_TZ; const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
-  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k + '_' + id) || ''; v ? localStorage.setItem(k + '_' + id, v) : localStorage.removeItem(k + '_' + id); } catch {} return ''; };
+  const ls = (k, v) => { try { if (v === undefined) return LS.getItem(k + '_' + id) || ''; v ? LS.setItem(k + '_' + id, v) : LS.removeItem(k + '_' + id); } catch {} return ''; };
   // A guest who fixed the name from the invite link stays under the fixed name when that link is opened again.
   if (q.get('as') && q.get('as') === ls('was') && ls('name')) q.set('as', ls('name'));
   // W30: 'mina' and 'Mina' are one guest: an exact name wins, else the same letters in another case; the spelling already in the poll is kept.
@@ -421,7 +427,7 @@ async function viewPoll(id, q) {
     const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig();
     toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
-  const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === localStorage.getItem('name_' + id); } catch { return n === q.get('as'); } };
+  const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === LS.getItem('name_' + id); } catch { return n === q.get('as'); } };
   if (mv && !pre.length) savedSig = sig();
   const root = el('div'); const bar = el('div', { class: 'bar' });
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
@@ -434,6 +440,12 @@ async function viewPoll(id, q) {
     let d; try { d = await api('GET', '/api/polls/' + id); } catch { return false; } if (!d.poll.finalSlot) return false;
     votes = d.votes; Object.assign(poll, d.poll); late = true; quick = ''; draw(); showFinal(); return true;
   }
+  // W33: the poll was deleted while this page was open: say so instead of leaving a grid that can never be saved.
+  function goneNow(e, answer) {
+    if (!e.gone) return false; MYP.hide(id); bar.remove();
+    root.replaceChildren(el('div', { class: 'card', role: 'alert' }, el('h2', {}, 'This poll was deleted'), el('p', {}, (answer ? 'Your answer was not saved. ' : '') + (isOrg ? 'It was deleted in another tab or on another device, or it closed after 30 days without activity.' : 'The organizer deleted it, or it closed after 30 days without activity. Ask them for a new link.')), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll')));
+    scrollTo(0, 0); return true;
+  }
   const showFinal = () => { const fc = document.querySelector('.card.final'); if (fc) fc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { let n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try {
@@ -442,16 +454,16 @@ async function viewPoll(id, q) {
         const vs = (await api('GET', '/api/polls/' + id)).votes, v = seek(vs, n);
         if (v && !(mode === 'fix' && v.name === ls('name'))) { if (isMe(v.name)) n = v.name; else { votes = vs; dupName = v.name; dupFor = n; saveBtn.disabled = false; return updBar(); } }
       }
-      name.value = n; await send(n); } catch (e) { if (await closedNow()) { saveBtn.disabled = false; return; } toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
+      name.value = n; await send(n); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) { saveBtn.disabled = false; return; } toast(e.message); } saveBtn.disabled = false; draw(); } }, 'Save my times');
   // Voter → organizer loop: after answering (or once a time is final) a guest sees one quiet link to start their own poll; attribution stays the session's 'invite' word.
-  let voted = (() => { try { return !isOrg && !!localStorage.getItem('name_' + id); } catch { return false; } })();
+  let voted = (() => { try { return !isOrg && !!LS.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
   function quickCard() {
     if (!quick) return '';
     const picks = pre.map(i => poll.slots[i]).filter(up);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + (ls('name') || asName)), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
-      try { await send(asName); quick = 'done'; draw(); } catch (e) { if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
+      try { await send(asName); quick = 'done'; draw(); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''))),
@@ -463,7 +475,7 @@ async function viewPoll(id, q) {
   function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === name.value.trim() && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.textContent = dupName + ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'; } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.textContent = fx ? 'You answered as ' + fx + '. Fixing your name keeps one answer.' : ''; fixMsg.hidden = !fx; saveBtn.textContent = done ? 'Saved ✓' : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || zname(z); }
-  function finalZones() { let pz = []; try { pz = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
+  function finalZones() { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const zs = [...new Set([tz, poll.orgTz, ...votes.map(v => v.tz), ...pz].filter(z => typeof z === 'string' && z))].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
     return zs.length > 1 ? zs : [...new Set([tz, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'])].slice(0, 5); }
   function finalText(withTitle) { return (withTitle ? poll.title + ' (' + durFmt(poll.duration) + ')\n' : '') + finalZones().map(z => zcity(z) + ': ' + zfull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
@@ -487,7 +499,7 @@ async function viewPoll(id, q) {
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
     grid.addEventListener('click', e => e.preventDefault());
     // Guest cities under each best time (organizer's saved guest zones + voters' zones): pick a final time knowing who'd be up at night.
-    let gz0 = []; try { gz0 = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(gz0)) gz0 = [];
+    let gz0 = []; try { gz0 = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(gz0)) gz0 = [];
     const gzs = [...new Set([poll.orgTz, ...gz0, ...votes.map(v => v.tz)].filter(z => typeof z === 'string' && z !== tz))].filter(z => { try { TZ.fmtTime(poll.slots[0], z); return true; } catch { return false; } });
     // 12-21: every city is listed (a 5-city cap hid a 6th guest's midnight), and equal votes rank the slot with fewer cities asleep first.
     const nights = s => [tz, ...gzs].filter(z => fitOf(Date.parse(s), z) === 0).length;
@@ -528,12 +540,12 @@ async function viewPoll(id, q) {
       if (poll.finalSlot) { toast('A final time was already set'); draw(); return showFinal(); }
       if (!up(s)) { toast('That time has already passed'); return draw(); }
       if (no.length) { news = 'New since you opened this page: ' + no.join(', ') + ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'; draw(); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
-      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; try { localStorage.setItem('org_' + id, org); } catch {} toast('Final time set ✓'); draw(); showFinal();
-    } catch (e) { if (!refused(e)) toast(e.message); b.disabled = false; }
+      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; try { LS.setItem('org_' + id, org); } catch {} toast('Final time set ✓'); draw(); showFinal();
+    } catch (e) { if (goneNow(e)) return; if (!refused(e)) toast(e.message); b.disabled = false; }
   }
   function refused(e) {
     if (!/not the organizer/i.test(e.message)) return false;
-    let own; try { const k = 'org_' + id; if (localStorage.getItem(k) === org) { localStorage.removeItem(k); localStorage.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } own = localStorage.getItem(k); } catch {}
+    let own; try { const k = 'org_' + id; if (LS.getItem(k) === org) { LS.removeItem(k); LS.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } own = LS.getItem(k); } catch {}
     badKey = 'That organizer link did not work: its private key is wrong or was cut off. Nothing was changed. ' + (own ? 'This browser has another key for this poll and uses it now, so please try again.' : 'You can still answer as a guest. To manage the poll, open the full link: on the device where you made it, use “Copy organizer link”.');
     history.replaceState(null, '', '#/p/' + id); render().then(() => scrollTo(0, 0)); return true;
   }
@@ -541,12 +553,12 @@ async function viewPoll(id, q) {
   const onBack = async () => {
     if (!root.isConnected) return document.removeEventListener('visibilitychange', onBack);
     if (document.hidden || poll.finalSlot || root.contains(document.activeElement) && document.activeElement.matches('input, textarea')) return;
-    try { if ((await pull()).length || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch {}
+    try { if ((await pull()).length || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
   };
   if (isOrg) document.addEventListener('visibilitychange', onBack);
   function organizerPanel() {
     const link = BASE + '#/p/' + id; let names = '';
-    let pz = []; try { pz = JSON.parse(localStorage.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
+    let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const okZ = z => { try { TZ.fmtFull(poll.slots[0] || new Date().toISOString(), z); return true; } catch { return false; } };
     const own = [...new Set([MY_TZ, ...pz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => typeof z === 'string' && okZ(z));
     const zones = (own.length > 1 ? own : [...new Set([MY_TZ, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'UTC'])]);
@@ -569,12 +581,12 @@ async function viewPoll(id, q) {
     const copyLink = el('button', { type: 'button', class: 'big', onclick: () => share(copyLink, 'Guest link copied', link) }, 'Copy guest link');
     const copyOrg = el('button', { type: 'button', class: 'sec', onclick: () => share(copyOrg, 'Private organizer link copied', link + '?o=' + org) }, 'Copy organizer link');
     const copySnip = el('button', { type: 'button', class: 'sec', onclick: () => share(copySnip, 'Email snippet copied — paste it into your email', link, mkHtml()) }, 'Copy email snippet');
-    const gKey = 'guests_' + id; let saved = ''; try { saved = localStorage.getItem(gKey) || ''; } catch {}
+    const gKey = 'guests_' + id; let saved = ''; try { saved = LS.getItem(gKey) || ''; } catch {}
     const inv = el('textarea', { placeholder: 'Guest names, one per line (e.g. Mina, Tom)', 'aria-label': 'Guest names, one per line', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' }); const unl = el('p', { class: 'unlisted', role: 'status', hidden: true });
     const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
     const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
     const renderGuests = () => { const ns = [...new Set(inv.value.split('\n').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 60);
-      try { inv.value.trim() ? localStorage.setItem(gKey, inv.value) : localStorage.removeItem(gKey); } catch {}
+      try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
       const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
@@ -587,7 +599,7 @@ async function viewPoll(id, q) {
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in your guests’ cities with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
       el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. ✓ marks guests who replied; names stay on this device.'), inv, unl, allRow, out),
-      el('p', { class: 'hint' }, 'This browser remembers that you organize this poll. To ' + (poll.finalSlot ? 'manage it' : 'pick the final time') + ' from another device, keep your private organizer link. Don’t send it to guests.'),
+      el('p', { class: 'hint' }, LS.mem ? 'This browser does not keep site data, so it will forget that you organize this poll. Keep your private organizer link to manage it later. Don’t send it, or the address of this page, to guests: use “Copy guest link”.' : 'This browser remembers that you organize this poll. To ' + (poll.finalSlot ? 'manage it' : 'pick the final time') + ' from another device, keep your private organizer link. Don’t send it to guests.'),
       el('div', { class: 'chipsrow' }, copyOrg),
       el('details', { class: 'delpoll' }, el('summary', {}, 'Delete this poll'), el('p', { class: 'hint' }, 'Removes the poll and every answer from our server now (otherwise it is deleted automatically 30 days after the last activity). Guests’ links will stop working. This cannot be undone.'),
         el('button', { type: 'button', class: 'sec', onclick: delPoll }, 'Delete poll and all answers'))];
@@ -597,8 +609,8 @@ async function viewPoll(id, q) {
   }
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
-    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!refused(x)) toast(x.message); return; }
-    try { localStorage.removeItem('org_' + id); localStorage.removeItem('zones_' + id); localStorage.removeItem('guests_' + id); MYP.hide(id); } catch {}
+    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!goneNow(x) && !refused(x)) toast(x.message); return; }
+    try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
     toast('Poll deleted'); location.hash = '#/';
   }
   draw(); const wrap = el('div', {}, badKey ? el('p', { class: 'newans', role: 'alert' }, badKey) : '', root); badKey = ''; document.body.append(bar); return wrap;
