@@ -199,12 +199,12 @@ function viewHome() {
     // Pair pages link '?tz=A&g=B': a visitor who lives in B organizes from B (A becomes the guest), never a guest of themselves.
     const me = CANON[MY_TZ] || MY_TZ; if (!pq.get('d') && st.guests.includes(me)) { st.guests = [st.tz, ...st.guests.filter(z => z !== me)]; st.tz = me; }
     // W37: 'Make a new poll' from a poll brings its name and length along (againLink in viewPoll).
-    const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; again = (pq.get('t') || '').slice(0, 120);
+    const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; if (pq.get('s') === '30') st.step = 30; again = (pq.get('t') || '').slice(0, 120);
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   const fromLink = st.guests.length > 0;
   const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, id: 'title', value: again, 'aria-label': 'Meeting name (optional)' });
-  const summary = el('p', { class: 'hint' }), msg = el('p', { class: 'err', role: 'alert' });
+  const summary = el('p', { class: 'hint' }), miss = el('p', { class: 'anote miss', role: 'status', hidden: true }), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
   const seg = (opts, get, set) => { const w = el('div', { class: 'seg', role: 'group' }); const paint = () => [...w.children].forEach((b, i) => { b.classList.toggle('on', opts[i][0] === get()); b.setAttribute('aria-pressed', opts[i][0] === get()); }); opts.forEach(([v, t]) => w.append(el('button', { type: 'button', onclick: () => { set(v); paint(); refresh(true); } }, t))); paint(); return w; };
   const dur = (() => { const val = el('output', { class: 'stval', 'aria-live': 'polite' }); const mk = (t, d, lab) => el('button', { type: 'button', class: 'stb', 'aria-label': lab, onclick: () => { st.dur = Math.max(15, Math.min(240, st.dur + d)); paint(); refresh(true); } }, t);
@@ -349,9 +349,13 @@ function viewHome() {
     const dayOf = {}, days = new Set(), on = [...st.avail].map(k => { const [d, t] = k.split('|'); const ms = cellMs(d, +t); if (ms !== null) dayOf[ms] = d; return ms; }).filter(x => x !== null).sort((a, b) => a - b), S = st.step * 6e4, L = st.dur * 6e4, out = []; out.short = false;
     for (let i = 0, j; i < on.length; i = j) { for (j = i + 1; j < on.length && on[j] - on[j - 1] <= S;) j++; const end = on[j - 1] + S; if (on[i] + L > end) out.short = true;
       for (let k = i; k < j; k++) if (k === i || on[k] + L <= end) { out.push(new Date(on[k]).toISOString()); days.add(dayOf[on[k]]); } }
-    out.cut = on.length > out.length; out.days = days.size; return out; }
-  function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur);
-    summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(s.days) + ', in ' + zlabel(st.tz) + ' time.' + (s.short ? ' Where you marked less than ' + m + ', the meeting starts there and runs longer.' : s.cut ? ' Each ' + m + ' meeting ends within the hours you marked.' : '') : 'Tap the times you can meet in the grid.'; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
+    out.cut = on.length > out.length; out.days = days.size; out.on = days; return out; }
+  // W47: a picked day that offers nothing (today with only the evening left, a week where other hours suit the guests) was silent, and a day that is over only showed dashes.
+  const missing = on => { const { days, rows } = cells(), f = l => l.slice(0, 3).map(d => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'))).join('; ') + (l.length > 3 ? ' +' + (l.length - 3) + ' more' : '');
+    const m = days.filter(d => !on.has(d)), over = m.filter(d => rows.every(t => cellMs(d, t) === null)), rest = on.size ? m.filter(d => !over.includes(d)) : [];
+    return [over.length ? 'No time is left on ' + f(over) + (st.allHours ? '' : ' between 6a and 11p') + '. Pick a later day.' : '', rest.length ? 'No time is marked on ' + f(rest) + ', so guests will not see ' + (rest.length > 1 ? 'those days' : 'that day') + '. Mark a time in the grid to offer ' + (rest.length > 1 ? 'them.' : 'it.') : ''].filter(Boolean).join(' '); };
+  function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur), t = missing(s.on); if (miss.textContent !== t) miss.textContent = t; miss.hidden = !t;
+    summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(s.days) + ', in ' + zlabel(st.tz) + ' time.' + (s.short ? ' Where you marked less than ' + m + ', the meeting starts there and runs longer.' : s.cut ? ' Each ' + m + ' meeting ends within the hours you marked.' : '') : t ? '' : 'Tap the times you can meet in the grid.'; summary.hidden = !summary.textContent; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
   // Default name lists every city incl. the organizer's; shown as the placeholder so the organizer sees what guests get.
   const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + ' meeting' : 'Meeting';
   // 12-23 W45: hours marked by hand (st.touched) survive a change of guests, zone or days; a day added later gets the hours of the nearest marked day.
@@ -364,7 +368,7 @@ function viewHome() {
   const go = el('button', { type: 'button', class: 'big', onclick: async () => {
     msg.textContent = ''; const fail = t => { msg.textContent = t; go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
-    const s = slotsList(); if (!s.length) return fail('Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
+    const s = slotsList(); if (!s.length) return fail(missing(s.on) || 'Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
     try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
@@ -378,8 +382,9 @@ function viewHome() {
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal, dsum, holn), 'meet_s3'),
     card4,
-    el('div', { class: 'card' }, summary, go, msg));
-  fc.onclick = () => go.click(); document.body.append(fc);
+    el('div', { class: 'card' }, summary, miss, go, msg));
+  fc.onclick = () => miss.hidden ? go.click() : miss.scrollIntoView({ block: 'center' }); // W47: the note about an empty day is read before the poll is made
+  document.body.append(fc);
   if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { for (const e of es) { if (e.target === card4) vis4 = e.isIntersecting; else visGo = e.isIntersecting; } fcUpd(); }); io.observe(card4); io.observe(go); }
   setDays(wk(0));   drawG(); return root;
 }
@@ -457,6 +462,7 @@ async function viewPoll(id, q) {
   // W37: a new poll for the same people starts with their cities, the length and the name; an automatic name ('Seoul · London meeting') is left to be made again.
   const againLink = () => { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const o = CANON[poll.orgTz] || poll.orgTz || tz, g = [...new Set([...pz, ...votes.map(v => v.tz)].map(z => CANON[z] || z))].filter(z => ZINFO[z] && z !== o).slice(0, 8), u = new URLSearchParams({ tz: o, d: poll.duration });
+    if (poll.slots.some(s => !/:00/.test(TZ.fmtTime(s, o)))) u.append('s', 30); // W47: a start off the full hour = the poll was made with 'Every 30 min'
     g.forEach(z => u.append('g', z)); [o, ...g].forEach(z => NICK[z] && u.append('k', NICK[z])); if (!/^Meeting$| · .* meeting$/.test(poll.title)) u.append('t', poll.title);
     return el('a', { href: BASE + '#/?' + u, class: 'calbtn' }, 'Make a new poll'); };
   const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === LS.getItem('name_' + id); } catch { return n === q.get('as'); } };
