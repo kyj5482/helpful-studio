@@ -197,3 +197,4 @@
 - 2026-12-23 15:55 UTC GROWTH: no fact fix due; W42 other times are folded under the final time; LIVE 53/53.
 - 2026-12-23 16:55 UTC DISTRIBUTION: no new data; W43 both time grids work with keyboard and screen-reader clicks, focus stays in place; LIVE 52/54 + 2 network re-runs PASS.
 - 2026-12-23 17:55 UTC PRODUCT: W44 'Every 30 min' keeps the organizer's marked hours, no hidden night times are sent, focus stays put while creating a poll; LIVE 55/55.
+- 2026-12-23 18:55 UTC QA/TRUST: regression clean; W45 hours marked by hand survive guest, zone and day changes, an added day gets hours; LIVE 55/56 + 1 slow page load re-run PASS.
