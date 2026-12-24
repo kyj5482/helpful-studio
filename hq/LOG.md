@@ -10,3 +10,4 @@
 - 2026-12-24 06:55 UTC DISTRIBUTION: W55, zone map on phones no longer traps scrolling or picks the wrong column; LIVE 64/64.
 - 2026-12-24 07:55 UTC PRODUCT: W56, the zone picker on a poll page stays open while stepping through zones and no longer lets the next tap change an answer; LIVE 65/65.
 - 2026-12-24 08:55 UTC QA: W57, zone picker message no longer covers ◀ ▶, first/last zone says so, clock poll button counts right; two flaky copy checks fixed; LIVE 65/66, the 1 passes after its test fix.
+- 2026-12-24 09:55 UTC PLANNER: §64, peer Show HN data (median 2 points) → launch posts are not a forecast; W58 (one real meeting ask, 12-28), W59 (one full review per day). Docs only.
