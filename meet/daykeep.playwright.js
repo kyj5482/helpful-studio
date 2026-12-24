@@ -10,7 +10,7 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
     await p.clock.setFixedTime(new Date('2027-01-08T17:00:00Z'));
     await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
     const open = async (n, qs, saved) => { const T = []; for (let d = 0; d < n; d++) for (const h of [18, 19, 22]) T.push(new Date(Date.UTC(2027, 0, 11 + d, h)).toISOString());
-      await p.goto(U); await p.evaluate(([T, ID, saved]) => { localStorage.clear(); if (saved) localStorage.setItem('name_' + ID, 'Ann'); localStorage.setItem('meetMock', JSON.stringify({ [ID]: { poll: { id: ID, title: 'Kickoff', slots: T, duration: 60, finalSlot: null, orgTz: 'America/Los_Angeles' }, org: 'x', votes: saved ? { Ann: saved.map(i => T[i]) } : {} } })); }, [T, ID, saved]);
+      await p.goto(U); await p.evaluate(([T, ID, saved]) => { localStorage.clear(); sessionStorage.clear(); if (saved) localStorage.setItem('name_' + ID, 'Ann'); localStorage.setItem('meetMock', JSON.stringify({ [ID]: { poll: { id: ID, title: 'Kickoff', slots: T, duration: 60, finalSlot: null, orgTz: 'America/Los_Angeles' }, org: 'x', votes: saved ? { Ann: saved.map(i => T[i]) } : {} } })); }, [T, ID, saved]);
       await p.goto('about:blank'); await p.goto(U + '#/p/' + ID + qs); await p.waitForSelector('.slot[data-s]'); return T; };
     // Wholly visible = inside the strip (a whole day is never faded: rightfade/leftfade guard that).
     const st = i => p.evaluate(i => { const g = document.querySelector('.days'), x = g.querySelectorAll('.slot')[i], r = x.getBoundingClientRect(), v = g.getBoundingClientRect();
