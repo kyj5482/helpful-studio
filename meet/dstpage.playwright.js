@@ -29,6 +29,13 @@ await Promise.all([[390,844],[1000,900]].map(async([w,h])=>{
   await p.click('#zs .x >> nth=1');ok(/Add a second city/.test(await p.textContent('#verdict'))&&!await p.locator('#zs .x').count(),w+' last city cannot be removed');
   await p.goto(U+'?x=1#c=Evil/Zone,<img src=x>&d=9&t=99999&k=<b>x');await p.waitForSelector('#list li');ok(/^Every Wed at 9:00 AM Chicago time/.test(await p.textContent('#sum')),w+' broken link falls back to a normal start');
   ok(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),w+' no overflow');ok(hits[0]==='?p=dst&r=reddit',w+' one view beacon '+hits[0]);
+  // W54: western Canada FAQ, its ready link shows the checker with the right dates; also when the same link is pressed twice
+  await p.goto(U);const ld=await p.$$eval('script[type="application/ld+json"]',s=>s.map(x=>JSON.parse(x.textContent)).find(x=>x['@type']==='FAQPage').mainEntity.map(q=>q.name)),h3=await p.$$eval('.faq h3',x=>x.map(y=>y.textContent));
+  ok(h3.filter(x=>/Vancouver, Calgary or Winnipeg/.test(x)).length===2&&JSON.stringify(ld)===JSON.stringify(h3),w+' two western Canada questions, JSON-LD = visible FAQ ('+ld.length+')');
+  for(const n of [1,2]){await p.click('.faq .try');await p.waitForFunction(()=>/Los Angeles time/.test(document.getElementById('sum').textContent));
+    const y=await p.evaluate(()=>['days','sum'].map(i=>document.getElementById(i).getBoundingClientRect()).map(r=>[r.top,r.bottom]).flat());ok(y[0]>=0&&y[3]<=h,w+' ready link '+n+': checker on screen '+y.map(Math.round))}
+  const van=await list();ok(van.some(x=>x[0]==='From Wed, Mar 17, 2027'&&/^Vancouver: .*10:00 AM → .*9:00 AM/.test(x[1]))||Date.now()>Date.UTC(2027,2,10),w+' LA–Vancouver '+JSON.stringify(van));
+  await p.screenshot({path:`${S}/dstpage-try-${w}.png`});await p.locator('.faq').screenshot({path:`${S}/dstpage-faq-${w}.png`});
   // the clock card hands its choice over
   await p.goto(B+'meet/clock/#c=Europe/London,America/New_York');await p.waitForSelector('#dstl li');await p.click('#dstw button:has-text("Tue")');await p.click('#cvq button:has-text("3 PM")');const cl=await p.$$eval('#dstl li b',l=>l.map(x=>x.textContent));await p.click('#dstmore');await p.waitForSelector('#list li');
   ok(/Every Tue at 3:00 PM London time/.test(await p.textContent('#sum'))&&JSON.stringify((await list()).map(x=>x[0]))===JSON.stringify(cl),w+' clock card → same check here');
