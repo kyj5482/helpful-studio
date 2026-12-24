@@ -539,3 +539,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-23 19:05 UTC QA/W45: organizer edits hours by hand, then changes days, guests and zone (mock API), 390/1000; screenshots read.
   Leak: an added day looked picked but was empty, so guests never saw it; a guest or zone change silently replaced the marked hours with 9a–5p or the automatic pick.
   Fix: marks stay, an added day copies the nearest marked day, a short message says so. Guard: keephours.playwright (FAIL pre-fix, PASS fix). Open: 'Make a new poll' does not carry 'Every 30 min'.
+- 2026-12-23 21:04 UTC GROWTH/W46: new page /meet/dst/, 390/1000; screenshots read.
+  Leak: the check sat about 1,900 px down a page titled 'World Clock', with no address of its own to share.
+  Fix: own page, day + time + cities on the first screen, the answer as one sentence ('Yes. It moves for London and Seoul, first on …'). Guard: dstpage.playwright. Open: example table at 390 wraps each time over 2–3 lines.
