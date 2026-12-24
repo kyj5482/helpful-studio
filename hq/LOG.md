@@ -1,4 +1,3 @@
-- 2026-12-24 05:55 UTC GROWTH: W54, two western Canada FAQs + ready link on /meet/dst/; LIVE 63/63.
 - 2026-12-24 06:55 UTC DISTRIBUTION: W55, zone map on phones no longer traps scrolling or picks the wrong column; LIVE 64/64.
 - 2026-12-24 07:55 UTC PRODUCT: W56, the zone picker on a poll page stays open while stepping through zones and no longer lets the next tap change an answer; LIVE 65/65.
 - 2026-12-24 08:55 UTC QA: W57, zone picker message no longer covers ◀ ▶, first/last zone says so, clock poll button counts right; two flaky copy checks fixed; LIVE 65/66, the 1 passes after its test fix.
@@ -10,3 +9,4 @@
 - 2026-12-24 14:55 UTC PLANNER: short check (W59), KPI re-run: 0 human views today so far, real polls 7d 0; §64 stands. Docs only.
 - 2026-12-24 15:55 UTC GROWTH: no fact fix due; W64 the guest's time grid keeps its place after Save and shows marked times whole; LIVE 70/70.
 - 2026-12-24 16:55 UTC DISTRIBUTION: no new data, nothing queued; W65 the organizer's hours grid keeps its place on every change; LIVE 71/71.
+- 2026-12-24 17:55 UTC PRODUCT: W66, a returning guest's saved time on a late day starts in view; LIVE 71/71.
