@@ -166,6 +166,8 @@ function zoneMap(selected, pick) {
 // 12-23 W43: both time grids listened to pointer events only, so Space, Enter and a screen reader's click could not mark a time.
 // A click that follows a pointer press was already handled there; any other click flips the cell.
 // Touch: a tap flips the cell however long the finger rests, also when it slips a little inside the cell. A scroll never does: the browser then sends pointercancel. Mouse and pen paint instead.
+// W68: the right edge of a day strip fades only over the day it cuts, as wide as what shows of it (max 12%): a whole day is never dimmed.
+function rfade(box, cols) { const R = box.getBoundingClientRect().right, c = [...cols].map(x => x.getBoundingClientRect()).find(b => b.left < R && b.right > R + 4); box.style.setProperty('--cutr', (c ? Math.min(R - c.left, box.clientWidth * .12) : 0) + 'px'); }
 function taps(grid, sel, flip) { let tp = null; const at = e => document.elementFromPoint(e.clientX, e.clientY)?.closest(sel);
   grid.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const b = e.target.closest(sel); tp = b && e.isPrimary ? { b, x: e.clientX, y: e.clientY } : null; });
   grid.addEventListener('pointerup', e => { const o = tp; tp = null; if (o && e.pointerType === 'touch' && Math.hypot(e.clientX - o.x, e.clientY - o.y) < 20 && at(e) === o.b) flip(o.b); });
@@ -347,7 +349,7 @@ function viewHome() {
     const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec autosel', onclick: () => { autoFill(); st.touched = false; drawGrid(); countUpd(); toast(autoLbl[1]); } }, autoLbl[0]), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; if (!st.allHours) { const out = [...st.avail].filter(k => { const t = +k.split('|')[1]; return t < 360 || t >= 1380; }); out.forEach(k => st.avail.delete(k)); if (out.length) { st.touched = true; toast('Unmarked ' + out.length + ' time' + (out.length > 1 ? 's' : '') + ' outside 6a–11p'); } } drawGrid(); countUpd(); } }, st.allHours ? 'Show 6a–11p only' : 'Show all 24 hours'));
     // Scroll cue (same as voter strip): fade the right edge + 'N more days — swipe sideways →' only while days are hidden; '← Swipe back' at the end; nothing when days fit.
     const gwrap = el('div', { class: 'agridwrap' }, grid), ghint = el('p', { class: 'swipehint nohint', 'aria-live': 'polite' }, '');
-    const gcue = () => { const over = gwrap.scrollWidth - gwrap.clientWidth > 4, more = over && gwrap.scrollWidth - gwrap.clientWidth - gwrap.scrollLeft > 4; gwrap.classList.toggle('more', more); ghint.classList.toggle('nohint', !over);
+    const gcue = () => { const over = gwrap.scrollWidth - gwrap.clientWidth > 4, more = over && gwrap.scrollWidth - gwrap.clientWidth - gwrap.scrollLeft > 4; gwrap.classList.toggle('more', more); rfade(gwrap, grid.querySelectorAll('.ah[data-d]')); ghint.classList.toggle('nohint', !over);
       if (!over) return; const r = gwrap.getBoundingClientRect(), mid = [...grid.querySelectorAll('.ah[data-d]')].map(h => { const b = h.getBoundingClientRect(); return b.left + b.width / 2; }), hid = mid.filter(x => x > r.right).length, lost = mid.filter(x => x < r.left + grid.firstChild.offsetWidth).length;
       const w = matchMedia('(hover:none)').matches ? 'swipe' : 'scroll'; ghint.textContent = more && lost ? '↔ ' + (hid + lost) + ' more day' + (hid + lost > 1 ? 's' : '') + ': ' + w + ' left or right' : more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — ' + w : w[0].toUpperCase() + w.slice(1)) + ' sideways →' : '← ' + w[0].toUpperCase() + w.slice(1) + ' back for earlier days'; };
     gwrap.addEventListener('scroll', gcue, { passive: true }); requestAnimationFrame(gcue); if (window.ResizeObserver) new ResizeObserver(gcue).observe(gwrap);
@@ -564,7 +566,7 @@ async function viewPoll(id, q) {
   // W64: a marked time in a day column cut off by the edge of a phone is scrolled into view, from a column start and no further than needed.
   function showMine() {
     const g = root.querySelector('.days'), x = g?.querySelector('.slot.mine'); if (!x) return; const cols = [...g.children], k = cols.indexOf(x.parentNode);
-    const seenAll = b => { const r = b.getBoundingClientRect(), v = g.getBoundingClientRect(), end = g.scrollWidth - g.clientWidth - g.scrollLeft <= 4; return r.left >= v.left - 1 && r.right <= v.left + g.clientWidth * (end ? 1 : .88) + 1; };
+    const seenAll = b => { const r = b.getBoundingClientRect(), v = g.getBoundingClientRect(); return r.left >= v.left - 1 && r.right <= v.right + 1; };
     if ([...g.querySelectorAll('.slot.mine')].some(seenAll)) return;
     for (let i = 0; i <= k && !seenAll(x); i++) g.scrollLeft = cols[i].offsetLeft - cols[0].offsetLeft;
   }
@@ -580,7 +582,7 @@ async function viewPoll(id, q) {
     const vhint = el('p', { class: 'vhint nohint', 'aria-live': 'polite' }, '');
     const cue = () => { const over = grid.scrollWidth - grid.clientWidth > 4, more = over && grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 4; grid.classList.toggle('more', more); vhint.classList.toggle('nohint', !over);
       // W67: a day cut by the left edge fades too, exactly as wide as what is left of it: a whole day (e.g. a saved time scrolled to the edge) is never dimmed.
-      const L = grid.getBoundingClientRect().left, cutBy = over && [...grid.children].map(c => c.getBoundingClientRect()).find(b => b.left < L - 4 && b.right > L); grid.classList.toggle('cut', !!cutBy); grid.style.setProperty('--cut', (cutBy ? Math.min(cutBy.right - L, grid.clientWidth * .12) : 0) + 'px');
+      const L = grid.getBoundingClientRect().left, cutBy = over && [...grid.children].map(c => c.getBoundingClientRect()).find(b => b.left < L - 4 && b.right > L); grid.classList.toggle('cut', !!cutBy); grid.style.setProperty('--cut', (cutBy ? Math.min(cutBy.right - L, grid.clientWidth * .12) : 0) + 'px'); rfade(grid, grid.children);
       if (!over) return; const r = grid.getBoundingClientRect(), hid = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
       const lost = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 < r.left; }).length;
       vhint.textContent = more && lost ? '↔ ' + (hid + lost) + ' more day' + (hid + lost > 1 ? 's' : '') + ': swipe left or right' : more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — swipe' : 'Swipe') + ' sideways →' : '← Swipe back for earlier days'; };

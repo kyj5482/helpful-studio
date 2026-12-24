@@ -15,8 +15,8 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
       // Scroll to x (snap off, so the strip stops exactly there), then read the mask and the day under the left edge.
       const at = async x => { await p.evaluate(x => { const g = document.querySelector('.days'); g.style.scrollSnapType = 'none'; g.scrollLeft = x === 'col' ? g.children[2].offsetLeft - g.children[0].offsetLeft : x === 'end' ? g.scrollWidth : x; }, x); await p.waitForTimeout(250);
         return p.evaluate(() => { const g = document.querySelector('.days'), L = g.getBoundingClientRect().left, s = getComputedStyle(g), m = s.maskImage || s.webkitMaskImage, rs = [...g.children].map(c => c.getBoundingClientRect()), k = rs.find(r => r.left < L - 4 && r.right > L);
-          const px = (m.match(/^linear-gradient\(90deg, rgba\(0, 0, 0, 0\)[^,]*, rgb\(0, 0, 0\) ([\d.]+)px/) || [])[1]; return { fade: +(px || 0), left: k ? Math.round(k.right - L) : 0, x: Math.round(g.scrollLeft), max: g.scrollWidth - g.clientWidth, w: g.clientWidth, right: /88%/.test(m) }; }); };
-      const s0 = await at(0); ok(s0.fade === 0 && s0.right, tag + 'start: only the right side fades ' + JSON.stringify(s0));
+          const px = (m.match(/^linear-gradient\(90deg, rgba\(0, 0, 0, 0\)[^,]*, rgb\(0, 0, 0\) ([\d.]+)px/) || [])[1]; return { fade: +(px || 0), left: k ? Math.round(k.right - L) : 0, x: Math.round(g.scrollLeft), max: g.scrollWidth - g.clientWidth, w: g.clientWidth, right: g.classList.contains('more') }; }); };
+      const s0 = await at(0); ok(s0.fade === 0 && s0.right, tag + 'start: no fade on the left, more days on the right ' + JSON.stringify(s0));
       const s1 = await at(60); ok(s1.left > 0 && s1.fade > 0 && s1.fade <= s1.left + 1 && s1.right, tag + 'a cut day fades on the left, no wider than what shows ' + JSON.stringify(s1));
       if (S) { await p.locator('.days').scrollIntoViewIfNeeded(); await p.screenshot({ path: S + '/leftfade-' + w + colorScheme + '.png' }); }
       const s2 = await at(110); ok(s2.left > 0 && s2.fade > 0 && s2.fade <= s2.left + 1, tag + 'only a sliver left: the next, whole day is not dimmed ' + JSON.stringify(s2));
