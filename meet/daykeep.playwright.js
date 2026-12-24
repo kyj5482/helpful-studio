@@ -12,9 +12,9 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
     const open = async (n, qs, saved) => { const T = []; for (let d = 0; d < n; d++) for (const h of [18, 19, 22]) T.push(new Date(Date.UTC(2027, 0, 11 + d, h)).toISOString());
       await p.goto(U); await p.evaluate(([T, ID, saved]) => { localStorage.clear(); if (saved) localStorage.setItem('name_' + ID, 'Ann'); localStorage.setItem('meetMock', JSON.stringify({ [ID]: { poll: { id: ID, title: 'Kickoff', slots: T, duration: 60, finalSlot: null, orgTz: 'America/Los_Angeles' }, org: 'x', votes: saved ? { Ann: saved.map(i => T[i]) } : {} } })); }, [T, ID, saved]);
       await p.goto('about:blank'); await p.goto(U + '#/p/' + ID + qs); await p.waitForSelector('.slot[data-s]'); return T; };
-    // Wholly visible = inside the strip and left of the faded edge.
+    // Wholly visible = inside the strip (a whole day is never faded: rightfade/leftfade guard that).
     const st = i => p.evaluate(i => { const g = document.querySelector('.days'), x = g.querySelectorAll('.slot')[i], r = x.getBoundingClientRect(), v = g.getBoundingClientRect();
-      return { in: r.left >= v.left - 2 && r.right <= v.left + g.clientWidth * (g.classList.contains('more') ? .88 : 1) + 2, x: Math.round(g.scrollLeft), over: g.scrollWidth > g.clientWidth + 4, mine: x.classList.contains('mine'), hint: document.querySelector('.vhint').textContent }; }, i);
+      return { in: r.left >= v.left - 2 && r.right <= v.right + 2, x: Math.round(g.scrollLeft), over: g.scrollWidth > g.clientWidth + 4, mine: x.classList.contains('mine'), hint: document.querySelector('.vhint').textContent }; }, i);
     const settle = () => p.waitForTimeout(500);
     const step = async (m, f) => { try { await f(); } catch (e) { ok(false, w + ' ' + m + ': ' + e.message.split('\n')[0]); } };
     for (const [n, i] of [[3, 7], [5, 7], [7, 19]]) for (const btn of ['Not Mina?', 'Pick other times']) await step(btn, async () => {
