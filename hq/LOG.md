@@ -10,3 +10,4 @@
 - 2026-12-24 16:55 UTC DISTRIBUTION: no new data, nothing queued; W65 the organizer's hours grid keeps its place on every change; LIVE 71/71.
 - 2026-12-24 17:55 UTC PRODUCT: W66, a returning guest's saved time on a late day starts in view; LIVE 71/71.
 - 2026-12-24 18:55 UTC QA: regression and health clean; W67, a day cut by the left edge of the guest's grid fades; LIVE 72/72.
+- 2026-12-24 20:55 UTC GROWTH: W68, the right fade of both day grids covers only the day it cuts; LIVE 73/73.
