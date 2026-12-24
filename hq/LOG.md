@@ -1,4 +1,3 @@
-- 2026-12-23 18:55 UTC QA/TRUST: regression clean; W45 hours marked by hand survive guest, zone and day changes, an added day gets hours; LIVE 55/56 + 1 slow page load re-run PASS.
 - 2026-12-23 19:55 UTC PLANNER §62: no equal found to our recurring-meeting DST check → own page /meet/dst/ queued as W46 (one exception to the page freeze); docs only.
 - 2026-12-23 20:55 GROWTH: W46 /meet/dst/ live, shared logic in meet/zones.js; LIVE 57/57.
 - 2026-12-23 21:55 UTC DISTRIBUTION: no new data or queue; W47 a picked day without times is said out loud, 'Every 30 min' carried to a new poll; LIVE 58/58 after a test fix.
@@ -10,3 +9,4 @@
 - 2026-12-24 03:55 UTC QA/TRUST: regression clean; W53 slow or slightly slipping taps on a time cell are no longer dropped, scrolling still marks nothing; LIVE 63/63.
 - 2026-12-24 04:55 UTC PLANNER: §63; search check 0 pages (control 2); W54 queued (Canada FAQs on /meet/dst/); no prune; DAU 0.
 - 2026-12-24 05:55 UTC GROWTH: W54, two western Canada FAQs + ready link on /meet/dst/; LIVE 63/63.
+- 2026-12-24 06:55 UTC DISTRIBUTION: W55, zone map on phones no longer traps scrolling or picks the wrong column; LIVE 64/64.
