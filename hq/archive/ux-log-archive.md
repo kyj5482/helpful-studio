@@ -566,3 +566,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-24 06:04 UTC GROWTH/W54: /meet/dst/ FAQ at 390/1000, screenshots read.
   Leak: a ready example link in the FAQ would change the checker far above, so the visitor would see nothing happen.
   Fix: a.try links also bring the checker into view and move focus there. Guard: dstpage.playwright (same link pressed twice).
+- 2026-12-24 07:15 UTC DISTRIBUTION/W55: time zone map and calendar days by touch at 320/360/390/430 (emulated iPhone), mouse at 1000; screenshots read.
+  Leak: scrolling over the map changed the time zone; on phones the columns did not lie where taps counted, and the east was cut off.
+  Fix: up/down scrolls, zone set on release only, columns fit the map, device dot always shown. Guard: mapswipe.playwright (FAIL pre-fix, PASS fix). Open: columns are 12 px wide on a phone, so search stays the exact way.
