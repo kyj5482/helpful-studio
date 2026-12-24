@@ -301,19 +301,22 @@ function viewHome() {
     const { days, rows } = cells(); gridBox.replaceChildren();
     if (!days.length) { gridBox.append(el('p', { class: 'hint' }, 'Pick at least one day above to see the grid.')); return; }
     for (const k of [...st.avail]) { const [d, t] = k.split('|'); if (!st.dates.has(d)) st.avail.delete(k); }
-    const gz = st.guests.slice(0, 3);
+    // W60: a cell has room for three lines. With 4+ guests it names the two cities the hour suits least + how many are asleep (or '+N'); the first three were shown before, so a sleeping 4th guest was never named.
+    const many = st.guests.length > 3, gz = many ? st.guests : st.guests.slice(0, 3);
+    const inCell = ms => { if (!many) return [gz, '']; const fs = gz.map(g => fitOf(ms, g)), worst = gz.map((g, i) => i).sort((a, b) => fs[a] - fs[b] || a - b).slice(0, 2).sort((a, b) => a - b), n = fs.filter(f => !f).length; return [worst.map(i => gz[i]), n ? n + ' asleep' : '+' + (gz.length - 2)]; };
     // Guest's local weekday when it differs from the organizer's column date (e.g. Seoul Mon 9 AM = Chicago 'Sun 6p').
     const gday = (ms, d, g) => { const iso = new Date(ms).toISOString(); if (TZ.dateKey(iso, g) === d) return ''; const wd = TZ.fmtDay(iso, g).split(',')[0]; return narrow ? (gz.length > 2 ? '' : wd.slice(0, 2) + ' ') : wd + ' '; };
     const narrow = days.length <= 5 && innerWidth < 640; // 3 guests in a 390px cell: no room for the day (cell title has the full date)
-    const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep')] : '');
+    const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep'), many ? ' Each hour names the two cities it suits least.' : ''] : '');
     const grid = el('div', { class: 'agrid' + (days.length <= 5 && innerWidth < 640 ? ' fit' : ''), style: 'grid-template-columns:' + (days.length <= 5 && innerWidth < 640 ? '46px repeat(' + days.length + ',minmax(0,1fr))' : '70px repeat(' + days.length + ',minmax(104px,1fr))') });
     grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => { const dt = new Date(d + 'T12:00:00Z'), f = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(dt); return el('div', { class: 'ah', title: f({ weekday: 'long', month: 'long', day: 'numeric' }) }, el('small', {}, f({ weekday: 'short' })), el('span', {}, f({ month: 'short', day: 'numeric' }))); }));
     const dn = {}, dayName = d => dn[d] ||= new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
     for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
         const f = fitFor(ms), on = st.avail.has(key(d, t));
-        const sub = gz.flatMap((g, i) => [i ? el('i', { class: 'gs' }, ' · ') : '', el('i', { class: 'gp' }, ztag(g, gz) + ' ' + gday(ms, d, g) + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p'))]).filter(Boolean);
-        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-label': dayName(d) + ', ' + fmtH(t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub.length ? el('span', { class: 'gl' }, ...sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
+        const [cz, rest] = inCell(ms), gi = (i, x) => [i ? el('i', { class: 'gs' }, ' · ') : '', el('i', { class: 'gp' + (/:\d/.test(x) ? ' lng' : '') }, x)];
+        const sub = [...cz.flatMap((g, i) => gi(i, ztag(g, gz) + ' ' + gday(ms, d, g) + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p'))), ...(rest ? gi(1, rest) : [])].filter(Boolean);
+        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-label': dayName(d) + ', ' + fmtH(t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + (f === 2 ? ' for everyone)' : ' for someone)') : '') }, sub.length ? el('span', { class: 'gl' }, ...sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
     // Resize handles: drag the grip on a block's top/bottom edge to shorten or extend it (tapping cells still works).
     const handle = (b, edge, d) => { const h = el('span', { class: 'rh ' + edge, title: 'Drag to resize', 'aria-hidden': 'true' });
       h.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const t0 = +b.dataset.k.split('|')[1];
@@ -364,7 +367,7 @@ function viewHome() {
   function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur), t = missing(s.on); if (miss.textContent !== t) miss.textContent = t; miss.hidden = !t;
     summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(s.days) + ', in ' + zlabel(st.tz) + ' time.' + (s.short ? ' Where you marked less than ' + m + ', the meeting starts there and runs longer.' : s.cut ? ' Each ' + m + ' meeting ends within the hours you marked.' : '') : t ? '' : 'Tap the times you can meet in the grid.'; summary.hidden = !summary.textContent; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
   // Default name lists every city incl. the organizer's; shown as the placeholder so the organizer sees what guests get.
-  const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + ' meeting' : 'Meeting';
+  const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + (st.guests.length > 3 ? ' +' + (st.guests.length - 3) : '') + ' meeting' : 'Meeting';
   // 12-23 W45: hours marked by hand (st.touched) survive a change of guests, zone or days; a day added later gets the hours of the nearest marked day.
   function kept() { if (st.touched && st.avail.size) toast('Kept the hours you marked. Check the new colors.'); }
   function fillNew() { const by = {}; st.avail.forEach(k => { const [d, t] = k.split('|'); (by[d] = by[d] || []).push(+t); }); const src = Object.keys(by).sort(), add = [...st.dates].filter(d => !seenDays.has(d)); if (!src.length || !add.length) return;
