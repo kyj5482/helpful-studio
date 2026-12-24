@@ -111,7 +111,7 @@ const { chromium } = require('playwright');
         if (fin) { const m = miss(await txt('.card.final')); ok(!m, vw + 'px 9 guest cities: final card lists all (missing: ' + m + ')'); }
         else { const li = await txt('.best li'), m = miss(li); ok(!m && /Sydney Wed 12:00\s?AM 🌙/.test(li), vw + 'px 9 guest cities: top best time lists all incl. Sydney midnight 🌙 (missing: ' + m + ')');
           const l2 = await g.$eval('.best li:nth-child(2)', e => e.textContent); ok(/Jan 14/.test(l2), vw + 'px equal votes: slot with fewer night cities ranks first (' + l2.slice(0, 40) + ')');
-          const em = miss(await g.$eval('details textarea', e => e.value)); ok(!em, vw + 'px 9 guest cities: email snippet lists all (missing: ' + em + ')'); }
+          const em = miss(await g.$eval('details textarea', e => e.value.replace(/\u00a0/g, ' '))); ok(!em, vw + 'px 9 guest cities: email snippet lists all (missing: ' + em + ')'); }
         const w4 = await g.evaluate(() => document.documentElement.scrollWidth); ok(w4 <= vw, vw + 'px 9 guest cities: no overflow (' + w4 + ')'); await c4.close(); } }
     ok(!errs.length, vw + 'px no page errors ' + errs.join('|'));
     await c.close();
