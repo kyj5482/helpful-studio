@@ -638,8 +638,15 @@ async function viewPoll(id, q) {
       let ds = Object.values(by); if (ds.length > 8) ds = spread(ds, 8); const n = ds.map(() => 0);
       for (let left = 8, i = 0; left; i = (i + 1) % ds.length) if (n[i] < ds[i].length) { n[i]++; left--; } else if (ds.every((d, j) => n[j] >= d.length)) break;
       return ds.flatMap((d, i) => spread(d, n[i])); };
-    const mkHtml = (who) => { const as = who ? '&as=' + encodeURIComponent(who) : ''; const total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + zones.map(z => zcity(z).replace(/</g, '&lt;') + ': ' + zfull(s, z)).join('<br>') + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
-      return '<p>' + (who ? 'Hi ' + who.replace(/</g, '&lt;') + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title.replace(/</g, '&lt;') + '"</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + link + '">See all ' + (total > 8 ? total + ' ' : '') + 'options and add more</a> (shown in your own time zone).</p>'; };
+    // W61: one city per line up to 3; from 4 on, cities sharing a date share its line (9 cities made the email 2,270 px tall on a phone). Every link of a personal email carries the name.
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'), nb = t => t.replace(/\s/g, '\u00a0');
+    const cityTimes = s => { if (zones.length < 4) return zones.map(z => esc(zcity(z)) + ': ' + zfull(s, z)).join('<br>');
+      const by = {}; [...zones].sort((a, b) => TZ.offsetMin(Date.parse(s), a) - TZ.offsetMin(Date.parse(s), b)).forEach(z => { const d = TZ.fmtDay(s, z); (by[d] ||= []).push('<b>' + esc(nb(zcity(z))) + '</b>\u00a0' + nb(zfull(s, z).replace(d + ', ', ''))); });
+      return Object.entries(by).map(([d, c]) => d + ': ' + c.join(' · ')).join('<br>'); };
+    const ask = who => (who ? 'Hi ' + who + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title + '" (' + durFmt(poll.duration) + ')', to = who => link + (who ? '?as=' + encodeURIComponent(who) : '');
+    const mkText = who => ask(who) + '\n' + to(who) + '\nTimes are shown in your own time zone.';
+    const mkHtml = who => { const as = who ? '&as=' + encodeURIComponent(who) : '', total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + cityTimes(s) + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
+      return '<p>' + esc(ask(who)) + '</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + to(who) + '">See all ' + (total > 8 ? total + ' ' : '') + 'options and add more</a> (shown in your own time zone).</p>'; };
     const ta = el('textarea', { readOnly: true, value: mkHtml() });
     const manual = el('div', { role: 'status' });
     // Copying blocked → show the text, already selected, instead of claiming 'Copied'.
@@ -649,7 +656,7 @@ async function viewPoll(id, q) {
       manual.replaceChildren(el('p', { class: 'newans' }, 'This browser blocks copying. Press and hold the text below (or press Ctrl+C) to copy it.'), t); t.focus(); t.setSelectionRange(0, plain.length); };
     const copyLink = el('button', { type: 'button', class: 'big', onclick: () => share(copyLink, 'Guest link copied', link) }, 'Copy guest link');
     const copyOrg = el('button', { type: 'button', class: 'sec', onclick: () => share(copyOrg, 'Private organizer link copied', link + '?o=' + org) }, 'Copy organizer link');
-    const copySnip = el('button', { type: 'button', class: 'sec', onclick: () => share(copySnip, 'Email snippet copied — paste it into your email', link, mkHtml()) }, 'Copy email snippet');
+    const copySnip = el('button', { type: 'button', class: 'sec', onclick: () => share(copySnip, 'Email snippet copied — paste it into your email', mkText(), mkHtml()) }, 'Copy email snippet');
     const gKey = 'guests_' + id; let saved = ''; try { saved = LS.getItem(gKey) || ''; } catch {}
     const inv = el('textarea', { placeholder: 'Guest names, e.g. Mina, Tom', 'aria-label': 'Guest names, separated by commas or new lines', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' }); const unl = el('p', { class: 'unlisted', role: 'status', hidden: true });
     const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
@@ -658,7 +665,7 @@ async function viewPoll(id, q) {
     const guestNames = () => { const m = new Map(); for (const l of inv.value.split('\n')) for (const x of replied.has(l.trim().toLowerCase()) ? [l] : l.replace(/<[^>]*>/g, '').split(/[,;，、]/)) { const n = x.trim().slice(0, 40).trim(), k = n.toLowerCase(); if (n && !m.has(k)) m.set(k, n); } return [...m.values()].slice(0, 60); };
     const renderGuests = () => { const ns = guestNames();
       try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
-      out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
+      out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), mkText(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
       const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
       allRow.replaceChildren(...(ns.length ? [all, el('span', { class: 'hint' }, ns.length - wait.length + ' of ' + ns.length + ' replied')] : []));
