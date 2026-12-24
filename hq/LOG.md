@@ -1,4 +1,3 @@
-- 2026-12-23 21:55 UTC DISTRIBUTION: no new data or queue; W47 a picked day without times is said out loud, 'Every 30 min' carried to a new poll; LIVE 58/58 after a test fix.
 - 2026-12-23 22:55 UTC PRODUCT: W48 published scripts minified at deploy, /meet/ 59.0 → 53.9 KB gz; travelling guest walked, no bug; LIVE 58/58.
 - 2026-12-23 23:55 UTC QA/TRUST: regression clean; W49 final card's zone list in one column; KPI 12-23 = 0 humans; LIVE 59/59.
 - 2026-12-24 00:55 UTC GROWTH: no fact fix due; W50 nothing cut off at 320/360 px or with large text; LIVE 60/60.
@@ -16,3 +15,4 @@
 - 2026-12-24 12:55 UTC PRODUCT: W62, personal guest links: no second question after a yes, a forwarded link no longer copies the first guest's times, a second guest on the same browser no longer deletes the first answer; LIVE 68/69 (the 1 = a test bug, fixed).
 - 2026-12-24 13:55 UTC QA: W63, 'Not Mina?' on the one-tap card; a typed name is the one that answers; LIVE 69/69.
 - 2026-12-24 14:55 UTC PLANNER: short check (W59), KPI re-run: 0 human views today so far, real polls 7d 0; §64 stands. Docs only.
+- 2026-12-24 15:55 UTC GROWTH: no fact fix due; W64 the guest's time grid keeps its place after Save and shows marked times whole; LIVE 70/70.
