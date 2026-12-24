@@ -723,6 +723,8 @@ async function viewPoll(id, q) {
     try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('fin_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
     toast('Poll deleted'); location.hash = '#/';
   }
+  // W66: a guest who comes back finds the times saved before; on a late day they used to start off the screen. Needs the page to be laid out first.
+  requestAnimationFrame(showMine);
   draw(); const wrap = el('div', {}, badKey ? el('p', { class: 'newans', role: 'alert' }, badKey) : '', root); badKey = ''; document.body.append(bar); return wrap;
 }
 

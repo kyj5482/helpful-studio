@@ -9,8 +9,8 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
     const c = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: w, height: 844 } }), p = await c.newPage(); p.setDefaultTimeout(8000); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.clock.setFixedTime(new Date('2027-01-08T17:00:00Z'));
     await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
-    const open = async (n, qs) => { const T = []; for (let d = 0; d < n; d++) for (const h of [18, 19, 22]) T.push(new Date(Date.UTC(2027, 0, 11 + d, h)).toISOString());
-      await p.goto(U); await p.evaluate(([T, ID]) => { localStorage.clear(); localStorage.setItem('meetMock', JSON.stringify({ [ID]: { poll: { id: ID, title: 'Kickoff', slots: T, duration: 60, finalSlot: null, orgTz: 'America/Los_Angeles' }, org: 'x', votes: {} } })); }, [T, ID]);
+    const open = async (n, qs, saved) => { const T = []; for (let d = 0; d < n; d++) for (const h of [18, 19, 22]) T.push(new Date(Date.UTC(2027, 0, 11 + d, h)).toISOString());
+      await p.goto(U); await p.evaluate(([T, ID, saved]) => { localStorage.clear(); if (saved) localStorage.setItem('name_' + ID, 'Ann'); localStorage.setItem('meetMock', JSON.stringify({ [ID]: { poll: { id: ID, title: 'Kickoff', slots: T, duration: 60, finalSlot: null, orgTz: 'America/Los_Angeles' }, org: 'x', votes: saved ? { Ann: saved.map(i => T[i]) } : {} } })); }, [T, ID, saved]);
       await p.goto('about:blank'); await p.goto(U + '#/p/' + ID + qs); await p.waitForSelector('.slot[data-s]'); return T; };
     // Wholly visible = inside the strip and left of the faded edge.
     const st = i => p.evaluate(i => { const g = document.querySelector('.days'), x = g.querySelectorAll('.slot')[i], r = x.getBoundingClientRect(), v = g.getBoundingClientRect();
@@ -27,6 +27,13 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
       await open(5, ''); await p.getByLabel('Your name').fill('Ann'); await p.evaluate(() => { const g = document.querySelector('.days'); g.scrollLeft = g.scrollWidth; }); await settle(); const a = await st(13);
       await p.locator('.slot').nth(13).click(); await p.locator('.bar button.big').click(); await p.waitForFunction(() => /Saved/.test(document.querySelector('.bar button.big').textContent)); await settle(); const z = await st(13);
       ok(z.mine && z.in && Math.abs(z.x - a.x) <= 2 && (w === 1000 || a.x > 50), w + ' after Save the last day is still in view ' + a.x + ' → ' + z.x); });
+    // W66: coming back to a saved answer: the saved time is on the screen; day 1 stays when a saved time is already visible there.
+    for (const [qs, how] of [['', 'same browser'], ['?as=Ann', 'personal link']]) for (const [n, i] of [[5, 13], [7, 19]]) await step('back', async () => {
+      await open(n, qs, [i]); await settle(); const s = await st(i), y = await p.evaluate(() => scrollY);
+      ok(s.mine && s.in && y === 0, w + ' ' + n + ' days, back by ' + how + ': the saved time is visible, page not moved down ' + JSON.stringify(s));
+      if (s.x > 4) ok(/left or right|Swipe back/.test(s.hint), w + ' the hint tells of the earlier days: ' + s.hint);
+      if (S && n === 5 && !qs) { await p.locator('.days').scrollIntoViewIfNeeded(); await p.screenshot({ path: S + '/back-' + w + '.png' }); } });
+    await step('back day 1', async () => { await open(5, '', [1, 13]); await settle(); ok((await st(1)).x === 0, w + ' back with a saved time on the first day too: nothing moves'); });
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways page overflow'); ok(!errs.length, w + ' no page errors ' + errs.join()); await c.close();
   }));
   await b.close(); process.exit(bad ? 1 : 0);
