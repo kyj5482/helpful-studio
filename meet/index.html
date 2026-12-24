@@ -58,13 +58,13 @@ button:disabled{opacity:.55;cursor:default;transform:none;filter:none}
 .zmap{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0b1224,#14213d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .zmap svg{display:block;width:100%;height:auto}
 .zmap .land{fill:#2a3b63;stroke:#4d6296;stroke-width:.3}.zmap .grid{stroke:rgba(255,255,255,.05);stroke-width:.2}
-.bands{position:absolute;inset:0;display:grid;grid-template-columns:repeat(27,1fr)}
-.band{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px 0;color:rgba(255,255,255,.62);font-size:10px;font-variant-numeric:tabular-nums;border-left:1px solid rgba(255,255,255,.05);transition:background .12s,color .12s;touch-action:none}
+.bands{position:absolute;inset:0;display:grid;grid-template-columns:repeat(27,minmax(0,1fr))}
+.band{all:unset;white-space:nowrap;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5px 0;color:rgba(255,255,255,.62);font-size:10px;font-variant-numeric:tabular-nums;border-left:1px solid rgba(255,255,255,.05);transition:background .12s,color .12s;touch-action:pan-y}
 .band:nth-child(even){background:rgba(255,255,255,.025)}
 .band:hover,.band.hov{background:rgba(129,140,248,.28);color:#fff}
 .band.sel{background:linear-gradient(180deg,rgba(99,102,241,.55),rgba(6,182,212,.35));color:#fff;box-shadow:inset 0 0 0 1.5px rgba(165,180,252,.9)}
 .band .t{font-weight:700}.band .o{opacity:.9}.band.me .o::after{content:"●";color:#34d399;margin-left:1px}
-@media (max-width:620px){.band:not(.sel):not(.hov):nth-child(3n+2) .t,.band:not(.sel):not(.hov):nth-child(3n) .t,.band:not(.sel):not(.hov):nth-child(3n+2) .o,.band:not(.sel):not(.hov):nth-child(3n) .o{visibility:hidden}.band{font-size:9px}}
+@media (max-width:620px){.band:not(.sel):not(.hov):nth-child(3n+2) .t,.band:not(.sel):not(.hov):nth-child(3n) .t,.band:not(.sel):not(.hov):nth-child(3n+2) .o,.band:not(.sel):not(.hov):nth-child(3n) .o{visibility:hidden}.band.sel+.band span,.band:has(+.sel) span{visibility:hidden}.band{font-size:9px}.band:first-child{align-items:flex-start;padding-left:7px}.band.me .o{position:relative}.band.me .o::after{visibility:visible;position:absolute;left:50%;bottom:100%;margin:0 0 0 -4px}}
 .zinfo{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;margin:10px 2px 6px}
 .zinfo b{font-weight:750}
 .chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
