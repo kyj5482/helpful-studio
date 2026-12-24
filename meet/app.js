@@ -161,6 +161,11 @@ function zoneMap(selected, pick) {
 // 12-20 P1: 'today'/'past' follow the organizer's chosen time zone (tzOf), not the browser date — an LA browser choosing Seoul at 11 PM Sat must see Sat as past.
 // 12-23 W43: both time grids listened to pointer events only, so Space, Enter and a screen reader's click could not mark a time.
 // A click that follows a pointer press was already handled there; any other click flips the cell.
+// Touch: a tap flips the cell however long the finger rests, also when it slips a little inside the cell. A scroll never does: the browser then sends pointercancel. Mouse and pen paint instead.
+function taps(grid, sel, flip) { let tp = null; const at = e => document.elementFromPoint(e.clientX, e.clientY)?.closest(sel);
+  grid.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const b = e.target.closest(sel); tp = b && e.isPrimary ? { b, x: e.clientX, y: e.clientY } : null; });
+  grid.addEventListener('pointerup', e => { const o = tp; tp = null; if (o && e.pointerType === 'touch' && Math.hypot(e.clientX - o.x, e.clientY - o.y) < 20 && at(e) === o.b) flip(o.b); });
+  grid.addEventListener('pointercancel', () => { tp = null; }); }
 function keyClicks(grid, sel, flip) { let pt = -1e9; for (const ev of ['pointerdown', 'pointerup']) grid.addEventListener(ev, e => { pt = e.timeStamp; }, true);
   grid.addEventListener('click', e => { e.preventDefault(); const b = e.target.closest(sel); if (b && e.timeStamp - pt > 800) flip(b); }); }
 // Redrawing removes the focused button, which sent keyboard users back to the top of the page: focus the button in the same place again.
@@ -309,8 +314,8 @@ function viewHome() {
     const handle = (b, edge, d) => { const h = el('span', { class: 'rh ' + edge, title: 'Drag to resize', 'aria-hidden': 'true' });
       h.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const t0 = +b.dataset.k.split('|')[1];
         const first = rows.indexOf(firstOfRun(d, t0)), last = rows.indexOf(lastOfRun(d, t0)), ai = edge === 'bot' ? first : last;
-        const x0 = e.clientX, y0 = e.clientY; let moved = false; // a grip press that never moves is a plain tap on the cell (touch grips are big)
-        const mv = ev => { if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; moved = true; const c = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.('.ac[data-k]'); if (!c || c.dataset.k.split('|')[0] !== d) return;
+        const x0 = e.clientX, y0 = e.clientY; let moved = false; // a grip press that stays on its cell and moves < 20 px is a plain tap on the cell (touch grips are big)
+        const mv = ev => { const c = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.('.ac[data-k]'), far = Math.hypot(ev.clientX - x0, ev.clientY - y0); if (!moved && (far < 8 || (far < 20 && c === b))) return; moved = true; if (!c || c.dataset.k.split('|')[0] !== d) return;
           const ti = rows.indexOf(+c.dataset.k.split('|')[1]), lo = Math.min(ai, ti), hi = Math.max(ai, ti);
           for (let i = Math.min(first, lo); i <= Math.max(last, hi); i++) { const k = key(d, rows[i]); (i >= lo && i <= hi) ? st.avail.add(k) : st.avail.delete(k); }
           st.touched = true; grid.querySelectorAll('.ac[data-k]').forEach(x => { const o = st.avail.has(x.dataset.k); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); decorate(); countUpd(); };
@@ -322,10 +327,8 @@ function viewHome() {
     const decorate = () => { grid.querySelectorAll('.rl,.rh').forEach(x => x.remove()); for (const d of days) { let run = []; const flush = () => { run.forEach((b, i) => { b.classList.toggle('rt', i < run.length - 1 && i === 0); b.classList.toggle('rm', i > 0 && i < run.length - 1); b.classList.toggle('rb', i > 0 && run.length > 1); b.querySelectorAll('.rl,.rh').forEach(x => x.remove()); if (i === 0) b.append(handle(b, 'top', d)); if (i === run.length - 1) b.append(handle(b, 'bot', d)); if (i === 0 && run.length > 1) b.append(el('span', { class: 'rl' }, rangeLbl(fmtH(+b.dataset.k.split('|')[1]), fmtH(+run[run.length - 1].dataset.k.split('|')[1] + st.step)))); }); run = []; };
       for (const t of rows) { const b = grid.querySelector('[data-k="' + key(d, t) + '"]'); if (b && st.avail.has(key(d, t))) run.push(b); else flush(); } flush(); } };
     const setCell = (b, v) => { const k = b.dataset.k; if (!k) return; v ? st.avail.add(k) : st.avail.delete(k); st.touched = true; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); decorate(); countUpd(); };
-    let tp = null;
-    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b) return; if (e.pointerType === 'touch') { tp = { b, x: e.clientX, y: e.clientY, t: Date.now() }; return; } e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
-    grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setCell(o.b, !st.avail.has(o.b.dataset.k)); });
-    grid.addEventListener('pointercancel', () => { tp = null; });
+    taps(grid, '.ac[data-k]', b => setCell(b, !st.avail.has(b.dataset.k)));
+    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b || e.pointerType === 'touch') return; e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     keyClicks(grid, '.ac[data-k]', b => setCell(b, !st.avail.has(b.dataset.k)));
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
@@ -540,10 +543,8 @@ async function viewPoll(id, q) {
       if (!over) return; const r = grid.getBoundingClientRect(), hid = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
       vhint.textContent = more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — swipe' : 'Swipe') + ' sideways →' : '← Swipe back for earlier days'; };
     grid.addEventListener('scroll', cue, { passive: true }); requestAnimationFrame(cue); if (window.ResizeObserver) new ResizeObserver(cue).observe(grid);
-    let tp = null;
-    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; if (e.pointerType === 'touch') { tp = { b, x: e.clientX, y: e.clientY, t: Date.now() }; return; } paint = !mine.has(b.dataset.s); setSlot(b, paint); });
-    grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setSlot(o.b, !mine.has(o.b.dataset.s)); });
-    grid.addEventListener('pointercancel', () => { tp = null; });
+    taps(grid, '.slot', b => setSlot(b, !mine.has(b.dataset.s)));
+    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b || e.pointerType === 'touch') return; paint = !mine.has(b.dataset.s); setSlot(b, paint); });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slot'); if (b && mine.has(b.dataset.s) !== paint) setSlot(b, paint); });
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
     keyClicks(grid, '.slot', b => setSlot(b, !mine.has(b.dataset.s)));
