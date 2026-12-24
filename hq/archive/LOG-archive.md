@@ -191,3 +191,4 @@
 - 2026-12-23 07:55 UTC PRODUCT: W34 picked time zone kept per poll, sent with the answer, used on the final card; LIVE 47/47.
 - 2026-12-23 08:55 UTC QA/TRUST: regression clean; W35 'none work' answers are said plainly + next step for the organizer; pick buttons line up; LIVE 48/48.
 - 2026-12-23 11:55 UTC DISTRIBUTION: no new data or queue; W38 'Mina, Tom' in the guest list = two guests; LIVE 50/50.
+- 2026-12-23 12:55 UTC PRODUCT: W39 the organizer can change the final time and guests who saw the old one are told; LIVE 51/51.
