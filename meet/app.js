@@ -470,7 +470,7 @@ async function viewPoll(id, q) {
   const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => { mode = ''; notTheirs(); updBar(); } });
   // W63: 'Not Mina?' on the one-tap card: an empty name box, only the times in the link stay marked, and an answer Mina gave in this browser is never renamed.
   const notYou = () => el('button', { type: 'button', class: 'linkb notme', style: 'margin:4px 0 0 -10px', onclick: () => {
-    notMe = true; quick = ''; mode = ''; name.value = ''; if (mv) { theirs = mv.slots.filter(s => up(s) && !preUp.includes(s)); off = null; notTheirs(); } preUp.forEach(s => mine.add(s)); savedSig = ''; draw(); name.focus({ preventScroll: true });
+    notMe = true; quick = ''; mode = ''; name.value = ''; if (mv) { theirs = mv.slots.filter(s => up(s) && !preUp.includes(s)); off = null; notTheirs(); } preUp.forEach(s => mine.add(s)); savedSig = ''; draw(); showMine(); name.focus({ preventScroll: true });
     toast('Type your name, then save'); } }, 'Not ' + asName + '?');
   // Answers are stored per name: a name not known to be yours is checked first; replacing takes a second tap.
   // W30: a guest on a second device used to lose the picks saved on the first; 'That's me' brings them back onto the grid (nothing is saved until Save).
@@ -529,7 +529,7 @@ async function viewPoll(id, q) {
     if (quick === 'had') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Already saved, ' + asName), el('p', {}, 'You said yes to:'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration))))), el('p', { class: 'hint' }, 'Changed your mind? Change your times below and press Save.'), notYou());
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (n && n !== asName) { notMe = true; quick = ''; picks.forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
       try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
-    const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
+    const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); showMine(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''))),
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'), notYou());
@@ -556,7 +556,15 @@ async function viewPoll(id, q) {
   const change = on => { chg = on; draw(); if (!on) return showFinal(); const h = document.querySelector('.chg'); h.scrollIntoView({ block: 'start' }); h.querySelector('button').focus({ preventScroll: true }); };
   // W56: one picker for the whole visit. A new one per redraw closed itself after every ◀ ▶ or map tap, and the next tap hit the time grid.
   const zpick = tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); });
+  // W64: a marked time in a day column cut off by the edge of a phone is scrolled into view, from a column start and no further than needed.
+  function showMine() {
+    const g = root.querySelector('.days'), x = g?.querySelector('.slot.mine'); if (!x) return; const cols = [...g.children], k = cols.indexOf(x.parentNode);
+    const seenAll = b => { const r = b.getBoundingClientRect(), v = g.getBoundingClientRect(), end = g.scrollWidth - g.clientWidth - g.scrollLeft <= 4; return r.left >= v.left - 1 && r.right <= v.left + g.clientWidth * (end ? 1 : .88) + 1; };
+    if ([...g.querySelectorAll('.slot.mine')].some(seenAll)) return;
+    for (let i = 0; i <= k && !seenAll(x); i++) g.scrollLeft = cols[i].offsetLeft - cols[0].offsetLeft;
+  }
   function draw() {
+    const wasX = root.querySelector('.days')?.scrollLeft || 0; // W64: a redraw (Save, zone change) used to jump back to the first day
     const f = document.activeElement, fs = root.contains(f) && (f.dataset.s ? '[data-s="' + f.dataset.s + '"]' : f.closest('.tzbtn, .tzpanel') ? '.tzbtn' : '');
     seen(); const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
     const live = coming(), gone = poll.slots.length - live.length; const days = {}; live.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
@@ -567,7 +575,8 @@ async function viewPoll(id, q) {
     const vhint = el('p', { class: 'vhint nohint', 'aria-live': 'polite' }, '');
     const cue = () => { const over = grid.scrollWidth - grid.clientWidth > 4, more = over && grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 4; grid.classList.toggle('more', more); vhint.classList.toggle('nohint', !over);
       if (!over) return; const r = grid.getBoundingClientRect(), hid = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
-      vhint.textContent = more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — swipe' : 'Swipe') + ' sideways →' : '← Swipe back for earlier days'; };
+      const lost = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 < r.left; }).length;
+      vhint.textContent = more && lost ? '↔ ' + (hid + lost) + ' more day' + (hid + lost > 1 ? 's' : '') + ': swipe left or right' : more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — swipe' : 'Swipe') + ' sideways →' : '← Swipe back for earlier days'; };
     grid.addEventListener('scroll', cue, { passive: true }); requestAnimationFrame(cue); if (window.ResizeObserver) new ResizeObserver(cue).observe(grid);
     taps(grid, '.slot', b => setSlot(b, !mine.has(b.dataset.s)));
     grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b || e.pointerType === 'touch') return; paint = !mine.has(b.dataset.s); setSlot(b, paint); });
@@ -612,6 +621,7 @@ async function viewPoll(id, q) {
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       ownCard());
+    if (wasX) grid.scrollLeft = wasX;
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
   // Re-read answers before setting the final time; stop only when a new answer cannot make it.
