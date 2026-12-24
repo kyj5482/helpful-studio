@@ -10,3 +10,4 @@
 - 2026-12-24 18:55 UTC QA: regression and health clean; W67, a day cut by the left edge of the guest's grid fades; LIVE 72/72.
 - 2026-12-24 20:55 UTC GROWTH: W68, the right fade of both day grids covers only the day it cuts; LIVE 73/73.
 - 2026-12-24 21:55 UTC DISTRIBUTION: W69, a half-made poll survives a reload (this tab only); LIVE 74/74.
+- 2026-12-24 22:55 UTC PRODUCT: W70, a guest's unsaved answer survives a reload (this tab only); LIVE 75/75.
