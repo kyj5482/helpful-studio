@@ -19,7 +19,8 @@ const Z = 'America/Los_Angeles,Asia/Seoul,Europe/London,America/New_York,Asia/Ko
         await place(); await (touch ? n.tap() : n.click()); await p.waitForTimeout(350);
         const r = await n.boundingBox(), t = await box(); ok(t.on && /^Time zone: /.test(t.m) && t.t >= 0 && (t.b <= r.y || t.t >= r.y + r.height || t.r <= r.x || t.l >= r.x + r.width), `${w}: the message does not cover ${dir} (${t.m})`);
         if (S) await p.screenshot({ path: `${S}/zoneend-${w}-${end}.png` });
-        const zone = () => p.locator('.tzbtn').first().innerText(); let last = '', i = 0; while (i++ < 30) { await n.click(); const z = (await zone()).replace(/\d+:\d+/, ''); if (z === last) break; last = z; }
+        const i = await p.evaluate(async name => { const z = () => document.querySelector('.tzbtn').innerText.replace(/\d+:\d+/, ''); let last = '', i = 0; // presses inside the page: 80 s → a few on LIVE
+          while (i++ < 30) { [...document.querySelectorAll('.tzpanel button')].find(b => b.textContent.includes(name)).click(); await new Promise(r => setTimeout(r, 30)); if (z() === last) break; last = z(); } return i; }, name); await p.waitForTimeout(250);
         const e = await box(); ok(i < 30 && e.on && e.m.includes(`the ${end} zone`), `${w}: at the ${end} zone the button says so (${e.m})`);
       }
       const label = async n => { await p.goto('about:blank'); await p.goto(U + 'clock/#c=' + Z.slice(0, n).join()); await p.waitForSelector('#list .row'); return p.locator('#mkpoll').innerText(); };
