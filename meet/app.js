@@ -298,7 +298,11 @@ function viewHome() {
     if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is in everyone\u2019s comfortable daytime, so we pre-selected the early/late hours that come closest. Adjust before sharing.' : 'Someone is asleep at every hour here, so we pre-selected the hours with the fewest guests asleep. Adjust before sharing, or try \u201cShow all 24 hours\u201d.'; }
   function drawGrid() { held(gridBox, drawGrid0); }
   function drawGrid0() {
-    const { days, rows } = cells(); gridBox.replaceChildren();
+    const { days, rows } = cells();
+    // W65: a redraw (guest, 30 min, 24 hours, a day added or removed) threw a grid with 6+ days back to the first day. The place is kept by date, not pixels: columns can come and go.
+    const ow = gridBox.querySelector('.agridwrap'), wasX = ow ? ow.scrollLeft : 0, colX = (g, i) => { const h = g.querySelectorAll('.ah[data-d]'); return h[i].offsetLeft - h[0].offsetLeft; };
+    let wasD = '', wasO = 0; if (wasX) ow.querySelectorAll('.ah[data-d]').forEach((h, i) => { const x = colX(ow, i); if (x <= wasX + 1) { wasD = h.dataset.d; wasO = wasX - x; } });
+    gridBox.replaceChildren();
     if (!days.length) { gridBox.append(el('p', { class: 'hint' }, 'Pick at least one day above to see the grid.')); return; }
     for (const k of [...st.avail]) { const [d, t] = k.split('|'); if (!st.dates.has(d)) st.avail.delete(k); }
     // W60: a cell has room for three lines. With 4+ guests it names the two cities the hour suits least + how many are asleep (or '+N'); the first three were shown before, so a sleeping 4th guest was never named.
@@ -309,7 +313,7 @@ function viewHome() {
     const narrow = days.length <= 5 && innerWidth < 640; // 3 guests in a 390px cell: no room for the day (cell title has the full date)
     const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep'), many ? ' Each hour names the two cities it suits least.' : ''] : '');
     const grid = el('div', { class: 'agrid' + (days.length <= 5 && innerWidth < 640 ? ' fit' : ''), style: 'grid-template-columns:' + (days.length <= 5 && innerWidth < 640 ? '46px repeat(' + days.length + ',minmax(0,1fr))' : '70px repeat(' + days.length + ',minmax(104px,1fr))') });
-    grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => { const dt = new Date(d + 'T12:00:00Z'), f = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(dt); return el('div', { class: 'ah', title: f({ weekday: 'long', month: 'long', day: 'numeric' }) }, el('small', {}, f({ weekday: 'short' })), el('span', {}, f({ month: 'short', day: 'numeric' }))); }));
+    grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => { const dt = new Date(d + 'T12:00:00Z'), f = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(dt); return el('div', { class: 'ah', 'data-d': d, title: f({ weekday: 'long', month: 'long', day: 'numeric' }) }, el('small', {}, f({ weekday: 'short' })), el('span', {}, f({ month: 'short', day: 'numeric' }))); }));
     const dn = {}, dayName = d => dn[d] ||= new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
     for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
@@ -344,11 +348,12 @@ function viewHome() {
     // Scroll cue (same as voter strip): fade the right edge + 'N more days — swipe sideways →' only while days are hidden; '← Swipe back' at the end; nothing when days fit.
     const gwrap = el('div', { class: 'agridwrap' }, grid), ghint = el('p', { class: 'swipehint nohint', 'aria-live': 'polite' }, '');
     const gcue = () => { const over = gwrap.scrollWidth - gwrap.clientWidth > 4, more = over && gwrap.scrollWidth - gwrap.clientWidth - gwrap.scrollLeft > 4; gwrap.classList.toggle('more', more); ghint.classList.toggle('nohint', !over);
-      if (!over) return; const r = gwrap.getBoundingClientRect(), hid = [...grid.querySelectorAll('.ah')].slice(1).filter(h => { const b = h.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
-      const w = matchMedia('(hover:none)').matches ? 'swipe' : 'scroll'; ghint.textContent = more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — ' + w : w[0].toUpperCase() + w.slice(1)) + ' sideways →' : '← ' + w[0].toUpperCase() + w.slice(1) + ' back for earlier days'; };
+      if (!over) return; const r = gwrap.getBoundingClientRect(), mid = [...grid.querySelectorAll('.ah[data-d]')].map(h => { const b = h.getBoundingClientRect(); return b.left + b.width / 2; }), hid = mid.filter(x => x > r.right).length, lost = mid.filter(x => x < r.left + grid.firstChild.offsetWidth).length;
+      const w = matchMedia('(hover:none)').matches ? 'swipe' : 'scroll'; ghint.textContent = more && lost ? '↔ ' + (hid + lost) + ' more day' + (hid + lost > 1 ? 's' : '') + ': ' + w + ' left or right' : more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — ' + w : w[0].toUpperCase() + w.slice(1)) + ' sideways →' : '← ' + w[0].toUpperCase() + w.slice(1) + ' back for earlier days'; };
     gwrap.addEventListener('scroll', gcue, { passive: true }); requestAnimationFrame(gcue); if (window.ResizeObserver) new ResizeObserver(gcue).observe(gwrap);
     gridBox.append(legend, tools, st.autoNote && !st.touched ? el('p', { class: 'anote', role: 'status' }, st.autoNote) : '', ghint, gwrap, el('p', { class: 'hint ghelp' }, matchMedia('(hover:none)').matches ? 'Tap a time to mark or unmark it; scrolling never selects. Drag the grip on a block edge to resize it. Days can have different hours.' : 'Click a time to mark or unmark it, or drag down a day to select a range (like Teams). Drag the grip on a block edge to resize it. Days can have different hours.'));
     decorate();
+    if (wasD) { const i = days.findIndex(d => d >= wasD); gwrap.scrollLeft = i < 0 ? gwrap.scrollWidth : colX(grid, i) + (days[i] === wasD ? wasO : 0); }
   }
   // Floating 'Create poll' pill: shown while the grid is on screen, a time is picked and the real button is off screen.
   const fc = el('button', { type: 'button', class: 'fcta', 'aria-hidden': 'true', tabindex: '-1' }, 'Create poll →'); let vis4 = false, visGo = false; const fcUpd = () => fc.classList.toggle('show', vis4 && !visGo && st.avail.size > 0);
