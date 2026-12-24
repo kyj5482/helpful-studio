@@ -23,7 +23,9 @@ const STEP_SENT = new Set(); function stepBeacon(p) { if (!window.MEET_API || ST
 const trackStep = (card, p) => { for (const ev of ['click', 'pointerup', 'input', 'keydown']) card.addEventListener(ev, () => stepBeacon(p), { capture: true, passive: true }); return card; };
 if (!window.MEET_API) document.getElementById('modeNote').textContent = 'Preview mode: polls are saved only in this browser until the server is connected.';
 const BASE = location.origin + location.pathname;
-let toastT; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
+// W57: a message shows at the top when the button just pressed sits where it would normally appear (it hid ◀ ▶ on phones).
+let toastT, tapY = 0; addEventListener('pointerdown', e => { tapY = e.clientY; }, true); addEventListener('keydown', () => { tapY = 0; }, true);
+function toast(m) { const t = document.getElementById('toast'), k = document.activeElement, r = !tapY && k !== document.body && k?.getBoundingClientRect(), y = innerHeight - (r ? r.top + r.height / 2 : tapY); t.classList.toggle('up', y > 65 && y < 180); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
 // 12-22 W23: many in-app browsers have no clipboard API or refuse it. Try it, then the old copy command; true only when something was really copied.
 async function copyOut(plain, html) {
   try { if (html) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); else await navigator.clipboard.writeText(plain); return true; } catch {}
@@ -148,7 +150,7 @@ function zoneMap(selected, pick) {
   bandsEl.addEventListener('pointerup', e => { if (!e.isPrimary || !down) return; const slid = !dragged && Math.abs(e.clientY - down.y) > 20; down = null; if (dragged) { if (cur !== selected) pick(cur); } else if (!slid) choose(bandAt(e)); });
   bandsEl.addEventListener('pointercancel', e => { if (!e.isPrimary || !down) return; down = null; dragged = false; cur = selected; hov = -1; paintSel(bandOf(cur)); drawChips(); paintHover(); });
   bandsEl.addEventListener('pointerleave', () => { hov = -1; paintHover(); });
-  const step = d => { let i = bandOf(cur) + d; while (i >= 0 && i < NB && !bands[i].length) i += d; if (i >= 0 && i < NB) choose(i, false); };
+  const step = d => { let i = bandOf(cur) + d; while (i >= 0 && i < NB && !bands[i].length) i += d; if (i >= 0 && i < NB) choose(i, false); else toast(d > 0 ? 'This is the last zone. Press ◀ to go back' : 'This is the first zone. Press ▶ to go on'); };
   function paintHover() { btns.forEach((b, i) => b.classList.toggle('hov', i === hov && i !== bandOf(cur))); drawInfo(hov >= 0 ? hov : bandOf(cur)); }
   function drawInfo(i) { const o = i + MINO, b = bands[i]; const t = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(now + o * 3600000));
     info.replaceChildren(el('span', {}, el('b', {}, 'UTC' + (o < 0 ? '−' : '+') + Math.abs(o)), ' · it is ', el('b', {}, t), ' there'), el('span', { class: 'hint' }, b.slice(0, 3).map(x => zlabel(x.id)).join(', ') || 'No major cities')); }
