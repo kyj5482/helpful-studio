@@ -579,6 +579,8 @@ async function viewPoll(id, q) {
     // Scroll cue: when days overflow sideways, fade the right edge and say how many days are hidden (only while there is more to see).
     const vhint = el('p', { class: 'vhint nohint', 'aria-live': 'polite' }, '');
     const cue = () => { const over = grid.scrollWidth - grid.clientWidth > 4, more = over && grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 4; grid.classList.toggle('more', more); vhint.classList.toggle('nohint', !over);
+      // W67: a day cut by the left edge fades too, exactly as wide as what is left of it: a whole day (e.g. a saved time scrolled to the edge) is never dimmed.
+      const L = grid.getBoundingClientRect().left, cutBy = over && [...grid.children].map(c => c.getBoundingClientRect()).find(b => b.left < L - 4 && b.right > L); grid.classList.toggle('cut', !!cutBy); grid.style.setProperty('--cut', (cutBy ? Math.min(cutBy.right - L, grid.clientWidth * .12) : 0) + 'px');
       if (!over) return; const r = grid.getBoundingClientRect(), hid = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
       const lost = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 < r.left; }).length;
       vhint.textContent = more && lost ? '↔ ' + (hid + lost) + ' more day' + (hid + lost > 1 ? 's' : '') + ': swipe left or right' : more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — swipe' : 'Swipe') + ' sideways →' : '← Swipe back for earlier days'; };
