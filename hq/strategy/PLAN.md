@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-23 19:57 UTC; read §54, §60, §61 and §62 FIRST (§54 corrects site age + sitemap claim; §60 corrects '48 fires/day'); all other reviews (§10–§59) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-24 04:57 UTC; read §54, §61, §62 and §63 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§60) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,19 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 60. Review 2026-12-23 09:55 UTC (12-23 1:55 AM PT Wed) — PLANNER: the zero is real, and two of our own numbers were off
-(§58 moved to hq/archive/PLAN-reviews.md; W22-A is done, option B still waits for a real poll >30 days out.)
-Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none).
-CHECK 1, is the counter broken? The streak began right before many page changes (W17–W35), so a silent break was possible. LIVE, 7 page kinds x 390/1000 (HSQA UA): 14/14 loads sent exactly one /api/v with the right page word (and ref=search when given), HTTP 200, no console error. worker.test PASS. The filter that is live since 12-18 did count the 12-19 session. Limit: HSQA hits are dropped by design, so the last step (row written for a normal visitor) was not exercised today. Conclusion: 0 most likely means nobody came.
-CHECK 2, fires per day: hq/RUNLOCK history since 12-22 00:00 UTC has a lock every hour at :55 and none at :25. So the real cadence is ~24/day, not 48 as §32–§59 and asks.csv say. Cause of the silent :25 schedule unknown (agents cannot see it).
-CHECK 3, how much is an AlternativeTo listing worth? TimeOverlap (same job as ours, listed there 2026-03-07) has 0 likes and 0 comments after 9 months. One listing; traffic is not shown. So treat a listing as a link, not as a visitor source. The '+ 1 listing' ranges below stay unproven guesses.
-FOUND, search (2): own URL + name → 0 own; 5 of 9 results are GitHub repo pages with the same job (overlap-planner, meeting-poll, overlapwhen, two named 'overlap'), i.e. repo pages do surface for this query. Ours has no description, homepage or topics (API today: null, null, []). 'When2meet alternative different time zones no sign up' → 0 own; roundups (ClickUp, cal.com, Jotform, Rallly) + AlternativeTo pages.
-DECISION: the second founder ask is again the one word '해도 돼' (repo About), replacing '줄여' in messages; '줄여' stays open in asks.csv. Reason: it is the only discovery step agents can finish after one word. No proof it will rank: the evidence is that similar repos do.
-W36 (any fire, only after '해도 돼'): set description 'Overlap: Time Zone Meeting Poll. Free, no sign-up; every guest sees the times in their own zone', homepage /meet/, topics (meeting-poll, timezone, scheduling, when2meet-alternative, world-clock). Target: repo or site appears for the own-URL query within 14 days; if not, record that it did not help.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (0 known links; Google status unknown; repo About empty) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors: more funnel fixes cannot change the DAU number until someone arrives.
-Agents next: top product item in BRIEF (prefill 'Make a new poll'). Top lever = Search Console status + Request indexing.
-
 ## 61. Review 2026-12-23 14:55 UTC (12-23 6:55 AM PT Wed) — PLANNER: a search check with a control; our repo is found, but as a TAX project
 (§59 moved to hq/archive/PLAN-reviews.md; W31 is done.)
 Founder Slack 24 h: none (all 🤖); #3 moot (an open tax pull request); notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none).
@@ -106,3 +93,23 @@ MEASURE: views of the page and polls with ref=dst. KEEP if by 04-11 it has ≥20
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; DST page 0–200 and only around March; top end still ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged, one more entry: DST page → poll → guests. Metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one (① Search Console status + Request indexing ② '해도 돼'). Top lever = ①.
+
+## 63. Review 2026-12-24 04:57 UTC (12-23 8:55 PM PT Wed) — PLANNER: a real, current need our checker already answers but our page never names
+(§60 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI row 12-24: real polls 7d 0, votes 0; 12-23 = 0 human views, streak 4 (last 12-19); Crawlers none.
+W41 (12-24): kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Same as 12-23. IndexNow: /meet/dst/ was sent at its first deploy (12-23 21:03 UTC), status 200. 200 = received, not indexed.
+FOUND (pages read, 12-24): Canada's change on 2026-11-01 put calendar entries one hour late.
+ - Google has a user help page and an admin page only for this: events made before the rule change (BC 07-20, Alberta 09-08, Manitoba mid-October) show 1 h late from 11-01. It says it moves most of them back itself, but not series with exceptions, nor invitations from Outlook users.
+ - Microsoft: calendars and existing series need the new zones 'Pacific Time (British Columbia)', 'Mountain Time (Alberta)', 'Manitoba'.
+ - Calendly thread (859 views, 22 replies, from 07-08): BC treated as US Pacific; staff announced a BC fix 09-30, an Alberta zone was still pending then; one user reported a new problem 10-17. Current state NOT checked.
+WHY IT MATTERS HERE: part one (broken old entries) is served by Google and Microsoft. Part two is not: on 2027-03-14 the US moves and these provinces do not, so weekly US–Canada calls move by one hour, many for the first time.
+ LIVE check, /meet/dst/ at 390 px: Los Angeles+Vancouver, both ways round, and New York+Winnipeg+Edmonton are right (first Wednesday after = 03-17; back 11-10). But the page does not contain the words Vancouver, Calgary, Edmonton or Winnipeg without a visitor choosing them.
+W54 (next GROWTH fire; existing page only, so the E3 freeze holds):
+ 1. /meet/dst/: FAQ + JSON-LD 'Will my weekly call between the US and Vancouver, Calgary or Winnipeg move in March 2027?' with the dates, and one ready link that opens the checker with Los Angeles + Vancouver. Edit build_dst.py, not the built table.
+ 2. FAQ 'Why does my meeting with Vancouver, Calgary or Winnipeg show one hour late?' = short answer + links to the Google and Microsoft pages. We explain; we do not claim to fix calendars. Re-read both pages first.
+ 3. BC wording as in W31 ('As of December 2026 … no reversal has been decided'); add the page to bcrule.test.py's file list. One line in llms.txt; link from guide 22.
+ Target: FAQ present on LIVE, dates equal to zoneinfo, qa-all green. Result measure = the W46 rule (≥20 human views or ≥1 search visit by 04-11).
+AGAINST IT: nobody finds the page today, so this changes 0 views now. It is one fire, and it makes the page more specific than the help pages that fill the general query.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
