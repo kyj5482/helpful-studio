@@ -563,3 +563,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-24 04:04 UTC QA/W53: time cells of organizer and guest by touch at 390 (emulated iPhone, faked API): quick, 0.9 s, 1.5 s and slipping taps, swipes, two fingers, grips; screenshots read.
   Leak: a tap over 0.6 s or slipping 8 px was dropped without a word; a slipping tap on a grip did nothing.
   Fix: same cell and < 20 px = a tap, however long. Guard: slowtap.playwright (FAIL pre-fix, PASS fix). Open: not felt on a real phone.
+- 2026-12-24 06:04 UTC GROWTH/W54: /meet/dst/ FAQ at 390/1000, screenshots read.
+  Leak: a ready example link in the FAQ would change the checker far above, so the visitor would see nothing happen.
+  Fix: a.try links also bring the checker into view and move focus there. Guard: dstpage.playwright (same link pressed twice).
