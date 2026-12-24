@@ -5,7 +5,8 @@ const {chromium}=require('playwright');const B=process.argv[2]||'https://kyj5482
 let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};const U=B+'meet/dst/',NY='#c=America/New_York,America/Los_Angeles,Europe/London,Asia/Seoul&d=3&t=540';
 (async()=>{const b=await chromium.launch();
 await Promise.all([[390,844],[1000,900]].map(async([w,h])=>{
-  const c=await b.newContext({viewport:{width:w,height:h},timezoneId:'America/Chicago',permissions:['clipboard-read','clipboard-write'],deviceScaleFactor:1});const hits=[];await c.route('**/api/v?**',r=>{hits.push(new URL(r.request().url()).search);r.fulfill({status:204,body:''})});
+  // own browser per width: windows of one browser share the clipboard, so 390 could read what 1000 copied (12-24)
+  const b=await chromium.launch(),c=await b.newContext({viewport:{width:w,height:h},timezoneId:'America/Chicago',permissions:['clipboard-read','clipboard-write'],deviceScaleFactor:1});const hits=[];await c.route('**/api/v?**',r=>{hits.push(new URL(r.request().url()).search);r.fulfill({status:204,body:''})});
   const p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
   const list=()=>p.$$eval('#list li',l=>l.map(x=>[...x.children].map(y=>y.textContent)));
   await p.goto(U+'?ref=reddit');await p.waitForSelector('#list li');
@@ -20,7 +21,7 @@ await Promise.all([[390,844],[1000,900]].map(async([w,h])=>{
   await p.click('#zs button:has-text("Seoul")');ok((await list()).some(x=>x.some(s=>/^New York: /.test(s)))&&await p.evaluate(()=>document.activeElement.textContent)==='Seoul',w+' tap a city = set there; New York moves; focus kept');
   await p.click('#days button:has-text("Fri")');await p.click('#tp');await p.fill('#q','barcelona');await p.keyboard.press('Enter');
   ok(/Every Fri at 9:30 AM Seoul time/.test(await p.textContent('#sum'))&&(await p.textContent('#zs')).includes('Barcelona'),w+' day, time, typed city: '+await p.textContent('#sum'));
-  await p.click('#cpl');const url=await p.evaluate(()=>navigator.clipboard.readText()),L1=JSON.stringify(await list());await p.click('#cpd');const txt=await p.evaluate(()=>navigator.clipboard.readText());
+  await p.click('#cpl');await p.waitForFunction(()=>/Copied ✓/.test(document.querySelector('#cpl').textContent),null,{timeout:4000}).catch(()=>{});const url=await p.evaluate(()=>navigator.clipboard.readText()),L1=JSON.stringify(await list());await p.click('#cpd');await p.waitForFunction(()=>/Copied ✓/.test(document.querySelector('#cpd').textContent),null,{timeout:4000}).catch(()=>{});const txt=await p.evaluate(()=>navigator.clipboard.readText());
   ok(txt.startsWith('Every Fri at 9:30 AM Seoul time. Local times that change:\nFrom ')&&txt.includes(url),w+' copied dates carry the link');
   const p2=await c.newPage();await p2.goto(url);await p2.waitForSelector('#list li');ok(JSON.stringify(await p2.$$eval('#list li',l=>l.map(x=>[...x.children].map(y=>y.textContent))))===L1&&(await p2.textContent('#zs')).includes('Barcelona'),w+' link reopens the same check');await p2.close();
   const href=await p.getAttribute('#poll','href');ok(/ref=dst#\/\?tz=Asia%2FSeoul&g=America%2FNew_York/.test(href)&&href.includes('k=Barcelona'),w+' poll link '+href);
@@ -39,6 +40,6 @@ await Promise.all([[390,844],[1000,900]].map(async([w,h])=>{
   // the clock card hands its choice over
   await p.goto(B+'meet/clock/#c=Europe/London,America/New_York');await p.waitForSelector('#dstl li');await p.click('#dstw button:has-text("Tue")');await p.click('#cvq button:has-text("3 PM")');const cl=await p.$$eval('#dstl li b',l=>l.map(x=>x.textContent));await p.click('#dstmore');await p.waitForSelector('#list li');
   ok(/Every Tue at 3:00 PM London time/.test(await p.textContent('#sum'))&&JSON.stringify((await list()).map(x=>x[0]))===JSON.stringify(cl),w+' clock card → same check here');
-  ok(!errs.length,w+' no errors '+errs.join(' | '));await c.close()}));
+  ok(!errs.length,w+' no errors '+errs.join(' | '));await b.close()}));
 const c=await b.newContext({javaScriptEnabled:false});const p=await c.newPage();await p.goto(U);ok(await p.isVisible('table')&&!await p.isVisible('#tool')&&(await p.locator('tbody tr').count())>=3,'without JavaScript: table, no dead controls');
 await b.close();console.log(bad?'FAIL '+bad:'PASS');process.exit(bad?1:0)})();

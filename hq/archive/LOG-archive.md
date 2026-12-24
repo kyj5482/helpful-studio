@@ -199,3 +199,4 @@
 - 2026-12-23 17:55 UTC PRODUCT: W44 'Every 30 min' keeps the organizer's marked hours, no hidden night times are sent, focus stays put while creating a poll; LIVE 55/55.
 - 2026-12-23 18:55 UTC QA/TRUST: regression clean; W45 hours marked by hand survive guest, zone and day changes, an added day gets hours; LIVE 55/56 + 1 slow page load re-run PASS.
 - 2026-12-23 19:55 UTC PLANNER §62: no equal found to our recurring-meeting DST check → own page /meet/dst/ queued as W46 (one exception to the page freeze); docs only.
+- 2026-12-23 20:55 GROWTH: W46 /meet/dst/ live, shared logic in meet/zones.js; LIVE 57/57.

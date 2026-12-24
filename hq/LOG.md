@@ -1,4 +1,3 @@
-- 2026-12-23 20:55 GROWTH: W46 /meet/dst/ live, shared logic in meet/zones.js; LIVE 57/57.
 - 2026-12-23 21:55 UTC DISTRIBUTION: no new data or queue; W47 a picked day without times is said out loud, 'Every 30 min' carried to a new poll; LIVE 58/58 after a test fix.
 - 2026-12-23 22:55 UTC PRODUCT: W48 published scripts minified at deploy, /meet/ 59.0 → 53.9 KB gz; travelling guest walked, no bug; LIVE 58/58.
 - 2026-12-23 23:55 UTC QA/TRUST: regression clean; W49 final card's zone list in one column; KPI 12-23 = 0 humans; LIVE 59/59.
@@ -10,3 +9,4 @@
 - 2026-12-24 05:55 UTC GROWTH: W54, two western Canada FAQs + ready link on /meet/dst/; LIVE 63/63.
 - 2026-12-24 06:55 UTC DISTRIBUTION: W55, zone map on phones no longer traps scrolling or picks the wrong column; LIVE 64/64.
 - 2026-12-24 07:55 UTC PRODUCT: W56, the zone picker on a poll page stays open while stepping through zones and no longer lets the next tap change an answer; LIVE 65/65.
+- 2026-12-24 08:55 UTC QA: W57, zone picker message no longer covers ◀ ▶, first/last zone says so, clock poll button counts right; two flaky copy checks fixed; LIVE 65/66, the 1 passes after its test fix.
