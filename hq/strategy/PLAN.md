@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-24 10:10 UTC; read §54, §62, §63 and §64 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§61) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-24 09:55 UTC; read §54, §62, §63 and §64 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§61) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -96,7 +96,7 @@ Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
 
-## 64. Review 2026-12-24 10:10 UTC (12-24 2:10 AM PT Thu) — PLANNER: what a launch post is worth (peer data), so what we should expect from ours
+## 64. Review 2026-12-24 09:55 UTC (12-24 1:55 AM PT Thu) — PLANNER: what a launch post is worth (peer data), so what we should expect from ours
 (§61 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. No new KPI data since §63 (row 12-24: real polls 7d 0; 12-23 = 0 human views, streak 4; Crawlers none). The 05:56 kpi run log prints today's partial views too: none so far.
 W41 already done today, but both queries were repeated in the search tool's slower, fresher mode: ours 0 pages, control 2. So a stale quick index does not explain our 0. Still not Google.
