@@ -20,13 +20,14 @@ function draw(){pollLink();
     const sign=o<0?'−':'+',ao=Math.abs(o);
     row.innerHTML='<div class="city"></div><div class="time"></div><div class="bar"><i></i></div>';
     const ce=row.querySelector('.city');
-    if(editing===z){const inp=Object.assign(document.createElement('input'),{type:'text',className:'nmi',value:names[z]||'',maxLength:24,placeholder:'Name, e.g. Mina',autocomplete:'off'});inp.setAttribute('aria-label','Person in '+city+' (optional)');let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const v=clean(inp.value);if(v)names[z]=v;else delete names[z]}editing=null;save();draw()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)};inp.onblur=()=>fin(true);ce.append(inp);setTimeout(()=>inp.focus(),0)}
-    else{ce.append(names[z]?names[z]+' · '+city:city);const nb=document.createElement('button');nb.type='button';nb.className='nm';nb.textContent=names[z]?'Edit name':'+ Name';nb.setAttribute('aria-label',(names[z]?'Edit the name for ':'Add a person’s name for ')+city);nb.onclick=()=>{editing=z;draw()};setTimeout(()=>ce.append(nb),0)}
+    if(editing===z){const inp=Object.assign(document.createElement('input'),{type:'text',className:'nmi',value:names[z]||'',maxLength:24,placeholder:'Name, e.g. Mina',autocomplete:'off'});inp.setAttribute('aria-label','Person in '+city+' (optional)');let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const v=clean(inp.value);if(v)names[z]=v;else delete names[z]}editing=null;save();if(ok==='blur')later();else draw()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)};inp.onblur=()=>fin('blur');ce.append(inp)}
+    else ce.append(names[z]?names[z]+' · '+city:city);
     ce.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{weekday:'short',month:'short',day:'numeric'})+' · UTC'+sign+Math.floor(ao/60)+(ao%60?':'+String(ao%60).padStart(2,'0'):'')+(rel?' · '+rel:'')}));
+    if(editing!==z){const nb=document.createElement('button');nb.type='button';nb.className='nm';nb.textContent=names[z]?'Edit name':'+ Name';nb.setAttribute('aria-label',(names[z]?'Edit the name for ':'Add a person’s name for ')+city);nb.onclick=()=>{editing=z;draw()};ce.append(nb)}
     const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)[0]}));
     row.querySelector('i').style.left=((p.hour%24)*60+p.minute)/14.4+'%';
     if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{zones.splice(i,1);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
-    box.append(row)});
+    row.dataset.z=z;box.append(row);if(editing===z)row.querySelector('.nmi').focus()});
   $('shl').textContent=conv?'Showing the converted time (move the slider to go back to now)':'Time shift: '+(shift===0?'now':(shift>0?'+':'−')+Math.floor(Math.abs(shift)/60)+' h'+(Math.abs(shift)%60?' '+Math.abs(shift)%60+' min':''));$('sh').value=shift}
 const q=$('q'),res=$('res');let hl=0,list=[];
 const typed=(c,s)=>cityMatch(c[0],s,c[1])[1];// other city of this zone that was typed, or ''
@@ -42,8 +43,19 @@ q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.key==='ArrowDown'){hl=Math.mi
 $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=>{shift=0;conv=null;draw()};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(conv){shift=Math.round((conv.ms-Math.floor(Date.now()/60000)*60000)/60000);conv=null}shift=Math.max(-720,Math.min(1440,shift+ +b.dataset.d));draw()});
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
 $('share').onclick=async e=>{save();try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied ✓'}catch{e.target.textContent='Copy from address bar'}setTimeout(()=>e.target.textContent='Copy link',1800)};
-function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;if(conv)cvApply(false);else draw()};w.append(b)})}
-const _draw=draw;draw=function(){_draw();chipsDraw()};
+function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.dataset.z=z;b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;if(conv)cvApply(false);else draw()};w.append(b)})}
+// A redraw replaces every row. So: one that nobody pressed for waits until the press is over (else the click is lost), and the focused button is found again afterwards.
+let held=false,due=false,drawn=0,rt=0;
+const release=()=>{clearTimeout(rt);held=false;if(due)draw()},later=()=>{due=true;setTimeout(()=>{if(due&&!held)draw()},0)};
+addEventListener('pointerdown',()=>{clearTimeout(rt);held=true},true);
+addEventListener('click',()=>{if(held)release()});
+for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{clearTimeout(rt);rt=setTimeout(release,ev==='pointerup'?300:0)},true);// no click follows a drag or a scroll; after a touch the click comes a little later
+const _draw=draw;draw=function(){
+  const a=document.activeElement,h=a.closest('[data-z]'),box=h&&h.parentNode,i=h?[...box.children].indexOf(h):0,rm=a.className==='rm';
+  due=false;drawn=Math.floor(Date.now()/60000);_draw();chipsDraw();
+  if(!h||editing)return;
+  const n=[...box.children].find(x=>x.dataset.z===h.dataset.z)||box.children[Math.min(i,box.children.length-1)];
+  if(n)(n.matches('button')?n:rm&&n.querySelector('.rm')||n.querySelector('.nm')).focus({preventScroll:true})};
 // Custom date/time steppers (no native date/time inputs): cv = wall-clock date + minutes in the chosen city.
 const cv=(()=>{const n=parts(Date.now(),zones[0]);return{y:n.year,m:n.month,d:n.day,min:(n.hour%24)*60+Math.round(n.minute/15)*15}})();
 function cvFmt(){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d));$('cvd').textContent=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});const h=Math.floor(cv.min/60),mi=cv.min%60;$('cvt').textContent=((h+11)%12+1)+':'+String(mi).padStart(2,'0')+(h<12?' AM':' PM');document.querySelectorAll('#cvq button').forEach(b=>{const on=+b.dataset.h*60===cv.min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
@@ -57,7 +69,7 @@ document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cv
 cvFmt();
 $('cvgo').onclick=()=>cvApply(true);
 $('cvx').onclick=()=>{conv=null;shift=0;draw()};
-save();draw();if(H0==='#dst')requestAnimationFrame(()=>$('dst').scrollIntoView({block:'start'}));setInterval(()=>{if(shift===0&&!conv&&!editing)draw()},15000);
+save();draw();if(H0==='#dst')requestAnimationFrame(()=>$('dst').scrollIntoView({block:'start'}));setInterval(()=>{if(shift===0&&!conv&&!editing&&Math.floor(Date.now()/60000)!==drawn)later()},15000);
 
 // Installable + offline: the shared /meet/ service worker also caches this page (passes everything through while online).
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').then(r=>{const w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage('refresh')}).catch(()=>{})});
