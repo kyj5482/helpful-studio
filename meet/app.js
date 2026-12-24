@@ -447,6 +447,8 @@ async function viewPoll(id, q) {
   const seek = (vs, n) => vs.find(v => v.name === n) || vs.find(v => v.name.toLowerCase() === n.trim().toLowerCase());
   if (q.get('as')) { const v = seek(votes, q.get('as')); if (v) q.set('as', v.name); }
   const asName = q.get('as') || ls('name');
+  // W62: a personal link for someone else, opened where another guest already answered: two people. Without this the main button moved (deleted) the first answer.
+  const before = q.get('as') && ls('name') !== q.get('as') ? ls('name') : '';
   // 12-22: a poll stays open for days, but passed times were still offered, ranked first in 'Best times' and e-mailed. Only coming times are shown; stored answers are untouched.
   const up = s => !!s && Date.parse(s) > Date.now(), coming = () => poll.slots.filter(up);
   // 12-22 W22: polls stop opening 30 days after the last activity; say so only when a time is later than that. No `closes` from the API → say nothing.
@@ -454,18 +456,28 @@ async function viewPoll(id, q) {
   const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.filter(up).forEach(s => mine.add(s));
   // Saved state: the bar shows 'Saved ✓' while name + picks equal what the server has; any change turns it back into 'Save N times'.
   const sig = () => name.value.trim() + '|' + [...mine].sort().join(',') + '|' + tz; let savedSig = ''; pre.forEach(i => up(poll.slots[i]) && mine.add(poll.slots[i]));
-  let quick = !isOrg && !!q.get('as') && pre.some(i => up(poll.slots[i])) && !poll.finalSlot ? 'ask' : '';
-  const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => { mode = ''; updBar(); } });
+  // W62: the email link opened again (or reloaded) after a yes: say it is saved instead of asking again with 'Nothing is saved'.
+  const preUp = pre.map(i => poll.slots[i]).filter(up), had = !!mv && preUp.length > 0 && preUp.every(s => mv.slots.includes(s));
+  let quick = !isOrg && !!q.get('as') && preUp.length && !poll.finalSlot ? had ? 'had' : 'ask' : '';
+  // W62: a forwarded personal link: times loaded from Mina's answer (given on another device) leave the grid when another name is typed, and come back with hers.
+  let theirs = mv && ls('name') !== mv.name ? mv.slots.filter(s => up(s) && !preUp.includes(s)) : [], off = null, told = false;
+  function notTheirs() {
+    if (!theirs.length) return; const same = name.value.trim().toLowerCase() === mv.name.toLowerCase(); if (same === !off) return;
+    const ch = same ? off : theirs.filter(s => mine.has(s)); off = same ? null : ch;
+    ch.forEach(s => { same ? mine.add(s) : mine.delete(s); const b = root.querySelector('.slot[data-s="' + s + '"]'); if (b) { b.classList.toggle('mine', same); b.setAttribute('aria-pressed', same); } });
+    if (!same && ch.length && !told) { told = true; toast('Those were ' + mv.name + '’s times. Pick your own'); }
+  }
+  const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => { mode = ''; notTheirs(); updBar(); } });
   // Answers are stored per name: a name not known to be yours is checked first; replacing takes a second tap.
   // W30: a guest on a second device used to lose the picks saved on the first; 'That's me' brings them back onto the grid (nothing is saved until Save).
   let dupName = '', dupFor = '', claimed = ''; const dupTxt = el('span'), dupMsg = el('p', { class: 'dup', role: 'status' }, dupTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => {
     const v = seek(votes, dupName); if (v) v.slots.filter(up).forEach(s => mine.add(s)); name.value = claimed = dupName; dupFor = ''; mode = 'add'; draw(); saveBtn.focus(); } }, 'That’s me: keep those too'), ' Not you? Add an initial to your name.');
   // W24: a new name in the box is either a typo fix (the old answer moves) or a second person on this device (both stay): the guest says which.
-  let mode = ''; const fixFrom = () => { const o = ls('name'), n = name.value.trim(); return mode !== 'add' && n && o && n !== o && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
+  let mode = ''; const fixFrom = () => { const o = ls('name'), n = name.value.trim(); return mode !== 'add' && n && o && n !== o && !(o === before && n === q.get('as')) && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
   const fixTxt = el('span'), fixMsg = el('p', { class: 'dup fix', role: 'status' }, fixTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => { mode = 'add'; saveBtn.click(); } }, 'Someone else? Add them too'));
   async function send(n) {
     const o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: tz === MY_TZ ? RAW_TZ : tz, slots: [...mine], ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
-    if (r.renamed) ls('was', o); ls('name', n); ls('vkey', r.key || '');
+    theirs = []; if (r.renamed) ls('was', o); ls('name', n); ls('vkey', r.key || '');
     const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig();
     toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
@@ -476,7 +488,7 @@ async function viewPoll(id, q) {
     g.forEach(z => u.append('g', z)); [o, ...g].forEach(z => NICK[z] && u.append('k', NICK[z])); if (!/^Meeting$| · .* meeting$/.test(poll.title)) u.append('t', poll.title);
     return el('a', { href: BASE + '#/?' + u, class: 'calbtn' }, 'Make a new poll'); };
   const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === LS.getItem('name_' + id); } catch { return n === q.get('as'); } };
-  if (mv && !pre.length) savedSig = sig();
+  if (mv && (!pre.length || had)) savedSig = sig();
   const root = el('div'); const bar = el('div', { class: 'bar' });
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
   let paint = null, noneArm = false;
@@ -510,6 +522,7 @@ async function viewPoll(id, q) {
     if (!quick) return '';
     const picks = pre.map(i => poll.slots[i]).filter(up);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + (ls('name') || asName)), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
+    if (quick === 'had') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Already saved, ' + asName), el('p', {}, 'You said yes to:'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration))))), el('p', { class: 'hint' }, 'Changed your mind? Change your times below and press Save.'));
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
       try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
