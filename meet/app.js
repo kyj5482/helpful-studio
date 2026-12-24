@@ -201,6 +201,8 @@ const _fmt = {}; function localMin(ms, tz) { const f = _fmt[tz] ||= new Intl.Dat
 function fitOf(ms, tz) { const m = localMin(ms, tz); return (m >= 480 && m < 1260) ? 2 : ((m >= 420 && m < 480) || (m >= 1260 && m < 1350)) ? 1 : 0; }
 const FITNAME = ['night', 'early/late', 'comfortable'];
 const durFmt = m => (m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min');
+let keepDraft = null;
+document.addEventListener('visibilitychange', () => { if (document.hidden) keepDraft?.(); }); addEventListener('pagehide', () => keepDraft?.());
 function viewHome() {
   const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '';
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
@@ -213,7 +215,12 @@ function viewHome() {
     const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; if (pq.get('s') === '30') st.step = 30; again = (pq.get('t') || '').slice(0, 120);
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
-  const fromLink = st.guests.length > 0;
+  // W69: a phone drops a tab in the background, and a reload threw the half-made poll away. The unfinished form is kept in this tab only (sessionStorage) and comes back on the same address.
+  const at = 'draft:' + location.hash.replace(/^#\/?$/, ''), dropDraft = () => { try { sessionStorage.removeItem(at); } catch {} }, snap = () => JSON.stringify({ tz: st.tz, guests: st.guests, step: st.step, dur: st.dur, allHours: st.allHours, touched: st.touched, dates: [...st.dates].sort(), avail: st.touched ? [...st.avail].sort() : [], title: title.value, nick: [st.tz, ...st.guests].map(z => [z, NICK[z] || '']) });
+  let back = null; try { const d = JSON.parse(sessionStorage.getItem(at)); if (d && ZINFO[d.tz] && d.guests.every(z => ZINFO[z])) {
+    const today = TZ.dateKey(new Date().toISOString(), d.tz), on = d.dates.filter(x => x >= today), av = d.avail.filter(k => on.includes(k.split('|')[0]));
+    Object.assign(st, { tz: d.tz, guests: d.guests, step: d.step, dur: d.dur, allHours: d.allHours, touched: d.touched && on.length > 0, avail: new Set(av) }); again = d.title; d.nick.forEach(([z, n]) => { if (n) NICK[z] = n; else delete NICK[z]; }); back = on; } } catch {}
+  const fromLink = !back && st.guests.length > 0;
   const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, id: 'title', value: again, 'aria-label': 'Meeting name (optional)' });
   const summary = el('p', { class: 'hint' }), miss = el('p', { class: 'anote miss', role: 'status', hidden: true }), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => (Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM');
@@ -387,12 +394,12 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail(missing(s.on) || 'Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
   // visitors from a guide / city-pair link arrive with guests set and days + hours auto-filled: say so and offer a jump to the grid (Create sits right below it)
-  const linkCue = fromLink ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.'), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : null;
+  const linkCue = fromLink ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.'), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : back ? el('p', { class: 'linkcue', role: 'status' }, el('span', {}, '✓ Your unfinished poll is still here.'), el('button', { type: 'button', class: 'chipb', onclick: async () => { keepDraft = null; dropDraft(); await render(); scrollTo(0, 0); land('#app h2'); } }, 'Start over')) : null;
   const root = el('div', {}, myPollsCard(),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), linkCue, gbox,
       el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); kept(); drawG(); cal.redraw(); refresh(true); })), 'meet_s2'),
@@ -403,7 +410,9 @@ function viewHome() {
   fc.onclick = () => miss.hidden ? go.click() : miss.scrollIntoView({ block: 'center' }); // W47: the note about an empty day is read before the poll is made
   document.body.append(fc);
   if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { for (const e of es) { if (e.target === card4) vis4 = e.isIntersecting; else visGo = e.isIntersecting; } fcUpd(); }); io.observe(card4); io.observe(go); }
-  setDays(wk(0));   drawG(); return root;
+  if (back && back.length) { back.forEach(d => st.dates.add(d)); seenDays = new Set(back); cal.show(); refresh(true); } else setDays(wk(0));
+  drawG(); const fresh = back ? '' : snap(); keepDraft = () => { try { const s = snap(); s === fresh ? dropDraft() : sessionStorage.setItem(at, s); } catch {} };
+  return root;
 }
 
 // ---------- "Your polls on this device" (localStorage only; nothing is sent anywhere) ----------
@@ -733,6 +742,7 @@ async function viewPoll(id, q) {
 }
 
 async function render() {
+  keepDraft?.(); keepDraft = null;
   const poll = /^#\/p\//.test(location.hash); document.getElementById('hero').style.display = poll ? 'none' : ''; document.getElementById('lead').style.display = poll ? 'none' : ''; document.getElementById('faq').style.display = poll ? 'none' : '';
   document.querySelectorAll('.bar, .fcta').forEach(b => b.remove());
   const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)$/);
