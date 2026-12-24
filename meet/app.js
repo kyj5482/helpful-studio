@@ -23,7 +23,9 @@ const STEP_SENT = new Set(); function stepBeacon(p) { if (!window.MEET_API || ST
 const trackStep = (card, p) => { for (const ev of ['click', 'pointerup', 'input', 'keydown']) card.addEventListener(ev, () => stepBeacon(p), { capture: true, passive: true }); return card; };
 if (!window.MEET_API) document.getElementById('modeNote').textContent = 'Preview mode: polls are saved only in this browser until the server is connected.';
 const BASE = location.origin + location.pathname;
-let toastT; function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
+// W57: a message shows at the top when the button just pressed sits where it would normally appear (it hid ◀ ▶ on phones).
+let toastT, tapY = 0; addEventListener('pointerdown', e => { tapY = e.clientY; }, true); addEventListener('keydown', () => { tapY = 0; }, true);
+function toast(m) { const t = document.getElementById('toast'), k = document.activeElement, r = !tapY && k !== document.body && k?.getBoundingClientRect(), y = innerHeight - (r ? r.top + r.height / 2 : tapY); t.classList.toggle('up', y > 65 && y < 180); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
 // 12-22 W23: many in-app browsers have no clipboard API or refuse it. Try it, then the old copy command; true only when something was really copied.
 async function copyOut(plain, html) {
   try { if (html) await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); else await navigator.clipboard.writeText(plain); return true; } catch {}
@@ -140,18 +142,20 @@ function zoneMap(selected, pick) {
   btns.forEach(b => bandsEl.append(b)); map.append(svg, bandsEl);
   const info = el('div', { class: 'zinfo' }), chips = el('div', { class: 'chipsrow' });
   function bandAt(e) { const r = bandsEl.getBoundingClientRect(); return Math.min(NB - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * NB))); }
+  // The zone is set when the finger or mouse lets go, never half-way: setting it redraws the map and would end the drag. pointercancel = the page scrolled, so nothing was chosen.
   let down = null, dragged = false;
-  bandsEl.addEventListener('pointerdown', e => { down = { x: e.clientX }; dragged = false; bandsEl.setPointerCapture(e.pointerId); });
-  bandsEl.addEventListener('pointermove', e => { const i = bandAt(e); if (down) { if (Math.abs(e.clientX - down.x) > 8) { dragged = true; choose(i, true); } } else if (i !== hov) { hov = i; paintHover(); } });
-  bandsEl.addEventListener('pointerup', e => { if (down && !dragged) choose(bandAt(e), false); else if (dragged) { clearTimeout(wrap._t); pick(cur); } down = null; });
+  const paintSel = i => btns.forEach((b, j) => b.classList.toggle('sel', j === i));
+  bandsEl.addEventListener('pointerdown', e => { if (!e.isPrimary) return; down = { x: e.clientX, y: e.clientY }; dragged = false; bandsEl.setPointerCapture(e.pointerId); });
+  bandsEl.addEventListener('pointermove', e => { if (!e.isPrimary) return; const i = bandAt(e); if (down) { if (dragged || Math.abs(e.clientX - down.x) > 8) { dragged = true; choose(i, true); } } else if (i !== hov) { hov = i; paintHover(); } });
+  bandsEl.addEventListener('pointerup', e => { if (!e.isPrimary || !down) return; const slid = !dragged && Math.abs(e.clientY - down.y) > 20; down = null; if (dragged) { if (cur !== selected) pick(cur); } else if (!slid) choose(bandAt(e)); });
+  bandsEl.addEventListener('pointercancel', e => { if (!e.isPrimary || !down) return; down = null; dragged = false; cur = selected; hov = -1; paintSel(bandOf(cur)); drawChips(); paintHover(); });
   bandsEl.addEventListener('pointerleave', () => { hov = -1; paintHover(); });
-  const step = d => { let i = bandOf(cur) + d; while (i >= 0 && i < NB && !bands[i].length) i += d; if (i >= 0 && i < NB) choose(i, false); };
+  const step = d => { let i = bandOf(cur) + d; while (i >= 0 && i < NB && !bands[i].length) i += d; if (i >= 0 && i < NB) choose(i, false); else toast(d > 0 ? 'This is the last zone. Press ◀ to go back' : 'This is the first zone. Press ▶ to go on'); };
   function paintHover() { btns.forEach((b, i) => b.classList.toggle('hov', i === hov && i !== bandOf(cur))); drawInfo(hov >= 0 ? hov : bandOf(cur)); }
   function drawInfo(i) { const o = i + MINO, b = bands[i]; const t = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(now + o * 3600000));
     info.replaceChildren(el('span', {}, el('b', {}, 'UTC' + (o < 0 ? '−' : '+') + Math.abs(o)), ' · it is ', el('b', {}, t), ' there'), el('span', { class: 'hint' }, b.slice(0, 3).map(x => zlabel(x.id)).join(', ') || 'No major cities')); }
   function drawChips() { const i = bandOf(cur); chips.replaceChildren(...bands[i].slice(0, 14).map(x => { const f = x.off % 1 ? ' (UTC' + (x.off < 0 ? '−' : '+') + Math.floor(Math.abs(x.off)) + ':' + String(Math.round(Math.abs(x.off) % 1 * 60)).padStart(2, '0') + ')' : ''; return el('button', { type: 'button', class: 'chipb' + (x.id === cur ? ' on' : ''), onclick: () => { cur = x.id; pick(x.id); } }, zlabel(x.id) + f); })); }
-  function choose(i, quiet) { const b = bands[i]; if (!b.length) { hov = i; paintHover(); return; } const keep = b.find(x => x.id === cur); cur = keep ? keep.id : b[0].id; btns.forEach((bt, j) => bt.classList.toggle('sel', j === i)); drawChips(); drawInfo(i); if (!keep) { if (quiet) { wrap.dispatchEvent(new CustomEvent('zone', { detail: cur })); } else pick(cur); } }
-  wrap.addEventListener('zone', e => { clearTimeout(wrap._t); wrap._t = setTimeout(() => pick(e.detail), 450); });
+  function choose(i, quiet) { const b = bands[i]; if (!b.length) { hov = i; paintHover(); return; } const keep = b.find(x => x.id === cur); cur = keep ? keep.id : b[0].id; paintSel(i); drawChips(); drawInfo(i); if (!keep && !quiet) pick(cur); }
   btns[bandOf(cur)]?.classList.add('sel'); drawChips(); drawInfo(bandOf(cur));
   const nav = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => step(-1) }, '◀ Earlier zone'), el('button', { type: 'button', class: 'sec', onclick: () => step(1) }, 'Later zone ▶'));
   wrap.append(map, nav, info, chips); return wrap;
@@ -161,6 +165,11 @@ function zoneMap(selected, pick) {
 // 12-20 P1: 'today'/'past' follow the organizer's chosen time zone (tzOf), not the browser date — an LA browser choosing Seoul at 11 PM Sat must see Sat as past.
 // 12-23 W43: both time grids listened to pointer events only, so Space, Enter and a screen reader's click could not mark a time.
 // A click that follows a pointer press was already handled there; any other click flips the cell.
+// Touch: a tap flips the cell however long the finger rests, also when it slips a little inside the cell. A scroll never does: the browser then sends pointercancel. Mouse and pen paint instead.
+function taps(grid, sel, flip) { let tp = null; const at = e => document.elementFromPoint(e.clientX, e.clientY)?.closest(sel);
+  grid.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const b = e.target.closest(sel); tp = b && e.isPrimary ? { b, x: e.clientX, y: e.clientY } : null; });
+  grid.addEventListener('pointerup', e => { const o = tp; tp = null; if (o && e.pointerType === 'touch' && Math.hypot(e.clientX - o.x, e.clientY - o.y) < 20 && at(e) === o.b) flip(o.b); });
+  grid.addEventListener('pointercancel', () => { tp = null; }); }
 function keyClicks(grid, sel, flip) { let pt = -1e9; for (const ev of ['pointerdown', 'pointerup']) grid.addEventListener(ev, e => { pt = e.timeStamp; }, true);
   grid.addEventListener('click', e => { e.preventDefault(); const b = e.target.closest(sel); if (b && e.timeStamp - pt > 800) flip(b); }); }
 // Redrawing removes the focused button, which sent keyboard users back to the top of the page: focus the button in the same place again.
@@ -292,25 +301,28 @@ function viewHome() {
     const { days, rows } = cells(); gridBox.replaceChildren();
     if (!days.length) { gridBox.append(el('p', { class: 'hint' }, 'Pick at least one day above to see the grid.')); return; }
     for (const k of [...st.avail]) { const [d, t] = k.split('|'); if (!st.dates.has(d)) st.avail.delete(k); }
-    const gz = st.guests.slice(0, 3);
+    // W60: a cell has room for three lines. With 4+ guests it names the two cities the hour suits least + how many are asleep (or '+N'); the first three were shown before, so a sleeping 4th guest was never named.
+    const many = st.guests.length > 3, gz = many ? st.guests : st.guests.slice(0, 3);
+    const inCell = ms => { if (!many) return [gz, '']; const fs = gz.map(g => fitOf(ms, g)), worst = gz.map((g, i) => i).sort((a, b) => fs[a] - fs[b] || a - b).slice(0, 2).sort((a, b) => a - b), n = fs.filter(f => !f).length; return [worst.map(i => gz[i]), n ? n + ' asleep' : '+' + (gz.length - 2)]; };
     // Guest's local weekday when it differs from the organizer's column date (e.g. Seoul Mon 9 AM = Chicago 'Sun 6p').
     const gday = (ms, d, g) => { const iso = new Date(ms).toISOString(); if (TZ.dateKey(iso, g) === d) return ''; const wd = TZ.fmtDay(iso, g).split(',')[0]; return narrow ? (gz.length > 2 ? '' : wd.slice(0, 2) + ' ') : wd + ' '; };
     const narrow = days.length <= 5 && innerWidth < 640; // 3 guests in a 390px cell: no room for the day (cell title has the full date)
-    const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep')] : '');
+    const legend = el('p', { class: 'hint' }, st.guests.length ? 'Colors show how the hour feels for ALL your guests: ' : 'Add guest time zones above to see which hours suit everyone. ', st.guests.length ? [el('span', { class: 'tag g2' }, '● comfortable 8a–9p'), el('span', { class: 'tag g1' }, '● early/late'), el('span', { class: 'tag g0' }, '● someone is asleep'), many ? ' Each hour names the two cities it suits least.' : ''] : '');
     const grid = el('div', { class: 'agrid' + (days.length <= 5 && innerWidth < 640 ? ' fit' : ''), style: 'grid-template-columns:' + (days.length <= 5 && innerWidth < 640 ? '46px repeat(' + days.length + ',minmax(0,1fr))' : '70px repeat(' + days.length + ',minmax(104px,1fr))') });
     grid.append(el('div', { class: 'ah' }, ''), ...days.map(d => { const dt = new Date(d + 'T12:00:00Z'), f = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(dt); return el('div', { class: 'ah', title: f({ weekday: 'long', month: 'long', day: 'numeric' }) }, el('small', {}, f({ weekday: 'short' })), el('span', {}, f({ month: 'short', day: 'numeric' }))); }));
     const dn = {}, dayName = d => dn[d] ||= new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
     for (const t of rows) { grid.append(el('div', { class: 'al' }, fmtH(t)));
       for (const d of days) { const ms = cellMs(d, t); if (ms === null) { grid.append(el('div', { class: 'ac x' }, '—')); continue; }
         const f = fitFor(ms), on = st.avail.has(key(d, t));
-        const sub = gz.flatMap((g, i) => [i ? el('i', { class: 'gs' }, ' · ') : '', el('i', { class: 'gp' }, ztag(g, gz) + ' ' + gday(ms, d, g) + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p'))]).filter(Boolean);
-        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-label': dayName(d) + ', ' + fmtH(t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + ' for everyone)' : '') }, sub.length ? el('span', { class: 'gl' }, ...sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
+        const [cz, rest] = inCell(ms), gi = (i, x) => [i ? el('i', { class: 'gs' }, ' · ') : '', el('i', { class: 'gp' + (/:\d/.test(x) ? ' lng' : '') }, x)];
+        const sub = [...cz.flatMap((g, i) => gi(i, ztag(g, gz) + ' ' + gday(ms, d, g) + fmtH(localMin(ms, g)).replace(' ', '').toLowerCase().replace('am', 'a').replace('pm', 'p'))), ...(rest ? gi(1, rest) : [])].filter(Boolean);
+        grid.append(el('button', { type: 'button', class: 'ac f' + f + (on ? ' on' : ''), 'data-k': key(d, t), 'aria-label': dayName(d) + ', ' + fmtH(t), 'aria-pressed': on, title: st.guests.map(g => zlabel(g) + ': ' + TZ.fmtFull(new Date(ms).toISOString(), g)).join('\n') + (st.guests.length ? '\n(' + FITNAME[f] + (f === 2 ? ' for everyone)' : ' for someone)') : '') }, sub.length ? el('span', { class: 'gl' }, ...sub) : el('span', { class: 'hr' }, fmtH(t)))); } }
     // Resize handles: drag the grip on a block's top/bottom edge to shorten or extend it (tapping cells still works).
     const handle = (b, edge, d) => { const h = el('span', { class: 'rh ' + edge, title: 'Drag to resize', 'aria-hidden': 'true' });
       h.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const t0 = +b.dataset.k.split('|')[1];
         const first = rows.indexOf(firstOfRun(d, t0)), last = rows.indexOf(lastOfRun(d, t0)), ai = edge === 'bot' ? first : last;
-        const x0 = e.clientX, y0 = e.clientY; let moved = false; // a grip press that never moves is a plain tap on the cell (touch grips are big)
-        const mv = ev => { if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; moved = true; const c = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.('.ac[data-k]'); if (!c || c.dataset.k.split('|')[0] !== d) return;
+        const x0 = e.clientX, y0 = e.clientY; let moved = false; // a grip press that stays on its cell and moves < 20 px is a plain tap on the cell (touch grips are big)
+        const mv = ev => { const c = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.('.ac[data-k]'), far = Math.hypot(ev.clientX - x0, ev.clientY - y0); if (!moved && (far < 8 || (far < 20 && c === b))) return; moved = true; if (!c || c.dataset.k.split('|')[0] !== d) return;
           const ti = rows.indexOf(+c.dataset.k.split('|')[1]), lo = Math.min(ai, ti), hi = Math.max(ai, ti);
           for (let i = Math.min(first, lo); i <= Math.max(last, hi); i++) { const k = key(d, rows[i]); (i >= lo && i <= hi) ? st.avail.add(k) : st.avail.delete(k); }
           st.touched = true; grid.querySelectorAll('.ac[data-k]').forEach(x => { const o = st.avail.has(x.dataset.k); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); decorate(); countUpd(); };
@@ -322,10 +334,8 @@ function viewHome() {
     const decorate = () => { grid.querySelectorAll('.rl,.rh').forEach(x => x.remove()); for (const d of days) { let run = []; const flush = () => { run.forEach((b, i) => { b.classList.toggle('rt', i < run.length - 1 && i === 0); b.classList.toggle('rm', i > 0 && i < run.length - 1); b.classList.toggle('rb', i > 0 && run.length > 1); b.querySelectorAll('.rl,.rh').forEach(x => x.remove()); if (i === 0) b.append(handle(b, 'top', d)); if (i === run.length - 1) b.append(handle(b, 'bot', d)); if (i === 0 && run.length > 1) b.append(el('span', { class: 'rl' }, rangeLbl(fmtH(+b.dataset.k.split('|')[1]), fmtH(+run[run.length - 1].dataset.k.split('|')[1] + st.step)))); }); run = []; };
       for (const t of rows) { const b = grid.querySelector('[data-k="' + key(d, t) + '"]'); if (b && st.avail.has(key(d, t))) run.push(b); else flush(); } flush(); } };
     const setCell = (b, v) => { const k = b.dataset.k; if (!k) return; v ? st.avail.add(k) : st.avail.delete(k); st.touched = true; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); decorate(); countUpd(); };
-    let tp = null;
-    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b) return; if (e.pointerType === 'touch') { tp = { b, x: e.clientX, y: e.clientY, t: Date.now() }; return; } e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
-    grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setCell(o.b, !st.avail.has(o.b.dataset.k)); });
-    grid.addEventListener('pointercancel', () => { tp = null; });
+    taps(grid, '.ac[data-k]', b => setCell(b, !st.avail.has(b.dataset.k)));
+    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.ac[data-k]'); if (!b || e.pointerType === 'touch') return; e.preventDefault(); paint = !st.avail.has(b.dataset.k); setCell(b, paint); });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ac[data-k]'); if (b && st.avail.has(b.dataset.k) !== paint) setCell(b, paint); });
     keyClicks(grid, '.ac[data-k]', b => setCell(b, !st.avail.has(b.dataset.k)));
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
@@ -357,7 +367,7 @@ function viewHome() {
   function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur), t = missing(s.on); if (miss.textContent !== t) miss.textContent = t; miss.hidden = !t;
     summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(s.days) + ', in ' + zlabel(st.tz) + ' time.' + (s.short ? ' Where you marked less than ' + m + ', the meeting starts there and runs longer.' : s.cut ? ' Each ' + m + ' meeting ends within the hours you marked.' : '') : t ? '' : 'Tap the times you can meet in the grid.'; summary.hidden = !summary.textContent; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
   // Default name lists every city incl. the organizer's; shown as the placeholder so the organizer sees what guests get.
-  const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + ' meeting' : 'Meeting';
+  const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + (st.guests.length > 3 ? ' +' + (st.guests.length - 3) : '') + ' meeting' : 'Meeting';
   // 12-23 W45: hours marked by hand (st.touched) survive a change of guests, zone or days; a day added later gets the hours of the nearest marked day.
   function kept() { if (st.touched && st.avail.size) toast('Kept the hours you marked. Check the new colors.'); }
   function fillNew() { const by = {}; st.avail.forEach(k => { const [d, t] = k.split('|'); (by[d] = by[d] || []).push(+t); }); const src = Object.keys(by).sort(), add = [...st.dates].filter(d => !seenDays.has(d)); if (!src.length || !add.length) return;
@@ -437,6 +447,8 @@ async function viewPoll(id, q) {
   const seek = (vs, n) => vs.find(v => v.name === n) || vs.find(v => v.name.toLowerCase() === n.trim().toLowerCase());
   if (q.get('as')) { const v = seek(votes, q.get('as')); if (v) q.set('as', v.name); }
   const asName = q.get('as') || ls('name');
+  // W62: a personal link for someone else, opened where another guest already answered: two people. Without this the main button moved (deleted) the first answer.
+  const before = q.get('as') && ls('name') !== q.get('as') ? ls('name') : '';
   // 12-22: a poll stays open for days, but passed times were still offered, ranked first in 'Best times' and e-mailed. Only coming times are shown; stored answers are untouched.
   const up = s => !!s && Date.parse(s) > Date.now(), coming = () => poll.slots.filter(up);
   // 12-22 W22: polls stop opening 30 days after the last activity; say so only when a time is later than that. No `closes` from the API → say nothing.
@@ -444,18 +456,32 @@ async function viewPoll(id, q) {
   const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.filter(up).forEach(s => mine.add(s));
   // Saved state: the bar shows 'Saved ✓' while name + picks equal what the server has; any change turns it back into 'Save N times'.
   const sig = () => name.value.trim() + '|' + [...mine].sort().join(',') + '|' + tz; let savedSig = ''; pre.forEach(i => up(poll.slots[i]) && mine.add(poll.slots[i]));
-  let quick = !isOrg && !!q.get('as') && pre.some(i => up(poll.slots[i])) && !poll.finalSlot ? 'ask' : '';
-  const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => { mode = ''; updBar(); } });
+  // W62: the email link opened again (or reloaded) after a yes: say it is saved instead of asking again with 'Nothing is saved'.
+  const preUp = pre.map(i => poll.slots[i]).filter(up), had = !!mv && preUp.length > 0 && preUp.every(s => mv.slots.includes(s));
+  let quick = !isOrg && !!q.get('as') && preUp.length && !poll.finalSlot ? had ? 'had' : 'ask' : '';
+  // W62: a forwarded personal link: times loaded from Mina's answer (given on another device) leave the grid when another name is typed, and come back with hers.
+  let theirs = mv && ls('name') !== mv.name ? mv.slots.filter(s => up(s) && !preUp.includes(s)) : [], off = null, told = false, notMe = false;
+  function notTheirs() {
+    if (!theirs.length) return; const same = name.value.trim().toLowerCase() === mv.name.toLowerCase(); if (same === !off) return;
+    const ch = same ? off : theirs.filter(s => mine.has(s)); off = same ? null : ch;
+    ch.forEach(s => { same ? mine.add(s) : mine.delete(s); const b = root.querySelector('.slot[data-s="' + s + '"]'); if (b) { b.classList.toggle('mine', same); b.setAttribute('aria-pressed', same); } });
+    if (!same && ch.length && !told) { told = true; toast('Those were ' + mv.name + '’s times. Pick your own'); }
+  }
+  const name = el('input', { type: 'text', value: asName, placeholder: 'Your name', maxLength: 40, 'aria-label': 'Your name', autocomplete: 'name', autocapitalize: 'words', enterKeyHint: 'done', onkeydown: e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveBtn.click(); } }, oninput: () => { mode = ''; notTheirs(); updBar(); } });
+  // W63: 'Not Mina?' on the one-tap card: an empty name box, only the times in the link stay marked, and an answer Mina gave in this browser is never renamed.
+  const notYou = () => el('button', { type: 'button', class: 'linkb notme', style: 'margin:4px 0 0 -10px', onclick: () => {
+    notMe = true; quick = ''; mode = ''; name.value = ''; if (mv) { theirs = mv.slots.filter(s => up(s) && !preUp.includes(s)); off = null; notTheirs(); } preUp.forEach(s => mine.add(s)); savedSig = ''; draw(); name.focus({ preventScroll: true });
+    toast('Type your name, then save'); } }, 'Not ' + asName + '?');
   // Answers are stored per name: a name not known to be yours is checked first; replacing takes a second tap.
   // W30: a guest on a second device used to lose the picks saved on the first; 'That's me' brings them back onto the grid (nothing is saved until Save).
   let dupName = '', dupFor = '', claimed = ''; const dupTxt = el('span'), dupMsg = el('p', { class: 'dup', role: 'status' }, dupTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => {
     const v = seek(votes, dupName); if (v) v.slots.filter(up).forEach(s => mine.add(s)); name.value = claimed = dupName; dupFor = ''; mode = 'add'; draw(); saveBtn.focus(); } }, 'That’s me: keep those too'), ' Not you? Add an initial to your name.');
   // W24: a new name in the box is either a typo fix (the old answer moves) or a second person on this device (both stay): the guest says which.
-  let mode = ''; const fixFrom = () => { const o = ls('name'), n = name.value.trim(); return mode !== 'add' && n && o && n !== o && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
+  let mode = ''; const fixFrom = () => { const o = ls('name'), n = name.value.trim(); return mode !== 'add' && n && o && n !== o && !(notMe && o === asName) && !(o === before && n === q.get('as')) && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
   const fixTxt = el('span'), fixMsg = el('p', { class: 'dup fix', role: 'status' }, fixTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => { mode = 'add'; saveBtn.click(); } }, 'Someone else? Add them too'));
   async function send(n) {
     const o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: tz === MY_TZ ? RAW_TZ : tz, slots: [...mine], ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
-    if (r.renamed) ls('was', o); ls('name', n); ls('vkey', r.key || '');
+    theirs = []; if (r.renamed) ls('was', o); else if (notMe && n !== asName && o !== asName) ls('was', asName); ls('name', n); ls('vkey', r.key || '');
     const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig();
     toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
@@ -466,7 +492,7 @@ async function viewPoll(id, q) {
     g.forEach(z => u.append('g', z)); [o, ...g].forEach(z => NICK[z] && u.append('k', NICK[z])); if (!/^Meeting$| · .* meeting$/.test(poll.title)) u.append('t', poll.title);
     return el('a', { href: BASE + '#/?' + u, class: 'calbtn' }, 'Make a new poll'); };
   const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === LS.getItem('name_' + id); } catch { return n === q.get('as'); } };
-  if (mv && !pre.length) savedSig = sig();
+  if (mv && (!pre.length || had)) savedSig = sig();
   const root = el('div'); const bar = el('div', { class: 'bar' });
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
   let paint = null, noneArm = false;
@@ -500,12 +526,13 @@ async function viewPoll(id, q) {
     if (!quick) return '';
     const picks = pre.map(i => poll.slots[i]).filter(up);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + (ls('name') || asName)), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
-    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
+    if (quick === 'had') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Already saved, ' + asName), el('p', {}, 'You said yes to:'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration))))), el('p', { class: 'hint' }, 'Changed your mind? Change your times below and press Save.'), notYou());
+    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (n && n !== asName) { notMe = true; quick = ''; picks.forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
       try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asName + ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''))),
-      el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'));
+      el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'), notYou());
   }
   // Quick card flags night picks, so nobody one-taps a midnight answer unnoticed.
   // 12-18: native confirm() on an empty save → in-app two-tap (no default-looking dialogs; guests who can make none still answer).
@@ -527,6 +554,8 @@ async function viewPoll(id, q) {
     return el('div', { class: 'nocome' }, el('p', { class: 'hint' }, (mineNow || late ? '' : 'The organizer already picked this time, so the poll takes no more answers. ') + 'Can’t come? ', el('button', { type: 'button', class: 'linkb', style: 'margin-left:0', onclick: async () => {
       if (await copyOut(msg)) return toast('Copied. Send it to the organizer'); box.value = msg; box.hidden = false; box.focus(); box.select(); toast('This browser blocks copying. Copy the text below'); } }, 'Copy a message for the organizer')), box); };
   const change = on => { chg = on; draw(); if (!on) return showFinal(); const h = document.querySelector('.chg'); h.scrollIntoView({ block: 'start' }); h.querySelector('button').focus({ preventScroll: true }); };
+  // W56: one picker for the whole visit. A new one per redraw closed itself after every ◀ ▶ or map tap, and the next tap hit the time grid.
+  const zpick = tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); });
   function draw() {
     const f = document.activeElement, fs = root.contains(f) && (f.dataset.s ? '[data-s="' + f.dataset.s + '"]' : f.closest('.tzbtn, .tzpanel') ? '.tzbtn' : '');
     seen(); const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
@@ -540,10 +569,8 @@ async function viewPoll(id, q) {
       if (!over) return; const r = grid.getBoundingClientRect(), hid = [...grid.children].filter(c => { const b = c.getBoundingClientRect(); return b.left + b.width / 2 > r.right; }).length;
       vhint.textContent = more ? '↔ ' + (hid ? hid + ' more day' + (hid > 1 ? 's' : '') + ' — swipe' : 'Swipe') + ' sideways →' : '← Swipe back for earlier days'; };
     grid.addEventListener('scroll', cue, { passive: true }); requestAnimationFrame(cue); if (window.ResizeObserver) new ResizeObserver(cue).observe(grid);
-    let tp = null;
-    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; if (e.pointerType === 'touch') { tp = { b, x: e.clientX, y: e.clientY, t: Date.now() }; return; } paint = !mine.has(b.dataset.s); setSlot(b, paint); });
-    grid.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !tp) return; const o = tp; tp = null; if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 8 && Date.now() - o.t < 600) setSlot(o.b, !mine.has(o.b.dataset.s)); });
-    grid.addEventListener('pointercancel', () => { tp = null; });
+    taps(grid, '.slot', b => setSlot(b, !mine.has(b.dataset.s)));
+    grid.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b || e.pointerType === 'touch') return; paint = !mine.has(b.dataset.s); setSlot(b, paint); });
     grid.addEventListener('pointermove', e => { if (paint === null) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.slot'); if (b && mine.has(b.dataset.s) !== paint) setSlot(b, paint); });
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
     keyClicks(grid, '.slot', b => setSlot(b, !mine.has(b.dataset.s)));
@@ -577,7 +604,7 @@ async function viewPoll(id, q) {
       isOrg && !poll.finalSlot && live.length ? organizerPanel() : '',
       quickCard(),
       el('div', { class: 'card pinfo' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
-        el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); }),
+        el('label', {}, 'Times shown in'), zpick,
         !isOrg && !poll.finalSlot && live.length && tz !== MY_TZ ? el('p', { class: 'hint tzn' }, 'Saving your times also tells the organizer you are on ' + zlabel(tz) + ' time.') : ''),
       chg ? bestCard : '', fin,
       poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? againLink() : '')
@@ -585,7 +612,7 @@ async function viewPoll(id, q) {
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       ownCard());
-    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) root.querySelector(fs)?.focus({ preventScroll: true });
+    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
   // Re-read answers before setting the final time; stop only when a new answer cannot make it.
   let news = '';
@@ -628,8 +655,15 @@ async function viewPoll(id, q) {
       let ds = Object.values(by); if (ds.length > 8) ds = spread(ds, 8); const n = ds.map(() => 0);
       for (let left = 8, i = 0; left; i = (i + 1) % ds.length) if (n[i] < ds[i].length) { n[i]++; left--; } else if (ds.every((d, j) => n[j] >= d.length)) break;
       return ds.flatMap((d, i) => spread(d, n[i])); };
-    const mkHtml = (who) => { const as = who ? '&as=' + encodeURIComponent(who) : ''; const total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + zones.map(z => zcity(z).replace(/</g, '&lt;') + ': ' + zfull(s, z)).join('<br>') + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
-      return '<p>' + (who ? 'Hi ' + who.replace(/</g, '&lt;') + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title.replace(/</g, '&lt;') + '"</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + link + '">See all ' + (total > 8 ? total + ' ' : '') + 'options and add more</a> (shown in your own time zone).</p>'; };
+    // W61: one city per line up to 3; from 4 on, cities sharing a date share its line (9 cities made the email 2,270 px tall on a phone). Every link of a personal email carries the name.
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'), nb = t => t.replace(/\s/g, '\u00a0');
+    const cityTimes = s => { if (zones.length < 4) return zones.map(z => esc(zcity(z)) + ': ' + zfull(s, z)).join('<br>');
+      const by = {}; [...zones].sort((a, b) => TZ.offsetMin(Date.parse(s), a) - TZ.offsetMin(Date.parse(s), b)).forEach(z => { const d = TZ.fmtDay(s, z); (by[d] ||= []).push('<b>' + esc(nb(zcity(z))) + '</b>\u00a0' + nb(zfull(s, z).replace(d + ', ', ''))); });
+      return Object.entries(by).map(([d, c]) => d + ': ' + c.join(' · ')).join('<br>'); };
+    const ask = who => (who ? 'Hi ' + who + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title + '" (' + durFmt(poll.duration) + ')', to = who => link + (who ? '?as=' + encodeURIComponent(who) : '');
+    const mkText = who => ask(who) + '\n' + to(who) + '\nTimes are shown in your own time zone.';
+    const mkHtml = who => { const as = who ? '&as=' + encodeURIComponent(who) : '', total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + cityTimes(s) + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
+      return '<p>' + esc(ask(who)) + '</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + to(who) + '">See all ' + (total > 8 ? total + ' ' : '') + 'options and add more</a> (shown in your own time zone).</p>'; };
     const ta = el('textarea', { readOnly: true, value: mkHtml() });
     const manual = el('div', { role: 'status' });
     // Copying blocked → show the text, already selected, instead of claiming 'Copied'.
@@ -639,7 +673,7 @@ async function viewPoll(id, q) {
       manual.replaceChildren(el('p', { class: 'newans' }, 'This browser blocks copying. Press and hold the text below (or press Ctrl+C) to copy it.'), t); t.focus(); t.setSelectionRange(0, plain.length); };
     const copyLink = el('button', { type: 'button', class: 'big', onclick: () => share(copyLink, 'Guest link copied', link) }, 'Copy guest link');
     const copyOrg = el('button', { type: 'button', class: 'sec', onclick: () => share(copyOrg, 'Private organizer link copied', link + '?o=' + org) }, 'Copy organizer link');
-    const copySnip = el('button', { type: 'button', class: 'sec', onclick: () => share(copySnip, 'Email snippet copied — paste it into your email', link, mkHtml()) }, 'Copy email snippet');
+    const copySnip = el('button', { type: 'button', class: 'sec', onclick: () => share(copySnip, 'Email snippet copied — paste it into your email', mkText(), mkHtml()) }, 'Copy email snippet');
     const gKey = 'guests_' + id; let saved = ''; try { saved = LS.getItem(gKey) || ''; } catch {}
     const inv = el('textarea', { placeholder: 'Guest names, e.g. Mina, Tom', 'aria-label': 'Guest names, separated by commas or new lines', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' }); const unl = el('p', { class: 'unlisted', role: 'status', hidden: true });
     const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
@@ -648,7 +682,7 @@ async function viewPoll(id, q) {
     const guestNames = () => { const m = new Map(); for (const l of inv.value.split('\n')) for (const x of replied.has(l.trim().toLowerCase()) ? [l] : l.replace(/<[^>]*>/g, '').split(/[,;，、]/)) { const n = x.trim().slice(0, 40).trim(), k = n.toLowerCase(); if (n && !m.has(k)) m.set(k, n); } return [...m.values()].slice(0, 60); };
     const renderGuests = () => { const ns = guestNames();
       try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
-      out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), link + '?as=' + encodeURIComponent(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
+      out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), mkText(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
       const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
       allRow.replaceChildren(...(ns.length ? [all, el('span', { class: 'hint' }, ns.length - wait.length + ' of ' + ns.length + ' replied')] : []));

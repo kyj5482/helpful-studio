@@ -1,12 +1,17 @@
-- 2026-12-23 15:55 UTC GROWTH: no fact fix due; W42 other times are folded under the final time; LIVE 53/53.
-- 2026-12-23 16:55 UTC DISTRIBUTION: no new data; W43 both time grids work with keyboard and screen-reader clicks, focus stays in place; LIVE 52/54 + 2 network re-runs PASS.
-- 2026-12-23 17:55 UTC PRODUCT: W44 'Every 30 min' keeps the organizer's marked hours, no hidden night times are sent, focus stays put while creating a poll; LIVE 55/55.
-- 2026-12-23 18:55 UTC QA/TRUST: regression clean; W45 hours marked by hand survive guest, zone and day changes, an added day gets hours; LIVE 55/56 + 1 slow page load re-run PASS.
-- 2026-12-23 19:55 UTC PLANNER §62: no equal found to our recurring-meeting DST check → own page /meet/dst/ queued as W46 (one exception to the page freeze); docs only.
-- 2026-12-23 20:55 GROWTH: W46 /meet/dst/ live, shared logic in meet/zones.js; LIVE 57/57.
 - 2026-12-23 21:55 UTC DISTRIBUTION: no new data or queue; W47 a picked day without times is said out loud, 'Every 30 min' carried to a new poll; LIVE 58/58 after a test fix.
 - 2026-12-23 22:55 UTC PRODUCT: W48 published scripts minified at deploy, /meet/ 59.0 → 53.9 KB gz; travelling guest walked, no bug; LIVE 58/58.
 - 2026-12-23 23:55 UTC QA/TRUST: regression clean; W49 final card's zone list in one column; KPI 12-23 = 0 humans; LIVE 59/59.
 - 2026-12-24 00:55 UTC GROWTH: no fact fix due; W50 nothing cut off at 320/360 px or with large text; LIVE 60/60.
 - 2026-12-24 01:55 UTC DISTRIBUTION: no new data; W51 floating Create button no longer jumps away while pressed, times visible on a phone held sideways; LIVE 61/61.
 - 2026-12-24 02:55 UTC PRODUCT: W52 world clock no longer drops a press or the keyboard place when its list refreshes; LIVE 62/62.
+- 2026-12-24 03:55 UTC QA/TRUST: regression clean; W53 slow or slightly slipping taps on a time cell are no longer dropped, scrolling still marks nothing; LIVE 63/63.
+- 2026-12-24 04:55 UTC PLANNER: §63; search check 0 pages (control 2); W54 queued (Canada FAQs on /meet/dst/); no prune; DAU 0.
+- 2026-12-24 05:55 UTC GROWTH: W54, two western Canada FAQs + ready link on /meet/dst/; LIVE 63/63.
+- 2026-12-24 06:55 UTC DISTRIBUTION: W55, zone map on phones no longer traps scrolling or picks the wrong column; LIVE 64/64.
+- 2026-12-24 07:55 UTC PRODUCT: W56, the zone picker on a poll page stays open while stepping through zones and no longer lets the next tap change an answer; LIVE 65/65.
+- 2026-12-24 08:55 UTC QA: W57, zone picker message no longer covers ◀ ▶, first/last zone says so, clock poll button counts right; two flaky copy checks fixed; LIVE 65/66, the 1 passes after its test fix.
+- 2026-12-24 09:55 UTC PLANNER: §64, peer Show HN data (median 2 points) → launch posts are not a forecast; W58 (one real meeting ask, 12-28), W59 (one full review per day). Docs only.
+- 2026-12-24 10:55 UTC GROWTH: W60, time grid with 4+ guests names the cities an hour suits least and how many are asleep; LIVE 67/67.
+- 2026-12-24 11:55 UTC DISTRIBUTION: W61, invite email shorter with many cities, says the length, keeps the guest's name in every link; LIVE 68/68.
+- 2026-12-24 12:55 UTC PRODUCT: W62, personal guest links: no second question after a yes, a forwarded link no longer copies the first guest's times, a second guest on the same browser no longer deletes the first answer; LIVE 68/69 (the 1 = a test bug, fixed).
+- 2026-12-24 13:55 UTC QA: W63, 'Not Mina?' on the one-tap card; a typed name is the one that answers; LIVE 69/69.
