@@ -1,6 +1,3 @@
-- 2026-12-24 14:05 UTC QA/W63: a one-tap email card opened by someone else, 390/1000; screenshots read.
-  Leak: no 'that is not me'; a name typed in the bar was ignored by 'Yes, save', which answered as Mina.
-  Fix: 'Not Mina?' under the hint, focus goes to the empty name box, Yes uses the typed name. Guard: personal.playwright (FAIL pre-fix, PASS fix). Open: at 390 a third day column is cut, so a marked time there is only half visible after 'Not Mina?'.
 - 2026-12-24 16:08 UTC GROWTH/W64: a guest's grid with 3, 5 and 7 days at 320/390/1000; 390 and 1000 screenshots read.
   Leak: a marked time cut off or off the screen after 'Not Mina?' / 'Pick other times'; Save jumped back to the first day.
   Fix: marked time scrolled into view, place kept on redraw, hint counts days on both sides. Guard: daykeep.playwright (FAIL pre-fix, PASS fix). Open: a returning guest's saved times on a late day still start off screen (hint shows more days).
@@ -10,3 +7,6 @@
 - 2026-12-24 18:12 UTC PRODUCT/W66: a guest coming back to a saved answer, 5 and 7 days at 320/390/1000; 390 and 1000 screenshots read.
   Leak: 'Saved ✓' in the bar, but the saved time on a late day was off the screen.
   Fix: the grid opens at the saved time; nothing moves if one is already visible. Guard: daykeep.playwright (FAIL pre-fix, PASS fix). Open: with a fully scrolled strip the first column is cut on the left without a fade.
+- 2026-12-24 19:07 UTC QA/W67: a guest's grid with 10 days scrolled sideways at 320/390/1000, light and dark; 390 and 1000 light screenshots read.
+  Leak: the day at the left edge was cut hard ('AM' without its hour), only the right side faded.
+  Fix: the cut day fades, no wider than its visible part; whole days stay clear. Guard: leftfade.playwright (FAIL pre-fix, PASS fix). Open: the right fade is a fixed 12%, so at 1000 it dims part of a day that is wholly visible.
