@@ -532,6 +532,8 @@ async function viewPoll(id, q) {
     return el('div', { class: 'nocome' }, el('p', { class: 'hint' }, (mineNow || late ? '' : 'The organizer already picked this time, so the poll takes no more answers. ') + 'Can’t come? ', el('button', { type: 'button', class: 'linkb', style: 'margin-left:0', onclick: async () => {
       if (await copyOut(msg)) return toast('Copied. Send it to the organizer'); box.value = msg; box.hidden = false; box.focus(); box.select(); toast('This browser blocks copying. Copy the text below'); } }, 'Copy a message for the organizer')), box); };
   const change = on => { chg = on; draw(); if (!on) return showFinal(); const h = document.querySelector('.chg'); h.scrollIntoView({ block: 'start' }); h.querySelector('button').focus({ preventScroll: true }); };
+  // W56: one picker for the whole visit. A new one per redraw closed itself after every ◀ ▶ or map tap, and the next tap hit the time grid.
+  const zpick = tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); });
   function draw() {
     const f = document.activeElement, fs = root.contains(f) && (f.dataset.s ? '[data-s="' + f.dataset.s + '"]' : f.closest('.tzbtn, .tzpanel') ? '.tzbtn' : '');
     seen(); const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
@@ -580,7 +582,7 @@ async function viewPoll(id, q) {
       isOrg && !poll.finalSlot && live.length ? organizerPanel() : '',
       quickCard(),
       el('div', { class: 'card pinfo' }, el('h2', {}, poll.title), el('p', { class: 'hint' }, durFmt(poll.duration) + ' · ' + votes.length + ' ' + (votes.length === 1 ? 'person has' : 'people have') + ' replied'),
-        el('label', {}, 'Times shown in'), tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); }),
+        el('label', {}, 'Times shown in'), zpick,
         !isOrg && !poll.finalSlot && live.length && tz !== MY_TZ ? el('p', { class: 'hint tzn' }, 'Saving your times also tells the organizer you are on ' + zlabel(tz) + ' time.') : ''),
       chg ? bestCard : '', fin,
       poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? againLink() : '')
@@ -588,7 +590,7 @@ async function viewPoll(id, q) {
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       ownCard());
-    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) root.querySelector(fs)?.focus({ preventScroll: true });
+    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
   // Re-read answers before setting the final time; stop only when a new answer cannot make it.
   let news = '';
