@@ -190,3 +190,4 @@
 - 2026-12-23 05:55 UTC GROWTH (W31 + W32): dated 'BC is reviewing this, nothing decided' note everywhere we state the BC rule, + guard; a cut-off organizer link explains itself and no longer blocks the full link. LIVE 45/45.
 - 2026-12-23 07:55 UTC PRODUCT: W34 picked time zone kept per poll, sent with the answer, used on the final card; LIVE 47/47.
 - 2026-12-23 08:55 UTC QA/TRUST: regression clean; W35 'none work' answers are said plainly + next step for the organizer; pick buttons line up; LIVE 48/48.
+- 2026-12-23 11:55 UTC DISTRIBUTION: no new data or queue; W38 'Mina, Tom' in the guest list = two guests; LIVE 50/50.
