@@ -453,6 +453,8 @@ async function viewPoll(id, q) {
   // Once this browser holds the organizer key, the address bar shows the plain guest link: a shared page URL must never carry the key.
   if (q.get('o')) try { if (!LS.getItem('org_' + id)) LS.setItem('org_' + id, org); const h = '#/p/' + id; if (!LS.mem && LS.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
   try { if (isOrg || LS.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
+  // W70: like the poll form (W69), a guest's unsaved name and times outlive a reload, in this tab only. One entry per link (poll + name + times in it), never with the organizer key.
+  const rawAs = q.get('as') || '', at = 'draft:p/' + id + '|' + rawAs + '|' + (q.get('slot') || ''), dropDraft = () => { keepDraft = null; try { sessionStorage.removeItem(at); } catch {} };
   const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
   const ls = (k, v) => { try { if (v === undefined) return LS.getItem(k + '_' + id) || ''; v ? LS.setItem(k + '_' + id, v) : LS.removeItem(k + '_' + id); } catch {} return ''; };
   // W34: a zone picked under 'Times shown in' is kept for this poll (a reload went back to the device zone, also on the final card) and is the zone sent with the answer.
@@ -498,7 +500,7 @@ async function viewPoll(id, q) {
   async function send(n) {
     const o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: tz === MY_TZ ? RAW_TZ : tz, slots: [...mine], ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
     theirs = []; if (r.renamed) ls('was', o); else if (notMe && n !== asName && o !== asName) ls('was', asName); ls('name', n); ls('vkey', r.key || '');
-    const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; savedSig = sig();
+    const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; back = false; savedSig = sig();
     toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
   // W37: a new poll for the same people starts with their cities, the length and the name; an automatic name ('Seoul · London meeting') is left to be made again.
@@ -509,6 +511,13 @@ async function viewPoll(id, q) {
     return el('a', { href: BASE + '#/?' + u, class: 'calbtn' }, 'Make a new poll'); };
   const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === LS.getItem('name_' + id); } catch { return n === q.get('as'); } };
   if (mv && (!pre.length || had)) savedSig = sig();
+  // W70: `own` = the answers this browser has in the poll. If they changed since (saved here, or on another device), the older unsaved copy is dropped: it must not undo a newer answer.
+  const core = () => name.value.trim() + '|' + [...mine].sort().join(','), own = () => JSON.stringify([...new Set([ls('name'), ls('was') === rawAs ? '' : rawAs])].filter(Boolean).map(n => [...(seek(votes, n)?.slots || ['-'])].sort()));
+  const fresh = core(); let back = false;
+  if (!poll.finalSlot) try { const d = JSON.parse(sessionStorage.getItem(at)), ok = a => a.filter(s => poll.slots.includes(s) && up(s)); if (d && typeof d.name === 'string' && d.own === own()) {
+    const m = ok(d.mine), th = ok(d.theirs), o = d.off && ok(d.off); name.value = d.name; mine.clear(); m.forEach(s => mine.add(s)); theirs = th; off = o; told = !!o; notMe = !!d.notMe; if (d.quick === '') quick = ''; back = core() !== fresh; } } catch {}
+  keepDraft = () => { try { const c = core(); poll.finalSlot || c === fresh && !savedSig || savedSig && c === savedSig.slice(0, savedSig.lastIndexOf('|')) ? sessionStorage.removeItem(at) : sessionStorage.setItem(at, JSON.stringify({ name: name.value, mine: [...mine], theirs, off, notMe, quick, own: own() })); } catch {} };
+  const keptCue = () => back ? el('p', { class: 'linkcue' }, el('span', { role: 'status' }, 'Your unsaved answer is still here. Press Save to send it.'), el('button', { type: 'button', class: 'chipb', onclick: async () => { dropDraft(); await render(); land('.days'); } }, 'Start over')) : '';
   const root = el('div'); const bar = el('div', { class: 'bar' });
   const counts = () => { const c = {}; for (const v of votes) for (const s of v.slots) (c[s] ||= []).push(v.name); return c; };
   let paint = null, noneArm = false;
@@ -522,7 +531,7 @@ async function viewPoll(id, q) {
   }
   // W33: the poll was deleted while this page was open: say so instead of leaving a grid that can never be saved.
   function goneNow(e, answer) {
-    if (!e.gone) return false; MYP.hide(id); bar.remove();
+    if (!e.gone) return false; dropDraft(); MYP.hide(id); bar.remove();
     root.replaceChildren(el('div', { class: 'card', role: 'alert' }, el('h2', {}, 'This poll was deleted'), el('p', {}, (answer ? 'Your answer was not saved. ' : '') + (isOrg ? 'It was deleted in another tab or on another device, or it closed after 30 days without activity.' : 'The organizer deleted it, or it closed after 30 days without activity. Ask them for a new link.')), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll')));
     scrollTo(0, 0); return true;
   }
@@ -635,7 +644,7 @@ async function viewPoll(id, q) {
         !isOrg && !poll.finalSlot && live.length && tz !== MY_TZ ? el('p', { class: 'hint tzn' }, 'Saving your times also tells the organizer you are on ' + zlabel(tz) + ' time.') : ''),
       chg ? bestCard : '', fin,
       poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? againLink() : '')
-        : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', vhint, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), 'Green ✓ = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), 'darker blue = more people said yes' + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you.' : '.') + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
+        : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', keptCue(), vhint, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), 'Green ✓ = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), 'darker blue = more people said yes' + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you.' : '.') + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       ownCard());
@@ -734,7 +743,7 @@ async function viewPoll(id, q) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
     try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!goneNow(x) && !refused(x)) toast(x.message); return; }
     try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('fin_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
-    toast('Poll deleted'); location.hash = '#/';
+    dropDraft(); toast('Poll deleted'); location.hash = '#/';
   }
   // W66: a guest who comes back finds the times saved before; on a late day they used to start off the screen. Needs the page to be laid out first.
   requestAnimationFrame(showMine);
