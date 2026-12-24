@@ -140,18 +140,20 @@ function zoneMap(selected, pick) {
   btns.forEach(b => bandsEl.append(b)); map.append(svg, bandsEl);
   const info = el('div', { class: 'zinfo' }), chips = el('div', { class: 'chipsrow' });
   function bandAt(e) { const r = bandsEl.getBoundingClientRect(); return Math.min(NB - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * NB))); }
+  // The zone is set when the finger or mouse lets go, never half-way: setting it redraws the map and would end the drag. pointercancel = the page scrolled, so nothing was chosen.
   let down = null, dragged = false;
-  bandsEl.addEventListener('pointerdown', e => { down = { x: e.clientX }; dragged = false; bandsEl.setPointerCapture(e.pointerId); });
-  bandsEl.addEventListener('pointermove', e => { const i = bandAt(e); if (down) { if (Math.abs(e.clientX - down.x) > 8) { dragged = true; choose(i, true); } } else if (i !== hov) { hov = i; paintHover(); } });
-  bandsEl.addEventListener('pointerup', e => { if (down && !dragged) choose(bandAt(e), false); else if (dragged) { clearTimeout(wrap._t); pick(cur); } down = null; });
+  const paintSel = i => btns.forEach((b, j) => b.classList.toggle('sel', j === i));
+  bandsEl.addEventListener('pointerdown', e => { if (!e.isPrimary) return; down = { x: e.clientX, y: e.clientY }; dragged = false; bandsEl.setPointerCapture(e.pointerId); });
+  bandsEl.addEventListener('pointermove', e => { if (!e.isPrimary) return; const i = bandAt(e); if (down) { if (dragged || Math.abs(e.clientX - down.x) > 8) { dragged = true; choose(i, true); } } else if (i !== hov) { hov = i; paintHover(); } });
+  bandsEl.addEventListener('pointerup', e => { if (!e.isPrimary || !down) return; const slid = !dragged && Math.abs(e.clientY - down.y) > 20; down = null; if (dragged) { if (cur !== selected) pick(cur); } else if (!slid) choose(bandAt(e)); });
+  bandsEl.addEventListener('pointercancel', e => { if (!e.isPrimary || !down) return; down = null; dragged = false; cur = selected; hov = -1; paintSel(bandOf(cur)); drawChips(); paintHover(); });
   bandsEl.addEventListener('pointerleave', () => { hov = -1; paintHover(); });
   const step = d => { let i = bandOf(cur) + d; while (i >= 0 && i < NB && !bands[i].length) i += d; if (i >= 0 && i < NB) choose(i, false); };
   function paintHover() { btns.forEach((b, i) => b.classList.toggle('hov', i === hov && i !== bandOf(cur))); drawInfo(hov >= 0 ? hov : bandOf(cur)); }
   function drawInfo(i) { const o = i + MINO, b = bands[i]; const t = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(now + o * 3600000));
     info.replaceChildren(el('span', {}, el('b', {}, 'UTC' + (o < 0 ? '−' : '+') + Math.abs(o)), ' · it is ', el('b', {}, t), ' there'), el('span', { class: 'hint' }, b.slice(0, 3).map(x => zlabel(x.id)).join(', ') || 'No major cities')); }
   function drawChips() { const i = bandOf(cur); chips.replaceChildren(...bands[i].slice(0, 14).map(x => { const f = x.off % 1 ? ' (UTC' + (x.off < 0 ? '−' : '+') + Math.floor(Math.abs(x.off)) + ':' + String(Math.round(Math.abs(x.off) % 1 * 60)).padStart(2, '0') + ')' : ''; return el('button', { type: 'button', class: 'chipb' + (x.id === cur ? ' on' : ''), onclick: () => { cur = x.id; pick(x.id); } }, zlabel(x.id) + f); })); }
-  function choose(i, quiet) { const b = bands[i]; if (!b.length) { hov = i; paintHover(); return; } const keep = b.find(x => x.id === cur); cur = keep ? keep.id : b[0].id; btns.forEach((bt, j) => bt.classList.toggle('sel', j === i)); drawChips(); drawInfo(i); if (!keep) { if (quiet) { wrap.dispatchEvent(new CustomEvent('zone', { detail: cur })); } else pick(cur); } }
-  wrap.addEventListener('zone', e => { clearTimeout(wrap._t); wrap._t = setTimeout(() => pick(e.detail), 450); });
+  function choose(i, quiet) { const b = bands[i]; if (!b.length) { hov = i; paintHover(); return; } const keep = b.find(x => x.id === cur); cur = keep ? keep.id : b[0].id; paintSel(i); drawChips(); drawInfo(i); if (!keep && !quiet) pick(cur); }
   btns[bandOf(cur)]?.classList.add('sel'); drawChips(); drawInfo(bandOf(cur));
   const nav = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec', onclick: () => step(-1) }, '◀ Earlier zone'), el('button', { type: 'button', class: 'sec', onclick: () => step(1) }, 'Later zone ▶'));
   wrap.append(map, nav, info, chips); return wrap;
