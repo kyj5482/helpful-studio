@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-24 04:57 UTC; read §54, §61, §62 and §63 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§60) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-24 10:10 UTC; read §54, §62, §63 and §64 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§61) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,24 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 61. Review 2026-12-23 14:55 UTC (12-23 6:55 AM PT Wed) — PLANNER: a search check with a control; our repo is found, but as a TAX project
-(§59 moved to hq/archive/PLAN-reviews.md; W31 is done.)
-Founder Slack 24 h: none (all 🤖); #3 moot (an open tax pull request); notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none).
-METHOD: until now we searched head terms and got '0 own', which mixes 'not in the index' with 'ranks low'. WebSearch can be limited to one host (allowed_domains), so an empty answer means more. Run it with a control site.
- - kyj5482.github.io: 3 different queries → 'No links found' (no page at all, the founder's root page included).
- - CONTROL junpingkoch-web.github.io (a free time zone planner in a github.io subfolder, like ours): 2 pages found. So the method works.
- - All of github.io, 'time zone meeting planner…': 10 results, among them Zone Meet, remote-meet (subfolder too) and meetandsync.github.io (free no-sign-up poll, own time zone: a direct competitor on the same free host).
- → None of our pages is in this tool's index; similar github.io tools are. The host and the subfolder are not the obstacle (supports 'no host move', §55). Limit: this tool is not Google; only Search Console shows Google.
- - Our side, fetched with a Googlebot user agent: 6 page kinds 200, right canonical, no noindex, 167–1,046 words without JavaScript. No fault found.
-FOUND: github.com/kyj5482/helpful-studio IS in this index, but as the old project ('Free, private tools for everyday US money questions') plus three tax pull requests (#1, #2, #4). The tax tools were removed 12-12, so that copy is old and will be replaced only when the page is crawled again. This corrects §60: the repo page is not missing, it is described wrongly.
-WHAT THE CONTROL HAS THAT WE LACK: its root page is indexed and lists the tool. One example, cause not proven. Our root page (the founder's personal site) has no link to us, and is not in this index either, so a link there may do little → stays in reserve, not asked.
-DONE now: README title = the listing name 'Overlap: Time Zone Meeting Poll'; pair count 166 → 164. It helps only after a new crawl.
-W41 (PLANNER fires, at most once per UTC day): host-only check, 2 queries: ours + the control. Log in hq/dash/search-check.md. Replaces head-term checks. If the control is empty, the check says nothing. First hit of ours = tell the founder. Readout 01-11 with W11 (crawls) and E4.
-W36 unchanged, better reason: the About text is the short description next to a repo page that searchers can already reach. Extra target: the repo's search copy no longer talks about US money within 14 days of the change.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery: no page of ours in the index we can check, Google status unknown ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
-Asks: the same two (① Search Console status + Request indexing ② '해도 돼'). Top lever = ①.
-
 ## 62. Review 2026-12-23 19:57 UTC (12-23 PT Wed, noon) — PLANNER: the DST checker gets its own page now, not after 01-11
 (§10–§51 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none). W41 already done today (§61) → not repeated.
@@ -110,6 +92,27 @@ W54 (next GROWTH fire; existing page only, so the E3 freeze holds):
  3. BC wording as in W31 ('As of December 2026 … no reversal has been decided'); add the page to bcrule.test.py's file list. One line in llms.txt; link from guide 22.
  Target: FAQ present on LIVE, dates equal to zoneinfo, qa-all green. Result measure = the W46 rule (≥20 human views or ≥1 search visit by 04-11).
 AGAINST IT: nobody finds the page today, so this changes 0 views now. It is one fire, and it makes the page more specific than the help pages that fill the general query.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 64. Review 2026-12-24 10:10 UTC (12-24 2:10 AM PT Thu) — PLANNER: what a launch post is worth (peer data), so what we should expect from ours
+(§61 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. No new KPI data since §63 (row 12-24: real polls 7d 0; 12-23 = 0 human views, streak 4; Crawlers none). The 05:56 kpi run log prints today's partial views too: none so far.
+W41 already done today, but both queries were repeated in the search tool's slower, fresher mode: ours 0 pages, control 2. So a stale quick index does not explain our 0. Still not Google.
+QUESTION: the kit's later step is a Show HN post. What did the same kind of tool get there?
+EVIDENCE (public Hacker News search API, 10 queries, titles about time zones / group scheduling; one snapshot, points only, no visit numbers):
+ - 37 Show HN posts: median 2 points; 3 reached 10; none reached 50. Since 2024: 23 posts, median 2, 2 reached 10.
+ - Best: Kukkee 41 (2022), Time Keep 26 and Timezone App 19 (both March 2026).
+ - Rallly got 4 points (2015), Crab Fit 2 (2021), LettuceMeet 2 (2018). All three are known tools today, so that post is not what made them known. How they did grow: searched twice, NOT found.
+ - Big posts exist only for time references, long ago: Time.is 661 (2012), Every Time Zone 386 (2012), World Time Buddy 239 (2011).
+ Limits: title filter, max 100 hits per query, survivors only; 2 points can still bring some visits and a link.
+WHAT CHANGES:
+ 1. Show HN = a lottery ticket (about 1 in 12 got 10+ points). No forecast may count on it; it stays optional and last. Line added in START-HERE.
+ 2. The first real user most likely comes from one real meeting (START-HERE ⓪), because each poll shows the product to its guests. This is reasoning, not data: our k≈0.2 is a guess, no real poll exists yet.
+ 3. Reaching 10,000 DAU needs a channel that repeats (search or guests), and both are at 0. No launch closes the gap.
+W58 (DISTRIBUTION, weekly Mon 12-28 PT): in the weekly message, offer ONE thing for Jan 5–7: START-HERE ⓪ (one real meeting through Overlap). It replaces ask ② in that message only, so there are never more than two asks. Target: ≥1 real poll with ≥1 real guest vote by 01-11.
+W59 (PLANNER, from now): one full review per UTC day. A later PLANNER fire the same day with no founder message and no new KPI row or view = a short check (5 lines in STATE, no new § here). Reason: §61–§64 used four fires in 20 hours on unchanged KPI data.
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
