@@ -28,7 +28,7 @@ const day0 = Math.floor(Date.now() / 864e5) + 9, sl = [0, 1, 2].flatMap(d => [16
       ok(await open() === 1, `${n}: the picker stays open`); ok(m0 && kept.every(Boolean), `${n}: the marked times are untouched after each press`);
       ok(await p.locator('.slot').first().innerText() !== t0, `${n}: the time grid follows the zone`);
       ok(await p.evaluate(() => /Later zone/.test(document.activeElement.textContent) && document.activeElement.tagName === 'BUTTON'), `${n}: focus stays on 'Later zone'`);
-      if (S) await p.screenshot({ path: `${S}/guestzone-${w}${org ? '-org' : ''}.png` });
+      if (S) await p.screenshot({ timeout: 30000, path: `${S}/guestzone-${w}${org ? '-org' : ''}.png` });
       if (await open()) {
         const g = await p.locator('.band').nth(9 + 12).boundingBox(); await (touch ? p.touchscreen.tap(g.x + g.width / 2, g.y + 40) : p.mouse.click(g.x + g.width / 2, g.y + 40)); await wait();
         const chip = p.locator('.tzpanel .chipb:not(.on)').first(); ok(await chip.count() === 1, `${n}: after a map tap the cities of that column are there to tap`);

@@ -5,7 +5,8 @@ const { chromium } = require('playwright');
   const base = process.argv[2] || 'http://localhost:8765/meet/index.html', out = process.argv[3] || 'shots'; let fail = 0;
   const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
   const b = await chromium.launch();
-  await Promise.all([[1000, 900], [390, 844]].flatMap(([w, h]) => ['works', 'missing', 'denied', 'blocked'].map(async mode => {
+  // One width after the other: 8 pages at once made clicks time out when the whole suite runs (12-24).
+  for (const [w, h] of [[1000, 900], [390, 844]]) await Promise.all(['works', 'missing', 'denied', 'blocked'].map(async mode => {
     const tag = w + 'px clipboard ' + mode + ': ', c = await b.newContext({ timezoneId: 'America/New_York', viewport: { width: w, height: h } }), p = await c.newPage(); p.setDefaultTimeout(8000);
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     try {
@@ -42,6 +43,6 @@ const { chromium } = require('playwright');
       ok(!errs.length, tag + 'no page errors ' + errs.join(' | '));
     } catch (e) { ok(false, tag + e.message.split('\n')[0]); }
     await c.close();
-  })));
+  }));
   await b.close(); process.exit(fail ? 1 : 0);
 })();
