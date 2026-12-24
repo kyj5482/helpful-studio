@@ -30,6 +30,16 @@ const T = ['2027-01-12T18:00:00.000Z', '2027-01-12T22:00:00.000Z', '2027-01-13T2
       await open({}, '?as=Mina'); await tap(0); await save.click(); await saved(); await go('?as=Bob'); ok(!/Fix my name/.test(await save.innerText()), w + ' Bob’s link where Mina answered: no "Fix my name"');
       await tap(1); await save.click(); await saved(); ok(await stored() === '{"Mina":[0],"Bob":[1]}', w + ' both answers are kept ' + await stored());
       await name.fill('Bobby'); ok(/Fix my name/.test(await save.innerText()), w + ' fixing a typed name still works'); await save.click(); await saved(); ok(await stored() === '{"Mina":[0],"Bobby":[1]}', w + ' one answer after the fix ' + await stored()); });
+    // W63: a one-tap card forwarded to someone else.
+    const not = async () => { await p.click('text=Not Mina?'); ok(await name.inputValue() === '' && await name.evaluate(e => e === document.activeElement) && !/One tap to answer|Already saved/.test(await text()), w + ' Not Mina?: the card goes, the empty name box has the focus'); };
+    await step('not mina', async () => {
+      await open({ Mina: [T[1]] }, '?slot=3&as=Mina'); const k = await p.locator('.notme').boundingBox(); ok(k.height >= 24, w + ' the button is big enough to tap ' + k.height); if (S) await p.screenshot({ path: S + '/personal-notmina-' + w + '.png' });
+      await not(); if (S) await p.screenshot({ path: S + '/personal-notmina2-' + w + '.png' }); ok(await mine() === 1 && /Save 1 time/.test(await save.innerText()), w + ' only the time in the link stays marked'); await name.fill('Bob'); ok(await mine() === 1, w + ' and typing a name keeps it'); await save.click(); await saved();
+      ok(await stored() === '{"Mina":[1],"Bob":[3]}', w + ' Bob answers as Bob ' + await stored()); await p.reload(); await p.waitForSelector('.slot[data-s]'); ok(/Already saved, Bob/.test(await text()), w + ' opened again: it knows Bob'); });
+    await step('not mina, same browser', async () => {
+      await open({}, '?slot=3&as=Mina'); await p.click('text=Yes, save'); await p.waitForSelector('text=✓ Saved, Mina'); await p.reload(); await p.waitForSelector('text=Already saved, Mina'); await not(); await name.fill('Bob'); ok(/Save 1 time/.test(await save.innerText()), w + ' no "Fix my name" after Not Mina?'); await save.click(); await saved();
+      ok(await stored() === '{"Mina":[3],"Bob":[3]}', w + ' both answers are kept ' + await stored()); await p.reload(); await p.waitForSelector('.slot[data-s]'); ok(/Already saved, Mina/.test(await text()), w + ' her link still opens as hers'); });
+    await step('name typed, then Yes', async () => { await open({ Mina: [T[1]] }, '?slot=3&as=Mina'); await name.fill('Bob'); await p.click('text=Yes, save'); await saved(); ok(await stored() === '{"Mina":[1],"Bob":[3]}', w + ' Yes saves under the typed name ' + await stored()); });
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow'); ok(!errs.length, w + ' no page errors ' + errs.join()); await c.close();
   }));
   await b.close(); process.exit(bad ? 1 : 0);
