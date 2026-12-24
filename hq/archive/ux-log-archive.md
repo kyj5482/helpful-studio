@@ -545,3 +545,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-23 22:04 UTC DISTRIBUTION/W47: creating a poll late in the day (today + tomorrow at 5:30 PM; only today at 10:30 PM) and a guest view across the November clock change (faked API), 390/1000; screenshots read.
   Leak: today looked picked but had no hours; a day that was over told people to tap times that were not there.
   Fix: a note above Create names the day and the next step; the floating Create button shows it first. Guard: emptyday.playwright (FAIL pre-fix, PASS fix). Open: two '1:00 AM' starts on the clock-change night.
+- 2026-12-23 23:03 UTC PRODUCT/W48: a guest and an organizer who answer in New York and come back in Tokyo (faked API), 390/1000; screenshots read.
+  Leak: none in the times. At 390 the final card's zone list is ragged: 'New York (organizer)' wraps its time, 'Seoul' starts in another column.
+  Fix: page weight only (minified scripts, 5.1 KB gz less). Open: one column for the zone list (.fz .zl .zc).
