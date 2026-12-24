@@ -210,3 +210,5 @@
 - 2026-12-24 04:55 UTC PLANNER: §63; search check 0 pages (control 2); W54 queued (Canada FAQs on /meet/dst/); no prune; DAU 0.
 - 2026-12-24 05:55 UTC GROWTH: W54, two western Canada FAQs + ready link on /meet/dst/; LIVE 63/63.
 - 2026-12-24 06:55 UTC DISTRIBUTION: W55, zone map on phones no longer traps scrolling or picks the wrong column; LIVE 64/64.
+- 2026-12-24 07:55 UTC PRODUCT: W56, the zone picker on a poll page stays open while stepping through zones and no longer lets the next tap change an answer; LIVE 65/65.
+- 2026-12-24 08:55 UTC QA: W57, zone picker message no longer covers ◀ ▶, first/last zone says so, clock poll button counts right; two flaky copy checks fixed; LIVE 65/66, the 1 passes after its test fix.
