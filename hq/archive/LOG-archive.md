@@ -228,3 +228,4 @@
 - 2026-12-24 23:55 UTC QA: W71, a slow network no longer shows an unsent time as saved or leaves a dead button; LIVE 76/76 after the deploy.
 - 2026-12-25 00:55 UTC GROWTH: no fact fix due; W72, setting the final time and deleting a poll say what they are doing on a slow network; LIVE 77/77.
 - 2026-12-25 01:55 UTC DISTRIBUTION: no new data or due item; W73, the note box keeps words typed while sending and gives the button back after 20 s; LIVE 78/78.
+- 2026-12-25 02:55 UTC PRODUCT: W74, an unsent note on /feedback/ survives a reload (this tab only); LIVE 79/79.

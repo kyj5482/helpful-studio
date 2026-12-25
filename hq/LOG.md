@@ -1,4 +1,3 @@
-- 2026-12-25 02:55 UTC PRODUCT: W74, an unsent note on /feedback/ survives a reload (this tab only); LIVE 79/79.
 - 2026-12-25 03:55 UTC QA: regression clean; W75, a poll link with text glued to its end opens the poll, not the empty form; LIVE 80/80.
 - 2026-12-25 05:00 UTC PLANNER: §65; AlternativeTo step in the founder kit corrected to that site's rules and moved from first to optional; W76 queued; docs only.
 - 2026-12-25 06:07 UTC GROWTH: W77 shorter titles on 164 pair + 33 hub + 22 guide pages, pair descriptions state the answer; titles.test.py; LIVE 81/81.
@@ -10,3 +9,4 @@
 - 2026-12-25 13:27 UTC PRODUCT: W82, guest names and poll titles are marked translate=no; translate.playwright.js; slowfinal test fixed (depended on the hour); LIVE 85/85 incl. two-minute.
 - 2026-12-25 14:10 UTC QA: regression clean; W83, names in the world clock are marked translate=no; BRIEF cut to about 14 KB, build notes in hq/BUILD-NOTES.md; LIVE 85/85 incl. two-minute.
 - 2026-12-25 16:09 UTC GROWTH: link check of 229 URLs clean; W84, the two 1:00 AMs on clock-change night carry EDT/EST; twicehour.playwright.js; LIVE 86/86 incl. two-minute.
+- 2026-12-25 17:10 UTC DISTRIBUTION: no new data or due item; W85, the world clock's converter offers both times when an hour comes twice and explains a skipped one; convnight.playwright.js; LIVE 87/87 incl. two-minute.
