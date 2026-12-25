@@ -9,7 +9,8 @@ if(!zones.length){zones=[...new Set([MY,'Asia/Seoul','America/Los_Angeles','Amer
 // #add=<zone> (from city hub pages): merge one city into the visitor's saved clock instead of replacing it; keep their own zone first.
 let added=null;try{const a=new URLSearchParams(location.hash.slice(1)).get('add');if(a){Intl.DateTimeFormat('en',{timeZone:a});added=a;zones=[...new Set([MY,...zones.filter(z=>z!==a),a])].slice(0,12)}}catch{}
 const save=()=>{for(const k in names)if(!zones.includes(k))delete names[k];for(const k in nick)if(!zones.includes(k))delete nick[k];try{localStorage.setItem('clockCities',JSON.stringify(nick));localStorage.setItem('clockZones',JSON.stringify(zones));localStorage.setItem('clockNames',JSON.stringify(names))}catch{}const hn=zones.some(z=>names[z]);history.replaceState(null,'','#c='+zones.join(',')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):'')+(zones.some(z=>nick[z])?'&k='+zones.map(z=>encodeURIComponent(nick[z]||'')).join(','):''))};
-const who=z=>names[z]?names[z]+' · '+info(z)[1]:info(z)[1];
+// W83: a typed name is marked translate="no", so the browser's translate cannot turn 'Will' into an ordinary word. Returns nodes for append().
+const who=(z,city=info(z)[1])=>names[z]?[Object.assign(document.createElement('span'),{translate:false,textContent:names[z]}),' · '+city]:[city];
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
 function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const q=new URLSearchParams();const me=zones.includes(MY)?MY:zones[0];q.set('tz',me);const gs=zones.filter(z=>z!==me).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities →':'Make a free meeting poll →';const t=$('mkpolltop');if(t){t.setAttribute('href',a.getAttribute('href'));const sp=t.querySelector('span');if(sp)sp.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities':'Make a free meeting poll'}}
 function draw(){pollLink();
@@ -21,7 +22,7 @@ function draw(){pollLink();
     row.innerHTML='<div class="city"></div><div class="time"></div><div class="bar"><i></i></div>';
     const ce=row.querySelector('.city');
     if(editing===z){const inp=Object.assign(document.createElement('input'),{type:'text',className:'nmi',value:names[z]||'',maxLength:24,placeholder:'Name, e.g. Mina',autocomplete:'off'});inp.setAttribute('aria-label','Person in '+city+' (optional)');let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const v=clean(inp.value);if(v)names[z]=v;else delete names[z]}editing=null;save();if(ok==='blur')later();else draw()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)};inp.onblur=()=>fin('blur');ce.append(inp)}
-    else ce.append(names[z]?names[z]+' · '+city:city);
+    else ce.append(...who(z,city));
     ce.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{weekday:'short',month:'short',day:'numeric'})+' · UTC'+sign+Math.floor(ao/60)+(ao%60?':'+String(ao%60).padStart(2,'0'):'')+(rel?' · '+rel:'')}));
     if(editing!==z){const nb=document.createElement('button');nb.type='button';nb.className='nm';nb.textContent=names[z]?'Edit name':'+ Name';nb.setAttribute('aria-label',(names[z]?'Edit the name for ':'Add a person’s name for ')+city);nb.onclick=()=>{editing=z;draw()};ce.append(nb)}
     const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)[0]}));
@@ -84,7 +85,7 @@ function dstDraw(){const box=$('dst');if(!box)return;const pin=cvz||zones[0];if(
   const ol=$('dstl');
   if(!others.length){ol.replaceChildren(Object.assign(document.createElement('li'),{className:'ok',textContent:'Add a second city above to compare.'}));$('dsttip').textContent=''}
   else if(!out.length){ol.replaceChildren(Object.assign(document.createElement('li'),{className:'ok',textContent:'No one’s local time moves in the next 12 months.'}));$('dsttip').textContent=''}
-  else{ol.replaceChildren(...out.map(({day,moves})=>{const li=document.createElement('li');li.append(Object.assign(document.createElement('b'),{textContent:'From '+day}),...moves.map(m=>Object.assign(document.createElement('span'),{textContent:who(m.z)+': '+m.was+' → '+m.now})));return li}));
+  else{ol.replaceChildren(...out.map(({day,moves})=>{const li=document.createElement('li');li.append(Object.assign(document.createElement('b'),{textContent:'From '+day}),...moves.map(m=>{const s=document.createElement('span');s.append(...who(m.z),': '+m.was+' → '+m.now);return s}));return li}));
     $('dsttip').textContent='A calendar invite keeps the time fixed in the zone it was created in (here '+pc+'), so the others move. To keep it steady for someone else, pick their city in the converter — or rotate who gets the odd hour.'}
   const q=new URLSearchParams();q.set('tz',pin);others.slice(0,8).forEach(z=>q.append('g',z));addK(q,[pin,...others.slice(0,8)]);$('dstmore').href='../dst/'+dstHash([pin,...others],dstW,cv.min);$('dstpoll').href='../?ref=dst#/?'+q.toString()}
 const _draw2=draw;draw=function(){_draw2();dstDraw()};
