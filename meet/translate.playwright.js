@@ -42,5 +42,20 @@ const translate = () => {
     } catch (e) { ok(false, T + e.message.split('\n').slice(0, 3).join(' ')); }
     ok(!errs.length, T + 'no page errors ' + errs.join('|')); await c.close();
   })));
+  // W83: the world clock: names typed for a city, in the list and in the clock-change card.
+  for (const [vw, vh] of [[1000, 900], [390, 844]]) {
+    const c = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh }, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000);
+    const T = vw + 'px clock: ', errs = []; p.on('pageerror', e => errs.push(e.message));
+    try {
+      await p.route('**/api/**', r => r.fulfill({ status: 200, headers: cors, body: '' })); await p.addInitScript(translate);
+      await p.goto(base + 'clock/#c=Europe/London,America/New_York&n=Will,Grace'); await p.locator('#list .row').first().waitFor();
+      const list = await p.locator('#list .city').allInnerTexts(); ok(/^Will · zz/.test(list[0]) && /^Grace · zz/.test(list[1]), T + 'the list keeps the names, the rest is translated (' + list.join(' | ').replace(/\n/g, ' ') + ')');
+      await p.locator('#dstw button').nth(3).click(); const d = (await p.locator('#dstl li').allInnerTexts()).join(' '); ok(/Grace/.test(d) && /zz/.test(d), T + 'the clock-change card keeps the name (' + d.slice(0, 80) + ')');
+      await p.locator('#list button.nm').first().click(); await p.locator('#list input.nmi').fill('Mark'); await p.keyboard.press('Enter'); await p.waitForFunction(() => location.hash.includes('n=Mark')); ok(/^Mark/.test((await p.locator('#list .city').allInnerTexts())[0]), T + 'a changed name is kept too');
+      ok(await p.evaluate(() => document.documentElement.scrollWidth) <= vw, T + 'no horizontal overflow');
+      if (out) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: out + '/translate-clock-' + vw + '.png' }); }
+    } catch (e) { ok(false, T + e.message.split('\n').slice(0, 3).join(' ')); }
+    ok(!errs.length, T + 'no page errors ' + errs.join('|')); await c.close();
+  }
   await b.close(); process.exit(fail ? 1 : 0);
 })();
