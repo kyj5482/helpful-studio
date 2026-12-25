@@ -620,3 +620,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-25 03:34 UTC PRODUCT/W74: visitor types a note on /feedback/ and the page reloads before, during or after sending (mock API), 390/1000; screenshots read.
   Leak: the text was gone after a reload, also after 'Could not reach the server. Your note is still here'.
   Fix: kept in this tab until sent or erased, and the page says so. Guard: notedraft.playwright (FAIL pre-fix, PASS fix). No leftover known.
+- 2026-12-25 04:11 UTC QA/W75: guest opens a poll link that a chat or mail app glued text to ('.', ')', '에서'), 390/1000, mock API; screenshots read.
+  Leak: the empty 'make a poll' form appeared instead of the poll; one-tap time and organizer key broke the same way.
+  Fix: the id is read and the rest dropped; a link with no id says 'Poll not found'. Guard: gluedlink.playwright (FAIL pre-fix, PASS fix). Open: '?as=Mina.' keeps the dot in the name box.

@@ -225,3 +225,4 @@
 - 2026-12-24 20:55 UTC GROWTH: W68, the right fade of both day grids covers only the day it cuts; LIVE 73/73.
 - 2026-12-24 21:55 UTC DISTRIBUTION: W69, a half-made poll survives a reload (this tab only); LIVE 74/74.
 - 2026-12-24 22:55 UTC PRODUCT: W70, a guest's unsaved answer survives a reload (this tab only); LIVE 75/75.
+- 2026-12-24 23:55 UTC QA: W71, a slow network no longer shows an unsent time as saved or leaves a dead button; LIVE 76/76 after the deploy.
