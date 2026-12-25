@@ -11,8 +11,9 @@ function useMine(){const m=mine();if(!m.zones.length)return;zones=m.zones;names=
 const sig=(zs,n,k)=>JSON.stringify(zs.map(z=>[z,n[z]||'',k[z]||'']));
 let guest=false;if(zones.length){const m=mine();guest=m.zones.length>0&&sig(m.zones,m.names,m.nick)!==sig(zones,names,nick)}else useMine();
 if(!zones.length){zones=[...new Set([MY,'Asia/Seoul','America/Los_Angeles','America/New_York','Europe/London'])]}
-// #add=<zone> (from city hub pages): merge one city into the visitor's saved clock instead of replacing it; keep their own zone first.
-let added=null;try{const a=new URLSearchParams(location.hash.slice(1)).get('add');if(a){Intl.DateTimeFormat('en',{timeZone:a});added=a;zones=[...new Set([MY,...zones.filter(z=>z!==a),a])].slice(0,12)}}catch{}
+// #add=<zone> (from city hub pages): add one city to the visitor's saved clock instead of replacing it: last, their own order stays (W88).
+// Clock already full: nothing changes yet; `want` = the city that waits while the #full card asks which one to take out.
+let added=null,want=null;try{const a=canon(new URLSearchParams(location.hash.slice(1)).get('add')||'');if(a){Intl.DateTimeFormat('en',{timeZone:a});if(zones.includes(a))added=a;else if(zones.length<12)zones.push(added=a);else want=a}}catch{}
 const save=()=>{for(const k in names)if(!zones.includes(k))delete names[k];for(const k in nick)if(!zones.includes(k))delete nick[k];if(!guest)try{localStorage.setItem('clockCities',JSON.stringify(nick));localStorage.setItem('clockZones',JSON.stringify(zones));localStorage.setItem('clockNames',JSON.stringify(names))}catch{}toBar(!!conv)};
 // W86: the link carries the time on screen as well (&at=2027-01-12T09:00,America/New_York; ',2' = the second one of a doubled hour). A converted time stays in the address bar,
 // so a reload keeps it; a time shift goes in only when the link is copied (one replaceState per slider step would hit the browser's limit).
@@ -40,7 +41,7 @@ function draw(){pollLink();ownDraw();
     if(editing!==z){const nb=document.createElement('button');nb.type='button';nb.className='nm';nb.textContent=names[z]?'Edit name':'+ Name';nb.setAttribute('aria-label',(names[z]?'Edit the name for ':'Add a person’s name for ')+city);nb.onclick=()=>{editing=z;draw()};ce.append(nb)}
     const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)[0]}));
     row.querySelector('i').style.left=((p.hour%24)*60+p.minute)/14.4+'%';
-    if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{zones.splice(i,1);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
+    if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{if(want)return swap(z);zones.splice(i,1);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
     row.dataset.z=z;box.append(row);if(editing===z)row.querySelector('.nmi').focus()});
   $('shl').textContent=conv?'Showing the converted time (move the slider to go back to now)':'Time shift: '+(shift===0?'now':(shift>0?'+':'−')+Math.floor(Math.abs(shift)/60)+' h'+(Math.abs(shift)%60?' '+Math.abs(shift)%60+' min':''));$('sh').value=shift}
 const q=$('q'),res=$('res');let hl=0,list=[];
@@ -67,7 +68,7 @@ addEventListener('click',()=>{if(held)release()});
 for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{clearTimeout(rt);rt=setTimeout(release,ev==='pointerup'?300:0)},true);// no click follows a drag or a scroll; after a touch the click comes a little later
 const _draw=draw;draw=function(){
   const a=document.activeElement,h=a.closest('[data-z]'),box=h&&h.parentNode,i=h?[...box.children].indexOf(h):0,rm=a.className==='rm';
-  due=false;drawn=Math.floor(Date.now()/60000);_draw();chipsDraw();cvNote();toBar(!!conv);shLab();shdDraw();
+  due=false;drawn=Math.floor(Date.now()/60000);_draw();chipsDraw();cvNote();toBar(!!conv);shLab();shdDraw();fullDraw();
   if(!h||editing)return;
   const n=[...box.children].find(x=>x.dataset.z===h.dataset.z)||box.children[Math.min(i,box.children.length-1)];
   if(n)(n.matches('button')?n:rm&&n.querySelector('.rm')||n.querySelector('.nm')).focus({preventScroll:true})};
@@ -104,11 +105,18 @@ function ownDraw(){const b=$('own');if(!b)return;b.hidden=!guest;if(b.hidden)ret
   $('ownm').textContent='The cities below came with the link you opened. Your own list ('+l.slice(0,3).join(', ')+(l.length>3?' + '+(l.length-3)+' more':'')+') has not changed.'}
 if($('own')){$('ownb').onclick=()=>{guest=false;useMine();conv=null;shift=0;editing=null;save();draw();$('list').scrollIntoView({block:'nearest'})};
   $('ownk').onclick=()=>{guest=false;save();draw();$('list').scrollIntoView({block:'nearest'})}}
+function showRow(z){[...$('list').children].find(r=>r.dataset.z===z)?.scrollIntoView({block:'nearest'})}
+function swap(z){const a=want;want=null;zones=zones.filter(x=>x!==z).concat(a);save();draw();showRow(a)}
+function fullDraw(){const b=$('full');if(!b)return;b.hidden=!want;if(b.hidden)return;const c=info(want)[1];
+  $('fullt').textContent='Your clock is full ('+zones.length+' cities)';
+  $('fullm').textContent=c+' is not on it yet. The time there: '+fmt(seen,want,{weekday:'short',hour:'numeric',minute:'2-digit'}).replace(/\u202f/g,' ')+'. To add '+c+', tap the city to take out.';
+  $('fullz').replaceChildren(...zones.map(z=>{const e=document.createElement('button');e.type='button';e.dataset.z=z;e.append(...who(z));e.onclick=()=>swap(z);return e}));$('fullk').textContent='Keep my '+zones.length+' cities'}
+if($('fullk'))$('fullk').onclick=()=>{want=null;draw()};
 addEventListener('hashchange',()=>location.reload());// another clock link pasted into this tab (our own changes use replaceState, which does not fire this)
 cvFmt();
 $('cvgo').onclick=()=>cvApply(true);
 $('cvx').onclick=()=>{conv=null;shift=0;draw()};
-save();draw();if(H0==='#dst')requestAnimationFrame(()=>$('dst').scrollIntoView({block:'start'}));setInterval(()=>{if(shift===0&&!conv&&!editing&&Math.floor(Date.now()/60000)!==drawn)later()},15000);
+save();draw();if(added)requestAnimationFrame(()=>showRow(added));if(H0==='#dst')requestAnimationFrame(()=>$('dst').scrollIntoView({block:'start'}));setInterval(()=>{if(shift===0&&!conv&&!editing&&Math.floor(Date.now()/60000)!==drawn)later()},15000);
 
 // Installable + offline: the shared /meet/ service worker also caches this page (passes everything through while online).
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').then(r=>{const w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage('refresh')}).catch(()=>{})});
