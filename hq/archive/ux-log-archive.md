@@ -638,3 +638,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-25 14:05 UTC QA/W83: a team clock with names read through the browser's translate (simulated), 390/1000; clock-change card screenshots read.
   Leak: names in the list and in the clock-change card were open to translation.
   Fix: names carry translate="no". Guard: translate.playwright (FAIL pre-fix, PASS fix). Open: Google's own translate not tried.
+- 2026-12-25 16:09 UTC GROWTH slot/W84: a guest answers a poll on the night the clocks go back (mock API, 7 zones), 390/1000; 3 screenshots read.
+  Leak: two buttons read '1:00 AM', and the one-tap card named only the zone at the start.
+  Fix: only those starts carry EDT/EST (or the UTC offset). Guard: twicehour.playwright (FAIL pre-fix, PASS fix). Open: the world clock's converter on that night not walked.
