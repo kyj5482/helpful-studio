@@ -1,4 +1,3 @@
-- 2026-12-24 12:55 UTC PRODUCT: W62, personal guest links: no second question after a yes, a forwarded link no longer copies the first guest's times, a second guest on the same browser no longer deletes the first answer; LIVE 68/69 (the 1 = a test bug, fixed).
 - 2026-12-24 13:55 UTC QA: W63, 'Not Mina?' on the one-tap card; a typed name is the one that answers; LIVE 69/69.
 - 2026-12-24 14:55 UTC PLANNER: short check (W59), KPI re-run: 0 human views today so far, real polls 7d 0; §64 stands. Docs only.
 - 2026-12-24 15:55 UTC GROWTH: no fact fix due; W64 the guest's time grid keeps its place after Save and shows marked times whole; LIVE 70/70.
@@ -9,3 +8,4 @@
 - 2026-12-24 21:55 UTC DISTRIBUTION: W69, a half-made poll survives a reload (this tab only); LIVE 74/74.
 - 2026-12-24 22:55 UTC PRODUCT: W70, a guest's unsaved answer survives a reload (this tab only); LIVE 75/75.
 - 2026-12-24 23:55 UTC QA: W71, a slow network no longer shows an unsent time as saved or leaves a dead button; LIVE 76/76 after the deploy.
+- 2026-12-25 00:55 UTC GROWTH: no fact fix due; W72, setting the final time and deleting a poll say what they are doing on a slow network; LIVE 77/77.
