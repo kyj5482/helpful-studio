@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-25 19:15 UTC (QA W87) · Prev: 18:07 PRODUCT W86 · Prev2: 17:10 DISTRIBUTION W85
+Updated: 2026-12-25 20:00 UTC (PLANNER short check) · Prev: 19:15 QA W87 · Prev2: 18:07 PRODUCT W86
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
@@ -51,4 +51,4 @@ DATED DUTIES:
 5. If founder replies '해도 돼' → W36 (PLAN §60, in hq/archive/PLAN-reviews.md): fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
 ## Founder asks (open, hq/dash/asks.csv; mention only on PLANNER/weekly)
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '해도 돼' → agents fill repo About/topics (W36 text in PLAN §60, now in hq/archive/PLAN-reviews.md; our repo shows up in search as the old tax project and has no description) · older, do not repeat: '줄여' → 6–12 fires/day; kit hq/marketing/START-HERE.md (⓪ first; posts best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
-Recent fires: 12-25 18:55 QA: W87, LIVE 89/89. · 17:55 PRODUCT: W86, LIVE 88/88. · 16:55 DISTRIBUTION: W85, LIVE 87/87. · 15:55 GROWTH: W84, LIVE 86/86. · 14:55 PLANNER: short check. · older: hq/archive/STATE-archive.md · the :25 fires have left no commit since 12-24.
+Recent fires: 12-25 19:55 PLANNER: short check. · 18:55 QA: W87, LIVE 89/89. · 17:55 PRODUCT: W86, LIVE 88/88. · 16:55 DISTRIBUTION: W85, LIVE 87/87. · 15:55 GROWTH: W84, LIVE 86/86. · older: hq/archive/STATE-archive.md · the :25 fires have left no commit since 12-24.
