@@ -4,11 +4,16 @@ let zones=[],shift=0,conv=null,cvz=null,names={},editing=null;
 // N6: optional person label per city ('Mina · Seoul'). Kept only in this browser and in the share link (#c=…&n=…); never sent to the server.
 const clean=v=>String(v||'').replace(/[,<>\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
 try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h){const raw=h.split(','),nn=(new URLSearchParams(location.hash.slice(1)).get('n')||'').split(','),kk=(new URLSearchParams(location.hash.slice(1)).get('k')||'').split(',');raw.forEach((z,i)=>{z=canon(z.replace(/[^\w+\/\s-].*$/,''));try{Intl.DateTimeFormat('en',{timeZone:z});if(zones.length<12&&!zones.includes(z)){zones.push(z);const v=clean(nn[i]);if(v)names[z]=v;const k=okNick(z,kk[i]);if(k)nick[z]=k}}catch{}})}}catch{}
-if(!zones.length)try{zones=[...new Set(JSON.parse(localStorage.getItem('clockZones')||'[]').map(canon))];const o=JSON.parse(localStorage.getItem('clockNames')||'{}');for(const k in o){const v=clean(o[k]);if(v)names[canon(k)]=v}const c=JSON.parse(localStorage.getItem('clockCities')||'{}');for(const k in c){const v=okNick(k,c[k]);if(v)nick[k]=v}}catch{}
+// W87: opening someone's clock link must not replace the reader's own list. While `guest` is true nothing is saved (changes live in the address bar, so a reload
+// keeps them); the #own card offers both ways out: back to my cities, or replace mine with these.
+function mine(){const r={zones:[],names:{},nick:{}};try{r.zones=[...new Set(JSON.parse(localStorage.getItem('clockZones')||'[]').map(canon))];const o=JSON.parse(localStorage.getItem('clockNames')||'{}');for(const k in o){const v=clean(o[k]);if(v)r.names[canon(k)]=v}const c=JSON.parse(localStorage.getItem('clockCities')||'{}');for(const k in c){const v=okNick(k,c[k]);if(v)r.nick[k]=v}}catch{}return r}
+function useMine(){const m=mine();if(!m.zones.length)return;zones=m.zones;names=m.names;for(const k in nick)delete nick[k];Object.assign(nick,m.nick)}
+const sig=(zs,n,k)=>JSON.stringify(zs.map(z=>[z,n[z]||'',k[z]||'']));
+let guest=false;if(zones.length){const m=mine();guest=m.zones.length>0&&sig(m.zones,m.names,m.nick)!==sig(zones,names,nick)}else useMine();
 if(!zones.length){zones=[...new Set([MY,'Asia/Seoul','America/Los_Angeles','America/New_York','Europe/London'])]}
 // #add=<zone> (from city hub pages): merge one city into the visitor's saved clock instead of replacing it; keep their own zone first.
 let added=null;try{const a=new URLSearchParams(location.hash.slice(1)).get('add');if(a){Intl.DateTimeFormat('en',{timeZone:a});added=a;zones=[...new Set([MY,...zones.filter(z=>z!==a),a])].slice(0,12)}}catch{}
-const save=()=>{for(const k in names)if(!zones.includes(k))delete names[k];for(const k in nick)if(!zones.includes(k))delete nick[k];try{localStorage.setItem('clockCities',JSON.stringify(nick));localStorage.setItem('clockZones',JSON.stringify(zones));localStorage.setItem('clockNames',JSON.stringify(names))}catch{}toBar(!!conv)};
+const save=()=>{for(const k in names)if(!zones.includes(k))delete names[k];for(const k in nick)if(!zones.includes(k))delete nick[k];if(!guest)try{localStorage.setItem('clockCities',JSON.stringify(nick));localStorage.setItem('clockZones',JSON.stringify(zones));localStorage.setItem('clockNames',JSON.stringify(names))}catch{}toBar(!!conv)};
 // W86: the link carries the time on screen as well (&at=2027-01-12T09:00,America/New_York; ',2' = the second one of a doubled hour). A converted time stays in the address bar,
 // so a reload keeps it; a time shift goes in only when the link is copied (one replaceState per slider step would hit the browser's limit).
 const p2=n=>String(n).padStart(2,'0');
@@ -21,7 +26,7 @@ function toBar(withTime){const hn=zones.some(z=>names[z]);const h='#c='+zones.jo
 const who=(z,city=info(z)[1])=>names[z]?[Object.assign(document.createElement('span'),{translate:false,textContent:names[z]}),' · '+city]:[city];
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
 function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const q=new URLSearchParams();const me=zones.includes(MY)?MY:zones[0];q.set('tz',me);const gs=zones.filter(z=>z!==me).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities →':'Make a free meeting poll →';const t=$('mkpolltop');if(t){t.setAttribute('href',a.getAttribute('href'));const sp=t.querySelector('span');if(sp)sp.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities':'Make a free meeting poll'}}
-function draw(){pollLink();
+function draw(){pollLink();ownDraw();
   const ms=seen=conv?conv.ms:Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();
   zones.forEach((z,i)=>{const [,city,country]=info(z),p=parts(ms,z),o=off(ms,z),d=o-base,row=document.createElement('div');row.className='row'+(z===MY?' mine':'')+(i===0?' home':'');
     const dd=(()=>{const a=parts(ms,zones[0]);const x=Date.UTC(p.year,p.month-1,p.day)-Date.UTC(a.year,a.month-1,a.day);return Math.round(x/864e5)})();
@@ -95,6 +100,10 @@ function shdDraw(){const b=$('shd');if(!b)return;b.hidden=!linked||conv!==linked
   const at=z=>fmt(linked.ms,z,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+', '+fmt(linked.ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s/,' '),z=linked.z;
   $('shdt').textContent=at(z)+' in '+info(z)[1];$('shdm').textContent=(z===MY?'':'For you: '+at(MY)+' ('+info(MY)[1]+' time). ')+(linked.ms<Date.now()?'This time has already passed. ':'')+'The clocks below show this time, not the time now.'}
 if($('shdn'))$('shdn').onclick=()=>{$('cvx').click();$('list').scrollIntoView({block:'nearest'})};
+function ownDraw(){const b=$('own');if(!b)return;b.hidden=!guest;if(b.hidden)return;const m=mine(),l=m.zones.map(z=>m.nick[z]||CITIES.find(c=>c[0]===z)?.[1]||z.split('/').pop().replace(/_/g,' '));
+  $('ownm').textContent='The cities below came with the link you opened. Your own list ('+l.slice(0,3).join(', ')+(l.length>3?' + '+(l.length-3)+' more':'')+') has not changed.'}
+if($('own')){$('ownb').onclick=()=>{guest=false;useMine();conv=null;shift=0;editing=null;save();draw();$('list').scrollIntoView({block:'nearest'})};
+  $('ownk').onclick=()=>{guest=false;save();draw();$('list').scrollIntoView({block:'nearest'})}}
 addEventListener('hashchange',()=>location.reload());// another clock link pasted into this tab (our own changes use replaceState, which does not fire this)
 cvFmt();
 $('cvgo').onclick=()=>cvApply(true);
