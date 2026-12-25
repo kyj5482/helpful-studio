@@ -1,6 +1,6 @@
 # 창업자용 15분 게시 키트 (여기서만 시작하세요)
 > **딱 하나만 한다면: ⓪ 실제 약속 1개를 Overlap으로 잡기 (1분).** 첫 실제 사용자가 바로 생길 수 있는 유일한 단계예요. ① AlternativeTo는 심사 날짜를 알 수 없고 거절될 수도 있어서 1순위에서 내렸어요 (12-24 PT 확인). 나머지는 전부 선택이에요.
-업데이트: 2026-12-24 9:00 PM PT (① AlternativeTo 문구를 그 사이트 규칙에 맞게 고침: 설명 속 주소와 ?ref 제거, 심사 기간·거절 가능성 표시) · 이전: 2026-12-21 6:00 PM PT (사실 점검: S16 대본을 화면의 표와 맞춤 · ④ 저장 항목에 주최자 시간대·회의 길이·유입 경로 단어 추가 · '색인 0건' 단정 표현 수정) · 이전: 2026-12-20 10:55 PM PT (W3 최종 점검: GitHub 설명·Show GN·Show HN 제목을 전체 이름 'Overlap: Time Zone Meeting Poll'로 통일, 1월판 날짜 재확인) · 이전: 2026-12-18 9:05 AM PT (④ 1–2월 한 나라만 쉬는 날 답변 추가 — 1/5부터 연말 답변 대신 사용) · 이전: 2026-12-18 4:00 AM PT (② 1월 게시용 본문을 통째로 준비 — 1/5 이후엔 아래 '1월판 본문'을 그대로 복붙, 수정 불필요 · ④ 연말 휴일 답변에 사용 기한(1/4까지) 표시) · 이전: 2026-12-17 11:00 PM PT (② 게시 창 12/16–17 경과 → 다음 창 1/5–1/7 오전, 1월 게시용 서머타임 문장 추가 · ①/②/④ 문구 재점검: 셰이딩 그리드를 '유일'로 암시하는 표현 없음, meetergo 등 플래너 존재는 ④에서 인정) · 이전 2026-12-15 11:30 AM PT (④ '데이터 파는 거 아냐?' 답변에 GoatCounter 사실 1문장 — 가이드·홈에만 있고 폴·시계·도시 페이지엔 외부 스크립트 0, 12-15 QA privacy 공개 기준) · 이전 2026-12-15 9:05 AM PT (② 제목을 차별 조합 쪽으로, 본문에 연말 휴일 안내 1문장 — 12-15 라이브 holiday 테스트 PASS 기준, 게시 창 12/16–17 안내) · 이전 2026-12-14 11:30 AM PT (① Description에 세계시계·팀 시계·정기 회의 서머타임 점검 한 문장 추가 — World Time Buddy 대안으로도 맞게) · 이전 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
+업데이트: 2026-12-24 11:10 PM PT (Show HN·GeekNews 초안을 뺐어요: HN은 AI가 쓴 글을, GeekNews는 AI 에이전트의 자동 작성을 금지해서 '직접 쓸 때 참고할 사실'로 바꿈 · ② Reddit에 AI 사용을 밝히는 문장 추가) · 이전: 2026-12-24 9:00 PM PT (① AlternativeTo 문구를 그 사이트 규칙에 맞게 고침: 설명 속 주소와 ?ref 제거, 심사 기간·거절 가능성 표시) · 이전: 2026-12-21 6:00 PM PT (사실 점검: S16 대본을 화면의 표와 맞춤 · ④ 저장 항목에 주최자 시간대·회의 길이·유입 경로 단어 추가 · '색인 0건' 단정 표현 수정) · 이전: 2026-12-20 10:55 PM PT (W3 최종 점검: GitHub 설명·Show GN·Show HN 제목을 전체 이름 'Overlap: Time Zone Meeting Poll'로 통일, 1월판 날짜 재확인) · 이전: 2026-12-18 9:05 AM PT (④ 1–2월 한 나라만 쉬는 날 답변 추가 — 1/5부터 연말 답변 대신 사용) · 이전: 2026-12-18 4:00 AM PT (② 1월 게시용 본문을 통째로 준비 — 1/5 이후엔 아래 '1월판 본문'을 그대로 복붙, 수정 불필요 · ④ 연말 휴일 답변에 사용 기한(1/4까지) 표시) · 이전: 2026-12-17 11:00 PM PT (② 게시 창 12/16–17 경과 → 다음 창 1/5–1/7 오전, 1월 게시용 서머타임 문장 추가 · ①/②/④ 문구 재점검: 셰이딩 그리드를 '유일'로 암시하는 표현 없음, meetergo 등 플래너 존재는 ④에서 인정) · 이전 2026-12-15 11:30 AM PT (④ '데이터 파는 거 아냐?' 답변에 GoatCounter 사실 1문장 — 가이드·홈에만 있고 폴·시계·도시 페이지엔 외부 스크립트 0, 12-15 QA privacy 공개 기준) · 이전 2026-12-15 9:05 AM PT (② 제목을 차별 조합 쪽으로, 본문에 연말 휴일 안내 1문장 — 12-15 라이브 holiday 테스트 PASS 기준, 게시 창 12/16–17 안내) · 이전 2026-12-14 11:30 AM PT (① Description에 세계시계·팀 시계·정기 회의 서머타임 점검 한 문장 추가 — World Time Buddy 대안으로도 맞게) · 이전 2026-12-12 6:30 AM PT (차별점 문구 교체 — ①·⓪½·② 첫 설명을 "게스트별 편한 현지 시간으로 칠해진 그리드"로, AlternativeTo 대안 목록에 Vote & Meet·SavvyCal·Zoom Scheduler·Morgen 추가) · 에이전트는 게시하지 않아요. ⓪ + 아래 3개만 하면 됩니다. (이전 업데이트 기록은 맨 아래)
 왜: 12-11 KPI 기준 실제 게스트 투표(real_votes_24h) 0 — 폴 대부분은 저희 자동 테스트 → 병목은 제품이 아니라 "첫 실제 사용자 유입"이에요.
 모든 사실 확인됨 (12-12 라이브): 가입 없음 · 광고 없음 · 30일 비활성 시 자동 삭제(매일 삭제 작업) · 주최자가 공유 카드 맨 아래 "Delete this poll"로 폴과 답변을 언제든 즉시 삭제 · 이메일/IP 저장 안 함.
 
@@ -33,7 +33,8 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 - (댓글에서 "왜 When2meet 대신?"이 나오면 근거 글: https://kyj5482.github.io/helpful-studio/blog/when2meet-doodle-alternatives/ — 12-11 각 회사 도움말로 확인한 사실만 담음)
 - License: Free · Platform: Web
 
-## ② Reddit r/SideProject 글 1개 (5분, 자기홍보 허용 서브)
+## ② Reddit r/SideProject 글 1개 (5분)
+**올리기 전에 꼭:** 서브레딧 오른쪽(앱은 About)의 규칙을 직접 읽어 주세요. 저희 환경에서는 reddit.com이 열리지 않아서 자기홍보·링크·AI로 쓴 글·신규 계정 규칙을 확인하지 못했어요 (12-24 PT). 예전에 적어 둔 "자기홍보 허용"도 확인된 사실이 아니라서 뺐어요. AI로 쓴 글을 금지하면 아래 본문은 붙여넣지 말고 직접 써 주세요.
 화~목 오전 8–10시 PT 추천. (12-18 갱신) 연말 전 창(12/16–17)은 지났어요 → **다음 추천 창은 1/5(화)·1/6(수)·1/7(목) 오전 8–10시 PT**. 크리스마스~새해 주간은 레딧 반응이 줄어드는 편이에요. 1/5 이후에 올리면 본문의 연말 휴일 문장(`One thing I added for this time of year…`)을 아래 '1월용 문장'으로 바꿔 주세요. 첫 1시간 댓글에 답해 주세요 → 자주 나올 질문 답변은 아래 ④에 미리 써 뒀어요 (그 외 댓글은 Slack에 붙여 주시면 다음 실행에서 초안 작성).
 제목: I built a free meeting poll that shows who'd be up at 3 AM before you send it (no signup)
 (12-15 변경: 예전 제목 "every guest sees times in their own time zone"은 Vote & Meet·SavvyCal·Morgen도 하는 기본 기능이라, 보내기 전에 보이는 그리드를 앞세웠어요. 원하면 예전 제목도 사실이에요.)
@@ -43,6 +44,7 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 > One thing I added for this time of year: if the days you pick include Dec 25, Jan 1 or a substitute day off (Mon Dec 28 for London/Dublin/Sydney/Auckland guests, Mon Jan 4 for Auckland), it says so and offers a one-tap "Skip it".
 > No accounts, no ads, nothing to install. You can delete your poll anytime, polls auto-delete 30 days after the last activity, and it stores no emails or IPs.
 > https://kyj5482.github.io/helpful-studio/meet/?ref=reddit
+> Full disclosure: AI agents that I direct write most of the code and text.
 > I'd love blunt feedback, especially on mobile. What's the most annoying part of scheduling across time zones for you?
 (본인 상황이 다르면 첫 문장만 사실대로 바꿔 주세요 — 사실이 아닌 사연은 쓰지 않아요.)
 **1월판 본문 (1/5 이후 이걸 통째로 복붙 — 제목은 위와 동일, 고칠 곳 없음):**
@@ -51,12 +53,15 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 > One thing I added for the spring clock change: the US moves on Mar 14, 2027 and Europe on Mar 28, so recurring meetings drift for two weeks. A free checker on the same site lists the date each city's local meeting time shifts over the next 12 months: https://kyj5482.github.io/helpful-studio/meet/dst/?ref=reddit
 > No accounts, no ads, nothing to install. You can delete your poll anytime, polls auto-delete 30 days after the last activity, and it stores no emails or IPs.
 > https://kyj5482.github.io/helpful-studio/meet/?ref=reddit
+> Full disclosure: AI agents that I direct write most of the code and text.
 > I'd love blunt feedback, especially on mobile. What's the most annoying part of scheduling across time zones for you?
 (사실 확인 12-18 4 AM PT: 2027 미국 3월 둘째 일요일=3/14, EU 3월 마지막 일요일=3/28 (zoneinfo); dst/?ref=reddit 라이브 200, ref 'reddit'은 API 허용 목록에 있음; 전용 페이지 /meet/dst/는 dstpage.playwright.js가 qa-all에서 검증)
 
 ## ③ Shorts 1개만: S16 "서울 ↔ LA, 둘 다 근무시간인 건 하루 1시간" (5분 녹화)
 파일: hq/marketing/shorts/S16-seoul-la-overlap.md. 화면: https://kyj5482.github.io/helpful-studio/meet/time/los-angeles-and-seoul/ 페이지 → 'January 2027' 표의 3 PM–8 PM 줄, 그다음 '9-to-5 overlap' 부분을 15초 녹화 + 대본 읽기. (12-21 PT 수정: 예전 대본은 '편한 시간이 딱 하나'라고 했는데, 화면에 나오는 표에는 1월에 6시간이라 서로 안 맞았어요.) 설명란 링크: https://kyj5482.github.io/helpful-studio/meet/?ref=shorts
 반응이 있으면 다음은 S34(시드니 금요일 함정), S17(3개 시간대) 순서.
+
+> ⚠️ 아래 ④는 Hacker News와 GeekNews에는 붙여넣지 마세요. HN은 AI가 쓰거나 다듬은 댓글을 금지하고, GeekNews는 AI 에이전트의 글·댓글 자동 작성을 금지해요. 거기서는 사실만 참고해서 직접 답해 주세요.
 
 ## ④ 댓글 답변 초안 (복붙용, 모두 사실 확인됨 12-10 · 차별점 문구 12-12 갱신 · 서머타임 점검·팀 시계·밴쿠버(BC)·모두 깨어 있는 시간 없음 답변 12-14 추가 · 연말 휴일 답변 12-15 추가 · 캘거리·위니펙 답변 12-19 추가, 시계 링크 ref=social)
 - "When2meet/Doodle이랑 뭐가 달라요?" → Similar idea, but built around time zones: you start from your guests' cities, and the grid where you pick your hours is already shaded by how each hour feels for your guests (comfortable / early-late / asleep), so you can see who'd be asleep before you send anything. Every guest sees the slots in their own local time (DST handled), and the results show who can't make each slot. No account for anyone, no ads or cookies.
@@ -77,12 +82,11 @@ README는 에이전트가 Overlap 소개로 바꿔 두었어요. 저장소 오�
 ## 그 다음 (선택)
 - Show HN: hq/marketing/launch/L01 (①② 반응 확인 후, 한 번에 한 곳만)
   - 기대치 (12-24 확인): 비슷한 시간대·일정 도구의 Show HN 글 37개를 보니 중간값이 2점이고, 10점을 넘긴 글은 3개였어요. Rallly도 4점, Crab Fit도 2점이었어요. 반응이 없어도 이상한 게 아니니 급하지 않아요. ⓪(실제 약속 1개)이 먼저예요.
-- 한국 커뮤니티 (선택, 한국어): GeekNews "Show GN" — 직접 만든 서비스 소개 허용. 제목: `Show GN: Overlap: Time Zone Meeting Poll – 시간대가 다른 사람들과 미팅 시간 잡는 무료 투표 (가입 없음)` / 본문:
-  > 해외 동료·가족과 "몇 시가 괜찮아요?"를 주고받을 때마다 시차 계산이 번거로워서 만들었습니다.
-  > 게스트가 있는 도시를 먼저 넣으면, 내 가능 시간을 고르는 표에 게스트 기준 편한 시간(8시–21시)·이른/늦은 시간·자는 시간이 미리 색으로 칠해져 있어서 보내기 전에 "이 시간이면 누가 자고 있는지" 바로 보입니다. 링크를 보내면 각 게스트는 자기 현지 시간으로 보고(서머타임 반영) 되는 시간만 누르고, 결과 화면에서 시간대별로 누가 안 되는지 보입니다. 게스트별 개인 이메일 문구도 복사할 수 있는데, 그 안의 링크는 한 번 탭으로 답이 저장돼요.
-  > 가입·광고·설치 없음, 이메일/IP 저장 안 함, 주최자가 언제든 직접 삭제할 수 있고 마지막 활동 후 30일 지나면 자동 삭제됩니다. 확정 시간은 구글 캘린더/.ics로 추가할 수 있어요.
-  > https://kyj5482.github.io/helpful-studio/meet/?ref=gn
-  > 모바일에서 불편한 점이나 솔직한 피드백 부탁드립니다.
+  - **글은 직접 써야 해요** (12-24 PT, HN 규칙 확인: https://news.ycombinator.com/newsguidelines.html · https://news.ycombinator.com/showhn.html). "Please don't put generated text in HN posts", 댓글도 "generated text or AI-edited text" 금지예요. 그래서 저희가 써 둔 본문은 지웠고, L01에는 참고할 사실만 남겼어요. 저희에게 문장을 다듬어 달라고 하시는 것도 안 돼요.
+- 한국 커뮤니티 (선택): GeekNews "Show GN" — **글은 직접 써야 해요** (12-24 PT, https://news.hada.io/guidelines 확인). AI 에이전트로 글·댓글을 자동으로 작성하거나 등록하는 것을 금지해요. 초안을 사람이 붙여넣는 경우는 규칙에 안 적혀 있지만 안전하게, 저희가 써 둔 제목과 본문은 지웠어요. 참고할 사실은 L01에 있어요.
+  - 뉴스가 아니라 반드시 Show로 등록 · 직접 써 볼 수 있는 것만 (블로그 글·YouTube 링크 안 됨) · 단축 주소 안 됨 · 같은 프로젝트는 일정 기간 다시 못 올려요.
+  - 신규 계정은 일정 기간 글을 못 올려요. 기간은 로그인 후 글 등록 화면에 나와요 → 1/5–1/7에 올릴 생각이면 가입은 미리 해 두세요.
+  - 링크: https://kyj5482.github.io/helpful-studio/meet/?ref=gn
 - 기타 디렉터리: hq/marketing/launch/D01 (Product Hunt, SaaSHub 등)
 링크 끝의 `?ref=…`는 지우지 말아 주세요: 어느 게시물에서 실제 사용자가 왔는지 KPI(hq/dash/meet-refs.csv)에 경로별로 집계돼요 (단어 하나만 저장, 개인정보 없음).
 게시했으면 Slack #helpful-studio 에 "게시: ①" 처럼 한 줄만 남겨 주세요 → 에이전트가 다음 날 KPI(폴/투표 수) 변화를 추적해요.
