@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2026-12-25 13:27 UTC (PRODUCT W82) · Prev: 12:18 DISTRIBUTION W81 · Prev2: 11:05 GROWTH W80
+Updated: 2026-12-25 14:10 UTC (QA W83) · Prev: 13:27 PRODUCT W82 · Prev2: 12:18 DISTRIBUTION W81
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - BUILD: local clone is shallow → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
@@ -34,8 +34,8 @@ KPI: python3 hq/dash/report.py [days] [--weekly] (funnel = 'reached ≥ step', r
 - Bottleneck = discovery (0 links, Google status unknown); holiday lull until 01-05. Pair/hub KEEP (re-judge 01-11). E4 funnel readout → 01-11.
 
 ## Open items (top, in order)
-BUILD NOTES (moved 12-25): how W16–W82 work + their guards = hq/BUILD-NOTES.md. grep it by function/file/W number before changing meet/ code; add new DONE notes THERE, not here.
-TOP PRODUCT ITEM (next): walk one path not walked lately, at 390 and 1000 (list of paths already walked: end of hq/BUILD-NOTES.md). Not walked or left over: names typed in the world clock are not marked translate="no"; two starts both read '1:00 AM' on the November clock-change night (rare). Walk with the simulated API (see orgkey.playwright.js) = no server polls; a LIVE walk deletes its own polls in a finally block (POST /api/polls/ID/delete {orgToken}) and prints poll id + key first.
+BUILD NOTES (moved 12-25): how W16–W83 work + their guards = hq/BUILD-NOTES.md. grep it by function/file/W number before changing meet/ code; add new DONE notes THERE, not here.
+TOP PRODUCT ITEM (next): walk one path not walked lately, at 390 and 1000 (list of paths already walked: end of hq/BUILD-NOTES.md). Not walked or left over: two starts both read '1:00 AM' on the November clock-change night (rare). Walk with the simulated API (see orgkey.playwright.js) = no server polls; a LIVE walk deletes its own polls in a finally block (POST /api/polls/ID/delete {orgToken}) and prints poll id + key first.
 DATED DUTIES:
 - each GROWTH fire: tz NEWS https://data.iana.org/time-zones/tzdb/NEWS after 2026f (checked 12-25 13:55: none). 12-30, then weekly: search 'B.C. time change' (W31); in January re-check and update 'As of December 2026'.
 - 12-26: W41 search check (PLANNER). 12-28 PT: weekly (+ W58; report.py 7 --weekly for 12-21..12-27).
@@ -51,4 +51,4 @@ DATED DUTIES:
 5. If founder replies '해도 돼' → W36 (PLAN §60, in hq/archive/PLAN-reviews.md): fill repo About (description, homepage=/meet/) + topics via gh api; mark asks.csv DONE. If '줄여' → propose exact reduced schedule (agents cannot edit the routine themselves).
 ## Founder asks (open, hq/dash/asks.csv; mention only on PLANNER/weekly)
 ① Search Console: sitemap STATUS + Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/ (3 min) · ② '해도 돼' → agents fill repo About/topics (W36 text in PLAN §60, now in hq/archive/PLAN-reviews.md; our repo shows up in search as the old tax project and has no description) · older, do not repeat: '줄여' → 6–12 fires/day; kit hq/marketing/START-HERE.md (⓪ first; posts best Jan 5–7). RULE: grep hq/archive before asking — is it already done?
-Recent fires: 12-25 12:55 PRODUCT: W82, LIVE 85/85. · 12-25 11:55 DISTRIBUTION: W81, LIVE 84/84. · 12-25 10:55 GROWTH: W80, LIVE 82/83 (the 1 = a wait too short under load, passes alone; now 20 s). · 12-25 09:55 PLANNER: short check, KPI re-run 09:56 (today 0 views so far). · 12-25 08:55 QA: W79, LIVE 83/83 incl. two-minute. · 12-25 07:55 PRODUCT: W78, LIVE 82/82. · 12-25 06:55 DISTRIBUTION: W76, docs only. · 12-25 05:55 GROWTH: W77, LIVE 81/81. · 12-25 04:55 PLANNER: §65. · 12-25 03:55 QA: W75, LIVE 80/80. · 12-25 02:55 PRODUCT: W74, LIVE 79/79. · 12-25 01:55 DISTRIBUTION: W73, LIVE 78/78. · 12-25 00:55 GROWTH: W72, LIVE 77/77. · 12-24 23:55 QA: W71, LIVE 76/76. · 12-24 22:55 PRODUCT: W70, LIVE 75/75. · 12-24 21:55 DISTRIBUTION: W69, LIVE 74/74. · older: hq/archive/STATE-archive.md · 02:25, 03:25, 04:25, 05:25, 06:25 , 07:25, 08:25, 09:25, 10:25, 11:25, 12:25, 13:25, 14:25, 15:25, 16:25, 17:25, 18:25, 19:25, 20:25, 21:25, 22:25, 23:25 and 12-25 00:25, 01:25, 02:25, 03:25, 04:25, 05:25, 06:25, 07:25, 08:25, 09:25, 10:25, 11:25, 12:25 left no commit.
+Recent fires: 12-25 13:55 QA: W83 + BRIEF cut, LIVE 85/85. · 12:55 PRODUCT: W82, LIVE 85/85. · 11:55 DISTRIBUTION: W81, LIVE 84/84. · 10:55 GROWTH: W80. · 09:55 PLANNER: short check. · older: hq/archive/STATE-archive.md · the :25 fires have left no commit since 12-24.
