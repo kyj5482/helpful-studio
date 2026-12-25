@@ -3,18 +3,26 @@ const H0=location.hash;// links to clock/#dst (guides, llms, kit): save() rewrit
 let zones=[],shift=0,conv=null,cvz=null,names={},editing=null;
 // N6: optional person label per city ('Mina · Seoul'). Kept only in this browser and in the share link (#c=…&n=…); never sent to the server.
 const clean=v=>String(v||'').replace(/[,<>\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
-try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h){const raw=h.split(','),nn=(new URLSearchParams(location.hash.slice(1)).get('n')||'').split(','),kk=(new URLSearchParams(location.hash.slice(1)).get('k')||'').split(',');raw.forEach((z,i)=>{z=canon(z);try{Intl.DateTimeFormat('en',{timeZone:z});if(zones.length<12&&!zones.includes(z)){zones.push(z);const v=clean(nn[i]);if(v)names[z]=v;const k=okNick(z,kk[i]);if(k)nick[z]=k}}catch{}})}}catch{}
+try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h){const raw=h.split(','),nn=(new URLSearchParams(location.hash.slice(1)).get('n')||'').split(','),kk=(new URLSearchParams(location.hash.slice(1)).get('k')||'').split(',');raw.forEach((z,i)=>{z=canon(z.replace(/[^\w+\/\s-].*$/,''));try{Intl.DateTimeFormat('en',{timeZone:z});if(zones.length<12&&!zones.includes(z)){zones.push(z);const v=clean(nn[i]);if(v)names[z]=v;const k=okNick(z,kk[i]);if(k)nick[z]=k}}catch{}})}}catch{}
 if(!zones.length)try{zones=[...new Set(JSON.parse(localStorage.getItem('clockZones')||'[]').map(canon))];const o=JSON.parse(localStorage.getItem('clockNames')||'{}');for(const k in o){const v=clean(o[k]);if(v)names[canon(k)]=v}const c=JSON.parse(localStorage.getItem('clockCities')||'{}');for(const k in c){const v=okNick(k,c[k]);if(v)nick[k]=v}}catch{}
 if(!zones.length){zones=[...new Set([MY,'Asia/Seoul','America/Los_Angeles','America/New_York','Europe/London'])]}
 // #add=<zone> (from city hub pages): merge one city into the visitor's saved clock instead of replacing it; keep their own zone first.
 let added=null;try{const a=new URLSearchParams(location.hash.slice(1)).get('add');if(a){Intl.DateTimeFormat('en',{timeZone:a});added=a;zones=[...new Set([MY,...zones.filter(z=>z!==a),a])].slice(0,12)}}catch{}
-const save=()=>{for(const k in names)if(!zones.includes(k))delete names[k];for(const k in nick)if(!zones.includes(k))delete nick[k];try{localStorage.setItem('clockCities',JSON.stringify(nick));localStorage.setItem('clockZones',JSON.stringify(zones));localStorage.setItem('clockNames',JSON.stringify(names))}catch{}const hn=zones.some(z=>names[z]);history.replaceState(null,'','#c='+zones.join(',')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):'')+(zones.some(z=>nick[z])?'&k='+zones.map(z=>encodeURIComponent(nick[z]||'')).join(','):''))};
+const save=()=>{for(const k in names)if(!zones.includes(k))delete names[k];for(const k in nick)if(!zones.includes(k))delete nick[k];try{localStorage.setItem('clockCities',JSON.stringify(nick));localStorage.setItem('clockZones',JSON.stringify(zones));localStorage.setItem('clockNames',JSON.stringify(names))}catch{}toBar(!!conv)};
+// W86: the link carries the time on screen as well (&at=2027-01-12T09:00,America/New_York; ',2' = the second one of a doubled hour). A converted time stays in the address bar,
+// so a reload keeps it; a time shift goes in only when the link is copied (one replaceState per slider step would hit the browser's limit).
+const p2=n=>String(n).padStart(2,'0');
+function atPart(){let z,w,i;if(conv&&conv.z===cvz&&zones.includes(cvz)){z=cvz;w=[cv.y,cv.m,cv.d,cv.min];i=cvn2}
+  else{const ms=seen,q=parts(ms,z=zones[0]);w=[q.year,q.month,q.day,(q.hour%24)*60+q.minute];i=wallAll(w[0],w[1],w[2],Math.floor(w[3]/60),w[3]%60,z).all.indexOf(ms)}
+  return'&at='+w[0]+'-'+p2(w[1])+'-'+p2(w[2])+'T'+p2(Math.floor(w[3]/60))+':'+p2(w[3]%60)+','+z+(i===1?',2':'')}
+let seen=0;// the moment the rows show (with a time shift they stand still while the minutes pass)
+function toBar(withTime){const hn=zones.some(z=>names[z]);const h='#c='+zones.join(',')+(withTime?atPart():'')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):'')+(zones.some(z=>nick[z])?'&k='+zones.map(z=>encodeURIComponent(nick[z]||'')).join(','):'');try{if(h!==location.hash)history.replaceState(null,'',h)}catch{}}
 // W83: a typed name is marked translate="no", so the browser's translate cannot turn 'Will' into an ordinary word. Returns nodes for append().
 const who=(z,city=info(z)[1])=>names[z]?[Object.assign(document.createElement('span'),{translate:false,textContent:names[z]}),' · '+city]:[city];
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
 function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const q=new URLSearchParams();const me=zones.includes(MY)?MY:zones[0];q.set('tz',me);const gs=zones.filter(z=>z!==me).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities →':'Make a free meeting poll →';const t=$('mkpolltop');if(t){t.setAttribute('href',a.getAttribute('href'));const sp=t.querySelector('span');if(sp)sp.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities':'Make a free meeting poll'}}
 function draw(){pollLink();
-  const ms=conv?conv.ms:Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();
+  const ms=seen=conv?conv.ms:Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();
   zones.forEach((z,i)=>{const [,city,country]=info(z),p=parts(ms,z),o=off(ms,z),d=o-base,row=document.createElement('div');row.className='row'+(z===MY?' mine':'')+(i===0?' home':'');
     const dd=(()=>{const a=parts(ms,zones[0]);const x=Date.UTC(p.year,p.month-1,p.day)-Date.UTC(a.year,a.month-1,a.day);return Math.round(x/864e5)})();
     const rel=i===0?'':(d===0?'same time':(d>0?'+':'−')+Math.floor(Math.abs(d)/60)+(Math.abs(d)%60?':'+String(Math.abs(d)%60).padStart(2,'0'):'')+' h')+(dd?(dd>0?' · tomorrow':' · yesterday'):'');
@@ -43,7 +51,8 @@ function add(z){if(zones.length>=12)return;const n=typed(CITIES.find(c=>c[0]===z
 q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);search();e.preventDefault()}else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);search();e.preventDefault()}else if(e.key==='Enter'&&list[hl]){add(list[hl][0])}};
 $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=>{shift=0;conv=null;draw()};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(conv){shift=Math.round((conv.ms-Math.floor(Date.now()/60000)*60000)/60000);conv=null}shift=Math.max(-720,Math.min(1440,shift+ +b.dataset.d));draw()});
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
-$('share').onclick=async e=>{save();try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied ✓'}catch{e.target.textContent='Copy from address bar'}setTimeout(()=>e.target.textContent='Copy link',1800)};
+let copied=0;const shLab=()=>{if(!copied)$('share').textContent=conv||shift?'Copy link to this time':'Copy link'};
+$('share').onclick=async()=>{save();toBar(!!(conv||shift));clearTimeout(copied);copied=-1;let t='Copied ✓';try{await navigator.clipboard.writeText(location.href)}catch{t='Copy from address bar'}$('share').textContent=t;clearTimeout(copied);copied=setTimeout(()=>{copied=0;shLab()},1800)};
 function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.dataset.z=z;b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;if(conv)cvApply(false);else draw()};w.append(b)})}
 // A redraw replaces every row. So: one that nobody pressed for waits until the press is over (else the click is lost), and the focused button is found again afterwards.
 let held=false,due=false,drawn=0,rt=0;
@@ -53,7 +62,7 @@ addEventListener('click',()=>{if(held)release()});
 for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{clearTimeout(rt);rt=setTimeout(release,ev==='pointerup'?300:0)},true);// no click follows a drag or a scroll; after a touch the click comes a little later
 const _draw=draw;draw=function(){
   const a=document.activeElement,h=a.closest('[data-z]'),box=h&&h.parentNode,i=h?[...box.children].indexOf(h):0,rm=a.className==='rm';
-  due=false;drawn=Math.floor(Date.now()/60000);_draw();chipsDraw();cvNote();
+  due=false;drawn=Math.floor(Date.now()/60000);_draw();chipsDraw();cvNote();toBar(!!conv);shLab();shdDraw();
   if(!h||editing)return;
   const n=[...box.children].find(x=>x.dataset.z===h.dataset.z)||box.children[Math.min(i,box.children.length-1)];
   if(n)(n.matches('button')?n:rm&&n.querySelector('.rm')||n.querySelector('.nm')).focus({preventScroll:true})};
@@ -77,6 +86,16 @@ $('cvdm').onclick=()=>cvStep(()=>cvDay(-1));$('cvdp').onclick=()=>cvStep(()=>cvD
 $('cvtm').onclick=()=>cvStep(()=>{cv.min-=30;if(cv.min<0){cv.min+=1440;cvDay(-1)}});
 $('cvtp').onclick=()=>cvStep(()=>{cv.min+=30;if(cv.min>=1440){cv.min-=1440;cvDay(1)}});
 document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cv.min=+b.dataset.h*60}));
+// W86: a link that carries a time opens on that time, and says so on top: a clock that does not show the time now must not look as if it did.
+let linked=null;
+{const m=/^(20\d\d)-(\d\d)-(\d\d)T([01]\d|2[0-3]):([0-5]\d),([\w+\/-]+)(,2)?/.exec(new URLSearchParams(H0.slice(1)).get('at')||''),z=m&&canon(m[6]),dt=m&&new Date(Date.UTC(m[1],m[2]-1,m[3]));
+  if(m&&zones.includes(z)&&dt.getUTCMonth()===m[2]-1&&dt.getUTCDate()===+m[3]){Object.assign(cv,{y:+m[1],m:+m[2],d:+m[3],min:m[4]*60+ +m[5]});cvz=z;
+    const r=wallAll(cv.y,cv.m,cv.d,+m[4],+m[5],z);cvn2=m[7]&&r.all[1]?1:0;conv=linked={ms:r.all.length?r.all[cvn2]:r.skip,z,min:cv.min,r}}}
+function shdDraw(){const b=$('shd');if(!b)return;b.hidden=!linked||conv!==linked;if(b.hidden)return;
+  const at=z=>fmt(linked.ms,z,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+', '+fmt(linked.ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s/,' '),z=linked.z;
+  $('shdt').textContent=at(z)+' in '+info(z)[1];$('shdm').textContent=(z===MY?'':'For you: '+at(MY)+' ('+info(MY)[1]+' time). ')+(linked.ms<Date.now()?'This time has already passed. ':'')+'The clocks below show this time, not the time now.'}
+if($('shdn'))$('shdn').onclick=()=>{$('cvx').click();$('list').scrollIntoView({block:'nearest'})};
+addEventListener('hashchange',()=>location.reload());// another clock link pasted into this tab (our own changes use replaceState, which does not fire this)
 cvFmt();
 $('cvgo').onclick=()=>cvApply(true);
 $('cvx').onclick=()=>{conv=null;shift=0;draw()};
