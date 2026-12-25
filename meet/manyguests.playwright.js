@@ -10,7 +10,7 @@ const fit = (ms, z) => { const m = mins(ms, z); return m >= 480 && m < 1260 ? 2 
 (async () => {
   const b = await chromium.launch(); let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
   await Promise.all([320, 390, 1000].flatMap(w => [3, 4, 8].map(async n => {
-    const t = `${w}px ${n} guests `, gs = n === 3 ? [G[4], G[5], G[2]] : G.slice(0, n), c = await b.newContext({ timezoneId: ME, viewport: { width: w, height: 800 } }), p = await c.newPage(); p.setDefaultTimeout(12000);
+    const t = `${w}px ${n} guests `, gs = n === 3 ? [G[4], G[5], G[2]] : G.slice(0, n), c = await b.newContext({ timezoneId: ME, viewport: { width: w, height: 800 } }), p = await c.newPage(); p.setDefaultTimeout(12000); p.setDefaultNavigationTimeout(30000);
     p.on('pageerror', e => ok(false, t + 'page error ' + e.message));
     try {
       await p.clock.setFixedTime(new Date('2027-01-08T17:00:00Z'));

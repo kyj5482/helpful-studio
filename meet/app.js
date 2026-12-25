@@ -413,6 +413,10 @@ function viewHome() {
   document.body.append(fc);
   if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { for (const e of es) { if (e.target === card4) vis4 = e.isIntersecting; else visGo = e.isIntersecting; } fcUpd(); }); io.observe(card4); io.observe(go); }
   if (back && back.length) { back.forEach(d => st.dates.add(d)); seenDays = new Set(back); cal.show(); refresh(true); } else setDays(wk(0));
+  // W79: a form left open overnight kept offering hours (and a calendar 'today') that were over.
+  const onShow = () => { if (!root.isConnected) return document.removeEventListener('visibilitychange', onShow); if (document.hidden) return;
+    if ([...gridBox.querySelectorAll('.ac[data-k]')].some(b => { const [d, t] = b.dataset.k.split('|'); return cellMs(d, +t) === null; })) { drawGrid(); countUpd(); } cal.redraw(); };
+  document.addEventListener('visibilitychange', onShow);
   drawG(); const fresh = back ? '' : snap(); keepDraft = () => { try { const s = snap(); s === fresh ? dropDraft() : sessionStorage.setItem(at, s); } catch {} };
   return root;
 }
@@ -510,7 +514,8 @@ async function viewPoll(id, q, here) {
     // The answer is on the server now. If only the re-read fails, show it from here instead of an error.
     try { const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); } catch (e) { if (e.gone) throw e; votes = [...votes.filter(v => v.name !== n && !(r.renamed && v.name === o)), { name: n, tz: z, slots: times }]; }
     voted = true; back = false; savedSig = sent;
-    toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
+    const lost = cut; cut = 0;
+    toast(lost ? 'Saved ✓ ' + lost + ' time' + (lost > 1 ? 's' : '') + ' had already passed and ' + (lost > 1 ? 'were' : 'was') + ' left out' : kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
   // W37: a new poll for the same people starts with their cities, the length and the name; an automatic name ('Seoul · London meeting') is left to be made again.
   const againLink = () => { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
@@ -545,7 +550,16 @@ async function viewPoll(id, q, here) {
     if (here()) scrollTo(0, 0); return true;
   }
   const showFinal = () => { const fc = document.querySelector('.card.final'); if (!fc) return; land('.card.final h2'); fc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
+  // W79: the server leaves passed times out of an answer without a word, so a tab opened yesterday sent an empty one ('none work') and said 'Saved ✓'.
+  // lapse() takes them off the page and out of the picks → how many picks were lost.
+  const LATE = 'That time has already passed. Nothing was saved.'; let cut = 0;
+  function lapse() {
+    const p = [...mine].filter(s => !up(s)); if (!p.length && ![...root.querySelectorAll('.slot')].some(b => !up(b.dataset.s))) return 0;
+    const same = savedSig && savedSig === sig(), f = document.activeElement; p.forEach(s => mine.delete(s)); if (same) savedSig = sig();
+    if ((quick === 'ask' || quick === 'had') && !preUp.some(up)) quick = '';
+    draw(); if (bar.contains(f)) f.focus({ preventScroll: true }); return p.length;
+  }
+  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } cut = lapse(); if (cut && !mine.size) return toast(LATE); if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try {
       if (dupFor === n) n = dupName;
       else if (!isMe(n)) {
@@ -561,7 +575,7 @@ async function viewPoll(id, q, here) {
     const picks = pre.map(i => poll.slots[i]).filter(up);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Saved, ' + (ls('name') || asName)), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     if (quick === 'had') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, '✓ Already saved, ' + asName), el('p', {}, 'You said yes to:'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration))))), el('p', { class: 'hint' }, 'Changed your mind? Change your times below and press Save.'), notYou());
-    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { const n = name.value.trim(); if (n && n !== asName) { notMe = true; quick = ''; picks.forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ yes.disabled = true; yes.textContent = 'Saving…'; picks.forEach(s => mine.add(s));
+    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { cut = lapse(); if (!picks.some(up)) return toast(LATE); const n = name.value.trim(); if (n && n !== asName) { notMe = true; quick = ''; picks.filter(up).forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ yes.disabled = true; yes.textContent = 'Saving…'; picks.filter(up).forEach(s => mine.add(s));
       try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); showMine(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
@@ -571,7 +585,7 @@ async function viewPoll(id, q, here) {
   // Quick card flags night picks, so nobody one-taps a midnight answer unnoticed.
   // 12-18: native confirm() on an empty save → in-app two-tap (no default-looking dialogs; guests who can make none still answer).
   // Organizer sees the name/save bar only after tapping a time (else a 2nd primary CTA next to 'Copy guest link').
-  function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === name.value.trim() && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.textContent = dupName + ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'; } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.textContent = fx ? 'You answered as ' + fx + '. Fixing your name keeps one answer.' : ''; fixMsg.hidden = !fx; saveBtn.textContent = done ? (mine.size || isOrg ? 'Saved ✓' : 'Saved ✓ None work') : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
+  function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === name.value.trim() && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.textContent = dupName + ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'; } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.textContent = fx ? 'You answered as ' + fx + '. Fixing your name keeps one answer.' : ''; fixMsg.hidden = !fx; saveBtn.textContent = done ? (mine.size || isOrg || seek(votes, name.value)?.slots.length ? 'Saved ✓' : 'Saved ✓ None work') : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || zname(z); }
   function finalZones() { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
@@ -686,6 +700,7 @@ async function viewPoll(id, q, here) {
   // Coming back to an open organizer tab shows the answers that arrived meanwhile (never while typing in a field).
   const onBack = async () => {
     if (!root.isConnected) return document.removeEventListener('visibilitychange', onBack);
+    if (!document.hidden && !poll.finalSlot) lapse();
     if (document.hidden || !isOrg && !poll.finalSlot || root.contains(document.activeElement) && document.activeElement.matches('input, textarea')) return;
     const was = poll.finalSlot;
     try { const n = (await pull()).length; if (was) { if (poll.finalSlot !== was) { chg = false; draw(); } } else if (n || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
