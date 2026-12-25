@@ -1,7 +1,8 @@
 ---
 title: "Scheduling Between Asia and Australia or New Zealand: Easy Hours, Moving Gap"
 slug: scheduling-between-asia-and-australia-new-zealand
-description: "Tokyo, Seoul, Shanghai, Singapore or Mumbai with Sydney, Brisbane, Perth or Auckland: computed shared office hours for both seasons of 2027, why the gap moves in October and April, the lunch-hour clash, and why Mumbai–Auckland is the hard pair."
+description: "Tokyo, Seoul, Shanghai and Singapore share 6 to 9 office hours a day with Sydney, Brisbane and Perth. Mumbai–Auckland is the hard pair. Tables for 2027."
+head: "Asia to Australia or New Zealand: Best Meeting Hours"
 topic: meet
 ---
 # Scheduling Between Asia and Australia or New Zealand: Easy Hours, Moving Gap

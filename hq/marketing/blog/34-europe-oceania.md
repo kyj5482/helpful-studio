@@ -1,7 +1,8 @@
 ---
 title: "Scheduling Between Europe and Australia or New Zealand: Your Morning, Their Evening"
 slug: scheduling-between-europe-and-australia-new-zealand
-description: "London, Berlin or Athens with Sydney, Brisbane, Perth or Auckland: computed shared hours for every season in 2027, why London–Sydney never shares a 9-to-6 hour, and why Perth is the easy partner."
+description: "London and Sydney never share a 9-to-6 office hour. The early European morning works best, and Perth is the easiest city. Tables for every season of 2027."
+head: "Europe to Australia or New Zealand: Best Meeting Hours"
 topic: meet
 ---
 # Scheduling Between Europe and Australia or New Zealand: Your Morning, Their Evening

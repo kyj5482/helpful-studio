@@ -25,9 +25,9 @@ def og(title, desc, path, kind="article"):
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">')
 # X1 12-15: cookieless view beacon (page kind + one-word source category, see v.js) on every meeting guide
 GUIDE_BEACON='<script src="../../v.js" data-p="guide" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=guide" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>'
-def page(title, desc, body, path, extra="", note=None, beacon=""):
+def page(title, desc, body, path, extra="", note=None, beacon="", head=None):  # head = shorter <title> for result lists (md front matter "head:"); the H1 keeps the full title
     nav = NAV_MEET.replace("{BASE}", BASE)  # tax set retired 2026-12-12 (DECISIONS.md)
-    note = note or NOTE_MEET
+    note = note or NOTE_MEET; title = head or title
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{GC_CSP}
 <title>{html.escape(title)}{" | Helpful Studio" if len(title)<=48 else ""}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}/{path}"><style>{CSS}</style>{extra}</head><body><main>
@@ -78,7 +78,7 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         e=html.escape; ld+=('<style>.gcta{margin:18px 0;padding:12px 14px;border:1px solid #c9d6ee;border-radius:10px;background:#eef4ff}.gcta a{font-weight:700}@media(prefers-color-scheme:dark){.gcta{background:#1a2333;border-color:#33425e}}a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             +og(meta["title"],meta["description"],path))
     open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None,
-        GUIDE_BEACON if meta.get("topic")=="meet" else ""))
+        GUIDE_BEACON if meta.get("topic")=="meet" else "", meta.get("head")))
     posts.append((meta["slug"],meta["title"],meta["description"])); SRC["blog/"+meta["slug"]+"/"]=(f,)
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
 _bd="Plain-English guides to scheduling meetings across time zones."

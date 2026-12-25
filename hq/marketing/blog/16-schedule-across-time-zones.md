@@ -1,7 +1,8 @@
 ---
 title: "How to Schedule a Meeting Across Time Zones (Without the Email Chain)"
 slug: how-to-schedule-a-meeting-across-time-zones
-description: "A practical method for finding a meeting time for people in different time zones: pick a window, convert for each person, avoid DST traps, and send one poll link."
+description: "Offer 4 to 8 times, show each one in every guest's own time zone and let people mark what works. Steps, daylight saving traps and a free poll."
+head: "How to Schedule a Meeting Across Time Zones, Step by Step"
 topic: meet
 ---
 # How to Schedule a Meeting Across Time Zones

@@ -1,7 +1,8 @@
 ---
 title: "How Long Should a Cross-Time-Zone Meeting Be? 25, 45 or 60 Minutes"
 slug: how-long-should-a-cross-time-zone-meeting-be
-description: "Pick the right length for a meeting across time zones: why 25 or 45 minutes beats 30 or 60, how length changes the number of overlap slots, and when to split a call or go async."
+description: "Use 25 minutes instead of 30 and 45 instead of 60. How meeting length changes the number of start times that work, and when to split a call or go async."
+head: "How Long Should a Cross-Time-Zone Meeting Be? 25 or 45 Minutes"
 topic: meet
 ---
 # How Long Should a Cross-Time-Zone Meeting Be? 25, 45 or 60 Minutes

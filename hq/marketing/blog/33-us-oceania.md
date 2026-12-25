@@ -1,7 +1,8 @@
 ---
 title: "Scheduling Between the US and Australia or New Zealand: Your Afternoon, Their Tomorrow"
 slug: scheduling-between-the-us-and-australia-new-zealand
-description: "New York, Chicago, Denver or Los Angeles with Sydney, Brisbane, Perth or Auckland: computed shared hours for every season, why the gap swings by two hours a year, and the Friday problem."
+description: "The shared hours are the US late afternoon, which is the next morning in Australia and New Zealand. Tables by season, and why the gap swings by two hours."
+head: "US to Australia or New Zealand: Best Meeting Hours"
 topic: meet
 ---
 # Scheduling Between the US and Australia or New Zealand: Your Afternoon, Their Tomorrow

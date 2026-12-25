@@ -1,7 +1,8 @@
 ---
 title: "Scheduling Meetings With Africa: Lagos, Nairobi, Johannesburg and Accra (2027)"
 slug: scheduling-meetings-with-africa
-description: "Lagos, Nairobi, Johannesburg and Accra with London, Berlin, New York, Dubai and India: computed shared office hours for 2027, why the gap changes when Europe and the US change their clocks, and the easiest meeting windows."
+description: "Lagos, Nairobi, Johannesburg and Accra never change their clocks. Europe shares 6 to 9 office hours a day with them, New York 1 to 5. Tables for 2027."
+head: "Scheduling Meetings With Africa: Shared Office Hours in 2027"
 topic: meet
 ---
 # Scheduling Meetings With Africa: Lagos, Nairobi, Johannesburg and Accra (2027)

@@ -1,7 +1,7 @@
 ---
 title: "How to Rotate Meeting Times Fairly Across Time Zones"
 slug: rotate-meeting-times-fairly-across-time-zones
-description: "When no hour works for everyone, rotate the pain: a simple fair-rotation schedule for teams in three or more time zones, with a worked Los Angeles, London and Tokyo example and a rule for tracking who stayed up late."
+description: "When no hour suits everyone, alternate two or three start times and keep a tally. A worked rotation for Los Angeles, London and Tokyo."
 topic: meet
 ---
 # How to Rotate Meeting Times Fairly Across Time Zones

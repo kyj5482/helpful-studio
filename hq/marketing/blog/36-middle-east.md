@@ -1,7 +1,8 @@
 ---
 title: "Scheduling Meetings With the Middle East: Time Zones and Workweeks (2027)"
 slug: scheduling-meetings-with-the-middle-east
-description: "Dubai, Riyadh, Tel Aviv and Cairo with New York, London, Berlin, Mumbai or Singapore: computed shared office hours for 2027, the Sunday–Thursday vs Monday–Friday workweek, the weeks when daylight saving shifts the gap, and Ramadan hours."
+description: "Weekends differ by country, so aim for Monday to Thursday. Europe shares 5 to 8 office hours a day, New York 0 to 2. Tables for 2027, plus Ramadan hours."
+head: "Scheduling Meetings With the Middle East: Hours and Workweeks"
 topic: meet
 ---
 # Scheduling Meetings With the Middle East: Time Zones and Workweeks (2027)

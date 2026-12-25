@@ -1,7 +1,7 @@
 ---
 title: "Scheduling a Meeting With People Outside Your Company"
 slug: schedule-meeting-with-people-outside-your-company
-description: "Calendar free/busy sharing only works inside one organization. Here is a simple way to find a time with clients, vendors or partners without back-and-forth emails."
+description: "Calendar free/busy sharing usually stops at your own organization. A simple way to find a time with clients, vendors or partners without long email chains."
 topic: meet
 ---
 # Scheduling a Meeting With People Outside Your Company

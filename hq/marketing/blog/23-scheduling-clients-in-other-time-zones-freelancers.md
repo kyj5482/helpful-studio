@@ -1,7 +1,7 @@
 ---
 title: "Scheduling Clients in Other Time Zones: A Freelancer's Playbook"
 slug: scheduling-clients-other-time-zones-freelancer
-description: "How freelancers and consultants can book calls with clients in other time zones: publish core hours, offer 2-3 options, confirm with city and date, and avoid daylight saving surprises."
+description: "Publish core hours with a city name, offer two or three times in the client's local time, and confirm with weekday, date, time and city. A short playbook."
 topic: meet
 ---
 # Scheduling Clients in Other Time Zones: A Freelancer's Playbook

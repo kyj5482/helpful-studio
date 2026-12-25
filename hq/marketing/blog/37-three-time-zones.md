@@ -1,7 +1,8 @@
 ---
 title: "How to Find a Meeting Time That Works for Everyone in 3+ Time Zones"
 slug: find-a-meeting-time-for-three-time-zones
-description: "Computed 2027 tables for nine common three-city groups (San Francisco, New York, London, Berlin, Bangalore, Singapore, Tokyo, Seoul, Sydney): when everyone fits 9 to 6, the least-bad hour when nobody does, and how to share the pain fairly."
+description: "Three time zones often share no office hour at all. 2027 tables for nine common city groups, the least-bad hour for each, and how to share the pain fairly."
+head: "Find a Meeting Time That Works in 3 or More Time Zones"
 topic: meet
 ---
 # How to Find a Meeting Time That Works for Everyone in 3+ Time Zones

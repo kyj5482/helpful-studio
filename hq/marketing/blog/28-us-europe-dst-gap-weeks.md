@@ -1,7 +1,8 @@
 ---
 title: "The US–Europe Daylight Saving Gap Weeks: Why Your Transatlantic Meeting Moves Twice a Year"
 slug: us-europe-daylight-saving-gap-weeks
-description: "The US and Europe change clocks on different dates, so for about three weeks in spring and one week in autumn the time difference shrinks by an hour. Computed 2027 tables for New York–London and Los Angeles–Berlin, plus how to keep a recurring call from drifting."
+description: "The US and Europe change clocks on different dates, so for a few weeks a year New York and London are 4 hours apart, not 5. Dates, tables and how to cope."
+head: "US–Europe Daylight Saving Gap Weeks: Why Your Call Moves"
 topic: meet
 ---
 # The US–Europe Daylight Saving Gap Weeks: Why Your Transatlantic Meeting Moves Twice a Year
