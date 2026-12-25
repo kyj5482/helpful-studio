@@ -1,4 +1,3 @@
-- 2026-12-24 15:55 UTC GROWTH: no fact fix due; W64 the guest's time grid keeps its place after Save and shows marked times whole; LIVE 70/70.
 - 2026-12-24 16:55 UTC DISTRIBUTION: no new data, nothing queued; W65 the organizer's hours grid keeps its place on every change; LIVE 71/71.
 - 2026-12-24 17:55 UTC PRODUCT: W66, a returning guest's saved time on a late day starts in view; LIVE 71/71.
 - 2026-12-24 18:55 UTC QA: regression and health clean; W67, a day cut by the left edge of the guest's grid fades; LIVE 72/72.
@@ -11,3 +10,4 @@
 - 2026-12-25 02:55 UTC PRODUCT: W74, an unsent note on /feedback/ survives a reload (this tab only); LIVE 79/79.
 - 2026-12-25 03:55 UTC QA: regression clean; W75, a poll link with text glued to its end opens the poll, not the empty form; LIVE 80/80.
 - 2026-12-25 05:00 UTC PLANNER: §65; AlternativeTo step in the founder kit corrected to that site's rules and moved from first to optional; W76 queued; docs only.
+- 2026-12-25 06:07 UTC GROWTH: W77 shorter titles on 164 pair + 33 hub + 22 guide pages, pair descriptions state the answer; titles.test.py; LIVE 81/81.
