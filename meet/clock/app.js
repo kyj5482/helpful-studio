@@ -53,14 +53,24 @@ addEventListener('click',()=>{if(held)release()});
 for(const ev of ['pointerup','pointercancel'])addEventListener(ev,()=>{clearTimeout(rt);rt=setTimeout(release,ev==='pointerup'?300:0)},true);// no click follows a drag or a scroll; after a touch the click comes a little later
 const _draw=draw;draw=function(){
   const a=document.activeElement,h=a.closest('[data-z]'),box=h&&h.parentNode,i=h?[...box.children].indexOf(h):0,rm=a.className==='rm';
-  due=false;drawn=Math.floor(Date.now()/60000);_draw();chipsDraw();
+  due=false;drawn=Math.floor(Date.now()/60000);_draw();chipsDraw();cvNote();
   if(!h||editing)return;
   const n=[...box.children].find(x=>x.dataset.z===h.dataset.z)||box.children[Math.min(i,box.children.length-1)];
   if(n)(n.matches('button')?n:rm&&n.querySelector('.rm')||n.querySelector('.nm')).focus({preventScroll:true})};
 // Custom date/time steppers (no native date/time inputs): cv = wall-clock date + minutes in the chosen city.
 const cv=(()=>{const n=parts(Date.now(),zones[0]);return{y:n.year,m:n.month,d:n.day,min:(n.hour%24)*60+Math.round(n.minute/15)*15}})();
 function cvFmt(){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d));$('cvd').textContent=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});const h=Math.floor(cv.min/60),mi=cv.min%60;$('cvt').textContent=((h+11)%12+1)+':'+String(mi).padStart(2,'0')+(h<12?' AM':' PM');document.querySelectorAll('#cvq button').forEach(b=>{const on=+b.dataset.h*60===cv.min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
-function cvApply(scroll){conv={ms:wall2ms(cv.y,cv.m,cv.d,Math.floor(cv.min/60),cv.min%60,cvz)};draw();if(scroll)$('list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+// W85: on a clock-change night the chosen time may come twice (cvn2 = the second one is shown) or not at all: say so above the results.
+let cvn2=0;
+function cvApply(scroll,second){cvn2=second?1:0;const r=wallAll(cv.y,cv.m,cv.d,Math.floor(cv.min/60),cv.min%60,cvz);conv={ms:r.all.length?r.all[cvn2]||r.all[0]:r.skip,z:cvz,min:cv.min,r};draw();
+  if(scroll)($('cvn').hidden?$('list'):$('cvn')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+const utcTxt=o=>'UTC'+(o<0?'−':'+')+Math.floor(Math.abs(o)/60)+(o%60?':'+String(Math.abs(o)%60).padStart(2,'0'):'');
+function cvNote(){const n=conv&&conv.z===cvz?conv.r.all.length:1,box=$('cvn');box.hidden=n===1;$('cvn2').hidden=n!==2;if(n===1){$('cvnt').textContent='';return}
+  const c=info(conv.z)[1],t=clockTxt(conv.min),at=x=>fmt(x,conv.z,{hour:'numeric',minute:'2-digit'}).replace(/\s/,' ');
+  const s=n?t+' happens twice in '+c+' that day, because the clocks go back. Which one do you mean?':t+' does not exist in '+c+' that day: the clocks jump ahead over it. Showing '+at(conv.ms)+' instead.';
+  if($('cvnt').textContent!==s)$('cvnt').textContent=s;
+  if(n)['cvn_a','cvn_b'].forEach((id,i)=>{const b=$(id);b.textContent=(i?'Second':'First')+' '+t+' ('+utcTxt(off(conv.r.all[i],conv.z))+')';b.className=i===cvn2?'on':'';b.setAttribute('aria-pressed',i===cvn2)})}
+$('cvn_a').onclick=()=>cvApply(false);$('cvn_b').onclick=()=>cvApply(false,true);
 function cvDay(n){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d+n));cv.y=dt.getUTCFullYear();cv.m=dt.getUTCMonth()+1;cv.d=dt.getUTCDate()}
 function cvStep(f){f();cvFmt();if(conv)cvApply(false)}
 $('cvdm').onclick=()=>cvStep(()=>cvDay(-1));$('cvdp').onclick=()=>cvStep(()=>cvDay(1));
