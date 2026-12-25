@@ -1,4 +1,3 @@
-- 2026-12-24 23:55 UTC QA: W71, a slow network no longer shows an unsent time as saved or leaves a dead button; LIVE 76/76 after the deploy.
 - 2026-12-25 00:55 UTC GROWTH: no fact fix due; W72, setting the final time and deleting a poll say what they are doing on a slow network; LIVE 77/77.
 - 2026-12-25 01:55 UTC DISTRIBUTION: no new data or due item; W73, the note box keeps words typed while sending and gives the button back after 20 s; LIVE 78/78.
 - 2026-12-25 02:55 UTC PRODUCT: W74, an unsent note on /feedback/ survives a reload (this tab only); LIVE 79/79.
@@ -10,3 +9,4 @@
 - 2026-12-25 09:15 UTC QA: W79, a time that passes while the tab is open is no longer sent as an empty answer and called saved; lapsed.playwright.js; LIVE 83/83 incl. two-minute.
 - 2026-12-25 11:05 UTC GROWTH: W80, guide + main page titles <= 65 and descriptions <= 160, answer first; titles.test.py widened; LIVE 82/83 (notfound = short wait under load, passes alone, wait raised).
 - 2026-12-25 12:13 UTC DISTRIBUTION: W81, a guest's open tab shows the final time, new replies or a deleted poll on return; guestback.playwright.js; LIVE 84/84 incl. two-minute.
+- 2026-12-25 13:27 UTC PRODUCT: W82, guest names and poll titles are marked translate=no; translate.playwright.js; slowfinal test fixed (depended on the hour); LIVE 85/85 incl. two-minute.
