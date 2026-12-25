@@ -1,4 +1,3 @@
-- 2026-12-24 20:55 UTC GROWTH: W68, the right fade of both day grids covers only the day it cuts; LIVE 73/73.
 - 2026-12-24 21:55 UTC DISTRIBUTION: W69, a half-made poll survives a reload (this tab only); LIVE 74/74.
 - 2026-12-24 22:55 UTC PRODUCT: W70, a guest's unsaved answer survives a reload (this tab only); LIVE 75/75.
 - 2026-12-24 23:55 UTC QA: W71, a slow network no longer shows an unsent time as saved or leaves a dead button; LIVE 76/76 after the deploy.
@@ -10,3 +9,4 @@
 - 2026-12-25 06:07 UTC GROWTH: W77 shorter titles on 164 pair + 33 hub + 22 guide pages, pair descriptions state the answer; titles.test.py; LIVE 81/81.
 - 2026-12-25 06:58 UTC DISTRIBUTION: W76, founder kit checked against HN / GeekNews / Reddit rules; two agent-written drafts removed; docs only.
 - 2026-12-25 08:06 UTC PRODUCT: W78, a late answer no longer replaces the page the visitor moved to; final dot in names of personal links; leave.playwright.js; LIVE 82/82.
+- 2026-12-25 09:15 UTC QA: W79, a time that passes while the tab is open is no longer sent as an empty answer and called saved; lapsed.playwright.js; LIVE 83/83 incl. two-minute.
