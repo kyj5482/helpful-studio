@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 (async () => {
   const base = process.argv[2] || 'http://localhost:8765/meet/', out = process.argv[3] || 'shots', ID = 'abcdefghjkmn'; let fail = 0;
   const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
-  const H = 36e5, t0 = Math.ceil(Date.now() / H) * H, slots = [30, 31, 32].map(h => new Date(t0 + h * H).toISOString());
+  const H = 36e5, t0 = Math.ceil(Date.now() / (24 * H)) * 24 * H /* 09:00-11:00 UTC: day for both cities at any hour of the run, else the ranking (cities asleep) changes */, slots = [33, 34, 35].map(h => new Date(t0 + h * H).toISOString());
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'Content-Type', 'access-control-allow-methods': 'GET,POST,PUT,OPTIONS' };
   const b = await chromium.launch();
   await Promise.all([[1000, 900], [390, 844]].flatMap(([vw, vh]) => ['pick', 'pickhang', 'del', 'delhang'].map(async kind => {
