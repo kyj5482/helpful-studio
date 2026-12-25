@@ -1,4 +1,3 @@
-- 2026-12-25 05:00 UTC PLANNER: §65; AlternativeTo step in the founder kit corrected to that site's rules and moved from first to optional; W76 queued; docs only.
 - 2026-12-25 06:07 UTC GROWTH: W77 shorter titles on 164 pair + 33 hub + 22 guide pages, pair descriptions state the answer; titles.test.py; LIVE 81/81.
 - 2026-12-25 06:58 UTC DISTRIBUTION: W76, founder kit checked against HN / GeekNews / Reddit rules; two agent-written drafts removed; docs only.
 - 2026-12-25 08:06 UTC PRODUCT: W78, a late answer no longer replaces the page the visitor moved to; final dot in names of personal links; leave.playwright.js; LIVE 82/82.
@@ -10,3 +9,4 @@
 - 2026-12-25 16:09 UTC GROWTH: link check of 229 URLs clean; W84, the two 1:00 AMs on clock-change night carry EDT/EST; twicehour.playwright.js; LIVE 86/86 incl. two-minute.
 - 2026-12-25 17:10 UTC DISTRIBUTION: no new data or due item; W85, the world clock's converter offers both times when an hour comes twice and explains a skipped one; convnight.playwright.js; LIVE 87/87 incl. two-minute.
 - 2026-12-25 18:07 UTC PRODUCT: W86, a copied world clock link opens on the converted time, with the reader's own local time on top; clocklink.playwright.js; LIVE 88/88 incl. two-minute.
+- 2026-12-25 19:15 UTC QA: regression clean; W87, opening someone's world clock link keeps the reader's own saved cities and names; ownlist.playwright.js; LIVE 89/89 incl. two-minute.
