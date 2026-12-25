@@ -625,7 +625,7 @@ async function viewPoll(id, q) {
     const alt = poll.finalSlot && !chg;
     const ranked = Object.entries(c).filter(e => up(e[0]) && !(alt && e[0] === poll.finalSlot)).sort((a, b) => b[1].length - a[1].length || nights(a[0]) - nights(b[0]) || a[0].localeCompare(b[0])).slice(0, 5);
     const gline = s => gzs.length ? el('span', { class: 'gz' }, gzs.map(z => zcity(z) + ' ' + (TZ.dateKey(s, z) !== TZ.dateKey(s, tz) ? TZ.fmtDay(s, z).split(',')[0] + ' ' : '') + TZ.fmtTime(s, z) + (fitOf(Date.parse(s), z) === 0 ? ' 🌙' : '')).map(t => t.replace(/ /g, '\u00a0')).join(' · ')) : '';
-    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone who replied (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), chg && s === poll.finalSlot ? el('span', { class: 'gz' }, 'This is the final time now.') : isOrg && (chg || !poll.finalSlot) ? el('button', { type: 'button', class: 'sec', 'aria-label': 'Pick this time: ' + zfmt(s, tz), onclick: e => finalize(s, e.currentTarget) }, 'Pick this time') : '')));
+    const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone who replied (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), chg && s === poll.finalSlot ? el('span', { class: 'gz' }, 'This is the final time now.') : isOrg && (chg || !poll.finalSlot) ? el('button', { type: 'button', class: 'sec', 'aria-label': 'Pick this time: ' + zfmt(s, tz), disabled: !!busy && busy !== s, onclick: () => finalize(s) }, busy === s ? 'Setting…' : 'Pick this time') : '')));
     const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), late ? el('p', { class: 'late', role: 'status' }, 'The organizer set the final time before you saved, so your answer was not added. If this time does not work for you, tell the organizer.') : '', el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' ', el('span', { class: 'nw' }, '(' + durFmt(poll.duration) + ')'), up(poll.finalSlot) && fitOf(Date.parse(poll.finalSlot), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''),
       moved ? el('p', { class: 'newans moved', role: 'status' }, 'The time changed. It was ' + zfmt(moved, tz) + '. ' + (isOrg ? 'Tell your guests: “Copy times for chat” has the new time. ' : '') + 'If the old time is in your calendar, remove it and add this one.') : '',
       el('p', {}, 'Can make it: ', el('b', {}, votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name).join(', ') || 'nobody voted for this exact time')),
@@ -658,18 +658,20 @@ async function viewPoll(id, q) {
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
   // Re-read answers before setting the final time; stop only when a new answer cannot make it.
-  let news = '';
+  let news = '', busy = '', delSent = false;
   const voteKey = v => v.name + '|' + [...v.slots].sort().join(',');
   async function pull() { const d = await api('GET', '/api/polls/' + id), old = new Set(votes.map(voteKey)); votes = d.votes; Object.assign(poll, d.poll); return votes.filter(v => !old.has(voteKey(v))); }
-  async function finalize(s, b) {
-    b.disabled = true; const was = poll.finalSlot;
+  // W72: while one pick is on its way the button says so and the others wait: a second pick used to replace the first without a word.
+  async function finalize(s) {
+    if (busy) return; busy = s; draw(); const was = poll.finalSlot;
     try {
-      const fresh = await pull(), no = fresh.filter(v => !v.slots.includes(s)).map(v => v.name);
-      if (poll.finalSlot !== was) { chg = false; toast(was ? 'The final time was already changed' : 'A final time was already set'); draw(); return showFinal(); }
+      const fresh = await pull(); if (poll.finalSlot !== was || !up(s)) busy = '';
+      const no = fresh.filter(v => !v.slots.includes(s)).map(v => v.name);
+      if (poll.finalSlot !== was) { chg = false; toast(poll.finalSlot === s ? (was ? 'Final time changed ✓' : 'Final time set ✓') : was ? 'The final time was already changed' : 'A final time was already set'); draw(); return showFinal(); }
       if (!up(s)) { toast('That time has already passed'); return draw(); }
-      if (no.length) { news = 'New since you opened this page: ' + no.join(', ') + ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'; draw(); land('.news'); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
-      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; poll.finalSlot = s; chg = false; news = ''; try { LS.setItem('org_' + id, org); } catch {} toast(was ? 'Final time changed ✓' : 'Final time set ✓'); draw(); showFinal();
-    } catch (e) { if (goneNow(e)) return; if (!refused(e)) toast(e.message); b.disabled = false; }
+      if (no.length) { busy = ''; news = 'New since you opened this page: ' + no.join(', ') + ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'; draw(); land('.news'); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
+      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; busy = ''; poll.finalSlot = s; chg = false; news = ''; try { LS.setItem('org_' + id, org); } catch {} toast(was ? 'Final time changed ✓' : 'Final time set ✓'); draw(); showFinal();
+    } catch (e) { busy = ''; if (goneNow(e) || refused(e)) return; draw(); toast(e.message); }
   }
   function refused(e) {
     if (!/not the organizer/i.test(e.message)) return false;
@@ -747,7 +749,9 @@ async function viewPoll(id, q) {
   }
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
-    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!goneNow(x) && !refused(x)) toast(x.message); return; }
+    // W72: 'gone' on a second try means the first one worked and only its reply was lost.
+    if (b.dataset.busy) return; b.dataset.busy = '1'; b.textContent = 'Deleting…'; const again = delSent; delSent = true;
+    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!(x.gone && again)) { if (!goneNow(x) && !refused(x)) { delete b.dataset.busy; b.textContent = 'Tap again to delete for everyone'; toast(x.message); } return; } }
     try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('fin_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
     dropDraft(); toast('Poll deleted'); location.hash = '#/';
   }
