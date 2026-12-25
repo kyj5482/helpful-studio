@@ -456,3 +456,25 @@ W36 unchanged, better reason: the About text is the short description next to a 
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; top end 850 < 10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery: no page of ours in the index we can check, Google status unknown ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two (① Search Console status + Request indexing ② '해도 돼'). Top lever = ①.
+
+## 62. Review 2026-12-23 19:57 UTC (12-23 PT Wed, noon) — PLANNER: the DST checker gets its own page now, not after 01-11
+(§10–§51 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none). W41 already done today (§61) → not repeated.
+QUESTION: which of our tools has the least competition, and does it have a URL a searcher or a post can land on?
+EVIDENCE (3 searches on 'recurring meeting + daylight saving + checker/tool'):
+ - Results = help pages (Doodle, Microsoft, Zoom, Webex, Teamup, Google Calendar) and articles (universaltimedate, converttime, cal.com, Fortune). Same picture as the 12-14 probe. Polls and pair pages: every search finds 5+ established tools.
+ - Nearest tool, opened in a browser: 'Recurring Meeting Planner' (worldtime-6t3.pages.dev) looks 3/7/14 days ahead and lists good hours; no list of dates when the meeting moves. zonecross.pages.dev = guide + ordinary planner (its page read, tool not opened). prod-time-tools.pages.dev and wisechecker.com: seen in results, NOT opened. So: 'we found no equal', never 'the only one'.
+ - Two of these are free *.pages.dev sites, so a small new site can appear for this topic.
+ - Ours (LIVE check, 390 px): #dst on the clock lists the right 2027 dates (US 03-14 and 11-07, Europe 03-28 and 10-31, seen as the first Wednesday after each). But it is a card about 1,900 px down a page titled 'World Clock'; a #fragment has no title or description of its own, so nothing can rank or be shared as 'DST checker'.
+DECISION: one logged exception to the E3 page freeze: build /meet/dst/ (W46). PLAN §23 set this decision for 01-11; moved up because the use peaks around 03-14 and a page needs time to be found (81 days left today).
+AGAINST IT (taken seriously): none of our 228 URLs is known to be indexed, so page 229 may get 0 visits too. The checker is seasonal. It does not remove bottleneck ①. Accepted because it is about one fire of work, reuses finished code, and gives the founder a hook the crowded poll does not have ('your weekly call may move on March 14').
+W46 SPEC (next GROWTH or PRODUCT fire):
+ 1. /meet/dst/index.html, title 'Will daylight saving move your recurring meeting? Free checker'. Tool on the first screen: weekday, time, cities → dates + old → new local time. Share link holds the choices.
+ 2. Move the card's logic (meet/clock/app.js 'N4 DST check') into one shared file used by both pages; do not copy it. The clock card stays and links to the page.
+ 3. Without JavaScript: a real table built from tz data (New York, London, Los Angeles, Seoul, weekly 9 AM New York, next 12 months) + 3 FAQs (JSON-LD). Not a repeat of the gap-weeks guide: link to it.
+ 4. View beacon: add a page word to the worker (deploy the worker first), report.py, sitemap, llms, pages that now link to clock/#dst, privacy text if its page list changes. Tap targets, 390/1000 screenshots, one new playwright guard wired into qa-all.
+ 5. No new Shorts or posts until the founder posts; one line in START-HERE only.
+MEASURE: views of the page and polls with ref=dst. KEEP if by 04-11 it has ≥20 human views or ≥1 search visit; otherwise merge it back into the clock with a redirect stub.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; DST page 0–200 and only around March; top end still ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged, one more entry: DST page → poll → guests. Metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one (① Search Console status + Request indexing ② '해도 돼'). Top lever = ①.
