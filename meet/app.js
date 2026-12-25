@@ -50,8 +50,10 @@ async function api(method, path, body) {
   if (window.MEET_API) {
     // A lost connection or a server error is not a missing poll: e.gone is set only for a real 404.
     const no = (m, gone) => Object.assign(new Error(m), { gone });
-    let r; try { r = await fetch(window.MEET_API + path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); } catch { throw no('No connection to our server. Check your internet and try again.'); }
-    const j = await r.json().catch(() => null); if (!r.ok || !j) throw no(j && j.error || 'Our server had a problem. Please try again in a minute.', r.status === 404); return j;
+    // W71: a stalled connection never answered and never failed: 'Saving…' stayed for minutes on a dead button. 20 s, then say so.
+    const ac = new AbortController(), late = setTimeout(() => ac.abort(), 20000), slow = () => ac.signal.aborted && no('This is taking too long. Check your internet and try again.');
+    let r, j; try { r = await fetch(window.MEET_API + path, { method, signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); j = await r.json().catch(() => null); } catch { throw slow() || no('No connection to our server. Check your internet and try again.'); } finally { clearTimeout(late); }
+    if (!j && slow()) throw slow(); if (!r.ok || !j) throw no(j && j.error || 'Our server had a problem. Please try again in a minute.', r.status === 404); return j;
   }
   const db = mock.load(); const m = path.match(/^\/api\/polls(?:\/([a-z0-9]+))?(?:\/(votes|finalize|delete))?$/);
   if (method === 'POST' && !m[1]) { const id = rid(12), org = rid(16); db[id] = { poll: { id, title: body.title, slots: body.slots, duration: body.duration, finalSlot: null, orgTz: body.tz || null }, org, votes: {} }; mock.save(db); return { id, orgToken: org }; }
@@ -498,9 +500,13 @@ async function viewPoll(id, q) {
   let mode = ''; const fixFrom = () => { const o = ls('name'), n = name.value.trim(); return mode !== 'add' && n && o && n !== o && !(notMe && o === asName) && !(o === before && n === q.get('as')) && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
   const fixTxt = el('span'), fixMsg = el('p', { class: 'dup fix', role: 'status' }, fixTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => { mode = 'add'; saveBtn.click(); } }, 'Someone else? Add them too'));
   async function send(n) {
-    const o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: tz === MY_TZ ? RAW_TZ : tz, slots: [...mine], ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
+    // W71: what was sent, noted before the wait: a time tapped while 'Saving…' is on is not saved, so the bar must not say so.
+    const sent = sig(), times = [...mine], z = tz === MY_TZ ? RAW_TZ : tz, o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: z, slots: times, ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
     theirs = []; if (r.renamed) ls('was', o); else if (notMe && n !== asName && o !== asName) ls('was', asName); ls('name', n); ls('vkey', r.key || '');
-    const kept = mode === 'fix' && !r.renamed ? o : ''; mode = ''; const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); voted = true; back = false; savedSig = sig();
+    const kept = mode === 'fix' && !r.renamed ? o : ''; mode = '';
+    // The answer is on the server now. If only the re-read fails, show it from here instead of an error.
+    try { const d = await api('GET', '/api/polls/' + id); votes = d.votes; Object.assign(poll, d.poll); } catch (e) { if (e.gone) throw e; votes = [...votes.filter(v => v.name !== n && !(r.renamed && v.name === o)), { name: n, tz: z, slots: times }]; }
+    voted = true; back = false; savedSig = sent;
     toast(kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
   // W37: a new poll for the same people starts with their cities, the length and the name; an automatic name ('Seoul · London meeting') is left to be made again.
