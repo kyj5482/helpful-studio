@@ -457,7 +457,7 @@ async function viewPoll(id, q) {
   try { if (isOrg || LS.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
   // W70: like the poll form (W69), a guest's unsaved name and times outlive a reload, in this tab only. One entry per link (poll + name + times in it), never with the organizer key.
   const rawAs = q.get('as') || '', at = 'draft:p/' + id + '|' + rawAs + '|' + (q.get('slot') || ''), dropDraft = () => { keepDraft = null; try { sessionStorage.removeItem(at); } catch {} };
-  const pre = (q.get('slot') || '').split(',').filter(Boolean).map(Number);
+  const pre = (q.get('slot') || '').split(',').map(x => parseInt(x, 10)).filter(x => x >= 0);
   const ls = (k, v) => { try { if (v === undefined) return LS.getItem(k + '_' + id) || ''; v ? LS.setItem(k + '_' + id, v) : LS.removeItem(k + '_' + id); } catch {} return ''; };
   // W34: a zone picked under 'Times shown in' is kept for this poll (a reload went back to the device zone, also on the final card) and is the zone sent with the answer.
   let [tz, nk] = ls('tz').split('|'); try { TZ.fmtTime(poll.slots[0], tz); if (!ZINFO[tz]) throw 0; if (nk && cityHit(tz, nk) === nk) NICK[tz] = nk; } catch { tz = MY_TZ; }
@@ -764,10 +764,13 @@ async function render() {
   keepDraft?.(); keepDraft = null;
   const poll = /^#\/p\//.test(location.hash); document.getElementById('hero').style.display = poll ? 'none' : ''; document.getElementById('lead').style.display = poll ? 'none' : ''; document.getElementById('faq').style.display = poll ? 'none' : '';
   document.querySelectorAll('.bar, .fcta').forEach(b => b.remove());
-  const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)$/);
+  const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)/);
+  // W75: chat and mail apps glue the text around a link to it ('…abc.', '…abc)', '…abc에서'). The guest then got the empty 'make a poll' form. Read the id, drop the rest, also behind the organizer key.
+  if (q.get('o')) q.set('o', q.get('o').match(/^[a-z0-9]*/i)[0]);
+  if (m && path !== m[0]) history.replaceState(null, '', '#' + m[0] + (qs ? '?' + qs : ''));
   $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('span', { class: 'sk w60' }), el('span', { class: 'sk w90' }), el('span', { class: 'sk w40' }), el('span', { class: 'sk blk' })));
   if (m) $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('i'), el('i'), el('i')));
-  $app.replaceChildren(m ? await viewPoll(m[1], q) : viewHome());
+  $app.replaceChildren(m ? await viewPoll(m[1], q) : poll ? loadFail({ gone: 1 }) : viewHome());
 }
 // 12-23 W44: a new view starts at the top with focus on its first heading. Focus used to be lost, and an instant answer (before the grey placeholder was drawn) left the page scrolled to the bottom.
 window.addEventListener('hashchange', async () => { scrollTo(0, 0); await render(); scrollTo(0, 0); land('#app h2'); });
