@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-24 09:55 UTC; read §54, §62, §63 and §64 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§61) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-25 05:00 UTC; read §54, §63, §64 and §65 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§62) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,28 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 62. Review 2026-12-23 19:57 UTC (12-23 PT Wed, noon) — PLANNER: the DST checker gets its own page now, not after 01-11
-(§10–§51 moved to hq/archive/PLAN-reviews.md.)
-Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI unchanged since §59 (row 12-23: real polls 7d 0; 12-22 = 0 human views, streak 3; Crawlers none). W41 already done today (§61) → not repeated.
-QUESTION: which of our tools has the least competition, and does it have a URL a searcher or a post can land on?
-EVIDENCE (3 searches on 'recurring meeting + daylight saving + checker/tool'):
- - Results = help pages (Doodle, Microsoft, Zoom, Webex, Teamup, Google Calendar) and articles (universaltimedate, converttime, cal.com, Fortune). Same picture as the 12-14 probe. Polls and pair pages: every search finds 5+ established tools.
- - Nearest tool, opened in a browser: 'Recurring Meeting Planner' (worldtime-6t3.pages.dev) looks 3/7/14 days ahead and lists good hours; no list of dates when the meeting moves. zonecross.pages.dev = guide + ordinary planner (its page read, tool not opened). prod-time-tools.pages.dev and wisechecker.com: seen in results, NOT opened. So: 'we found no equal', never 'the only one'.
- - Two of these are free *.pages.dev sites, so a small new site can appear for this topic.
- - Ours (LIVE check, 390 px): #dst on the clock lists the right 2027 dates (US 03-14 and 11-07, Europe 03-28 and 10-31, seen as the first Wednesday after each). But it is a card about 1,900 px down a page titled 'World Clock'; a #fragment has no title or description of its own, so nothing can rank or be shared as 'DST checker'.
-DECISION: one logged exception to the E3 page freeze: build /meet/dst/ (W46). PLAN §23 set this decision for 01-11; moved up because the use peaks around 03-14 and a page needs time to be found (81 days left today).
-AGAINST IT (taken seriously): none of our 228 URLs is known to be indexed, so page 229 may get 0 visits too. The checker is seasonal. It does not remove bottleneck ①. Accepted because it is about one fire of work, reuses finished code, and gives the founder a hook the crowded poll does not have ('your weekly call may move on March 14').
-W46 SPEC (next GROWTH or PRODUCT fire):
- 1. /meet/dst/index.html, title 'Will daylight saving move your recurring meeting? Free checker'. Tool on the first screen: weekday, time, cities → dates + old → new local time. Share link holds the choices.
- 2. Move the card's logic (meet/clock/app.js 'N4 DST check') into one shared file used by both pages; do not copy it. The clock card stays and links to the page.
- 3. Without JavaScript: a real table built from tz data (New York, London, Los Angeles, Seoul, weekly 9 AM New York, next 12 months) + 3 FAQs (JSON-LD). Not a repeat of the gap-weeks guide: link to it.
- 4. View beacon: add a page word to the worker (deploy the worker first), report.py, sitemap, llms, pages that now link to clock/#dst, privacy text if its page list changes. Tap targets, 390/1000 screenshots, one new playwright guard wired into qa-all.
- 5. No new Shorts or posts until the founder posts; one line in START-HERE only.
-MEASURE: views of the page and polls with ref=dst. KEEP if by 04-11 it has ≥20 human views or ≥1 search visit; otherwise merge it back into the clock with a redirect stub.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; DST page 0–200 and only around March; top end still ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged, one more entry: DST page → poll → guests. Metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
-Asks: the same two, no new one (① Search Console status + Request indexing ② '해도 돼'). Top lever = ①.
-
 ## 63. Review 2026-12-24 04:57 UTC (12-23 8:55 PM PT Wed) — PLANNER: a real, current need our checker already answers but our page never names
 (§60 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI row 12-24: real polls 7d 0, votes 0; 12-23 = 0 human views, streak 4 (last 12-19); Crawlers none.
@@ -113,6 +91,27 @@ WHAT CHANGES:
  3. Reaching 10,000 DAU needs a channel that repeats (search or guests), and both are at 0. No launch closes the gap.
 W58 (DISTRIBUTION, weekly Mon 12-28 PT): in the weekly message, offer ONE thing for Jan 5–7: START-HERE ⓪ (one real meeting through Overlap). It replaces ask ② in that message only, so there are never more than two asks. Target: ≥1 real poll with ≥1 real guest vote by 01-11.
 W59 (PLANNER, from now): one full review per UTC day. A later PLANNER fire the same day with no founder message and no new KPI row or view = a short check (5 lines in STATE, no new § here). Reason: §61–§64 used four fires in 20 hours on unchanged KPI data.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 65. Review 2026-12-25 05:00 UTC (12-24 9:00 PM PT Thu) — PLANNER: our 'most likely first link' (AlternativeTo) does not do what §4 assumed
+(§62 moved to hq/archive/PLAN-reviews.md; the /meet/dst/ keep rule, ≥20 human views or ≥1 search visit by 04-11, is also in BRIEF.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-24 = 0 human views, streak 5 (last 12-19); Crawlers none.
+W41 (12-25): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 and 12-24. Not Google.
+QUESTION: since 12-12 the kit said 'only 5 minutes? → AlternativeTo', as the link most likely to trigger indexing. Do that site's own rules support this?
+EVIDENCE (alternativeto.net/faq, read twice 12-25 through a page reader that gives short quotes, not the full text):
+ - Review: the free queue holds 'several thousand apps and is growing faster than we can review it'; no date given. A paid review is faster, without a promise of approval.
+ - Declined: 'simple single-purpose online tools' (calculators, converters …), a suite of them too; crowded categories may be declined.
+ - Links are nofollow unless their editors decide otherwise.
+ - Descriptions must not contain website links; tracking tags on the official URL are generally not allowed.
+OUR KIT BROKE THE LAST RULE TWICE (a clock URL in the description, ?ref=alt on the official URL), and its 'converter' sentence made us look like the declined kind. Never submitted, so no harm done.
+FIXED NOW: START-HERE ① + D01: clean URL, no URL and no clock/converter text in the description, limits stated, 'do not pay'. We lose no measurement: v.js and app.js already map the referrer alternativeto.net to 'alt'.
+WHAT CHANGES:
+ 1. AlternativeTo = optional, slow, uncertain. §4's 'single external link most likely to trigger indexing' is withdrawn. A nofollow listing may still bring visitors, so it stays in the kit.
+ 2. First line of the kit = ⓪ one real meeting (agrees with §64 and W58).
+ 3. '1 listing' in the range notes is no longer a planning assumption: pair/guides 50–500 depends on Google indexing alone, still a guess.
+W76 (next DISTRIBUTION fire): the same check for the other steps BEFORE the Jan 5–7 window: read the current rules of r/SideProject, GeekNews Show GN and Show HN from their own pages and compare them with our drafts (links, tags, new-account limits, text written with AI help). Target: every remaining kit step has a rule source + date, or says 'rules not readable from here'. Drafts only; nobody posts.
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.

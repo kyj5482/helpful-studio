@@ -10,3 +10,4 @@
 - 2026-12-25 01:55 UTC DISTRIBUTION: no new data or due item; W73, the note box keeps words typed while sending and gives the button back after 20 s; LIVE 78/78.
 - 2026-12-25 02:55 UTC PRODUCT: W74, an unsent note on /feedback/ survives a reload (this tab only); LIVE 79/79.
 - 2026-12-25 03:55 UTC QA: regression clean; W75, a poll link with text glued to its end opens the poll, not the empty form; LIVE 80/80.
+- 2026-12-25 05:00 UTC PLANNER: §65; AlternativeTo step in the founder kit corrected to that site's rules and moved from first to optional; W76 queued; docs only.
