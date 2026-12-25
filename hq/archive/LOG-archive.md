@@ -219,3 +219,6 @@
 - 2026-12-24 13:55 UTC QA: W63, 'Not Mina?' on the one-tap card; a typed name is the one that answers; LIVE 69/69.
 - 2026-12-24 14:55 UTC PLANNER: short check (W59), KPI re-run: 0 human views today so far, real polls 7d 0; §64 stands. Docs only.
 - 2026-12-24 15:55 UTC GROWTH: no fact fix due; W64 the guest's time grid keeps its place after Save and shows marked times whole; LIVE 70/70.
+- 2026-12-24 16:55 UTC DISTRIBUTION: no new data, nothing queued; W65 the organizer's hours grid keeps its place on every change; LIVE 71/71.
+- 2026-12-24 17:55 UTC PRODUCT: W66, a returning guest's saved time on a late day starts in view; LIVE 71/71.
+- 2026-12-24 18:55 UTC QA: regression and health clean; W67, a day cut by the left edge of the guest's grid fades; LIVE 72/72.
