@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
   };
   const b = await chromium.launch();
   await Promise.all([[1000, 900, 'dark'], [390, 844, 'dark'], [1000, 900, 'light'], [390, 844, 'light']].map(async ([vw, vh, scheme]) => {
-    const c = await b.newContext({ timezoneId: 'America/New_York', viewport: { width: vw, height: vh }, forcedColors: 'active', colorScheme: scheme, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000);
+    const c = await b.newContext({ timezoneId: 'America/New_York', viewport: { width: vw, height: vh }, forcedColors: 'active', reducedMotion: 'reduce', /* a cell fades for 0.12 s: read it in between and the contrast is wrong */ colorScheme: scheme, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000);
     const T = vw + 'px ' + scheme + ' ', errs = []; p.on('pageerror', e => errs.push(e.message));
     const chosen = async (on, off, m) => { await p.mouse.move(0, 0); const a = await p.locator(on).evaluateAll(look), z = await p.locator(off).evaluateAll(look);
       ok(a.length && z.length && a.every(x => x.solid && x.bg !== z[0].bg), T + m + ': chosen looks different' + (a[0] ? ' (' + a[0].bg + (a[0].solid ? '' : ' painted over') + ' / ' + z[0]?.bg + ')' : ' (none found)'));
