@@ -396,7 +396,7 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail(missing(s.on) || 'Mark at least one time you can meet in the grid.'); if (s.length > 200) return fail('Too many options (' + s.length + '). Remove some.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
@@ -439,6 +439,8 @@ function myPollsCard() {
 }
 
 // ---------- poll view ----------
+// Mail and chat apps leave a last '.' or ')' out of a link: 'Sam Jr.' arrived as 'Sam Jr'.
+const encName = n => encodeURIComponent(n).replace(/[.!~*'()]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 function loadFail(e) {
   if (e.gone) return el('div', { class: 'card' }, el('h2', {}, 'Poll not found or expired'), el('p', {}, 'Check that the whole link was copied, or ask the organizer for a new one. Polls are deleted 30 days after the last activity.'), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll'));
   const again = () => { if (box.isConnected) render(); };
@@ -448,15 +450,16 @@ function loadFail(e) {
 }
 // W32: a cut-off organizer link looks fine until the server refuses its key. Then the key is forgotten (or the one saved here is used) and the page says why.
 let badKey = '';
-async function viewPoll(id, q) {
+async function viewPoll(id, q, here) {
   let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { if (e.gone) MYP.hide(id); return loadFail(e); }
+  if (!here()) return null; // W78: left while loading: no Save bar, no draft, no entry in 'Your polls'
   const poll = data.poll; let votes = data.votes;
   const org = q.get('o') || LS.getItem('org_' + id); const isOrg = !!org;
   // Once this browser holds the organizer key, the address bar shows the plain guest link: a shared page URL must never carry the key.
   if (q.get('o')) try { if (!LS.getItem('org_' + id)) LS.setItem('org_' + id, org); const h = '#/p/' + id; if (!LS.mem && LS.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
   try { if (isOrg || LS.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
   // W70: like the poll form (W69), a guest's unsaved name and times outlive a reload, in this tab only. One entry per link (poll + name + times in it), never with the organizer key.
-  const rawAs = q.get('as') || '', at = 'draft:p/' + id + '|' + rawAs + '|' + (q.get('slot') || ''), dropDraft = () => { keepDraft = null; try { sessionStorage.removeItem(at); } catch {} };
+  const rawAs = q.get('as') || '', at = 'draft:p/' + id + '|' + rawAs + '|' + (q.get('slot') || ''), dropDraft = () => { if (here()) keepDraft = null; try { sessionStorage.removeItem(at); } catch {} };
   const pre = (q.get('slot') || '').split(',').map(x => parseInt(x, 10)).filter(x => x >= 0);
   const ls = (k, v) => { try { if (v === undefined) return LS.getItem(k + '_' + id) || ''; v ? LS.setItem(k + '_' + id, v) : LS.removeItem(k + '_' + id); } catch {} return ''; };
   // W34: a zone picked under 'Times shown in' is kept for this poll (a reload went back to the device zone, also on the final card) and is the zone sent with the answer.
@@ -539,7 +542,7 @@ async function viewPoll(id, q) {
   function goneNow(e, answer) {
     if (!e.gone) return false; dropDraft(); MYP.hide(id); bar.remove();
     root.replaceChildren(el('div', { class: 'card', role: 'alert' }, el('h2', {}, 'This poll was deleted'), el('p', {}, (answer ? 'Your answer was not saved. ' : '') + (isOrg ? 'It was deleted in another tab or on another device, or it closed after 30 days without activity.' : 'The organizer deleted it, or it closed after 30 days without activity. Ask them for a new link.')), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll')));
-    scrollTo(0, 0); return true;
+    if (here()) scrollTo(0, 0); return true;
   }
   const showFinal = () => { const fc = document.querySelector('.card.final'); if (!fc) return; land('.card.final h2'); fc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
@@ -676,6 +679,7 @@ async function viewPoll(id, q) {
   function refused(e) {
     if (!/not the organizer/i.test(e.message)) return false;
     let own; try { const k = 'org_' + id; if (LS.getItem(k) === org) { LS.removeItem(k); LS.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } own = LS.getItem(k); } catch {}
+    if (!here()) return true;
     badKey = 'That organizer link did not work: its private key is wrong or was cut off. Nothing was changed. ' + (own ? 'This browser has another key for this poll and uses it now, so please try again.' : 'You can still answer as a guest. To manage the poll, open the full link: on the device where you made it, use “Copy organizer link”.');
     history.replaceState(null, '', '#/p/' + id); render().then(() => scrollTo(0, 0)); return true;
   }
@@ -705,9 +709,9 @@ async function viewPoll(id, q) {
     const cityTimes = s => { if (zones.length < 4) return zones.map(z => esc(zcity(z)) + ': ' + zfull(s, z)).join('<br>');
       const by = {}; [...zones].sort((a, b) => TZ.offsetMin(Date.parse(s), a) - TZ.offsetMin(Date.parse(s), b)).forEach(z => { const d = TZ.fmtDay(s, z); (by[d] ||= []).push('<b>' + esc(nb(zcity(z))) + '</b>\u00a0' + nb(zfull(s, z).replace(d + ', ', ''))); });
       return Object.entries(by).map(([d, c]) => d + ': ' + c.join(' · ')).join('<br>'); };
-    const ask = who => (who ? 'Hi ' + who + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title + '" (' + durFmt(poll.duration) + ')', to = who => link + (who ? '?as=' + encodeURIComponent(who) : '');
+    const ask = who => (who ? 'Hi ' + who + ', can' : 'Can') + ' you pick the times that work for you? "' + poll.title + '" (' + durFmt(poll.duration) + ')', to = who => link + (who ? '?as=' + encName(who) : '');
     const mkText = who => ask(who) + '\n' + to(who) + '\nTimes are shown in your own time zone.';
-    const mkHtml = who => { const as = who ? '&as=' + encodeURIComponent(who) : '', total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + cityTimes(s) + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
+    const mkHtml = who => { const as = who ? '&as=' + encName(who) : '', total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + cityTimes(s) + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
       return '<p>' + esc(ask(who)) + '</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + to(who) + '">See all ' + (total > 8 ? total + ' ' : '') + 'options and add more</a> (shown in your own time zone).</p>'; };
     const ta = el('textarea', { readOnly: true, value: mkHtml() });
     const manual = el('div', { role: 'status' });
@@ -729,7 +733,7 @@ async function viewPoll(id, q) {
       try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), mkText(n), b) }, (done ? '✓ ' : '') + 'Copy email for ' + n); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
-      const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encodeURIComponent(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
+      const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encName(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
       allRow.replaceChildren(...(ns.length ? [all, el('span', { class: 'hint' }, ns.length - wait.length + ' of ' + ns.length + ' replied')] : []));
       // W25: a guest invited as 'Tmo' who answered as 'Tom' looked unanswered. We store no old names, so show the unlisted replies and let the organizer match them.
       const on = new Set(ns.map(n => n.toLowerCase())), extra = wait.length ? votes.map(v => v.name.trim()).filter(n => !on.has(n.toLowerCase()) && n !== ls('name')) : [];
@@ -753,27 +757,32 @@ async function viewPoll(id, q) {
     if (b.dataset.busy) return; b.dataset.busy = '1'; b.textContent = 'Deleting…'; const again = delSent; delSent = true;
     try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!(x.gone && again)) { if (!goneNow(x) && !refused(x)) { delete b.dataset.busy; b.textContent = 'Tap again to delete for everyone'; toast(x.message); } return; } }
     try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('fin_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
-    dropDraft(); toast('Poll deleted'); location.hash = '#/';
+    dropDraft(); toast('Poll deleted'); if (here()) location.hash = '#/';
   }
   // W66: a guest who comes back finds the times saved before; on a late day they used to start off the screen. Needs the page to be laid out first.
   requestAnimationFrame(showMine);
   draw(); const wrap = el('div', {}, badKey ? el('p', { class: 'newans', role: 'alert' }, badKey) : '', root); badKey = ''; document.body.append(bar); return wrap;
 }
 
+// W78: a poll that answers after the visitor went back or opened another one must not replace the page they are on. Only the latest render() draws; an older one returns false.
+let turn = 0;
 async function render() {
-  keepDraft?.(); keepDraft = null;
+  const my = ++turn; keepDraft?.(); keepDraft = null;
   const poll = /^#\/p\//.test(location.hash); document.getElementById('hero').style.display = poll ? 'none' : ''; document.getElementById('lead').style.display = poll ? 'none' : ''; document.getElementById('faq').style.display = poll ? 'none' : '';
   document.querySelectorAll('.bar, .fcta').forEach(b => b.remove());
-  const h = location.hash.replace(/^#/, ''); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)/);
+  // W78: a name ends the personal link, so glued '.' or ')' became part of it ('Mina.'). Our links write these signs as %2E, %29 (encName): a bare one is not the name's.
+  const h = location.hash.replace(/^#/, '').replace(/([?&]as=[^&]*?)[.,;:!?)\]'*~]+$/, '$1'); const [path, qs] = h.split('?'); const q = new URLSearchParams(qs || ''); const m = path.match(/^\/p\/([a-z0-9]+)/);
   // W75: chat and mail apps glue the text around a link to it ('…abc.', '…abc)', '…abc에서'). The guest then got the empty 'make a poll' form. Read the id, drop the rest, also behind the organizer key.
   if (q.get('o')) q.set('o', q.get('o').match(/^[a-z0-9]*/i)[0]);
   if (m && path !== m[0]) history.replaceState(null, '', '#' + m[0] + (qs ? '?' + qs : ''));
   $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('span', { class: 'sk w60' }), el('span', { class: 'sk w90' }), el('span', { class: 'sk w40' }), el('span', { class: 'sk blk' })));
   if (m) $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('i'), el('i'), el('i')));
-  $app.replaceChildren(m ? await viewPoll(m[1], q) : poll ? loadFail({ gone: 1 }) : viewHome());
+  const view = m ? await viewPoll(m[1], q, () => my === turn) : poll ? loadFail({ gone: 1 }) : viewHome();
+  if (my !== turn) return false;
+  $app.replaceChildren(view); return true;
 }
 // 12-23 W44: a new view starts at the top with focus on its first heading. Focus used to be lost, and an instant answer (before the grey placeholder was drawn) left the page scrolled to the bottom.
-window.addEventListener('hashchange', async () => { scrollTo(0, 0); await render(); scrollTo(0, 0); land('#app h2'); });
+window.addEventListener('hashchange', async () => { scrollTo(0, 0); if (await render()) { scrollTo(0, 0); land('#app h2'); } });
 render();
 
 // Installable app + offline shell (sw.js passes everything through while online; caches only this page and its scripts).
