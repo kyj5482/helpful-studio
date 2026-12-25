@@ -29,7 +29,7 @@ def page(title, desc, body, path, extra="", note=None, beacon=""):
     nav = NAV_MEET.replace("{BASE}", BASE)  # tax set retired 2026-12-12 (DECISIONS.md)
     note = note or NOTE_MEET
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{GC_CSP}
-<title>{html.escape(title)} | Helpful Studio</title><meta name="description" content="{html.escape(desc)}">
+<title>{html.escape(title)}{" | Helpful Studio" if len(title)<=48 else ""}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}/{path}"><style>{CSS}</style>{extra}</head><body><main>
 <nav>{nav}</nav>
 {body}

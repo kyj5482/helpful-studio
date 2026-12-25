@@ -190,7 +190,8 @@ def dst_note(a,b):
 def page(a,b):
     na,za,ra=C[a]; nb,zb,rb=C[b]
     slug=f"{a}-and-{b}"; url=f"{BASE}/meet/time/{slug}/"
-    title=f"Best Time to Meet: {na} and {nb} (Time Difference & Overlap Hours)"
+    # W77 12-25: city names + 'Time Difference' first and <=65 characters, no brand suffix: the old 86-95 character titles were cut off in result lists (guard: titles.test.py)
+    title=f"{na} to {nb}: Time Difference & Best Time to Meet"
     seas=[]
     for sn,d in SEASONS:
         dh=diff_h(za,zb,d); cw=ranges(comfy_window(za,zb,d))
@@ -248,9 +249,17 @@ def page(a,b):
         {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":PAIR_DATE},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate([("City pairs",f"{BASE}/meet/time/"),(na,f"{BASE}/meet/time/city/{a}/"),(f"{na} and {nb}",url)])]}]
     esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
-    desc=f"{na} and {nb}: time difference, hours that work for both cities in winter and summer, 9-to-5 overlap and daylight saving changes."
+    # W77: the description states the answer (gap + shared 8 AM-9 PM hours per season), not a list of topics
+    def dgap(dh): return "the same time as" if dh==0 else f"{abs(dh):g} hour{'' if abs(dh)==1 else 's'} {'ahead of' if dh>0 else 'behind'}"
+    dwin=lambda s: range_txt(s[3]) if s[3] else "none"
+    dw=dwin(s0) if s0[3]==s1[3] else f"{dwin(s0)} ({s0[0]}), {dwin(s1)} ({s1[0]})"
+    j,y=s0[2],s1[2]; verb="has" if j==0 else "is"
+    if j==y: when="most of the year" if transitions(za,zb) else "all year"  # e.g. New York-London: 5 hours, but 4 in the gap weeks
+    elif j and y: when=f"in {s0[0]}, {dgap(y).rsplit(' ',1)[0] if y<0 else dgap(y)[:-9]} in {s1[0]}"
+    else: when=f"in {s0[0]}, "+("the same time" if y==0 else dgap(y)[:-3] if y>0 else dgap(y))+f" in {s1[0]}"
+    desc=f"{nb} {verb} {dgap(j)} {na} {when}. Shared 8 AM–9 PM hours, {na} time: {dw}."
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} | Helpful Studio</title><meta name="description" content="{esc(desc)}">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{BASE}/meet/og.png"><meta name="twitter:image" content="{BASE}/meet/og.png">
 <style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}h1{{line-height:1.25}}nav a{{margin-right:14px;white-space:nowrap;display:inline-block}}table{{border-collapse:collapse;width:100%;margin:12px 0 24px;font-size:.95rem;background:#fff}}caption{{text-align:left;font-weight:600;padding:6px 0}}th,td{{border:1px solid #dde1e8;padding:5px 9px;text-align:left}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}}.note{{font-size:.85rem;color:#5b6475}}@media(prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}</style>
 {''.join('<script type="application/ld+json">'+json.dumps(x)+'</script>' for x in ld)}</head><body><main>
@@ -278,7 +287,7 @@ def page(a,b):
     return slug,title,short
 def index(items):
     hubli=" · ".join(f'<a href="city/{c}/">{C[c][0]}</a>' for c in C)
-    li="".join(f'<li><a href="{s}/">{t.split(":")[1].split("(")[0].strip()}</a></li>' for s,t,_ in items)
+    li="".join(f'<li><a href="{s}/">{SHORT[s][0]}</a></li>' for s,t,_ in items)
     open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><meta property="og:type" content="website"><meta property="og:title" content="Best meeting times between cities"><meta property="og:description" content="Time difference and overlap hours between major cities, computed with daylight saving rules."><meta property="og:url" content="{BASE}/meet/time/"><meta property="og:image" content="{BASE}/meet/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}@media(prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}</style></head><body><main><nav><a href="{BASE}/meet/">Overlap</a></nav><h1>Best meeting times between cities</h1><p><strong>By city:</strong> {hubli}</p><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/find-a-meeting-time-for-three-time-zones/">Finding a meeting time for 3+ time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/est-vs-edt-pst-vs-pdt/">EST vs EDT, PST vs PDT explained</a></li><li><a href="{BASE}/blog/scheduling-clients-other-time-zones-freelancer/">Scheduling clients in other time zones</a></li><li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li><li><a href="{BASE}/blog/rotate-meeting-times-fairly-across-time-zones/">How to rotate meeting times fairly</a></li><li><a href="{BASE}/blog/scheduling-across-the-international-date-line/">Scheduling across the date line</a></li><li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with India, Nepal and half-hour time zones</a></li><li><a href="{BASE}/blog/scheduling-between-the-americas-and-asia/">Scheduling between the Americas and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-europe/">Scheduling between the US and Europe</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-australia-new-zealand/">Scheduling between the US and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-asia/">Scheduling between Europe and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-australia-new-zealand/">Scheduling between Europe and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-between-asia-and-australia-new-zealand/">Scheduling between Asia and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-meetings-with-the-middle-east/">Scheduling meetings with the Middle East</a></li><li><a href="{BASE}/blog/scheduling-meetings-with-africa/">Scheduling meetings with Africa</a></li><li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Follow-the-sun handoffs across four time zones</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027</a></li><li><a href="{BASE}/blog/when2meet-doodle-alternatives/">When2meet and Doodle alternatives for different time zones</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main>{BEACON("time","../../")}</body></html>""")
 def hub(c):
     n,z,r=C[c]; url=f"{BASE}/meet/time/city/{c}/"
@@ -303,7 +312,7 @@ def hub(c):
     short=f"{n} ({r} time) has comfortable shared hours (8 AM-9 PM for both) with {len(best)} of {len(partners)} cities we compare, year-round."
     if none: short+=f" No shared comfortable hour in either season with: {', '.join(none)}."
     short+=" "+clock_change_txt(n,z)
-    title=f"Best Time to Meet With {n}: Time Difference to {len(partners)} Cities"
+    title=f"{n} Time Difference & Meeting Hours With {len(partners)} Cities"  # W77: see page()
     desc=f"Time difference and shared working hours between {n} and {len(partners)} other cities, in {SEASONS[0][0]} and {SEASONS[1][0]} {YEAR}, DST-aware."
     def utc(h):
         m=int(round(h*60)); return "UTC"+("+" if m>=0 else "−")+f"{abs(m)//60}"+(f":{abs(m)%60:02d}" if m%60 else "")
@@ -312,7 +321,7 @@ def hub(c):
     esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
     ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Which cities overlap best with {n} working hours?","acceptedAnswer":{"@type":"Answer","text":short}}]}
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} | Helpful Studio</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/meet/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/meet/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">
 <style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:820px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}nav a{{margin-right:14px;white-space:nowrap;display:inline-block}}.w{{overflow-x:auto}}.muted{{color:#5b6577}}table{{border-collapse:collapse;width:100%;font-size:15px}}td,th{{border-bottom:1px solid #dde2ea;padding:6px 8px;text-align:left}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}}@media(prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}</style>
 <script type="application/ld+json">{json.dumps(ld)}</script></head><body><main>
 <nav><a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a></nav>
@@ -334,8 +343,9 @@ def hub(c):
     return f"city/{c}"
 SHORT={}  # slug -> (llms label, short answer) for llms.txt (GEO: facts, not boilerplate)
 def main():
-    items=[page(a,b) for a,b in P]; index(items)
+    items=[page(a,b) for a,b in P]
     for (a,b),(sl,_,sh) in zip(P,items): SHORT[sl]=(f"{C[a][0]} and {C[b][0]}",sh)
+    index(items)
     hubs=[hub(c) for c in C if any(c in p for p in P)]
     json.dump([s for s,_,_ in items],open("meet/time/pages.json","w"))
     return [s for s,_,_ in items]+hubs

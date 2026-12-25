@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""W77 12-25: result lists cut titles at roughly 60-65 characters. Checks every city-pair and hub page: title <= 65
+characters and it starts with the city; the pair description is <= 200 characters, unique, and states the January and
+July gap that zoneinfo gives (worked out here, not with the builder's functions). Guide titles: no brand suffix over 65.
+Usage: python3 meet/titles.test.py [siteBase] (no arg = local built files). Exit = number of failures."""
+import re, glob, sys, html, time, datetime as dt, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
+sys.path.insert(0, '.'); from build_meet_time import C, YEAR
+base = sys.argv[1].rstrip('/') + '/' if len(sys.argv) > 1 else None
+def get(p):
+    if not base: return open(p + 'index.html', encoding='utf-8').read()
+    for i in range(3):
+        try: return urllib.request.urlopen(urllib.request.Request(base + p, headers={'User-Agent': 'titles-test HSQA'}), timeout=20).read().decode()
+        except Exception:
+            if i == 2: raise
+            time.sleep(2 * (i + 1))
+paths = [p[:-10] for g in ('meet/time/*-and-*/', 'meet/time/city/*/', 'blog/*/') for p in sorted(glob.glob(g + 'index.html'))]
+with ThreadPoolExecutor(6) as ex: pages = dict(zip(paths, ex.map(get, paths)))
+bad = pairs = hubs = guides = 0; seen = {}
+def fail(*a):
+    global bad; bad += 1; print('FAIL', *a)
+def gap(za, zb, m):
+    u = dt.datetime(YEAR, m, 20, 12, tzinfo=dt.timezone.utc)
+    return (u.astimezone(ZoneInfo(zb)).utcoffset() - u.astimezone(ZoneInfo(za)).utcoffset()).total_seconds() / 3600
+def words(g): return f"{abs(g):g} hour" + ('' if abs(g) == 1 else 's')
+for p, s in pages.items():
+    if 'noindex' in s: continue
+    t = html.unescape(re.search(r'<title>(.*?)</title>', s).group(1)); d = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s).group(1))
+    if p.startswith('blog/'):
+        guides += 1
+        if len(t) > 65 and t.endswith('| Helpful Studio'): fail(p, 'brand suffix on a long title', len(t), t)
+        continue
+    if len(t) > 65: fail(p, 'title', len(t), t)
+    slug = p.split('/')[-2]
+    if '/city/' in p:
+        hubs += 1
+        if not t.startswith(C[slug][0]): fail(p, 'title does not start with the city', t)
+        continue
+    pairs += 1; (na, za, _), (nb, zb, _) = (C[x] for x in slug.split('-and-'))
+    if not t.startswith(f'{na} to {nb}: Time Difference'): fail(p, 'title', t)
+    if len(d) > 200: fail(p, 'description', len(d), d)
+    if d in seen: fail(p, 'same description as', seen[d])
+    seen[d] = p
+    j, y = gap(za, zb, 1), gap(za, zb, 7); way = lambda g: 'ahead' if g > 0 else 'behind'
+    moves = len({(dt.datetime(YEAR, 1, 1, 12, tzinfo=dt.timezone.utc) + dt.timedelta(days=n)).astimezone(ZoneInfo(zb)).utcoffset() - (dt.datetime(YEAR, 1, 1, 12, tzinfo=dt.timezone.utc) + dt.timedelta(days=n)).astimezone(ZoneInfo(za)).utcoffset() for n in range(365)}) > 1
+    want = f'{nb} has the same time as {na}' if j == 0 else f'{nb} is {words(j)} {way(j)}{" of" if j > 0 else ""} {na}'
+    if j == y: want += ' most of the year.' if moves else ' all year.'  # New York-London is 5 hours, but 4 in the gap weeks
+    elif j and y: want += f' in January, {words(y)} in July.'
+    else: want += ' in January, ' + ('the same time' if y == 0 else f'{words(y)} {way(y)}') + ' in July.'
+    if not d.startswith(want): fail(p, 'description says', d, '| tz data says', want)
+    if j and y and (j > 0) != (y > 0): fail(p, 'the gap changes side in July: wording is wrong')
+if pairs < 150 or hubs < 30 or guides < 15: fail('too few pages', pairs, hubs, guides)
+print(f"{'PASS' if not bad else 'FAIL'} titles: {pairs} pairs, {hubs} hubs, {guides} guides, {bad} failures"); sys.exit(min(bad, 99))
