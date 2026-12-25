@@ -1,6 +1,3 @@
-- 2026-12-24 09:55 UTC PLANNER: §64, peer Show HN data (median 2 points) → launch posts are not a forecast; W58 (one real meeting ask, 12-28), W59 (one full review per day). Docs only.
-- 2026-12-24 10:55 UTC GROWTH: W60, time grid with 4+ guests names the cities an hour suits least and how many are asleep; LIVE 67/67.
-- 2026-12-24 11:55 UTC DISTRIBUTION: W61, invite email shorter with many cities, says the length, keeps the guest's name in every link; LIVE 68/68.
 - 2026-12-24 12:55 UTC PRODUCT: W62, personal guest links: no second question after a yes, a forwarded link no longer copies the first guest's times, a second guest on the same browser no longer deletes the first answer; LIVE 68/69 (the 1 = a test bug, fixed).
 - 2026-12-24 13:55 UTC QA: W63, 'Not Mina?' on the one-tap card; a typed name is the one that answers; LIVE 69/69.
 - 2026-12-24 14:55 UTC PLANNER: short check (W59), KPI re-run: 0 human views today so far, real polls 7d 0; §64 stands. Docs only.
@@ -11,3 +8,4 @@
 - 2026-12-24 20:55 UTC GROWTH: W68, the right fade of both day grids covers only the day it cuts; LIVE 73/73.
 - 2026-12-24 21:55 UTC DISTRIBUTION: W69, a half-made poll survives a reload (this tab only); LIVE 74/74.
 - 2026-12-24 22:55 UTC PRODUCT: W70, a guest's unsaved answer survives a reload (this tab only); LIVE 75/75.
+- 2026-12-24 23:55 UTC QA: W71, a slow network no longer shows an unsent time as saved or leaves a dead button; LIVE 76/76 after the deploy.
