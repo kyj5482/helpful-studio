@@ -538,11 +538,29 @@ async function viewPoll(id, q, here) {
   function setSlot(b, on) { const s = b.dataset.s; if (!s) return; on ? mine.add(s) : mine.delete(s); b.classList.toggle('mine', on); b.setAttribute('aria-pressed', on); updBar(); }
   // Guest saved after the final time was set → show the final time and say the answer was not saved.
   // W29: an organizer who comes back to replies sees the results before the share card. Set on load / tab return only, so nothing jumps mid-tap.
-  let late = false, lead = isOrg && votes.length > 0;
+  let late = '', lead = isOrg && votes.length > 0;
   async function closedNow() {
     let d; try { d = await api('GET', '/api/polls/' + id); } catch { return false; } if (!d.poll.finalSlot) return false;
-    votes = d.votes; Object.assign(poll, d.poll); late = true; quick = ''; draw(); showFinal(); return true;
+    toFinal(d); return true;
   }
+  // `late` = the word for what was not added: the answer, or only the change to one the organizer has.
+  function toFinal(d, kept) { votes = d.votes; Object.assign(poll, d.poll); late = kept ? '' : votes.some(v => isMe(v.name)) ? 'latest change' : 'answer'; quick = ''; draw(); showFinal(); }
+  // W81: a guest's tab opened again later kept asking for times after the final one was set, and showed old replies. Reads only; nothing is sent, unsaved picks stay.
+  async function guestBack() {
+    const saving = () => saveBtn.disabled || [...root.querySelectorAll('button.big')].some(b => b.disabled), sg = savedSig; if (saving()) return;
+    let d; try { d = await api('GET', '/api/polls/' + id); } catch (e) { if (root.isConnected && !saving()) goneNow(e, open()); return; }
+    if (!root.isConnected || saving() || savedSig !== sg || poll.finalSlot) return; // a Save that ran meanwhile knows better
+    if (d.poll.finalSlot) return toFinal(d, !open());
+    const f = document.activeElement, was = votes.map(voteKey).sort().join(); votes = d.votes; Object.assign(poll, d.poll);
+    if (votes.map(voteKey).sort().join() === was) return;
+    // Own answer changed on another device: 'Saved ✓' must stand next to the times the organizer has.
+    const v = savedSig && savedSig === sig() && !theirs.length && votes.find(x => x.name === name.value.trim()), t = v && v.slots.filter(up);
+    if (t && (t.length !== mine.size || t.some(s => !mine.has(s)))) { mine.clear(); t.forEach(s => mine.add(s)); savedSig = sig(); toast('Your times were changed on another device. This is your latest answer'); }
+    else if (f === name || root.querySelector(':active') || root.contains(f) && f.matches('input, textarea')) return; // mid-typing or mid-tap: the next redraw shows the replies
+    draw(); if (bar.contains(f)) f.focus({ preventScroll: true });
+  }
+  // Something here is not on the server yet: picks or a name that differ from the saved answer.
+  const open = () => { const c = x => x.slice(0, x.lastIndexOf('|')); return savedSig ? c(sig()) !== c(savedSig) : mine.size > 0; };
   // W33: the poll was deleted while this page was open: say so instead of leaving a grid that can never be saved.
   function goneNow(e, answer) {
     if (!e.gone) return false; dropDraft(); MYP.hide(id); bar.remove();
@@ -643,7 +661,7 @@ async function viewPoll(id, q, here) {
     const ranked = Object.entries(c).filter(e => up(e[0]) && !(alt && e[0] === poll.finalSlot)).sort((a, b) => b[1].length - a[1].length || nights(a[0]) - nights(b[0]) || a[0].localeCompare(b[0])).slice(0, 5);
     const gline = s => gzs.length ? el('span', { class: 'gz' }, gzs.map(z => zcity(z) + ' ' + (TZ.dateKey(s, z) !== TZ.dateKey(s, tz) ? TZ.fmtDay(s, z).split(',')[0] + ' ' : '') + TZ.fmtTime(s, z) + (fitOf(Date.parse(s), z) === 0 ? ' 🌙' : '')).map(t => t.replace(/ /g, '\u00a0')).join(' · ')) : '';
     const best = el('ol', { class: 'best' }, ranked.map(([s, ns]) => el('li', {}, el('b', {}, zfmt(s, tz)), ' — ' + (ns.length === votes.length ? '✅ everyone who replied (' + ns.length + ')' : ns.length + '/' + votes.length + ' · can\'t: ' + votes.filter(v => !ns.includes(v.name)).map(v => v.name).join(', ')) + ' ', gline(s), chg && s === poll.finalSlot ? el('span', { class: 'gz' }, 'This is the final time now.') : isOrg && (chg || !poll.finalSlot) ? el('button', { type: 'button', class: 'sec', 'aria-label': 'Pick this time: ' + zfmt(s, tz), disabled: !!busy && busy !== s, onclick: () => finalize(s) }, busy === s ? 'Setting…' : 'Pick this time') : '')));
-    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), late ? el('p', { class: 'late', role: 'status' }, 'The organizer set the final time before you saved, so your answer was not added. If this time does not work for you, tell the organizer.') : '', el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' ', el('span', { class: 'nw' }, '(' + durFmt(poll.duration) + ')'), up(poll.finalSlot) && fitOf(Date.parse(poll.finalSlot), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''),
+    const fin = poll.finalSlot ? el('div', { class: 'card final' }, el('h2', {}, '✅ Final time'), late ? el('p', { class: 'late', role: 'status' }, 'The organizer set the final time before you saved, so your ' + late + ' was not added. If this time does not work for you, tell the organizer.') : '', el('p', {}, el('b', {}, zfmt(poll.finalSlot, tz)), ' ', el('span', { class: 'nw' }, '(' + durFmt(poll.duration) + ')'), up(poll.finalSlot) && fitOf(Date.parse(poll.finalSlot), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''),
       moved ? el('p', { class: 'newans moved', role: 'status' }, 'The time changed. It was ' + zfmt(moved, tz) + '. ' + (isOrg ? 'Tell your guests: “Copy times for chat” has the new time. ' : '') + 'If the old time is in your calendar, remove it and add this one.') : '',
       el('p', {}, 'Can make it: ', el('b', {}, votes.filter(v => (v.slots || []).includes(poll.finalSlot)).map(v => v.name).join(', ') || 'nobody voted for this exact time')),
       (() => { const no = votes.filter(v => !(v.slots || []).includes(poll.finalSlot)).map(v => v.name); return no.length ? el('p', { class: 'cant' }, 'Can\'t make it: ' + no.join(', ')) : ''; })(),
@@ -701,7 +719,8 @@ async function viewPoll(id, q, here) {
   const onBack = async () => {
     if (!root.isConnected) return document.removeEventListener('visibilitychange', onBack);
     if (!document.hidden && !poll.finalSlot) lapse();
-    if (document.hidden || !isOrg && !poll.finalSlot || root.contains(document.activeElement) && document.activeElement.matches('input, textarea')) return;
+    if (!document.hidden && !isOrg && !poll.finalSlot) return guestBack();
+    if (document.hidden || root.contains(document.activeElement) && document.activeElement.matches('input, textarea')) return;
     const was = poll.finalSlot;
     try { const n = (await pull()).length; if (was) { if (poll.finalSlot !== was) { chg = false; draw(); } } else if (n || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
   };
