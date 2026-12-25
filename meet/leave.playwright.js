@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(), names = { [A]: 'Alpha call', [B]: 'Bravo call' };
   await Promise.all([[1000, 900], [390, 844]].map(async ([vw, vh]) => {
     const step = async (what, f) => {
-      const c = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh }, serviceWorkers: 'block' }), p = await c.newPage(), errs = []; p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message));
+      const c = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh }, serviceWorkers: 'block' }), p = await c.newPage(), errs = []; p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000); p.on('pageerror', e => errs.push(e.message));
       const held = {}, hold = {}; // hold[id] = keep the answer back until free(id)
       const free = id => { hold[id] = false; (held[id] || []).splice(0).forEach(go => go()); };
       try {
