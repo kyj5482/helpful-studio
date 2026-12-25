@@ -5,13 +5,25 @@
   var ta = document.getElementById('nt'), cnt = document.getElementById('ncount'), st = document.getElementById('nstatus'), btn = document.getElementById('nsend');
   var from = (location.search.match(/[?&]from=(meet|poll|clock)\b/) || [])[1] || 'feedback';
   function upd() { cnt.textContent = ta.value.length + ' / 280'; }
+  // W74: phones drop background tabs, and a reload threw the unsent note away. It is kept in this tab only (sessionStorage) until it is sent or erased.
+  var KEY = 'draft:note';
+  function keep(sending) { try { if (ta.value.trim()) sessionStorage.setItem(KEY, JSON.stringify({ text: ta.value, sending: !!sending })); else sessionStorage.removeItem(KEY); } catch (e) {} }
   function say(t, ok) { st.textContent = t; st.className = ok ? 'ok' : 'bad'; }
-  ta.addEventListener('input', upd); upd();
+  ta.addEventListener('input', function () { upd(); keep(); });
+  try {
+    var d = JSON.parse(sessionStorage.getItem(KEY));
+    if (d && typeof d.text === 'string' && d.text.trim()) {
+      if (!ta.value) ta.value = d.text.slice(0, 280);
+      // Reloaded during 'Sending…': nobody knows if it arrived, so do not claim either.
+      say(d.sending ? 'Your note is still here. It may have been sent already: the page was reloaded while sending.' : 'Your unsent note is still here.', true);
+    }
+  } catch (e) {}
+  upd();
   if (from !== 'feedback') ta.placeholder = from === 'clock' ? 'e.g. The clock is missing my city… / I wish it could…' : 'e.g. Making the poll was confusing at… / I wish the poll could…';
   f.addEventListener('submit', function (e) {
     e.preventDefault(); var text = ta.value.trim();
     if (text.length < 2) { say('Please write a few words first.', false); ta.focus(); return; }
-    btn.disabled = true; btn.textContent = 'Sending…'; say('', true);
+    btn.disabled = true; btn.textContent = 'Sending…'; say('', true); keep(true);
     // Give up after 20 s, so a server that never answers does not leave a dead button.
     var ac = new AbortController(), late = setTimeout(function () { ac.abort(); }, 20000);
     fetch(API + '/api/note', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ page: from, text: text, website: f.website.value }) })
@@ -20,10 +32,10 @@
       .then(function () {
         btn.textContent = 'Send another';
         // Words typed while it was on its way were not part of it: keep them and say so.
-        if (ta.value.trim() !== text) { say('Your note was sent ✓ What you changed after that is not sent yet.', true); return; }
-        ta.value = ''; upd(); say('Thank you — your note was sent ✓ The agents read every note, usually within a day.', true);
+        if (ta.value.trim() !== text) { keep(); say('Your note was sent ✓ What you changed after that is not sent yet.', true); return; }
+        ta.value = ''; upd(); keep(); say('Thank you — your note was sent ✓ The agents read every note, usually within a day.', true);
       })
-      .catch(function (er) { say((er && er.message) || 'Could not send — please try again.', false); btn.textContent = 'Send note'; })
+      .catch(function (er) { keep(); say((er && er.message) || 'Could not send — please try again.', false); btn.textContent = 'Send note'; })
       .then(function () { clearTimeout(late); btn.disabled = false; });
   });
 })();
