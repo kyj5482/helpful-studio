@@ -1,7 +1,8 @@
 ---
 title: "Scheduling Across the Date Line: When Tuesday in Tokyo Is Still Monday in Los Angeles"
 slug: scheduling-across-the-international-date-line
-description: "Why a meeting between Asia-Pacific and the Americas lands on different calendar days, with a computed winter and summer table for Tokyo, Sydney, Auckland, Los Angeles and New York, plus rules to avoid booking the wrong day."
+description: "Tuesday 9 AM in Tokyo is still Monday in Los Angeles. Winter and summer tables for Tokyo, Sydney and Auckland, plus rules to avoid booking the wrong day."
+head: "Scheduling Across the Date Line: Which Day Is It There?"
 topic: meet
 ---
 # Scheduling Across the Date Line: When Tuesday in Tokyo Is Still Monday in Los Angeles

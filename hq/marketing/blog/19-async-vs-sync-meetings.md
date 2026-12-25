@@ -1,7 +1,7 @@
 ---
 title: "Async vs Live Meetings Across Time Zones: When to Skip the Call"
 slug: async-vs-live-meetings-across-time-zones
-description: "A practical rule for distributed teams: when a written update beats a live call, how much overlap you actually need, and how to find the one shared hour when you do meet."
+description: "Use a live call to decide, settle a disagreement or build trust; write everything else down. A simple rule for teams spread across time zones."
 topic: meet
 ---
 # Async vs Live Meetings Across Time Zones: When to Skip the Call

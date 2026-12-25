@@ -1,7 +1,7 @@
 ---
 title: "Follow-the-Sun Handoffs: Planning Work Across Four Time Zones"
 slug: follow-the-sun-handoff-across-time-zones
-description: "How to run a follow-the-sun team with San Francisco, London, Bangalore and Tokyo: where each handoff window falls in winter and summer, how long it lasts, and a handoff note template that avoids lost context."
+description: "Handoff windows between Tokyo, Bangalore, London and San Francisco in winter and summer, how long each one lasts, and a handoff note template to copy."
 topic: meet
 ---
 # Follow-the-Sun Handoffs: Planning Work Across Four Time Zones

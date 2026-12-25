@@ -1,7 +1,7 @@
 ---
 title: "Scheduling With India, Nepal and Other Half-Hour Time Zones"
 slug: scheduling-with-half-hour-and-45-minute-time-zones
-description: "India is UTC+5:30, Nepal UTC+5:45, Newfoundland and parts of Australia sit on the half hour. A computed winter and summer table for London, New York and Los Angeles shows how to pick meeting times that work on both sides."
+description: "India is UTC+5:30 and Nepal UTC+5:45, so 9:00 AM in London is 2:30 PM in Mumbai in winter. Tables for London, New York and Los Angeles, and how to book."
 topic: meet
 ---
 # Scheduling With India, Nepal and Other Half-Hour Time Zones

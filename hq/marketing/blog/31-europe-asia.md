@@ -1,7 +1,7 @@
 ---
 title: "Scheduling Between Europe and Asia: The Morning Window"
 slug: scheduling-between-europe-and-asia
-description: "London or Berlin with Dubai, Mumbai, Singapore, Shanghai, Seoul or Tokyo: computed winter and summer tables of the hours that work for both sides, and why London and Tokyo share no office hours in winter."
+description: "Europe and Asia meet in the European morning. Dubai and Mumbai are easy; London and Tokyo share no office hour in winter. Winter and summer tables."
 topic: meet
 ---
 # Scheduling Between Europe and Asia: The Morning Window

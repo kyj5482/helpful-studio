@@ -1,7 +1,8 @@
 ---
 title: "When2meet and Doodle Alternatives for Different Time Zones (2026 Comparison)"
 slug: when2meet-doodle-alternatives
-description: "Which group scheduling polls actually convert times for each voter? When2meet, Doodle, Rallly, Crab Fit, Morgen, meetergo, Calendly, SavvyCal, Zoom, Outlook and Overlap compared on time zones, accounts, ads and price, plus the four mistakes that break cross-time-zone polls."
+description: "Which group polls show every voter their own local time? 11 tools compared on time zones, accounts, ads and price, checked in December 2026."
+head: "When2meet and Doodle Alternatives for Different Time Zones"
 topic: meet
 ---
 # When2meet and Doodle Alternatives for Different Time Zones

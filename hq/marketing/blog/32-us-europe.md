@@ -1,7 +1,7 @@
 ---
 title: "Scheduling Between the US and Europe: Who Gets the Afternoon"
 slug: scheduling-between-the-us-and-europe
-description: "New York, Chicago, Denver or Los Angeles with London, Berlin or Athens: computed tables of shared office hours, the stretched 8 AM to 8 PM window, and why the West Coast and Berlin share no 9-to-6 hour at all."
+description: "New York and London share 9 AM to 1 PM New York time. Los Angeles and Berlin share no office hour most of the year. Tables for seven cities."
 topic: meet
 ---
 # Scheduling Between the US and Europe: Who Gets the Afternoon

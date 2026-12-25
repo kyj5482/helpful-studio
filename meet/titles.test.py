@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """W77 12-25: result lists cut titles at roughly 60-65 characters. Checks every city-pair and hub page: title <= 65
 characters and it starts with the city; the pair description is <= 200 characters, unique, and states the January and
-July gap that zoneinfo gives (worked out here, not with the builder's functions). Guide titles: no brand suffix over 65.
+July gap that zoneinfo gives (worked out here, not with the builder's functions). W80 12-25: guides + the
+main pages: title <= 65, description 70-160 characters (longer ones are cut in result lists), all different.
 Usage: python3 meet/titles.test.py [siteBase] (no arg = local built files). Exit = number of failures."""
 import re, glob, sys, html, time, datetime as dt, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -15,7 +16,7 @@ def get(p):
         except Exception:
             if i == 2: raise
             time.sleep(2 * (i + 1))
-paths = [p[:-10] for g in ('meet/time/*-and-*/', 'meet/time/city/*/', 'blog/*/') for p in sorted(glob.glob(g + 'index.html'))]
+paths = [p[:-10] for g in ('meet/time/*-and-*/', 'meet/time/city/*/', 'blog/*/', '', 'meet/', 'meet/clock/', 'meet/dst/') for p in sorted(glob.glob(g + 'index.html'))]
 with ThreadPoolExecutor(6) as ex: pages = dict(zip(paths, ex.map(get, paths)))
 bad = pairs = hubs = guides = 0; seen = {}
 def fail(*a):
@@ -27,9 +28,13 @@ def words(g): return f"{abs(g):g} hour" + ('' if abs(g) == 1 else 's')
 for p, s in pages.items():
     if 'noindex' in s: continue
     t = html.unescape(re.search(r'<title>(.*?)</title>', s).group(1)); d = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s).group(1))
-    if p.startswith('blog/'):
+    if not p.startswith('meet/time/'):
         guides += 1
-        if len(t) > 65 and t.endswith('| Helpful Studio'): fail(p, 'brand suffix on a long title', len(t), t)
+        if len(t) > 65: fail(p, 'title', len(t), t)
+        if not 70 <= len(d) <= 160: fail(p, 'description', len(d), d)
+        for x in (t, d):
+            if x in seen: fail(p, 'same text as', seen[x], x)
+            seen[x] = p
         continue
     if len(t) > 65: fail(p, 'title', len(t), t)
     slug = p.split('/')[-2]
@@ -51,4 +56,4 @@ for p, s in pages.items():
     if not d.startswith(want): fail(p, 'description says', d, '| tz data says', want)
     if j and y and (j > 0) != (y > 0): fail(p, 'the gap changes side in July: wording is wrong')
 if pairs < 150 or hubs < 30 or guides < 15: fail('too few pages', pairs, hubs, guides)
-print(f"{'PASS' if not bad else 'FAIL'} titles: {pairs} pairs, {hubs} hubs, {guides} guides, {bad} failures"); sys.exit(min(bad, 99))
+print(f"{'PASS' if not bad else 'FAIL'} titles: {pairs} pairs, {hubs} hubs, {guides} guides and main pages, {bad} failures"); sys.exit(min(bad, 99))

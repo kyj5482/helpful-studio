@@ -1,7 +1,8 @@
 ---
 title: "Scheduling Between the Americas and Asia: The Evening-Morning Window"
 slug: scheduling-between-the-americas-and-asia
-description: "New York, Los Angeles or São Paulo with Tokyo, Seoul, Singapore or Mumbai: a computed winter and summer table of the only hours that fall inside 8 AM to 9 PM for both sides, and how to share the pain fairly."
+description: "The shared hours are an evening in the Americas and the next morning in East Asia. Winter and summer tables for New York, Los Angeles and São Paulo."
+head: "Americas to Asia: The Evening–Morning Meeting Window"
 topic: meet
 ---
 # Scheduling Between the Americas and Asia: The Evening-Morning Window

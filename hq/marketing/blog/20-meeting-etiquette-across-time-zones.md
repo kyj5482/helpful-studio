@@ -1,7 +1,7 @@
 ---
 title: "Time Zone Meeting Etiquette: Writing Invites Nobody Misreads"
 slug: time-zone-meeting-etiquette
-description: "How to write meeting times that cannot be misread across time zones: city plus date, 24-hour or AM/PM, daylight saving traps, and fair rotation of awkward slots."
+description: "Write the weekday, date, time and a city name, never just EST or IST. How to word invites, avoid daylight saving traps and rotate the awkward slots fairly."
 topic: meet
 ---
 # Time Zone Meeting Etiquette: Writing Invites Nobody Misreads
