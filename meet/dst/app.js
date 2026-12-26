@@ -47,4 +47,4 @@ q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){hl+=e.key==='ArrowDow
 // Ready-made examples in the FAQ: the link sets the choice (hashchange), this brings the checker back into view.
 document.querySelectorAll('.try').forEach(a=>a.addEventListener('click',()=>{const t=$('tool');t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true});t.scrollIntoView()}));
 addEventListener('hashchange',()=>{read();draw()});
-read();draw();$('tool').hidden=false;
+read();draw();$('tool').hidden=false;document.querySelector('.nostart')?.remove();

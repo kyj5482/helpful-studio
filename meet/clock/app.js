@@ -138,5 +138,6 @@ function dstDraw(){const box=$('dst');if(!box)return;const pin=cvz||zones[0];if(
 const _draw2=draw;draw=function(){_draw2();dstDraw()};
 const _cvFmt=cvFmt;cvFmt=function(){_cvFmt();dstDraw()};
 dstDraw();
+document.querySelector('.nostart')?.remove();
 
 // View beacon: ../../v.js (data-p="clock") — ?ref= whitelist, else referrer category (X1 12-15)

@@ -35,10 +35,12 @@ input[type=range]{width:100%;accent-color:var(--accent)}ul.res{list-style:none;m
 @media print{button,.cta,.row .bar,.row .bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}#list .row,tr{break-inside:avoid}}
 @media (forced-colors:active){button,.cta,.qcta,.home .city:after{border:1px solid ButtonBorder}button{background-color:ButtonFace}button:disabled{border-color:GrayText}input:focus,textarea:focus{outline:3px solid Highlight;outline-offset:1px}
 :root button[aria-pressed=true],:root button.on,:root .hl{forced-color-adjust:none;box-shadow:none!important;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}:root button[aria-pressed=true] *,:root button.on *,:root .hl *{color:inherit!important}.row .bar{forced-color-adjust:none}}
-</style></head><body><main>
+/* W101: shown only when our script did not start: at once without JavaScript, after 6 s when a file failed */.nostart{height:0;overflow:hidden;visibility:hidden;animation:nostart 0s 6s forwards!important}@keyframes nostart{to{height:auto;visibility:visible}}
+</style><noscript><style>.nostart{animation-delay:0s!important}</style></noscript></head><body><main>
 <p><a href="../">← Overlap</a></p>
 <h1>World Clock</h1><p class="sub">Quick check: what time is it in each city — and what will it be if you shift the time?</p>
 <a class="qcta" id="mkpolltop" href="../?ref=clock">📅 <span>Make a free meeting poll</span> →</a>
+<div class="nostart"><p class="card"><b>The clock did not start.</b> Reload the page to try again. It needs JavaScript. The <a href="../time/">city pair pages</a> work without it.</p></div>
 <div class="card" id="shd" hidden><p class="lab" style="margin:0 0 2px">Time in this link</p><p id="shdt"></p><p class="muted" id="shdm"></p><button class="sec" type="button" id="shdn">Show the time now</button></div>
 <div class="card" id="own" hidden><p class="lab">These are not your saved cities</p><p class="muted" id="ownm"></p><div class="ctl"><button class="sec" type="button" id="ownb">Back to my cities</button><button class="sec" type="button" id="ownk">Replace mine with these</button></div></div>
 <div class="card" id="full" hidden><p class="lab" id="fullt"></p><p class="muted" id="fullm"></p><div class="chips" id="fullz" role="group" aria-label="City to take out"></div><button class="sec" type="button" id="fullk">Keep my cities</button></div>

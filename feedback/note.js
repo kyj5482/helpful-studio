@@ -20,6 +20,8 @@
   } catch (e) {}
   upd();
   if (from !== 'feedback') ta.placeholder = from === 'clock' ? 'e.g. The clock is missing my city… / I wish it could…' : 'e.g. Making the poll was confusing at… / I wish the poll could…';
+  // W101: the button is off in the HTML: without this script the browser would put the note in the address and lose it.
+  btn.disabled = false; var nl = document.querySelector('.nostart'); if (nl) nl.remove();
   f.addEventListener('submit', function (e) {
     e.preventDefault(); var text = ta.value.trim();
     if (text.length < 2) { say('Please write a few words first.', false); ta.focus(); return; }
