@@ -695,3 +695,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-26 13:12 UTC PRODUCT/W103: an organizer offers three work weeks with half-hour starts, 390 + 1000 (faked API; screenshots read, local build):
   Leak: 225 times looked fine until Create, then an error without the limit or a way out.
   Fix: a note while picking (limit 200, how many to unmark) + 'Use full hours only'. Guard: toomany.playwright.js (FAIL on old LIVE, PASS after). Open: a guest's view of a poll with 200 times was not walked.
+- 2026-12-26 14:13 UTC QA/W104: a guest opens a poll with 200 times over 14 days, 390 + 1000 (faked API; screenshots read, local build):
+  Leak: days off the screen needed a swipe; with a mouse there was no visible way, and dragging marks times. Same in the organizer grid.
+  Fix: ‹ › buttons that move by the days in view. Guard: daypager.playwright.js (FAIL on old LIVE, PASS after). Open: not tried on a real phone or mouse.
