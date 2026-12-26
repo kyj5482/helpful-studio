@@ -10,3 +10,6 @@
 - 2026-12-26 04:10 UTC QA/W95: someone prints or saves as PDF a poll, final time, clock, clock-change check, city pair, city, guide, home; Letter paper; PDFs read.
   Leak: buttons became pale text, the Save bar lay over the text, shaded times and day/night bars vanished, hour tables split over two pages.
   Fix: fills are kept on paper, fixed bars hidden, tables stay whole, dark theme only on screen. Guard: print.playwright (FAIL pre-fix, PASS fix). Open: not tried on a real printer, Safari or Firefox.
+- 2026-12-26 06:13 UTC GROWTH/W96: someone asks an AI assistant for a meeting time and opens the poll link it gives; Barcelona, Seoul, San Francisco, 45 min; 390/1000; screenshots read (local build).
+  Leak: none found: cities, typed names and length are filled in, days and hours preselected, nothing is created before 'Create poll'.
+  Guard: ref.playwright (assistant link), mcp.test. Open: not tried inside a real assistant.
