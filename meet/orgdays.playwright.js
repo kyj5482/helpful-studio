@@ -12,7 +12,7 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3];
     await p.goto(U); await p.waitForSelector('.ac[data-k]');
     const day = n => p.locator('.cal button', { hasText: new RegExp('^' + n + '$') }).click();
     // Left edge of a day's column inside the strip, found by any of its cells (works on old and new markup).
-    const at = d => p.evaluate(d => { const g = document.querySelector('.agridwrap'), x = g.querySelector('.ac[data-k^="2027-01-' + d + '|"]'); return { x: Math.round(x.getBoundingClientRect().left - g.getBoundingClientRect().left), s: Math.round(g.scrollLeft), w: g.clientWidth, hint: document.querySelector('.agridwrap').previousElementSibling.textContent }; }, d);
+    const at = d => p.evaluate(d => { const g = document.querySelector('.agridwrap'), x = g.querySelector('.ac[data-k^="2027-01-' + d + '|"]'); return { x: Math.round(x.getBoundingClientRect().left - g.getBoundingClientRect().left), s: Math.round(g.scrollLeft), w: g.clientWidth, hint: (document.querySelector('.swipehint') || document.querySelector('.agridwrap').previousElementSibling).textContent }; }, d);
     const settle = () => p.waitForTimeout(200);
     for (const d of [18, 19, 20, 21, 22]) await day(d);
     ok((await at(11)).s === 0, w + ' a new grid starts at the first day');
