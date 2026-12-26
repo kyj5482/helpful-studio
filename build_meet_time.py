@@ -1,6 +1,6 @@
 """Programmatic SEO pages: meet/time/<a>-and-<b>/index.html with DST-aware computed overlap tables.
 Run: python3 build_meet_time.py  (also called from build.py). Uses Python zoneinfo (system tzdata)."""
-import json, os, subprocess, datetime as dt
+import json, os, re, subprocess, datetime as dt
 def gdate(*paths):
     """Last git commit date (YYYY-MM-DD) touching any of paths, so sitemap lastmod / dateModified change only when content does.
     A commit whose message contains [style-only] (CSS, no words changed) does not count: ~200 pages must not claim new content for a border (W91).
@@ -299,8 +299,8 @@ def hub(c):
         d0=diff_h(z,pz,SEASONS[0][1]); d1=diff_h(z,pz,SEASONS[1][1])
         cw=window(z,pz,SEASONS[0][1]); cw1=window(z,pz,SEASONS[1][1])
         slug=f"{c}-and-{p}" if (c,p) in P else f"{p}-and-{c}"
-        t=lambda x:range_txt(x) if x else "none"
-        rows.append((abs(d0),f'<tr><td><a href="../../{slug}/">{pn}</a></td><td>{sg(d0)} h</td><td>{sg(d1)} h</td><td>{t(cw)}</td><td>{t(cw1)}</td></tr>'))
+        t=lambda x:re.sub(r" (?=[AP]M)","\u00a0",range_txt(x)) if x else "none"  # W108: a time never splits; a line may break only after the dash or comma
+        rows.append((abs(d0),f'<tr><td><a href="../../{slug}/">{pn}</a></td><td>{sg(d0)}\u00a0h</td><td>{sg(d1)}\u00a0h</td><td>{t(cw)}</td><td>{t(cw1)}</td></tr>'))
     rows.sort(key=lambda x:x[0])
     gl=[]
     for p in partners:
@@ -323,7 +323,7 @@ def hub(c):
     ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Which cities overlap best with {n} working hours?","acceptedAnswer":{"@type":"Answer","text":short}}]}
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/meet/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">
-<style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:820px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}nav a{{margin-right:14px;white-space:nowrap;display:inline-block}}.w{{overflow-x:auto}}.muted{{color:#5b6577}}table{{border-collapse:collapse;width:100%;font-size:15px}}td,th{{border-bottom:1px solid #dde2ea;padding:6px 8px;text-align:left}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}}@media screen and (prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}@media print{{.cta{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}table{{break-inside:avoid}}h2,h3{{break-after:avoid}}}}@media(forced-colors:active){{.cta{{border:1px solid ButtonBorder}}}}</style>
+<style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:820px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}nav a{{margin-right:14px;white-space:nowrap;display:inline-block}}.w{{overflow-x:auto}}.muted{{color:#5b6577}}table{{border-collapse:collapse;width:100%;font-size:15px}}td,th{{border-bottom:1px solid #dde2ea;padding:6px 8px;text-align:left}}@media(max-width:480px){{.w{{margin:0 -10px}}table{{font-size:13px}}td,th{{padding:7px 2px}}}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}}@media screen and (prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}@media print{{.cta{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}table{{break-inside:avoid}}h2,h3{{break-after:avoid}}}}@media(forced-colors:active){{.cta{{border:1px solid ButtonBorder}}}}</style>
 <script type="application/ld+json">{json.dumps(ld)}</script></head><body><main>
 <nav><a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a></nav>
 <h1>Best Time to Meet With {n}</h1>

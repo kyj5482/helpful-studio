@@ -11,7 +11,7 @@ B = (sys.argv[1] if len(sys.argv) > 1 else 'https://kyj5482.github.io/helpful-st
 D = (dt.date(2027, 1, 20), dt.date(2027, 7, 20)); U = dt.timezone.utc; bad = 0; n = 0
 def get(p):
     for k in range(3):
-        try: return urllib.request.urlopen(urllib.request.Request(B + p, headers={'User-Agent': 'python HSQA'}), timeout=20).read().decode()
+        try: return urllib.request.urlopen(urllib.request.Request(B + p, headers={'User-Agent': 'python HSQA'}), timeout=20).read().decode().replace('\xa0', ' ')  # hub cells use no-break spaces (W108)
         except Exception as e: err = e
     raise err
 def lab(m): return f"{(m//60)%12 or 12}{':%02d' % (m%60) if m%60 else ''} {'AM' if m < 720 else 'PM'}"
