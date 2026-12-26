@@ -1,6 +1,3 @@
-- 2026-12-26 06:13 UTC GROWTH/W96: someone asks an AI assistant for a meeting time and opens the poll link it gives; Barcelona, Seoul, San Francisco, 45 min; 390/1000; screenshots read (local build).
-  Leak: none found: cities, typed names and length are filled in, days and hours preselected, nothing is created before 'Create poll'.
-  Guard: ref.playwright (assistant link), mcp.test. Open: not tried inside a real assistant.
 - 2026-12-26 07:09 UTC DISTRIBUTION/W97: someone checks a weekly 4 PM call on /meet/dst/ on a phone, then removes a city; 320/390/1000; screenshots read (local build).
   Leak: 14 taps on + to reach 4 PM; removing a city moved the cursor to the search box (a phone opens its keyboard then).
   Fix: quick times in one row, focus stays on the cities. Guard: dsttaps.playwright (FAIL pre-fix, PASS fix). Open: times at :15/:45 only by link; not tried on a real phone.
@@ -13,3 +10,6 @@
 - 2026-12-26 11:12 UTC GROWTH/W101: a guest opens a poll link and our script does not start (off, or a file fails), 390 + 1000:
   Leak: only the organizer's intro, no poll and no reason; the clock had dead buttons, the note box a Send that went nowhere.
   Fix: a plain message (at once, or after 6 s). Guard: noscript.playwright.js (FAIL on old LIVE, PASS after). Open: the h1 above it still speaks to organizers.
+- 2026-12-26 12:12 UTC DISTRIBUTION/W102: a guest whose privacy browser hides the time zone opens a poll, 390 + 1000 (zone faked; screenshots read, local build):
+  Leak: an unknown zone gave an empty poll page and a clock without cities; a stand-in zone (Reykjavik) was shown as 'auto-detected' without a hint.
+  Fix: unknown = UTC, plus a line on how to pick the real zone. Guard: hiddenzone.playwright.js (FAIL on old LIVE, PASS after). Open: not tried in Firefox or Tor.
