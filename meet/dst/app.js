@@ -12,7 +12,8 @@ const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1
 let text='';
 function changed(){history.replaceState(null,'',link().slice(location.origin.length));draw()}
 $('days').append(...WD.map((n,i)=>el('button',{type:'button',textContent:n,onclick:()=>{day=i;changed()}})));
-function draw(){[...$('days').children].forEach((b,i)=>{b.className=i===day?'on':'';b.setAttribute('aria-pressed',i===day)});$('t').textContent=clockTxt(min);
+function draw(){const l=document.querySelector('[rel=canonical]');l.href=l.href.split('#')[0]+location.hash;// W113: Safari's share menu sends this, not the address
+  [...$('days').children].forEach((b,i)=>{b.className=i===day?'on':'';b.setAttribute('aria-pressed',i===day)});$('t').textContent=clockTxt(min);
   $('tq').querySelectorAll('button').forEach(b=>{const on=+b.dataset.m===min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)});
   $('zs').replaceChildren(...zs.map(z=>{const w=el('span',{className:'cz'}),b=el('button',{type:'button',textContent:name(z),className:z===pin?'on':'',onclick:()=>{pin=z;changed();$('zs').querySelector('.on').focus()}});b.setAttribute('aria-pressed',z===pin);w.append(b);
     if(zs.length>1){const x=el('button',{type:'button',className:'x',textContent:'✕',onclick:()=>{const i=zs.indexOf(z);zs.splice(i,1);delete nick[z];if(pin===z)pin=zs[0];changed();$('zs').children[Math.min(i,zs.length-1)].firstChild.focus()}});x.setAttribute('aria-label','Remove '+name(z));w.append(x)}return w}));

@@ -851,6 +851,8 @@ async function render() {
   // W75: chat and mail apps glue the text around a link to it ('…abc.', '…abc)', '…abc에서'). The guest then got the empty 'make a poll' form. Read the id, drop the rest, also behind the organizer key.
   if (q.get('o')) q.set('o', q.get('o').match(/^[a-z0-9]*/i)[0]);
   if (m && path !== m[0]) history.replaceState(null, '', '#' + m[0] + (qs ? '?' + qs : ''));
+  // W113: Safari's share menu sends rel=canonical, not the address: a poll shared that way opened the empty form. The poll's plain link: no organizer key, no guest name.
+  document.querySelector('[rel=canonical]').href = BASE + (m ? '#' + m[0] : location.hash);
   if (m) $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('i'), el('i'), el('i')));
   const view = m ? await viewPoll(m[1], q, () => my === turn) : poll ? loadFail({ gone: 1 }) : viewHome();
   if (my !== turn) return false;
