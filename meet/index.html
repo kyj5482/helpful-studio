@@ -117,7 +117,7 @@ a{color:var(--accent)}.shake{animation:shake .3s}@keyframes shake{25%{transform:
 .tag.g2{background:#e6f7ee;color:#0b7a43}.tag.g1{background:#fff4d6;color:#9a6a00}.tag.g0{background:#f1e9ee;color:#7a6b75}
 .tag{display:inline-block;border-radius:12px;padding:2px 10px;margin:2px;font-size:.82rem;font-weight:650}
 @media (max-width:620px){h1{font-size:1.45rem}.lead{font-size:.88rem;margin-bottom:.6em}main{padding-top:14px}}
-@media (prefers-color-scheme:dark){.badge{background:#12392a;color:#6ee7a8}.tzbtn:hover{background:#1c2142}
+@media screen and (prefers-color-scheme:dark){.badge{background:#12392a;color:#6ee7a8}.tzbtn:hover{background:#1c2142}
 :root{--ink:#e8ecf6;--muted:#9aa7c0;--line:#2b3654;--bg:#0b1020;--accent:#8b93ff;--on-accent:#0b1020;--accent2:#a5acff;--accent-soft:#1d2447;--sh:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
 body{background:radial-gradient(1200px 500px at 85% -10%,#1a2150 0%,transparent 60%),radial-gradient(900px 400px at -10% 0%,#0f2a2a 0%,transparent 55%),var(--bg)}
 .card{background:rgba(22,29,52,.92)}
@@ -134,6 +134,8 @@ button.sec{box-shadow:inset 0 0 0 1.5px #3a4580}button.sec.replied,button.big.sa
 @media(pointer:fine){.ac .rh{opacity:0}.ac:hover .rh{opacity:1}}.rh{position:absolute;left:50%;width:26px;height:6px;margin-left:-13px;border-radius:3px;background:currentColor;opacity:.7;cursor:ns-resize;touch-action:none;z-index:2}.rh.top{top:2px}.rh.bot{bottom:2px}@media(pointer:coarse){.rh{height:7px;width:34px;margin-left:-17px}.rh::after{content:'';position:absolute;left:-12px;right:-12px;top:-14px;bottom:-14px}}.ac{position:relative}
 @keyframes shim{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}.sk{display:block;height:14px;border-radius:7px;background:var(--line);margin:12px 0;animation:shim 1.2s ease-in-out infinite}.sk.w60{width:60%;height:22px}.sk.w90{width:90%}.sk.w40{width:40%}.sk.blk{height:120px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Paper and PDF: browsers drop backgrounds, so filled buttons and shaded times lose their meaning; fixed bars would cover the text. */
+@media print{button,.logo,.slot,.sw,.ac,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar,.fcta,.toast{display:none!important}main{padding-bottom:0}.card{break-inside:avoid}}
 /* Windows high contrast (forced colors): the system removes backgrounds and shadows, so every button gets a real border and what is chosen gets the system's own highlight. */
 @media (forced-colors:active){button,.calbtn,details>summary,.mylist a,.tag,.toast,.anote,.linkcue,.holn{border:1px solid ButtonBorder}button{background-color:ButtonFace}button:disabled{border-color:GrayText}input:focus,textarea:focus{outline:3px solid Highlight;outline-offset:1px}
 :root button[aria-pressed=true],:root button.on,:root .hl{forced-color-adjust:none;box-shadow:none!important;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}:root button[aria-pressed=true] *,:root button.on *,:root .hl *{color:inherit!important}
