@@ -69,7 +69,7 @@ A New York ↔ Sydney meeting from April to September therefore means 6 PM in Ne
 
 ## 4. The Friday problem
 
-Because Australia and New Zealand are already in tomorrow, **Friday afternoon in the US is Saturday morning in Sydney**, and Monday morning in Sydney is still Sunday in the US. A weekly meeting on "Monday" in Los Angeles lands on Tuesday in Sydney. In practice the usable days are **Monday to Thursday in the US = Tuesday to Friday in Australia and New Zealand**. When you send a poll, offer US Monday–Thursday afternoons only, and say the date on both sides ("Tue 3 PM Los Angeles / Wed 9 AM Sydney"). More on this in our [international date line guide](../scheduling-across-the-international-date-line/).
+Because Australia and New Zealand are already in tomorrow, **Friday afternoon in the US is Saturday morning in Sydney**, and Monday morning in Sydney is still Sunday in the US. A weekly meeting on "Monday" in Los Angeles lands on Tuesday in Sydney. In practice the usable days are **Monday to Thursday in the US = Tuesday to Friday in Australia and New Zealand**. When you send a poll, offer US Monday–Thursday afternoons only, and say the date on both sides ("Tue 2 PM Los Angeles / Wed 9 AM Sydney" in January). More on this in our [international date line guide](../scheduling-across-the-international-date-line/).
 
 ## 5. A simple routine that works
 

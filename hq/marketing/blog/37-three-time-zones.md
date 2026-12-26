@@ -7,7 +7,7 @@ topic: meet
 ---
 # How to Find a Meeting Time That Works for Everyone in 3+ Time Zones
 
-**Short answer:** Two time zones usually share a few office hours. Three often share **none**. As a rule, if the earliest and latest city are more than about **15 hours apart** (for example New York, London and Singapore), no hour falls inside 9 AM to 6 PM for everyone. Then you have three honest options: pick the **least-bad hour** and rotate who pays for it, **split** into two meetings that each share a bridge person, or go **async**. Whatever you choose, ask people for their real hours instead of guessing: a meeting poll that shows each person the options in their own time zone finds the slot in one round.
+**Short answer:** Two time zones usually share a few office hours. Three often share **none**. As a rule, if any two of the cities are **9 to 15 hours apart** (New York and Singapore are 12 or 13), no hour falls inside 9 AM to 6 PM for everyone. Then you have three honest options: pick the **least-bad hour** and rotate who pays for it, **split** into two meetings that each share a bridge person, or go **async**. Whatever you choose, ask people for their real hours instead of guessing: a meeting poll that shows each person the options in their own time zone finds the slot in one round.
 
 ## 1. Which three-city groups share office hours (2027)
 
@@ -25,7 +25,7 @@ We checked every half-hour start for a one-hour meeting on a Wednesday in Januar
 | Sydney + London + New York | No | see section 2 |
 | San Francisco + Berlin + Sydney | No | see section 2 |
 
-San Francisco, New York and London stays at one hour all year because the US and the UK both use daylight saving. Watch the gap weeks, though: in mid-March and late October/early November the US and Europe change on different dates, and for those weeks the slot is 8 AM in San Francisco. See [US–Europe daylight saving gap weeks](../us-europe-daylight-saving-gap-weeks/).
+San Francisco, New York and London stays at one hour all year because the US and the UK both use daylight saving. Watch the gap weeks, though: in mid-March and late October/early November the US and Europe change on different dates, and for those weeks the window grows to two hours: 9 to 11 AM in San Francisco, which is 4 to 6 PM in London. See [US–Europe daylight saving gap weeks](../us-europe-daylight-saving-gap-weeks/).
 
 ## 2. The least-bad hour when nobody shares office time
 
@@ -43,7 +43,7 @@ When there is no shared slot, look for the hour where the **worst-off person** i
 Two things stand out:
 
 - **The pattern is "Americas early, Asia late, Europe at lunch."** For almost every group with Europe in the middle, the least-bad hour puts New York or San Francisco at 6 to 7 AM and Asia at 7 to 8 PM. Europe never suffers, so a fair team rotates (next section).
-- **Groups with Australia flip in July.** In January (Australian summer) Sydney takes the early morning. In July, Sydney's day moves an hour later relative to Europe and the US, and the best slot becomes a Sydney evening with an early start in New York. If your series runs across April or October, re-check it. Also remember that the Sydney morning is already the **next day**: a Thursday 6:30 AM Sydney call is Wednesday afternoon in New York.
+- **Groups with Australia flip in July.** In January (Australian summer) Sydney takes the early morning. In July, Sydney is two hours less far ahead (9 hours ahead of London instead of 11, and 14 ahead of New York instead of 16), and the best slot becomes a Sydney evening with an early start in New York. If your series runs across April or October, re-check it. Also remember that the Sydney morning is already the **next day**: a Thursday 6:30 AM Sydney call is Wednesday afternoon in New York.
 
 ## 3. Three ways to make it fair
 
@@ -68,10 +68,10 @@ For a single pair of cities, the city pages list shared hours in winter and summ
 
 **Is there a time that works for New York, London and Singapore?** Not inside normal office hours. The least-bad one-hour slot is 7 AM New York / noon London / 7 PM Singapore in July (6:30 AM / 11:30 AM / 7:30 PM in January). Most teams rotate it with a slot that is early for Singapore instead, or split into two meetings with London in both.
 
-**What is the best meeting time for San Francisco, New York and London?** 9 AM in San Francisco, which is noon in New York and 5 PM in London. It is the only hour inside 9 to 6 for all three, and it holds all year except the few weeks each spring and autumn when the US and the UK change their clocks on different dates.
+**What is the best meeting time for San Francisco, New York and London?** 9 AM in San Francisco, which is noon in New York and 5 PM in London. It is the only hour inside 9 to 6 for all three for most of the year. In the few weeks each spring and autumn when the US and the UK change their clocks on different dates, 9 AM in San Francisco is 4 PM in London and 10 AM works too.
 
 **How do I schedule a meeting across three time zones fairly?** Find the least-bad hour (where the worst-off person is the least far outside their workday), then rotate it with a second slot so the same person isn't always up at 6 AM. If one city sits in the middle, two shorter meetings with that person as the bridge are often better than one meeting for everyone.
 
-**How many time zones can a team span and still meet live?** As a rule of thumb, a spread of up to about 9 hours between the earliest and latest city still gives a shared office hour. Beyond about 15 hours, there is no shared office hour, and every live meeting is early or late for someone.
+**How many time zones can a team span and still meet live?** If the earliest and latest city are up to 8 hours apart, everyone still shares at least one hour between 9 AM and 6 PM. If any two cities are 9 to 15 hours apart, those two share none, and every live meeting is early or late for someone. Above 15 hours two cities can share office hours again, because the evening of one meets the next morning of the other: Los Angeles and Sydney (17 to 19 hours) share two to four.
 
 **How do I ask a group in different time zones when they are free?** Send a meeting poll that shows each candidate time in the reader's own time zone, rather than listing times in yours. Each person taps the times that work, and you pick the slot with the most answers. [When2meet and Doodle alternatives for different time zones](../when2meet-doodle-alternatives/) compares which poll tools do this.
