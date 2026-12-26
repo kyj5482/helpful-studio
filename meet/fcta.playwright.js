@@ -9,7 +9,7 @@ const BASE = (process.argv[2] || 'http://localhost:8765/meet/').replace(/index\.
     const p = await ctx.newPage(); let posted = null;
     if (BASE.includes('localhost')) await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='https://overlap-api.helpfulstudio.workers.dev';", contentType: 'text/javascript' }));
     await p.route('**/api/polls', r => { if (r.request().method() !== 'POST') return r.continue(); posted = JSON.parse(r.request().postData() || '{}'); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"abc123","orgToken":"t"}' }); });
-    await p.goto(BASE + '?ref=clock#/?tz=America%2FLos_Angeles&g=Europe%2FLondon&g=Asia%2FTokyo');
+    await p.goto(BASE + '?ref=clock#/?tz=America%2FLos_Angeles&g=Europe%2FLondon&g=America%2FChicago');
     await p.waitForSelector('#hours .ac');
     ok(!(await p.isVisible('.fcta')), w + ': pill hidden at top of page');
     await p.click('.linkcue button'); await p.waitForTimeout(900);

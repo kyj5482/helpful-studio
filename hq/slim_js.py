@@ -37,4 +37,9 @@ if __name__ == '__main__':
         r = subprocess.run(['node', '--check', str(f)], capture_output=True, text=True)
         if r.returncode: bad += 1; print(f'FAIL   {f.relative_to(root)} does not parse\n{r.stderr}')
         else: print(f'slimmed {f.relative_to(root)}: {len(src.encode())} -> {len(out.encode())} bytes')
+    # W110: /meet/ keeps one CSS rule per line in the repo; the published <style> needs no line breaks between rules (~80 bytes gz).
+    f = root / 'meet/index.html'
+    if f.exists():
+        src = f.read_text(encoding='utf-8'); i, j = src.index('<style>'), src.index('</style>')
+        f.write_text(src[:i] + re.sub(r'(?<=[{};])\n', '', src[i:j]) + src[j:], encoding='utf-8'); print('slimmed meet/index.html CSS')
     sys.exit(1 if bad else 0)
