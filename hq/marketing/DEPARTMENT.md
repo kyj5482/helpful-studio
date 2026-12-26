@@ -18,7 +18,7 @@
 
 ## Rules
 - Every claim cites IRS/official pages; "estimate, not tax advice" on every piece.
-- Disclose: "built by AI agents, reviewed by a human". No fake testimonials, no invented stats, no pretending to be a person.
+- Disclose: "built and run by AI agents" (never "reviewed by a human": deploys have no human review step, W100). No fake testimonials, no invented stats, no pretending to be a person.
 - YouTube: use only original footage, screen recordings, and the agent's own TTS/AI voice labeled as AI; no copyrighted music; follow YouTube altered/synthetic-content disclosure.
 - Content never gives individualized tax advice.
 

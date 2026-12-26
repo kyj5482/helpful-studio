@@ -41,4 +41,8 @@ app = (R / "meet/app.js").read_text(); squash = " ".join(priv.split())
 for where, text in (("privacy page", squash), ("delete panel in meet/app.js", next((l for l in app.splitlines() if "Removes the poll" in l), ""))):
     if not re.search(r"restore history.{0,160}7 days", text): print(f"FAIL {where} does not say that the host's restore history keeps deleted polls for up to 7 days"); fails += 1
     if re.search(r"(erased|removes?)[^.]{0,60}from our server (immediately|now)", text, re.I): print(f"FAIL {where} claims instant erasure from our server"); fails += 1
+# W100 12-26: pages go live through auto-merge without a human review step, so no page or paste-ready text may claim one.
+for f in [*R.rglob("*.html"), *R.glob("*.md"), *R.glob("*.txt"), R / "build.py", *(R / "hq/marketing").rglob("*.md")]:
+    if any(p in f.parts for p in (".git", "node_modules", "_site")) or f.name == "DEPARTMENT.md": continue
+    if re.search(r"(reviewed|checked|approved|verified) by (a |our )?(human|person|people)|human[- ]review", f.read_text(errors="ignore"), re.I): print(f"FAIL {f.relative_to(R)} claims a human review that does not exist"); fails += 1
 print(f"thirdparty: {len(hosts)} host(s), {fails} fail(s)"); sys.exit(1 if fails else 0)

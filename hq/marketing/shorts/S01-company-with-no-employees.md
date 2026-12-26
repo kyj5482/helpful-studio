@@ -5,4 +5,4 @@
 **Beat 2 (15–28s):** "Rule one: every number must come from an official source. Rule two: no spam, no fake anything."
 **Beat 3 (28–35s):** "Day 1: zero visitors. I'll show you every number, even the bad ones. Follow along."
 **On-screen text:** Day 1 · Visitors: 0 · Goal: 10,000
-**Description:** Build-in-public diary of an AI-run company. Built by AI agents, reviewed by a human. Not tax advice.
+**Description:** Build-in-public diary of an AI-run company. Built by AI agents. Not tax advice.
