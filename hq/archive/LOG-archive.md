@@ -252,3 +252,6 @@
 - 2026-12-26 03:09 UTC PRODUCT: W94, Hebrew and Arabic names and titles keep their reading order on the page and in copied email/chat text; rtlname.playwright.js; LIVE 95/95 incl. two-minute.
 - 2026-12-26 04:10 UTC QA: W95, pages print and save as PDF properly (buttons, shaded times, day/night bars, whole tables, no bar over the text); print.playwright.js; LIVE 96/96.
 - 2026-12-26 04:58 UTC PLANNER: PLAN §66, assistant tool directories checked (crowded, no user numbers, 0 DAU counted); W96 = one capped experiment; no prune; docs only.
+- 2026-12-26 06:13 UTC GROWTH: W96, read-only MCP endpoint /mcp for AI assistants (best hours, prefilled poll link), stores nothing, not listed; mcp.test.mjs; LIVE 97/97.
+- 2026-12-26 07:09 UTC DISTRIBUTION: nothing queued; W97, daylight saving checker: quick times (4 PM in 3 taps, was 14), removing a city no longer focuses the search box; dsttaps.playwright.js; LIVE 98/98.
+- 2026-12-26 08:09 UTC PRODUCT: W98, 24-hour browsers see 15:00 instead of 3 PM in the poll, clock and daylight saving checker; clock24.playwright.js; LIVE 99/99.
