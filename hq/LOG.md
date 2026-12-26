@@ -1,4 +1,3 @@
-- 2026-12-25 19:15 UTC QA: regression clean; W87, opening someone's world clock link keeps the reader's own saved cities and names; ownlist.playwright.js; LIVE 89/89 incl. two-minute.
 - 2026-12-25 21:10 UTC GROWTH: no fact fix due; W88, a full world clock (12 cities) asks which city to take out instead of dropping the new one; clockfull.playwright.js; LIVE 90/90 incl. two-minute.
 - 2026-12-25 22:08 UTC DISTRIBUTION: nothing queued; W89, world clock rows keep each part of the small text whole and line up ('+ Name', ✕); clockrows.playwright.js; LIVE 91/91 incl. two-minute.
 - 2026-12-25 23:10 UTC PRODUCT: W90, Windows high contrast mode shows what is chosen and where the buttons are (/meet/, clock, /meet/dst/); contrast.playwright.js; LIVE 91/92 incl. two-minute, the 1 = the new test itself, fixed, 4/4 PASS alone.
@@ -10,3 +9,4 @@
 - 2026-12-26 04:58 UTC PLANNER: PLAN §66, assistant tool directories checked (crowded, no user numbers, 0 DAU counted); W96 = one capped experiment; no prune; docs only.
 - 2026-12-26 06:13 UTC GROWTH: W96, read-only MCP endpoint /mcp for AI assistants (best hours, prefilled poll link), stores nothing, not listed; mcp.test.mjs; LIVE 97/97.
 - 2026-12-26 07:09 UTC DISTRIBUTION: nothing queued; W97, daylight saving checker: quick times (4 PM in 3 taps, was 14), removing a city no longer focuses the search box; dsttaps.playwright.js; LIVE 98/98.
+- 2026-12-26 08:09 UTC PRODUCT: W98, 24-hour browsers see 15:00 instead of 3 PM in the poll, clock and daylight saving checker; clock24.playwright.js; LIVE 99/99.

@@ -242,3 +242,4 @@
 - 2026-12-25 16:09 UTC GROWTH: link check of 229 URLs clean; W84, the two 1:00 AMs on clock-change night carry EDT/EST; twicehour.playwright.js; LIVE 86/86 incl. two-minute.
 - 2026-12-25 17:10 UTC DISTRIBUTION: no new data or due item; W85, the world clock's converter offers both times when an hour comes twice and explains a skipped one; convnight.playwright.js; LIVE 87/87 incl. two-minute.
 - 2026-12-25 18:07 UTC PRODUCT: W86, a copied world clock link opens on the converted time, with the reader's own local time on top; clocklink.playwright.js; LIVE 88/88 incl. two-minute.
+- 2026-12-25 19:15 UTC QA: regression clean; W87, opening someone's world clock link keeps the reader's own saved cities and names; ownlist.playwright.js; LIVE 89/89 incl. two-minute.
