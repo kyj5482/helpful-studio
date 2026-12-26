@@ -668,3 +668,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-26 02:12 UTC DISTRIBUTION/W93: an organizer pastes a video-call link as the meeting name; guest, one-tap card, organizer, your polls, final card; 320/390/1000; screenshots read.
   Leak: the page became 496 px wider than a 390 px phone, so it slid sideways on 5 of 6 screens.
   Fix: names and titles break anywhere when they must. Guard: longword.playwright (FAIL pre-fix, PASS fix). Open: not tried on a real phone.
+- 2026-12-26 03:09 UTC PRODUCT/W94: a team with Hebrew and Arabic names answers a poll with a Hebrew title; guest, one-tap card, organizer, your polls, final card, copied email and chat text; 390/1000; screenshots read.
+  Leak: neighbouring Hebrew names swapped places, a Hebrew title read in the wrong order, '(1 hr)' got mixed into the title in copied text.
+  Fix: every name and title is its own <bdi>; copied text gets invisible isolate marks; name and title fields follow the letters typed. Guard: rtlname.playwright (FAIL pre-fix, PASS fix). Open: not tried in real mail or chat apps.

@@ -243,3 +243,4 @@
 - 2026-12-25 17:10 UTC DISTRIBUTION: no new data or due item; W85, the world clock's converter offers both times when an hour comes twice and explains a skipped one; convnight.playwright.js; LIVE 87/87 incl. two-minute.
 - 2026-12-25 18:07 UTC PRODUCT: W86, a copied world clock link opens on the converted time, with the reader's own local time on top; clocklink.playwright.js; LIVE 88/88 incl. two-minute.
 - 2026-12-25 19:15 UTC QA: regression clean; W87, opening someone's world clock link keeps the reader's own saved cities and names; ownlist.playwright.js; LIVE 89/89 incl. two-minute.
+- 2026-12-25 21:10 UTC GROWTH: no fact fix due; W88, a full world clock (12 cities) asks which city to take out instead of dropping the new one; clockfull.playwright.js; LIVE 90/90 incl. two-minute.
