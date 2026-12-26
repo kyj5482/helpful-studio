@@ -22,7 +22,10 @@ function atPart(){let z,w,i;if(conv&&conv.z===cvz&&zones.includes(cvz)){z=cvz;w=
   else{const ms=seen,q=parts(ms,z=zones[0]);w=[q.year,q.month,q.day,(q.hour%24)*60+q.minute];i=wallAll(w[0],w[1],w[2],Math.floor(w[3]/60),w[3]%60,z).all.indexOf(ms)}
   return'&at='+w[0]+'-'+p2(w[1])+'-'+p2(w[2])+'T'+p2(Math.floor(w[3]/60))+':'+p2(w[3]%60)+','+z+(i===1?',2':'')}
 let seen=0;// the moment the rows show (with a time shift they stand still while the minutes pass)
-function toBar(withTime){const hn=zones.some(z=>names[z]);const h='#c='+zones.join(',')+(withTime?atPart():'')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):'')+(zones.some(z=>nick[z])?'&k='+zones.map(z=>encodeURIComponent(nick[z]||'')).join(','):'');try{if(h!==location.hash)history.replaceState(null,'',h)}catch{}}
+function toBar(withTime){const hn=zones.some(z=>names[z]);const h='#c='+zones.join(',')+(withTime?atPart():'')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):'')+(zones.some(z=>nick[z])?'&k='+zones.map(z=>encodeURIComponent(nick[z]||'')).join(','):'');try{if(h!==location.hash)history.replaceState(null,'',h)}catch{}if(H0||hit)shareUrl()}
+// W113: Safari's share menu sends rel=canonical, not the address, so the city list was lost. Only for a visitor who came with a list or touched the page: a search engine keeps the plain address.
+let hit=false;function shareUrl(){const l=document.querySelector('[rel=canonical]');l.href=l.href.split('#')[0]+location.hash}
+for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{hit=true;shareUrl()},{once:true,capture:true});
 // W83: a typed name is marked translate="no", so the browser's translate cannot turn 'Will' into an ordinary word. Returns nodes for append().
 const who=(z,city=info(z)[1])=>names[z]?[Object.assign(document.createElement('bdi'),{translate:false,textContent:names[z]}),' · '+city]:[city];
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
