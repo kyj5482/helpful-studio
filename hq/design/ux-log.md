@@ -1,6 +1,3 @@
-- 2026-12-26 01:15 UTC GROWTH/W92: a search visitor opens a guide on a phone; New York-London, Africa, rotation, date line, gap weeks; 390 light/dark, 1000; print view of 2 pages looked at (readable); screenshots read.
-  Leak: 4 guides were 22-102 px wider than the phone, so the whole page slid sideways; '(3' / 'h)' and '28' / 'Mar' on two lines; no date or author anywhere.
-  Fix: tighter tables on phones, units stay with their number, 'By Helpful Studio · Published … · Updated …'. Guard: guides.playwright (FAIL pre-fix, PASS fix). Open: not tried on a real phone.
 - 2026-12-26 02:12 UTC DISTRIBUTION/W93: an organizer pastes a video-call link as the meeting name; guest, one-tap card, organizer, your polls, final card; 320/390/1000; screenshots read.
   Leak: the page became 496 px wider than a 390 px phone, so it slid sideways on 5 of 6 screens.
   Fix: names and titles break anywhere when they must. Guard: longword.playwright (FAIL pre-fix, PASS fix). Open: not tried on a real phone.
@@ -13,3 +10,6 @@
 - 2026-12-26 06:13 UTC GROWTH/W96: someone asks an AI assistant for a meeting time and opens the poll link it gives; Barcelona, Seoul, San Francisco, 45 min; 390/1000; screenshots read (local build).
   Leak: none found: cities, typed names and length are filled in, days and hours preselected, nothing is created before 'Create poll'.
   Guard: ref.playwright (assistant link), mcp.test. Open: not tried inside a real assistant.
+- 2026-12-26 07:09 UTC DISTRIBUTION/W97: someone checks a weekly 4 PM call on /meet/dst/ on a phone, then removes a city; 320/390/1000; screenshots read (local build).
+  Leak: 14 taps on + to reach 4 PM; removing a city moved the cursor to the search box (a phone opens its keyboard then).
+  Fix: quick times in one row, focus stays on the cities. Guard: dsttaps.playwright (FAIL pre-fix, PASS fix). Open: times at :15/:45 only by link; not tried on a real phone.
