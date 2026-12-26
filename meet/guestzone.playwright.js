@@ -8,7 +8,7 @@ const day0 = Math.floor(Date.now() / 864e5) + 9, sl = [0, 1, 2].flatMap(d => [16
   const b = await chromium.launch(); let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
   const run = async (w, org) => {
     const touch = w < 1000, n = `${w} px ${org ? 'organizer' : 'guest'}`;
-    const c = await b.newContext({ ...(touch ? D : {}), viewport: { width: w, height: touch ? 664 : 900 }, userAgent: (touch ? D.userAgent : 'Mozilla/5.0') + ' HSQA', timezoneId: 'America/Los_Angeles' }), p = await c.newPage(); p.setDefaultTimeout(6000);
+    const c = await b.newContext({ ...(touch ? D : {}), viewport: { width: w, height: touch ? 664 : 900 }, userAgent: (touch ? D.userAgent : 'Mozilla/5.0') + ' HSQA', timezoneId: 'America/Los_Angeles' }), p = await c.newPage(); p.setDefaultTimeout(15000);
     try {
       p.on('pageerror', e => ok(false, `${n}: page error ${e.message}`));
       await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));

@@ -20,7 +20,8 @@ const { chromium } = require('playwright');
     ['Asia/Seoul', NY, ['1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'], ['1:00 PM–2:00 PM KST']],
   ];
   const flat = t => t.replace(/\s+/g, ' '), b = await chromium.launch();
-  await Promise.all([[1000, 900], [390, 844]].flatMap(([vw, vh]) => Z.map(async ([zone, slots, want, spans]) => {
+  // Four pages at a time: 14 at once in one browser starved the screenshots in a full run (8 s timeouts, twice on 12-26).
+  const jobs = [[1000, 900], [390, 844]].flatMap(([vw, vh]) => Z.map(([zone, slots, want, spans]) => async () => {
     const c = await b.newContext({ timezoneId: zone, viewport: { width: vw, height: vh }, serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000);
     const T = vw + 'px ' + zone + ': ', errs = [], puts = []; p.on('pageerror', e => errs.push(e.message));
     const votes = [{ name: 'Mina', tz: 'America/New_York', slots }, { name: 'Tom', tz: 'Asia/Seoul', slots: slots.slice(1, 3) }];
@@ -34,13 +35,14 @@ const { chromium } = require('playwright');
       ok(got.join('|') === want.join('|'), T + 'grid reads ' + got.join(' | ')); ok(new Set(aria).size === aria.length && want.every((w, i) => aria[i].includes(w)), T + 'each button has its own spoken name');
       ok(await p.$$eval('.slot', l => l.every(x => x.scrollWidth <= x.clientWidth)), T + 'times fit in their buttons');
       if (zone === 'Asia/Seoul') { const g = (await p.locator('.best .gz').allInnerTexts()).map(flat).join(' / '); ok(/1:00 AM EDT/.test(g) && /1:00 AM EST/.test(g) && !/12:00 AM E|2:00 AM E/.test(g), T + 'best times name the New York hour (' + g + ')'); }
-      if (out) await p.screenshot({ path: out + '/twicehour-' + zone.split('/')[1] + '-' + vw + '.png', fullPage: true });
+      if (out) await p.screenshot({ path: out + '/twicehour-' + zone.split('/')[1] + '-' + vw + '.png', fullPage: true, timeout: 30000 });
       for (let i = 0; i < spans.length; i++) { await p.goto('about:blank'); await p.goto(base + '#/p/' + ID + '?as=Hope&slot=' + i); const l = p.locator('#app .card li b').first(); await l.waitFor(); const t = flat(await l.innerText()); ok(t.endsWith(', ' + spans[i]), T + 'one-tap card ' + i + ': ' + t);
-        if (out && i === 1) await p.screenshot({ path: out + '/twicehour-card-' + zone.split('/')[1] + '-' + vw + '.png' }); }
+        if (out && i === 1) await p.screenshot({ path: out + '/twicehour-card-' + zone.split('/')[1] + '-' + vw + '.png', timeout: 30000 }); }
       if (spans.length) { await p.locator('#app .card button.big').first().click(); await p.locator('.card[role=status]').waitFor(); ok(puts.length === 1 && puts[0].slots.join() === slots[spans.length - 1], T + 'the tapped time is the one sent'); }
       ok(await p.evaluate(() => document.documentElement.scrollWidth) <= vw, T + 'no horizontal overflow');
     } catch (e) { ok(false, T + e.message.split('\n').slice(0, 3).join(' ')); }
     ok(!errs.length, T + 'no page errors ' + errs.join('|')); await c.close();
-  })));
+  }));
+  await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); }));
   await b.close(); process.exit(fail ? 1 : 0);
 })();
