@@ -1,6 +1,3 @@
-- 2026-12-26 06:13 UTC GROWTH: W96, read-only MCP endpoint /mcp for AI assistants (best hours, prefilled poll link), stores nothing, not listed; mcp.test.mjs; LIVE 97/97.
-- 2026-12-26 07:09 UTC DISTRIBUTION: nothing queued; W97, daylight saving checker: quick times (4 PM in 3 taps, was 14), removing a city no longer focuses the search box; dsttaps.playwright.js; LIVE 98/98.
-- 2026-12-26 08:09 UTC PRODUCT: W98, 24-hour browsers see 15:00 instead of 3 PM in the poll, clock and daylight saving checker; clock24.playwright.js; LIVE 99/99.
 - 2026-12-26 09:10 UTC QA/TRUST: W99, privacy page + delete panel now say the host's restore history keeps deleted polls up to 7 days; guard in thirdparty.test.py; LIVE 99/99.
 - 2026-12-26 10:06 UTC PLANNER short check: W100, 'reviewed by a human' removed (no such step exists); guard in thirdparty.test.py; LIVE 99/99.
 - 2026-12-26 11:12 UTC GROWTH: W101, tool pages say so when their script does not start (JavaScript off or a file failed); noscript.playwright.js; LIVE 100/100.
@@ -10,3 +7,4 @@
 - 2026-12-26 15:18 UTC PLANNER: short check (no prune, no new ask); W105, the organizer's best times list opens beyond the first 5 (it is the only place to pick a final time); manybest.playwright.js; LIVE 104/104.
 - 2026-12-26 16:12 UTC GROWTH: W106, shared hours on the 24 Mumbai pair pages, hubs and llms files were up to 30 minutes short (whole-hour counting); 'both early/late' in tables; windows.test.py; LIVE 105/105.
 - 2026-12-26 17:15 UTC DISTRIBUTION: nothing queued; W107, guide hour tables recomputed by guidetables.test.py (0 wrong); W108, city hub tables fit a phone, times no longer split; hubphone.playwright.js; LIVE 107/107
+- 2026-12-26 18:15 UTC PRODUCT: W109, a poll removed from 'Your polls on this device' can be put back (Undo, or open its link); 'yesterday' follows the calendar; mypolls.playwright.js widened; LIVE 107/107
