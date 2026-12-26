@@ -1,4 +1,3 @@
-- 2026-12-26 01:06 UTC GROWTH: W92, guides fit a phone (4 were too wide), show author + published/updated dates, complete Article data; guides.playwright.js; LIVE 93/93 incl. two-minute.
 - 2026-12-26 02:12 UTC DISTRIBUTION: W93, long one-word meeting names no longer widen the poll page on phones; .ics ends with a line break; longword.playwright.js; LIVE 94/94 incl. two-minute.
 - 2026-12-26 03:09 UTC PRODUCT: W94, Hebrew and Arabic names and titles keep their reading order on the page and in copied email/chat text; rtlname.playwright.js; LIVE 95/95 incl. two-minute.
 - 2026-12-26 04:10 UTC QA: W95, pages print and save as PDF properly (buttons, shaded times, day/night bars, whole tables, no bar over the text); print.playwright.js; LIVE 96/96.
@@ -10,3 +9,4 @@
 - 2026-12-26 10:06 UTC PLANNER short check: W100, 'reviewed by a human' removed (no such step exists); guard in thirdparty.test.py; LIVE 99/99.
 - 2026-12-26 11:12 UTC GROWTH: W101, tool pages say so when their script does not start (JavaScript off or a file failed); noscript.playwright.js; LIVE 100/100.
 - 2026-12-26 12:12 UTC DISTRIBUTION: nothing queued; W102, browsers that hide or cannot tell the time zone: poll, clock and daylight saving checker draw again, and the poll says how to pick the real zone; hiddenzone.playwright.js; LIVE 101/101.
+- 2026-12-26 13:12 UTC PRODUCT: W103, the new-poll form says while picking that a poll holds 200 times, with 'Use full hours only'; toomany.playwright.js; LIVE 101/102 (site-crawl right after the deploy; PASS alone afterwards).
