@@ -2,6 +2,8 @@
 // Only our own formatted times are passed in, never names or titles. A 12-hour browser gets the text back unchanged. Guard: clock24.playwright.js
 window.H24=(()=>{try{return/^h2/.test(new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hourCycle)}catch{return false}})();
 window.T24=s=>window.H24?String(s).replace(/\b(\d{1,2})(:\d\d)?\s?([ap])m?\b/gi,(_,h,m,x)=>String(h%12+(/p/i.test(x)?12:0)).padStart(2,'0')+(m||':00')):s;
+// W102: the device's time zone. Some browsers report none, or 'Etc/Unknown', which Intl then refuses: every tool page stopped half-drawn. Those count as UTC. Guard: hiddenzone.playwright.js
+window.DEVTZ=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone;new Intl.DateTimeFormat('en',{timeZone:z});return z||'UTC'}catch{return'UTC'}})();
 // Big cities that are not IANA zone names → the zone whose clock they use. Shared by the /meet/ picker and /meet/clock/ (W15, 12-22).
 // zone: [country, 'City,City,…'] — '' = the zone's own city only (the clock adds it). Rule: a city goes under a zone ONLY if both have the same clock all year
 // (Calgary = Edmonton, never Denver). meet/cities.test.py checks zone ids, duplicates and clocks.

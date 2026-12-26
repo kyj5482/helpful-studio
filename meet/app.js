@@ -13,7 +13,9 @@ const LAND_REF = (() => { const REFS = ['reddit','alt','gn','hn','ph','shorts','
   sessionStorage.setItem('hs_ref', r); return r || null; } catch { return null; } })();
 const $app = document.getElementById('app');
 const CANON = { 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'Asia/Dacca': 'Asia/Dhaka', 'Pacific/Samoa': 'Pacific/Pago_Pago', 'Atlantic/Faeroe': 'Atlantic/Faroe' };
-const RAW_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const RAW_TZ = window.DEVTZ || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; // DEVTZ: cities.js
+// W102: zones a browser shows when it hides or cannot tell the real one (Firefox's fingerprint protection and Tor say Reykjavik, before that UTC).
+const MASKED = /^(Etc\/.*|UTC|GMT|Atlantic\/Reykjavik)$/.test(RAW_TZ);
 const MY_TZ = CANON[RAW_TZ] || RAW_TZ;
 const GEO = window.GEO;
 // Cookieless view count: page kind + the same coarse ref word, nothing else (see /meet/privacy/)
@@ -117,11 +119,11 @@ const NOCITY = 'No city found — try a big nearby city or a zone like CET, IST,
 function tzPicker(value, onChange) {
   const root = el('div'); let open = false, cur = value;
   const btn = el('button', { type: 'button', class: 'tzbtn', onclick: () => { open = !open; draw(); if (open) setTimeout(() => root.querySelector('input')?.focus(), 30); } });
-  const panel = el('div');
+  const panel = el('div'), hidden = el('p', { class: 'hint tzhid' }, 'Not your time zone? Some privacy settings hide it and show ' + zlabel(MY_TZ) + ' instead. Tap Change to pick yours.');
   function pick(id, keep, q) { cur = id; if (q !== undefined) setNick(id, q); if (!keep) open = false; const had = root.contains(document.activeElement); onChange(id); held(root, draw); if (had && (!open || !btn.isConnected)) (btn.isConnected ? btn : document.querySelector('.tzbtn'))?.focus(); toast('Time zone: ' + zlabel(id)); }
   function draw() {
     btn.replaceChildren(el('span', {}, '🌍 ', el('b', {}, zlabel(cur)), cur === MY_TZ ? el('span', { class: 'badge' }, 'auto', el('span', { class: 'bl' }, '-detected')) : '', el('small', {}, [zabbr2(cur), zoff(cur), znow(cur)].filter(Boolean).join(' · '))), el('span', { class: 'chev', 'aria-hidden': 'true' }, open ? 'Close ▲' : 'Change ▼'));
-    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-expanded', open); hidden.hidden = open || !MASKED || cur !== MY_TZ;
     panel.replaceChildren(); if (!open) return;
     const input = el('input', { type: 'text', placeholder: 'Search city, country or abbreviation (Seoul, KST, India, Pacific…)', autocomplete: 'off', 'aria-label': 'Search time zones', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'zres' });
     const list = el('ul', { class: 'results', id: 'zres', role: 'listbox' }); let hl = 0, res = [];
@@ -133,7 +135,7 @@ function tzPicker(value, onChange) {
     list.style.display = 'none';
     panel.append(el('div', { class: 'tzpanel' }, input, list, el('p', { class: 'hint' }, 'Tap a column on the map — each column is one time zone (green dot = your device) — then tap a city. Or use the ◀ ▶ buttons.'), zoneMap(cur, id => pick(id, true)), el('p', {}, mine)));
   }
-  root.append(btn, panel); draw(); return root;
+  root.append(btn, hidden, panel); draw(); return root;
 }
 function zoneMap(selected, pick) {
   // Time zones run in vertical bands: tap or drag along the x-axis to move through them.
