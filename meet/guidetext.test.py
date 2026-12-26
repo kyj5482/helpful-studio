@@ -12,7 +12,8 @@ Z = {k: ZoneInfo(v) for k, v in dict(HNL='Pacific/Honolulu', LA='America/Los_Ang
  SEL='Asia/Seoul', TYO='Asia/Tokyo', SYD='Australia/Sydney', AKL='Pacific/Auckland').items()}
 W, S, G, G2, C = (2027, 1, 12), (2027, 7, 13), (2027, 3, 16), (2027, 11, 2), (2027, 4, 13)  # winter, summer, US-Europe gap weeks, Cairo's five weeks
 # (guide number, quote, [(date, 'CITY hour CITY hour …')]) : 24-hour local times, +1 / -1 = next / previous day
-T = [(22, 'A 9 AM Honolulu call is 11 AM in Los Angeles in winter but noon in summer', [(W, 'HNL 9 LA 11'), (S, 'HNL 9 LA 12')]),
+T = [(17, "with the 9 March offset, London's hour is wrong on 16 March and Seoul's is wrong on both later dates", [((2027, 3, 9), 'NY 8 LON 13 SEL 22'), ((2027, 3, 16), 'NY 8 LON 12 SEL 21'), ((2027, 3, 30), 'NY 8 LON 13 SEL 21')]),
+ (22, 'A 9 AM Honolulu call is 11 AM in Los Angeles in winter but noon in summer', [(W, 'HNL 9 LA 11'), (S, 'HNL 9 LA 12')]),
  (16, '9 AM in Los Angeles is 12 PM in New York and 5 PM in London', [(W, 'LA 9 NY 12 LON 17')]),
  (27, 'A Tuesday 9:00 AM meeting in Tokyo is Monday 4:00 PM in Los Angeles (winter)', [(W, 'TYO 9 LA 16-1')]),
  (29, '9:00 AM in London is 2:30 PM in Mumbai in winter', [(W, 'LON 9 BOM 14:30')]),
