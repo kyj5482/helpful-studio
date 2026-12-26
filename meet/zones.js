@@ -6,7 +6,7 @@ const nick={};// zone → the city the visitor typed ('Barcelona' on Europe/Madr
 const info=id=>{const c=CITIES.find(c=>c[0]===id)||[id,(window.ZNAME||{})[id]||id.split('/').pop().replace(/_/g,' '),'',''];return nick[id]?[id,nick[id],c[2],c[3]]:c};
 const okNick=(z,v)=>v&&cityHit(z,v)===v?v:'';// only names from our own list are accepted from a link
 const FC={},DF=(tz,o)=>{const k=tz+JSON.stringify(o);return FC[k]||(FC[k]=new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},o)))};
-const fmt=(ms,tz,o)=>DF(tz,o).format(new Date(ms));
+const t24=s=>(window.T24||String)(s),fmt=(ms,tz,o)=>t24(DF(tz,o).format(new Date(ms)));// W98: 24-hour browsers, see cities.js
 function parts(ms,tz){const o={};for(const p of DF(tz,{hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)))o[p.type]=+p.value;return o}
 function off(ms,tz){const p=parts(ms,tz);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(ms/60000)*60000)/60000)}
 // 'Mumbai / Delhi' travels as its first city, not as the zone name Kolkata.
@@ -16,7 +16,7 @@ const addK=(q,zs)=>zs.forEach(z=>{const k=okNick(z,info(z)[1].split(' / ')[0]);i
 // skip = the moment to use then: the time moves on by the jump (2:30 AM → 3:30 AM), as calendars do (RFC 5545), in every zone alike.
 function wallAll(y,m,d,h,mi,tz){const u=Date.UTC(y,m-1,d,h,mi),a=off(u-864e5,tz),b=off(u+864e5,tz),all=[...new Set([a,b])].filter(o=>off(u-o*60000,tz)===o).map(o=>u-o*60000).sort((x,y)=>x-y);return{all,skip:u-a*60000}}
 function wall2ms(...w){const r=wallAll(...w);return r.all.length?r.all[0]:r.skip}
-const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],clockTxt=m=>{const h=Math.floor(m/60);return((h+11)%12+1)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],clockTxt=m=>{const h=Math.floor(m/60);return t24(((h+11)%12+1)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM'))};
 // A weekly meeting on weekday wd at min (minutes after midnight) in zone pin → every date in the next 12 months from which the local time in one of the
 // other zones is different: [{day, moves:[{z, was, now}]}]. The invite stays fixed in pin, so pin itself never moves.
 function dstMoves(pin,wd,min,others){const t=parts(Date.now(),pin),prev={},out=[];let d0=Date.UTC(t.year,t.month-1,t.day);while(new Date(d0).getUTCDay()!==wd)d0+=864e5;
