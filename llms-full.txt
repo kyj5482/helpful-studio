@@ -738,7 +738,7 @@ Check the shared working window first. Los Angeles and London overlap about one 
 
 In December, Los Angeles is UTC-8, London UTC+0 and Tokyo UTC+9. Three candidate slots:
 
-| Slot (UTC) | Los Angeles | London | Tokyo | Who is inconvenienced |
+| Slot (UTC) | Los Angeles | London | Tokyo | Night call for |
 |---|---|---|---|---|
 | 00:00 | 4:00 PM | 12:00 AM (midnight) | 9:00 AM | London |
 | 08:00 | 12:00 AM (midnight) | 8:00 AM | 5:00 PM | Los Angeles |

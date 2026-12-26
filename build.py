@@ -21,7 +21,7 @@ def og(title, desc, path, kind="article"):
     return (f'<meta property="og:type" content="{kind}"><meta property="og:site_name" content="Overlap by Helpful Studio">'
             f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
             f'<meta property="og:url" content="{BASE}/{path}"><meta property="og:image" content="{BASE}/meet/og.png">'
-            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Overlap: find a meeting time across time zones">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">')
 # X1 12-15: cookieless view beacon (page kind + one-word source category, see v.js) on every meeting guide
 GUIDE_BEACON='<script src="../../v.js" data-p="guide" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=guide" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>'
@@ -51,6 +51,20 @@ GUIDE_POLL={  # slug -> (CTA label, guest zones prefilled in /meet/ deep link)
  "find-a-meeting-time-for-three-time-zones":("3-time-zone",("America/New_York","Europe/London","Asia/Kolkata")),
  "follow-the-sun-handoff-across-time-zones":("follow-the-sun",("America/New_York","Europe/London","Asia/Singapore")),
 }
+# W92 12-26: guides show and declare both dates from git (first commit of the .md = published); never typed by hand
+MON="January February March April May June July August September October November December".split()
+def first_date(f):
+    try: return __import__("subprocess").run(["git","log","--diff-filter=A","--format=%cs","--",f],capture_output=True,text=True,timeout=20).stdout.split()[-1]
+    except Exception: return gdate(f)
+def tag(d): y,m,x=d.split("-"); return f'<time datetime="{d}">{MON[int(m)-1]} {int(x)}, {y}</time>'
+def glue(b):
+    """Table cells: a number stays with its unit or month ('3 h', '6 PM', '28 Mar'), a dash with the word before it."""
+    def cell(m):
+        c=re.sub(r"(\d) (?=(?:h|min|hours?|AM|PM|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b)","\\1\u00a0",m.group(2))
+        return m.group(1)+re.sub(r" (?=[–=↔→] )","\u00a0",c)+m.group(3)
+    b=re.sub(r"(<t[dh][^>]*>)(.*?)(</t[dh]>)",cell,b,flags=re.S)
+    # a table wider than the phone scrolls in its own box; the page never does
+    return b.replace("<table>",'<div class="tw">\n<table>').replace("</table>","</table></div>")
 posts=[]; SRC={}  # url -> source files whose last commit date is the page's lastmod
 for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     raw=seasonal(open(f).read()); m=re.match(r"---\n(.*?)\n---\n(.*)",raw,re.S)
@@ -58,7 +72,8 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
     md=m.group(2)
     body=markdown.markdown(md,extensions=["extra"])
     faq=re.findall(r"\*\*(.+?\?)\*\*\s+([^*]+?)(?=\s+\*\*|\s*$)", m.group(2).split("## FAQ")[-1]) if "## FAQ" in m.group(2) else []
-    ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"Article","headline":meta["title"],"description":meta["description"],"author":{"@type":"Organization","name":"Helpful Studio"},"publisher":{"@type":"Organization","name":"Helpful Studio"},"dateModified":gdate(f),"mainEntityOfPage":f"{BASE}/blog/{meta['slug']}/"})+'</script>'
+    pub,mod=first_date(f),gdate(f)
+    ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"Article","headline":meta["title"],"description":meta["description"],"image":[BASE+"/meet/og.png"],"author":{"@type":"Organization","name":"Helpful Studio","url":BASE+"/"},"publisher":{"@type":"Organization","name":"Helpful Studio","url":BASE+"/"},"datePublished":pub,"dateModified":mod,"mainEntityOfPage":f"{BASE}/blog/{meta['slug']}/"})+'</script>'
     if faq:
         import json
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"\[([^\]]+)\]\([^)]+\)",r"\1",a.strip())}} for q,a in faq]})+'</script>'
@@ -74,8 +89,9 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         body=body.replace("</p>","</p>"+cta,1)
         body+='<aside class="related"><h2>Planning a group meeting?</h2><ul>'+"".join(f'<li><a href="../{s_}/">{t_}</a></li>' for s_,t_ in rel)+'</ul></aside>'
 
+        body=glue(body).replace("</h1>",f'</h1><p class="note by">By <a href="{BASE}/">Helpful Studio</a> · Published {tag(pub)}'+(f' · Updated {tag(mod)}' if mod>pub else "")+'</p>',1)
         # strict CSP for meeting guides; only GoatCounter (shared template) is allowed off-site. Tax pages frozen, untouched.
-        e=html.escape; ld+=('<style>.gcta{margin:18px 0;padding:12px 14px;border:1px solid #c9d6ee;border-radius:10px;background:#eef4ff}.gcta a{font-weight:700}@media(prefers-color-scheme:dark){.gcta{background:#1a2333;border-color:#33425e}}a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
+        e=html.escape; ld+=('<style>.by{margin:-6px 0 18px}time{white-space:nowrap}.tw{overflow-x:auto}@media(max-width:480px){.tw{font-size:.88rem;line-height:1.45}.tw th,.tw td{padding:5px 4px}}.gcta{margin:18px 0;padding:12px 14px;border:1px solid #c9d6ee;border-radius:10px;background:#eef4ff}.gcta a{font-weight:700}@media(prefers-color-scheme:dark){.gcta{background:#1a2333;border-color:#33425e}}a{color:#1a5fd0}table{border-collapse:collapse}th,td{border-bottom:1px solid #dde2ea;padding:5px 8px;text-align:left}@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#12151c;color:#e6e9f0}a{color:#8ab8ff}.note{color:#a7b0c0}th,td{border-color:#323a4b}}</style>'  # AA 5.5:1 on #f7f8fa (tax pages frozen, keep #1f6feb)
             +og(meta["title"],meta["description"],path))
     open(path+"index.html","w").write(page(meta["title"],meta["description"],body,path,ld,NOTE_MEET if meta.get("topic")=="meet" else None,
         GUIDE_BEACON if meta.get("topic")=="meet" else "", meta.get("head")))
