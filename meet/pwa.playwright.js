@@ -24,6 +24,8 @@ const URL0 = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/meet/'
   ok(offlineOk, 'offline: /meet/ shell still opens with the app rendered');
   let clockOff = false; try { await p.goto(URL0 + 'clock/', { waitUntil: 'load', timeout: 15000 }); clockOff = await p.locator('#list .row').count() >= 2; } catch (e) { console.log('  offline clock error: ' + e.message.split('\n')[0]); }
   ok(clockOff, 'offline: /meet/clock/ still opens with cities rendered');
+  let dstOff = false; try { await p.goto(URL0 + 'dst/', { waitUntil: 'load', timeout: 15000 }); dstOff = await p.evaluate(() => !document.querySelector('#tool').hidden && /\d/.test(document.querySelector('#t').textContent)); } catch (e) { console.log('  offline dst error: ' + e.message.split('\n')[0]); }
+  ok(dstOff, 'offline: /meet/dst/ still opens');
   await ctx.setOffline(false);
   await p.goto('about:blank'); await p.goto(URL0 + 'clock/#c=Asia/Seoul,America/Los_Angeles,Europe/London', { waitUntil: 'load' });
   const cm = await p.evaluate(async () => { const l = document.querySelector('link[rel=manifest]'); return l ? (await (await fetch(l.href)).json()).short_name : null; });
@@ -41,6 +43,11 @@ const URL0 = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/meet/'
   const merged = await p.evaluate(() => decodeURIComponent(location.hash));
   ok(/Asia\/Tokyo/.test(merged) && /Asia\/Seoul/.test(merged) && /Europe\/London/.test(merged), 'clock #add merges a city into saved cities: ' + merged);
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs[0] : ''));
+  // W114: a visitor who only ever opens the daylight saving checker (from search) can also open it offline.
+  for (const w of [390, 1000]) { const c3 = await b.newContext({ viewport: { width: w, height: 844 } }), q = await c3.newPage(); await q.goto(URL0 + 'dst/', { waitUntil: 'load' });
+    const sw = await q.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(r => !!r.active), new Promise(r => setTimeout(() => r(false), 10000))])); let same = false;
+    if (sw) { await q.reload({ waitUntil: 'load' }); await q.waitForTimeout(800); const was = await q.innerText('#tool'); await c3.setOffline(true); try { await q.reload({ waitUntil: 'load', timeout: 15000 }); same = await q.innerText('#tool') === was; } catch {} if (process.argv[3]) await q.screenshot({ path: process.argv[3] + '/dstoff-' + w + '.png' }); }
+    ok(sw && same, w + ' dst alone: opens offline with the same answer'); await c3.close(); }
   // New visitor in LA (fresh storage, default cities): own zone comes first and is the poll organizer zone — never every visitor = Seoul organizer.
   { const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Los_Angeles' }); const q = await c2.newPage();
     await q.goto(URL0 + 'clock/', { waitUntil: 'load' }); const h = await q.getAttribute('#mkpolltop', 'href');
