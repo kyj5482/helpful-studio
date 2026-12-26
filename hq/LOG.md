@@ -1,4 +1,3 @@
-- 2026-12-26 03:09 UTC PRODUCT: W94, Hebrew and Arabic names and titles keep their reading order on the page and in copied email/chat text; rtlname.playwright.js; LIVE 95/95 incl. two-minute.
 - 2026-12-26 04:10 UTC QA: W95, pages print and save as PDF properly (buttons, shaded times, day/night bars, whole tables, no bar over the text); print.playwright.js; LIVE 96/96.
 - 2026-12-26 04:58 UTC PLANNER: PLAN §66, assistant tool directories checked (crowded, no user numbers, 0 DAU counted); W96 = one capped experiment; no prune; docs only.
 - 2026-12-26 06:13 UTC GROWTH: W96, read-only MCP endpoint /mcp for AI assistants (best hours, prefilled poll link), stores nothing, not listed; mcp.test.mjs; LIVE 97/97.
@@ -10,3 +9,4 @@
 - 2026-12-26 12:12 UTC DISTRIBUTION: nothing queued; W102, browsers that hide or cannot tell the time zone: poll, clock and daylight saving checker draw again, and the poll says how to pick the real zone; hiddenzone.playwright.js; LIVE 101/101.
 - 2026-12-26 13:12 UTC PRODUCT: W103, the new-poll form says while picking that a poll holds 200 times, with 'Use full hours only'; toomany.playwright.js; LIVE 101/102 (site-crawl right after the deploy; PASS alone afterwards).
 - 2026-12-26 14:13 UTC QA: W104, buttons for earlier/later days in the guest poll and the organizer grid (a plain mouse could not reach them); daypager.playwright.js; LIVE 103/103.
+- 2026-12-26 15:18 UTC PLANNER: short check (no prune, no new ask); W105, the organizer's best times list opens beyond the first 5 (it is the only place to pick a final time); manybest.playwright.js; LIVE 104/104.
