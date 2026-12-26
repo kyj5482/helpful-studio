@@ -76,3 +76,4 @@
 - Abuse: own limit of 30 calls a minute per IP (separate from the poll limit), 16 KB body, foreign browser Origin refused. An assistant's servers can share one IP, so many users of one assistant could hit the limit together: revisit if it is ever listed.
 - Accuracy: hours equal the pair pages in 48 of 48 test cases; an ambiguous place ('CST', 'Georgia', 'London, Ontario') is refused, never guessed.
 - Cost: $0 (same free Worker; about 1 ms CPU for 9 cities on our machine, limit 10).
+- 2026-12-26 09:10 UTC W99 (Trust review): deletion wording corrected. Evidence: developers.cloudflare.com/d1/reference/time-travel/ and /d1/platform/limits/ (read 12-26): Time Travel is always on, 7 days on Workers Free, 30 on Paid. No data change. If the plan ever becomes Paid, change '7 days' to '30 days' on meet/privacy/ and in the delete panel (meet/app.js) and in thirdparty.test.py.
