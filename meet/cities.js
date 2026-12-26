@@ -67,7 +67,7 @@ window.cityHit=(zone,q)=>cityMatch(zone,q)[1];
 window.cityFind=(rows,q)=>{q=q.trim().replace(/−/g,'-').replace(/[+-]$/,'');const f=cityFold(q),m=/^(?:utc|gmt)? ?([+-]) ?(\d\d?)(?::?(\d\d))?:?$/i.exec(q),o=m&&(m[1]+1)*(m[2]*60+ +(m[3]||0));if(!f)return[];
   const out=rows.map((r,i)=>{if(m)return[r[4]===o?0:9,r[0],i];let s=cityMatch(r[0],q,r[1])[0];const c=fc(r[2]);
     if(s>2&&(c===f||r[3].toLowerCase()===f))s=2;else if(s>4&&c.split(/[^\p{L}\d]+/u).some(w=>w.startsWith(f)))s=4;else if(s>6&&f.length>3&&(fc(r[1])+' '+c+' '+fc(r[0].replace(/_/g,' '))).includes(f))s=6;return[s,r[0],i]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[2]-b[2]);
-  return out.length&&out[0][0]<8?out.filter(x=>x[0]<8):out};window.cityFold=cityFold})();
+  return out.length&&out[0][0]<8?out.filter(x=>x[0]<8):out};window.cityFold=cityFold;window.citySyn=SYN})();// citySyn: read by meet-api/mcp.js (W96)
 // W26: a browser without the 2026 clock rules (tz 2026b–f) is an hour off for these zones → use a zone that has the new offset between the two dates.
 // Each line: zones, stand-in, from, until (UTC). Browsers with the new rules are left alone. Guard: oldrules.playwright.js
 (()=>{const N=Intl.DateTimeFormat,R={},T=Date.UTC;for(const[zs,fix,a,b]of[

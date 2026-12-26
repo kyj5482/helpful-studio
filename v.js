@@ -2,7 +2,7 @@
 // script tag) + one coarse source word: an explicit ?ref= from the whitelist, else the referrer's category (search/ai/social/...).
 // Never the URL, referrer, IP or any identifier. Same word list as meet/app.js LAND_REF and the worker's REFS. See /meet/privacy/
 (()=>{try{const s=document.currentScript,p=s&&s.dataset.p;if(!p)return;
-const R=['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web'];
+const R=['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','mcp','search','ai','social','web'];
 let r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(!R.includes(r))r='';
 if(!r&&document.referrer){const u=new URL(document.referrer),h=u.hostname;
 r=h===location.hostname?(/\/meet\/time\//.test(u.pathname)?'pair':/\/meet\/clock\//.test(u.pathname)?'clock':/\/meet\/dst\//.test(u.pathname)?'dst':/\/blog\//.test(u.pathname)?'guide':'')
