@@ -140,15 +140,18 @@ def comfy_window(za, zb, d):
         bm=b%1440
         if fit(a)==2 and fit(a+59)==2 and fit(bm)==2 and fit((bm+59)%1440)==2: out.append(h)
     return out
-def ranges(hs):
-    if not hs: return []
-    r=[[hs[0],hs[0]]]
-    for h in hs[1:]:
-        if h==r[-1][1]+1: r[-1][1]=h
-        else: r.append([h,h])
+def window(za, zb, d, lo=480, hi=1260):
+    """W106: when both clocks are within lo–hi, as [start,end] minutes of A's day, in 15-minute steps.
+    Whole hours (comfy_window, still used by mcp.test.mjs) lose 30 minutes when the gap is a half hour (Mumbai). Guard: windows.test.py."""
+    dh=int(round(diff_h(za, zb, d)*60)); r=[]
+    for t in range(lo,hi,15):
+        if lo<=(t+dh)%1440<hi:
+            if r and r[-1][1]==t: r[-1][1]=t+15
+            else: r.append([t,t+15])
     return r
-def range_txt(r, base_min=0):
-    return ", ".join(f"{fmt(a)}–{fmt(b+1)}" for a,b in r)
+def range_txt(r):
+    return ", ".join(f"{fmt(a//60,a%60)}–{fmt(b//60,b%60)}" for a,b in r)
+def mins(r): return sum(b-a for a,b in r)
 def transitions(za, zb):
     """Dates in YEAR where the A->B difference changes."""
     out=[]; prev=diff_h(za,zb,dt.date(YEAR,1,1)); d=dt.date(YEAR,1,2)
@@ -195,7 +198,7 @@ def page(a,b):
     title=f"{na} to {nb}: Time Difference & Best Time to Meet"
     seas=[]
     for sn,d in SEASONS:
-        dh=diff_h(za,zb,d); cw=ranges(comfy_window(za,zb,d))
+        dh=diff_h(za,zb,d); cw=window(za,zb,d)
         seas.append((sn,d,dh,cw))
     s0,s1=seas
     def gap_txt(dh): 
@@ -214,14 +217,11 @@ def page(a,b):
             t=h*60; u=t+int(dh*60); ts,dd=hr(u); m=u%1440
             f_a=fit(t); f_b=fit(m)
             lab=["asleep / night","early or late","comfortable"]
-            both = "✅ both comfortable" if f_a==2 and f_b==2 else ("⚠️ one early/late" if min(f_a,f_b)==1 else "❌ someone is asleep")
+            both = "✅ both comfortable" if f_a==2 and f_b==2 else ("⚠️ one early/late" if f_a+f_b==3 else "⚠️ both early/late" if f_a==f_b==1 else "❌ someone is asleep")
             rows.append(f"<tr><td>{fmt(h)}</td><td>{ts}{dlabel(dd)}</td><td>{both}</td></tr>")
         return f"<table><caption>{sn} {YEAR}: {na} → {nb}</caption><thead><tr><th>{na}</th><th>{nb}</th><th>Verdict</th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
     # business hours overlap 9-17 both
-    def biz(dh):
-        hs=[h for h in range(24) if 540<=h*60 and (h+1)*60<=1020 and 540<=((h*60+int(dh*60))%1440) and ((h*60+int(dh*60))%1440)+60<=1020]
-        return ranges(hs)
-    bz=[biz(s[2]) for s in seas]
+    bz=[window(za,zb,s[1],540,1020) for s in seas]
     def bz_txt(r,sn): return (f"{sn}: {range_txt(r)} {na} time" if r else f"{sn}: none")
     faq=[
      (f"What is the time difference between {na} and {nb}?", f"In {s0[0]} {YEAR}, {gap_txt(s0[2])}. In {s1[0]} {YEAR}, {gap_txt(s1[2])}."),
@@ -240,12 +240,12 @@ def page(a,b):
     # 12-14 growth: contextual links for the 3 weakest-linked guides, only where the pair actually has that problem
     if any(s[2]%1 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with half-hour and 45-minute time zones</a></li>'
     if max(abs(s[2]) for s in seas)>=7: relhtml+=f'<li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li>'
-    if any(sum(b-a+1 for a,b in s[3])<=3 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Little shared time? Follow-the-sun handoffs instead of meetings</a></li>'
+    if any(mins(s[3])<=180 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Little shared time? Follow-the-sun handoffs instead of meetings</a></li>'
     # 12-14 10:55 growth: async guide where some season has at most 1 comfortable shared hour; rotate guide where shared time is short (1-3 h), so one side keeps stretching
-    if any(sum(b-a+1 for a,b in s[3])<=1 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">One shared hour or less? When to go async instead of meeting live</a></li>'
-    if any(0<sum(b-a+1 for a,b in s[3])<=3 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/rotate-meeting-times-fairly-across-time-zones/">Short overlap? Rotate the early/late slot fairly</a></li>'
+    if any(mins(s[3])<=60 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">One shared hour or less? When to go async instead of meeting live</a></li>'
+    if any(0<mins(s[3])<=180 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/rotate-meeting-times-fairly-across-time-zones/">Short overlap? Rotate the early/late slot fairly</a></li>'
     # 12-14 03:25 growth: date-line guide where the shared comfortable hours fall on a different calendar date
-    if any(hr(h*60+int(s[2]*60))[1]!=0 for s in seas for x,y in s[3] for h in range(x,y+1)): relhtml+=f'<li><a href="{BASE}/blog/scheduling-across-the-international-date-line/">Different calendar dates at the shared hours: scheduling across the date line</a></li>'
+    if any(hr(m+int(s[2]*60))[1]!=0 for s in seas for x,y in s[3] for m in range(x,y,15)): relhtml+=f'<li><a href="{BASE}/blog/scheduling-across-the-international-date-line/">Different calendar dates at the shared hours: scheduling across the date line</a></li>'
     ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":t}} for q,t in faq]},
         {"@context":"https://schema.org","@type":"WebPage","name":title,"url":url,"dateModified":PAIR_DATE},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate([("City pairs",f"{BASE}/meet/time/"),(na,f"{BASE}/meet/time/city/{a}/"),(f"{na} and {nb}",url)])]}]
@@ -297,7 +297,7 @@ def hub(c):
     for p in partners:
         pn,pz,_=C[p]
         d0=diff_h(z,pz,SEASONS[0][1]); d1=diff_h(z,pz,SEASONS[1][1])
-        cw=ranges(comfy_window(z,pz,SEASONS[0][1])); cw1=ranges(comfy_window(z,pz,SEASONS[1][1]))
+        cw=window(z,pz,SEASONS[0][1]); cw1=window(z,pz,SEASONS[1][1])
         slug=f"{c}-and-{p}" if (c,p) in P else f"{p}-and-{c}"
         t=lambda x:range_txt(x) if x else "none"
         rows.append((abs(d0),f'<tr><td><a href="../../{slug}/">{pn}</a></td><td>{sg(d0)} h</td><td>{sg(d1)} h</td><td>{t(cw)}</td><td>{t(cw1)}</td></tr>'))
@@ -308,8 +308,8 @@ def hub(c):
         if g and g not in gl: gl.append(g)
     guides_html=("<h2>Regional guides</h2><ul>"+"".join(f'<li><a href="{BASE}/blog/{g[0]}/">{g[1]}</a></li>' for g in gl)+"</ul>") if gl else ""
     easy=[pn for pn in [C[p][0] for p in partners]][:0]
-    best=[(C[p][0]) for p in partners if ranges(comfy_window(z,C[p][1],SEASONS[0][1])) and ranges(comfy_window(z,C[p][1],SEASONS[1][1]))]
-    none=[C[p][0] for p in partners if not ranges(comfy_window(z,C[p][1],SEASONS[0][1])) and not ranges(comfy_window(z,C[p][1],SEASONS[1][1]))]
+    best=[(C[p][0]) for p in partners if window(z,C[p][1],SEASONS[0][1]) and window(z,C[p][1],SEASONS[1][1])]
+    none=[C[p][0] for p in partners if not window(z,C[p][1],SEASONS[0][1]) and not window(z,C[p][1],SEASONS[1][1])]
     short=f"{n} ({r} time) has comfortable shared hours (8 AM-9 PM for both) with {len(best)} of {len(partners)} cities we compare, year-round."
     if none: short+=f" No shared comfortable hour in either season with: {', '.join(none)}."
     short+=" "+clock_change_txt(n,z)
