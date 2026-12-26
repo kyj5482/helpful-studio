@@ -478,3 +478,23 @@ MEASURE: views of the page and polls with ref=dst. KEEP if by 04-11 it has ≥20
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500; DST page 0–200 and only around March; top end still ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged, one more entry: DST page → poll → guests. Metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one (① Search Console status + Request indexing ② '해도 돼'). Top lever = ①.
+
+## 63. Review 2026-12-24 04:57 UTC (12-23 8:55 PM PT Wed) — PLANNER: a real, current need our checker already answers but our page never names
+(§60 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI row 12-24: real polls 7d 0, votes 0; 12-23 = 0 human views, streak 4 (last 12-19); Crawlers none.
+W41 (12-24): kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Same as 12-23. IndexNow: /meet/dst/ was sent at its first deploy (12-23 21:03 UTC), status 200. 200 = received, not indexed.
+FOUND (pages read, 12-24): Canada's change on 2026-11-01 put calendar entries one hour late.
+ - Google has a user help page and an admin page only for this: events made before the rule change (BC 07-20, Alberta 09-08, Manitoba mid-October) show 1 h late from 11-01. It says it moves most of them back itself, but not series with exceptions, nor invitations from Outlook users.
+ - Microsoft: calendars and existing series need the new zones 'Pacific Time (British Columbia)', 'Mountain Time (Alberta)', 'Manitoba'.
+ - Calendly thread (859 views, 22 replies, from 07-08): BC treated as US Pacific; staff announced a BC fix 09-30, an Alberta zone was still pending then; one user reported a new problem 10-17. Current state NOT checked.
+WHY IT MATTERS HERE: part one (broken old entries) is served by Google and Microsoft. Part two is not: on 2027-03-14 the US moves and these provinces do not, so weekly US–Canada calls move by one hour, many for the first time.
+ LIVE check, /meet/dst/ at 390 px: Los Angeles+Vancouver, both ways round, and New York+Winnipeg+Edmonton are right (first Wednesday after = 03-17; back 11-10). But the page does not contain the words Vancouver, Calgary, Edmonton or Winnipeg without a visitor choosing them.
+W54 (next GROWTH fire; existing page only, so the E3 freeze holds):
+ 1. /meet/dst/: FAQ + JSON-LD 'Will my weekly call between the US and Vancouver, Calgary or Winnipeg move in March 2027?' with the dates, and one ready link that opens the checker with Los Angeles + Vancouver. Edit build_dst.py, not the built table.
+ 2. FAQ 'Why does my meeting with Vancouver, Calgary or Winnipeg show one hour late?' = short answer + links to the Google and Microsoft pages. We explain; we do not claim to fix calendars. Re-read both pages first.
+ 3. BC wording as in W31 ('As of December 2026 … no reversal has been decided'); add the page to bcrule.test.py's file list. One line in llms.txt; link from guide 22.
+ Target: FAQ present on LIVE, dates equal to zoneinfo, qa-all green. Result measure = the W46 rule (≥20 human views or ≥1 search visit by 04-11).
+AGAINST IT: nobody finds the page today, so this changes 0 views now. It is one fire, and it makes the page more specific than the help pages that fill the general query.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
