@@ -237,3 +237,4 @@
 - 2026-12-25 09:15 UTC QA: W79, a time that passes while the tab is open is no longer sent as an empty answer and called saved; lapsed.playwright.js; LIVE 83/83 incl. two-minute.
 - 2026-12-25 11:05 UTC GROWTH: W80, guide + main page titles <= 65 and descriptions <= 160, answer first; titles.test.py widened; LIVE 82/83 (notfound = short wait under load, passes alone, wait raised).
 - 2026-12-25 12:13 UTC DISTRIBUTION: W81, a guest's open tab shows the final time, new replies or a deleted poll on return; guestback.playwright.js; LIVE 84/84 incl. two-minute.
+- 2026-12-25 13:27 UTC PRODUCT: W82, guest names and poll titles are marked translate=no; translate.playwright.js; slowfinal test fixed (depended on the hour); LIVE 85/85 incl. two-minute.
