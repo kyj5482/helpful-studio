@@ -31,9 +31,22 @@ const { chromium } = require('playwright');
     await p.click('.mylist a:has-text("Book club")'); await p.waitForSelector('text=Book club'); ok(/#\/p\/bbbbbbbbbbbb$/.test(p.url()), vw + 'px link opens poll');
     await p.goto(base + '#/'); await p.waitForSelector('.mypolls'); await p.click('.mypolls summary');
     await p.click('button[aria-label^="Remove Book club"]');
-    ok(/\(1\)/.test(await p.textContent('.mypolls summary')) && !/Book club/.test(await p.textContent('.mylist')), vw + 'px × removes from list');
+    ok(/\(1\)/.test(await p.textContent('.mypolls summary')) && !/Book club/.test(await p.evaluate(() => [...document.querySelectorAll('.mylist a')].map(a => a.textContent).join())), vw + 'px × removes from list');
     ok(await p.evaluate(() => localStorage.getItem('name_bbbbbbbbbbbb') === 'Jin'), vw + 'px removal keeps vote name');
+    // W109: one slip on × lost the poll for good, also for its organizer. Undo brings it back as it was; opening the link lists it again.
+    const list = () => p.evaluate(() => [...document.querySelectorAll('.mylist a')].map(a => a.textContent)), undo = p.locator('.mylist button:has-text("Undo")');
+    const org = 'button[aria-label^="Remove Kickoff"]', before = (await list()).find(x => /Kickoff/.test(x)) || ''; await p.click(org);
+    ok(!(await list()).length && await undo.count() === 2 && /Removed: .*Kickoff/.test(await p.textContent('.mylist')), vw + 'px every removed poll offers Undo'); await p.screenshot({ path: out + '/mypolls-undo-' + vw + '.png' });
+    ok(await p.evaluate(() => /^Undo/.test(document.activeElement.textContent)), vw + 'px focus moves to Undo');
+    if (await undo.count()) await undo.last().press('Enter'); const back = (await list())[0] || '';
+    ok(before && back === before && /\(1\)/.test(await p.textContent('.mypolls summary')), vw + 'px Undo puts the organizer poll back as it was');
+    ok(await p.evaluate(() => /^Remove Kickoff/.test(document.activeElement.getAttribute('aria-label') || '')), vw + 'px focus back on ×');
     await p.reload(); await p.waitForSelector('.mypolls'); ok(!/Book club/.test(await p.textContent('.mypolls')), vw + 'px removal survives reload');
+    await p.goto(base + '#/p/bbbbbbbbbbbb'); await p.waitForSelector('text=Book club'); await p.goto(base + '#/'); await p.waitForSelector('.mypolls');
+    ok(/Book club/.test(await p.textContent('.mypolls')), vw + 'px opening its link lists a removed poll again');
+    // 13 hours ago on the same day is 'today', 22 hours ago is 'yesterday' (page clock 12:00 UTC = 21:00 Seoul)
+    for (const [h, word] of [[13, 'today'], [22, 'yesterday']]) { await p.evaluate(h => localStorage.setItem('myPolls', JSON.stringify([{ id: 'aaaaaaaaaaaa', title: 'Kickoff', org: true, ts: Date.now() - h * 36e5 }])), h); await p.reload(); await p.waitForSelector('.mypolls');
+      ok(new RegExp('organize · ' + word).test(await p.textContent('.mypolls')), vw + 'px opened ' + h + ' h ago reads ' + word); }
     // organizer self-delete: two taps (arm, confirm), poll gone from mock + list, local keys cleared
     await p.goto(base + '#/p/aaaaaaaaaaaa'); await p.waitForSelector('text=Delete this poll');
     await p.click('.delpoll summary'); const db = p.locator('.delpoll button');

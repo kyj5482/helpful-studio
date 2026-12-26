@@ -455,18 +455,22 @@ const MYP = {
     try { for (let i = 0; i < LS.length; i++) { const k = LS.key(i), mm = /^(org|name)_([a-z0-9]+)$/.exec(k || ''); if (mm && !l.some(x => x.id === mm[2])) l.push({ id: mm[2], title: '', ts: 0, org: mm[1] === 'org' }); } } catch {}
     let hid = []; try { hid = JSON.parse(LS.getItem('myPollsHidden') || '[]'); } catch {}
     return l.filter(x => x && /^[a-z0-9]+$/.test(x.id) && !hid.includes(x.id)).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 20); },
-  put(e) { try { const l = MYP.load().filter(x => x.id !== e.id); const old = MYP.load().find(x => x.id === e.id) || {}; l.unshift({ ...old, ...e, ts: Date.now() }); LS.setItem('myPolls', JSON.stringify(l.slice(0, 20))); } catch {} },
+  put(e) { MYP.show({ ...MYP.load().find(x => x.id === e.id), ...e, ts: Date.now() }); },
+  // Lists a poll (again), also one that was removed before.
+  show(e) { try { LS.setItem('myPollsHidden', JSON.stringify(JSON.parse(LS.getItem('myPollsHidden') || '[]').filter(x => x !== e.id))); } catch {} try { LS.setItem('myPolls', JSON.stringify([e, ...MYP.load().filter(x => x.id !== e.id)])); } catch {} },
   hide(id) { try { const h = JSON.parse(LS.getItem('myPollsHidden') || '[]'); h.push(id); LS.setItem('myPollsHidden', JSON.stringify(h.slice(-50))); LS.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } catch {} },
 };
 function myPollsCard() {
   const list = MYP.load(); if (!list.length) return null;
   const ul = el('ul', { class: 'mylist' });
-  const ago = ts => { if (!ts) return ''; const d = Math.round((Date.now() - ts) / 864e5); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
-  const draw = () => { const l = MYP.load(); ul.replaceChildren(...l.map(x => el('li', {},
-    el('a', { href: '#/p/' + x.id }, el('b', {}, x.title ? asis(x.title) : 'Untitled poll'), el('span', { class: 'mymeta' }, [x.org ? 'You organize' : 'You answered', x.final ? 'final time set' : '', ago(x.ts)].filter(Boolean).join(' · '))),
-    el('button', { type: 'button', class: 'myx', 'aria-label': 'Remove ' + (x.title || 'poll') + ' from this list', title: 'Remove from this list', onclick: () => { MYP.hide(x.id); toast('Removed from this list'); if (!MYP.load().length) box.remove(); else { draw(); sum.textContent = 'Your polls on this device (' + MYP.load().length + ')'; } } }, '×')))); };
-  const sum = el('summary', {}, 'Your polls on this device (' + list.length + ')');
-  const box = el('div', { class: 'card mypolls' }, el('details', {}, sum, ul, el('p', { class: 'hint' }, 'Saved only in this browser. No account needed. Removing a poll here does not delete it.')));
+  const day0 = t => new Date(t).setHours(0, 0, 0, 0), ago = ts => { if (!ts) return ''; const d = Math.round((day0(Date.now()) - day0(ts)) / 864e5); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+  // W109: × took a poll off for good with one tap, and an organizer has no other way back to it. The row stays as 'Removed · Undo' until the page is left.
+  const off = new Set(), sum = el('summary'), flip = (x, i) => { off.delete(x.id) ? MYP.show(x) : (off.add(x.id), MYP.hide(x.id)); draw(); ul.children[i].querySelector('button').focus({ preventScroll: true }); };
+  const draw = () => { sum.textContent = 'Your polls on this device (' + (list.length - off.size) + ')'; ul.replaceChildren(...list.map((x, i) => { const n = x.title || 'poll', b = (o, t) => el('button', { type: 'button', ...o, onclick: () => flip(x, i) }, t);
+    return off.has(x.id) ? el('li', { class: 'myoff' }, el('span', { class: 'hint' }, 'Removed: ', asis(n)), b({ class: 'linkb', 'aria-label': 'Undo removing ' + n }, 'Undo')) : el('li', {},
+      el('a', { href: '#/p/' + x.id }, el('b', {}, x.title ? asis(x.title) : 'Untitled poll'), el('span', { class: 'mymeta' }, [x.org ? 'You organize' : 'You answered', x.final ? 'final time set' : '', ago(x.ts)].filter(Boolean).join(' · '))),
+      b({ class: 'myx', 'aria-label': 'Remove ' + n + ' from this list', title: 'Remove from this list' }, '×')); })); };
+  const box = el('div', { class: 'card mypolls' }, el('details', {}, sum, ul, el('p', { class: 'hint' }, 'Saved only in this browser. No account needed. Removing a poll here does not delete it. Open its link to list it again.')));
   draw(); return box;
 }
 
@@ -841,7 +845,6 @@ async function render() {
   // W75: chat and mail apps glue the text around a link to it ('…abc.', '…abc)', '…abc에서'). The guest then got the empty 'make a poll' form. Read the id, drop the rest, also behind the organizer key.
   if (q.get('o')) q.set('o', q.get('o').match(/^[a-z0-9]*/i)[0]);
   if (m && path !== m[0]) history.replaceState(null, '', '#' + m[0] + (qs ? '?' + qs : ''));
-  $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('span', { class: 'sk w60' }), el('span', { class: 'sk w90' }), el('span', { class: 'sk w40' }), el('span', { class: 'sk blk' })));
   if (m) $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('i'), el('i'), el('i')));
   const view = m ? await viewPoll(m[1], q, () => my === turn) : poll ? loadFail({ gone: 1 }) : viewHome();
   if (my !== turn) return false;
