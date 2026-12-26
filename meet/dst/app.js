@@ -49,3 +49,5 @@ q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){hl+=e.key==='ArrowDow
 document.querySelectorAll('.try').forEach(a=>a.addEventListener('click',()=>{const t=$('tool');t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true});t.scrollIntoView()}));
 addEventListener('hashchange',()=>{read();draw()});
 read();draw();$('tool').hidden=false;document.querySelector('.nostart')?.remove();
+// W114: works offline like the clock: the shared /meet/ service worker keeps this page too, also for a visitor who only ever opens this one. Guard: pwa.playwright.js
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').then(r=>{const w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage('refresh')}).catch(()=>{})});
