@@ -31,7 +31,7 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
     for (const [qs, how] of [['', 'same browser'], ['?as=Ann', 'personal link']]) for (const [n, i] of [[5, 13], [7, 19]]) await step('back', async () => {
       await open(n, qs, [i]); await settle(); const s = await st(i), y = await p.evaluate(() => scrollY);
       ok(s.mine && s.in && y === 0, w + ' ' + n + ' days, back by ' + how + ': the saved time is visible, page not moved down ' + JSON.stringify(s));
-      if (s.x > 4) ok(/left or right|Swipe back/.test(s.hint), w + ' the hint tells of the earlier days: ' + s.hint);
+      if (s.x > 4) ok(/left or right|(Swipe|Scroll) back/.test(s.hint), w + ' the hint tells of the earlier days: ' + s.hint);
       if (S && n === 5 && !qs) { await p.locator('.days').scrollIntoViewIfNeeded(); await p.screenshot({ path: S + '/back-' + w + '.png' }); } });
     await step('back day 1', async () => { await open(5, '', [1, 13]); await settle(); ok((await st(1)).x === 0, w + ' back with a saved time on the first day too: nothing moves'); });
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways page overflow'); ok(!errs.length, w + ' no page errors ' + errs.join()); await c.close();
