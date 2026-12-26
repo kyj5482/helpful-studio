@@ -686,3 +686,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-26 09:10 UTC QA (W99), organizer who deletes a poll and reads what happens to the data, 390 + 1000:
   Leak: the panel and the privacy page promised instant erasure; the host keeps a 7-day restore history.
   Fix: both say so in plain words. Guard: thirdparty.test.py (FAIL on the old text, PASS after).
+- 2026-12-26 11:12 UTC GROWTH/W101: a guest opens a poll link and our script does not start (off, or a file fails), 390 + 1000:
+  Leak: only the organizer's intro, no poll and no reason; the clock had dead buttons, the note box a Send that went nowhere.
+  Fix: a plain message (at once, or after 6 s). Guard: noscript.playwright.js (FAIL on old LIVE, PASS after). Open: the h1 above it still speaks to organizers.
