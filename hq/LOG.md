@@ -11,4 +11,4 @@
 - 2026-12-26 02:12 UTC DISTRIBUTION: W93, long one-word meeting names no longer widen the poll page on phones; .ics ends with a line break; longword.playwright.js; LIVE 94/94 incl. two-minute.
 - 2026-12-26 03:09 UTC PRODUCT: W94, Hebrew and Arabic names and titles keep their reading order on the page and in copied email/chat text; rtlname.playwright.js; LIVE 95/95 incl. two-minute.
 - 2026-12-26 04:10 UTC QA: W95, pages print and save as PDF properly (buttons, shaded times, day/night bars, whole tables, no bar over the text); print.playwright.js; LIVE 96/96.
-- 2026-12-26 05:10 UTC PLANNER: PLAN §66, assistant tool directories checked (crowded, no user numbers, 0 DAU counted); W96 = one capped experiment; no prune; docs only.
+- 2026-12-26 04:58 UTC PLANNER: PLAN §66, assistant tool directories checked (crowded, no user numbers, 0 DAU counted); W96 = one capped experiment; no prune; docs only.
