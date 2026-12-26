@@ -36,4 +36,9 @@ for m in re.findall(r"[^.>\"]*\bstore only\b[^.<\"]*", (R / "meet/index.html").r
 for f in ["hq/marketing/START-HERE.md", *[str(p.relative_to(R)) for p in sorted((R / "hq/marketing/blog").glob("*.md"))]]:
     for m in re.findall(r"(?:Overlap|It) stores (?!no )[^.]*\.", (R / f).read_text()):
         if "organizer" not in m: print(f"FAIL {f}: storage claim omits the organizer's time zone: {m[:90]}"); fails += 1
+# W99 12-26: D1 Time Travel is always on (7 days on the free plan, 30 on paid: update both texts if the plan ever changes), so "erased immediately" was not true.
+app = (R / "meet/app.js").read_text(); squash = " ".join(priv.split())
+for where, text in (("privacy page", squash), ("delete panel in meet/app.js", next((l for l in app.splitlines() if "Removes the poll" in l), ""))):
+    if not re.search(r"restore history.{0,160}7 days", text): print(f"FAIL {where} does not say that the host's restore history keeps deleted polls for up to 7 days"); fails += 1
+    if re.search(r"(erased|removes?)[^.]{0,60}from our server (immediately|now)", text, re.I): print(f"FAIL {where} claims instant erasure from our server"); fails += 1
 print(f"thirdparty: {len(hosts)} host(s), {fails} fail(s)"); sys.exit(1 if fails else 0)
