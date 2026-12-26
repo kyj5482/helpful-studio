@@ -249,3 +249,4 @@
 - 2026-12-26 00:20 UTC QA: W91, main buttons on home, pair, city and feedback pages keep an edge in Windows high contrast; [style-only] commits do not move sitemap dates; twicehour + guestzone tests steadier under load; LIVE 91/92 (guestzone = load, 2/2 PASS alone after the fix).
 - 2026-12-26 01:06 UTC GROWTH: W92, guides fit a phone (4 were too wide), show author + published/updated dates, complete Article data; guides.playwright.js; LIVE 93/93 incl. two-minute.
 - 2026-12-26 02:12 UTC DISTRIBUTION: W93, long one-word meeting names no longer widen the poll page on phones; .ics ends with a line break; longword.playwright.js; LIVE 94/94 incl. two-minute.
+- 2026-12-26 03:09 UTC PRODUCT: W94, Hebrew and Arabic names and titles keep their reading order on the page and in copied email/chat text; rtlname.playwright.js; LIVE 95/95 incl. two-minute.

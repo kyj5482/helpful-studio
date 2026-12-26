@@ -683,3 +683,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-26 08:09 UTC PRODUCT/W98: a visitor in Berlin with a German browser makes a poll, answers one, opens the final card, the clock and the daylight saving checker; 390/1000; screenshots read (local build).
   Leak: every time was AM/PM (12 AM = midnight is easy to misread for a 24-hour reader).
   Fix: times follow the browser's clock style. Guard: clock24.playwright (FAIL pre-fix, PASS fix). Open: no manual switch; quick times wrap to 2 rows at 390 in 24-hour mode; not tried on a real phone.
+- 2026-12-26 09:10 UTC QA (W99), organizer who deletes a poll and reads what happens to the data, 390 + 1000:
+  Leak: the panel and the privacy page promised instant erasure; the host keeps a 7-day restore history.
+  Fix: both say so in plain words. Guard: thirdparty.test.py (FAIL on the old text, PASS after).
