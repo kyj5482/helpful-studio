@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""W111 guard: hours and gaps written in guide SENTENCES (guidetables.test.py covers only tables) equal the real time zone rules.
+Usage: python3 meet/guidetext.test.py   (reads the repo, no network)
+Each claim quotes the guide. A quote that is no longer in the guide FAILS: update the claim together with the sentence.
+A new sentence with converted hours needs a line here; this test cannot find sentences nobody listed."""
+import sys, datetime as dt
+from pathlib import Path
+from zoneinfo import ZoneInfo
+R = Path(__file__).resolve().parent.parent / 'hq/marketing/blog'
+Z = {k: ZoneInfo(v) for k, v in dict(HNL='Pacific/Honolulu', LA='America/Los_Angeles', CHI='America/Chicago', NY='America/New_York', SP='America/Sao_Paulo', LON='Europe/London', BER='Europe/Berlin',
+ CAI='Africa/Cairo', ACC='Africa/Accra', LOS='Africa/Lagos', JNB='Africa/Johannesburg', NBO='Africa/Nairobi', DXB='Asia/Dubai', BOM='Asia/Kolkata', SIN='Asia/Singapore', PER='Australia/Perth',
+ SEL='Asia/Seoul', TYO='Asia/Tokyo', SYD='Australia/Sydney', AKL='Pacific/Auckland').items()}
+W, S, G, G2, C = (2027, 1, 12), (2027, 7, 13), (2027, 3, 16), (2027, 11, 2), (2027, 4, 13)  # winter, summer, US-Europe gap weeks, Cairo's five weeks
+# (guide number, quote, [(date, 'CITY hour CITY hour …')]) : 24-hour local times, +1 / -1 = next / previous day
+T = [(22, 'A 9 AM Honolulu call is 11 AM in Los Angeles in winter but noon in summer', [(W, 'HNL 9 LA 11'), (S, 'HNL 9 LA 12')]),
+ (16, '9 AM in Los Angeles is 12 PM in New York and 5 PM in London', [(W, 'LA 9 NY 12 LON 17')]),
+ (27, 'A Tuesday 9:00 AM meeting in Tokyo is Monday 4:00 PM in Los Angeles (winter)', [(W, 'TYO 9 LA 16-1')]),
+ (29, '9:00 AM in London is 2:30 PM in Mumbai in winter', [(W, 'LON 9 BOM 14:30')]),
+ (30, '8-9 AM São Paulo is 8-9 PM Tokyo the same day, and 8-9 PM São Paulo is 8-9 AM Tokyo the next day', [(d, x) for d in (W, S) for x in ('SP 8 TYO 20', 'SP 20 TYO 8+1')]),
+ (30, 'A 9 AM New York slot is 11 PM in Tokyo', [(W, 'NY 9 TYO 23')]),
+ (31, '9 AM London is 6 PM Tokyo in winter; 11 AM London is 8 PM', [(W, 'LON 9 TYO 18'), (W, 'LON 11 TYO 20')]),
+ (31, 'a standing 9 AM London call is 5 PM in Tokyo in summer but 6 PM in winter', [(S, 'LON 9 TYO 17'), (W, 'LON 9 TYO 18')]),
+ (32, '9 AM Berlin = 3 AM New York, midnight Los Angeles', [(d, 'BER 9 NY 3 LA 0') for d in (W, S)]),
+ (32, 'A single 8 AM Los Angeles call (5 PM Berlin)', [(d, 'LA 8 BER 17') for d in (W, S)]),
+ (32, '9 AM to 12 PM Chicago, which is 3 PM to 6 PM London', [(d, x) for d in (W, S) for x in ('CHI 9 LON 15', 'CHI 12 LON 18')]),
+ (32, '3 PM in Berlin, Paris, Madrid, Rome and Amsterdam for most of the year, and 2 PM during the March and October gap weeks', [(W, 'NY 9 BER 15'), (S, 'NY 9 BER 15'), (G, 'NY 9 BER 14'), (G2, 'NY 9 BER 14')]),
+ (33, '"Tue 2 PM Los Angeles / Wed 9 AM Sydney" in January', [(W, 'LA 14 SYD 9+1')]),
+ (33, 'From Los Angeles, 2 PM to 6 PM matches 9 AM to 1 PM in Sydney from November to March', [(W, 'LA 14 SYD 9+1'), (W, 'LA 18 SYD 13+1')]),
+ (33, 'therefore means 6 PM in New York and 8 AM in Sydney', [(S, 'NY 18 SYD 8+1')]),
+ (34, '7 PM in London is 8 AM the next morning in Auckland', [(W, 'LON 19 AKL 8+1')]),
+ (34, '8 AM London = 7 PM Auckland, same day', [(S, 'LON 8 AKL 19')]),
+ (34, 'London 9 to 11 AM is 4 to 6 PM in Perth', [(S, 'LON 9 PER 16'), (S, 'LON 11 PER 18')]),
+ (35, '9 to 10:30 AM in Mumbai is 4:30 to 6 PM in Auckland; from April to September, 9 to 11:30 AM in Mumbai is 3:30 to 6 PM in Auckland', [(W, 'BOM 9 AKL 16:30'), (W, 'BOM 10:30 AKL 18'), (S, 'BOM 9 AKL 15:30'), (S, 'BOM 11:30 AKL 18')]),
+ (35, 'Tokyo noon is 2 PM in Sydney from October to March and 1 PM from April to September', [(W, 'TYO 12 SYD 14'), (S, 'TYO 12 SYD 13')]),
+ (36, 'call at 10 AM London is noon in Cairo most of the year but 11 AM in those five weeks', [(W, 'LON 10 CAI 12'), (S, 'LON 10 CAI 12'), (C, 'LON 10 CAI 11')]),
+ (36, '9 to 10 AM in New York is 5 to 6 PM in Dubai', [(S, 'NY 9 DXB 17')]),
+ (37, 'for those weeks the window grows to two hours: 9 to 11 AM in San Francisco, which is 4 to 6 PM in London', [(d, x) for d in (G, G2) for x in ('LA 9 LON 16', 'LA 11 LON 18')]),
+ (37, 'alternate 6:30 AM New York / 7:30 PM Singapore with 8 AM New York / 9 PM Singapore (London is 11:30 AM or 1 PM', [(W, 'NY 6:30 LON 11:30 SIN 19:30'), (W, 'NY 8 LON 13 SIN 21')]),
+ (37, '9 AM in San Francisco is 4 PM in London and 10 AM works too', [(d, x) for d in (G, G2) for x in ('LA 9 LON 16', 'LA 10 LON 17')]),
+ (38, 'is 10 AM in Accra, noon in Johannesburg and 1 PM in Nairobi every week of the year', [(d, 'LOS 11 ACC 10 JNB 12 NBO 13') for d in (W, S)]),
+ (38, '8 AM in Los Angeles is 4 PM in Lagos in summer and 5 PM in winter', [(S, 'LA 8 LOS 16'), (W, 'LA 8 LOS 17')])]
+# (guide, quote, [(date, city, city, hours the second is ahead)])
+A = [(22, '2 hours behind Los Angeles and 5 hours behind New York from November to mid-March, and 3 hours behind Los Angeles and 6 hours behind New York', [(W, 'HNL', 'LA', 2), (W, 'HNL', 'NY', 5), (S, 'HNL', 'LA', 3), (S, 'HNL', 'NY', 6)]),
+ (37, '(9 hours ahead of London instead of 11, and 14 ahead of New York instead of 16)', [(S, 'LON', 'SYD', 9), (W, 'LON', 'SYD', 11), (S, 'NY', 'SYD', 14), (W, 'NY', 'SYD', 16)]),
+ (37, 'New York and Singapore are 12 or 13', [(S, 'NY', 'SIN', 12), (W, 'NY', 'SIN', 13)]),
+ (37, 'Los Angeles and Sydney (17 to 19 hours) share two to four', [(S, 'LA', 'SYD', 17), (W, 'LA', 'SYD', 19)])]
+bad = n = 0
+def ck(at, want, got):
+    global bad, n; n += 1
+    if want != got: bad += 1; print(f'FAIL  {at}: guide says {got}, real {want}')
+def text(g): return next(R.glob(f'{g}-*.md')).read_text().replace('**', '')
+for g, q, _ in T + A: ck(f'guide {g}: quote "{q[:60]}…" is in the guide', True, q in text(g))
+for g, q, L in T:
+    for d, s in L:
+        p = s.split(); h = lambda v: [int(x) for x in (v.split(':') + ['0'])[:2]]
+        t = dt.datetime(*d, *h(p[1]), tzinfo=Z[p[0]])
+        for c, v in zip(p[2::2], p[3::2]):
+            v, off = (v[:-2], int(v[-2:])) if len(v) > 2 and v[-2] in '+-' else (v, 0); x = t.astimezone(Z[c])
+            ck(f'guide {g} "{q[:60]}…" {d} {c}', (x.hour, x.minute, (x.date() - t.date()).days), (*h(v), off))
+off = lambda c, d: dt.datetime(*d, 12, tzinfo=dt.timezone.utc).astimezone(Z[c]).utcoffset().total_seconds() / 3600
+for g, q, L in A:
+    for d, a, b, v in L: ck(f'guide {g} "{q[:60]}…" {d} {a}→{b}', off(b, d) - off(a, d), v)
+# The rule of guide 37: whole-hour gaps of 9 to 15 share nothing inside 9 to 18, gaps up to 8 and above 15 share at least one hour
+q = 'If any two cities are 9 to 15 hours apart, those two share none'; ck('guide 37 rule', True, q in text(37))
+for k in range(24): ck(f'guide 37 rule, gap {k} h', max(0, 9 - k) + max(0, k - 15) == 0, 9 <= k <= 15)
+print(f"{'FAIL' if bad else 'PASS'}  guidetext: {n} checks, {bad} wrong"); sys.exit(bool(bad))
