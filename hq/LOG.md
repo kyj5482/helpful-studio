@@ -8,3 +8,4 @@
 - 2026-12-26 17:15 UTC DISTRIBUTION: nothing queued; W107, guide hour tables recomputed by guidetables.test.py (0 wrong); W108, city hub tables fit a phone, times no longer split; hubphone.playwright.js; LIVE 107/107
 - 2026-12-26 18:15 UTC PRODUCT: W109, a poll removed from 'Your polls on this device' can be put back (Undo, or open its link); 'yesterday' follows the calendar; mypolls.playwright.js widened; LIVE 107/107
 - 2026-12-26 19:25 UTC QA: W110, marked hours that are a guest's Saturday/Sunday are named, one tap unmarks them; weekend.playwright.js; year-change walk clean; LIVE 108/108
+- 2026-12-26 20:15 UTC PLANNER (short check): no change to PLAN §66; W111, 7 wrong time sentences in 3 guides fixed, sentence claims recomputed by guidetext.test.py; LIVE 109/109
