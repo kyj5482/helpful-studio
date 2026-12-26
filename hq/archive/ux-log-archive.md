@@ -698,3 +698,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-26 14:13 UTC QA/W104: a guest opens a poll with 200 times over 14 days, 390 + 1000 (faked API; screenshots read, local build):
   Leak: days off the screen needed a swipe; with a mouse there was no visible way, and dragging marks times. Same in the organizer grid.
   Fix: ‹ › buttons that move by the days in view. Guard: daypager.playwright.js (FAIL on old LIVE, PASS after). Open: not tried on a real phone or mouse.
+- 2026-12-26 15:10 UTC PLANNER/W105: an organizer opens a poll with 200 times that two guests said yes to, 390 + 1000 (faked API; screenshots read, local build):
+  Leak: 'Best times so far' stopped at 5 without a word, all 5 on the first day, and it is the only place to pick a final time: 195 times could not be picked.
+  Fix: a line with the number of ties or times with a yes + 'Show 10 more times'. Guard: manybest.playwright.js (FAIL on old LIVE, PASS after). Open: all 200 take 20 presses; no day filter; not tried on a real phone.

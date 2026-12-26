@@ -256,3 +256,4 @@
 - 2026-12-26 07:09 UTC DISTRIBUTION: nothing queued; W97, daylight saving checker: quick times (4 PM in 3 taps, was 14), removing a city no longer focuses the search box; dsttaps.playwright.js; LIVE 98/98.
 - 2026-12-26 08:09 UTC PRODUCT: W98, 24-hour browsers see 15:00 instead of 3 PM in the poll, clock and daylight saving checker; clock24.playwright.js; LIVE 99/99.
 - 2026-12-26 09:10 UTC QA/TRUST: W99, privacy page + delete panel now say the host's restore history keeps deleted polls up to 7 days; guard in thirdparty.test.py; LIVE 99/99.
+- 2026-12-26 10:06 UTC PLANNER short check: W100, 'reviewed by a human' removed (no such step exists); guard in thirdparty.test.py; LIVE 99/99.

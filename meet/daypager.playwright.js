@@ -16,13 +16,15 @@ const { chromium } = require('playwright');
       return send({ poll: { id: ID, title: 'Quarterly planning', slots: T, duration: 60, finalSlot: null, orgTz: 'America/Los_Angeles' }, votes: put ? [{ name: put.name, tz: put.tz, slots: put.slots }] : [] }); });
     const step = async (n, f) => { try { await f(); } catch (e) { ok(false, w + ' ' + n + ': ' + e.message.split('\n')[0]); } };
     const L = p.getByRole('button', { name: 'Later days' }), E = p.getByRole('button', { name: 'Earlier days' }), off = async x => await x.getAttribute('aria-disabled') === 'true';
+    // The button can turn off between our look and the press (a late scroll event); Playwright then waits for it for ever. That is the end of the strip, not a failure (12-26, W113).
+    const press = async x => { try { await x.click({ timeout: 3000 }); } catch (e) { if (!(await off(x))) throw e; } };
     // days completely in view, by index; the organizer grid has a fixed hour column on the left
     const view = (box, head) => p.evaluate(([box, head]) => { const g = document.querySelector(box), r = g.getBoundingClientRect(), hs = [...g.querySelectorAll(head)], lead = head === 'h3' ? 0 : g.querySelector('.agrid, div').firstChild.offsetWidth; return hs.map((h, i) => [i, h.getBoundingClientRect()]).filter(([, b]) => b.left >= r.left + lead - 2 && b.right <= r.right + 2).map(x => x[0]); }, [box, head]);
     const walk = async (n, box, head, days) => {
       const seen = new Set(await view(box, head)); ok(await off(E) && !(await off(L)), w + ' ' + n + ': starts at the first day, only › is active'); let k = 0;
-      while (!(await off(L)) && k++ < 20) { await L.click(); await p.waitForTimeout(120); (await view(box, head)).forEach(i => seen.add(i)); }
+      while (!(await off(L)) && k++ < 20) { await press(L); await p.waitForTimeout(120); (await view(box, head)).forEach(i => seen.add(i)); }
       ok(seen.size === days, w + ' ' + n + ': › shows every day in full (' + seen.size + '/' + days + ', ' + k + ' presses)'); ok(await L.evaluate(e => e === document.activeElement), w + ' ' + n + ': the focus stays on › at the last day');
-      const back = new Set(await view(box, head)); for (k = 0; !(await off(E)) && k < 20; k++) { await E.click(); await p.waitForTimeout(120); (await view(box, head)).forEach(i => back.add(i)); }
+      const back = new Set(await view(box, head)); for (k = 0; !(await off(E)) && k < 20; k++) { await press(E); await p.waitForTimeout(120); (await view(box, head)).forEach(i => back.add(i)); }
       ok(back.size === days && await off(E), w + ' ' + n + ': ‹ goes back over every day (' + back.size + '/' + days + ')');
       const s = await L.boundingBox(); ok(s.width >= 44 && s.height >= 44, w + ' ' + n + ': buttons are at least 44 px');
     };
@@ -30,7 +32,7 @@ const { chromium } = require('playwright');
       await p.goto(U + '#/p/' + ID); await p.waitForSelector('.slot[data-s]'); await p.waitForTimeout(200);
       if (S) await p.screenshot({ path: `${S}/daypager-guest-${w}.png` });
       await walk('guest', '.days', 'h3', 14); ok(await p.locator('.slot.mine').count() === 0, w + ' guest: moving marks nothing');
-      while (!(await off(L))) { await L.click(); await p.waitForTimeout(120); } if (S) await p.screenshot({ path: `${S}/daypager-end-${w}.png` });
+      while (!(await off(L))) { await press(L); await p.waitForTimeout(120); } if (S) await p.screenshot({ path: `${S}/daypager-end-${w}.png` });
       await p.locator('.slot').last().click(); await p.getByLabel('Your name').fill('Mina'); await p.locator('.bar button.big').click(); await p.waitForSelector('.bar .saved'); ok(put && put.slots.join() === T[199], w + ' guest: a time on the last day is saved');
     });
     await step('organizer', async () => {
