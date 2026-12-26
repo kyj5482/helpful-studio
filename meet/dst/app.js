@@ -26,7 +26,7 @@ function draw(){[...$('days').children].forEach((b,i)=>{b.className=i===day?'on'
   const q=new URLSearchParams(),gs=others.slice(0,8);q.set('tz',pin);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);$('poll').href='../?ref=dst#/?'+q}
 $('tm').onclick=()=>{min=(min+1410)%1440;changed()};$('tp').onclick=()=>{min=(min+30)%1440;changed()};
 // W97: 9 AM to 4 PM was 14 taps on +. Same quick times as the clock's converter. Removing a city must not focus #q: that opens a phone's keyboard over the answer.
-$('tq').onclick=e=>{const b=e.target.closest('button');if(b){min=+b.dataset.m;changed()}};
+document.querySelectorAll('#tq button,td,td b').forEach(b=>{if(!b.children.length)b.textContent=t24(b.textContent)});$('tq').onclick=e=>{const b=e.target.closest('button');if(b){min=+b.dataset.m;changed()}};
 async function copy(b,t){const was=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}
   catch{const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();b.focus();b.textContent=ok?'Copied ✓':'Could not copy'}
   setTimeout(()=>b.textContent=was,1800)}

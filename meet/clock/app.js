@@ -40,7 +40,7 @@ function draw(){pollLink();ownDraw();
     // W89: each part ('Sat, Jan 9 ·', '−7 h') is its own unbreakable span; lines break only between parts.
     const sm=document.createElement('small');(fmt(ms,z,{weekday:'short',month:'short',day:'numeric'})+' · UTC'+sign+Math.floor(ao/60)+(ao%60?':'+String(ao%60).padStart(2,'0'):'')+(rel?' · '+rel:'')).split(' · ').forEach((s,k,l)=>{const e=document.createElement('span');e.textContent=s+(k<l.length-1?' ·':'');if(k)sm.append(' ');sm.append(e)});ce.append(sm);
     if(editing!==z){const nb=document.createElement('button');nb.type='button';nb.className='nm';nb.textContent=names[z]?'Edit name':'+ Name';nb.setAttribute('aria-label',(names[z]?'Edit the name for ':'Add a person’s name for ')+city);nb.onclick=()=>{editing=z;draw()};ce.append(nb)}
-    const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)[0]}));
+    const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)?.[0]||''}));
     row.querySelector('i').style.left=((p.hour%24)*60+p.minute)/14.4+'%';
     if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{if(want)return swap(z);zones.splice(i,1);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
     row.dataset.z=z;box.append(row);if(editing===z)row.querySelector('.nmi').focus()});
@@ -75,7 +75,7 @@ const _draw=draw;draw=function(){
   if(n)(n.matches('button')?n:rm&&n.querySelector('.rm')||n.querySelector('.nm')).focus({preventScroll:true})};
 // Custom date/time steppers (no native date/time inputs): cv = wall-clock date + minutes in the chosen city.
 const cv=(()=>{const n=parts(Date.now(),zones[0]);return{y:n.year,m:n.month,d:n.day,min:(n.hour%24)*60+Math.round(n.minute/15)*15}})();
-function cvFmt(){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d));$('cvd').textContent=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});const h=Math.floor(cv.min/60),mi=cv.min%60;$('cvt').textContent=((h+11)%12+1)+':'+String(mi).padStart(2,'0')+(h<12?' AM':' PM');document.querySelectorAll('#cvq button').forEach(b=>{const on=+b.dataset.h*60===cv.min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
+function cvFmt(){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d));$('cvd').textContent=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});$('cvt').textContent=clockTxt(cv.min);document.querySelectorAll('#cvq button').forEach(b=>{const on=+b.dataset.h*60===cv.min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
 // W85: on a clock-change night the chosen time may come twice (cvn2 = the second one is shown) or not at all: say so above the results.
 let cvn2=0;
 function cvApply(scroll,second){cvn2=second?1:0;const r=wallAll(cv.y,cv.m,cv.d,Math.floor(cv.min/60),cv.min%60,cvz);conv={ms:r.all.length?r.all[cvn2]||r.all[0]:r.skip,z:cvz,min:cv.min,r};draw();
@@ -92,7 +92,7 @@ function cvStep(f){f();cvFmt();if(conv)cvApply(false)}
 $('cvdm').onclick=()=>cvStep(()=>cvDay(-1));$('cvdp').onclick=()=>cvStep(()=>cvDay(1));
 $('cvtm').onclick=()=>cvStep(()=>{cv.min-=30;if(cv.min<0){cv.min+=1440;cvDay(-1)}});
 $('cvtp').onclick=()=>cvStep(()=>{cv.min+=30;if(cv.min>=1440){cv.min-=1440;cvDay(1)}});
-document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cv.min=+b.dataset.h*60}));
+document.querySelectorAll('#cvq button').forEach(b=>{b.textContent=t24(b.textContent)});document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cv.min=+b.dataset.h*60}));
 // W86: a link that carries a time opens on that time, and says so on top: a clock that does not show the time now must not look as if it did.
 let linked=null;
 {const m=/^(20\d\d)-(\d\d)-(\d\d)T([01]\d|2[0-3]):([0-5]\d),([\w+\/-]+)(,2)?/.exec(new URLSearchParams(H0.slice(1)).get('at')||''),z=m&&canon(m[6]),dt=m&&new Date(Date.UTC(m[1],m[2]-1,m[3]));
