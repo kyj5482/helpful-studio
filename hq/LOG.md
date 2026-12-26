@@ -1,4 +1,3 @@
-- 2026-12-25 09:15 UTC QA: W79, a time that passes while the tab is open is no longer sent as an empty answer and called saved; lapsed.playwright.js; LIVE 83/83 incl. two-minute.
 - 2026-12-25 11:05 UTC GROWTH: W80, guide + main page titles <= 65 and descriptions <= 160, answer first; titles.test.py widened; LIVE 82/83 (notfound = short wait under load, passes alone, wait raised).
 - 2026-12-25 12:13 UTC DISTRIBUTION: W81, a guest's open tab shows the final time, new replies or a deleted poll on return; guestback.playwright.js; LIVE 84/84 incl. two-minute.
 - 2026-12-25 13:27 UTC PRODUCT: W82, guest names and poll titles are marked translate=no; translate.playwright.js; slowfinal test fixed (depended on the hour); LIVE 85/85 incl. two-minute.
@@ -11,3 +10,4 @@
 - 2026-12-25 22:08 UTC DISTRIBUTION: nothing queued; W89, world clock rows keep each part of the small text whole and line up ('+ Name', ✕); clockrows.playwright.js; LIVE 91/91 incl. two-minute.
 - 2026-12-25 23:10 UTC PRODUCT: W90, Windows high contrast mode shows what is chosen and where the buttons are (/meet/, clock, /meet/dst/); contrast.playwright.js; LIVE 91/92 incl. two-minute, the 1 = the new test itself, fixed, 4/4 PASS alone.
 - 2026-12-26 00:20 UTC QA: W91, main buttons on home, pair, city and feedback pages keep an edge in Windows high contrast; [style-only] commits do not move sitemap dates; twicehour + guestzone tests steadier under load; LIVE 91/92 (guestzone = load, 2/2 PASS alone after the fix).
+- 2026-12-26 01:06 UTC GROWTH: W92, guides fit a phone (4 were too wide), show author + published/updated dates, complete Article data; guides.playwright.js; LIVE 93/93 incl. two-minute.
