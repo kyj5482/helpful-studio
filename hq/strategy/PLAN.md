@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-25 05:00 UTC; read §54, §63, §64 and §65 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§62) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-26 05:10 UTC; read §54, §64, §65 and §66 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§63) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,26 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 63. Review 2026-12-24 04:57 UTC (12-23 8:55 PM PT Wed) — PLANNER: a real, current need our checker already answers but our page never names
-(§60 moved to hq/archive/PLAN-reviews.md.)
-Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI row 12-24: real polls 7d 0, votes 0; 12-23 = 0 human views, streak 4 (last 12-19); Crawlers none.
-W41 (12-24): kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Same as 12-23. IndexNow: /meet/dst/ was sent at its first deploy (12-23 21:03 UTC), status 200. 200 = received, not indexed.
-FOUND (pages read, 12-24): Canada's change on 2026-11-01 put calendar entries one hour late.
- - Google has a user help page and an admin page only for this: events made before the rule change (BC 07-20, Alberta 09-08, Manitoba mid-October) show 1 h late from 11-01. It says it moves most of them back itself, but not series with exceptions, nor invitations from Outlook users.
- - Microsoft: calendars and existing series need the new zones 'Pacific Time (British Columbia)', 'Mountain Time (Alberta)', 'Manitoba'.
- - Calendly thread (859 views, 22 replies, from 07-08): BC treated as US Pacific; staff announced a BC fix 09-30, an Alberta zone was still pending then; one user reported a new problem 10-17. Current state NOT checked.
-WHY IT MATTERS HERE: part one (broken old entries) is served by Google and Microsoft. Part two is not: on 2027-03-14 the US moves and these provinces do not, so weekly US–Canada calls move by one hour, many for the first time.
- LIVE check, /meet/dst/ at 390 px: Los Angeles+Vancouver, both ways round, and New York+Winnipeg+Edmonton are right (first Wednesday after = 03-17; back 11-10). But the page does not contain the words Vancouver, Calgary, Edmonton or Winnipeg without a visitor choosing them.
-W54 (next GROWTH fire; existing page only, so the E3 freeze holds):
- 1. /meet/dst/: FAQ + JSON-LD 'Will my weekly call between the US and Vancouver, Calgary or Winnipeg move in March 2027?' with the dates, and one ready link that opens the checker with Los Angeles + Vancouver. Edit build_dst.py, not the built table.
- 2. FAQ 'Why does my meeting with Vancouver, Calgary or Winnipeg show one hour late?' = short answer + links to the Google and Microsoft pages. We explain; we do not claim to fix calendars. Re-read both pages first.
- 3. BC wording as in W31 ('As of December 2026 … no reversal has been decided'); add the page to bcrule.test.py's file list. One line in llms.txt; link from guide 22.
- Target: FAQ present on LIVE, dates equal to zoneinfo, qa-all green. Result measure = the W46 rule (≥20 human views or ≥1 search visit by 04-11).
-AGAINST IT: nobody finds the page today, so this changes 0 views now. It is one fire, and it makes the page more specific than the help pages that fill the general query.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
-Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
-
 ## 64. Review 2026-12-24 09:55 UTC (12-24 1:55 AM PT Thu) — PLANNER: what a launch post is worth (peer data), so what we should expect from ours
 (§61 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. No new KPI data since §63 (row 12-24: real polls 7d 0; 12-23 = 0 human views, streak 4; Crawlers none). The 05:56 kpi run log prints today's partial views too: none so far.
@@ -113,5 +93,24 @@ WHAT CHANGES:
  3. '1 listing' in the range notes is no longer a planning assumption: pair/guides 50–500 depends on Google indexing alone, still a guess.
 W76 (next DISTRIBUTION fire): the same check for the other steps BEFORE the Jan 5–7 window: read the current rules of r/SideProject, GeekNews Show GN and Show HN from their own pages and compare them with our drafts (links, tags, new-account limits, text written with AI help). Target: every remaining kit step has a rule source + date, or says 'rules not readable from here'. Drafts only; nobody posts.
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 66. Review 2026-12-26 05:10 UTC (12-25 9:10 PM PT Fri) — PLANNER: is there a repeatable channel that does not wait for Google? AI-assistant tool directories, checked for the first time
+(§63 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot. KPI re-run 04:56: real polls 7d 0, votes 0; 12-25 = 0 human views, streak 6 (last 12-19); Crawlers none.
+W41 (12-26): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 … 12-25. Not Google.
+QUESTION: search and guests are both at 0. Assistants (ChatGPT, Claude) can call outside tools ('MCP servers') listed in public directories. Could that bring people to Overlap?
+EVIDENCE (read 12-26):
+ - Crowded: a few name searches in the official MCP Registry already show at least 11 poll/availability servers (colleague, whenly, overlap.notdown-app, pollendar, doodates, timergy, datepoll, date-poll.zovo, strawpoll, pollunit, 42min) and several time zone meeting finders (mobayilo, timeofmeeting, theluckystrike, zovo). One of them is also called 'overlap'.
+ - Use: no public user numbers found for any of them. Only proxy: Timergy's npm package, 281–1,352 downloads a month since March 2026; downloads include robots, so this is not people.
+ - Search effect of a listing: whenly.notdown-app.workers.dev has been in the registry since at least 2026-09-04, and our search tool shows 0 pages for that host. One case only; it does not promise us links or indexing.
+ - Entry: Claude directory = any paid Claude plan, automatic scan, then listed as 'Community' (claude.com docs). ChatGPT = identity verification + domain challenge. Official registry = GitHub login; no review step mentioned on the page read. All three publish under the founder's identity, so they need the founder's yes.
+WHAT THIS MEANS: a weak, unproven channel. No DAU is planned from it. But it is the only channel found so far that agents can prepare completely, costs $0, and leaves the founder one step. The other use of a fire today is rarer and rarer edge cases for 0 visitors.
+W96 (one PRODUCT fire, HARD CAP one fire): a small MCP endpoint (/mcp) on our existing Worker with two read-only tools: (1) best meeting hours for given cities + date (DST-aware, says who would be asleep); (2) a prefilled /meet/ link the person opens and finishes alone. The server stores nothing, takes no names or emails, creates no poll; same rate limit idea as the API; tool titles + read-only marks. New source word 'mcp' in the 4 ref lists (v.js, meet/app.js, meet-api/worker.js, report.py if it lists them), Trust review + privacy page line in the same commit. Our difference to show in the answer: comfortable hours per person, clock-change warning.
+ Pass = tests for both tools (hours compared with the pair pages), qa-all LIVE, two-minute PASS. If it does not fit in one fire: stop, revert, write why.
+ NOT allowed without the founder's yes: any registry or directory listing. That ask comes only after W96 works AND after the Jan 5–7 ask (W58), never as a third ask.
+ Kill rule: 30 days after a listing, fewer than 20 human views with ref=mcp → remove the endpoint. No yes by 02-15 → remove it too.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; assistants: no basis for a number, counted as 0; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
