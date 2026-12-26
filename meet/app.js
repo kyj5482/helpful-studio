@@ -248,7 +248,7 @@ function viewHome() {
     Object.assign(st, { tz: d.tz, guests: d.guests, step: d.step, dur: d.dur, allHours: d.allHours, touched: d.touched && on.length > 0, avail: new Set(av) }); again = d.title; d.nick.forEach(([z, n]) => { if (n) NICK[z] = n; else delete NICK[z]; }); back = on; } } catch {}
   const fromLink = !back && st.guests.length > 0;
   const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, dir: 'auto', id: 'title', value: again, 'aria-label': 'Meeting name (optional)' });
-  const summary = el('p', { class: 'hint' }), miss = el('p', { class: 'anote miss', role: 'status', hidden: true }), many = el('div', { class: 'anote miss many', role: 'status', hidden: true }), msg = el('p', { class: 'err', role: 'alert' });
+  const summary = el('p', { class: 'hint' }), miss = el('p', { class: 'anote miss', role: 'status', hidden: true }), many = el('div', { class: 'anote miss many', role: 'status', hidden: true }), wknd = miss.cloneNode(), msg = el('p', { class: 'err', role: 'alert' });
   const fmtH = h => t24((Math.floor(h / 60) % 12 || 12) + (h % 60 ? ':' + String(h % 60).padStart(2, '0') : '') + (h / 60 % 24 < 12 ? ' AM' : ' PM'));
   const seg = (opts, get, set) => { const w = el('div', { class: 'seg', role: 'group' }); const paint = () => [...w.children].forEach((b, i) => { b.classList.toggle('on', opts[i][0] === get()); b.setAttribute('aria-pressed', opts[i][0] === get()); }); opts.forEach(([v, t]) => w.append(el('button', { type: 'button', onclick: () => { set(v); paint(); refresh(true); } }, t))); paint(); return w; };
   const dur = (() => { const val = el('output', { class: 'stval', 'aria-live': 'polite' }); const mk = (t, d, lab) => el('button', { type: 'button', class: 'stb', 'aria-label': lab, onclick: () => { st.dur = Math.max(15, Math.min(240, st.dur + d)); paint(); refresh(true); } }, t);
@@ -406,9 +406,15 @@ function viewHome() {
     return [over.length ? 'No time is left on ' + f(over) + (st.allHours ? '' : t24(' between 6a and 11p')) + '. Pick a later day.' : '', rest.length ? 'No time is marked on ' + f(rest) + ', so guests will not see ' + (rest.length > 1 ? 'those days' : 'that day') + '. Mark a time in the grid to offer ' + (rest.length > 1 ? 'them.' : 'it.') : ''].filter(Boolean).join(' '); };
   // W103: three weeks of half-hour starts are 225 times. The API takes 200, and the page said so only after Create ('Too many options (225). Remove some.').
   const MAXS = 200, tooMany = n => n + ' times are marked, but a poll can hold ' + MAXS + '. Unmark at least ' + (n - MAXS) + (st.step === 30 ? ', pick fewer days, or offer full hours only.' : ' or pick fewer days.');
-  function manyUpd(n) { const t = n > MAXS ? tooMany(n) : ''; many.hidden = !t; if ((many.dataset.t || '') === t) return; many.dataset.t = t; msg.textContent = '';
-    many.replaceChildren(...(t ? [el('span', {}, t), st.step === 30 ? el('button', { type: 'button', class: 'chipb', onclick: () => { stepS.firstChild.click(); go.focus({ preventScroll: true }); } }, 'Use full hours only') : ''].filter(Boolean) : [])); }
-  function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur), t = missing(s.on); if (miss.textContent !== t) miss.textContent = t; miss.hidden = !t; manyUpd(n);
+  const noteUpd = (box, t, label, act) => { box.hidden = !t; if ((box.dataset.t || '') === t) return; box.dataset.t = t; msg.textContent = '';
+    box.replaceChildren(...(t ? [el('span', {}, t), label ? el('button', { type: 'button', class: 'chipb', onclick: () => { act(); go.focus({ preventScroll: true }); } }, label) : ''] : [])); };
+  // W110: Friday 3 PM in Los Angeles is Saturday in Seoul, and the pre-marked hours said so only in tiny cell text (not at all with 3 guests on a phone).
+  // A day the organizer picked on their own weekend is meant that way: no note. Places whose week off is not Sat–Sun are left out.
+  const wdMemo = {}, wkDay = (iso, g) => wdMemo[iso + g] ??= !/Cairo|Dhaka|Jerusalem|Kabul|Kathmandu|Riyadh|Tehran/.test(g) && { Sat: 'Saturday', Sun: 'Sunday' }[TZ.fmtDay(iso, g).slice(0, 3)] || '';
+  let hit = []; function wkndUpd() { const by = {}; hit = [...st.avail].filter(k => { const [d, t] = k.split('|'), ms = cellMs(d, +t); return ms !== null && !wkDay(d + 'T12:00Z', 'UTC') && st.guests.filter(g => { const w = wkDay(new Date(ms).toISOString(), g); return w && (by[w] ||= new Set()).add(zlabel(g)); }).length; });
+    noteUpd(wknd, Object.keys(by).map((w, i) => (i ? ' and on ' : 'Some marked times fall on ') + w + ' in ' + [...by[w]].join(', ')).join(''), 'Unmark them', () => { hit.forEach(k => st.avail.delete(k)); st.touched = true; drawGrid(); countUpd(); }); }
+  function manyUpd(n) { noteUpd(many, n > MAXS ? tooMany(n) : '', st.step === 30 && 'Use full hours only', () => stepS.firstChild.click()); }
+  function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur), t = missing(s.on); if (miss.textContent !== t) miss.textContent = t; miss.hidden = !t; manyUpd(n); wkndUpd();
     summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(s.days) + ', in ' + zlabel(st.tz) + ' time.' + (s.short ? ' Where you marked less than ' + m + ', the meeting starts there and runs longer.' : s.cut ? ' Each ' + m + ' meeting ends within the hours you marked.' : '') : t ? '' : 'Tap the times you can meet in the grid.'; summary.hidden = !summary.textContent; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
   // Default name lists every city incl. the organizer's; shown as the placeholder so the organizer sees what guests get.
   const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + (st.guests.length > 3 ? ' +' + (st.guests.length - 3) : '') + ' meeting' : 'Meeting';
@@ -436,8 +442,8 @@ function viewHome() {
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal, dsum, holn), 'meet_s3'),
     card4,
-    el('div', { class: 'card' }, summary, miss, many, go, msg));
-  fc.onclick = () => { const n = [many, miss].find(x => !x.hidden); n ? n.scrollIntoView({ block: 'center' }) : go.click(); }; // W47: the note about an empty day is read before the poll is made
+    el('div', { class: 'card' }, summary, miss, many, wknd, go, msg));
+  fc.onclick = () => { const n = [many, miss, wknd].find(x => !x.hidden); n ? n.scrollIntoView({ block: 'center' }) : go.click(); }; // W47: the note about an empty day is read before the poll is made
   document.body.append(fc);
   if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { for (const e of es) { if (e.target === card4) vis4 = e.isIntersecting; else visGo = e.isIntersecting; } fcUpd(); }); io.observe(card4); io.observe(go); }
   if (back && back.length) { back.forEach(d => st.dates.add(d)); seenDays = new Set(back); cal.show(); refresh(true); } else setDays(wk(0));

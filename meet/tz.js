@@ -21,18 +21,6 @@
     if (p.y !== y || p.m !== m || p.d !== d || p.h !== h || p.mi !== mi) return null;
     return t;
   }
-  // dates: ['YYYY-MM-DD'], startMin/endMin: minutes from local midnight, step minutes, dur minutes (slot must end by endMin)
-  function generateSlots(dates, startMin, endMin, step, dur, tz) {
-    const out = [];
-    for (const ds of dates) {
-      const [y, m, d] = ds.split('-').map(Number);
-      for (let t = startMin; t + dur <= endMin; t += step) {
-        const ms = zonedToUtc(y, m, d, Math.floor(t / 60), t % 60, tz);
-        if (ms !== null) out.push(new Date(ms).toISOString());
-      }
-    }
-    return out;
-  }
   function dateKey(iso, tz) { const p = parts(Date.parse(iso), tz); return p.y + '-' + String(p.m).padStart(2, '0') + '-' + String(p.d).padStart(2, '0'); }
   const t24 = s => root.T24 ? root.T24(s) : s; // cities.js, W98
   function fmtTime(iso, tz) { return t24(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date(iso))); }
@@ -46,6 +34,6 @@
     const esc = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Helpful Studio//Meet//EN', 'BEGIN:VEVENT', 'UID:' + uid + '@helpful-studio', 'SEQUENCE:' + Math.floor(Date.now() / 6e4), 'DTSTAMP:' + icsDate(new Date().toISOString()), 'DTSTART:' + icsDate(startIso), 'DTEND:' + icsDate(end), 'SUMMARY:' + esc(title), ...(desc ? ['DESCRIPTION:' + esc(desc)] : []), ...(url ? ['URL:' + url] : []), 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
   }
-  const api = { offsetMin, zonedToUtc, generateSlots, dateKey, fmtTime, fmtDay, fmtFull, makeIcs, icsDate };
+  const api = { offsetMin, zonedToUtc, dateKey, fmtTime, fmtDay, fmtFull, makeIcs, icsDate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TZ = api;
 })(typeof self !== 'undefined' ? self : this);
