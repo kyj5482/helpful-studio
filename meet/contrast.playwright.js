@@ -34,6 +34,11 @@ const { chromium } = require('playwright');
       await p.goto(base + 'meet/clock/#c=America/New_York,Europe/London'); await p.locator('#list .row').first().waitFor(); await chosen('#dstw button.on', '#dstw button:not(.on)', 'clock weekday'); await chosen('#cvz button.on', '#cvz button:not(.on)', 'clock city'); await edges('clock');
       ok(await p.locator('#list .bar').first().evaluate(e => getComputedStyle(e).backgroundImage !== 'none'), T + 'the day and night bar is still drawn'); await shot('clock');
       await p.goto(base + 'meet/dst/'); await p.locator('#zs button').first().waitFor(); await chosen('#days button.on', '#days button:not(.on)', 'clock-change weekday'); await edges('clock-change check'); await shot('dst');
+      // W91: the main button of the pages people land on from a search (home, city pair, city, feedback); the guides' box has its own border.
+      for (const [n, u, q] of [['home', '', '.cta'], ['pair', 'meet/time/new-york-and-london/', '.cta'], ['city', 'meet/time/city/cairo/', '.cta'], ['feedback', 'feedback/', '#nsend'], ['guide', 'blog/scheduling-meetings-with-africa/', '.gcta']]) {
+        await p.goto(base + u); const e = await p.locator(q).evaluateAll(look); ok(e.length && e.every(x => x.edge), T + n + ': the main button has an edge' + (e.length ? '' : ' (none found)'));
+        ok(await p.evaluate(() => document.documentElement.scrollWidth) <= vw, T + n + ': no horizontal overflow'); await shot(n);
+      }
     } catch (e) { ok(false, T + e.message.split('\n').slice(0, 3).join(' ')); }
     ok(!errs.length, T + 'no page errors ' + errs.join('|')); await c.close();
   }));
