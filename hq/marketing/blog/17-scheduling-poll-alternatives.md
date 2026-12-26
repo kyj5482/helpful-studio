@@ -11,20 +11,20 @@ topic: meet
 
 ## 1. Comparison: time zones, accounts, cost
 
-Checked on 11 December 2026 (SavvyCal, Zoom and meetergo on 13 December) from each tool's help pages, pricing page or page source. Plans change, so check the tool's own site before you rely on a limit.
+Checked on 11 December 2026 (SavvyCal, Zoom and meetergo on 13 December) from each tool's help pages, pricing page or page source. The account and plan facts for Doodle, Rallly, Morgen, meetergo, Calendly, SavvyCal, Zoom and Outlook were read again on 26 December, as was When2meet's page source. Plans change, so check the tool's own site before you rely on a limit.
 
 | Tool | Each voter sees own zone? | Accounts, free plan, ads |
 |---|---|---|
-| When2meet | Only in "Specific Dates" mode | No accounts; free; ad tags in page |
-| Doodle | Yes (account or browser setting) | Organizer account; limited free tier; ads unless Pro |
+| When2meet | Only in "Specific Dates" mode | No accounts; free; Google Ads tag in page |
+| Doodle | Yes (account or browser setting) | Organizer account; free plan has one group poll; ads unless Pro; voters no account |
 | Rallly | Yes; voter can switch | No accounts; 3 open polls free; open source |
 | Crab Fit | Yes; one click to event zone | No accounts; free (donations); open source |
-| Morgen scheduling poll | Yes; voter can switch | No accounts; free, no poll limit; answers close after 90 days |
+| Morgen scheduling poll | Yes; voter can switch | No accounts; free, no poll limit, no ads; up to 200 people per poll; answers close after 90 days unless you set a deadline |
 | meetergo meeting poll | Not documented | No accounts; free, no participant cap, no ads; no-account polls expire after 90 days of inactivity |
 | Calendly polls | Yes | Organizer account; all plans; 40 slots, 40 people |
 | SavvyCal polls | Yes | Organizer free account; voters no account (give name + email); free, no poll or voter limit, no ads |
 | Zoom Scheduler poll | Not documented | Organizer Zoom account (free Scheduler Basic); voters no account |
-| Outlook poll | Not documented | Microsoft 365 business plan |
+| Outlook poll | Not documented | Organizer Microsoft 365 business or enterprise plan; people outside the company vote through a web link; 15 time options |
 | [Overlap](../../meet/?ref=guide) | Yes; voter can switch | No accounts; free, no poll limit; no ads |
 
 A converter such as World Time Buddy is not a poll: it shows several zones side by side but collects no votes. It is useful to plan the options, not to collect answers. Our own [world clock](../../meet/clock/) does the same job without sign-in.
@@ -48,7 +48,7 @@ The US moves its clocks on 14 March 2027, the UK and EU on 28 March, and Korea n
 | Tue 16 Mar | 8:00 | **12:00** | **21:00** | 5:00 |
 | Tue 30 Mar | 8:00 | 13:00 | 21:00 | 5:00 |
 
-A poll that converts per date shows London voters 1 PM, then noon, then 1 PM again, which is correct. A poll built from one fixed offset shows the wrong hour for two of the three weeks. If your options cross mid-March, late March, late October or early November, open the poll as a guest in another zone and check one option before you send it. More in [US–Europe daylight saving gap weeks](../us-europe-daylight-saving-gap-weeks/) and [DST dates for 2026 and 2027](../daylight-saving-dates-2026-2027/).
+A poll that converts per date shows London voters 1 PM, then noon, then 1 PM again, which is correct. A poll built from one fixed offset cannot be right for all three weeks: with the 9 March offset, London's hour is wrong on 16 March and Seoul's is wrong on both later dates. If your options cross mid-March, late March, late October or early November, open the poll as a guest in another zone and check one option before you send it. More in [US–Europe daylight saving gap weeks](../us-europe-daylight-saving-gap-weeks/) and [DST dates for 2026 and 2027](../daylight-saving-dates-2026-2027/).
 
 ## 4. Mistake 3: offering only your own office hours
 
