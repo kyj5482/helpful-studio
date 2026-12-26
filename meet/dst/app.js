@@ -13,8 +13,9 @@ let text='';
 function changed(){history.replaceState(null,'',link().slice(location.origin.length));draw()}
 $('days').append(...WD.map((n,i)=>el('button',{type:'button',textContent:n,onclick:()=>{day=i;changed()}})));
 function draw(){[...$('days').children].forEach((b,i)=>{b.className=i===day?'on':'';b.setAttribute('aria-pressed',i===day)});$('t').textContent=clockTxt(min);
+  $('tq').querySelectorAll('button').forEach(b=>{const on=+b.dataset.m===min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)});
   $('zs').replaceChildren(...zs.map(z=>{const w=el('span',{className:'cz'}),b=el('button',{type:'button',textContent:name(z),className:z===pin?'on':'',onclick:()=>{pin=z;changed();$('zs').querySelector('.on').focus()}});b.setAttribute('aria-pressed',z===pin);w.append(b);
-    if(zs.length>1){const x=el('button',{type:'button',className:'x',textContent:'✕',onclick:()=>{zs=zs.filter(y=>y!==z);delete nick[z];if(pin===z)pin=zs[0];changed();$('q').focus()}});x.setAttribute('aria-label','Remove '+name(z));w.append(x)}return w}));
+    if(zs.length>1){const x=el('button',{type:'button',className:'x',textContent:'✕',onclick:()=>{const i=zs.indexOf(z);zs.splice(i,1);delete nick[z];if(pin===z)pin=zs[0];changed();$('zs').children[Math.min(i,zs.length-1)].firstChild.focus()}});x.setAttribute('aria-label','Remove '+name(z));w.append(x)}return w}));
   const others=zs.filter(z=>z!==pin),out=dstMoves(pin,day,min,others),sum='Every '+WD[day]+' at '+clockTxt(min)+' '+name(pin)+' time',who=[...new Set(out.flatMap(o=>o.moves.map(m=>m.z)))].map(name);
   $('sum').textContent=sum;
   $('verdict').textContent=!others.length?'Add a second city to compare.':!out.length?'No. Nobody’s local time moves in the next 12 months.':'Yes. It moves for '+and(who)+', first on '+out[0].day+'.';
@@ -24,6 +25,8 @@ function draw(){[...$('days').children].forEach((b,i)=>{b.className=i===day?'on'
   text=sum+'. Local times that change:\n'+out.map(o=>'From '+o.day+': '+o.moves.map(m=>name(m.z)+' '+m.was+' → '+m.now).join('; ')).join('\n');
   const q=new URLSearchParams(),gs=others.slice(0,8);q.set('tz',pin);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);$('poll').href='../?ref=dst#/?'+q}
 $('tm').onclick=()=>{min=(min+1410)%1440;changed()};$('tp').onclick=()=>{min=(min+30)%1440;changed()};
+// W97: 9 AM to 4 PM was 14 taps on +. Same quick times as the clock's converter. Removing a city must not focus #q: that opens a phone's keyboard over the answer.
+$('tq').onclick=e=>{const b=e.target.closest('button');if(b){min=+b.dataset.m;changed()}};
 async function copy(b,t){const was=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}
   catch{const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();b.focus();b.textContent=ok?'Copied ✓':'Could not copy'}
   setTimeout(()=>b.textContent=was,1800)}
