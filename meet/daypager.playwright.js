@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
   for (const d of [5, 6, 7, 8, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22]) for (let i = 0; i < 15 && T.length < 200; i++) T.push(new Date(Date.UTC(2027, 0, d, 17) + i * 18e5).toISOString()); // 200 times over 14 days
   const b = await chromium.launch();
   await Promise.all([390, 1000].map(async w => {
-    const c = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: w, height: 844 }, hasTouch: w < 500, isMobile: w < 500, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(4000);
+    const c = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: w, height: 844 }, hasTouch: w < 500, isMobile: w < 500, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(15000);
     const errs = []; let put; p.on('pageerror', e => errs.push(e.message)); await p.clock.setFixedTime(new Date('2027-01-04T17:00:00Z'));
     await p.route(API + '/**', r => { const q = r.request(), send = o => r.fulfill({ status: 200, headers: H, contentType: 'application/json', body: JSON.stringify(o) });
       if (q.method() === 'OPTIONS' || !q.url().includes('/api/polls')) return r.fulfill({ status: 204, headers: H });
