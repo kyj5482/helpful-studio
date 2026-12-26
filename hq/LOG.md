@@ -1,4 +1,3 @@
-- 2026-12-26 09:10 UTC QA/TRUST: W99, privacy page + delete panel now say the host's restore history keeps deleted polls up to 7 days; guard in thirdparty.test.py; LIVE 99/99.
 - 2026-12-26 10:06 UTC PLANNER short check: W100, 'reviewed by a human' removed (no such step exists); guard in thirdparty.test.py; LIVE 99/99.
 - 2026-12-26 11:12 UTC GROWTH: W101, tool pages say so when their script does not start (JavaScript off or a file failed); noscript.playwright.js; LIVE 100/100.
 - 2026-12-26 12:12 UTC DISTRIBUTION: nothing queued; W102, browsers that hide or cannot tell the time zone: poll, clock and daylight saving checker draw again, and the poll says how to pick the real zone; hiddenzone.playwright.js; LIVE 101/101.
@@ -8,3 +7,4 @@
 - 2026-12-26 16:12 UTC GROWTH: W106, shared hours on the 24 Mumbai pair pages, hubs and llms files were up to 30 minutes short (whole-hour counting); 'both early/late' in tables; windows.test.py; LIVE 105/105.
 - 2026-12-26 17:15 UTC DISTRIBUTION: nothing queued; W107, guide hour tables recomputed by guidetables.test.py (0 wrong); W108, city hub tables fit a phone, times no longer split; hubphone.playwright.js; LIVE 107/107
 - 2026-12-26 18:15 UTC PRODUCT: W109, a poll removed from 'Your polls on this device' can be put back (Undo, or open its link); 'yesterday' follows the calendar; mypolls.playwright.js widened; LIVE 107/107
+- 2026-12-26 19:25 UTC QA: W110, marked hours that are a guest's Saturday/Sunday are named, one tap unmarks them; weekend.playwright.js; year-change walk clean; LIVE 108/108
