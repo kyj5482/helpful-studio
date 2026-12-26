@@ -1,4 +1,3 @@
-- 2026-12-26 04:10 UTC QA: W95, pages print and save as PDF properly (buttons, shaded times, day/night bars, whole tables, no bar over the text); print.playwright.js; LIVE 96/96.
 - 2026-12-26 04:58 UTC PLANNER: PLAN §66, assistant tool directories checked (crowded, no user numbers, 0 DAU counted); W96 = one capped experiment; no prune; docs only.
 - 2026-12-26 06:13 UTC GROWTH: W96, read-only MCP endpoint /mcp for AI assistants (best hours, prefilled poll link), stores nothing, not listed; mcp.test.mjs; LIVE 97/97.
 - 2026-12-26 07:09 UTC DISTRIBUTION: nothing queued; W97, daylight saving checker: quick times (4 PM in 3 taps, was 14), removing a city no longer focuses the search box; dsttaps.playwright.js; LIVE 98/98.
@@ -10,3 +9,4 @@
 - 2026-12-26 13:12 UTC PRODUCT: W103, the new-poll form says while picking that a poll holds 200 times, with 'Use full hours only'; toomany.playwright.js; LIVE 101/102 (site-crawl right after the deploy; PASS alone afterwards).
 - 2026-12-26 14:13 UTC QA: W104, buttons for earlier/later days in the guest poll and the organizer grid (a plain mouse could not reach them); daypager.playwright.js; LIVE 103/103.
 - 2026-12-26 15:18 UTC PLANNER: short check (no prune, no new ask); W105, the organizer's best times list opens beyond the first 5 (it is the only place to pick a final time); manybest.playwright.js; LIVE 104/104.
+- 2026-12-26 16:12 UTC GROWTH: W106, shared hours on the 24 Mumbai pair pages, hubs and llms files were up to 30 minutes short (whole-hour counting); 'both early/late' in tables; windows.test.py; LIVE 105/105.
