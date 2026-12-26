@@ -671,3 +671,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-26 03:09 UTC PRODUCT/W94: a team with Hebrew and Arabic names answers a poll with a Hebrew title; guest, one-tap card, organizer, your polls, final card, copied email and chat text; 390/1000; screenshots read.
   Leak: neighbouring Hebrew names swapped places, a Hebrew title read in the wrong order, '(1 hr)' got mixed into the title in copied text.
   Fix: every name and title is its own <bdi>; copied text gets invisible isolate marks; name and title fields follow the letters typed. Guard: rtlname.playwright (FAIL pre-fix, PASS fix). Open: not tried in real mail or chat apps.
+- 2026-12-26 04:10 UTC QA/W95: someone prints or saves as PDF a poll, final time, clock, clock-change check, city pair, city, guide, home; Letter paper; PDFs read.
+  Leak: buttons became pale text, the Save bar lay over the text, shaded times and day/night bars vanished, hour tables split over two pages.
+  Fix: fills are kept on paper, fixed bars hidden, tables stay whole, dark theme only on screen. Guard: print.playwright (FAIL pre-fix, PASS fix). Open: not tried on a real printer, Safari or Firefox.
