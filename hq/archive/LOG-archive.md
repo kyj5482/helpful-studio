@@ -248,3 +248,4 @@
 - 2026-12-25 23:10 UTC PRODUCT: W90, Windows high contrast mode shows what is chosen and where the buttons are (/meet/, clock, /meet/dst/); contrast.playwright.js; LIVE 91/92 incl. two-minute, the 1 = the new test itself, fixed, 4/4 PASS alone.
 - 2026-12-26 00:20 UTC QA: W91, main buttons on home, pair, city and feedback pages keep an edge in Windows high contrast; [style-only] commits do not move sitemap dates; twicehour + guestzone tests steadier under load; LIVE 91/92 (guestzone = load, 2/2 PASS alone after the fix).
 - 2026-12-26 01:06 UTC GROWTH: W92, guides fit a phone (4 were too wide), show author + published/updated dates, complete Article data; guides.playwright.js; LIVE 93/93 incl. two-minute.
+- 2026-12-26 02:12 UTC DISTRIBUTION: W93, long one-word meeting names no longer widen the poll page on phones; .ics ends with a line break; longword.playwright.js; LIVE 94/94 incl. two-minute.
