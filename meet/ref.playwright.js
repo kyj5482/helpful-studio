@@ -37,6 +37,16 @@ const cases = [
     console.log(`${ok ? 'PASS' : 'FAIL'} ${qs || '(no ref)'} referer=${referer || '-'} -> ${got} (want ${want})${leak ? ' LEAK ' + leak[0] : ''}`);
     await ctx.close();
   }
+  { // W96: the link an AI assistant hands out (meet-api/mcp.js) opens with the cities, their typed names and the length filled in, counts as 'mcp', and creates only on the press
+    const { pollLink } = await import('../meet-api/mcp.js'), url = pollLink({ cities: ['Barcelona', 'Seoul', 'San Francisco'], duration_minutes: 45 }).split('\n')[0];
+    for (const width of [390, 1000]) {
+      const ctx = await b.newContext({ viewport: { width, height: 844 }, timezoneId: 'Asia/Seoul' }); const p = await ctx.newPage(); let body = null;
+      await p.route('**/api/polls**', r => { if (r.request().method() === 'POST') { body = JSON.parse(r.request().postData() || '{}'); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"abcdefghjkmn","orgToken":"x"}' }); } return r.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"mock"}' }); });
+      await p.goto(BASE + url.slice(url.indexOf('?'))); await p.waitForSelector('.linkcue'); if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}/mcp-${width}.png`, fullPage: true });
+      const cue = await p.locator('.linkcue').innerText(), early = body; await p.click('text=Create poll →'); await p.waitForFunction(() => location.hash.startsWith('#/p/'));
+      const okM = url.startsWith('https://kyj5482.github.io/helpful-studio/meet/?ref=mcp#/?') && /Seoul \+ San Francisco added/.test(cue) && !early && body && body.ref === 'mcp' && body.tz === 'Europe/Madrid' && body.duration === 45 && body.slots.length > 0; if (!okM) fail++;
+      console.log(`${okM ? 'PASS' : 'FAIL'} assistant link at ${width}: "${cue.split('\n')[0]}" -> ${body && [body.ref, body.tz, body.duration, body.slots.length].join(' ')}`); await ctx.close(); }
+  }
   { // guide / city-pair deep link: guests prefilled → 'pre-filled' cue in card 1, jump lands on the hours grid, Create works without touching anything else
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); let body = null;
     await p.route('**/api/polls**', r => { if (r.request().method() === 'POST') { body = JSON.parse(r.request().postData() || '{}'); return r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"abcdefghjkmn","orgToken":"x"}' }); } return r.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"mock"}' }); });

@@ -1,4 +1,5 @@
 // Overlap API: Cloudflare Worker + D1. Stores no emails or IPs. Polls expire 30 days after last activity.
+import { mcp } from './mcp.js';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...CORS } });
 const err = (m, s = 400) => json({ error: m }, s);
@@ -12,16 +13,16 @@ const DAY = 86400000;
 const voteKey = (poll, name, updated) => sha(['vote', poll.org_hash, poll.id, updated, name].join('|'));
 const realTime = s => typeof s === 'string' && ISO.test(s) && Number.isFinite(Date.parse(s)); // '2027-13-40T…' fits the pattern but is no date; formatting it throws
 // Coarse acquisition channel (enum only, no URL/referrer/PII) so the founder can see which posts bring real organizers
-const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','search','ai','social','web']);
+const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','mcp','search','ai','social','web']);
 const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
-const HITS = new Map(), VHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)
+const HITS = new Map(), VHITS = new Map(), MHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)
 function limited(ip, now, map = HITS) { const h = (map.get(ip) || []).filter(t => now - t < 60000); h.push(now); map.set(ip, h); if (map.size > 5000) map.clear(); return h.length > 30; }
 // 12-13 QA: LIVE probe sent 40 writes/min from one IP and got 0×429 — the in-memory map is per isolate, so requests spread
 // across isolates escape it. Cloudflare's Rate Limiting binding (WRITES, free, keyed by IP, not stored by us) is checked first.
-async function writeLimited(env, ip, now) {
-  if (env.WRITES) { try { if (!(await env.WRITES.limit({ key: ip })).success) return true; } catch {} }
-  return limited(ip, now);
+async function writeLimited(env, ip, now, own = '', map = HITS) { // own = a separate 30 a minute under this prefix
+  if (env.WRITES) { try { if (!(await env.WRITES.limit({ key: own + ip })).success) return true; } catch {} }
+  return limited(ip, now, map);
 }
 // Cookieless page-view counter: only (UTC day, page enum, ref enum) += 1. No IP, UA, URL, referrer or ID is stored. Bots/headless (incl. our tests) are not counted.
 const PAGES = new Set(['meet','poll','clock','dst','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share','home','guide']); // home/guide via /v.js (X1 12-15); meet_s* = organizer funnel steps (E4): +1 per step per tab session
@@ -54,6 +55,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(req.url); const m = url.pathname.match(/^\/api\/polls(?:\/([a-z0-9]{12}))?(?:\/(votes|finalize|delete))?$/);
     if (url.pathname === '/api/health') return json({ ok: true });
+    if (url.pathname === '/mcp') return mcp(req, { json, limited: () => writeLimited(env, req.headers.get('CF-Connecting-IP') || 'x', Date.now(), 'mcp:', MHITS) }); // W96: read-only, stores nothing
     if (url.pathname === '/api/v' && req.method === 'GET') {
       const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
       if (PAGES.has(p) && (!r || REFS.has(r)) && !agentHit(req.headers) && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
