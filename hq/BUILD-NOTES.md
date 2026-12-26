@@ -1,4 +1,4 @@
-# BUILD NOTES — how finished items (W16–W103) work, which function owns what, and the test that guards it
+# BUILD NOTES — how finished items (W16–W104) work, which function owns what, and the test that guards it
 Moved out of hq/BRIEF.md on 2026-12-25 (text unchanged). Do not read whole: grep it by function, file or W number BEFORE changing meet/app.js, meet/clock/, meet/dst/ or the worker. New entries go on top, one line per item.
 
 - W104 DONE 12-26: dayPager(box, hint, cols, lead) in meet/app.js = the .pgrow row (hint + ‹ ›) above a strip of days that is wider than the screen: guest poll (.days) and organizer grid (.agridwrap). row.upd(over, more, hid, lost) sets the hint text and the button states; the ends use aria-disabled, never disabled (focus). A press moves by the whole days in view, measured from the headers (the two strips have different gaps). Hidden in print. Guard: daypager.playwright.js.
