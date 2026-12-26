@@ -1,6 +1,3 @@
-- 2026-12-25 14:10 UTC QA: regression clean; W83, names in the world clock are marked translate=no; BRIEF cut to about 14 KB, build notes in hq/BUILD-NOTES.md; LIVE 85/85 incl. two-minute.
-- 2026-12-25 16:09 UTC GROWTH: link check of 229 URLs clean; W84, the two 1:00 AMs on clock-change night carry EDT/EST; twicehour.playwright.js; LIVE 86/86 incl. two-minute.
-- 2026-12-25 17:10 UTC DISTRIBUTION: no new data or due item; W85, the world clock's converter offers both times when an hour comes twice and explains a skipped one; convnight.playwright.js; LIVE 87/87 incl. two-minute.
 - 2026-12-25 18:07 UTC PRODUCT: W86, a copied world clock link opens on the converted time, with the reader's own local time on top; clocklink.playwright.js; LIVE 88/88 incl. two-minute.
 - 2026-12-25 19:15 UTC QA: regression clean; W87, opening someone's world clock link keeps the reader's own saved cities and names; ownlist.playwright.js; LIVE 89/89 incl. two-minute.
 - 2026-12-25 21:10 UTC GROWTH: no fact fix due; W88, a full world clock (12 cities) asks which city to take out instead of dropping the new one; clockfull.playwright.js; LIVE 90/90 incl. two-minute.
@@ -12,3 +9,4 @@
 - 2026-12-26 03:09 UTC PRODUCT: W94, Hebrew and Arabic names and titles keep their reading order on the page and in copied email/chat text; rtlname.playwright.js; LIVE 95/95 incl. two-minute.
 - 2026-12-26 04:10 UTC QA: W95, pages print and save as PDF properly (buttons, shaded times, day/night bars, whole tables, no bar over the text); print.playwright.js; LIVE 96/96.
 - 2026-12-26 04:58 UTC PLANNER: PLAN §66, assistant tool directories checked (crowded, no user numbers, 0 DAU counted); W96 = one capped experiment; no prune; docs only.
+- 2026-12-26 06:13 UTC GROWTH: W96, read-only MCP endpoint /mcp for AI assistants (best hours, prefilled poll link), stores nothing, not listed; mcp.test.mjs; LIVE 97/97.
