@@ -719,3 +719,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-27 00:12 UTC QA/W115: a guest opens a poll while our server is broken, and a guest wants an answer gone, 390 + 1000 (screenshots read):
   Leak: a server fault read as 'Check your internet'; nothing told a guest how to take back an answer.
   Fix: 'Our server had a problem. It is not your internet.' + Try again; the way to clear an answer is on the privacy page. Guard: worker.test.mjs. Open: no one-tap 'Remove my answer' (needs ~500 bytes on /meet/ and an API route).
+- 2026-12-27 01:12 UTC GROWTH/W116: a guest wants an answer gone, before and after the final time, 390 + 1000 (screenshots read, local build; walked on LIVE with a test poll):
+  Leak: no way to do it on the poll; the privacy page described a trick that left an empty answer behind.
+  Fix: 'You answered as Mina. Remove my answer', two taps, then a fresh poll. Guard: remove.playwright.js (FAIL on old LIVE). Open: no button when the answer was last saved in another browser; the organizer is not told; not tried on a real phone.
