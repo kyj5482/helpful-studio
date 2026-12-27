@@ -38,7 +38,7 @@ function draw(){pollLink();ownDraw();
     const sign=o<0?'−':'+',ao=Math.abs(o);
     row.innerHTML='<div class="city"></div><div class="time"></div><div class="bar"><i></i></div>';
     const ce=row.querySelector('.city');
-    if(editing===z){const inp=Object.assign(document.createElement('input'),{type:'text',className:'nmi',value:names[z]||'',maxLength:24,dir:'auto',placeholder:'Name, e.g. Mina',autocomplete:'off'});inp.setAttribute('aria-label','Person in '+city+' (optional)');let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const v=clean(inp.value);if(v)names[z]=v;else delete names[z]}editing=null;save();if(ok==='blur')later();else draw()};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)};inp.onblur=()=>fin('blur');ce.append(inp)}
+    if(editing===z){const inp=Object.assign(document.createElement('input'),{type:'text',className:'nmi',value:names[z]||'',maxLength:24,dir:'auto',placeholder:'Name, e.g. Mina',autocomplete:'off'});inp.setAttribute('aria-label','Person in '+city+' (optional)');let done=false;const fin=ok=>{if(done)return;done=true;if(ok){const v=clean(inp.value);if(v)names[z]=v;else delete names[z]}editing=null;save();if(ok==='blur')later();else draw()};inp.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape')fin(false)};inp.onblur=()=>fin('blur');ce.append(inp)}
     else ce.append(...who(z,city));
     // W89: each part ('Sat, Jan 9 ·', '−7 h') is its own unbreakable span; lines break only between parts.
     const sm=document.createElement('small');(fmt(ms,z,{weekday:'short',month:'short',day:'numeric'})+' · UTC'+sign+Math.floor(ao/60)+(ao%60?':'+String(ao%60).padStart(2,'0'):'')+(rel?' · '+rel:'')).split(' · ').forEach((s,k,l)=>{const e=document.createElement('span');e.textContent=s+(k<l.length-1?' ·':'');if(k)sm.append(' ');sm.append(e)});ce.append(sm);
@@ -58,7 +58,7 @@ function search(){const s=q.value.trim(),all=find(s),top=all[0],full=zones.lengt
   if(msg){const li=document.createElement('li');li.className='nomatch';li.setAttribute('role','status');li.textContent=msg;res.prepend(li)}
   res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!list.length)}
 function add(z){if(zones.length>=12)return;const n=typed(CITIES.find(c=>c[0]===z)||['',''],q.value);if(n)nick[z]=n;else delete nick[z];zones.push(z);q.value='';hl=0;search();save();draw()}
-q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);search();e.preventDefault()}else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);search();e.preventDefault()}else if(e.key==='Enter'&&list[hl]){add(list[hl][0])}};
+q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);search();e.preventDefault()}else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);search();e.preventDefault()}else if(e.key==='Enter'&&list[hl]){add(list[hl][0])}};
 $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=>{shift=0;conv=null;draw()};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(conv){shift=Math.round((conv.ms-Math.floor(Date.now()/60000)*60000)/60000);conv=null}shift=Math.max(-720,Math.min(1440,shift+ +b.dataset.d));draw()});
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
 let copied=0;const shLab=()=>{if(!copied)$('share').textContent=conv||shift?'Copy link to this time':'Copy link'};
