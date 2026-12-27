@@ -49,7 +49,7 @@ function draw(){pollLink();ownDraw();
     row.dataset.z=z;box.append(row);if(editing===z)row.querySelector('.nmi').focus()});
   $('shl').textContent=conv?'Showing the converted time (move the slider to go back to now)':'Time shift: '+(shift===0?'now':(shift>0?'+':'−')+Math.floor(Math.abs(shift)/60)+' h'+(Math.abs(shift)%60?' '+Math.abs(shift)%60+' min':''));$('sh').value=shift}
 const q=$('q'),res=$('res');let hl=0,list=[];
-const typed=(c,s)=>cityMatch(c[0],s,c[1])[1];// other city of this zone that was typed, or ''
+const typed=(c,s)=>cityHit(c[0],s,c[1]);// other city of this zone that was typed, or ''
 function find(s){return cityFind(CITIES.map(c=>[c[0],c[1],c[2],'',Math.round(off(Date.now(),c[0]))]),s).map(x=>Object.assign([],CITIES.find(c=>c[0]===x[1]),{sc:x[0]}))}// ranking: ../cities.js
 function search(){const s=q.value.trim(),all=find(s),top=all[0],full=zones.length>=12;had=top&&zones.includes(top[0]);list=full?[]:all.filter(c=>!zones.includes(c[0])&&!(had&&top.sc<3&&c.sc>2)).slice(0,8);
   // The best match is already on the clock: say so instead of showing nothing (or only weaker matches).
