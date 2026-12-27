@@ -1,8 +1,3 @@
-- 2026-12-26 17:15 UTC DISTRIBUTION: nothing queued; W107, guide hour tables recomputed by guidetables.test.py (0 wrong); W108, city hub tables fit a phone, times no longer split; hubphone.playwright.js; LIVE 107/107
-- 2026-12-26 18:15 UTC PRODUCT: W109, a poll removed from 'Your polls on this device' can be put back (Undo, or open its link); 'yesterday' follows the calendar; mypolls.playwright.js widened; LIVE 107/107
-- 2026-12-26 19:25 UTC QA: W110, marked hours that are a guest's Saturday/Sunday are named, one tap unmarks them; weekend.playwright.js; year-change walk clean; LIVE 108/108
-- 2026-12-26 20:15 UTC PLANNER (short check): no change to PLAN §66; W111, 7 wrong time sentences in 3 guides fixed, sentence claims recomputed by guidetext.test.py; LIVE 109/109
-- 2026-12-26 21:25 UTC GROWTH: W112, alternatives guide re-checked against the tools' own pages, wrong clock-change sentence fixed and guarded; LIVE 108/109 (daypager: a 4 s click limit ran out at load 39; alone 2/2 PASS, limit now 15 s, PASS)
 - 2026-12-26 22:20 UTC DISTRIBUTION: W113, a poll shared from the browser's Share menu keeps its poll; chat preview text and picture; daypager test race fixed; LIVE 109/110 (daypager, then PASS alone)
 - 2026-12-26 23:12 UTC PRODUCT: W114, the daylight saving checker opens offline like the poll form and the clock; pwa.playwright.js widened; offline guest walk clean; LIVE 110/110 incl. two-minute PASS
 - 2026-12-27 00:12 UTC QA/TRUST: W115, server/database fault = readable 503 instead of 'check your internet'; health?db=1; privacy page: how a guest clears an answer; LIVE 110/110 incl. two-minute PASS
@@ -14,3 +9,4 @@
 - 2026-12-27 06:18 UTC GROWTH: W121, city search understands 'City, Country' / 'City, ST' and 137 more cities (poll, clock, DST page, /mcp); LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 07:12 UTC DISTRIBUTION: W122, city search understands country codes ('Berlin, DE'; poll, clock, DST page, /mcp); KPI re-run 0; LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 08:11 UTC PRODUCT: W123, a day tapped off and on again keeps its own marked hours (/meet/ form); LIVE 115/115 incl. two-minute PASS (local 114/114).
+- 2026-12-27 09:09 UTC QA: W124, a guest's save can no longer outlive a poll deleted or closed at the same moment (Worker); leftover answers on LIVE: 0; LIVE 116/116 incl. two-minute PASS.
