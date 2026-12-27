@@ -35,6 +35,8 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
     { const a = await spot(1), z = await spot(9); await swipe(a, { dx: z[0] - a[0] }); const r = await zone(); ok(/Tokyo|Seoul/.test(r), `a sideways drag picks the column it ends on (${r})`); }
     { const a = await spot(9), z = await spot(1); await swipe(a, { dx: z[0] - a[0], rest: 800 }); const r = await zone(); ok(r === slow, `a sideways drag that rests half-way still picks the column it ends on (${r}, expected ${slow})`); }
     if (S) { await spot(1); await p.screenshot({ path: `${S}/mapswipe-390.png` }); }
+    // the last days of a month can all be picked already (from 12-27 23:00 UTC, Paris): then use next month
+    if (!await p.locator('.cal button:not(.past):not(.sel)').count()) await p.locator('[aria-label="Next month"]').first().click();
     const day = p.locator('.cal button:not(.past):not(.sel)').last(), label = await day.innerText(), it = p.locator('.cal button').filter({ hasText: new RegExp('^' + label + '$') }).last(), on = () => it.evaluate(e => e.classList.contains('sel'));
     for (const [name, o] of [['quick tap', {}], ['0.4 s tap', { hold: 400 }], ['0.9 s tap', { hold: 900 }], ['tap that slips 9 px', { dx: 9, steps: 3 }]]) { const was = await on(); await it.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(100); const r = await it.boundingBox(); await swipe([r.x + r.width / 2, r.y + r.height / 2], o); ok(await on() !== was, `calendar: ${name} flips the day`); }
     { const was = await on(), r = await it.boundingBox(); await swipe([r.x + r.width / 2, r.y + r.height / 2], { dy: -120 }); ok(await on() === was, 'calendar: a swipe flips nothing'); }
