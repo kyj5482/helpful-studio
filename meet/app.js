@@ -487,18 +487,21 @@ const MYP = {
   show(e) { try { LS.setItem('myPollsHidden', JSON.stringify(JSON.parse(LS.getItem('myPollsHidden') || '[]').filter(x => x !== e.id))); } catch {} try { LS.setItem('myPolls', JSON.stringify([e, ...MYP.load().filter(x => x.id !== e.id)])); } catch {} },
   hide(id) { try { const h = JSON.parse(LS.getItem('myPollsHidden') || '[]'); h.push(id); LS.setItem('myPollsHidden', JSON.stringify(h.slice(-50))); LS.setItem('myPolls', JSON.stringify(MYP.load().filter(x => x.id !== id))); } catch {} },
 };
+// W134: Overlap open in two tabs. `other` = what the page on screen does when another tab saved something; a sleeping tab hears nothing, so it also looks when it comes back.
+let other = null; addEventListener('storage', () => other?.()); document.addEventListener('visibilitychange', () => { if (!document.hidden) other?.(); });
 function myPollsCard() {
-  const list = MYP.load(); if (!list.length) return null;
-  const ul = el('ul', { class: 'mylist' });
+  let list = MYP.load(); const hold = el('div'), ul = el('ul', { class: 'mylist' });
   const day0 = t => new Date(t).setHours(0, 0, 0, 0), ago = ts => { if (!ts) return ''; const d = Math.round((day0(Date.now()) - day0(ts)) / 864e5); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
   // W109: × took a poll off for good with one tap, and an organizer has no other way back to it. The row stays as 'Removed · Undo' until the page is left.
   const off = new Set(), sum = el('summary'), flip = (x, i) => { off.delete(x.id) ? MYP.show(x) : (off.add(x.id), MYP.hide(x.id)); draw(); ul.children[i].querySelector('button').focus({ preventScroll: true }); };
-  const draw = () => { sum.textContent = 'Your polls on this device (' + (list.length - off.size) + ')'; ul.replaceChildren(...list.map((x, i) => { const n = x.title || 'poll', b = (o, t) => el('button', { type: 'button', ...o, onclick: () => flip(x, i) }, t);
+  const draw = () => { list.length ? hold.append(box) : box.remove(); sum.textContent = 'Your polls on this device (' + (list.length - off.size) + ')'; ul.replaceChildren(...list.map((x, i) => { const n = x.title || 'poll', b = (o, t) => el('button', { type: 'button', ...o, onclick: () => flip(x, i) }, t);
     return off.has(x.id) ? el('li', { class: 'myoff' }, el('span', { class: 'hint' }, 'Removed: ', asis(n)), b({ class: 'linkb', 'aria-label': 'Undo removing ' + n }, 'Undo')) : el('li', {},
       el('a', { href: '#/p/' + x.id }, el('b', {}, x.title ? asis(x.title) : 'Untitled poll'), el('span', { class: 'mymeta' }, [x.org ? 'You organize' : 'You answered', x.final ? 'final time set' : '', ago(x.ts)].filter(Boolean).join(' · '))),
       b({ class: 'myx', 'aria-label': 'Remove ' + n + ' from this list', title: 'Remove from this list' }, '×')); })); };
   const box = el('div', { class: 'card mypolls' }, el('details', {}, sum, ul, el('p', { class: 'hint' }, 'Saved only in this browser. No account needed. Removing a poll here does not delete it. Open its link to list it again.')));
-  draw(); return box;
+  other = () => { if (!hold.isConnected) return; const all = () => JSON.stringify([list, [...off]]), was = all(), now = MYP.load(); now.forEach(x => off.delete(x.id));
+    list.forEach((x, i) => { if (off.has(x.id)) now.splice(i, 0, x); }); list = now; if (all() !== was) draw(); };
+  draw(); return hold;
 }
 
 // ---------- poll view ----------
@@ -843,7 +846,7 @@ async function viewPoll(id, q, here) {
     const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
     const guestNames = () => readGuests(inv.value, replied);
     const renderGuests = () => { const ns = guestNames();
-      try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
+      try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); saved = LS.getItem(gKey) || ''; } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), mkText(n), b) }, el('span', {}, (done ? '✓ ' : '') + 'Copy email for ', asis(n))); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
       const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encName(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
@@ -851,11 +854,12 @@ async function viewPoll(id, q, here) {
       // W25: a guest invited as 'Tmo' who answered as 'Tom' looked unanswered. We store no old names, so show the unlisted replies and let the organizer match them.
       const on = new Set(ns.map(n => n.toLowerCase())), extra = wait.length ? votes.map(v => v.name.trim()).filter(n => !on.has(n.toLowerCase()) && n !== ls('name')) : [];
       unl.hidden = !extra.length; unl.replaceChildren(...(extra.length ? ['Also replied, but not on your list: ', asis(extra), '. If that is one of your guests, correct the name above so you don’t remind them again.'] : [])); };
-    inv.addEventListener('input', renderGuests); renderGuests();
+    const named = !!saved; inv.addEventListener('input', renderGuests); renderGuests();
+    other = () => { let v = saved; try { v = LS.getItem(gKey) || ''; } catch {} if (inv.isConnected && v !== saved) { inv.value = v; renderGuests(); } }; // each tab saves the whole box: names typed in one were erased by the next key in the other
     const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual,
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in ' + (zones.length > 1 ? 'your guests’ cities' : zcity(me) + ' time') + ' with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
-      el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. You can paste the “To” line of an email: only the names are used. ✓ marks guests who replied; names stay on this device.'), inv, unl, allRow, out),
+      el('details', named ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. You can paste the “To” line of an email: only the names are used. ✓ marks guests who replied; names stay on this device.'), inv, unl, allRow, out),
       el('p', { class: 'hint' }, LS.mem ? 'This browser does not keep site data, so it will forget that you organize this poll. Keep your private organizer link to manage it later. Don’t send it, or the address of this page, to guests: use “Copy guest link”.' : 'This browser remembers that you organize this poll. To ' + (poll.finalSlot ? 'manage it' : 'pick the final time') + ' from another device, keep your private organizer link. Don’t send it to guests.'),
       el('div', { class: 'chipsrow' }, copyOrg),
       el('details', { class: 'delpoll' }, el('summary', {}, 'Delete this poll'), el('p', { class: 'hint' }, 'Removes the poll and every answer from our live database now (otherwise it is deleted automatically 30 days after the last activity). Our host’s restore history drops them within 7 days. Guests’ links will stop working. You cannot undo this.'),
