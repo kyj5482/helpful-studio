@@ -102,4 +102,10 @@ while (NOTES.length < 50) NOTES.push(['d', 'meet', 'x']); r = await call('POST',
     for (const bad of [{ was: 5, key: 'x' }, { was: 'Ines', key: {} }, { was: 'Nobody', key: j2.key }]) { const r = await put({ name: 'Q', slots: [], ...bad }); ok(r.ok && !r.renamed && has('Ines'), 'W24 malformed proof ignored'); }
     const raw = await (await call('GET', `/api/polls/${p.id}`, null, '12.0.2.1')).text(); ok(!/org_hash|updated|key/.test(raw), 'W24 the poll answer exposes nothing a key is made of');
   } finally { Date.now = realNow; } }
+{ // W115: database down -> an answer the page can read (503 + CORS), never an uncaught error
+  const no = async () => { throw new Error('D1_ERROR: secret detail'); }, q = { first: no, run: no, all: no, bind: () => q }, down = { DB: { prepare: () => q, batch: no } }; let n = 0;
+  const hit = async (method, path, body) => { try { return await worker.fetch(new Request('https://x' + path, { method, body: body && JSON.stringify(body), headers: { 'CF-Connecting-IP': '13.0.0.' + ++n, 'User-Agent': 'Mozilla/5.0 Safari', 'Accept-Language': 'en' } }), down); } catch { return null; } };
+  for (const [m, p, b] of [['GET', '/api/polls/abcdefghjkmn'], ['POST', '/api/polls', { title: 't', slots: [slot], duration: 60 }], ['PUT', '/api/polls/abcdefghjkmn/votes', { name: 'A', slots: [slot] }], ['POST', '/api/polls/abcdefghjkmn/finalize', { orgToken: 'x', slot }], ['POST', '/api/polls/abcdefghjkmn/delete', { orgToken: 'x' }], ['POST', '/api/note', { text: 'hello' }], ['GET', '/api/v?p=meet'], ['GET', '/api/health?db=1']]) {
+    const r = await hit(m, p, b), t = r ? await r.text() : ''; ok(r?.status === 503 && r.headers.get('Access-Control-Allow-Origin') === '*' && /not your internet/.test(JSON.parse(t).error) && !/secret/.test(t), `W115 database down: ${m} ${p.replace('abcdefghjkmn', 'ID')} -> readable 503`); }
+  ok((await hit('GET', '/api/health'))?.status === 200, 'W115 plain health stays a Worker-only check'); }
 console.log(fail ? `WORKER TEST FAIL (${fail})` : 'WORKER TEST PASS'); process.exit(fail ? 1 : 0);

@@ -50,11 +50,26 @@ export function crawler(req) {
   if (asn === 15169) return /Google-InspectionTool/.test(ua) ? 'inspect' : /Googlebot/.test(ua) ? 'google' : '';
   return asn === 8075 && /bingbot/i.test(ua) ? 'bing' : '';
 }
+// W115 12-27: an error nobody caught (database down, or its free daily limit used up) used to leave as Cloudflare's own error page, without CORS
+// headers: the browser hides such an answer, so the page blamed the visitor's internet. Now it is a plain 503 the page can read and show.
 export default {
   async fetch(req, env) {
+    try { return await handle(req, env); } catch { return err('Our server had a problem. It is not your internet. Please try again in a few minutes.', 503); }
+  },
+  async scheduled(_e, env) {
+    const cutoff = Date.now() - 30 * DAY;
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM votes WHERE poll_id IN (SELECT id FROM polls WHERE updated < ?)').bind(cutoff),
+      env.DB.prepare('DELETE FROM polls WHERE updated < ?').bind(cutoff)]);
+  },
+};
+async function handle(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(req.url); const m = url.pathname.match(/^\/api\/polls(?:\/([a-z0-9]{12}))?(?:\/(votes|finalize|delete))?$/);
-    if (url.pathname === '/api/health') return json({ ok: true });
+    if (url.pathname === '/api/health') { // ?db=1 also asks the database (reads no table), so a check can tell 'Worker up' from 'polls work'
+      if (url.searchParams.has('db')) await env.DB.prepare('SELECT 1 AS ok').first();
+      return json({ ok: true });
+    }
     if (url.pathname === '/mcp') return mcp(req, { json, limited: () => writeLimited(env, req.headers.get('CF-Connecting-IP') || 'x', Date.now(), 'mcp:', MHITS) }); // W96: read-only, stores nothing
     if (url.pathname === '/api/v' && req.method === 'GET') {
       const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
@@ -144,11 +159,4 @@ export default {
       return json({ ok: true, deleted: id });
     }
     return err('Not found', 404);
-  },
-  async scheduled(_e, env) {
-    const cutoff = Date.now() - 30 * DAY;
-    await env.DB.batch([
-      env.DB.prepare('DELETE FROM votes WHERE poll_id IN (SELECT id FROM polls WHERE updated < ?)').bind(cutoff),
-      env.DB.prepare('DELETE FROM polls WHERE updated < ?').bind(cutoff)]);
-  },
-};
+}
