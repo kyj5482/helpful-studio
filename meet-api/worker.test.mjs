@@ -2,7 +2,7 @@
 import worker, { cleanNote } from './worker.js';
 const rows = new Map(), VOTES = new Map();
 const VIEWS = [], NOTES = [], CRAWLS = [];
-const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('UPDATE polls SET final_slot')) rows.get(a[2]).final_slot = a[0]; if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO crawls')) CRAWLS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM votes WHERE poll_id=? AND name=?') ? VOTES.get(a.join('|')) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('INSERT INTO votes')) VOTES.set(q.a[0] + '|' + q.a[1], { slots: q.a[2], updated: q.a[3] }); else if (q.sql.startsWith('DELETE FROM votes WHERE poll_id=? AND name=?')) { const k = q.a[0] + '|' + q.a[1]; if (VOTES.get(k)?.updated === q.a[2]) VOTES.delete(k); } else if (q.sql.startsWith('UPDATE polls SET updated')) rows.get(q.a[1]).updated = q.a[0]; else if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
+const DB = { prepare: sql => ({ bind: (...a) => ({ sql, a, run: async () => { if (sql.startsWith('DELETE FROM votes WHERE poll_id=? AND name=?') && VOTES.get(a[0] + '|' + a[1])?.updated === a[2]) VOTES.delete(a[0] + '|' + a[1]); if (sql.startsWith('UPDATE polls SET final_slot')) rows.get(a[2]).final_slot = a[0]; if (sql.startsWith('INSERT INTO views')) VIEWS.push(a); if (sql.startsWith('INSERT INTO crawls')) CRAWLS.push(a); if (sql.startsWith('INSERT INTO notes')) NOTES.push(a); if (sql.startsWith('INSERT INTO polls')) rows.set(a[0], { id: a[0], slots: a[2], duration: a[3], org_hash: a[4], final_slot: null, updated: a[6], title: a[1], ref: a[7] }); }, first: async () => sql.startsWith('SELECT * FROM polls') ? rows.get(a[0]) || null : sql.includes('FROM votes WHERE poll_id=? AND name=?') ? VOTES.get(a.join('|')) || null : sql.includes('FROM notes') ? { c: NOTES.length } : { c: 0 }, all: async () => ({ results: [] }) }) }), batch: async st => { for (const q of st) if (q.sql.startsWith('INSERT INTO votes')) VOTES.set(q.a[0] + '|' + q.a[1], { slots: q.a[2], updated: q.a[3] }); else if (q.sql.startsWith('DELETE FROM votes WHERE poll_id=? AND name=?')) { const k = q.a[0] + '|' + q.a[1]; if (VOTES.get(k)?.updated === q.a[2]) VOTES.delete(k); } else if (q.sql.startsWith('UPDATE polls SET updated')) rows.get(q.a[1]).updated = q.a[0]; else if (q.sql.startsWith('DELETE FROM polls WHERE id=')) rows.delete(q.a[0]); return []; } };
 const env = { DB };
 const call = (method, path, body, ip = '1.1.1.1', ua = 'Mozilla/5.0 Safari') => worker.fetch(new Request('https://x' + path, { method, body, headers: { 'CF-Connecting-IP': ip, 'User-Agent': ua, 'Accept-Language': 'en-US,en;q=0.9' } }), env);
 let fail = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
@@ -82,6 +82,19 @@ while (NOTES.length < 50) NOTES.push(['d', 'meet', 'x']); r = await call('POST',
     v = await vote(p.id, 'Bo', [s[0], s[1]]); ok(v[0] === 200 && v[1].join() === s[1], 'new yes for a passed time not stored');
     const r1 = await fin(p, s[0]); ok(r1.status === 400 && /passed/.test((await r1.json()).error) && !rows.get(p.id).final_slot, 'final time in the past -> 400, poll still open');
     const r2 = await fin(p, s[1]); ok(r2.status === 200 && rows.get(p.id).final_slot === s[1], 'coming final time accepted');
+  } finally { Date.now = realNow; } }
+{ // W116: a guest takes their own answer back; a name, an old key or another guest's key never does
+  let n = 0, t = Date.now(); const realNow = Date.now, s = new Date(BASE + 3600000).toISOString();
+  const p = await (await call('POST', '/api/polls', JSON.stringify({ title: 't', slots: [s], duration: 60 }), '13.0.0.1')).json(), V = `/api/polls/${p.id}/votes`;
+  const req = async (m, b) => { t += 1000; Date.now = () => t; const r = await call(m, V, JSON.stringify(b), '13.0.1.' + ++n); return { s: r.status, ...(await r.json()) }; }, has = x => VOTES.has(p.id + '|' + x);
+  try {
+    const a = await req('PUT', { name: 'Ana', slots: [s] }), b = await req('PUT', { name: 'Bo', slots: [s] }), a2 = await req('PUT', { name: 'Ana', slots: [], was: 'Ana', key: a.key });
+    for (const bad of [{ name: 'Ana' }, { name: 'Ana', key: b.key }, { name: 'Ana', key: a.key }, { name: 'Ana', key: {} }]) { const r = await req('POST', bad); ok(r.s === 403 && has('Ana'), 'W116 no key, another key, old key or a non-text key: 403, answer stays'); }
+    for (const bad of [{}, { name: 5, key: a2.key }]) ok((await req('POST', bad)).s === 400, 'W116 no name -> 400');
+    const act = rows.get(p.id).updated; rows.get(p.id).final_slot = s;
+    ok((await req('POST', { name: 'Ana', key: a2.key })).s === 200 && !has('Ana') && has('Bo'), 'W116 own key removes only the own answer, also after the final time');
+    ok(rows.get(p.id).updated === act, 'W116 removing an answer does not extend the 30 days');
+    ok((await req('POST', { name: 'Ana', key: a2.key })).s === 200 && has('Bo'), 'W116 second try after a lost reply is fine');
   } finally { Date.now = realNow; } }
 { // W24: a guest can fix their own name; nobody can remove an answer by knowing a name
   let n = 0, t = Date.now(); const realNow = Date.now, H = 3600000, s = [0, 1, 2].map(i => new Date(BASE + i * 24 * H).toISOString());

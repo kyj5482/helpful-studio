@@ -146,6 +146,16 @@ async function handle(req, env) {
       // A key only for a new name or its proven owner: replacing someone's answer by name must not also hand over the right to remove it.
       return json({ ok: true, renamed, ...(!exists || (owner && !renamed) ? { key: await voteKey(row, name, now) } : {}) });
     }
+    // W116: a guest takes their own answer back, also after the final time. Same proof as a name fix (voteKey): a name alone never removes an answer.
+    // Already gone = ok, so a second try after a lost reply does not look like a failure. Does not count as activity: the 30 days are not extended.
+    if (req.method === 'POST' && sub === 'votes') {
+      const name = typeof body.name === 'string' ? body.name : '';
+      if (!name) return err('Name required');
+      const v = await env.DB.prepare('SELECT slots,updated FROM votes WHERE poll_id=? AND name=?').bind(id, name).first();
+      if (v && body.key !== await voteKey(row, name, v.updated)) return err('This answer was changed from another browser. Remove it there, or ask the organizer.', 403);
+      if (v) await env.DB.prepare('DELETE FROM votes WHERE poll_id=? AND name=? AND updated=?').bind(id, name, v.updated).run();
+      return json({ ok: true });
+    }
     if (req.method === 'POST' && sub === 'finalize') {
       if (!body.orgToken || await sha(String(body.orgToken)) !== row.org_hash) return err('Not the organizer', 403);
       if (!slots.includes(body.slot)) return err('Invalid slot');
