@@ -277,3 +277,4 @@
 - 2026-12-27 04:11 UTC QA: W119, names and titles lose characters nobody can see (no twin or blank guests), same rule in page and API; hiddenchars.playwright.js; LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 05:00 UTC PLANNER: PLAN §67, first real peer numbers (Rallly, Crab Fit), poll range 0–50, target ladder L1–L4, W120; docs only; two-minute LIVE PASS
 - 2026-12-27 06:18 UTC GROWTH: W121, city search understands 'City, Country' / 'City, ST' and 137 more cities (poll, clock, DST page, /mcp); LIVE 114/114 incl. two-minute PASS
+- 2026-12-27 07:12 UTC DISTRIBUTION: W122, city search understands country codes ('Berlin, DE'; poll, clock, DST page, /mcp); KPI re-run 0; LIVE 114/114 incl. two-minute PASS
