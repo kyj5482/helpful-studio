@@ -270,3 +270,4 @@
 - 2026-12-26 21:25 UTC GROWTH: W112, alternatives guide re-checked against the tools' own pages, wrong clock-change sentence fixed and guarded; LIVE 108/109 (daypager: a 4 s click limit ran out at load 39; alone 2/2 PASS, limit now 15 s, PASS)
 - 2026-12-26 22:20 UTC DISTRIBUTION: W113, a poll shared from the browser's Share menu keeps its poll; chat preview text and picture; daypager test race fixed; LIVE 109/110 (daypager, then PASS alone)
 - 2026-12-26 23:12 UTC PRODUCT: W114, the daylight saving checker opens offline like the poll form and the clock; pwa.playwright.js widened; offline guest walk clean; LIVE 110/110 incl. two-minute PASS
+- 2026-12-27 00:12 UTC QA/TRUST: W115, server/database fault = readable 503 instead of 'check your internet'; health?db=1; privacy page: how a guest clears an answer; LIVE 110/110 incl. two-minute PASS
