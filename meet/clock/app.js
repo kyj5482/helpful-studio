@@ -9,7 +9,8 @@ try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h){const raw
 function mine(){const r={zones:[],names:{},nick:{}};try{r.zones=[...new Set(JSON.parse(localStorage.getItem('clockZones')||'[]').map(canon))];const o=JSON.parse(localStorage.getItem('clockNames')||'{}');for(const k in o){const v=clean(o[k]);if(v)r.names[canon(k)]=v}const c=JSON.parse(localStorage.getItem('clockCities')||'{}');for(const k in c){const v=okNick(k,c[k]);if(v)r.nick[k]=v}}catch{}return r}
 function useMine(){const m=mine();if(!m.zones.length)return;zones=m.zones;names=m.names;for(const k in nick)delete nick[k];Object.assign(nick,m.nick)}
 const sig=(zs,n,k)=>JSON.stringify(zs.map(z=>[z,n[z]||'',k[z]||'']));
-let guest=false;if(zones.length){const m=mine();guest=m.zones.length>0&&sig(m.zones,m.names,m.nick)!==sig(zones,names,nick)}else useMine();
+// W132: our own address in a tab that was closed, dropped or restored (history.state 'own', set in toBar) is not somebody's link: show the list as it is saved now.
+let guest=false;if(zones.length&&history.state==='own'&&mine().zones.length)useMine();else if(zones.length){const m=mine();guest=m.zones.length>0&&sig(m.zones,m.names,m.nick)!==sig(zones,names,nick)}else useMine();
 if(!zones.length){zones=[...new Set([MY,'Asia/Seoul','America/Los_Angeles','America/New_York','Europe/London'])]}
 // #add=<zone> (from city hub pages): add one city to the visitor's saved clock instead of replacing it: last, their own order stays (W88).
 // Clock already full: nothing changes yet; `want` = the city that waits while the #full card asks which one to take out.
@@ -22,7 +23,7 @@ function atPart(){let z,w,i;if(conv&&conv.z===cvz&&zones.includes(cvz)){z=cvz;w=
   else{const ms=seen,q=parts(ms,z=zones[0]);w=[q.year,q.month,q.day,(q.hour%24)*60+q.minute];i=wallAll(w[0],w[1],w[2],Math.floor(w[3]/60),w[3]%60,z).all.indexOf(ms)}
   return'&at='+w[0]+'-'+p2(w[1])+'-'+p2(w[2])+'T'+p2(Math.floor(w[3]/60))+':'+p2(w[3]%60)+','+z+(i===1?',2':'')}
 let seen=0;// the moment the rows show (with a time shift they stand still while the minutes pass)
-function toBar(withTime){const hn=zones.some(z=>names[z]);const h='#c='+zones.join(',')+(withTime?atPart():'')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):'')+(zones.some(z=>nick[z])?'&k='+zones.map(z=>encodeURIComponent(nick[z]||'')).join(','):'');try{if(h!==location.hash)history.replaceState(null,'',h)}catch{}if(H0||hit)shareUrl()}
+function toBar(withTime){const hn=zones.some(z=>names[z]);const h='#c='+zones.join(',')+(withTime?atPart():'')+(hn?'&n='+zones.map(z=>encodeURIComponent(names[z]||'')).join(','):'')+(zones.some(z=>nick[z])?'&k='+zones.map(z=>encodeURIComponent(nick[z]||'')).join(','):'');const s=guest?null:'own';try{if(h!==location.hash||history.state!==s)history.replaceState(s,'',h)}catch{}if(H0||hit)shareUrl()}
 // W113: Safari's share menu sends rel=canonical, not the address, so the city list was lost. Only for a visitor who came with a list or touched the page: a search engine keeps the plain address.
 let hit=false;function shareUrl(){const l=document.querySelector('[rel=canonical]');l.href=l.href.split('#')[0]+location.hash}
 for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{hit=true;shareUrl()},{once:true,capture:true});
@@ -45,7 +46,7 @@ function draw(){pollLink();ownDraw();
     if(editing!==z){const nb=document.createElement('button');nb.type='button';nb.className='nm';nb.textContent=names[z]?'Edit name':'+ Name';nb.setAttribute('aria-label',(names[z]?'Edit the name for ':'Add a person’s name for ')+city);nb.onclick=()=>{editing=z;draw()};ce.append(nb)}
     const t=row.querySelector('.time');t.textContent=fmt(ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'');t.append(Object.assign(document.createElement('small'),{textContent:fmt(ms,z,{hour:'numeric'}).match(/[AP]M/)?.[0]||''}));
     row.querySelector('i').style.left=((p.hour%24)*60+p.minute)/14.4+'%';
-    if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{if(want)return swap(z);zones.splice(i,1);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
+    if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{if(want)return swap(z);zones=zones.filter(x=>x!==z);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
     row.dataset.z=z;box.append(row);if(editing===z)row.querySelector('.nmi').focus()});
   $('shl').textContent=conv?'Showing the converted time (move the slider to go back to now)':'Time shift: '+(shift===0?'now':(shift>0?'+':'−')+Math.floor(Math.abs(shift)/60)+' h'+(Math.abs(shift)%60?' '+Math.abs(shift)%60+' min':''));$('sh').value=shift}
 const q=$('q'),res=$('res');let hl=0,list=[];
@@ -57,7 +58,7 @@ function search(){const s=q.value.trim(),all=find(s),top=all[0],full=zones.lengt
   res.replaceChildren(...list.map((c,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=(typed(c,s)||c[1])+' · '+c[2]+' · '+fmt(Date.now(),c[0],{hour:'numeric',minute:'2-digit'});li.onclick=()=>add(c[0]);if(i===hl)li.className='hl';return li}));
   if(msg){const li=document.createElement('li');li.className='nomatch';li.setAttribute('role','status');li.textContent=msg;res.prepend(li)}
   res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!list.length)}
-function add(z){if(zones.length>=12)return;const n=typed(CITIES.find(c=>c[0]===z)||['',''],q.value);if(n)nick[z]=n;else delete nick[z];zones.push(z);q.value='';hl=0;search();save();draw()}
+function add(z){if(zones.length>=12&&!zones.includes(z))return;const n=typed(CITIES.find(c=>c[0]===z)||['',''],q.value);if(n)nick[z]=n;else delete nick[z];if(!zones.includes(z))zones.push(z);q.value='';hl=0;search();save();draw()}
 q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);search();e.preventDefault()}else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);search();e.preventDefault()}else if(e.key==='Enter'&&list[hl]){add(list[hl][0])}};
 $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=>{shift=0;conv=null;draw()};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(conv){shift=Math.round((conv.ms-Math.floor(Date.now()/60000)*60000)/60000);conv=null}shift=Math.max(-720,Math.min(1440,shift+ +b.dataset.d));draw()});
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
@@ -116,6 +117,12 @@ function fullDraw(){const b=$('full');if(!b)return;b.hidden=!want;if(b.hidden)re
   $('fullm').textContent=c+' is not on it yet. The time there: '+fmt(seen,want,{weekday:'short',hour:'numeric',minute:'2-digit'}).replace(/\u202f/g,' ')+'. To add '+c+', tap the city to take out.';
   $('fullz').replaceChildren(...zones.map(z=>{const e=document.createElement('button');e.type='button';e.dataset.z=z;e.append(...who(z));e.onclick=()=>swap(z);return e}));$('fullk').textContent='Keep my '+zones.length+' cities'}
 if($('fullk'))$('fullk').onclick=()=>{want=null;draw()};
+// W132: the clock open in two tabs. Each tab saves the whole list, so one with an old copy wiped out what the other had added. Now a change made elsewhere is taken over at once
+// (storage event), or when the tab comes back (a sleeping tab hears no events). A name being typed is not disturbed: the redraw follows when it is done.
+function sync(){if(guest)return ownDraw();const m=mine();if(!m.zones.length||sig(m.zones,m.names,m.nick)===sig(zones,names,nick))return;useMine();
+  if(want&&(zones.includes(want)||zones.length<12)){if(!zones.includes(want))zones.push(want);want=null;save()}
+  if(!editing)later()}
+addEventListener('storage',e=>{if(!e.key||e.key.startsWith('clock'))sync()});addEventListener('pageshow',e=>{if(e.persisted)sync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 addEventListener('hashchange',()=>location.reload());// another clock link pasted into this tab (our own changes use replaceState, which does not fire this)
 cvFmt();
 $('cvgo').onclick=()=>cvApply(true);
