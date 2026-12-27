@@ -7,7 +7,7 @@ topic: meet
 ---
 # Scheduling Meetings With the Middle East: Time Zones and Workweeks (2027)
 
-**Short answer:** With the Middle East, the **workweek** matters as much as the clock. Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and Egypt work **Sunday to Thursday** (weekend Friday–Saturday), most Israeli offices also work Sunday to Thursday, while the UAE and Turkey work **Monday to Friday**. The only days that are workdays everywhere are **Monday to Thursday**, so put recurring meetings there. On the clock, the Gulf is 3 to 4 hours ahead of London and 7 to 9 hours ahead of New York. Europe gets **5 to 8 shared office hours a day**; New York gets **0 to 2**, always in the New York morning; Los Angeles gets **none**.
+**Short answer:** With the Middle East, the **workweek** matters as much as the clock. Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and Egypt work **Sunday to Thursday** (weekend Friday–Saturday), most Israeli offices also work Sunday to Thursday, while the UAE and Turkey work **Monday to Friday**. The only days that are workdays in all of these countries are **Monday to Thursday**, so put recurring meetings there. On the clock, the Gulf is 2 to 4 hours ahead of London and 7 to 9 hours ahead of New York. Europe gets **5 to 8 shared office hours a day**; New York gets **0 to 2**, always in the New York morning; Los Angeles gets **none**.
 
 ## 1. Who moves, and when (2027)
 
@@ -79,12 +79,12 @@ What this means in practice:
 
 ## 4. Ramadan and holidays
 
-During Ramadan, Saudi Arabia and the UAE shorten the working day by law (about two hours for most private-sector staff), and many offices start later and finish around 3 PM. Ramadan 2027 is expected to run from about **8 February to 9 March** (exact dates depend on the moon sighting), followed by Eid al-Fitr, a holiday of several days. Eid al-Adha follows about ten weeks later. In Israel, Rosh Hashanah, Yom Kippur and Sukkot fall in September and October. Check before you lock a launch date or a recurring series.
+During Ramadan, Saudi Arabia and the UAE shorten the working day by law (about two hours for most private-sector staff), and many offices start later and finish around 3 PM. Ramadan 2027 is expected to run from about **8 February to 9 March** (exact dates depend on the moon sighting), followed by Eid al-Fitr, a holiday of several days. Eid al-Adha follows about ten weeks later. In Israel, Rosh Hashanah, Yom Kippur and Sukkot fall in September or October; in 2027 all three are in October (from the evening of 1 October to 23 October). Check before you lock a launch date or a recurring series.
 
 ## 5. A simple routine that works
 
 1. **With Europe:** meet late morning in Europe (10 AM to noon London), which is early afternoon in the Gulf, Monday to Thursday.
-2. **With the US East Coast:** use the New York morning, 9 to 11 AM, Monday to Thursday. From early November to mid-March, Dubai is 9 hours ahead and the only option is 8 to 9 AM New York at the edge of Dubai's day.
+2. **With the US East Coast:** use the New York morning, Monday to Thursday. 9 to 11 AM works for Cairo and Tel Aviv all year and for Riyadh in summer; in winter Riyadh has only 9 to 10 AM. Dubai has 9 to 10 AM from mid-March to early November. In winter Dubai is 9 hours ahead and the only option is 8 to 9 AM New York at the edge of Dubai's day.
 3. **With India and Singapore:** Gulf mornings. Dubai–Mumbai shares 7.5 office hours; Tel Aviv–Singapore only 3 to 4.
 4. **Re-check recurring meetings** on the second Sunday of March (US), the last Friday before the last Sunday of March (Israel), the last Sunday of March (Europe), the last Friday of April (Egypt) and the matching autumn dates. The Gulf never moves, so every change happens on the other side.
 5. **Let each person answer in their own time zone.** [Overlap](https://kyj5482.github.io/helpful-studio/meet/) is a free meeting poll: you pick a few candidate times, and each guest sees them in their own local time and date and taps the ones that work. It does not know anyone's weekend, so offer Monday-to-Thursday slots when the group includes a Sunday–Thursday country.

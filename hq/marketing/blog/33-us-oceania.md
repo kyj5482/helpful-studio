@@ -11,7 +11,7 @@ topic: meet
 
 ## 1. Why the gap moves by two hours
 
-The US moves its clocks forward in March and back in November. Sydney, Melbourne, Canberra, Hobart, Adelaide and New Zealand do the opposite: forward in late September or early October, back in early April. So when the US gains an hour, Australia loses one, and the gap changes twice by one hour each time. For 2027 (computed with the IANA time zone rules):
+The US moves its clocks forward in March and back in November. Sydney, Melbourne, Canberra, Hobart, Adelaide and New Zealand do the opposite: forward in late September or early October, back in early April. So the gap moves in four steps of one hour each year: two that shrink it in March and April, and two that widen it in October and November. For 2027 (computed with the IANA time zone rules):
 
 | Period (2027) | Los Angeles → Sydney | New York → Sydney | Los Angeles → Auckland |
 |---|---|---|---|
@@ -46,11 +46,11 @@ US-side times below. The Oceania side always starts at 9 AM the **next day**, so
 | Los Angeles ↔ Perth | 5 PM–6 PM (1 h) | none | none |
 | Los Angeles ↔ Auckland | 12 PM–6 PM (6 h) | 2 PM–6 PM (4 h) | 1 PM–6 PM (5 h) |
 
-Melbourne, Canberra and Hobart read like Sydney. Boston, Atlanta and Miami read like New York; Dallas and Houston like Chicago; Seattle and San Francisco like Los Angeles. **Honolulu** is the best-placed US city of all: it shares 6 office hours with Sydney (12 PM–6 PM Honolulu) from November to March and 5 hours the rest of the year.
+Melbourne, Canberra and Hobart read like Sydney. Boston, Atlanta and Miami read like New York; Dallas and Houston like Chicago; Seattle and San Francisco like Los Angeles. **Honolulu** is the best-placed US city of all: it shares 6 office hours with Sydney (12 PM–6 PM Honolulu) from early October to early April and 5 hours the rest of the year. Hawaii never changes its clocks, so only Sydney's dates count.
 
 ## 3. Stretched hours (8 AM to 8 PM for both)
 
-Most US–Oceania teams meet by stretching: the American side stays into the early evening and the Oceania side starts at 8 AM. The Oceania side always starts at 8 AM the next day.
+To get more room, stretch the day: the American side stays into the early evening and the Oceania side starts at 8 AM. The Oceania side always starts at 8 AM the next day.
 
 | Pair | Nov–Mar | Apr–Sep | Shoulder weeks |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Most US–Oceania teams meet by stretching: the American side stays into the ear
 | Los Angeles ↔ Perth | 4 PM–8 PM (4 h) | 5 PM–8 PM (3 h) | 5 PM–8 PM (3 h) |
 | Los Angeles ↔ Auckland | 11 AM–8 PM (9 h) | 1 PM–8 PM (7 h) | 12 PM–8 PM (8 h) |
 
-A New York ↔ Sydney meeting from April to September therefore means 6 PM in New York and 8 AM in Sydney, or someone working outside both windows. For New York ↔ Perth there is no fair slot at all; record a short update instead (see [async vs live meetings](../async-vs-live-meetings-across-time-zones/)).
+A New York ↔ Sydney meeting from April to September therefore means 6 to 8 PM in New York, which is 8 to 10 AM in Sydney, or someone working outside both windows. New York ↔ Perth has a single stretched hour from November to March (7 PM New York = 8 AM Perth) and none the rest of the year; record a short update instead (see [async vs live meetings](../async-vs-live-meetings-across-time-zones/)).
 
 ## 4. The Friday problem
 
@@ -75,7 +75,7 @@ Because Australia and New Zealand are already in tomorrow, **Friday afternoon in
 
 1. Put the meeting in the US late afternoon and the Oceania early morning; it is the only overlap.
 2. Re-check the time in **early April** and **early October** (and when the US switches in March and November). A recurring meeting fixed in one city's time moves by an hour in the other city four times a year.
-3. If the group also includes Europe or India, there is no shared hour; rotate the inconvenient slot ([how to rotate fairly](../rotate-meeting-times-fairly-across-time-zones/)).
+3. If the group also includes Europe or India, there is no shared office hour; rotate the inconvenient slot ([how to rotate fairly](../rotate-meeting-times-fairly-across-time-zones/)).
 4. Let each person answer in their own time zone. [Overlap](https://kyj5482.github.io/helpful-studio/meet/) is a free meeting poll that shows every guest the options in their own local time and date, so nobody has to work out "tomorrow".
 
 For a single pair, see the city pages, for example [Los Angeles and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/los-angeles-and-sydney/) or [New York and Auckland](https://kyj5482.github.io/helpful-studio/meet/time/auckland-and-new-york/).
@@ -84,9 +84,9 @@ For a single pair, see the city pages, for example [Los Angeles and Sydney](http
 
 **What is the best time for a meeting between the US and Australia?** The US late afternoon, which is the next morning in Australia. From Los Angeles, 2 PM to 6 PM matches 9 AM to 1 PM in Sydney from November to March; from April to September only 4 PM to 6 PM works inside office hours.
 
-**Why does the time difference between the US and Sydney change twice a year?** The US and southeastern Australia switch daylight saving in opposite directions and on different dates. Each switch changes the gap by one hour, so Los Angeles to Sydney is 19 hours in January, 18 in late March and October, and 17 from April to September.
+**Why does the time difference between the US and Sydney change during the year?** The US and southeastern Australia switch daylight saving in opposite directions and on different dates. Each switch changes the gap by one hour, so Los Angeles to Sydney is 19 hours in January, 18 in late March and October, and 17 from April to September.
 
-**Is New York to Sydney workable?** Barely. Inside 9 AM to 6 PM they share one hour (5 PM New York = 9 AM Sydney) from November to March and none the rest of the year. Most teams meet at 5 or 6 PM New York, which is 8 or 9 AM in Sydney.
+**Is New York to Sydney workable?** Barely. Inside 9 AM to 6 PM they share one hour (5 PM New York = 9 AM Sydney) from November to March and none the rest of the year. From April to September the nearest option is 6 PM New York, which is 8 AM in Sydney.
 
 **Which days work for a US–Australia meeting?** Monday to Thursday in the US, which is Tuesday to Friday in Australia. A US Friday afternoon is already Saturday in Australia and New Zealand.
 

@@ -53,7 +53,7 @@ For Los Angeles that is the difference between a painfully early 8:00 AM and a t
 - **Write the zone and the date.** "Tue 16 Mar, 9:00 AM New York (1:00 PM London)" cannot be misread. See [EST vs EDT, PST vs PDT explained](../est-vs-edt-pst-vs-pdt/).
 - **Rotate when the window is tight.** See [rotating meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).
 
-Other regions behave differently: much of Asia never changes its clocks, and the southern hemisphere changes in the opposite season. The [daylight saving dates for 2026 to 2027](../daylight-saving-dates-2026-2027/) page lists them.
+Other regions behave differently: much of Asia never changes its clocks, and the few southern countries that change, such as Australia, New Zealand and Chile, do so in the opposite season. The [daylight saving dates for 2026 to 2027](../daylight-saving-dates-2026-2027/) page lists them.
 
 ## 5. Check your exact pair
 
@@ -69,6 +69,6 @@ The [best-time pages](../../meet/time/) list overlap hours for winter and summer
 
 **Does this affect Los Angeles and Berlin too?** Yes. The usual nine-hour difference becomes eight hours in the same weeks.
 
-**Do all countries in Europe change on the same day?** Yes for the EU members and the UK: they follow the same last-Sunday rules and switch at the same instant, 1:00 AM UTC (2:00 AM in London, 3:00 AM in Berlin in spring). Countries outside them, such as Russia and Turkey, do not change at all.
+**Do all countries in Europe change on the same day?** Nearly all. The EU members, the UK, Switzerland, Norway, Serbia and Ukraine follow the same last-Sunday rules and switch at the same instant, 1:00 AM UTC (2:00 AM in London, 3:00 AM in Berlin in spring). Russia, Belarus, Turkey and Iceland do not change at all.
 
 **Do Canada and Mexico have the same gap weeks?** Toronto, Montreal and Halifax follow the US dates, so they get the same gap weeks. Vancouver, Calgary, Edmonton and Winnipeg stay on daylight time all year since November 2026 (tz release 2026e), and Mexico City has been on UTC−6 all year since 2022. For those cities nothing changes on 14 March or 7 November; the gap to London moves only on Europe's dates (Vancouver–London is 7 hours until 27 March 2027 and 8 hours from 28 March to 30 October). As of December 2026, BC's new government is taking another look at the end of clock changes; no reversal has been decided.
