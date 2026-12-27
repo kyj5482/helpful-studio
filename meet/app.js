@@ -260,7 +260,7 @@ function viewHome() {
     const chips = el('div', { class: 'chipsrow' }); [30, 60, 90, 120].forEach(m => chips.append(el('button', { type: 'button', class: 'chipb', onclick: () => { st.dur = m; paint(); refresh(true); } }, durFmt(m))));
     function paint() { val.textContent = durFmt(st.dur); [...chips.children].forEach((b, i) => b.classList.toggle('on', [30, 60, 90, 120][i] === st.dur)); }
     paint(); return el('div', {}, w, chips); })();
-  const stepS = seg([[60, 'Every hour'], [30, 'Every 30 min']], () => st.step, v => { if (v === st.step) return; st.step = v; if (!st.touched) return;
+  const stepS = seg([[60, 'Every hour'], [30, 'Every 30 min']], () => st.step, v => { if (v === st.step) return; st.step = v; gone.clear(); if (!st.touched) return;
     // 12-23 W44: hours the organizer marked were thrown away and refilled with 9a–5p. An hour becomes its two halves; two marked halves become the hour.
     const old = [...st.avail], has = new Set(old), n = v === 30 ? 0 : old.filter(k => { const [d, t] = k.split('|'); return !has.has(d + '|' + (t % 60 ? +t - 30 : +t + 30)); }).length; st.avail.clear();
     for (const k of old) { const [d, t] = k.split('|'); if (v === 30) { st.avail.add(k); st.avail.add(key(d, +t + 30)); } else if (t % 60 === 0 && has.has(key(d, +t + 30))) st.avail.add(k); }
@@ -332,7 +332,7 @@ function viewHome() {
   // Button label + toast must describe what autoPick really selects (12-15: label said 9a–5p while far-apart guests got 6–8 AM).
   function autoLabel(a) { if (!st.guests.length) return [t24('↺ Reset to 9a⁠–⁠5p'), t24('Reset to 9a–5p in your time zone. Add guest cities above to shade their hours.')]; // 12-15: with no guests 'what suits everyone' was a no-op on the default
     return a.work ? [t24('✨ Select what suits everyone (9a\u2060–\u20605p)'), t24('Selected 9a–5p: comfortable for everyone')] : a.best === 2 ? ['✨ Select what suits everyone', 'Selected the hours comfortable for everyone'] : a.best === 1 ? ['✨ Select the closest hours for everyone', 'Selected the early/late hours closest to everyone\u2019s daytime'] : ['✨ Select hours with fewest asleep', 'Selected the hours with the fewest guests asleep']; }
-  function autoFill() { st.avail.clear(); st.autoNote = ''; const { pick, best } = autoPick(); if (best < 0) return;
+  function autoFill() { st.avail.clear(); if (st.dates.size) gone.clear(); st.autoNote = ''; const { pick, best } = autoPick(); if (best < 0) return;
     pick.forEach(([d, t]) => st.avail.add(key(d, t)));
     if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is in everyone\u2019s comfortable daytime, so we pre-selected the early/late hours that come closest. Adjust before sharing.' : 'Someone is asleep at every hour here, so we pre-selected the hours with the fewest guests asleep. Adjust before sharing, or try \u201cShow all 24 hours\u201d.'; }
   function drawGrid() { held(gridBox, drawGrid0); }
@@ -383,7 +383,7 @@ function viewHome() {
     keyClicks(grid, '.ac[data-k]', b => setCell(b, !st.avail.has(b.dataset.k)));
     const endP = () => paint = null; window.addEventListener('pointerup', endP); window.addEventListener('pointercancel', endP);
     const autoLbl = autoLabel(autoPick());
-    const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec autosel', onclick: () => { autoFill(); st.touched = false; drawGrid(); countUpd(); toast(autoLbl[1]); } }, autoLbl[0]), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; if (!st.allHours) { const out = [...st.avail].filter(k => { const t = +k.split('|')[1]; return t < 360 || t >= 1380; }); out.forEach(k => st.avail.delete(k)); if (out.length) { st.touched = true; toast('Unmarked ' + out.length + ' time' + (out.length > 1 ? 's' : '') + t24(' outside 6a–11p')); } } drawGrid(); countUpd(); } }, st.allHours ? t24('Show 6a–11p only') : 'Show all 24 hours'));
+    const tools = el('div', { class: 'chipsrow' }, el('button', { type: 'button', class: 'sec autosel', onclick: () => { autoFill(); st.touched = false; drawGrid(); countUpd(); toast(autoLbl[1]); } }, autoLbl[0]), el('button', { type: 'button', class: 'sec', onclick: () => { st.avail.clear(); gone.clear(); st.touched = true; drawGrid(); countUpd(); } }, 'Clear'), el('button', { type: 'button', class: 'sec', onclick: () => { st.allHours = !st.allHours; if (!st.allHours) { const out = [...st.avail].filter(k => { const t = +k.split('|')[1]; return t < 360 || t >= 1380; }); out.forEach(k => st.avail.delete(k)); if (out.length) { st.touched = true; toast('Unmarked ' + out.length + ' time' + (out.length > 1 ? 's' : '') + t24(' outside 6a–11p')); } } drawGrid(); countUpd(); } }, st.allHours ? t24('Show 6a–11p only') : 'Show all 24 hours'));
     // Scroll cue (same as voter strip): fade the right edge + 'N more days' only while days are hidden; nothing when days fit.
     const gwrap = el('div', { class: 'agridwrap' }, grid), ghint = el('p', { class: 'swipehint nohint', 'aria-live': 'polite' }, ''), grow = dayPager(gwrap, ghint, () => grid.querySelectorAll('.ah[data-d]'), () => grid.firstChild.offsetWidth);
     const gcue = () => { const over = gwrap.scrollWidth - gwrap.clientWidth > 4, more = over && gwrap.scrollWidth - gwrap.clientWidth - gwrap.scrollLeft > 4; gwrap.classList.toggle('more', more); rfade(gwrap, grid.querySelectorAll('.ah[data-d]')); ghint.classList.toggle('nohint', !over);
@@ -427,8 +427,11 @@ function viewHome() {
   function fillNew() { const by = {}; st.avail.forEach(k => { const [d, t] = k.split('|'); (by[d] = by[d] || []).push(+t); }); const src = Object.keys(by).sort(), add = [...st.dates].filter(d => !seenDays.has(d)); if (!src.length || !add.length) return;
     add.forEach(d => { const gap = x => Math.abs(new Date(x) - new Date(d)), from = src.reduce((a, x) => gap(x) < gap(a) ? x : a); by[from].forEach(t => { if (cellMs(d, t) !== null) st.avail.add(key(d, t)); }); });
     toast(add.length > 1 ? 'The new days got the hours you marked' : 'The new day got the hours you marked'); }
-  let seenDays = new Set();
-  function refresh(redraw) { if (redraw) { if (!st.dates.size) st.touched = false; if (st.touched) fillNew(); else autoFill(); seenDays = new Set(st.dates); drawGrid(); } drawDsum(); drawHol(); countUpd(); title.placeholder = st.guests.length ? 'Default: ' + defTitle() : 'Optional — e.g. Project kickoff'; }
+  // W123: a day tapped off by mistake and on again gets its own marked hours back, not another day's.
+  let seenDays = new Set(); const gone = new Set();
+  function refresh(redraw) { if (redraw) { const on = k => st.dates.has(k.split('|')[0]), { rows } = cells(); if (st.touched) st.avail.forEach(k => on(k) || gone.add(k));
+    [...gone].filter(on).forEach(k => { const [d, t] = k.split('|'); gone.delete(k); seenDays.add(d); st.touched = true; if (rows.includes(+t) && cellMs(d, +t) !== null) st.avail.add(k); });
+    if (!st.dates.size) st.touched = false; if (st.touched) fillNew(); else autoFill(); seenDays = new Set(st.dates); drawGrid(); } drawDsum(); drawHol(); countUpd(); title.placeholder = st.guests.length ? 'Default: ' + defTitle() : 'Optional — e.g. Project kickoff'; }
   const go = el('button', { type: 'button', class: 'big', onclick: async () => {
     msg.textContent = ''; const fail = t => { msg.textContent = t; go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
