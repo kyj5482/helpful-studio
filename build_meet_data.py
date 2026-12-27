@@ -59,10 +59,10 @@ zones.append(['UTC',0,0,'Coordinated Universal Time'])
 def pack(land, zones):
     tenth=lambda t:[round(float(x)*10) for x in re.findall(r'-?\d*\.?\d+',t)]
     join=lambda ns:''.join(str(n) if n<0 or i==0 else f' {n}' for i,n in enumerate(ns))
-    # W116: drawn at ~2 px per unit, so fifths of a unit are enough (tenths before; saves ~1.7 KB gz on /meet/).
+    # W116: drawn at ~2 px per unit, so fourths of a unit are enough (tenths before W116, fifths before W121; saves ~2.3 KB gz on /meet/).
     path=[];prev=None
     for ring in re.findall(r'M([^A-Za-z]*)Z',land):
-        n=[int(v/2+.5) for v in tenth(ring)];q=[]
+        n=[int(v/2.5+.5) for v in tenth(ring)];q=[]
         for p in zip(n[::2],n[1::2]):
             if not q or q[-1]!=p: q.append(p)
         i=1
@@ -75,7 +75,7 @@ def pack(land, zones):
         path.append(('M'+join(q[0]) if prev is None else 'm'+join([q[0][0]-prev[0],q[0][1]-prev[1]]))+'l'+join([v for a,b in zip(q,q[1:]) for v in (b[0]-a[0],b[1]-a[1])])+'z');prev=q[0]
     z='|'.join(f'{a}={c}' for a,_,_,c in zones)
     assert "'" not in ''.join(path) and all(ch not in c+a for a,_,_,c in zones for ch in '|="\\') and z.count('|')==len(zones)-1
-    return ('window.GEO={land:"'+''.join(path)+'".replace(/\\d+/g,n=>n/5),zones:"'+z+'".split("|").map(s=>{const[i,c]=s.split("=");return[i,0,0,c]})};\n')
+    return ('window.GEO={land:"'+''.join(path)+'".replace(/\\d+/g,n=>n/4),zones:"'+z+'".split("|").map(s=>{const[i,c]=s.split("=");return[i,0,0,c]})};\n')
 if __name__=='__main__':
     open('meet/geo.js','w').write(pack(''.join(d),zones))
     print(len(d),'rings',len(zones),'zones')
