@@ -736,11 +736,11 @@ async function viewPoll(id, q, here) {
       el('a', { href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(poll.title) + '&details=' + encodeURIComponent(finalText(false)) + '&dates=' + TZ.icsDate(poll.finalSlot) + '/' + TZ.icsDate(new Date(Date.parse(poll.finalSlot) + poll.duration * 60000).toISOString()), target: '_blank', rel: 'noopener', class: 'calbtn' }, 'Add to Google Calendar'), el('button', { type: 'button', class: 'sec', onclick: async () => { toast(await copyOut(finalText(true)) ? 'Copied — paste it in chat or email' : 'Copy not allowed here'); } }, 'Copy times for chat')), isOrg && live.length && !chg ? el('p', { class: 'hint' }, 'Wrong time, or plans changed? ', el('button', { type: 'button', class: 'linkb', onclick: () => change(true) }, 'Change the time')) : '', cantCome(), el('p', { class: 'hint fbk' }, el('a', { href: '../feedback/?from=poll' }, '💬 How did scheduling go? Send a one-line note (anonymous)'))) : '';
     const first = lead && !poll.finalSlot && live.length > 0;
     // W35: everyone answered 'none work' → say so and offer the organizer a next step ('No yes yet' read like nobody had answered).
-    const noneFit = live.length > 0 && !poll.finalSlot && votes.every(v => !v.slots.length);
+    const noneFit = live.length > 0 && !poll.finalSlot && votes.length > 0 && votes.every(v => !v.slots.length);
     const other = ranked.some(e => e[0] !== poll.finalSlot);
     const bestCard = chg ? el('div', { class: 'card chg' }, el('h2', {}, 'Pick a different time'), news ? el('p', { class: 'newans news', role: 'status' }, news[0], asis(news[1]), news[2]) : '', el('p', { class: 'hint' }, other ? 'Nothing changes until you pick. Guests are not notified, so tell them the new time.' : 'Nobody said yes to another time that is still to come.'), best, more,
       el('p', {}, el('button', { type: 'button', class: 'sec', onclick: () => change(false) }, 'Keep the current time')), el('p', { class: 'hint' }, 'Need other days or hours? ', againLink())) : alt ? (ranked.length && up(poll.finalSlot) ? el('details', { class: 'card alts', open: altOpen, ontoggle: e => { altOpen = e.currentTarget.open; } }, el('summary', {}, 'Other times people said yes to'), el('p', { class: 'hint' }, 'Not chosen. The final time is ' + zfmt(poll.finalSlot, tz) + '.'), best, more) : '')
-      : votes.length ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), first ? el('p', { class: 'hint' }, asis(poll.title)) : '', news ? el('p', { class: 'newans news', role: 'status' }, news[0], asis(news[1]), news[2]) : '', ranked.length ? [best, more] : noneFit ? el('div', { class: 'nofit' }, el('p', {}, votes.length === 1 ? ['None of these times work for ', asis(votes[0].name), '.'] : 'None of these times work for anyone who replied (' + votes.length + ').'), isOrg ? el('p', {}, 'Offer other days or hours: ', againLink()) : '') : el('p', {}, live.length ? 'No yes yet for the times still to come.' : 'Every time people said yes to has passed.'), el('p', { class: 'hint' }, 'Replied: ', asis(votes.map(v => v.name)))) : '';
+      : votes.length || news ? el('div', { class: 'card' }, el('h2', {}, 'Best times so far'), first ? el('p', { class: 'hint' }, asis(poll.title)) : '', news ? el('p', { class: 'newans news', role: 'status' }, news[0], asis(news[1]), news[2]) : '', ranked.length ? [best, more] : noneFit ? el('div', { class: 'nofit' }, el('p', {}, votes.length === 1 ? ['None of these times work for ', asis(votes[0].name), '.'] : 'None of these times work for anyone who replied (' + votes.length + ').'), isOrg ? el('p', {}, 'Offer other days or hours: ', againLink()) : '') : el('p', {}, live.length ? 'No yes yet for the times still to come.' : 'Every time people said yes to has passed.'), votes.length ? el('p', { class: 'hint' }, 'Replied: ', asis(votes.map(v => v.name))) : '') : '';
     root.replaceChildren(
       first ? bestCard : '',
       isOrg && !poll.finalSlot && live.length ? organizerPanel() : '',
@@ -757,19 +757,19 @@ async function viewPoll(id, q, here) {
     if (wasX) grid.scrollLeft = wasX;
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
-  // Re-read answers before setting the final time; stop only when a new answer cannot make it.
+  // Re-read answers before setting the final time; stop only when a new answer cannot make it, or (W128) when fewer people can: a guest took their answer back.
   let news = '', busy = '', delSent = false;
   const voteKey = v => v.name + '|' + [...v.slots].sort().join(',');
-  async function pull() { const d = await api('GET', '/api/polls/' + id), old = new Set(votes.map(voteKey)); votes = d.votes; Object.assign(poll, d.poll); return votes.filter(v => !old.has(voteKey(v))); }
+  async function pull() { const d = await api('GET', '/api/polls/' + id), was = votes, old = new Set(was.map(voteKey)); votes = d.votes; Object.assign(poll, d.poll); return [votes.filter(v => !old.has(voteKey(v))), was.filter(v => !votes.some(x => x.name === v.name))]; }
   // W72: while one pick is on its way the button says so and the others wait: a second pick used to replace the first without a word.
   async function finalize(s) {
-    if (busy) return; busy = s; draw(); const was = poll.finalSlot;
+    if (busy) return; busy = s; draw(); const was = poll.finalSlot, yes = () => votes.filter(v => v.slots.includes(s)).length, had = yes();
     try {
-      const fresh = await pull(); if (poll.finalSlot !== was || !up(s)) busy = '';
+      const [fresh, left] = await pull(); if (poll.finalSlot !== was || !up(s)) busy = '';
       const no = fresh.filter(v => !v.slots.includes(s)).map(v => v.name);
       if (poll.finalSlot !== was) { chg = false; toast(poll.finalSlot === s ? (was ? 'Final time changed ✓' : 'Final time set ✓') : was ? 'The final time was already changed' : 'A final time was already set'); draw(); return showFinal(); }
       if (!up(s)) { toast('That time has already passed'); return draw(); }
-      if (no.length) { busy = ''; news = ['New since you opened this page: ', no, ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.']; draw(); land('.news'); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
+      if (no.length || yes() < had && left.length) { busy = ''; news = no.length ? ['New since you opened this page: ', no, ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'] : ['Since you opened this page, this answer was removed: ', left.filter(v => v.slots.includes(s)).map(v => v.name), '. Nothing is set yet.' + (votes.length ? ' Check the list, then pick again.' : '')]; draw(); land('.news'); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
       poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; busy = ''; poll.finalSlot = s; chg = false; news = ''; try { LS.setItem('org_' + id, org); } catch {} toast(was ? 'Final time changed ✓' : 'Final time set ✓'); draw(); showFinal();
     } catch (e) { busy = ''; if (goneNow(e) || refused(e)) return; draw(); toast(e.message); }
   }
@@ -787,7 +787,7 @@ async function viewPoll(id, q, here) {
     if (!document.hidden && !isOrg && !poll.finalSlot) return guestBack();
     if (document.hidden || root.contains(document.activeElement) && document.activeElement.matches('input, textarea')) return;
     const was = poll.finalSlot;
-    try { const n = (await pull()).length; if (was) { if (poll.finalSlot !== was) { chg = false; draw(); } } else if (n || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
+    try { const n = (await pull()).flat().length; if (was) { if (poll.finalSlot !== was) { chg = false; draw(); } } else if (n || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
   };
   document.addEventListener('visibilitychange', onBack);
   function organizerPanel() {
