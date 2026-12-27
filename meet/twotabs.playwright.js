@@ -17,8 +17,10 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3];
     const names = async p => { await p.waitForSelector(INV, { state: 'attached' }); await p.locator(INV).evaluate(e => { e.closest('details').open = true; }); };
     const rows = p => p.$$eval('.mylist li', l => l.map(x => x.textContent)), list = p => p.locator('.mypolls details').evaluate(d => { d.open = true; });
     await run('guest names', async (open, t) => { const A = await open('#/p/' + P), B = await open('#/p/' + P); await names(A); await names(B);
+      // a tab that only follows must not save: its older text would land on top of what is being typed in the other one
+      await B.evaluate(P => { window.wrote = 0; const f = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'guests_' + P) window.wrote++; return f.call(this, k, v); }; }, P);
       await A.locator(INV).pressSequentially('Mina, Tom'); t(await until(B, s => /Tom/.test(document.querySelector(s).value), INV), 'the other tab shows them: ' + await val(B));
-      t(await B.locator('button:has-text("Copy email for")').count() === 2, 'with a button for each');
+      t(await B.locator('button:has-text("Copy email for")').count() === 2, 'with a button for each'); t(await B.evaluate(() => window.wrote) === 0, 'and following saves nothing itself');
       await B.locator(INV).press('Control+End'); await B.locator(INV).pressSequentially(', Lee'); t(await saved(B) === 'Mina, Tom, Lee', 'a name added there keeps the first two: ' + await saved(B));
       t(await until(A, s => document.querySelector(s).value === 'Mina, Tom, Lee', INV), 'and comes back'); if (S) await A.screenshot({ path: S + '/twotabs-names-' + w + '.png', fullPage: true });
       await A.locator(INV).fill(''); t(await until(B, s => document.querySelector(s).value === '', INV) && await saved(B) === null, 'emptied in one = empty in both'); });
