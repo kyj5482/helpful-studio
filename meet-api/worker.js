@@ -142,10 +142,14 @@ async function handle(req, env) {
       if (!exists && !renamed && cnt.c >= 60) return err('This poll has reached its 60-person limit');
       // 12-22: the page shows only coming times, so a re-save used to wipe the guest's picks for passed ones. Passed answers are frozen: kept as stored, never added.
       for (const r of [exists, renamed && old]) if (r) mine.push(...JSON.parse(r.slots).filter(s => !up(s) && !mine.includes(s)));
-      await env.DB.batch([
-        env.DB.prepare('INSERT INTO votes (poll_id,name,slots,updated,tz) VALUES (?,?,?,?,?) ON CONFLICT(poll_id,name) DO UPDATE SET slots=excluded.slots, updated=excluded.updated, tz=excluded.tz').bind(id, name, JSON.stringify(mine), now, vtz),
-        ...(renamed ? [env.DB.prepare('DELETE FROM votes WHERE poll_id=? AND name=? AND updated=?').bind(id, was, old.updated)] : []),
-        env.DB.prepare('UPDATE polls SET updated=? WHERE id=?').bind(now, id)]);
+      // W124: the poll may be deleted or get its final time between our read above and this write. Without the check in the write itself the answer
+      // was stored for a poll that is gone, and the 30-day cleanup (which finds answers through their poll) never removed that name.
+      const OPEN = 'FROM polls WHERE id=? AND final_slot IS NULL';
+      const [saved] = await env.DB.batch([
+        env.DB.prepare('INSERT INTO votes (poll_id,name,slots,updated,tz) SELECT ?,?,?,?,? ' + OPEN + ' ON CONFLICT(poll_id,name) DO UPDATE SET slots=excluded.slots, updated=excluded.updated, tz=excluded.tz').bind(id, name, JSON.stringify(mine), now, vtz, id),
+        ...(renamed ? [env.DB.prepare('DELETE FROM votes WHERE poll_id=? AND name=? AND updated=? AND EXISTS (SELECT 1 ' + OPEN + ')').bind(id, was, old.updated, id)] : []),
+        env.DB.prepare('UPDATE polls SET updated=? WHERE id=? AND final_slot IS NULL').bind(now, id)]);
+      if (!saved.meta.changes) return await env.DB.prepare('SELECT 1 AS ok FROM polls WHERE id=?').bind(id).first() ? err('This poll is closed') : err('Poll not found or expired', 404);
       // A key only for a new name or its proven owner: replacing someone's answer by name must not also hand over the right to remove it.
       return json({ ok: true, renamed, ...(!exists || (owner && !renamed) ? { key: await voteKey(row, name, now) } : {}) });
     }
