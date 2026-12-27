@@ -1,4 +1,3 @@
-- 2026-12-26 22:20 UTC DISTRIBUTION: W113, a poll shared from the browser's Share menu keeps its poll; chat preview text and picture; daypager test race fixed; LIVE 109/110 (daypager, then PASS alone)
 - 2026-12-26 23:12 UTC PRODUCT: W114, the daylight saving checker opens offline like the poll form and the clock; pwa.playwright.js widened; offline guest walk clean; LIVE 110/110 incl. two-minute PASS
 - 2026-12-27 00:12 UTC QA/TRUST: W115, server/database fault = readable 503 instead of 'check your internet'; health?db=1; privacy page: how a guest clears an answer; LIVE 110/110 incl. two-minute PASS
 - 2026-12-27 01:15 UTC GROWTH: W116, guests can remove their own answer (two taps, own browser only, also after the final time); map outline lighter, /meet/ 58.4 KB; remove.playwright.js; LIVE 111/111 incl. two-minute PASS
@@ -10,3 +9,4 @@
 - 2026-12-27 07:12 UTC DISTRIBUTION: W122, city search understands country codes ('Berlin, DE'; poll, clock, DST page, /mcp); KPI re-run 0; LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 08:11 UTC PRODUCT: W123, a day tapped off and on again keeps its own marked hours (/meet/ form); LIVE 115/115 incl. two-minute PASS (local 114/114).
 - 2026-12-27 09:09 UTC QA: W124, a guest's save can no longer outlive a poll deleted or closed at the same moment (Worker); leftover answers on LIVE: 0; LIVE 116/116 incl. two-minute PASS.
+- 2026-12-27 10:00 UTC PLANNER (short check): no change to PLAN §67; COMPANY.md rotation corrected to the 5-slot rule; docs only.
