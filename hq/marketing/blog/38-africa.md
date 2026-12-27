@@ -7,7 +7,7 @@ topic: meet
 ---
 # Scheduling Meetings With Africa: Lagos, Nairobi, Johannesburg and Accra (2027)
 
-**Short answer:** Africa's big business hubs **do not use daylight saving time**. Accra is on UTC+0, Lagos on UTC+1, Johannesburg on UTC+2 and Nairobi on UTC+3 all year. So every change happens on the other side: when Europe and the US move their clocks, the gap to Africa moves by one hour. Europe is the easy partner, with **6 to 9 shared office hours a day**. New York gets **1 to 5 hours**, always in the New York morning. India and the Gulf get a solid African morning. Los Angeles gets at most **one hour**, and only with West Africa in summer.
+**Short answer:** Four of Africa's big business hubs **do not use daylight saving time**. Accra is on UTC+0, Lagos on UTC+1, Johannesburg on UTC+2 and Nairobi on UTC+3 all year. So every change happens on the other side: when Europe and the US move their clocks, the gap to Africa moves by one hour. Europe is the easy partner, with **6 to 9 shared office hours a day**. New York gets **1 to 5 hours**, always in the New York morning. India and the Gulf get a solid African morning. Los Angeles gets **two hours at most**, and only with West Africa: Accra shares two in summer and one in winter, Lagos one in summer.
 
 ## 1. The gap through the year (2027)
 
@@ -27,7 +27,7 @@ Hours ahead of **New York**:
 | 14 Mar – 6 Nov | +4 h | +5 h | +6 h | +7 h |
 | 7 Nov – 31 Dec | +5 h | +6 h | +7 h | +8 h |
 
-Two handy rules: **Lagos is on London time in the northern summer and on Berlin time in the northern winter.** **Nairobi is always on the same clock as Riyadh, Moscow and Istanbul.** And because Africa and the US do not move on the same weekend as Europe, the US–Africa gap changes on the second Sunday of March and the first Sunday of November, while the Europe–Africa gap changes on the last Sundays of March and October.
+Two handy rules: **Lagos is on London time in the northern summer and on Berlin time in the northern winter.** **Nairobi is always on the same clock as Riyadh, Moscow and Istanbul.** And because the US and Europe change on different weekends, the US–Africa gap changes on the second Sunday of March and the first Sunday of November, while the Europe–Africa gap changes on the last Sundays of March and October.
 
 ## 2. Shared office hours (9 AM to 6 PM for both)
 
@@ -69,7 +69,7 @@ Two exceptions to keep in mind: **Egypt** uses daylight saving time on its own d
 
 1. **With Europe:** almost any office hour works. Late morning in London (10 AM to noon) is comfortable for everyone from Accra to Nairobi.
 2. **With the US East Coast:** use the New York morning, 9 to 11 AM. From November to mid-March it is 4 to 6 PM in Johannesburg and 5 to 7 PM in Nairobi, so put East African colleagues first in line for the earliest New York slot.
-3. **With the US West Coast:** there is no comfortable option. 8 AM in Los Angeles is 4 PM in Lagos in summer and 5 PM in winter; anything later is an evening call in Africa. Consider an async update instead (see [async vs live meetings](../async-vs-live-meetings-across-time-zones/)).
+3. **With the US West Coast:** the options are thin. 8 AM in Los Angeles is 4 PM in Lagos in summer and 5 PM in winter; 9 AM still works for Accra all year (4 PM in summer, 5 PM in winter). In Johannesburg and Nairobi that is 6 PM or later. Consider an async update instead (see [async vs live meetings](../async-vs-live-meetings-across-time-zones/)).
 4. **With India, the Gulf and Singapore:** African mornings. Nairobi–Dubai shares 8 office hours; Lagos–Singapore only 2.
 5. **Re-check recurring meetings** on the second Sunday of March and first Sunday of November (US) and the last Sundays of March and October (Europe). Africa never moves, so a call that was 3 PM in Lagos can become 2 PM overnight.
 6. **Let each person answer in their own time zone.** [Overlap](https://kyj5482.github.io/helpful-studio/meet/) is a free meeting poll: you pick a few candidate times, and each guest sees them in their own local time and date and taps the ones that work. No sign-up for you or your guests.

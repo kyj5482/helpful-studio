@@ -35,7 +35,9 @@ T = [(24, 'they share one, 9 to 10 AM in Los Angeles', [(d, x) for d in (W, S) f
  (32, '3 PM in Berlin, Paris, Madrid, Rome and Amsterdam for most of the year, and 2 PM during the March and October gap weeks', [(W, 'NY 9 BER 15'), (S, 'NY 9 BER 15'), (G, 'NY 9 BER 14'), (G2, 'NY 9 BER 14')]),
  (33, '"Tue 2 PM Los Angeles / Wed 9 AM Sydney" in January', [(W, 'LA 14 SYD 9+1')]),
  (33, 'From Los Angeles, 2 PM to 6 PM matches 9 AM to 1 PM in Sydney from November to March', [(W, 'LA 14 SYD 9+1'), (W, 'LA 18 SYD 13+1')]),
- (33, 'therefore means 6 PM in New York and 8 AM in Sydney', [(S, 'NY 18 SYD 8+1')]),
+ (33, 'therefore means 6 to 8 PM in New York, which is 8 to 10 AM in Sydney', [(S, 'NY 18 SYD 8+1'), (S, 'NY 20 SYD 10+1')]),
+ (33, 'the nearest option is 6 PM New York, which is 8 AM in Sydney', [(S, 'NY 18 SYD 8+1')]),
+ (33, 'from November to March (7 PM New York = 8 AM Perth)', [(W, 'NY 19 PER 8+1')]),
  (34, '7 PM in London is 8 AM the next morning in Auckland', [(W, 'LON 19 AKL 8+1')]),
  (34, '8 AM London = 7 PM Auckland, same day', [(S, 'LON 8 AKL 19')]),
  (34, 'London 9 to 11 AM is 4 to 6 PM in Perth', [(S, 'LON 9 PER 16'), (S, 'LON 11 PER 18')]),
@@ -47,7 +49,8 @@ T = [(24, 'they share one, 9 to 10 AM in Los Angeles', [(d, x) for d in (W, S) f
  (37, 'alternate 6:30 AM New York / 7:30 PM Singapore with 8 AM New York / 9 PM Singapore (London is 11:30 AM or 1 PM', [(W, 'NY 6:30 LON 11:30 SIN 19:30'), (W, 'NY 8 LON 13 SIN 21')]),
  (37, '9 AM in San Francisco is 4 PM in London and 10 AM works too', [(d, x) for d in (G, G2) for x in ('LA 9 LON 16', 'LA 10 LON 17')]),
  (38, 'is 10 AM in Accra, noon in Johannesburg and 1 PM in Nairobi every week of the year', [(d, 'LOS 11 ACC 10 JNB 12 NBO 13') for d in (W, S)]),
- (38, '8 AM in Los Angeles is 4 PM in Lagos in summer and 5 PM in winter', [(S, 'LA 8 LOS 16'), (W, 'LA 8 LOS 17')])]
+ (38, '8 AM in Los Angeles is 4 PM in Lagos in summer and 5 PM in winter', [(S, 'LA 8 LOS 16'), (W, 'LA 8 LOS 17')]),
+ (38, '9 AM still works for Accra all year (4 PM in summer, 5 PM in winter). In Johannesburg and Nairobi that is 6 PM or later', [(S, 'LA 9 ACC 16 JNB 18 NBO 19'), (W, 'LA 9 ACC 17 JNB 19 NBO 20')])]
 # (guide, quote, [(date, city, city, hours the second is ahead)])
 A = [(21, 'In 2027 Sydney is 19 hours ahead of Los Angeles (Jan 1 to Mar 13 and from Nov 7), 18 hours (Mar 14 to Apr 3 and Oct 3 to Nov 6) and 17 hours (Apr 4 to Oct 2)',
   [((2027, *d), 'LA', 'SYD', h) for h, l in ((19, [(1, 1), (3, 13), (11, 7), (12, 31)]), (18, [(3, 14), (4, 3), (10, 3), (11, 6)]), (17, [(4, 4), (10, 2)])) for d in l]),
@@ -76,6 +79,30 @@ for g, q, L in T:
 off = lambda c, d: dt.datetime(*d, 12, tzinfo=dt.timezone.utc).astimezone(Z[c]).utcoffset().total_seconds() / 3600
 for g, q, L in A:
     for d, a, b, v in L: ck(f'guide {g} "{q[:60]}…" {d} {a}→{b}', off(b, d) - off(a, d), v)
+# W133: sentences without a converted hour (guides 28, 33, 34, 36, 38): shared hours, ranges of gaps, who changes clocks and when
+Z.update({k: ZoneInfo(v) for k, v in dict(RUH='Asia/Riyadh', TLV='Asia/Jerusalem', ZRH='Europe/Zurich', OSL='Europe/Oslo', BEG='Europe/Belgrade', KYI='Europe/Kyiv', MOW='Europe/Moscow', MSQ='Europe/Minsk',
+ IST='Europe/Istanbul', REK='Atlantic/Reykjavik', SCL='America/Santiago').items()})
+YEAR = [(dt.date(2027, 1, 1) + dt.timedelta(i)).timetuple()[:3] for i in range(365)]
+def sh(a, b, d, lo=9, hi=18):
+    g = off(b, d) - off(a, d); return max(0, *(min(hi, hi - g + k) - max(lo, lo - g + k) for k in (-24, 0, 24)))
+def quote(g, q): ck(f'guide {g}: quote "{q[:60]}…" is in the guide', True, q in text(g))
+# (guide, quote, city, other cities, window, {shared hours that occur in 2027})
+for g, q, a, bs, win, want in [
+ (38, 'Accra shares two in summer and one in winter', 'LA', ['ACC'], (9, 18), {1, 2}), (38, 'Lagos one in summer', 'LA', ['LOS'], (9, 18), {0, 1}),
+ (38, 'and only with West Africa', 'LA', ['JNB', 'NBO', 'CAI'], (9, 18), {0}), (38, 'New York gets 1 to 5 hours', 'NY', ['ACC', 'LOS', 'JNB', 'NBO'], (9, 18), {1, 2, 3, 4, 5}),
+ (38, '6 to 9 shared office hours a day', 'LON', ['ACC', 'LOS', 'JNB', 'NBO'], (9, 18), {6, 7, 8, 9}), (36, 'Los Angeles gets none', 'LA', ['DXB', 'RUH', 'TLV', 'CAI', 'IST'], (9, 18), {0}),
+ (33, 'New York ↔ Perth has a single stretched hour', 'NY', ['PER'], (8, 20), {0, 1}), (33, 'it shares 6 office hours with Sydney', 'HNL', ['SYD'], (9, 18), {5, 6}),
+ (34, 'London and Sydney never share a single hour inside 9 AM to 6 PM', 'LON', ['SYD'], (9, 18), {0})]:
+    quote(g, q); ck(f'guide {g} "{q}" shared hours', {sh(a, b, d, *win) for b in bs for d in YEAR}, want)
+q = 'the Gulf is 2 to 4 hours ahead of London and 7 to 9 hours ahead of New York'; quote(36, q)
+for c, want in (('LON', {2, 3, 4}), ('NY', {7, 8, 9})): ck(f'guide 36 Gulf, {c}', {off(b, d) - off(c, d) for b in ('DXB', 'RUH') for d in YEAR}, want)
+q = 'from early October to early April and 5 hours the rest of the year'; quote(33, q)
+ck('guide 33 Honolulu–Sydney 5-hour days', [(4, 4), (10, 2)], (lambda L: [L[0][1:], L[-1][1:]])([d for d in YEAR if sh('HNL', 'SYD', d) == 5]))
+def moves(c): return [d[1:] for p, d in zip(YEAR, YEAR[1:]) if off(c, p) != off(c, d)]
+quote(28, 'The EU members, the UK, Switzerland, Norway, Serbia and Ukraine follow'); quote(28, 'Russia, Belarus, Turkey and Iceland do not change at all'); quote(28, 'such as Australia, New Zealand and Chile')
+for c in 'LON BER ZRH OSL BEG KYI'.split(): ck(f'guide 28 {c} changes on the EU dates', moves(c), [(3, 28), (10, 31)])
+for c in 'MOW MSQ IST REK'.split(): ck(f'guide 28 {c} never changes', moves(c), [])
+for c in 'SYD AKL SCL'.split(): ck(f'guide 28 {c} changes in the opposite season', [m[0] in x for m, x in zip(moves(c), ((4,), (9, 10)))], [True, True])
 # The rule of guide 37: whole-hour gaps of 9 to 15 share nothing inside 9 to 18, gaps up to 8 and above 15 share at least one hour
 q = 'If any two cities are 9 to 15 hours apart, those two share none'; ck('guide 37 rule', True, q in text(37))
 for k in range(24): ck(f'guide 37 rule, gap {k} h', max(0, 9 - k) + max(0, k - 15) == 0, 9 <= k <= 15)
