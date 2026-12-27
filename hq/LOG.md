@@ -1,6 +1,3 @@
-- 2026-12-27 01:15 UTC GROWTH: W116, guests can remove their own answer (two taps, own browser only, also after the final time); map outline lighter, /meet/ 58.4 KB; remove.playwright.js; LIVE 111/111 incl. two-minute PASS
-- 2026-12-27 02:15 UTC DISTRIBUTION: W117, Enter that finishes a Korean/Japanese word no longer picks a city early; 35 more Korean place names; ime.playwright.js; LIVE 112/112 incl. two-minute PASS
-- 2026-12-27 03:10 UTC PRODUCT: W118, a poll with everyone in one zone no longer lists cities nobody is in (final card, chat, calendar, email); samezone.playwright.js; LIVE 113/113 incl. two-minute PASS
 - 2026-12-27 04:11 UTC QA: W119, names and titles lose characters nobody can see (no twin or blank guests), same rule in page and API; hiddenchars.playwright.js; LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 05:00 UTC PLANNER: PLAN §67, first real peer numbers (Rallly, Crab Fit), poll range 0–50, target ladder L1–L4, W120; docs only; two-minute LIVE PASS
 - 2026-12-27 06:18 UTC GROWTH: W121, city search understands 'City, Country' / 'City, ST' and 137 more cities (poll, clock, DST page, /mcp); LIVE 114/114 incl. two-minute PASS
@@ -10,3 +7,4 @@
 - 2026-12-27 10:00 UTC PLANNER (short check): no change to PLAN §67; COMPANY.md rotation corrected to the 5-slot rule; docs only.
 - 2026-12-27 11:10 UTC GROWTH: W125, wrong shared-hours claims fixed in guides 24, 25, 26 + FAQ data + llms-full; small guide tables now guarded; LIVE 116/116 incl. two-minute PASS.
 - 2026-12-27 13:14 UTC PRODUCT: W127, browsing the time zone map no longer drops guests from the list; LIVE 118/118 incl. two-minute PASS.
+- 2026-12-27 14:10 UTC QA: W128, a pick no longer goes through on a guest who took their answer back; LIVE 119/119 incl. two-minute PASS.

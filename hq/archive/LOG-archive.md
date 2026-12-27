@@ -271,3 +271,6 @@
 - 2026-12-26 22:20 UTC DISTRIBUTION: W113, a poll shared from the browser's Share menu keeps its poll; chat preview text and picture; daypager test race fixed; LIVE 109/110 (daypager, then PASS alone)
 - 2026-12-26 23:12 UTC PRODUCT: W114, the daylight saving checker opens offline like the poll form and the clock; pwa.playwright.js widened; offline guest walk clean; LIVE 110/110 incl. two-minute PASS
 - 2026-12-27 00:12 UTC QA/TRUST: W115, server/database fault = readable 503 instead of 'check your internet'; health?db=1; privacy page: how a guest clears an answer; LIVE 110/110 incl. two-minute PASS
+- 2026-12-27 01:15 UTC GROWTH: W116, guests can remove their own answer (two taps, own browser only, also after the final time); map outline lighter, /meet/ 58.4 KB; remove.playwright.js; LIVE 111/111 incl. two-minute PASS
+- 2026-12-27 02:15 UTC DISTRIBUTION: W117, Enter that finishes a Korean/Japanese word no longer picks a city early; 35 more Korean place names; ime.playwright.js; LIVE 112/112 incl. two-minute PASS
+- 2026-12-27 03:10 UTC PRODUCT: W118, a poll with everyone in one zone no longer lists cities nobody is in (final card, chat, calendar, email); samezone.playwright.js; LIVE 113/113 incl. two-minute PASS
