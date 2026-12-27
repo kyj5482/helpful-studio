@@ -13,7 +13,7 @@ Z = {k: ZoneInfo(v) for k, v in {'New York': 'America/New_York', 'Los Angeles': 
  'Kathmandu': 'Asia/Kathmandu', 'Tehran': 'Asia/Tehran', "St. John's": 'America/St_Johns', 'Adelaide': 'Australia/Adelaide', 'Singapore': 'Asia/Singapore', 'Shanghai': 'Asia/Shanghai',
  'Seoul': 'Asia/Seoul', 'Tokyo': 'Asia/Tokyo', 'Sydney': 'Australia/Sydney', 'Brisbane': 'Australia/Brisbane', 'Perth': 'Australia/Perth', 'Auckland': 'Pacific/Auckland',
  'Accra': 'Africa/Accra', 'Lagos': 'Africa/Lagos', 'Johannesburg': 'Africa/Johannesburg', 'Jo’burg': 'Africa/Johannesburg', 'Nairobi': 'Africa/Nairobi'}.items()}
-U = dt.timezone.utc; bad = 0; N = dict(window=0, nine=0, ahead=0, three=0)
+U = dt.timezone.utc; bad = 0; N = dict(window=0, nine=0, ahead=0, three=0, small=0)
 MON = {m: i + 1 for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())}
 JAN, JUL, SHO = dt.date(2027, 1, 12), dt.date(2027, 7, 13), dt.date(2027, 3, 30)
 T = r'\d{1,2}(?::\d\d)?(?: [AP]M)?'
@@ -87,6 +87,61 @@ def table(f, i, hd, rows, sec, before):
                 ck('three', f'{f}:{k} {r[0]} {d}: a real moment', True, tuple(got) in cost)
                 ck('three', f'{f}:{k} {r[0]} {d}: hours outside 9 to 6 of that slot', cost.get(tuple(got)), hrs)
                 ck('three', f'{f}:{k} {r[0]} {d}: the least bad', min(cost.values()), hrs)
+    else: small(f, hd, rows)
+def small(f, hd, rows):
+    """W125: the one-off tables of guides 17, 25, 26, 27, 28 and 32: each compares two clocks or two UTC work days."""
+    G1, G2 = dt.date(2027, 3, 16), dt.date(2027, 11, 2)
+    def at(d, t, a, b): x = dt.datetime.combine(d, dt.time(t // 60, t % 60), Z[a]).astimezone(Z[b]); return f'{x:%a}', x.hour*60 + x.minute
+    def day(c, d, lo=9, hi=17):  # the work day of a city in UTC minutes counted from midnight UTC of d
+        z = dt.datetime.combine(d, dt.time(0), U); return [int((dt.datetime.combine(d, dt.time(h), Z[c]).astimezone(U) - z).total_seconds() / 60) for h in (lo, hi)]
+    hh = lambda m: f'{m // 60 % 24:02d}:{m % 60:02d}'; un = lambda c: mins(re.match(T, c.replace('*', ''))[0]); K = lambda k, r: f'{f}:{k} {r[0]}'
+    if hd[0] == 'Date (2027)':
+        for k, r in rows:
+            m = r[0].split(); d = dt.date(2027, MON[m[2]], int(m[1])); ck('small', K(k, r), f'{d:%a}', m[0])
+            for c, v in zip(hd[2:], r[2:]): v = v.replace('*', '').split(':'); ck('small', K(k, r) + ' ' + c, at(d, int(r[1].split(':')[0]) * 60, hd[1], c)[1], int(v[0]) * 60 + int(v[1]))
+    elif hd[0] == 'Slot (UTC)':
+        for k, r in rows:
+            x = dt.datetime.combine(JAN, dt.time(int(r[0][:2])), U); night = []
+            for c, v in zip(hd[1:4], r[1:4]): h = x.astimezone(Z[c]).hour; ck('small', K(k, r) + ' ' + c, h * 60, un(v)); night += [c] * (h < 7 or h > 21)
+            ck('small', K(k, r) + ' night call', night, [r[4]])
+    elif hd[0] == 'City' and '(UTC)' in hd[1]:
+        for k, r in rows:
+            for d, v in zip((JAN, JUL), r[1:]): ck('small', K(k, r), ' to '.join(map(hh, day(r[0], d))), v)
+    elif hd[0] == 'Handoff':
+        for k, r in rows:
+            a, b = r[0].split(' to ')
+            for d, v in zip((JAN, JUL), r[1:]):
+                x, y = day(a, d), day(b, d)
+                if y[1] <= x[0]: y = [m + 1440 for m in y]
+                lo, hi = max(x[0], y[0]), min(x[1], y[1]); ck('small', K(k, r), f'{hh(lo)} to {hh(hi)} UTC ({(hi - lo) / 60:g} h' if hi > lo else 'none', re.match(r'none|[^)h]*h', v)[0])
+                if t := re.search(r'touch at (\d\d:\d\d)', v): ck('small', K(k, r) + ' touch', (hh(hi), lo), (t[1], hi))
+    elif m := re.match(r'Starts Tue 9:00 AM in|Tue in (.*)', hd[0]):
+        for k, r in rows:
+            for h, c in zip(hd[1:], r[1:]):
+                d = JAN if 'Winter' in h + r[0] else JUL
+                g = at(d, mins(r[0].split(' ', 1)[1]), m[1], h) if m[1] else at(d, 540, r[0], h.split(' in ')[1]); w = c.split(' ', 1); ck('small', K(k, r) + ' ' + h, g, (w[0], mins(w[1])))
+    elif hd[0] == 'Change' and hd[1] == 'United States':
+        for k, r in rows:
+            for c, v in zip(('New York', 'London'), r[1:]):
+                w = v.split(); d = dt.date(int(w[3]), MON[w[2][:3]], int(w[1])); o = lambda q: dt.datetime.combine(q, dt.time(12), Z[c]).utcoffset()
+                ck('small', K(k, r) + ' ' + c, (True, f'{d:%A}', 'Spring' in r[0]), (o(d) != o(d - dt.timedelta(1)), w[0], o(d) > o(d - dt.timedelta(1))))
+    elif hd[0] == 'Period':
+        DAYS = {'Before': [(1, 5), (3, 13)], 'Most': [(1, 12), (7, 13)], '14–27': [(3, 14), (3, 27)], '28': [(3, 28), (10, 30)], '31': [(10, 31), (11, 6)], '7': [(11, 7), (12, 31)]}
+        for k, r in rows:
+            w = r[0].split()
+            for d in (dt.date(2027, *q) for q in DAYS[w[1] if w[0] == 'From' else w[0]]):
+                for h, v in zip(hd[1:], r[1:]):
+                    if g := re.match(r'(.*)–(.*) gap', h): x = dt.datetime.combine(d, dt.time(12), U); ck('small', K(k, r) + ' ' + h, (x.astimezone(Z[g[2]]).utcoffset() - x.astimezone(Z[g[1]]).utcoffset()).total_seconds() / 3600, float(v.split()[0]))
+                    else: g = re.match(rf'({T}) (.*?) (?:is )?in (.*)', h); ck('small', K(k, r) + ' ' + h, at(d, mins(g[1]), g[2], g[3])[1], un(v))
+    elif hd[0] == '' and 'London' in hd:
+        for k, r in rows:
+            m = re.match(rf'({T}) (.*) is', r[0])
+            for h, v in zip(hd[1:], r[1:]):
+                for x in [] if v == '—' else v.split(', '):
+                    n = re.match(rf'({T}) ?(.*)', x)
+                    for d in (JAN, JUL): ck('small', K(k, r) + ' ' + h, at(d, mins(m[1]), m[2], n[2] or h)[1], mins(n[1]))
+    elif not hd[0].startswith('Tool'): SKIP.append((f, hd[:3]))
+SKIP = []
 for p in sorted(R.glob('*.md')):
     L = [re.sub(r'<!--.*?-->', '', re.sub(r'<!--from:[^>]*-->.*?<!--/from-->', '', l)) for l in p.read_text().split('\n')]; sec = ''; i = 0
     while i < len(L):
@@ -97,7 +152,8 @@ for p in sorted(R.glob('*.md')):
             sp = lambda l: [c.strip() for c in l.strip().strip('|').split('|')]
             table(p.name, i + 1, sp(L[i]), [(k + 1, sp(L[k])) for k in range(i + 2, j)], sec, '\n'.join(L[max(0, i - 4):i])); i = j
         i += 1
-MIN = dict(window=300, nine=40, ahead=6000, three=30)
+MIN = dict(window=300, nine=40, ahead=6000, three=30, small=100)
 for k, v in MIN.items():
     if N[k] < v: bad += 1; print(f'FAIL  only {N[k]} {k} checks (expected at least {v}): a table is no longer found')
+if '-v' in sys.argv: print('not checked:', *SKIP, sep='\n  ')
 print(f"{'FAIL' if bad else 'PASS'}  guidetables: {N}, {bad} wrong"); sys.exit(bool(bad))

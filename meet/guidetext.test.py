@@ -12,7 +12,15 @@ Z = {k: ZoneInfo(v) for k, v in dict(HNL='Pacific/Honolulu', LA='America/Los_Ang
  SEL='Asia/Seoul', TYO='Asia/Tokyo', SYD='Australia/Sydney', AKL='Pacific/Auckland').items()}
 W, S, G, G2, C = (2027, 1, 12), (2027, 7, 13), (2027, 3, 16), (2027, 11, 2), (2027, 4, 13)  # winter, summer, US-Europe gap weeks, Cairo's five weeks
 # (guide number, quote, [(date, 'CITY hour CITY hour …')]) : 24-hour local times, +1 / -1 = next / previous day
-T = [(17, "with the 9 March offset, London's hour is wrong on 16 March and Seoul's is wrong on both later dates", [((2027, 3, 9), 'NY 8 LON 13 SEL 22'), ((2027, 3, 16), 'NY 8 LON 12 SEL 21'), ((2027, 3, 30), 'NY 8 LON 13 SEL 21')]),
+T = [(24, 'they share one, 9 to 10 AM in Los Angeles', [(d, x) for d in (W, S) for x in ('LA 9 LON 17', 'LA 10 LON 18')]),
+ (24, '9 to 10 AM in Los Angeles is 5 to 6 PM in London', [(d, x) for d in (W, S) for x in ('LA 9 LON 17', 'LA 10 LON 18')]),
+ (24, 'when only one side has changed its clocks, there is one hour more', [(d, x) for d in (G, G2) for x in ('LA 9 LON 16', 'LA 11 LON 18')]),
+ (25, 'share two hours (8 to 10 AM in Los Angeles)', [(d, x) for d in (W, S) for x in ('LA 8 LON 16', 'LA 10 LON 18')]),
+ (25, 'one week 8:00 AM New York (10:00 PM in Tokyo in winter, 9:00 PM in summer)', [(W, 'NY 8 TYO 22'), (S, 'NY 8 TYO 21')]),
+ (25, 'the next week 8:00 AM Tokyo (6:00 PM the day before in New York in winter, 7:00 PM in summer)', [(W, 'TYO 8 NY 18-1'), (S, 'TYO 8 NY 19-1')]),
+ (26, '16:30 London, 8:30 AM San Francisco in winter), and in summer the same trick works at 16:30 London, 8:30 AM San Francisco', [(d, 'LON 16:30 LA 8:30') for d in (W, S)]),
+ (26, 'from 4:00 PM to 5:00 PM in San Francisco, which is 9:00 AM to 10:00 AM the next day in Tokyo', [(W, 'LA 16 TYO 9+1'), (W, 'LA 17 TYO 10+1')]),
+ (17, "with the 9 March offset, London's hour is wrong on 16 March and Seoul's is wrong on both later dates", [((2027, 3, 9), 'NY 8 LON 13 SEL 22'), ((2027, 3, 16), 'NY 8 LON 12 SEL 21'), ((2027, 3, 30), 'NY 8 LON 13 SEL 21')]),
  (22, 'A 9 AM Honolulu call is 11 AM in Los Angeles in winter but noon in summer', [(W, 'HNL 9 LA 11'), (S, 'HNL 9 LA 12')]),
  (16, '9 AM in Los Angeles is 12 PM in New York and 5 PM in London', [(W, 'LA 9 NY 12 LON 17')]),
  (27, 'A Tuesday 9:00 AM meeting in Tokyo is Monday 4:00 PM in Los Angeles (winter)', [(W, 'TYO 9 LA 16-1')]),

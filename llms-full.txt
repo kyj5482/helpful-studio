@@ -697,7 +697,7 @@ Decide in advance how many early or late calls per month you accept, and for whi
 **Short answer:** Use the shortest length that gets a decision: 25 minutes instead of 30, 45 instead of 60, and go beyond 60 only for workshops. When the shared working window is only two or three hours wide, every extra 30 minutes removes options for someone, so shorter meetings are easier to place fairly.
 
 ## 1. Why length matters more across time zones
-Two teams in the same city can fit a 90-minute meeting almost anywhere. Between Los Angeles and London the shared 9-to-5 window is about one hour in winter, so a 60-minute call has exactly one possible start time, and a 90-minute call has none. See the overlap tables on the [city pair guides](../../meet/time/) to check your own pair.
+Two teams in the same city can fit a 90-minute meeting almost anywhere. Between Los Angeles and London two 9-to-5 days share no hour at all for most of the year. With 9-to-6 days they share one, 9 to 10 AM in Los Angeles, so a 60-minute call has exactly one possible start time, and a 90-minute call has none. See the overlap tables on the [city pair guides](../../meet/time/) to check your own pair.
 
 ## 2. Count the slots
 If the shared window is W hours wide and the meeting is L minutes long, start times can fall on any 15- or 30-minute step inside the window, which gives roughly (W x 60 - L) / 30 + 1 start options at 30-minute steps. For a 3-hour window: 25 minutes gives 6 options, 60 minutes gives 5, 120 minutes gives 3. Fewer options means someone ends up with an early or late slot more often.
@@ -717,7 +717,7 @@ In an [Overlap poll](../../meet/) you set the length with a minus/plus stepper i
 ## FAQ
 **What is the best length for a meeting across time zones?** 25 or 45 minutes for most meetings. Shorter calls fit narrow overlap windows and leave a buffer before the next one.
 
-**How long is the overlap between Los Angeles and London?** About one hour of shared 9-to-5 time in winter, so keep calls under an hour or rotate the start time.
+**How long is the overlap between Los Angeles and London?** None with 9-to-5 days and one hour with 9-to-6 days, winter and summer: 9 to 10 AM in Los Angeles is 5 to 6 PM in London. In the weeks in March and around the end of October when only one side has changed its clocks, there is one hour more. Keep calls under an hour, or let one side start early.
 
 **Should a long workshop be one call or several?** Several. Two 90-minute sessions on different days, with rotating start times, are fairer than one long late-night call for one region.
 
@@ -732,7 +732,7 @@ In an [Overlap poll](../../meet/) you set the length with a minus/plus stepper i
 
 ## 1. When rotation is the right answer
 
-Check the shared working window first. Los Angeles and London overlap about one hour in winter, so a fixed call there can work. Add Tokyo and there is no hour at all when all three regions are inside 8:00 to 18:00. At that point you cannot find a good time, you can only decide who bends. Rotation makes that decision fair instead of leaving it to whoever has the least say.
+Check the shared working window first. Inside 8:00 to 18:00, Los Angeles and London share two hours (8 to 10 AM in Los Angeles), so a fixed call there can work. Add Tokyo and there is no hour at all when all three regions are inside 8:00 to 18:00. At that point you cannot find a good time, you can only decide who bends. Rotation makes that decision fair instead of leaving it to whoever has the least say.
 
 ## 2. Worked example: Los Angeles, London, Tokyo (winter)
 
@@ -756,7 +756,7 @@ Every slot costs exactly one region a night call, and each region is the one aff
 
 ## 4. Two time zones: alternate, do not split the difference
 
-With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example one week at 8:00 AM London and the next at 8:00 AM Los Angeles. Picking the exact midpoint often lands both sides in a bad hour.
+With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example New York and Tokyo: one week 8:00 AM New York (10:00 PM in Tokyo in winter, 9:00 PM in summer), the next week 8:00 AM Tokyo (6:00 PM the day before in New York in winter, 7:00 PM in summer). Picking the exact midpoint often lands both sides in a bad hour.
 
 ## 5. Let the group choose
 
@@ -779,7 +779,7 @@ Meeting with three or more time zones? See [computed least-bad hours for nine co
 
 # Follow-the-Sun Handoffs: Planning Work Across Four Time Zones
 
-**Short answer:** In a follow-the-sun team, work moves from one region to the next as each finishes its day. Between Tokyo, Bangalore, London and San Francisco the live overlap shrinks to 0-4 hours per handoff, so plan one short live window per handoff and rely on a written note for everything else.
+**Short answer:** In a follow-the-sun team, work moves from one region to the next as each finishes its day. Between Tokyo, Bangalore, London and San Francisco the live overlap is between zero and 4.5 hours per handoff, so plan one short live window per handoff and rely on a written note for everything else.
 
 ## 1. Where each region's 9 AM to 5 PM lands
 

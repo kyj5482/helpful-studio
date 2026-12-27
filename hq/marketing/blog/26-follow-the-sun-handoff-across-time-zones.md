@@ -6,7 +6,7 @@ topic: meet
 ---
 # Follow-the-Sun Handoffs: Planning Work Across Four Time Zones
 
-**Short answer:** In a follow-the-sun team, work moves from one region to the next as each finishes its day. Between Tokyo, Bangalore, London and San Francisco the live overlap shrinks to 0-4 hours per handoff, so plan one short live window per handoff and rely on a written note for everything else.
+**Short answer:** In a follow-the-sun team, work moves from one region to the next as each finishes its day. Between Tokyo, Bangalore, London and San Francisco the live overlap is between zero and 4.5 hours per handoff, so plan one short live window per handoff and rely on a written note for everything else.
 
 ## 1. Where each region's 9 AM to 5 PM lands
 
