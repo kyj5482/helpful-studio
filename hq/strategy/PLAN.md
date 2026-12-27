@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-26 04:58 UTC; read §54, §64, §65 and §66 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§63) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-27 05:00 UTC; read §54, §65, §66 and §67 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§64) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,27 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 64. Review 2026-12-24 09:55 UTC (12-24 1:55 AM PT Thu) — PLANNER: what a launch post is worth (peer data), so what we should expect from ours
-(§61 moved to hq/archive/PLAN-reviews.md.)
-Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. No new KPI data since §63 (row 12-24: real polls 7d 0; 12-23 = 0 human views, streak 4; Crawlers none). The 05:56 kpi run log prints today's partial views too: none so far.
-W41 already done today, but both queries were repeated in the search tool's slower, fresher mode: ours 0 pages, control 2. So a stale quick index does not explain our 0. Still not Google.
-QUESTION: the kit's later step is a Show HN post. What did the same kind of tool get there?
-EVIDENCE (public Hacker News search API, 10 queries, titles about time zones / group scheduling; one snapshot, points only, no visit numbers):
- - 37 Show HN posts: median 2 points; 3 reached 10; none reached 50. Since 2024: 23 posts, median 2, 2 reached 10.
- - Best: Kukkee 41 (2022), Time Keep 26 and Timezone App 19 (both March 2026).
- - Rallly got 4 points (2015), Crab Fit 2 (2021), LettuceMeet 2 (2018). All three are known tools today, so that post is not what made them known. How they did grow: searched twice, NOT found.
- - Big posts exist only for time references, long ago: Time.is 661 (2012), Every Time Zone 386 (2012), World Time Buddy 239 (2011).
- Limits: title filter, max 100 hits per query, survivors only; 2 points can still bring some visits and a link.
-WHAT CHANGES:
- 1. Show HN = a lottery ticket (about 1 in 12 got 10+ points). No forecast may count on it; it stays optional and last. Line added in START-HERE.
- 2. The first real user most likely comes from one real meeting (START-HERE ⓪), because each poll shows the product to its guests. This is reasoning, not data: our k≈0.2 is a guess, no real poll exists yet.
- 3. Reaching 10,000 DAU needs a channel that repeats (search or guests), and both are at 0. No launch closes the gap.
-W58 (DISTRIBUTION, weekly Mon 12-28 PT): in the weekly message, offer ONE thing for Jan 5–7: START-HERE ⓪ (one real meeting through Overlap). It replaces ask ② in that message only, so there are never more than two asks. Target: ≥1 real poll with ≥1 real guest vote by 01-11.
-W59 (PLANNER, from now): one full review per UTC day. A later PLANNER fire the same day with no founder message and no new KPI row or view = a short check (5 lines in STATE, no new § here). Reason: §61–§64 used four fires in 20 hours on unchanged KPI data.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
-Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
-
 ## 65. Review 2026-12-25 05:00 UTC (12-24 9:00 PM PT Thu) — PLANNER: our 'most likely first link' (AlternativeTo) does not do what §4 assumed
 (§62 moved to hq/archive/PLAN-reviews.md; the /meet/dst/ keep rule, ≥20 human views or ≥1 search visit by 04-11, is also in BRIEF.)
 Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-24 = 0 human views, streak 5 (last 12-19); Crawlers none.
@@ -112,5 +91,27 @@ W96 (one PRODUCT fire, HARD CAP one fire): a small MCP endpoint (/mcp) on our ex
  NOT allowed without the founder's yes: any registry or directory listing. That ask comes only after W96 works AND after the Jan 5–7 ask (W58), never as a third ask.
  Kill rule: 30 days after a listing, fewer than 20 human views with ref=mcp → remove the endpoint. No yes by 02-15 → remove it too.
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; assistants: no basis for a number, counted as 0; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 67. Review 2026-12-27 05:00 UTC (12-26 9:00 PM PT Sat) — PLANNER: what does 10,000 DAU look like at tools that already have users? First real peer numbers
+(§64 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-26 = 0 human views, streak 7 (last 12-19).
+W41 (12-27): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 … 12-26. Not Google.
+QUESTION: our ranges and the KPI targets in COMPANY.md were guesses. What do comparable tools publish?
+EVIDENCE (read 12-27 from their own pages):
+ - Rallly (rallly.co, 'last 30 days'): 371,307 people voted on 71,426 polls = 5.2 per poll, ~12,400 votes + ~2,400 polls a day. The window includes the holidays; a search summary of their press kit showed a higher, undated 433,363 on 80,908.
+ - Crab Fit (api.crab.fit/stats, all time): 255,145 events, 1,022,396 people = 4.0 per event. Its Show HN was 2021-03-05: averaged over the 2,123 days since, ~120 events + ~480 people a day.
+ - When2meet: 3.0–4.4 million visits a month in April–June (Semrush estimate seen in a search summary; a model, not their data).
+ Limits: 'people' may count one person once per poll, so these are upper bounds for DAU. The Crab Fit figure is a lifetime average, not today's rate; old copies of its counter could not be opened from here, so its growth is NOT known. How either tool grew: not found in primary sources.
+WHAT THIS MEANS:
+ 1. Our assumption '~4 voters per poll' holds (4.0 and 5.2).
+ 2. 10,000 DAU from polls alone = ~1,600–2,000 polls a day = about two thirds of all of Rallly today, a tool first shown in 2015. Crab Fit's lifetime average is ~600 a day.
+ 3. So 20–150 DAU for the poll at +3 months was too high for a site with 0 visits: now 0–50 (still a guess). The other ranges have no new evidence.
+ 4. The COMPANY.md targets (50 polls a week in week 4, 500 in week 8) had no basis: 500 a week is over half of Crab Fit's lifetime average (~840). Replaced by the ladder below.
+LADDER (one rung at a time; the next rung is not planned before the current one is reached):
+ L1 one non-agent poll with ≥1 real guest vote (by 01-11) · L2 10 real polls a week for 2 weeks running, with ≥1 organizer who first came as a guest · L3 ~120 polls a day (Crab Fit's average, ~600 DAU) · L4 ~1,700 polls a day (~10,000 DAU). A daily-use surface (clock) can shorten L4; no evidence for that yet.
+W120 (DISTRIBUTION, weekly 12-28, 01-04, 01-11): add one line to weekly.md with Rallly's 30-day numbers and Crab Fit's two totals (one request each). The difference between two Crab Fit readings gives its real current rate and shows whether demand comes back after 01-05. Target: 3 readings by 01-11, then correct L3 and the poll range.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clock 20–200, pair/guides 50–500, DST page 0–200 around March, assistants 0. (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = L1.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
