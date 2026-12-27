@@ -438,7 +438,7 @@ function viewHome() {
   // visitors from a guide / city-pair link arrive with guests set and days + hours auto-filled: say so and offer a jump to the grid (Create sits right below it)
   const linkCue = fromLink ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.'), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : back ? el('p', { class: 'linkcue', role: 'status' }, el('span', {}, '✓ Your unfinished poll is still here.'), el('button', { type: 'button', class: 'chipb', onclick: async () => { keepDraft = null; dropDraft(); await render(); scrollTo(0, 0); land('#app h2'); } }, 'Start over')) : null;
   const root = el('div', {}, myPollsCard(),
-    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math.'), linkCue, gbox,
+    trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math. All in your time zone? Skip this step.'), linkCue, gbox,
       el('label', {}, 'Your time zone'), tzPicker(st.tz, z => { st.tz = z; st.guests = st.guests.filter(g => g !== z); kept(); drawG(); cal.redraw(); refresh(true); })), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '2'), 'What is it, and how long?'), el('label', { for: 'title' }, 'Name'), title, el('div', { class: 'row' }, el('div', {}, el('label', {}, 'Length'), dur), el('div', {}, el('label', {}, 'Time options'), stepS))), 'meet_s2'),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '3'), 'Which days?'), nextWk, cal, dsum, holn), 'meet_s3'),
@@ -652,7 +652,7 @@ async function viewPoll(id, q, here) {
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || zname(z); }
   function finalZones() { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const zs = [...new Set([tz, poll.orgTz, ...votes.map(v => v.tz), ...pz].filter(z => typeof z === 'string' && z))].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
-    return zs.length > 1 ? zs : [...new Set([tz, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo'])].slice(0, 5); }
+    return zs; } // W118: only cities someone is in; a local dinner used to be announced in New York, London, Kolkata and Tokyo time.
   function finalText(withTitle) { return (withTitle ? iso(poll.title) + ' (' + durFmt(poll.duration) + ')\n' + (moved ? 'New time (it was ' + zfull(moved, tz) + '):\n' : '') : '') + finalZones().map(z => zcity(z) + ': ' + zfull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
   // W39: the organizer can change the final time. 'fin_<id>' = 'last seen|the one before' in this browser only, so whoever saw the old time is told it moved.
   let chg = false, altOpen = false, bestN = 5, moved = '';
@@ -777,8 +777,7 @@ async function viewPoll(id, q, here) {
     const link = BASE + '#/p/' + id; let names = '';
     let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const okZ = z => { try { TZ.fmtFull(poll.slots[0] || new Date().toISOString(), z); return true; } catch { return false; } };
-    const me = poll.orgTz && okZ(poll.orgTz) ? poll.orgTz : MY_TZ, own = [...new Set([me, ...pz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => typeof z === 'string' && okZ(z));
-    const zones = (own.length > 1 ? own : [...new Set([me, 'America/Los_Angeles', 'America/New_York', 'Europe/London', 'UTC'])]);
+    const me = poll.orgTz && okZ(poll.orgTz) ? poll.orgTz : MY_TZ, zones = [...new Set([me, ...pz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => typeof z === 'string' && okZ(z));
     // The email holds at most 8 times: spread over the days (12-22 W23: the first 8 could all be on day one).
     const mailSlots = () => {
       const all = poll.slots.map((s, i) => [s, i]).filter(x => up(x[0])); if (all.length <= 8) return all;
@@ -823,7 +822,7 @@ async function viewPoll(id, q, here) {
     inv.addEventListener('input', renderGuests); renderGuests();
     const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual,
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
-      el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in your guests’ cities with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
+      el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in ' + (zones.length > 1 ? 'your guests’ cities' : zcity(me) + ' time') + ' with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
       el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. ✓ marks guests who replied; names stay on this device.'), inv, unl, allRow, out),
       el('p', { class: 'hint' }, LS.mem ? 'This browser does not keep site data, so it will forget that you organize this poll. Keep your private organizer link to manage it later. Don’t send it, or the address of this page, to guests: use “Copy guest link”.' : 'This browser remembers that you organize this poll. To ' + (poll.finalSlot ? 'manage it' : 'pick the final time') + ' from another device, keep your private organizer link. Don’t send it to guests.'),
       el('div', { class: 'chipsrow' }, copyOrg),
