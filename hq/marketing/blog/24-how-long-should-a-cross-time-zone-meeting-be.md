@@ -10,7 +10,7 @@ topic: meet
 **Short answer:** Use the shortest length that gets a decision: 25 minutes instead of 30, 45 instead of 60, and go beyond 60 only for workshops. When the shared working window is only two or three hours wide, every extra 30 minutes removes options for someone, so shorter meetings are easier to place fairly.
 
 ## 1. Why length matters more across time zones
-Two teams in the same city can fit a 90-minute meeting almost anywhere. Between Los Angeles and London the shared 9-to-5 window is about one hour in winter, so a 60-minute call has exactly one possible start time, and a 90-minute call has none. See the overlap tables on the [city pair guides](../../meet/time/) to check your own pair.
+Two teams in the same city can fit a 90-minute meeting almost anywhere. Between Los Angeles and London two 9-to-5 days share no hour at all for most of the year. With 9-to-6 days they share one, 9 to 10 AM in Los Angeles, so a 60-minute call has exactly one possible start time, and a 90-minute call has none. See the overlap tables on the [city pair guides](../../meet/time/) to check your own pair.
 
 ## 2. Count the slots
 If the shared window is W hours wide and the meeting is L minutes long, start times can fall on any 15- or 30-minute step inside the window, which gives roughly (W x 60 - L) / 30 + 1 start options at 30-minute steps. For a 3-hour window: 25 minutes gives 6 options, 60 minutes gives 5, 120 minutes gives 3. Fewer options means someone ends up with an early or late slot more often.
@@ -30,7 +30,7 @@ In an [Overlap poll](../../meet/) you set the length with a minus/plus stepper i
 ## FAQ
 **What is the best length for a meeting across time zones?** 25 or 45 minutes for most meetings. Shorter calls fit narrow overlap windows and leave a buffer before the next one.
 
-**How long is the overlap between Los Angeles and London?** About one hour of shared 9-to-5 time in winter, so keep calls under an hour or rotate the start time.
+**How long is the overlap between Los Angeles and London?** None with 9-to-5 days and one hour with 9-to-6 days, winter and summer: 9 to 10 AM in Los Angeles is 5 to 6 PM in London. In the weeks in March and around the end of October when only one side has changed its clocks, there is one hour more. Keep calls under an hour, or let one side start early.
 
 **Should a long workshop be one call or several?** Several. Two 90-minute sessions on different days, with rotating start times, are fairer than one long late-night call for one region.
 

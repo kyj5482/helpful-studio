@@ -10,7 +10,7 @@ topic: meet
 
 ## 1. When rotation is the right answer
 
-Check the shared working window first. Los Angeles and London overlap about one hour in winter, so a fixed call there can work. Add Tokyo and there is no hour at all when all three regions are inside 8:00 to 18:00. At that point you cannot find a good time, you can only decide who bends. Rotation makes that decision fair instead of leaving it to whoever has the least say.
+Check the shared working window first. Inside 8:00 to 18:00, Los Angeles and London share two hours (8 to 10 AM in Los Angeles), so a fixed call there can work. Add Tokyo and there is no hour at all when all three regions are inside 8:00 to 18:00. At that point you cannot find a good time, you can only decide who bends. Rotation makes that decision fair instead of leaving it to whoever has the least say.
 
 ## 2. Worked example: Los Angeles, London, Tokyo (winter)
 
@@ -34,7 +34,7 @@ Every slot costs exactly one region a night call, and each region is the one aff
 
 ## 4. Two time zones: alternate, do not split the difference
 
-With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example one week at 8:00 AM London and the next at 8:00 AM Los Angeles. Picking the exact midpoint often lands both sides in a bad hour.
+With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example New York and Tokyo: one week 8:00 AM New York (10:00 PM in Tokyo in winter, 9:00 PM in summer), the next week 8:00 AM Tokyo (6:00 PM the day before in New York in winter, 7:00 PM in summer). Picking the exact midpoint often lands both sides in a bad hour.
 
 ## 5. Let the group choose
 
