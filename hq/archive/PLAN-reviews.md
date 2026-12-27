@@ -498,3 +498,24 @@ AGAINST IT: nobody finds the page today, so this changes 0 views now. It is one 
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 64. Review 2026-12-24 09:55 UTC (12-24 1:55 AM PT Thu) — PLANNER: what a launch post is worth (peer data), so what we should expect from ours
+(§61 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. No new KPI data since §63 (row 12-24: real polls 7d 0; 12-23 = 0 human views, streak 4; Crawlers none). The 05:56 kpi run log prints today's partial views too: none so far.
+W41 already done today, but both queries were repeated in the search tool's slower, fresher mode: ours 0 pages, control 2. So a stale quick index does not explain our 0. Still not Google.
+QUESTION: the kit's later step is a Show HN post. What did the same kind of tool get there?
+EVIDENCE (public Hacker News search API, 10 queries, titles about time zones / group scheduling; one snapshot, points only, no visit numbers):
+ - 37 Show HN posts: median 2 points; 3 reached 10; none reached 50. Since 2024: 23 posts, median 2, 2 reached 10.
+ - Best: Kukkee 41 (2022), Time Keep 26 and Timezone App 19 (both March 2026).
+ - Rallly got 4 points (2015), Crab Fit 2 (2021), LettuceMeet 2 (2018). All three are known tools today, so that post is not what made them known. How they did grow: searched twice, NOT found.
+ - Big posts exist only for time references, long ago: Time.is 661 (2012), Every Time Zone 386 (2012), World Time Buddy 239 (2011).
+ Limits: title filter, max 100 hits per query, survivors only; 2 points can still bring some visits and a link.
+WHAT CHANGES:
+ 1. Show HN = a lottery ticket (about 1 in 12 got 10+ points). No forecast may count on it; it stays optional and last. Line added in START-HERE.
+ 2. The first real user most likely comes from one real meeting (START-HERE ⓪), because each poll shows the product to its guests. This is reasoning, not data: our k≈0.2 is a guess, no real poll exists yet.
+ 3. Reaching 10,000 DAU needs a channel that repeats (search or guests), and both are at 0. No launch closes the gap.
+W58 (DISTRIBUTION, weekly Mon 12-28 PT): in the weekly message, offer ONE thing for Jan 5–7: START-HERE ⓪ (one real meeting through Overlap). It replaces ask ② in that message only, so there are never more than two asks. Target: ≥1 real poll with ≥1 real guest vote by 01-11.
+W59 (PLANNER, from now): one full review per UTC day. A later PLANNER fire the same day with no founder message and no new KPI row or view = a short check (5 lines in STATE, no new § here). Reason: §61–§64 used four fires in 20 hours on unchanged KPI data.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
