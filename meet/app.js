@@ -61,6 +61,7 @@ async function api(method, path, body) {
   if (method === 'POST' && !m[1]) { const id = rid(12), org = rid(16); db[id] = { poll: { id, title: body.title, slots: body.slots, duration: body.duration, finalSlot: null, orgTz: body.tz || null }, org, votes: {} }; mock.save(db); return { id, orgToken: org }; }
   const p = db[m[1]]; if (!p) throw Object.assign(new Error('Poll not found'), { gone: true });
   if (method === 'GET') return { poll: p.poll, votes: Object.entries(p.votes).map(([name, slots]) => ({ name, slots })) };
+  if (m[2] === 'votes' && method === 'POST') { if (body.name in p.votes && body.key !== 'm' + body.name) throw new Error('Not your answer'); delete p.votes[body.name]; mock.save(db); return { ok: true }; }
   if (m[2] === 'votes') { if (p.poll.finalSlot) throw new Error('This poll is closed'); const own = body.was in p.votes && body.key === 'm' + body.was, renamed = own && body.was !== body.name, had = body.name in p.votes; if (renamed) delete p.votes[body.was]; p.votes[body.name] = body.slots; mock.save(db); return { ok: true, renamed, ...(!had || (own && !renamed) ? { key: 'm' + body.name } : {}) }; }
   if (m[2] === 'finalize') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); p.poll.finalSlot = body.slot; mock.save(db); return { ok: true }; }
   if (m[2] === 'delete') { if (body.orgToken !== p.org) throw new Error('Not the organizer'); delete db[m[1]]; mock.save(db); return { ok: true }; }
@@ -626,6 +627,11 @@ async function viewPoll(id, q, here) {
   // Voter → organizer loop: after answering (or once a time is final) a guest sees one quiet link to start their own poll; attribution stays the session's 'invite' word.
   let voted = (() => { try { return !isOrg && !!LS.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
+  // W116: take an answer back. Only where the key of the last save is kept (this browser), so knowing a name is never enough. Works after the final time too.
+  const undoLine = () => { const n = ls('name'), key = ls('vkey'); let armed = false; return !key || !votes.some(v => v.name === n) ? '' : el('p', { class: 'hint rmv' }, 'You answered as ', asis(n), '. ', el('button', { type: 'button', class: 'linkb', onclick: async e => {
+    const b = e.currentTarget; if (!armed) { armed = true; b.textContent = 'Tap again to remove it'; return; } b.disabled = true;
+    try { await api('POST', '/api/polls/' + id + '/votes', { name: n, key }); } catch (x) { if (!goneNow(x)) { b.disabled = false; toast(x.message); } return; }
+    ls('name', ''); ls('vkey', ''); ls('was', ''); if (!here()) return; dropDraft(); await render(); land('.pinfo h2'); toast('Your answer is removed'); } }, 'Remove my answer')); };
   function quickCard() {
     if (!quick) return '';
     const picks = pre.map(i => poll.slots[i]).filter(up);
@@ -730,7 +736,7 @@ async function viewPoll(id, q, here) {
         : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', keptCue(), vrow, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), (hc ? '✓' : 'Green ✓') + ' = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), (hc ? 'a number under a time = how many said yes' : 'darker blue = more people said yes') + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you.' : '.') + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
-      ownCard());
+      undoLine(), ownCard());
     if (wasX) grid.scrollLeft = wasX;
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
