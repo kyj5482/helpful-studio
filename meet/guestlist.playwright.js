@@ -18,6 +18,13 @@ const { chromium } = require('playwright');
       const is = async (t, want) => { const got = await guests(t); ok(got === want, vw + 'px ' + JSON.stringify(t) + ' → ' + got); };
       await is('Mina\nTom', 'Mina|Tom'); await is('Mina; Tom、지민', 'Mina|Tom|지민'); await is('Mina\nmina, Tom,', 'Mina|Tom');
       await is('Mina Kim <mina@example.com>, Tom <tom@example.com>', 'Mina Kim|Tom'); await is(' , ;\n', ''); await is('Mina, Tom', 'Mina|Tom');
+      // W130: pasted from an email's To line, a sheet or a list. Pre-fix LIVE: 'Kim, Mina <…>; Lee, Tom <…>' = 4 guests; a bare address went into the link and would show to every guest.
+      for (const [t, want] of [['Kim, Mina <mina@example.com>; Lee, Tom <tom@example.com>', 'Mina Kim|Tom Lee'], ['"Kim, Mina" <mina@example.com>, "Lee, Tom" <tom@example.com>', 'Mina Kim|Tom Lee'], ['Kim, Mina <mina@example.com>', 'Mina Kim'],
+        ['To: mina@example.com, tom.lee+x@example.com', 'Mina|Tom Lee'], ['Mina, tom@example.com', 'Mina|Tom'], ['Mina\tmina@example.com\n1. Tom (tom@example.com)\n- Ana [mailto:ana@example.com]', 'Mina|Tom|Ana'], ['Lee, PhD <l@example.com>', 'Lee'],
+        ['<sam@example.com>; <sam@example.org>; sam@example.com', 'Sam|Sam 2'], ['Mina, Tom, Ana <a@example.com>', 'Mina|Tom|Ana'], ['Mina "MJ" Kim, Jean-Luc, O\'Neil, Mina@HR', 'Mina "MJ" Kim|Jean-Luc|O\'Neil|Mina@HR'], ['김민아 <mina@example.com>, 이준', '김민아|이준'], ['3D Tom, To, Al-Amin', '3D Tom|To|Al-Amin']]) await is(t, want);
+      await guests('Kim, Mina <mina@example.com>; tom@example.com'); await p.click('text=Copy all personal links'); const c1 = await p.evaluate(() => window.__clip || '');
+      ok(c1.split('\n').length === 2 && !/@|%40|example/.test(c1.replaceAll(base, '')), vw + 'px no address in a personal link'); await p.locator(L).scrollIntoViewIfNeeded(); await p.screenshot({ path: out + '/guestpaste-' + vw + '.png' });
+      await guests('Mina, Tom');
       await p.click('text=Copy all personal links'); const clip = await p.evaluate(() => window.__clip || '');
       ok(/^Mina: \S+\?as=Mina\nTom: \S+\?as=Tom$/.test(clip), vw + 'px one link per guest');
       await p.locator(L).scrollIntoViewIfNeeded(); await p.screenshot({ path: out + '/guestlist-' + vw + '.png' });

@@ -500,6 +500,20 @@ function myPollsCard() {
 
 // ---------- poll view ----------
 // Mail and chat apps leave a last '.' or ')' out of a link: 'Sam Jr.' arrived as 'Sam Jr'.
+// W38: 'Mina, Tom' on one line is two guests (a line that is exactly a reply's name stays whole); 'mina' = 'Mina'.
+// W130: people pasted from an email's To line. 'Kim, Mina <m@x.com>; Lee, Tom <t@x.com>' (Outlook) is two guests, not four, and an address never becomes a name: names travel in the link and every guest sees them.
+const readGuests = (text, replied) => { const m = new Map();
+  const add = (x, ad = '') => { const n = tidy(x, 40); if (!n) return; let v = n; for (let i = 2; ad && m.get(v.toLowerCase())?.[1] && m.get(v.toLowerCase())[1] !== ad; i++) v = n + ' ' + i; const k = v.toLowerCase(); if (!m.has(k)) m.set(k, [v, ad]); };
+  const turned = (a, b) => /^(jr|sr|ph\.?d|m\.?d|mba|cpa|esq|ii|iii|iv)\.?$/i.test(b) ? a : b + ' ' + a;
+  for (const l of text.split('\n')) { if (replied.has(tidy(l, 40).toLowerCase())) { add(l); continue; }
+    const t = l.replace(/^\s*(?:(?:to|b?cc):|[-–*•·]\s|\d{1,3}[.)]\s)\s*/i, '').replace(/<[^<>@]*>/g, '').replace(/[<([]*(?:mailto:)?([^\s<>()[\],;，；、"]+@[^\s<>()[\],;，；、"]+\.[^\s<>()[\],;，；、".]{2,})[>)\]]*/gi, '<$1>');
+    for (const part of t.split(/[;；]/)) for (const [, pre, addr] of part.matchAll(/([^<]*)(?:<([^>]*)>)?/g)) {
+      const own = addr && !/[,，、]\s*$/.test(pre), names = []; let quoted = false;
+      for (const q of pre.matchAll(/\s*"([^"]*)"\s*(?=[,，、]|$)|[^,，、]+/g)) { if (q[1] === undefined) { if (q[0].trim()) names.push(q[0].trim()); continue; } const w = q[1].split(',').map(x => x.trim()).filter(Boolean); quoted = true; names.push(w.length === 2 ? turned(...w) : q[1]); }
+      const ad = (addr || '').toLowerCase();
+      if (own && !quoted && names.length === 2) add(turned(...names), ad); else names.forEach((n, i) => add(n, own && i === names.length - 1 ? ad : ''));
+      if (addr && !(own && names.length)) add(addr.split('@')[0].split('+')[0].replace(/[._-]+/g, ' ').replace(/(^|\s)\p{Ll}/gu, c => c.toUpperCase()), ad); } }
+  return [...m.values()].map(x => x[0]).slice(0, 60); };
 const encName = n => encodeURIComponent(n).replace(/[.!~*'()]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 function loadFail(e) {
   if (e.gone) return el('div', { class: 'card' }, el('h2', {}, 'Poll not found or expired'), el('p', {}, 'Check that the whole link was copied, or ask the organizer for a new one. Polls are deleted 30 days after the last activity.'), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll'));
@@ -825,8 +839,7 @@ async function viewPoll(id, q, here) {
     const inv = el('textarea', { dir: 'auto', placeholder: 'Guest names, e.g. Mina, Tom', 'aria-label': 'Guest names, separated by commas or new lines', style: 'min-height:70px;font:inherit', value: saved }); const out = el('div', { class: 'chipsrow' }); const allRow = el('div', { class: 'chipsrow' }); const unl = el('p', { class: 'unlisted', role: 'status', hidden: true });
     const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
     const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
-    // W38: 'Mina, Tom' on one line is two guests (a line that is exactly a reply's name stays whole); addresses pasted as 'Mina <m@x.com>' keep only the name; 'mina' = 'Mina'.
-    const guestNames = () => { const m = new Map(); for (const l of inv.value.split('\n')) for (const x of replied.has(tidy(l, 40).toLowerCase()) ? [l] : l.replace(/<[^>]*>/g, '').split(/[,;，、]/)) { const n = tidy(x, 40), k = n.toLowerCase(); if (n && !m.has(k)) m.set(k, n); } return [...m.values()].slice(0, 60); };
+    const guestNames = () => readGuests(inv.value, replied);
     const renderGuests = () => { const ns = guestNames();
       try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), mkText(n), b) }, el('span', {}, (done ? '✓ ' : '') + 'Copy email for ', asis(n))); if (done) b.title = n + ' already replied'; return b; }));
@@ -840,7 +853,7 @@ async function viewPoll(id, q, here) {
     const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual,
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in ' + (zones.length > 1 ? 'your guests’ cities' : zcity(me) + ' time') + ' with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
-      el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. ✓ marks guests who replied; names stay on this device.'), inv, unl, allRow, out),
+      el('details', saved ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. You can paste the “To” line of an email: only the names are used. ✓ marks guests who replied; names stay on this device.'), inv, unl, allRow, out),
       el('p', { class: 'hint' }, LS.mem ? 'This browser does not keep site data, so it will forget that you organize this poll. Keep your private organizer link to manage it later. Don’t send it, or the address of this page, to guests: use “Copy guest link”.' : 'This browser remembers that you organize this poll. To ' + (poll.finalSlot ? 'manage it' : 'pick the final time') + ' from another device, keep your private organizer link. Don’t send it to guests.'),
       el('div', { class: 'chipsrow' }, copyOrg),
       el('details', { class: 'delpoll' }, el('summary', {}, 'Delete this poll'), el('p', { class: 'hint' }, 'Removes the poll and every answer from our live database now (otherwise it is deleted automatically 30 days after the last activity). Our host’s restore history drops them within 7 days. Guests’ links will stop working. You cannot undo this.'),
