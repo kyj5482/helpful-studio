@@ -141,6 +141,12 @@ function tzPicker(value, onChange) {
   }
   root.append(btn, hidden, panel); draw(); return root;
 }
+// W126: the land outline is decoration and the map stays closed for most people, so land.js is fetched when a map first opens. If it cannot load, the columns work without it and the next opening tries again.
+let landJs;
+function landIn(path) {
+  landJs ||= new Promise(ok => { const s = el('script', { src: 'land.js' }); s.onload = ok; s.onerror = () => { landJs = null; s.remove(); }; document.head.append(s); });
+  landJs.then(() => path.setAttribute('d', window.LAND));
+}
 function zoneMap(selected, pick) {
   // Time zones run in vertical bands: tap or drag along the x-axis to move through them.
   const now = Date.now(); const NB = 27, MINO = -12;
@@ -154,7 +160,7 @@ function zoneMap(selected, pick) {
   const wrap = el('div'); const map = el('div', { class: 'zmap' });
   const svg = svgEl('svg', { viewBox: '-7.5 -1 405 144', role: 'img', 'aria-label': 'World map with time zone bands' });
   for (let i = 0; i <= 24; i++) svg.append(svgEl('line', { x1: i * 15, x2: i * 15, y1: 0, y2: 142, class: 'grid' }));
-  svg.append(svgEl('path', { d: GEO.land, class: 'land' }));
+  const land = svgEl('path', { class: 'land' }); svg.append(land); landIn(land);
   const bandsEl = el('div', { class: 'bands', role: 'listbox', 'aria-label': 'Time zone bands' });
   const myBand = bandOf(MY_TZ);
   const btns = bands.map((b, i) => { const o = i + MINO; const t = t24(new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', hour: 'numeric', hour12: true }).format(new Date(now + o * 3600000))).replace(':00', '').replace(' ', '').replace('AM', 'a').replace('PM', 'p');

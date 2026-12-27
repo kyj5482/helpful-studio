@@ -1,4 +1,4 @@
-"""Builds meet/geo.js: world land outline (Natural Earth 110m via world-atlas, public domain) + IANA zone coordinates (tzdata zone.tab)."""
+"""Builds meet/geo.js (IANA zones + countries, tzdata zone.tab) and meet/land.js (world land outline, Natural Earth 110m via world-atlas, public domain)."""
 import json,re,sys
 land=json.load(open(sys.argv[1]))
 sc,tr=land['transform']['scale'],land['transform']['translate']
@@ -54,12 +54,12 @@ for l in open('/usr/share/zoneinfo/zone.tab'):
     if l.startswith('#') or not l.strip(): continue
     c,co,z,*_=l.rstrip('\n').split('\t'); la,lo=coord(co); zones.append([z,la,lo,iso.get(c,c)])
 zones.append(['UTC',0,0,'Coordinated Universal Time'])
-# Sent small, same GEO object in the page (W28, 12-23): the outline as whole tenths with relative steps, zones without coordinates
-# (nothing reads them; the two 0s keep the [id, lat, lon, country] shape). geo.js turns both back at load, so app.js needs no change.
+# Sent small (W28, 12-23): the outline as whole tenths with relative steps, zones without coordinates
+# (nothing reads them; the two 0s keep the [id, lat, lon, country] shape). Both files turn themselves back at load.
 def pack(land, zones):
     tenth=lambda t:[round(float(x)*10) for x in re.findall(r'-?\d*\.?\d+',t)]
     join=lambda ns:''.join(str(n) if n<0 or i==0 else f' {n}' for i,n in enumerate(ns))
-    # W116: drawn at ~2 px per unit, so fourths of a unit are enough (tenths before W116, fifths before W121; saves ~2.3 KB gz on /meet/).
+    # W116: drawn at ~2 px per unit, so fourths of a unit are enough (tenths before W116, fifths before W121; saved ~2.3 KB gz).
     path=[];prev=None
     for ring in re.findall(r'M([^A-Za-z]*)Z',land):
         n=[int(v/2.5+.5) for v in tenth(ring)];q=[]
@@ -75,7 +75,8 @@ def pack(land, zones):
         path.append(('M'+join(q[0]) if prev is None else 'm'+join([q[0][0]-prev[0],q[0][1]-prev[1]]))+'l'+join([v for a,b in zip(q,q[1:]) for v in (b[0]-a[0],b[1]-a[1])])+'z');prev=q[0]
     z='|'.join(f'{a}={c}' for a,_,_,c in zones)
     assert "'" not in ''.join(path) and all(ch not in c+a for a,_,_,c in zones for ch in '|="\\') and z.count('|')==len(zones)-1
-    return ('window.GEO={land:"'+''.join(path)+'".replace(/\\d+/g,n=>n/4),zones:"'+z+'".split("|").map(s=>{const[i,c]=s.split("=");return[i,0,0,c]})};\n')
+    # W126: two files. geo.js loads with the page; land.js (~8 KB gz) only when somebody opens the time zone map (landIn in app.js).
+    return ('window.LAND="'+''.join(path)+'".replace(/\\d+/g,n=>n/4);\n', 'window.GEO={zones:"'+z+'".split("|").map(s=>{const[i,c]=s.split("=");return[i,0,0,c]})};\n')
 if __name__=='__main__':
-    open('meet/geo.js','w').write(pack(''.join(d),zones))
+    outline,geo=pack(''.join(d),zones); open('meet/land.js','w').write(outline); open('meet/geo.js','w').write(geo)
     print(len(d),'rings',len(zones),'zones')
