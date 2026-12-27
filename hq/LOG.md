@@ -1,4 +1,3 @@
-- 2026-12-26 12:12 UTC DISTRIBUTION: nothing queued; W102, browsers that hide or cannot tell the time zone: poll, clock and daylight saving checker draw again, and the poll says how to pick the real zone; hiddenzone.playwright.js; LIVE 101/101.
 - 2026-12-26 13:12 UTC PRODUCT: W103, the new-poll form says while picking that a poll holds 200 times, with 'Use full hours only'; toomany.playwright.js; LIVE 101/102 (site-crawl right after the deploy; PASS alone afterwards).
 - 2026-12-26 14:13 UTC QA: W104, buttons for earlier/later days in the guest poll and the organizer grid (a plain mouse could not reach them); daypager.playwright.js; LIVE 103/103.
 - 2026-12-26 15:18 UTC PLANNER: short check (no prune, no new ask); W105, the organizer's best times list opens beyond the first 5 (it is the only place to pick a final time); manybest.playwright.js; LIVE 104/104.
@@ -10,3 +9,4 @@
 - 2026-12-26 21:25 UTC GROWTH: W112, alternatives guide re-checked against the tools' own pages, wrong clock-change sentence fixed and guarded; LIVE 108/109 (daypager: a 4 s click limit ran out at load 39; alone 2/2 PASS, limit now 15 s, PASS)
 - 2026-12-26 22:20 UTC DISTRIBUTION: W113, a poll shared from the browser's Share menu keeps its poll; chat preview text and picture; daypager test race fixed; LIVE 109/110 (daypager, then PASS alone)
 - 2026-12-26 23:12 UTC PRODUCT: W114, the daylight saving checker opens offline like the poll form and the clock; pwa.playwright.js widened; offline guest walk clean; LIVE 110/110 incl. two-minute PASS
+- 2026-12-27 00:12 UTC QA/TRUST: W115, server/database fault = readable 503 instead of 'check your internet'; health?db=1; privacy page: how a guest clears an answer; LIVE 110/110 incl. two-minute PASS

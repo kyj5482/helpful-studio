@@ -258,3 +258,4 @@
 - 2026-12-26 09:10 UTC QA/TRUST: W99, privacy page + delete panel now say the host's restore history keeps deleted polls up to 7 days; guard in thirdparty.test.py; LIVE 99/99.
 - 2026-12-26 10:06 UTC PLANNER short check: W100, 'reviewed by a human' removed (no such step exists); guard in thirdparty.test.py; LIVE 99/99.
 - 2026-12-26 11:12 UTC GROWTH: W101, tool pages say so when their script does not start (JavaScript off or a file failed); noscript.playwright.js; LIVE 100/100.
+- 2026-12-26 12:12 UTC DISTRIBUTION: nothing queued; W102, browsers that hide or cannot tell the time zone: poll, clock and daylight saving checker draw again, and the poll says how to pick the real zone; hiddenzone.playwright.js; LIVE 101/101.
