@@ -27,7 +27,7 @@ Dates are local calendar dates. The switch happens in the early hours, so a meet
 ## The weeks when the gap is "wrong"
 - **US vs Europe, spring:** US clocks move on Mar 8 (2026) but Europe waits until Mar 29. For three weeks New York to London is 4 hours, not 5. In 2027 the window is Mar 14 to Mar 27 (two weeks); in 2028 it is Mar 12 to Mar 25 (two weeks).
 - **US vs Europe, autumn:** Europe goes back Oct 25 (2026), the US on Nov 1. For one week the gap is 4 hours again. In 2027: Oct 31 to Nov 6; in 2028: Oct 29 to Nov 4.
-- **US vs Australia:** The gap can change in three different weeks a year because both sides move. A fixed Los Angeles evening slot lands at a different Sydney clock time after either side switches, so re-check it each time. Worked slots by season: [scheduling between the US and Australia or New Zealand](../scheduling-between-the-us-and-australia-new-zealand/).
+- **US vs Australia:** The gap changes on four dates a year because both sides move, in opposite directions. In 2027 Sydney is 19 hours ahead of Los Angeles (Jan 1 to Mar 13 and from Nov 7), 18 hours (Mar 14 to Apr 3 and Oct 3 to Nov 6) and 17 hours (Apr 4 to Oct 2). A fixed Los Angeles evening slot lands at a different Sydney clock time after either side switches, so re-check it each time. Worked slots by season: [scheduling between the US and Australia or New Zealand](../scheduling-between-the-us-and-australia-new-zealand/).
 - **Europe vs Australia:** Both sides move, in opposite directions, so London to Sydney has three gaps in 2027: 11 hours (Jan 1 to Mar 27 and from Oct 31), 10 hours (Mar 28 to Apr 3 and Oct 3 to Oct 30) and 9 hours (Apr 4 to Oct 2). Slots that survive all three: [scheduling between Europe and Australia or New Zealand](../scheduling-between-europe-and-australia-new-zealand/).
 - **US vs Asia:** The gap changes by exactly one hour twice a year, on the US dates. Los Angeles is UTC-8 in winter and UTC-7 in summer while Seoul is always UTC+9, so Seoul is 17 hours ahead in winter and 16 hours ahead in summer. More on this pairing: [scheduling between the Americas and Asia](../scheduling-between-the-americas-and-asia/).
 
@@ -35,7 +35,7 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 
 ## How to avoid getting caught
 1. Never anchor a recurring meeting to "my local time" without saying so; anchor it to one city and tell everyone which.
-2. Re-send the invite (or re-run the poll) in the transition weeks: first week of March, end of March, late October, first week of November.
+2. Re-send the invite (or re-run the poll) in the transition weeks: the second week of March (US), the end of March and of October (Europe), the first week of April and of October (Sydney), and the first week of November (US).
 3. Put the city in the invite, not the abbreviation: see [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 4. Check your exact pair on the [city pair guides](../../meet/time/), which compute the overlap with daylight saving included.
 5. For a weekly or recurring meeting, run the [recurring-meeting DST check](../../meet/dst/): pick the city, time and weekday the series is anchored to, and it lists every date in the next 12 months when someone's local time moves.
