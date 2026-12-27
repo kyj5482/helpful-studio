@@ -722,3 +722,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-27 01:12 UTC GROWTH/W116: a guest wants an answer gone, before and after the final time, 390 + 1000 (screenshots read, local build; walked on LIVE with a test poll):
   Leak: no way to do it on the poll; the privacy page described a trick that left an empty answer behind.
   Fix: 'You answered as Mina. Remove my answer', two taps, then a fresh poll. Guard: remove.playwright.js (FAIL on old LIVE). Open: no button when the answer was last saved in another browser; the organizer is not told; not tried on a real phone.
+- 2026-12-27 02:15 UTC DISTRIBUTION/W117: a Korean organizer in LA types the guest's city in Korean, a guest in Seoul answers, 390 + 1000 (screenshots read):
+  Leak: Enter to finish '서울' added Seoul and left '서울' in the box; '시애틀', '엘에이', '영국' found nothing.
+  Fix: the pickers wait until the word is finished; 35 more Korean names. Guard: ime.playwright.js, search.playwright.js (FAIL on old LIVE). Open: Safari and real phone keyboards not tried.
