@@ -11,3 +11,4 @@
 - 2026-12-27 15:00 UTC PLANNER: short check, §67 stands; /CLAUDE.md added (fetch main alone, first); docs only; two-minute LIVE PASS.
 - 2026-12-27 16:15 UTC GROWTH: W129, wrong clock-change facts fixed in guides 21, 29, 37 + llms-full; their date tables are now guarded; LIVE 119/119 incl. two-minute PASS.
 - 2026-12-27 17:15 UTC DISTRIBUTION+ANALYTICS: W130, guests pasted from an email's To line are read as people, no address in a link; LIVE 118/119 incl. two-minute PASS (hubphone once missed a page's content, alone PASS).
+- 2026-12-27 18:20 UTC PRODUCT: W131, a typed guest city keeps its name in the email, on the final card and after a reload, and no longer leaks into the next poll; LIVE 120/120 incl. two-minute PASS.
