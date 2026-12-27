@@ -244,7 +244,7 @@ let keepDraft = null;
 document.addEventListener('visibilitychange', () => { if (document.hidden) keepDraft?.(); }); addEventListener('pagehide', () => keepDraft?.());
 function viewHome() {
   noNicks();
-  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '';
+  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '';
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
     const tzp = pq.get('tz'); if (tzp && okz(tzp)) st.tz = CANON[tzp] || tzp;
@@ -256,10 +256,10 @@ function viewHome() {
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   // W69: a phone drops a tab in the background, and a reload threw the half-made poll away. The unfinished form is kept in this tab only (sessionStorage) and comes back on the same address.
-  const at = 'draft:' + location.hash.replace(/^#\/?$/, ''), dropDraft = () => { try { sessionStorage.removeItem(at); } catch {} }, snap = () => JSON.stringify({ tz: st.tz, guests: st.guests, step: st.step, dur: st.dur, allHours: st.allHours, touched: st.touched, dates: [...st.dates].sort(), avail: st.touched ? [...st.avail].sort() : [], title: title.value, nick: [st.tz, ...st.guests].map(z => [z, NICK[z] || '']) });
+  const at = 'draft:' + location.hash.replace(/^#\/?$/, ''), dropDraft = () => { try { sessionStorage.removeItem(at); } catch {} }, snap = () => JSON.stringify({ fix: fixes, tz: st.tz, guests: st.guests, step: st.step, dur: st.dur, allHours: st.allHours, touched: st.touched, dates: [...st.dates].sort(), avail: st.touched ? [...st.avail].sort() : [], title: title.value, nick: [st.tz, ...st.guests].map(z => [z, NICK[z] || '']) });
   let back = null; try { const d = JSON.parse(sessionStorage.getItem(at)); if (d && ZINFO[d.tz] && d.guests.every(z => ZINFO[z])) {
     const today = TZ.dateKey(new Date().toISOString(), d.tz), on = d.dates.filter(x => x >= today), av = d.avail.filter(k => on.includes(k.split('|')[0]));
-    Object.assign(st, { tz: d.tz, guests: d.guests, step: d.step, dur: d.dur, allHours: d.allHours, touched: d.touched && on.length > 0, avail: new Set(av) }); again = d.title; d.nick.forEach(([z, n]) => { if (n) NICK[z] = n; else delete NICK[z]; }); back = on; } } catch {}
+    Object.assign(st, { tz: d.tz, guests: d.guests, step: d.step, dur: d.dur, allHours: d.allHours, touched: d.touched && on.length > 0, avail: new Set(av) }); again = d.title; fixes = d.fix || ''; d.nick.forEach(([z, n]) => { if (n) NICK[z] = n; else delete NICK[z]; }); back = on; } } catch {}
   const fromLink = !back && st.guests.length > 0;
   const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, dir: 'auto', id: 'title', value: again, 'aria-label': 'Meeting name (optional)' });
   const summary = el('p', { class: 'hint' }), miss = el('p', { class: 'anote miss', role: 'status', hidden: true }), many = el('div', { class: 'anote miss many', role: 'status', hidden: true }), wknd = miss.cloneNode(), msg = el('p', { class: 'err', role: 'alert' });
@@ -451,12 +451,12 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail(missing(s.on) || 'Mark at least one time you can meet in the grid.'); if (s.length > MAXS) return fail('Too many times for one poll. See the note above.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: tidy(title.value, 120) || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests].map(zkeep))); } catch {} MYP.put({ id: r.id, title: tidy(title.value, 120) || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests.map(zkeep), ...zread('recentGuests').map(x => x[1] ? x.join('|') : x[0])].filter((x, i, a) => a.findIndex(y => y.split('|')[0] === x.split('|')[0]) === i).slice(0, 6))); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: tidy(title.value, 120) || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests].map(zkeep))); } catch {} MYP.put({ id: r.id, title: tidy(title.value, 120) || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests.map(zkeep), ...zread('recentGuests').map(x => x[1] ? x.join('|') : x[0])].filter((x, i, a) => a.findIndex(y => y.split('|')[0] === x.split('|')[0]) === i).slice(0, 6))); } catch {} try { sessionStorage.setItem('form:' + r.id, snap()); if (fixes) sessionStorage.setItem('old:' + r.id, fixes); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
   // visitors from a guide / city-pair link arrive with guests set and days + hours auto-filled: say so and offer a jump to the grid (Create sits right below it)
-  const linkCue = fromLink ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.'), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : back ? el('p', { class: 'linkcue', role: 'status' }, el('span', {}, '✓ Your unfinished poll is still here.'), el('button', { type: 'button', class: 'chipb', onclick: async () => { keepDraft = null; dropDraft(); await render(); scrollTo(0, 0); land('#app h2'); } }, 'Start over')) : null;
+  const linkCue = fromLink ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.'), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : back ? el('p', { class: 'linkcue', role: 'status' }, el('span', {}, fixes ? '✓ Everything you entered is here. Change what was wrong, then create the poll again: it gets a new link.' : '✓ Your unfinished poll is still here.'), el('button', { type: 'button', class: 'chipb', onclick: async () => { keepDraft = null; dropDraft(); await render(); scrollTo(0, 0); land('#app h2'); } }, 'Start over')) : null;
   const root = el('div', {}, myPollsCard(),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math. All in your time zone? Skip this step.'), linkCue, gbox,
       el('label', {}, 'Your time zone'), tzPicker(st.tz, ownZone)), 'meet_s2'),
@@ -857,6 +857,7 @@ async function viewPoll(id, q, here) {
     const named = !!saved; inv.addEventListener('input', renderGuests); renderGuests();
     other = () => { let v = saved; try { v = LS.getItem(gKey) || ''; } catch {} if (inv.isConnected && v !== saved) { inv.value = v; renderGuests(); } }; // each tab saves the whole box: names typed in one were erased by the next key in the other
     const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual,
+      ...fixRow(),
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in ' + (zones.length > 1 ? 'your guests’ cities' : zcity(me) + ' time') + ' with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
       el('details', named ? { open: true } : {}, el('summary', {}, 'Personal emails per guest: one tap to answer'), el('p', { class: 'hint' }, 'Each guest gets their own email (or chat link). Their links already know their name, so they answer with one tap — no typing. You can paste the “To” line of an email: only the names are used. ✓ marks guests who replied; names stay on this device.'), inv, unl, allRow, out),
@@ -868,13 +869,28 @@ async function viewPoll(id, q, here) {
     return poll.finalSlot || !coming().length ? el('details', { class: 'card orgdone' }, el('summary', {}, 'Poll link, guest emails & delete'), ...body)
       : el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, lead ? 'Share it with more guests' : '🎉 Your poll is ready — share it'), ...body);
   }
+  const forget = i => { try { ['org_', 'zones_', 'tz_', 'fin_', 'guests_'].forEach(k => LS.removeItem(k + i)); MYP.hide(i); ['form:', 'old:'].forEach(k => sessionStorage.removeItem(k + i)); } catch {} };
+  // W135: a wrong name, city, day or hour seen right after creating. The form as it was sent is kept in this tab only ('form:<id>') and comes back as a draft; a poll cannot be edited, so the corrected one gets its own link.
+  function fixRow() {
+    const get = k => { try { return sessionStorage.getItem(k + id) || ''; } catch { return ''; } }, form = get('form:'), old = get('old:'); let oldOrg = ''; try { oldOrg = old && LS.getItem('org_' + old) || ''; } catch {}
+    const say = el('span', {}, 'This is the corrected poll. The first version still has its own link.');
+    const del = oldOrg && el('button', { type: 'button', class: 'chipb', onclick: async () => {
+      if (!del.dataset.armed) { del.dataset.armed = '1'; del.textContent = 'Tap again to delete it'; return; }
+      del.disabled = true;
+      try { const d = await api('GET', '/api/polls/' + old); // someone may have answered the first link meanwhile: never delete an answer nobody has seen
+        if (d.votes.length) { say.textContent = 'The first version already has an answer (' + d.votes.map(v => v.name).join(', ') + '), so it was not deleted.'; del.replaceWith(el('a', { href: '#/p/' + old, class: 'chipb' }, 'Open it')); return; }
+        await api('POST', '/api/polls/' + old + '/delete', { orgToken: oldOrg }); } catch (x) { if (!x.gone) { del.disabled = false; return toast(x.message); } }
+      forget(old); try { sessionStorage.removeItem('old:' + id); } catch {} del.remove(); say.textContent = '✓ The first version is deleted. Only this link works now.';
+    } }, 'Delete the first version');
+    return [del ? el('p', { class: 'linkcue oldver', role: 'status' }, say, del) : '', votes.length || poll.finalSlot ? '' : el('p', { class: 'hint fixrow' }, 'Wrong name, city, day or hour? ', form ? el('button', { type: 'button', class: 'chipb', onclick: () => {
+      try { sessionStorage.setItem('draft:', JSON.stringify({ ...JSON.parse(form), fix: id })); } catch {} location.hash = '#/'; scrollTo(0, 0); } }, 'Fix it') : againLink())];
+  }
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
     // W72: 'gone' on a second try means the first one worked and only its reply was lost.
     if (b.dataset.busy) return; b.dataset.busy = '1'; b.textContent = 'Deleting…'; const again = delSent; delSent = true;
     try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!(x.gone && again)) { if (!goneNow(x) && !refused(x)) { delete b.dataset.busy; b.textContent = 'Tap again to delete for everyone'; toast(x.message); } return; } }
-    try { LS.removeItem('org_' + id); LS.removeItem('zones_' + id); LS.removeItem('tz_' + id); LS.removeItem('fin_' + id); LS.removeItem('guests_' + id); MYP.hide(id); } catch {}
-    dropDraft(); toast('Poll deleted'); if (here()) location.hash = '#/';
+    forget(id); dropDraft(); toast('Poll deleted'); if (here()) location.hash = '#/';
   }
   // W66: a guest who comes back finds the times saved before; on a late day they used to start off the screen. Needs the page to be laid out first.
   requestAnimationFrame(showMine);
