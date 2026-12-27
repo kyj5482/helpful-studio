@@ -44,7 +44,7 @@ function search(){const s=q.value.trim();let msg='';hits=[];
   res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!hits.length);if(hits.length)q.setAttribute('aria-activedescendant','o'+hl);else q.removeAttribute('aria-activedescendant')}
 function add(i){const[z,n]=hits[i];zs.push(z);const k=okNick(z,n);if(k)nick[z]=k;q.value='';hl=0;search();changed();q.focus()}
 q.oninput=()=>{hl=0;search()};
-q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){hl+=e.key==='ArrowDown'?1:-1;search();e.preventDefault()}else if(e.key==='Enter'&&hits[hl]){e.preventDefault();add(hl)}else if(e.key==='Escape'){q.value='';search()}};
+q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){hl+=e.key==='ArrowDown'?1:-1;search();e.preventDefault()}else if(e.key==='Enter'&&hits[hl]){e.preventDefault();add(hl)}else if(e.key==='Escape'){q.value='';search()}};
 // Ready-made examples in the FAQ: the link sets the choice (hashchange), this brings the checker back into view.
 document.querySelectorAll('.try').forEach(a=>a.addEventListener('click',()=>{const t=$('tool');t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true});t.scrollIntoView()}));
 addEventListener('hashchange',()=>{read();draw()});

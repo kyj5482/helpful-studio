@@ -3,10 +3,13 @@
 const { chromium } = require('playwright');
 const L = {
   'New York': 'ET,EST,eastern,NYC,NY,Newyork,USA', Chicago: 'CT,CST,central', Denver: 'MT,MST,Colorado', 'Los Angeles': 'PT,PST,pacific,LA,California,Los Angelos', 'San Francisco': 'SF,san fran',
-  London: 'UK,GMT,BST,England', Paris: 'CET,Central European,GMT+1', Rome: 'Roma', Seoul: 'KST,서울,Korea', Tokyo: 'JST,東京,+9,utc+9', Beijing: '北京', Munich: 'München,Bavaria', Cologne: 'Köln', Moscow: 'Москва,MSK', Prague: 'Praha', Vienna: 'Wien',
+  London: 'UK,GMT,BST,England', Paris: 'CET,Central European,GMT+1', Rome: 'Roma', Seoul: 'KST,서울,Korea,대한민국', Tokyo: 'JST,東京,+9,utc+9', Beijing: '北京', Munich: 'München,Bavaria', Cologne: 'Köln', Moscow: 'Москва,MSK', Prague: 'Praha', Vienna: 'Wien',
   Sydney: 'Sidney,AEST', Brisbane: 'Queensland', Newark: 'New Jersey', Copenhagen: 'København', Milan: 'Milano', Kyiv: 'Kiev', Honolulu: 'Hawaii', Phoenix: 'Arizona', Edinburgh: 'Scotland', Victoria: 'Victoria',
   Miami: 'Florida', Dallas: 'Texas', Toronto: 'Ontario', Washington: 'DC,washington', Atlanta: 'Georgia', Berlin: 'Germany', Dubai: 'UAE', Kolkata: 'IST,India,utc+5:30,Calcutta', Shanghai: 'China', 'Sao Paulo': 'sao,Brazil', Barcelona: 'barc,Barcelons', 'Las Vegas': 'vegas,Nevada', Amsterdam: 'Holland',
 };
+// Korean names (W117)
+const KO = { 'New York': '뉴욕', 'Los Angeles': '엘에이,로스앤젤레스', 'San Francisco': '샌프란시스코', Seattle: '시애틀', Chicago: '시카고', Boston: '보스턴', Washington: '워싱턴', Atlanta: '애틀랜타', Dallas: '댈러스', Honolulu: '하와이,호놀룰루', Toronto: '토론토', Vancouver: '밴쿠버', London: '런던,영국', Paris: '파리,프랑스', Berlin: '베를린,독일', Frankfurt: '프랑크푸르트', Amsterdam: '암스테르담', Tokyo: '도쿄,일본', Beijing: '베이징', Shanghai: '중국', Hanoi: '하노이', 'Ho Chi Minh City': '호치민', Bangkok: '방콕', Manila: '마닐라', Dubai: '두바이', Kolkata: '인도', Melbourne: '멜버른', Auckland: '오클랜드' };
+for (const k in KO) L[k] = (L[k] ? L[k] + ',' : '') + KO[k];
 const TWO = { Florida: ['Miami', 'Pensacola'], Texas: ['Dallas', 'El Paso'], Ontario: ['Toronto', 'Kenora'], Victoria: ['Victoria', 'Melbourne'] };
 const NONE = ['xyzq', 'qq', '없는도시', 'utc+99'];
 (async () => {
