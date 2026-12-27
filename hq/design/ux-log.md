@@ -1,6 +1,3 @@
-- 2026-12-26 22:20 UTC DISTRIBUTION/W113: someone shares a poll with the browser's Share menu, and a guest sees the link in a chat, 390 + 1000 (faked API; screenshots + preview picture read, local build):
-  Leak: iPhone Safari shares the canonical address, which had no poll in it: the receiver would get the empty form. The preview text spoke only to organizers.
-  Fix: the canonical follows the poll/list; preview says 'Got a poll link? Tap the times that work for you'. Guard: shareurl.playwright.js (FAIL on old LIVE). Open: not tried on a real iPhone or in real chat apps; Facebook may still drop what follows '#'.
 - 2026-12-26 23:12 UTC PRODUCT/W114: a guest and an organizer lose the connection and get it back, 390 + 1000 (faked API; screenshots read, local build):
   Leak: /meet/dst/ showed the browser's own error page offline while the poll form and clock opened. The poll itself: no leak (says why, reopens by itself, keeps name + picks after an offline reload).
   Fix: the page is part of the offline copy, also for a visitor who only ever opens that page. Guard: pwa.playwright.js (FAIL on old LIVE). Open: Wi-Fi without internet; a final time already seen cannot be read offline; not tried on a real phone.
@@ -13,3 +10,6 @@
 - 2026-12-27 02:15 UTC DISTRIBUTION/W117: a Korean organizer in LA types the guest's city in Korean, a guest in Seoul answers, 390 + 1000 (screenshots read):
   Leak: Enter to finish '서울' added Seoul and left '서울' in the box; '시애틀', '엘에이', '영국' found nothing.
   Fix: the pickers wait until the word is finished; 35 more Korean names. Guard: ime.playwright.js, search.playwright.js (FAIL on old LIVE). Open: Safari and real phone keyboards not tried.
+- 2026-12-27 03:10 UTC PRODUCT/W118: an organizer plans a dinner with people in the same city, no guest city added, 390 + 1000 (screenshots read, local build):
+  Leak: the final card announced it in New York, London, Kolkata and Tokyo time; the email did the same with London and UTC.
+  Fix: only cities someone is in; 'All in your time zone? Skip this step.' Guard: samezone.playwright.js (FAIL on old LIVE). Open: guests in one zone still read a page that talks about time zones.
