@@ -1,4 +1,3 @@
-- 2026-12-27 09:09 UTC QA: W124, a guest's save can no longer outlive a poll deleted or closed at the same moment (Worker); leftover answers on LIVE: 0; LIVE 116/116 incl. two-minute PASS.
 - 2026-12-27 10:00 UTC PLANNER (short check): no change to PLAN §67; COMPANY.md rotation corrected to the 5-slot rule; docs only.
 - 2026-12-27 11:10 UTC GROWTH: W125, wrong shared-hours claims fixed in guides 24, 25, 26 + FAQ data + llms-full; small guide tables now guarded; LIVE 116/116 incl. two-minute PASS.
 - 2026-12-27 13:14 UTC PRODUCT: W127, browsing the time zone map no longer drops guests from the list; LIVE 118/118 incl. two-minute PASS.
@@ -11,3 +10,4 @@
 - 2026-12-27 19:56 UTC PLANNER: short check, §67 stands (DAU 0, gap 10,000, no prune, no new ask); docs only, two-minute PASS LIVE.
 - 2026-12-27 21:10 UTC GROWTH: W133, wrong shared-hour and clock-change sentences fixed in guides 28, 33, 36, 38 and guarded; LIVE 121/121 incl. two-minute PASS.
 - 2026-12-27 22:13 UTC DISTRIBUTION: W134, Overlap in two tabs no longer erases guest names and the poll list follows; LIVE 122/122 incl. two-minute PASS.
+- 2026-12-27 23:27 UTC PRODUCT: W135, a mistake seen right after creating a poll can be fixed without starting over; W136, a second tab no longer overwrites guest names being typed; LIVE after the deploys 123/123 incl. two-minute PASS.
