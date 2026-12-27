@@ -713,3 +713,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-26 22:20 UTC DISTRIBUTION/W113: someone shares a poll with the browser's Share menu, and a guest sees the link in a chat, 390 + 1000 (faked API; screenshots + preview picture read, local build):
   Leak: iPhone Safari shares the canonical address, which had no poll in it: the receiver would get the empty form. The preview text spoke only to organizers.
   Fix: the canonical follows the poll/list; preview says 'Got a poll link? Tap the times that work for you'. Guard: shareurl.playwright.js (FAIL on old LIVE). Open: not tried on a real iPhone or in real chat apps; Facebook may still drop what follows '#'.
+- 2026-12-26 23:12 UTC PRODUCT/W114: a guest and an organizer lose the connection and get it back, 390 + 1000 (faked API; screenshots read, local build):
+  Leak: /meet/dst/ showed the browser's own error page offline while the poll form and clock opened. The poll itself: no leak (says why, reopens by itself, keeps name + picks after an offline reload).
+  Fix: the page is part of the offline copy, also for a visitor who only ever opens that page. Guard: pwa.playwright.js (FAIL on old LIVE). Open: Wi-Fi without internet; a final time already seen cannot be read offline; not tried on a real phone.
