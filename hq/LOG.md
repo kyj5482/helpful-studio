@@ -1,6 +1,3 @@
-- 2026-12-27 04:11 UTC QA: W119, names and titles lose characters nobody can see (no twin or blank guests), same rule in page and API; hiddenchars.playwright.js; LIVE 114/114 incl. two-minute PASS
-- 2026-12-27 05:00 UTC PLANNER: PLAN §67, first real peer numbers (Rallly, Crab Fit), poll range 0–50, target ladder L1–L4, W120; docs only; two-minute LIVE PASS
-- 2026-12-27 06:18 UTC GROWTH: W121, city search understands 'City, Country' / 'City, ST' and 137 more cities (poll, clock, DST page, /mcp); LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 07:12 UTC DISTRIBUTION: W122, city search understands country codes ('Berlin, DE'; poll, clock, DST page, /mcp); KPI re-run 0; LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 08:11 UTC PRODUCT: W123, a day tapped off and on again keeps its own marked hours (/meet/ form); LIVE 115/115 incl. two-minute PASS (local 114/114).
 - 2026-12-27 09:09 UTC QA: W124, a guest's save can no longer outlive a poll deleted or closed at the same moment (Worker); leftover answers on LIVE: 0; LIVE 116/116 incl. two-minute PASS.
@@ -12,3 +9,4 @@
 - 2026-12-27 16:15 UTC GROWTH: W129, wrong clock-change facts fixed in guides 21, 29, 37 + llms-full; their date tables are now guarded; LIVE 119/119 incl. two-minute PASS.
 - 2026-12-27 17:15 UTC DISTRIBUTION+ANALYTICS: W130, guests pasted from an email's To line are read as people, no address in a link; LIVE 118/119 incl. two-minute PASS (hubphone once missed a page's content, alone PASS).
 - 2026-12-27 18:20 UTC PRODUCT: W131, a typed guest city keeps its name in the email, on the final card and after a reload, and no longer leaks into the next poll; LIVE 120/120 incl. two-minute PASS.
+- 2026-12-27 19:16 UTC QA/TRUST: W132, the world clock in two tabs no longer loses cities or names; LIVE 121/121 incl. two-minute PASS.
