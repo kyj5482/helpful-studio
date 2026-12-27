@@ -49,7 +49,14 @@ T = [(24, 'they share one, 9 to 10 AM in Los Angeles', [(d, x) for d in (W, S) f
  (38, 'is 10 AM in Accra, noon in Johannesburg and 1 PM in Nairobi every week of the year', [(d, 'LOS 11 ACC 10 JNB 12 NBO 13') for d in (W, S)]),
  (38, '8 AM in Los Angeles is 4 PM in Lagos in summer and 5 PM in winter', [(S, 'LA 8 LOS 16'), (W, 'LA 8 LOS 17')])]
 # (guide, quote, [(date, city, city, hours the second is ahead)])
-A = [(22, '2 hours behind Los Angeles and 5 hours behind New York from November to mid-March, and 3 hours behind Los Angeles and 6 hours behind New York', [(W, 'HNL', 'LA', 2), (W, 'HNL', 'NY', 5), (S, 'HNL', 'LA', 3), (S, 'HNL', 'NY', 6)]),
+A = [(21, 'In 2027 Sydney is 19 hours ahead of Los Angeles (Jan 1 to Mar 13 and from Nov 7), 18 hours (Mar 14 to Apr 3 and Oct 3 to Nov 6) and 17 hours (Apr 4 to Oct 2)',
+  [((2027, *d), 'LA', 'SYD', h) for h, l in ((19, [(1, 1), (3, 13), (11, 7), (12, 31)]), (18, [(3, 14), (4, 3), (10, 3), (11, 6)]), (17, [(4, 4), (10, 2)])) for d in l]),
+ (21, '11 hours (Jan 1 to Mar 27 and from Oct 31), 10 hours (Mar 28 to Apr 3 and Oct 3 to Oct 30) and 9 hours (Apr 4 to Oct 2)',
+  [((2027, *d), 'LON', 'SYD', h) for h, l in ((11, [(1, 1), (3, 27), (10, 31), (12, 31)]), (10, [(3, 28), (4, 3), (10, 3), (10, 30)]), (9, [(4, 4), (10, 2)])) for d in l]),
+ (21, 'So New York is 4 hours from London from Mar 12 to Mar 25 and from Oct 29 to Nov 4, 2028', [((2028, *d), 'NY', 'LON', h) for d, h in (((3, 11), 5), ((3, 12), 4), ((3, 25), 4), ((3, 26), 5), ((10, 28), 5), ((10, 29), 4), ((11, 4), 4), ((11, 5), 5))]),
+ (21, 'Seoul is 17 hours ahead in winter and 16 hours ahead in summer', [(W, 'LA', 'SEL', 17), (S, 'LA', 'SEL', 16)]),
+ (29, 'India is ahead of the US mainland by 9.5-13.5 hours', [(S, 'NY', 'BOM', 9.5), (W, 'LA', 'BOM', 13.5)]),
+ (22, '2 hours behind Los Angeles and 5 hours behind New York from November to mid-March, and 3 hours behind Los Angeles and 6 hours behind New York', [(W, 'HNL', 'LA', 2), (W, 'HNL', 'NY', 5), (S, 'HNL', 'LA', 3), (S, 'HNL', 'NY', 6)]),
  (37, '(9 hours ahead of London instead of 11, and 14 ahead of New York instead of 16)', [(S, 'LON', 'SYD', 9), (W, 'LON', 'SYD', 11), (S, 'NY', 'SYD', 14), (W, 'NY', 'SYD', 16)]),
  (37, 'New York and Singapore are 12 or 13', [(S, 'NY', 'SIN', 12), (W, 'NY', 'SIN', 13)]),
  (37, 'Los Angeles and Sydney (17 to 19 hours) share two to four', [(S, 'LA', 'SYD', 17), (W, 'LA', 'SYD', 19)])]

@@ -59,7 +59,7 @@ A 9:00 AM Los Angeles start is late evening in India and already past midnight i
 - **Offer slots in the guest's clock too.** "9:00 AM London / 2:30 PM Mumbai" cannot be misread.
 - **Do not round.** 5:30 is not "about 6". Calendar apps keep the exact minutes; chat messages and screenshots often do not.
 - **Prefer :00 and :30 starts on both sides.** Between UTC+5:30 and a whole-hour zone, a :00 slot becomes :30 and the reverse. Between UTC+5:45 (Nepal) and a whole-hour zone, slots land on :15 or :45, so pick a start that is tidy for the person who is more constrained.
-- **Check the date.** India is ahead of the Americas by 9.5-13.5 hours, so late-day Americas slots are already tomorrow in India. See [scheduling across the date line](../scheduling-across-the-international-date-line/).
+- **Check the date.** India is ahead of the US mainland by 9.5-13.5 hours, so late-day US slots are already tomorrow in India. See [scheduling across the date line](../scheduling-across-the-international-date-line/).
 - **Watch the season.** The gap to the US and Europe shifts with their daylight saving; see [US-Europe gap weeks](../us-europe-daylight-saving-gap-weeks/) and [daylight saving dates 2026-2027](../daylight-saving-dates-2026-2027/).
 
 ## 6. Check the exact pair

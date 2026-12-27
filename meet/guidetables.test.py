@@ -13,7 +13,7 @@ Z = {k: ZoneInfo(v) for k, v in {'New York': 'America/New_York', 'Los Angeles': 
  'Kathmandu': 'Asia/Kathmandu', 'Tehran': 'Asia/Tehran', "St. John's": 'America/St_Johns', 'Adelaide': 'Australia/Adelaide', 'Singapore': 'Asia/Singapore', 'Shanghai': 'Asia/Shanghai',
  'Seoul': 'Asia/Seoul', 'Tokyo': 'Asia/Tokyo', 'Sydney': 'Australia/Sydney', 'Brisbane': 'Australia/Brisbane', 'Perth': 'Australia/Perth', 'Auckland': 'Pacific/Auckland',
  'Accra': 'Africa/Accra', 'Lagos': 'Africa/Lagos', 'Johannesburg': 'Africa/Johannesburg', 'Jo’burg': 'Africa/Johannesburg', 'Nairobi': 'Africa/Nairobi'}.items()}
-U = dt.timezone.utc; bad = 0; N = dict(window=0, nine=0, ahead=0, three=0, small=0)
+U = dt.timezone.utc; bad = 0; N = dict(window=0, nine=0, ahead=0, three=0, small=0, dates=0)
 MON = {m: i + 1 for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())}
 JAN, JUL, SHO = dt.date(2027, 1, 12), dt.date(2027, 7, 13), dt.date(2027, 3, 30)
 T = r'\d{1,2}(?::\d\d)?(?: [AP]M)?'
@@ -140,8 +140,53 @@ def small(f, hd, rows):
                 for x in [] if v == '—' else v.split(', '):
                     n = re.match(rf'({T}) ?(.*)', x)
                     for d in (JAN, JUL): ck('small', K(k, r) + ' ' + h, at(d, mins(m[1]), m[2], n[2] or h)[1], mins(n[1]))
+    elif hd[0] == 'Region' and hd[1] == '2026':  # W129: clock-change dates of guide 21
+        for k, r in rows:
+            zs = next((v for n, v in REG.items() if r[0].startswith(n)), None)
+            if not zs: ck('dates', K(k, r), 'a region listed in REG', r[0]); continue
+            for y, v in zip(hd[1:], r[1:]):
+                got = [(a, dt.date(int(y), MON[b], int(c))) for a, b, c in re.findall(r'(forward|back) (\w{3}) (\d+)', v)]
+                if not got and not v.startswith('no change'): ck('dates', K(k, r) + ' ' + y, 'readable dates', v)
+                if 'then stay' in v: ck('dates', K(k, r) + ' ' + y + ' stays', 1, len(got))
+                for z in zs: ck('dates', f'{K(k, r)} {y} {z}', moves(z, int(y)), got)
+                if o := re.search(r'UTC(.*) all year', v): ck('dates', K(k, r) + ' ' + y + ' offsets', [offs(z, JAN) for z in zs], [o[1].split(' / ')[0]] + [x for x in o[1].split(' / ')[1:]])
+    elif hd[0] == 'Year':
+        for k, r in rows:
+            ck('dates', K(k, r), moves('America/New_York', int(r[0])), [(a, dt.datetime.strptime(v + ' ' + r[0], '%A %B %d %Y').date()) for a, v in zip(('forward', 'back'), r[1:])])
+            ck('dates', K(k, r) + ' weekday', ['Sunday'] * 2, [v.split()[0] for v in r[1:]])
+    elif hd[:2] == ['Zone', 'Winter']:
+        for k, r in rows:
+            z = {'US Eastern': 'America/New_York', 'US Central': 'America/Chicago', 'US Mountain': 'America/Denver', 'US Pacific': 'America/Los_Angeles'}[r[0]]
+            for d, n, o in ((JAN, r[1], r[2]), (JUL, r[3], r[4])): ck('dates', K(k, r) + f' {d}', (dt.datetime.combine(d, dt.time(12), ZoneInfo(z)).tzname(), 'UTC' + offs(z, d)), (n, o))
+    elif hd[:2] == ['Zone', 'January UTC offset']:
+        for k, r in rows:
+            for d, v in zip((JAN, JUL), r[1:]): ck('dates', K(k, r) + f' {d}', 'UTC' + offs(Z[re.sub(r' \(.*', '', r[0])].key, d), v.replace('-', '−'))
+    elif hd[0] == 'Group' and hd[1].startswith('Fits 9 to 6'):  # W129: guide 37, first table
+        for k, r in rows:
+            cs = r[0].split(' + '); real = []
+            for d in (dt.date(2027, 1, 13), dt.date(2027, 7, 14)):
+                t = dt.datetime.combine(d, dt.time(0), U); q = [t + dt.timedelta(minutes=15*i) for i in range(96)]
+                real.append(sum(all(9 <= x.astimezone(Z[c]).hour < 18 for c in cs) for x in q) / 4)
+            n = [float(x) for x in re.findall(r'([\d.]+) hour', r[1].replace('one', '1'))]
+            got = [0, 0] if r[1] == 'No' else n * 2 if len(n) == 1 else n
+            ck('dates', K(k, r) + ' hours shared in January, July', real, got)
+            if r[1] != 'No':
+                m = [re.match(rf'({T}) (.*?)(?: \(({T})\b.*|,.*)?$', x) for x in re.sub(r'\(12 PM / 4 PM in July\)', '', r[2]).split(' / ')]
+                for c, x in zip(cs[1:], m[1:]): ck('dates', K(k, r) + ' best slot ' + c, at(dt.date(2027, 1, 13), mins(m[0][1]), cs[0], c)[1], mins(x[1].strip()))
     elif not hd[0].startswith('Tool'): SKIP.append((f, hd[:3]))
 SKIP = []
+REG = {'US, plus': ('America/New_York', 'America/Toronto', 'America/Montreal', 'America/Halifax'), 'British Columbia': ('America/Vancouver', 'America/Edmonton', 'America/Winnipeg'), 'Cuba': ('America/Havana',),
+ 'UK and EU': ('Europe/London', 'Europe/Berlin', 'Europe/Athens'), 'Sydney': ('Australia/Sydney', 'Australia/Melbourne'), 'New Zealand': ('Pacific/Auckland',), 'Chile': ('America/Santiago',),
+ 'Japan': ('Asia/Tokyo', 'Asia/Seoul', 'Asia/Shanghai', 'Asia/Kolkata', 'Asia/Singapore')}
+def offs(z, d): m = int(dt.datetime.combine(d, dt.time(12), ZoneInfo(z)).utcoffset().total_seconds() / 60); return f"{'−' if m < 0 else '+'}{abs(m) // 60}" + (f':{abs(m) % 60:02d}' if m % 60 else '')
+def moves(z, y):
+    """[(forward/back, local date)] of a zone in a year; the date is read on the clock as it was before the change (Chile: midnight = Sunday)."""
+    t = dt.datetime(y, 1, 1, 12, tzinfo=U); q = t.astimezone(ZoneInfo(z)).utcoffset(); out = []
+    while t.year == y:
+        o = t.astimezone(ZoneInfo(z)).utcoffset()
+        if o != q: out.append(('forward' if o > q else 'back', (t + q).date())); q = o
+        t += dt.timedelta(minutes=30)
+    return out
 for p in sorted(R.glob('*.md')):
     L = [re.sub(r'<!--.*?-->', '', re.sub(r'<!--from:[^>]*-->.*?<!--/from-->', '', l)) for l in p.read_text().split('\n')]; sec = ''; i = 0
     while i < len(L):
@@ -152,7 +197,7 @@ for p in sorted(R.glob('*.md')):
             sp = lambda l: [c.strip() for c in l.strip().strip('|').split('|')]
             table(p.name, i + 1, sp(L[i]), [(k + 1, sp(L[k])) for k in range(i + 2, j)], sec, '\n'.join(L[max(0, i - 4):i])); i = j
         i += 1
-MIN = dict(window=300, nine=40, ahead=6000, three=30, small=100)
+MIN = dict(window=300, nine=40, ahead=6000, three=30, small=100, dates=50)
 for k, v in MIN.items():
     if N[k] < v: bad += 1; print(f'FAIL  only {N[k]} {k} checks (expected at least {v}): a table is no longer found')
 if '-v' in sys.argv: print('not checked:', *SKIP, sep='\n  ')

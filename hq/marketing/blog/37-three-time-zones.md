@@ -15,8 +15,8 @@ We checked every half-hour start for a one-hour meeting on a Wednesday in Januar
 
 | Group | Fits 9 to 6 for everyone? | Best one-hour slot |
 |---|---|---|
-| Toronto + São Paulo + Lisbon | Yes, 3.5 hours of start times | 9 AM Toronto / 11 AM São Paulo (10 AM in July) / 2 PM Lisbon |
-| London + Dubai + Singapore | Yes, just. 1 start time in January, 1.5 hours in July | 9 AM London / 1 PM Dubai / 5 PM Singapore (12 PM / 4 PM in July) |
+| Toronto + São Paulo + Lisbon | Yes, 4 hours in common | 9 AM Toronto / 11 AM São Paulo (10 AM in July) / 2 PM Lisbon |
+| London + Dubai + Singapore | Yes, just. 1 hour in January, 2 hours in July | 9 AM London / 1 PM Dubai / 5 PM Singapore (12 PM / 4 PM in July) |
 | San Francisco + New York + London | Yes, exactly one hour | 9 AM San Francisco / 12 PM New York / 5 PM London, all year |
 | New York + London + Singapore | No | see section 2 |
 | San Francisco + London + Bangalore | No | see section 2 |
