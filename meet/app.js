@@ -88,6 +88,9 @@ if (!ZINFO[MY_TZ]) { const o = { id: MY_TZ, lat: 0, lon: 0, country: '', city: z
 const NICK = {};
 const nickOf = (id, q) => cityHit(id, q);
 const setNick = (id, q) => { const n = nickOf(id, q); if (n) NICK[id] = n; else delete NICK[id]; };
+// W131: the typed name was lost on a reload ('Boston' became 'New York' in the invite email) and leaked into the next poll. This browser's city lists keep it as 'zone|name'; each view starts with no names.
+const zkeep = z => NICK[z] ? z + '|' + NICK[z] : z, noNicks = () => { for (const z in NICK) delete NICK[z]; };
+const zread = k => { let l = []; try { l = JSON.parse(LS.getItem(k)); } catch {} return (Array.isArray(l) ? l : []).filter(x => typeof x === 'string').map(x => { const [z, n] = x.split('|'); return [z, n && cityHit(z, n) === n ? n : '']; }); };
 function zlabel(id) { const z = ZINFO[id] || { city: id }; return NICK[id] || z.city; }
 // Short grid tag per guest city: multi-word cities use initials (New York → NY, not 'NEW' which reads like a badge); dupes fall back to 4 letters.
 function ztag(id, all) { const f = c => { const w = c.split(/[\s\-]+/).filter(x => /^\p{L}/u.test(x)); return (w.length > 1 ? w.map(x => x[0]).join('').slice(0, 3) : c.slice(0, 3)).toUpperCase(); };
@@ -240,6 +243,7 @@ const durFmt = m => (m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 
 let keepDraft = null;
 document.addEventListener('visibilitychange', () => { if (document.hidden) keepDraft?.(); }); addEventListener('pagehide', () => keepDraft?.());
 function viewHome() {
+  noNicks();
   const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '';
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
@@ -317,12 +321,11 @@ function viewHome() {
     if (was && was[0] !== z && !st.guests.includes(was[0])) { st.guests.splice(was[1], 0, was[0]); if (was[2]) NICK[was[0]] = was[2]; else delete NICK[was[0]]; }
     drawG(); cal.redraw(); refresh(true); return off && '. Same as a guest, so it is off your guest list'; }
   const quickBtns = [], gname = {};
-  const drawG = () => { st.guests.forEach(g => gname[g] = NICK[g]); quickBtns.forEach(b => { const on = st.guests.includes(b.dataset.z); b.textContent = (on ? '✓ ' : '+ ') + zlabel(b.dataset.z); b.classList.toggle('added', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Added — tap to remove' : 'Add'; }); gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { const i = st.guests.indexOf(id); st.guests = st.guests.filter(x => x !== id); kept(); drawG(); refresh(true); (gchips.children[Math.min(i, st.guests.length - 1)] || quickBtns[0]).focus({ preventScroll: true }); } }, (zabbr(id) && zabbr(id) !== zlabel(id) ? zlabel(id) + ' · ' + zabbr(id) : zlabel(id)) + ' ✕'))) };
+  const drawG = () => { st.guests.forEach(g => gname[g] = NICK[g]); quickBtns.forEach(b => { const on = st.guests.includes(b.dataset.z); b.textContent = on ? '✓ ' + zlabel(b.dataset.z) : b.off; b.classList.toggle('added', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Added — tap to remove' : 'Add'; }); gchips.replaceChildren(...st.guests.map(id => el('button', { type: 'button', class: 'chipb on', title: 'Remove', onclick: () => { const i = st.guests.indexOf(id); st.guests = st.guests.filter(x => x !== id); kept(); drawG(); refresh(true); (gchips.children[Math.min(i, st.guests.length - 1)] || quickBtns[0]).focus({ preventScroll: true }); } }, (zabbr(id) && zabbr(id) !== zlabel(id) ? zlabel(id) + ' · ' + zabbr(id) : zlabel(id)) + ' ✕'))) };
   const ghlSet = n => { ghl = n; [...gres.children].forEach((c, k) => { const on = k === ghl && !c.classList.contains('nomatch'); c.classList.toggle('hl', on); c.setAttribute('aria-selected', on); }); const a = gres.children[ghl]; if (a && a.id) { gin.setAttribute('aria-activedescendant', a.id); a.scrollIntoView({ block: 'nearest' }); } else gin.removeAttribute('aria-activedescendant'); };
   gin.addEventListener('input', () => { const r = gr = zsearch(gin.value); gres.replaceChildren(...r.map((id, k) => el('li', { id: 'gopt' + k, role: 'option', onclick: () => addG(id, gin.value) }, el('span', {}, el('b', {}, nickOf(id, gin.value) || ZINFO[id].city), ' ', el('small', {}, nickOf(id, gin.value) ? ZINFO[id].city + ' time · ' + ZINFO[id].country : ZINFO[id].country)), el('small', {}, [zabbr2(id), zoff(id)].filter(Boolean).join(' · '))))); if (!r.length && gin.value.trim()) gres.replaceChildren(el('li', { class: 'nomatch', 'aria-live': 'polite' }, NOCITY)); gres.style.display = gres.children.length ? '' : 'none'; gin.setAttribute('aria-expanded', !!r.length); ghlSet(0); });
   gin.addEventListener('keydown', e => { if (e.isComposing) return; if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && gr.length && gres.style.display !== 'none') { e.preventDefault(); ghlSet((ghl + (e.key === 'ArrowDown' ? 1 : -1) + gr.length) % gr.length); } else if (e.key === 'Enter') { const r = gres.style.display !== 'none' && gr.length ? gr : zsearch(gin.value); const id = r[r === gr ? ghl : 0]; if (id) { e.preventDefault(); addG(id, gin.value); } } else if (e.key === 'Escape' && gres.style.display !== 'none') { e.preventDefault(); gres.style.display = 'none'; gin.setAttribute('aria-expanded', 'false'); gin.removeAttribute('aria-activedescendant'); } });
-  let recent = []; try { recent = JSON.parse(LS.getItem('recentGuests') || '[]'); } catch {}
-  const quick = [...recent, ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney']].filter((z, i, a) => a.indexOf(z) === i).slice(0, 8).filter(z => ZINFO[z]).map(z => { const b = el('button', { type: 'button', class: 'chipb', 'data-z': z, 'aria-pressed': 'false', onclick: () => { if (st.guests.includes(z)) { st.guests = st.guests.filter(x => x !== z); kept(); drawG(); refresh(true); } else addG(z); } }, '+ ' + zlabel(z)); quickBtns.push(b); return b; });
+  const quick = [...zread('recentGuests'), ...['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Seoul', 'Asia/Tokyo', 'Australia/Sydney'].map(z => [z])].filter(([z], i, a) => a.findIndex(x => x[0] === z) === i).slice(0, 8).filter(([z]) => ZINFO[z]).map(([z, n]) => { const b = el('button', { type: 'button', class: 'chipb', 'data-z': z, 'aria-pressed': 'false', onclick: () => { if (st.guests.includes(z)) { st.guests = st.guests.filter(x => x !== z); kept(); drawG(); refresh(true); } else addG(z, n); } }, '+ ' + (n || ZINFO[z].city)); b.off = b.textContent; quickBtns.push(b); return b; });
   gbox.append(el('div', { class: 'chipsrow' }, ...quick), gin, gres, gchips);
   // --- availability grid ---
   const gridBox = el('div'); let paint = null;
@@ -448,7 +451,7 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail(missing(s.on) || 'Mark at least one time you can meet in the grid.'); if (s.length > MAXS) return fail('Too many times for one poll. See the note above.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: tidy(title.value, 120) || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: tidy(title.value, 120) || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: tidy(title.value, 120) || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests].map(zkeep))); } catch {} MYP.put({ id: r.id, title: tidy(title.value, 120) || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests.map(zkeep), ...zread('recentGuests').map(x => x[1] ? x.join('|') : x[0])].filter((x, i, a) => a.findIndex(y => y.split('|')[0] === x.split('|')[0]) === i).slice(0, 6))); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
@@ -537,6 +540,7 @@ async function viewPoll(id, q, here) {
   const pre = (q.get('slot') || '').split(',').map(x => parseInt(x, 10)).filter(x => x >= 0);
   const ls = (k, v) => { try { if (v === undefined) return LS.getItem(k + '_' + id) || ''; v ? LS.setItem(k + '_' + id, v) : LS.removeItem(k + '_' + id); } catch {} return ''; };
   // W34: a zone picked under 'Times shown in' is kept for this poll (a reload went back to the device zone, also on the final card) and is the zone sent with the answer.
+  noNicks(); const pz = zread('zones_' + id).map(([z, n]) => { if (n) NICK[z] = n; return z; });
   let [tz, nk] = ls('tz').split('|'); try { TZ.fmtTime(poll.slots[0], tz); if (!ZINFO[tz]) throw 0; if (nk && cityHit(tz, nk) === nk) NICK[tz] = nk; } catch { tz = MY_TZ; }
   // A guest who fixed the name from the invite link stays under the fixed name when that link is opened again.
   if (q.get('as') && q.get('as') === ls('was') && ls('name')) q.set('as', ls('name'));
@@ -588,7 +592,7 @@ async function viewPoll(id, q, here) {
     toast(lost ? 'Saved ✓ ' + lost + ' time' + (lost > 1 ? 's' : '') + ' had already passed and ' + (lost > 1 ? 'were' : 'was') + ' left out' : kept && votes.some(v => v.name === kept) ? 'Saved ✓ The answer under ' + kept + ' is still there too' : 'Saved ✓ Thanks, ' + n);
   }
   // W37: a new poll for the same people starts with their cities, the length and the name; an automatic name ('Seoul · London meeting') is left to be made again.
-  const againLink = () => { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
+  const againLink = () => {
     const o = CANON[poll.orgTz] || poll.orgTz || tz, g = [...new Set([...pz, ...votes.map(v => v.tz)].map(z => CANON[z] || z))].filter(z => ZINFO[z] && z !== o).slice(0, 8), u = new URLSearchParams({ tz: o, d: poll.duration });
     if (poll.slots.some(s => !/:00/.test(TZ.fmtTime(s, o)))) u.append('s', 30); // W47: a start off the full hour = the poll was made with 'Every 30 min'
     g.forEach(z => u.append('g', z)); [o, ...g].forEach(z => NICK[z] && u.append('k', NICK[z])); if (!/^Meeting$| · .* meeting$/.test(poll.title)) u.append('t', poll.title);
@@ -680,8 +684,8 @@ async function viewPoll(id, q, here) {
   // Organizer sees the name/save bar only after tapping a time (else a 2nd primary CTA next to 'Copy guest link').
   function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === tidy(name.value, 40) && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.replaceChildren(asis(dupName), ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'); } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.replaceChildren(...(fx ? ['You answered as ', asis(fx), '. Fixing your name keeps one answer.'] : [])); fixMsg.hidden = !fx; saveBtn.textContent = done ? (mine.size || isOrg || seek(votes, name.value)?.slots.length ? 'Saved ✓' : 'Saved ✓ None work') : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
-  function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || zname(z); }
-  function finalZones() { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
+  function zcity(z) { return NICK[z] || (ZINFO[z] && ZINFO[z].city) || zname(z); }
+  function finalZones() {
     const zs = [...new Set([tz, poll.orgTz, ...votes.map(v => v.tz), ...pz].filter(z => typeof z === 'string' && z))].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
     return zs; } // W118: only cities someone is in; a local dinner used to be announced in New York, London, Kolkata and Tokyo time.
   function finalText(withTitle) { return (withTitle ? iso(poll.title) + ' (' + durFmt(poll.duration) + ')\n' + (moved ? 'New time (it was ' + zfull(moved, tz) + '):\n' : '') : '') + finalZones().map(z => zcity(z) + ': ' + zfull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
@@ -727,8 +731,7 @@ async function viewPoll(id, q, here) {
     const endPaint = () => { paint = null; }; window.addEventListener('pointerup', endPaint); window.addEventListener('pointercancel', endPaint);
     keyClicks(grid, '.slot', b => setSlot(b, !mine.has(b.dataset.s)));
     // Guest cities under each best time (organizer's saved guest zones + voters' zones): pick a final time knowing who'd be up at night.
-    let gz0 = []; try { gz0 = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(gz0)) gz0 = [];
-    const gzs = [...new Set([poll.orgTz, ...gz0, ...votes.map(v => v.tz)].filter(z => typeof z === 'string' && z !== tz))].filter(z => { try { TZ.fmtTime(poll.slots[0], z); return true; } catch { return false; } });
+    const gzs = [...new Set([poll.orgTz, ...pz, ...votes.map(v => v.tz)].filter(z => typeof z === 'string' && z !== tz))].filter(z => { try { TZ.fmtTime(poll.slots[0], z); return true; } catch { return false; } });
     // 12-21: every city is listed (a 5-city cap hid a 6th guest's midnight), and equal votes rank the slot with fewer cities asleep first.
     const nights = s => [tz, ...gzs].filter(z => fitOf(Date.parse(s), z) === 0).length;
     // W42: with a final time set, this list holds only the OTHER times (it used to be headed 'Best times so far' and could contradict the final card).
@@ -806,7 +809,6 @@ async function viewPoll(id, q, here) {
   document.addEventListener('visibilitychange', onBack);
   function organizerPanel() {
     const link = BASE + '#/p/' + id; let names = '';
-    let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
     const okZ = z => { try { TZ.fmtFull(poll.slots[0] || new Date().toISOString(), z); return true; } catch { return false; } };
     const me = poll.orgTz && okZ(poll.orgTz) ? poll.orgTz : MY_TZ, zones = [...new Set([me, ...pz, ...votes.map(v => v.tz).filter(Boolean)])].filter(z => typeof z === 'string' && okZ(z));
     // The email holds at most 8 times: spread over the days (12-22 W23: the first 8 could all be on day one).
