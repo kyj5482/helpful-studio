@@ -70,6 +70,9 @@ async function api(method, path, body) {
 // ---------- tiny DOM helper ----------
 const hc = matchMedia('(forced-colors:active)').matches; // W90: Windows high contrast: our colours are gone, so the legend must not name them
 const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k.includes('-')) e.setAttribute(k, v); else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'style') e.style.cssText = v; else e[k] = v; } for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : document.createTextNode(k)); return e; };
+// W119 12-27: names and titles without characters nobody can see (pasted from chats and documents): 'Mina' + a zero-width space was a second Mina,
+// a name of only such characters was blank, and a cut through an emoji left '�'. Joiners inside a word stay (emoji, Persian). The SAME line is in meet-api/worker.js.
+const tidy = (s, n) => { const f = t => t.replace(/^[\s\u200c\u200d]+|[\s\u200c\u200d]+$/g, ''); return f(f(String(s || '').normalize('NFC').replace(/[\u00ad\u034f\u115f\u1160\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\u2800\u3164\ufeff\uffa0]/g, '').replace(/[\s\p{Cc}]+/gu, ' ')).slice(0, n).replace(/\p{Cs}/gu, '')); };
 // W82: names and poll titles are people's own words. A guest reading through the browser's translate got 'Will' or 'Grace' as ordinary words; translate="no" keeps them.
 // W94: each name or title is its own <bdi>: a Hebrew or Arabic one reads in its own direction and no longer reorders the words, numbers and names next to it.
 const asis = t => el('span', { translate: false }, [t].flat().flatMap((x, i) => [i ? ', ' : null, el('bdi', {}, x)]));
@@ -239,7 +242,7 @@ function viewHome() {
     // Pair pages link '?tz=A&g=B': a visitor who lives in B organizes from B (A becomes the guest), never a guest of themselves.
     const me = CANON[MY_TZ] || MY_TZ; if (!pq.get('d') && st.guests.includes(me)) { st.guests = [st.tz, ...st.guests.filter(z => z !== me)]; st.tz = me; }
     // W37: 'Make a new poll' from a poll brings its name and length along (againLink in viewPoll).
-    const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; if (pq.get('s') === '30') st.step = 30; again = (pq.get('t') || '').slice(0, 120);
+    const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; if (pq.get('s') === '30') st.step = 30; again = tidy(pq.get('t'), 120);
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   // W69: a phone drops a tab in the background, and a reload threw the half-made poll away. The unfinished form is kept in this tab only (sessionStorage) and comes back on the same address.
@@ -431,7 +434,7 @@ function viewHome() {
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail(missing(s.on) || 'Mark at least one time you can meet in the grid.'); if (s.length > MAXS) return fail('Too many times for one poll. See the note above.');
     go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: title.value.trim() || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: title.value.trim() || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    try { const r = await api('POST', '/api/polls', { title: tidy(title.value, 120) || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests])); } catch {} MYP.put({ id: r.id, title: tidy(title.value, 120) || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests, ...JSON.parse(LS.getItem('recentGuests') || '[]')].filter((z, i, a) => a.indexOf(z) === i).slice(0, 6))); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
@@ -502,7 +505,7 @@ async function viewPoll(id, q, here) {
   if (q.get('o')) try { if (!LS.getItem('org_' + id)) LS.setItem('org_' + id, org); const h = '#/p/' + id; if (!LS.mem && LS.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
   try { if (isOrg || LS.getItem('name_' + id)) MYP.put({ id, title: poll.title || '', org: isOrg, final: !!poll.finalSlot }); } catch {}
   // W70: like the poll form (W69), a guest's unsaved name and times outlive a reload, in this tab only. One entry per link (poll + name + times in it), never with the organizer key.
-  const rawAs = q.get('as') || '', at = 'draft:p/' + id + '|' + rawAs + '|' + (q.get('slot') || ''), dropDraft = () => { if (here()) keepDraft = null; try { sessionStorage.removeItem(at); } catch {} };
+  if (q.has('as')) q.set('as', tidy(q.get('as'), 40)); const rawAs = q.get('as') || '', at = 'draft:p/' + id + '|' + rawAs + '|' + (q.get('slot') || ''), dropDraft = () => { if (here()) keepDraft = null; try { sessionStorage.removeItem(at); } catch {} };
   const pre = (q.get('slot') || '').split(',').map(x => parseInt(x, 10)).filter(x => x >= 0);
   const ls = (k, v) => { try { if (v === undefined) return LS.getItem(k + '_' + id) || ''; v ? LS.setItem(k + '_' + id, v) : LS.removeItem(k + '_' + id); } catch {} return ''; };
   // W34: a zone picked under 'Times shown in' is kept for this poll (a reload went back to the device zone, also on the final card) and is the zone sent with the answer.
@@ -510,7 +513,7 @@ async function viewPoll(id, q, here) {
   // A guest who fixed the name from the invite link stays under the fixed name when that link is opened again.
   if (q.get('as') && q.get('as') === ls('was') && ls('name')) q.set('as', ls('name'));
   // W30: 'mina' and 'Mina' are one guest: an exact name wins, else the same letters in another case; the spelling already in the poll is kept.
-  const seek = (vs, n) => vs.find(v => v.name === n) || vs.find(v => v.name.toLowerCase() === n.trim().toLowerCase());
+  const seek = (vs, n) => vs.find(v => v.name === n) || vs.find(v => v.name.toLowerCase() === tidy(n, 40).toLowerCase());
   if (q.get('as')) { const v = seek(votes, q.get('as')); if (v) q.set('as', v.name); }
   const asName = q.get('as') || ls('name');
   // W62: a personal link for someone else, opened where another guest already answered: two people. Without this the main button moved (deleted) the first answer.
@@ -521,14 +524,14 @@ async function viewPoll(id, q, here) {
   const outlives = a => !!poll.closes && a.some(s => Date.parse(s) > Date.parse(poll.closes)), closeDay = () => TZ.fmtDay(poll.closes, tz);
   const mine = new Set(); const mv = votes.find(v => v.name === asName); if (mv) mv.slots.filter(up).forEach(s => mine.add(s));
   // Saved state: the bar shows 'Saved ✓' while name + picks equal what the server has; any change turns it back into 'Save N times'.
-  const sig = () => name.value.trim() + '|' + [...mine].sort().join(',') + '|' + tz; let savedSig = ''; pre.forEach(i => up(poll.slots[i]) && mine.add(poll.slots[i]));
+  const sig = () => tidy(name.value, 40) + '|' + [...mine].sort().join(',') + '|' + tz; let savedSig = ''; pre.forEach(i => up(poll.slots[i]) && mine.add(poll.slots[i]));
   // W62: the email link opened again (or reloaded) after a yes: say it is saved instead of asking again with 'Nothing is saved'.
   const preUp = pre.map(i => poll.slots[i]).filter(up), had = !!mv && preUp.length > 0 && preUp.every(s => mv.slots.includes(s));
   let quick = !isOrg && !!q.get('as') && preUp.length && !poll.finalSlot ? had ? 'had' : 'ask' : '';
   // W62: a forwarded personal link: times loaded from Mina's answer (given on another device) leave the grid when another name is typed, and come back with hers.
   let theirs = mv && ls('name') !== mv.name ? mv.slots.filter(s => up(s) && !preUp.includes(s)) : [], off = null, told = false, notMe = false;
   function notTheirs() {
-    if (!theirs.length) return; const same = name.value.trim().toLowerCase() === mv.name.toLowerCase(); if (same === !off) return;
+    if (!theirs.length) return; const same = tidy(name.value, 40).toLowerCase() === mv.name.toLowerCase(); if (same === !off) return;
     const ch = same ? off : theirs.filter(s => mine.has(s)); off = same ? null : ch;
     ch.forEach(s => { same ? mine.add(s) : mine.delete(s); const b = root.querySelector('.slot[data-s="' + s + '"]'); if (b) { b.classList.toggle('mine', same); b.setAttribute('aria-pressed', same); } });
     if (!same && ch.length && !told) { told = true; toast('Those were ' + mv.name + '’s times. Pick your own'); }
@@ -543,7 +546,7 @@ async function viewPoll(id, q, here) {
   let dupName = '', dupFor = '', claimed = ''; const dupTxt = el('span'), dupMsg = el('p', { class: 'dup', role: 'status' }, dupTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => {
     const v = seek(votes, dupName); if (v) v.slots.filter(up).forEach(s => mine.add(s)); name.value = claimed = dupName; dupFor = ''; mode = 'add'; draw(); saveBtn.focus(); } }, 'That’s me: keep those too'), ' Not you? Add an initial to your name.');
   // W24: a new name in the box is either a typo fix (the old answer moves) or a second person on this device (both stay): the guest says which.
-  let mode = ''; const fixFrom = () => { const o = ls('name'), n = name.value.trim(); return mode !== 'add' && n && o && n !== o && !(notMe && o === asName) && !(o === before && n === q.get('as')) && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
+  let mode = ''; const fixFrom = () => { const o = ls('name'), n = tidy(name.value, 40); return mode !== 'add' && n && o && n !== o && !(notMe && o === asName) && !(o === before && n === q.get('as')) && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
   const fixTxt = el('span'), fixMsg = el('p', { class: 'dup fix', role: 'status' }, fixTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => { mode = 'add'; saveBtn.click(); } }, 'Someone else? Add them too'));
   async function send(n) {
     // W71: what was sent, noted before the wait: a time tapped while 'Saving…' is on is not saved, so the bar must not say so.
@@ -565,7 +568,7 @@ async function viewPoll(id, q, here) {
   const isMe = n => { if (claimed && n === claimed) return true; try { return n === q.get('as') || n === LS.getItem('name_' + id); } catch { return n === q.get('as'); } };
   if (mv && (!pre.length || had)) savedSig = sig();
   // W70: `own` = the answers this browser has in the poll. If they changed since (saved here, or on another device), the older unsaved copy is dropped: it must not undo a newer answer.
-  const core = () => name.value.trim() + '|' + [...mine].sort().join(','), own = () => JSON.stringify([...new Set([ls('name'), ls('was') === rawAs ? '' : rawAs])].filter(Boolean).map(n => [...(seek(votes, n)?.slots || ['-'])].sort()));
+  const core = () => tidy(name.value, 40) + '|' + [...mine].sort().join(','), own = () => JSON.stringify([...new Set([ls('name'), ls('was') === rawAs ? '' : rawAs])].filter(Boolean).map(n => [...(seek(votes, n)?.slots || ['-'])].sort()));
   const fresh = core(); let back = false;
   if (!poll.finalSlot) try { const d = JSON.parse(sessionStorage.getItem(at)), ok = a => a.filter(s => poll.slots.includes(s) && up(s)); if (d && typeof d.name === 'string' && d.own === own()) {
     const m = ok(d.mine), th = ok(d.theirs), o = d.off && ok(d.off); name.value = d.name; mine.clear(); m.forEach(s => mine.add(s)); theirs = th; off = o; told = !!o; notMe = !!d.notMe; if (d.quick === '') quick = ''; back = core() !== fresh; } } catch {}
@@ -593,7 +596,7 @@ async function viewPoll(id, q, here) {
     const f = document.activeElement, was = votes.map(voteKey).sort().join(); votes = d.votes; Object.assign(poll, d.poll);
     if (votes.map(voteKey).sort().join() === was) return;
     // Own answer changed on another device: 'Saved ✓' must stand next to the times the organizer has.
-    const v = savedSig && savedSig === sig() && !theirs.length && votes.find(x => x.name === name.value.trim()), t = v && v.slots.filter(up);
+    const v = savedSig && savedSig === sig() && !theirs.length && votes.find(x => x.name === tidy(name.value, 40)), t = v && v.slots.filter(up);
     if (t && (t.length !== mine.size || t.some(s => !mine.has(s)))) { mine.clear(); t.forEach(s => mine.add(s)); savedSig = sig(); toast('Your times were changed on another device. This is your latest answer'); }
     else if (f === name || root.querySelector(':active') || root.contains(f) && f.matches('input, textarea')) return; // mid-typing or mid-tap: the next redraw shows the replies
     draw(); if (bar.contains(f)) f.focus({ preventScroll: true });
@@ -616,7 +619,7 @@ async function viewPoll(id, q, here) {
     if ((quick === 'ask' || quick === 'had') && !preUp.some(up)) quick = '';
     draw(); if (bar.contains(f)) f.focus({ preventScroll: true }); return p.length;
   }
-  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = name.value.trim(); if (!n) { name.focus(); return toast('Enter your name first'); } cut = lapse(); if (cut && !mine.size) return toast(LATE); if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
+  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = tidy(name.value, 40); if (!n) { name.focus(); return toast('Enter your name first'); } cut = lapse(); if (cut && !mine.size) return toast(LATE); if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try {
       if (dupFor === n) n = dupName;
       else if (!isMe(n)) {
@@ -637,7 +640,7 @@ async function viewPoll(id, q, here) {
     const picks = pre.map(i => poll.slots[i]).filter(up);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, el('span', {}, '✓ Saved, ', asis(ls('name') || asName))), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     if (quick === 'had') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, el('span', {}, '✓ Already saved, ', asis(asName))), el('p', {}, 'You said yes to:'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration))))), el('p', { class: 'hint' }, 'Changed your mind? Change your times below and press Save.'), notYou());
-    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { cut = lapse(); if (!picks.some(up)) return toast(LATE); const n = name.value.trim(); if (n && n !== asName) { notMe = true; quick = ''; picks.filter(up).forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ yes.disabled = true; yes.textContent = 'Saving…'; picks.filter(up).forEach(s => mine.add(s));
+    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { cut = lapse(); if (!picks.some(up)) return toast(LATE); const n = tidy(name.value, 40); if (n && n !== asName) { notMe = true; quick = ''; picks.filter(up).forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ yes.disabled = true; yes.textContent = 'Saving…'; picks.filter(up).forEach(s => mine.add(s));
       try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); showMine(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
@@ -647,7 +650,7 @@ async function viewPoll(id, q, here) {
   // Quick card flags night picks, so nobody one-taps a midnight answer unnoticed.
   // 12-18: native confirm() on an empty save → in-app two-tap (no default-looking dialogs; guests who can make none still answer).
   // Organizer sees the name/save bar only after tapping a time (else a 2nd primary CTA next to 'Copy guest link').
-  function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === name.value.trim() && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.replaceChildren(asis(dupName), ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'); } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.replaceChildren(...(fx ? ['You answered as ', asis(fx), '. Fixing your name keeps one answer.'] : [])); fixMsg.hidden = !fx; saveBtn.textContent = done ? (mine.size || isOrg || seek(votes, name.value)?.slots.length ? 'Saved ✓' : 'Saved ✓ None work') : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
+  function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === tidy(name.value, 40) && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.replaceChildren(asis(dupName), ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'); } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.replaceChildren(...(fx ? ['You answered as ', asis(fx), '. Fixing your name keeps one answer.'] : [])); fixMsg.hidden = !fx; saveBtn.textContent = done ? (mine.size || isOrg || seek(votes, name.value)?.slots.length ? 'Saved ✓' : 'Saved ✓ None work') : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return (ZINFO[z] && ZINFO[z].city) || zname(z); }
   function finalZones() { let pz = []; try { pz = JSON.parse(LS.getItem('zones_' + id) || '[]'); } catch {} if (!Array.isArray(pz)) pz = [];
@@ -809,7 +812,7 @@ async function viewPoll(id, q, here) {
     const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
     const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
     // W38: 'Mina, Tom' on one line is two guests (a line that is exactly a reply's name stays whole); addresses pasted as 'Mina <m@x.com>' keep only the name; 'mina' = 'Mina'.
-    const guestNames = () => { const m = new Map(); for (const l of inv.value.split('\n')) for (const x of replied.has(l.trim().toLowerCase()) ? [l] : l.replace(/<[^>]*>/g, '').split(/[,;，、]/)) { const n = x.trim().slice(0, 40).trim(), k = n.toLowerCase(); if (n && !m.has(k)) m.set(k, n); } return [...m.values()].slice(0, 60); };
+    const guestNames = () => { const m = new Map(); for (const l of inv.value.split('\n')) for (const x of replied.has(tidy(l, 40).toLowerCase()) ? [l] : l.replace(/<[^>]*>/g, '').split(/[,;，、]/)) { const n = tidy(x, 40), k = n.toLowerCase(); if (n && !m.has(k)) m.set(k, n); } return [...m.values()].slice(0, 60); };
     const renderGuests = () => { const ns = guestNames();
       try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), mkText(n), b) }, el('span', {}, (done ? '✓ ' : '') + 'Copy email for ', asis(n))); if (done) b.title = n + ' already replied'; return b; }));

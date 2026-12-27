@@ -6,6 +6,9 @@ const err = (m, s = 400) => json({ error: m }, s);
 const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
 const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => ALPHA[b % 31]).join('');
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+// W119 12-27: names and titles without characters nobody can see (pasted from chats and documents): 'Mina' + a zero-width space was a second Mina,
+// a name of only such characters was blank, and a cut through an emoji left '�'. Joiners inside a word stay (emoji, Persian). The SAME line is in meet/app.js.
+const tidy = (s, n) => { const f = t => t.replace(/^[\s\u200c\u200d]+|[\s\u200c\u200d]+$/g, ''); return f(f(String(s || '').normalize('NFC').replace(/[\u00ad\u034f\u115f\u1160\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\u2800\u3164\ufeff\uffa0]/g, '').replace(/[\s\p{Cc}]+/gu, ' ')).slice(0, n).replace(/\p{Cs}/gu, '')); };
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
 // W24 12-22: proof that this answer is yours, so a guest can fix a typo in their name. Names are public to everyone with the link, so a name alone
@@ -103,7 +106,7 @@ async function handle(req, env) {
       if (!body || typeof body !== 'object' || Array.isArray(body)) return err('Bad JSON'); }
 
     if (req.method === 'POST' && !id) {
-      const title = String(body.title || '').trim().slice(0, 120), slots = body.slots, duration = +body.duration;
+      const title = tidy(body.title, 120), slots = body.slots, duration = +body.duration;
       if (!title) return err('Title required');
       if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(realTime)) return err('Invalid slots');
       if (!slots.some(s => Date.parse(s) > now)) return err('These times have already passed');
@@ -125,7 +128,7 @@ async function handle(req, env) {
       return json({ poll: { id, title: row.title, slots, duration: row.duration, finalSlot: row.final_slot, orgTz: row.tz || null, closes: closes(row.updated) }, votes: v.results.map(r => ({ name: r.name, tz: r.tz || null, slots: JSON.parse(r.slots) })) });
     }
     if (req.method === 'PUT' && sub === 'votes') {
-      const name = String(body.name || '').trim().slice(0, 40);
+      const name = tidy(body.name, 40);
       if (!name) return err('Name required');
       if (row.final_slot) return err('This poll is closed');
       const up = s => Date.parse(s) > now, set = new Set(slots.filter(up)); const mine = Array.isArray(body.slots) && body.slots.length <= 400 ? [...new Set(body.slots)].filter(s => set.has(s)) : null;
