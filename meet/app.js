@@ -845,8 +845,8 @@ async function viewPoll(id, q, here) {
     const copyHtml = (html, plain, btn) => share(btn, 'Personal email copied — paste it into an email to this guest', plain, html);
     const replied = new Set(votes.map(v => v.name.trim().toLowerCase()));
     const guestNames = () => readGuests(inv.value, replied);
-    const renderGuests = () => { const ns = guestNames();
-      try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); saved = LS.getItem(gKey) || ''; } catch {}
+    const renderGuests = save => { const ns = guestNames(); // only typing saves: a tab that merely followed the other one wrote an older text over what was being typed there
+      if (save) try { inv.value.trim() ? LS.setItem(gKey, inv.value) : LS.removeItem(gKey); saved = LS.getItem(gKey) || ''; } catch {}
       out.replaceChildren(...ns.map(n => { const done = replied.has(n.toLowerCase()); const b = el('button', { type: 'button', class: 'sec' + (done ? ' replied' : ''), onclick: () => copyHtml(mkHtml(n), mkText(n), b) }, el('span', {}, (done ? '✓ ' : '') + 'Copy email for ', asis(n))); if (done) b.title = n + ' already replied'; return b; }));
       const wait = ns.filter(n => !replied.has(n.toLowerCase()));
       const all = el('button', { type: 'button', onclick: () => share(all, 'Personal links copied — paste each line to that guest', (wait.length ? wait : ns).map(n => n + ': ' + link + '?as=' + encName(n)).join('\n')) }, wait.length && wait.length < ns.length ? 'Copy links for ' + wait.length + ' still waiting' : 'Copy all personal links');
@@ -854,8 +854,8 @@ async function viewPoll(id, q, here) {
       // W25: a guest invited as 'Tmo' who answered as 'Tom' looked unanswered. We store no old names, so show the unlisted replies and let the organizer match them.
       const on = new Set(ns.map(n => n.toLowerCase())), extra = wait.length ? votes.map(v => v.name.trim()).filter(n => !on.has(n.toLowerCase()) && n !== ls('name')) : [];
       unl.hidden = !extra.length; unl.replaceChildren(...(extra.length ? ['Also replied, but not on your list: ', asis(extra), '. If that is one of your guests, correct the name above so you don’t remind them again.'] : [])); };
-    const named = !!saved; inv.addEventListener('input', renderGuests); renderGuests();
-    other = () => { let v = saved; try { v = LS.getItem(gKey) || ''; } catch {} if (inv.isConnected && v !== saved) { inv.value = v; renderGuests(); } }; // each tab saves the whole box: names typed in one were erased by the next key in the other
+    const named = !!saved; inv.addEventListener('input', () => renderGuests(true)); renderGuests();
+    other = () => { let v = saved; try { v = LS.getItem(gKey) || ''; } catch {} if (inv.isConnected && v !== saved) { inv.value = saved = v; renderGuests(); } }; // each tab saves the whole box: names typed in one were erased by the next key in the other
     const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual,
       ...fixRow(),
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
