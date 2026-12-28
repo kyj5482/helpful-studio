@@ -542,7 +542,7 @@ let badKey = '';
 async function viewPoll(id, q, here) {
   let data; try { data = await api('GET', '/api/polls/' + id); } catch (e) { if (e.gone) MYP.hide(id); return loadFail(e); }
   if (!here()) return null; // W78: left while loading: no Save bar, no draft, no entry in 'Your polls'
-  const poll = data.poll; let votes = data.votes;
+  const poll = data.poll; let votes = data.votes; tabName = poll.title || '';
   const org = q.get('o') || LS.getItem('org_' + id); const isOrg = !!org;
   // Once this browser holds the organizer key, the address bar shows the plain guest link: a shared page URL must never carry the key.
   if (q.get('o')) try { if (!LS.getItem('org_' + id)) LS.setItem('org_' + id, org); const h = '#/p/' + id; if (!LS.mem && LS.getItem('org_' + id) === org && location.hash.startsWith(h + '?')) { q.delete('o'); history.replaceState(null, '', h + (q.toString() ? '?' + q : '')); } } catch {}
@@ -917,9 +917,10 @@ async function viewPoll(id, q, here) {
 }
 
 // W78: a poll that answers after the visitor went back or opened another one must not replace the page they are on. Only the latest render() draws; an older one returns false.
-let turn = 0;
+// W148: every poll had the start page's tab title, so open tabs, bookmarks, the history and a printed page could not be told apart. Browser only: /meet/ loads no counter that reads the title (GoatCounter's script would).
+let turn = 0, tabName = ''; const TITLE = document.title, tab = () => { document.title = tabName ? tabName + ' · Overlap' : TITLE; };
 async function render() {
-  const my = ++turn; keepDraft?.(); keepDraft = null;
+  const my = ++turn; tabName = ''; tab(); keepDraft?.(); keepDraft = null;
   const poll = /^#\/p\//.test(location.hash); document.getElementById('hero').style.display = poll ? 'none' : ''; document.getElementById('lead').style.display = poll ? 'none' : ''; document.getElementById('faq').style.display = poll ? 'none' : '';
   document.querySelectorAll('.bar, .fcta').forEach(b => b.remove());
   // W78: a name ends the personal link, so glued '.' or ')' became part of it ('Mina.'). Our links write these signs as %2E, %29 (encName): a bare one is not the name's.
@@ -932,7 +933,7 @@ async function render() {
   if (m) $app.replaceChildren(el('div', { class: 'card skel', 'aria-busy': 'true' }, el('i'), el('i'), el('i')));
   const view = m ? await viewPoll(m[1], q, () => my === turn) : poll ? loadFail({ gone: 1 }) : viewHome();
   if (my !== turn) return false;
-  $app.replaceChildren(view); return true;
+  $app.replaceChildren(view); tab(); return true;
 }
 // 12-23 W44: a new view starts at the top with focus on its first heading. Focus used to be lost, and an instant answer (before the grey placeholder was drawn) left the page scrolled to the bottom.
 window.addEventListener('hashchange', async () => { scrollTo(0, 0); if (await render()) { scrollTo(0, 0); land('#app h2'); } });
