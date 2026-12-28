@@ -780,3 +780,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 07:10 UTC DISTRIBUTION/W144: the organizer in Los Angeles picks a final time with a Tokyo guest, 390 + 1000 (screenshots read, local build):
   Leak: Wed Feb 10, 4 PM looked like any other time, though it is Feb 11, a public holiday, in Tokyo; the final card was silent too.
   Fix: '📅 Public holiday in Tokyo' under that time and on the final card. Guard: pickholiday.playwright.js (FAIL on old LIVE). Open: the ranking and the copied texts (chat, .ics, email) do not use holidays.
+- 2026-12-28 08:12 UTC PRODUCT/W145: the organizer in Los Angeles sends the invite and the final time to a Tokyo guest, 390 + 1000 (screenshots read, local build):
+  Leak: the page warned of the holiday on Feb 11 in Tokyo, but the email, the chat text and the calendar entry did not.
+  Fix: '(public holiday)' after that city's time in all four. Guard: textholiday.playwright.js (FAIL on old LIVE). Open: the ranking of best times does not use holidays; not tried in real Gmail or Outlook.
