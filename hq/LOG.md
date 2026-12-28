@@ -1,4 +1,3 @@
-- 2026-12-27 22:13 UTC DISTRIBUTION: W134, Overlap in two tabs no longer erases guest names and the poll list follows; LIVE 122/122 incl. two-minute PASS.
 - 2026-12-27 23:27 UTC PRODUCT: W135, a mistake seen right after creating a poll can be fixed without starting over; W136, a second tab no longer overwrites guest names being typed; LIVE after the deploys 123/123 incl. two-minute PASS.
 - 2026-12-28 00:10 UTC QA (23:55 fire): W137, guest names move to the corrected poll after 'Fix it'; LIVE 123/123 incl. two-minute PASS.
 - 2026-12-28 01:12 UTC GROWTH (00:55 fire): W138, wrong shared hours, gap weeks and lunch advice fixed in guides 30, 31, 32, 35; LIVE 123/123 incl. two-minute PASS.
@@ -10,3 +9,4 @@
 - 2026-12-28 07:10 UTC DISTRIBUTION (06:55 fire): W144, best times and the final card name a public holiday for anyone in the poll; LIVE 127/127 incl. two-minute PASS.
 - 2026-12-28 08:12 UTC PRODUCT (07:55 fire): W145, invite email, chat text and calendar entry name a public holiday in a city; LIVE 128/128 incl. two-minute PASS.
 - 2026-12-28 09:15 UTC QA/TRUST (08:55 fire): W146, a guest's answer that was not saved says so until a save works; LIVE 129/129 incl. two-minute PASS.
+- 2026-12-28 09:55 UTC PLANNER: short check + weekly review for 12-21..12-27 (0 human views, 0 real polls); W58 ask offered. Docs only.
