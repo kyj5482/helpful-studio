@@ -1,9 +1,3 @@
-- 2026-12-28 09:15 UTC QA/W146: a guest saves, the server refuses (poll full, too many requests) or the reply is lost, 390 + 1000 (one screenshot read per width, local build):
-  Leak: the reason faded after 1.8 s; then 'does this work for you?' stood there as if nothing had been pressed.
-  Fix: the reason stays above the name field until a save works. Guard: notsaved.playwright.js (FAIL on old LIVE). Open: the organizer's failed final time / delete.
-- 2026-12-28 11:15 UTC GROWTH/W147: the organizer picks the final time or deletes the poll, a guest removes an answer, and the server refuses or the reply is lost, 390 + 1000 (screenshots read, local build):
-  Leak: the reason faded after 1.8 s; then the button stood there as if nothing had been pressed.
-  Fix: the reason stays next to the button until the next press; 'We can't tell' when the reply was lost. Guard: orgfail.playwright.js (FAIL on old LIVE).
 - 2026-12-28 12:12 UTC DISTRIBUTION/W148: create a poll, Back, Forward, the same poll in a second tab, 390 (LIVE page, mock API); 390 + 1000 screenshots read (local build):
   Leak: the tab, bookmark and history entry of every poll read 'Overlap — Find a Meeting Time…', the same as the start page.
   Fix: '<poll name> · Overlap'; no guest name in it. Guard: tabtitle.playwright.js (FAIL on old LIVE). Back brings the whole form back: no bug.
@@ -16,3 +10,6 @@
 - 2026-12-28 16:20 UTC GROWTH/W152: the form opened at the end of a month (clock set to Wed 30 Dec), 390 + 1000 (calendar screenshots read, local build):
   Leak: the calendar opens on January with 4 days marked; the day marked in December is out of sight.
   Fix: '+ 1 more picked in December' under the calendar, one tap there and back. Guard: twomonths.playwright.js (FAIL on old LIVE).
+- 2026-12-28 17:14 UTC DISTRIBUTION/W153: the organizer opens the plain poll link on a second device, 390 + 1000 (screenshots read, local build):
+  Leak: the guest page, without 'Pick this time' and without a word why; the poll looked as if it could not be finished.
+  Fix: folded 'Did you make this poll?' says where the buttons are and names 'Copy organizer link'. Guard: orghelp.playwright.js (FAIL on old LIVE).
