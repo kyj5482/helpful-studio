@@ -291,3 +291,4 @@
 - 2026-12-27 19:16 UTC QA/TRUST: W132, the world clock in two tabs no longer loses cities or names; LIVE 121/121 incl. two-minute PASS.
 - 2026-12-27 19:56 UTC PLANNER: short check, §67 stands (DAU 0, gap 10,000, no prune, no new ask); docs only, two-minute PASS LIVE.
 - 2026-12-27 21:10 UTC GROWTH: W133, wrong shared-hour and clock-change sentences fixed in guides 28, 33, 36, 38 and guarded; LIVE 121/121 incl. two-minute PASS.
+- 2026-12-27 22:13 UTC DISTRIBUTION: W134, Overlap in two tabs no longer erases guest names and the poll list follows; LIVE 122/122 incl. two-minute PASS.
