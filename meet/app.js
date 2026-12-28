@@ -302,12 +302,17 @@ function viewHome() {
       ...Object.keys(N).flatMap(c => N[c].split(' ').map(k => [y + '-' + k.slice(0, 2) + '-' + k.slice(2), c]))]; };
   const NATZ = { us: /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*)|Pacific\/Honolulu)$/, ca: /^America\/(Toronto|Edmonton|Vancouver|Regina|Winnipeg|Halifax)$/, jp: /^Asia\/Tokyo$/, au: /^Australia\//, nz: /^Pacific\/Auckland$/,
     uk: /^Europe\/London$/, kr: /^Asia\/Seoul$/, syd: /^Australia\/Sydney$/, kb: /^Australia\/(Sydney|Melbourne)$/, gf: /^Europe\/(Berlin|Zurich|Stockholm|Copenhagen|Oslo)$/, em: /^Europe\/(Dublin|Paris|Berlin|Zurich|Stockholm|Copenhagen|Oslo|Amsterdam|Brussels|Rome|Vienna|Warsaw)$/ };
-  // Every guest city off that day, whichever list it comes from (Dec 27, 2027 = London and Seoul).
-  const offLab = d => { const y = +d.slice(0, 4), sub = subDays(y).includes(d), nz = nzDays(y).includes(d), ks = natDays(y).filter(x => x[0] === d).map(x => NATZ[x[1]]);
-    const cs = st.guests.filter(z => (sub && SUBZ.test(z)) || (nz && z === 'Pacific/Auckland') || ks.some(r => r.test(z))).map(zlabel).filter((c, i, a) => a.indexOf(c) === i); if (!cs.length) return '';
-    return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z')) + ' (day off in ' + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + ')'; };
-  const holLab = d => HOL[d.slice(5)] || offLab(d);
-  const drawHol = () => { const hs = [...st.dates].sort().filter(holLab);
+  // Is this date (on the guest's own calendar) a day off there, whichever list it comes from? Dec 25 and Jan 1 count where they are public holidays (Japan works on Dec 25).
+  const offMemo = {}, isOff = (z, d) => offMemo[z + d] ??= (() => { const y = +d.slice(0, 4), md = d.slice(5), has = r => NATZ[r].test(z);
+    return (subDays(y).includes(d) && SUBZ.test(z)) || (nzDays(y).includes(d) && z === 'Pacific/Auckland') || natDays(y).some(x => x[0] === d && has(x[1])) || (md === '01-01' || md === '12-25' && !has('jp')) && Object.keys(NATZ).some(has); })();
+  // W139: Monday evening in Los Angeles is Tuesday in Tokyo. A picked day is named only when every time marked on it falls on the guest's day off, by the guest's date.
+  const mDay = d => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
+  const gDate = (ms, g) => TZ.dateKey(new Date(ms).toISOString(), g);
+  const offLab = d => { const ms = [...st.avail].filter(k => k.startsWith(d + '|')).map(k => cellMs(d, +k.split('|')[1])).filter(x => x !== null), by = {}; if (!ms.length) return '';
+    st.guests.forEach(g => { const ds = ms.map(x => gDate(x, g)); if (ds.every(x => isOff(g, x))) (by[ds[0]] ||= new Set()).add(zlabel(g)); });
+    const t = Object.keys(by).sort().map(x => { const cs = [...by[x]]; return (x === d ? 'day off in ' : mDay(x) + ' in ') + cs.slice(0, 2).join(', ') + (cs.length > 2 ? ' +' + (cs.length - 2) : '') + (x === d ? '' : ', a day off'); }).join('; '); return t && mDay(d) + ' (' + t + ')'; };
+  const holLab = d => HOL[d.slice(5)] || offLab(d); let hs = [];
+  const drawHol = () => { hs = [...st.dates].sort().filter(holLab); const key = hs.map(holLab).join(); if (holn.dataset.t === key) return; holn.dataset.t = key;
     holn.replaceChildren(...(hs.length ? [el('span', {}, (hs.some(d => /-(12-2\d|01-0\d)$/.test(d)) ? '🎄 ' : '📅 ') + hs.map(holLab).join(', ') + (hs.some(d => HOL[d.slice(5)]) ? (hs.length > 1 ? ' are holidays' : ' is a holiday') + ' for many guests.' : (hs.length > 1 ? ' are local holidays' : ' is a local holiday') + ' for some guests.')), el('button', { type: 'button', class: 'linkb', onclick: () => { hs.forEach(d => st.dates.delete(d)); cal.redraw(); refresh(true); toDays(); } }, hs.length > 1 ? 'Skip them' : 'Skip it')] : []));
     holn.hidden = !hs.length; };
   const drawDsum = () => { const ds = [...st.dates].sort(), n = ds.length; const f = d => { const x = new Date(d + 'T12:00:00Z'), g = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC' }, o)).format(x); return g({ weekday: 'short' }) + ' ' + g({ month: 'short', day: 'numeric' }); };
@@ -429,10 +434,10 @@ function viewHome() {
   // W110: Friday 3 PM in Los Angeles is Saturday in Seoul, and the pre-marked hours said so only in tiny cell text (not at all with 3 guests on a phone).
   // A day the organizer picked on their own weekend is meant that way: no note. Places whose week off is not Sat–Sun are left out.
   const wdMemo = {}, wkDay = (iso, g) => wdMemo[iso + g] ??= !/Cairo|Dhaka|Jerusalem|Kabul|Kathmandu|Riyadh|Tehran/.test(g) && { Sat: 'Saturday', Sun: 'Sunday' }[TZ.fmtDay(iso, g).slice(0, 3)] || '';
-  let hit = []; function wkndUpd() { const by = {}; hit = [...st.avail].filter(k => { const [d, t] = k.split('|'), ms = cellMs(d, +t); return ms !== null && !wkDay(d + 'T12:00Z', 'UTC') && st.guests.filter(g => { const w = wkDay(new Date(ms).toISOString(), g); return w && (by[w] ||= new Set()).add(zlabel(g)); }).length; });
+  let hit = []; function wkndUpd() { const by = {}; hit = [...st.avail].filter(k => { const [d, t] = k.split('|'), ms = cellMs(d, +t); return ms !== null && !wkDay(d + 'T12:00Z', 'UTC') && st.guests.filter(g => { const x = gDate(ms, g), w = wkDay(new Date(ms).toISOString(), g) || !hs.includes(d) && isOff(g, x) && 'a day off (' + mDay(x) + ')'; return w && (by[w] ||= new Set()).add(zlabel(g)); }).length; });
     noteUpd(wknd, Object.keys(by).map((w, i) => (i ? ' and on ' : 'Some marked times fall on ') + w + ' in ' + [...by[w]].join(', ')).join(''), 'Unmark them', () => { hit.forEach(k => st.avail.delete(k)); st.touched = true; drawGrid(); countUpd(); }); }
   function manyUpd(n) { noteUpd(many, n > MAXS ? tooMany(n) : '', st.step === 30 && 'Use full hours only', () => stepS.firstChild.click()); }
-  function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur), t = missing(s.on); if (miss.textContent !== t) miss.textContent = t; miss.hidden = !t; manyUpd(n); wkndUpd();
+  function countUpd() { const s = slotsList(), n = s.length, m = durFmt(st.dur), t = missing(s.on); if (miss.textContent !== t) miss.textContent = t; miss.hidden = !t; manyUpd(n); drawHol(); wkndUpd();
     summary.textContent = n ? n + ' time option' + (n > 1 ? 's' : '') + ' selected across ' + ((d) => d + ' day' + (d > 1 ? 's' : ''))(s.days) + ', in ' + zlabel(st.tz) + ' time.' + (s.short ? ' Where you marked less than ' + m + ', the meeting starts there and runs longer.' : s.cut ? ' Each ' + m + ' meeting ends within the hours you marked.' : '') : t ? '' : 'Tap the times you can meet in the grid.'; summary.hidden = !summary.textContent; fc.textContent = n ? 'Create poll · ' + n + ' time' + (n > 1 ? 's' : '') + ' →' : 'Create poll →'; fcUpd(); }
   // Default name lists every city incl. the organizer's; shown as the placeholder so the organizer sees what guests get.
   const defTitle = () => st.guests.length ? [st.tz, ...st.guests.slice(0, 3)].map(zlabel).join(' · ') + (st.guests.length > 3 ? ' +' + (st.guests.length - 3) : '') + ' meeting' : 'Meeting';
@@ -445,7 +450,7 @@ function viewHome() {
   let seenDays = new Set(); const gone = new Set();
   function refresh(redraw) { if (redraw) { const on = k => st.dates.has(k.split('|')[0]), { rows } = cells(); if (st.touched) st.avail.forEach(k => on(k) || gone.add(k));
     [...gone].filter(on).forEach(k => { const [d, t] = k.split('|'); gone.delete(k); seenDays.add(d); st.touched = true; if (rows.includes(+t) && cellMs(d, +t) !== null) st.avail.add(k); });
-    if (!st.dates.size) st.touched = false; if (st.touched) fillNew(); else autoFill(); seenDays = new Set(st.dates); drawGrid(); } drawDsum(); drawHol(); countUpd(); title.placeholder = st.guests.length ? 'Default: ' + defTitle() : 'Optional — e.g. Project kickoff'; }
+    if (!st.dates.size) st.touched = false; if (st.touched) fillNew(); else autoFill(); seenDays = new Set(st.dates); drawGrid(); } drawDsum(); countUpd(); title.placeholder = st.guests.length ? 'Default: ' + defTitle() : 'Optional — e.g. Project kickoff'; }
   const go = el('button', { type: 'button', class: 'big', onclick: async () => {
     msg.textContent = ''; const fail = t => { msg.textContent = t; go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
