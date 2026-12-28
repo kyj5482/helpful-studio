@@ -774,3 +774,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 03:25 UTC PRODUCT/W140: a Tokyo guest answers a Los Angeles organizer's poll that includes Feb 11, a holiday in Tokyo, 390 + 1000 (screenshots read, local build):
   Leak: the holiday looked like any other day, in the list and on the one-tap card.
   Fix: '📅 holiday' under the day + 'public holiday in Tokyo' on the card; other guests see nothing extra. Guard: ownholiday.playwright.js (FAIL on old LIVE). Open: the organizer's best-times list does not name holidays.
+- 2026-12-28 04:15 UTC QA/W141: the organizer presses 'Create poll', the connection drops before the reply, and they press again, 390 + 1000 (screenshots read, local build):
+  Leak: two polls; the first had a title and times on our server that nobody could delete for 30 days. Same after a reload while 'Creating…' and in a copied tab.
+  Fix: the same form gives the same poll and the same organizer key. Guard: onepoll.playwright.js (FAIL on old LIVE). Open: a form changed after the lost reply makes a second poll.
