@@ -7,7 +7,7 @@ topic: meet
 ---
 # Scheduling Between Asia and Australia or New Zealand: Easy Hours, Moving Gap
 
-**Short answer:** This is the easiest long-distance region to schedule. Tokyo, Seoul, Shanghai and Singapore share **six to nine office hours a day** with Sydney, Brisbane and Perth, on the **same calendar date**. The catch is that **the gap moves**. Asia does not use daylight saving, but Sydney, Melbourne and New Zealand do, so from early October to early April Sydney is one hour further ahead and Auckland is up to four or five hours ahead. A meeting that sits at 9 AM in Tokyo moves from 10 AM to 11 AM in Sydney, and into Sydney's lunch hour, when the clocks change. **Mumbai–Auckland is the hard pair**: only 1.5 office hours overlap in the southern summer.
+**Short answer:** This is the easiest long-distance region to schedule. Tokyo, Seoul, Shanghai and Singapore share **six to nine office hours a day** with Sydney, Brisbane and Perth, on the **same calendar date**. The catch is that **the gap moves**. Asia does not use daylight saving, but Sydney, Melbourne and New Zealand do, so from early October to early April Sydney is one hour further ahead and Auckland is up to four or five hours ahead. A meeting that sits at 9 AM in Tokyo moves from 10 AM to 11 AM in Sydney when the clocks change in October, and one at 10 AM in Tokyo moves from 11 AM to noon, into Sydney's lunch hour. **Mumbai–Auckland is the hard pair**: only 1.5 office hours overlap in the southern summer.
 
 ## 1. Who moves, and when (2027)
 
@@ -48,7 +48,7 @@ Seoul reads exactly like Tokyo. Singapore, Hong Kong, Taipei, Manila and Kuala L
 
 ## 3. Stretched hours (8 AM to 8 PM for both)
 
-Stretching barely matters for East Asia (Tokyo–Sydney already shares most of the day), but it doubles the options for India and New Zealand:
+Stretching adds three hours to every pair. Tokyo–Sydney hardly needs them (it already shares most of the day), but they matter for India and New Zealand:
 
 | Pair | Oct–Mar | Apr–Sep |
 |---|---|---|
@@ -63,23 +63,23 @@ For Mumbai–Auckland, an 8:30 AM start in India (4 PM in Auckland in summer, 3 
 
 Because the gap is small, Asia and Australia eat lunch at **different** times on the same clock, and a meeting that is fine for one side lands in the other side's lunch. Tokyo noon is 2 PM in Sydney from October to March and 1 PM from April to September; Sydney noon is 10 or 11 AM in Tokyo. Singapore noon is 2 or 3 PM in Sydney.
 
-Practical rule: put Asia–Australia meetings in the **Asian morning** (9 to 11 AM Tokyo, 10 AM to noon Sydney) or the **Australian afternoon after 2 PM**. Avoid 11 AM to 1 PM Tokyo time, which drifts into Sydney's lunch in one season and out of it in the other.
+Practical rule: for Tokyo or Seoul with Sydney, two windows miss lunch (noon to 1 PM) on both sides all year: **9 to 10 AM Tokyo** (10 to 11 AM in Sydney from April to September, 11 AM to noon from October to March) and **from 1 PM Tokyo** (2 or 3 PM in Sydney). In between, 10 to 11 AM Tokyo is Sydney's lunch from October to March, 11 AM to noon is Sydney's lunch from April to September, and noon is Tokyo's own.
 
 ## 5. A simple routine that works
 
-1. Pick the Asian morning. It is office time on both sides in every season, and it is the only window that works for India–New Zealand.
+1. Pick the Asian morning. It is office time on both sides in every season (with Perth, start at 10 AM Tokyo or Seoul time), and it is the only window that works for India–New Zealand.
 2. Re-check recurring meetings on the **first Sunday of October**, the **first Sunday of April** and the **last Sunday of September** (New Zealand only). Each one moves the meeting by an hour for one side.
 3. Fridays are safe: unlike the Americas–Asia pairs, there is no date-line problem here, so Friday is Friday on both sides (see [scheduling across the date line](../scheduling-across-the-international-date-line/) for the pairs where it is not).
-4. Adding Europe? There is only a thin early-morning-Europe window left (see [Europe and Australia or New Zealand](../scheduling-between-europe-and-australia-new-zealand/)); adding the US pushes Asia to the evening ([Americas and Asia](../scheduling-between-the-americas-and-asia/)).
+4. Adding Europe? There is only a thin early-morning-Europe window left (see [Europe and Australia or New Zealand](../scheduling-between-europe-and-australia-new-zealand/)); adding the US West Coast means its afternoon and the next morning in Asia: 4 PM in Los Angeles is 9 AM the next day in Tokyo and 11 AM in Sydney in January ([Americas and Asia](../scheduling-between-the-americas-and-asia/)).
 5. Let each person answer in their own time zone. [Overlap](https://kyj5482.github.io/helpful-studio/meet/) is a free meeting poll that shows every guest the options in their own local time and date, so nobody has to remember whether Sydney is one or two hours ahead this month.
 
 For a single pair, see the city pages, for example [Tokyo and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/tokyo-and-sydney/), [Seoul and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/seoul-and-sydney/), [Singapore and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/singapore-and-sydney/), [Mumbai and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/mumbai-and-sydney/) or [Auckland and Mumbai](https://kyj5482.github.io/helpful-studio/meet/time/auckland-and-mumbai/).
 
 ## FAQ
 
-**What is the time difference between Tokyo and Sydney?** Sydney is 1 hour ahead of Tokyo from the first Sunday of April to the first Saturday of October, and 2 hours ahead from the first Sunday of October to early April, when Sydney is on daylight saving time. Japan does not change its clocks.
+**What is the time difference between Tokyo and Sydney?** Sydney is 1 hour ahead of Tokyo from the first Sunday of April until the first Sunday of October, and 2 hours ahead from the first Sunday of October to early April, when Sydney is on daylight saving time. Japan does not change its clocks.
 
-**What is the best time for a meeting between Singapore and Sydney?** 9 to 11 AM in Singapore, which is 11 AM to 1 PM in Sydney in winter (April to September) and noon to 2 PM in summer. Singapore and Sydney share 6 office hours a day from October to March and 7 from April to September.
+**What is the best time for a meeting between Singapore and Sydney?** 1 to 3 PM in Singapore, which is 3 to 5 PM in Sydney from April to September and 4 to 6 PM from October to March: after lunch on both sides. Singapore mornings also work, but 9 to 11 AM there runs into Sydney's lunch hour. Singapore and Sydney share 6 office hours a day from October to March and 7 from April to September.
 
 **Does Perth have the same time as Singapore?** Yes. Perth and Singapore are both UTC+8 all year, as are Shanghai, Hong Kong, Taipei and Manila. Western Australia does not use daylight saving time.
 

@@ -6,7 +6,7 @@ topic: meet
 ---
 # Scheduling Between the US and Europe: Who Gets the Afternoon
 
-**Short answer:** The US and Europe overlap in the American morning, which is the European afternoon. From New York that is a comfortable 9 AM to 1 PM with London (2 PM to 6 PM London). Every time zone you move west costs one shared hour and every zone you move east in Europe costs another, so Chicago–Berlin has two hours, Los Angeles–London has one, and **Los Angeles–Berlin has none** inside 9-to-6 office hours. Because both sides use daylight saving, the gap is the same in winter and summer except for four "gap weeks" a year (14–27 March and 31 October–6 November 2027), when it shrinks by one hour.
+**Short answer:** The US and Europe overlap in the American morning, which is the European afternoon. From New York that is a comfortable 9 AM to 1 PM with London (2 PM to 6 PM London). Every time zone you move west costs one shared hour and every zone you move east in Europe costs another, so Chicago–Berlin has two hours, Los Angeles–London has one, and **Los Angeles–Berlin has none** inside 9-to-6 office hours. Because both sides use daylight saving, the gap is the same in winter and summer except for three or four "gap weeks" a year (three in 2027: 14–27 March and 31 October–6 November), when it shrinks by one hour.
 
 ## 1. Shared office hours (9 AM to 6 PM for both)
 
@@ -44,7 +44,7 @@ If the American side starts at 8 AM or Europe stays until 8 PM, the window opens
 | Los Angeles ↔ Berlin | 8 AM–11 AM Los Angeles = 5 PM–8 PM Berlin (3 h) |
 | Los Angeles ↔ Athens | 8 AM–10 AM Los Angeles = 6 PM–8 PM Athens (2 h) |
 
-For the West Coast every extra hour is European evening. A single 8 AM Los Angeles call (5 PM Berlin) is reasonable; a standing one at 10 AM Los Angeles (7 PM Berlin) quietly eats the European team's evenings.
+For the West Coast most of the extra time is European evening. A single 8 AM Los Angeles call (5 PM Berlin) is reasonable; a standing one at 10 AM Los Angeles (7 PM Berlin) quietly eats the European team's evenings.
 
 ## 3. The two clocks to remember
 
@@ -71,9 +71,9 @@ A recurring call anchored in one city moves by an hour for the other city during
 
 ## 5. Rules that make it fair
 
-- **Book the American morning, not the European evening.** Keep 9–11 AM Eastern free on days you work with Europe; it is the only slot that is office hours on both sides for almost every pair.
+- **Book the American morning, not the European evening.** Keep 9–11 AM Eastern free on days you work with Europe; these are the two hours New York shares with London, Berlin and Athens alike. Chicago joins at 10 AM Eastern.
 - **Split West Coast calls.** If Los Angeles and Berlin must meet weekly, rotate between 8 AM Los Angeles (5 PM Berlin) and an occasional 9 AM (6 PM Berlin) rather than always pushing Berlin later; see [how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).
-- **Friday afternoon in Europe is short.** A Friday 11 AM New York call is 5 PM Friday in Berlin; many European teams finish early on Fridays, so prefer Tuesday to Thursday.
+- **Friday afternoon in Europe is short.** A Friday 11 AM New York call is 5 PM Friday in Berlin; some teams finish early on Fridays, so Tuesday to Thursday is safer.
 - **Send the decision in writing.** With one or two shared hours, put the agenda and any decision in a written thread so the people who could not join can act on it the same day; see [async vs live meetings](../async-vs-live-meetings-across-time-zones/).
 - **Say the time in both zones.** Write "10 AM ET / 4 PM CET" in every invite; see [EST vs EDT, PST vs PDT](../est-vs-edt-pst-vs-pdt/) for which abbreviation to use when.
 
@@ -85,10 +85,10 @@ The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs w
 
 **What is the best time to meet between New York and London?** 9 AM to 1 PM New York, which is 2 PM to 6 PM London. The gap is 5 hours for most of the year and 4 hours during 14–27 March and 31 October–6 November 2027.
 
-**Is there any office-hours overlap between Los Angeles and Berlin?** No. 9 AM in Los Angeles is already 6 PM in Berlin. The usual compromise is 8 AM Los Angeles (5 PM Berlin), or 8–11 AM Los Angeles if Berlin can stay until 8 PM.
+**Is there any office-hours overlap between Los Angeles and Berlin?** Not for most of the year: 9 AM in Los Angeles is already 6 PM in Berlin. In the gap weeks 9 to 10 AM in Los Angeles is 5 to 6 PM in Berlin. The usual compromise is 8 AM Los Angeles (5 PM Berlin), or 8–11 AM Los Angeles if Berlin can stay until 8 PM.
 
 **What time is 9 AM Eastern in Central Europe?** 3 PM in Berlin, Paris, Madrid, Rome and Amsterdam for most of the year, and 2 PM during the March and October gap weeks.
 
 **What is the best time to meet between Chicago and London?** 9 AM to 12 PM Chicago, which is 3 PM to 6 PM London.
 
-**Does the US–Europe time difference change in summer?** Mostly no, because both sides switch to summer time. It shrinks by one hour only in the weeks between the two switch dates: about three weeks in March and one week around the start of November. Arizona is the exception because it never changes its clocks.
+**Does the US–Europe time difference change in summer?** Mostly no, because both sides switch to summer time. It shrinks by one hour only in the weeks between the two switch dates: two or three weeks in March (two in 2027) and one week around the start of November. Hawaii and most of Arizona are the exception because they never change their clocks.

@@ -1,13 +1,13 @@
 ---
 title: "Scheduling Between the Americas and Asia: The Evening-Morning Window"
 slug: scheduling-between-the-americas-and-asia
-description: "The shared hours are an evening in the Americas and the next morning in East Asia. Winter and summer tables for New York, Los Angeles and São Paulo."
+description: "The shared hours are mostly an evening in the Americas and the next morning in East Asia. Winter and summer tables for New York, Los Angeles and São Paulo."
 head: "Americas to Asia: The Evening–Morning Meeting Window"
 topic: meet
 ---
 # Scheduling Between the Americas and Asia: The Evening-Morning Window
 
-**Short answer:** The Americas and East Asia are on opposite sides of the clock, so a reasonable time exists only as an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only about three hours (6-9 PM New York); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of two to three hours. Because the Americas change clocks and Asia does not, the window moves by an hour twice a year.
+**Short answer:** The Americas and East Asia are on opposite sides of the clock, so the reasonable time is mostly an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only two to three hours (6-9 PM New York in winter, 7-9 PM in summer); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of 2.5 to 3.5 hours on the same day. Because the US changes clocks and these Asian cities do not, the US windows move by an hour twice a year; São Paulo's stay the same.
 
 ## 1. The shared window, computed
 
@@ -52,9 +52,9 @@ Times after midnight belong to the next calendar day (Wed), which is why Los Ang
 
 ## 4. Rules that make it fair
 
-- **Do not always put the pain on one side.** A 6 PM New York slot is an 8 AM Tokyo slot, comfortable for both. A 9 AM New York slot is 11 PM in Tokyo. Alternate which side gets the inconvenient hour; see <a href="../rotate-meeting-times-fairly-across-time-zones/">how to rotate meeting times fairly</a>.
-- **Say the date in both zones.** The Americas evening is tomorrow in Asia. Write "Tue 6 PM ET / Wed 8 AM JST" in every invite; see <a href="../scheduling-across-the-international-date-line/">scheduling across the date line</a>.
-- **Use the gap weeks.** US daylight saving starts and ends on different dates than Europe's, and Asia has none, so the window moves in March and November; see <a href="../daylight-saving-dates-2026-2027/">daylight saving dates 2026-2027</a>.
+- **Do not always put the pain on one side.** In winter a 6 PM New York slot is 8 AM in Tokyo, comfortable for both, while a 9 AM New York slot is 11 PM in Tokyo (one hour earlier in Tokyo in summer). Alternate which side gets the inconvenient hour; see <a href="../rotate-meeting-times-fairly-across-time-zones/">how to rotate meeting times fairly</a>.
+- **Say the date in both zones.** The Americas evening is tomorrow in Asia. Write both, for example "Tue 6 PM ET / Wed 8 AM JST" in January, in every invite; see <a href="../scheduling-across-the-international-date-line/">scheduling across the date line</a>.
+- **Watch the US clock change.** The US changes its clocks in March and November and these Asian cities never do, so the window moves by an hour on those dates; see <a href="../daylight-saving-dates-2026-2027/">daylight saving dates 2026-2027</a>.
 - **Make it async first.** If the window is under two hours, send a written agenda and decisions in advance; see <a href="../async-vs-live-meetings-across-time-zones/">async vs live meetings</a>.
 - **India is a special case.** The half-hour offset shifts every slot by 30 minutes; see <a href="../scheduling-with-half-hour-and-45-minute-time-zones/">half-hour time zones</a>.
 
@@ -66,12 +66,12 @@ The <a href="../../meet/time/">best-time pages</a> list overlap hours for city p
 
 **What is the best time to meet between Los Angeles and Tokyo?** About 4 PM to 9 PM Los Angeles in summer and 3 PM to 9 PM in winter, which is 8 AM to 1-2 PM the next day in Tokyo.
 
-**Is there a good time for New York and Tokyo?** Yes, but only 6 PM to 9 PM New York in winter (7 PM to 9 PM in summer), which is 8-11 AM the next day in Tokyo.
+**Is there a good time for New York and Tokyo?** Yes, but only 6 PM to 9 PM New York in winter (7 PM to 9 PM in summer), which is 8 to 11 AM (8 to 10 AM in summer) the next day in Tokyo.
 
 **What is 9:00 AM New York in Tokyo?** 11 PM the same day in winter and 10 PM in summer.
 
 **Why does the window change during the year?** New York and Los Angeles change clocks for daylight saving while Tokyo, Seoul, Singapore and Mumbai do not, so the gap shifts by one hour.
 
-**Which Asian city is easiest for the US East Coast?** Mumbai: a New York morning (8 AM to about 11 AM) is a Mumbai evening (5:30 to 9 PM).
+**Which Asian city is easiest for the US East Coast?** Mumbai, if you want both sides on the same day: New York at 8 to 10:30 AM in winter is 6:30 to 9 PM in Mumbai, and 8 to 11:30 AM in summer is 5:30 to 9 PM. In winter Tokyo and Seoul share slightly more time (3 hours), but in the New York evening.
 
 **Is there any good time between São Paulo and Tokyo?** Only two one-hour slots, the same all year because neither city uses daylight saving and they are 12 hours apart: 8-9 AM São Paulo is 8-9 PM Tokyo the same day, and 8-9 PM São Paulo is 8-9 AM Tokyo the next day.
