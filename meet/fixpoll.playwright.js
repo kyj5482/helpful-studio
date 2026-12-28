@@ -34,6 +34,16 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3];
       t(!!(await db())[first], 'an answered poll is kept'); t(/Mina/.test(await p.textContent('.oldver')) && (await p.getAttribute('.oldver a', 'href')).endsWith(first), 'says who answered and links to it'); if (S) await p.locator('.oldver').screenshot({ path: `${S}/fixpoll-kept-${w}.png` }); });
     await run('later', async ({ p, t, first }) => { const q = await c.newPage(); await q.clock.setFixedTime(new Date('2027-01-08T17:00:00Z')); await q.goto(U + '#/p/' + first); await q.waitForSelector('.fixrow'); t(await q.locator('.fixrow a:has-text("Make a new poll")').count() === 1, 'another tab offers a new poll with the same cities');
       await q.evaluate(f => { const d = JSON.parse(localStorage.getItem('meetMock')); d[f].votes.Mina = [d[f].poll.slots[0]]; localStorage.setItem('meetMock', JSON.stringify(d)); }, first); await q.reload(); await q.waitForSelector('.sharebtns', { state: 'attached' }); t(await q.locator('.fixrow').count() === 0, 'gone once someone answered'); await q.close(); });
+    // W137: names typed under 'Personal emails' stayed with the first version, and deleting that version erased them.
+    await run('guest names', async ({ p, t, db, create, fix, first }) => { const box = 'textarea[aria-label^="Guest names"]', links = () => p.locator('button:has-text("Copy email for")').allTextContents();
+      await p.locator('summary:has-text("Personal emails per guest")').click(); await p.fill(box, 'Mina, Tom'); await fix(); const second = await create();
+      t(await p.inputValue(box) === 'Mina, Tom' && await p.locator(box).isVisible(), 'the names are on the corrected poll, list open'); t((await links()).length === 2, 'one personal email per guest');
+      t(p.url().includes(second), 'on the corrected poll'); if (S) await p.screenshot({ path: `${S}/fixpoll-names-${w}.png`, fullPage: true });
+      const del = p.locator('.oldver button'); await del.click(); await del.click(); await p.waitForFunction(() => /is deleted/.test(document.querySelector('.oldver').textContent));
+      await p.reload(); await p.waitForSelector('.sharebtns'); t(await p.inputValue(box) === 'Mina, Tom', 'still there after deleting the first version and a reload'); t(await p.evaluate(f => !localStorage.getItem('guests_' + f), first), 'the first version keeps none'); });
+    await run('names, start over', async ({ p, t, create, fix }) => { const box = 'textarea[aria-label^="Guest names"]'; await p.locator('summary:has-text("Personal emails per guest")').click(); await p.fill(box, 'Mina'); await fix();
+      await p.locator('.linkcue button:has-text("Start over")').click(); await p.waitForFunction(() => !document.querySelector('.linkcue')); await p.goto(U + '#/?tz=America/Los_Angeles&g=Asia/Seoul&d=60&t=Other'); await p.reload(); await p.waitForSelector('#title'); await create();
+      t(await p.inputValue(box) === '', 'an unrelated new poll gets no names'); });
     await run('start over', async ({ p, t, fix, form }) => { await fix(); await p.locator('.linkcue button:has-text("Start over")').click(); await p.waitForFunction(() => !document.querySelector('.linkcue')); t((await form()).title === '', 'an empty form'); });
     await c.close();
   }));
