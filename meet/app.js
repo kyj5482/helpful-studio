@@ -730,7 +730,8 @@ async function viewPoll(id, q, here) {
   const callOff = lead => { const f = up(poll.finalSlot) && poll.finalSlot;
     return msgLine(lead, 'Copy a cancellation message', '“' + iso(poll.title) + '” ' + (f ? 'is cancelled. It was planned for:\n' + finalZones().map(z => zcity(z) + ': ' + zfull(f, z)).join('\n') + '\nIf it is in your calendar, please remove it.' : 'will not take place, so you don’t need to answer the poll.'), 'your guests', 'calloff'); };
   // W156: some answered, some did not. The page notifies nobody, and the only text to send was the first invitation again. No names in it: it is made for a group chat.
-  const remind = () => msgLine('Still waiting for someone? ', 'Copy a reminder', 'Reminder: “' + iso(poll.title) + '” (' + durFmt(poll.duration) + ') still needs an answer from some of you. If you have not replied yet, please tap the times that work for you:\n' + BASE + '#/p/' + id + '\nTimes are shown in your own time zone.', 'your guests', 'remind');
+  // W157: also when nobody answered and the organizer comes back (cameBack).
+  const remind = () => msgLine(votes.length ? 'Still waiting for someone? ' : 'Already sent it? ', 'Copy a reminder', 'Reminder: “' + iso(poll.title) + '” (' + durFmt(poll.duration) + ') still needs ' + (votes.length ? 'an answer from some of you. If you have not replied yet, please' : 'your answer. Please') + ' tap the times that work for you:\n' + BASE + '#/p/' + id + '\nTimes are shown in your own time zone.', 'your guests', 'remind');
   const cantCome = () => { if (isOrg || !up(poll.finalSlot)) return '';
     const mineNow = votes.some(v => isMe(v.name)), oz = poll.orgTz || tz;
     const msg = 'I can’t make “' + iso(poll.title) + '” on ' + zfull(poll.finalSlot, oz) + (oz === tz ? '' : ' (' + zfull(poll.finalSlot, tz) + ' for me)') + '. Could we find another time?\n' + BASE + '#/p/' + id;
@@ -846,6 +847,8 @@ async function viewPoll(id, q, here) {
     try { const n = (await pull()).flat().length; if (was) { if (poll.finalSlot !== was) { chg = false; draw(); } else if (isOver() !== ended) draw(); } else if (n || poll.finalSlot) { lead = votes.length > 0; draw(); } } catch (e) { goneNow(e); }
   };
   document.addEventListener('visibilitychange', onBack);
+  // W157: the tab that made the poll holds 'form:<id>'; without it the organizer has come back later, or on another device. Storage blocked: we cannot tell, so no.
+  const cameBack = () => { try { return !votes.length && !LS.mem && !sessionStorage.getItem('form:' + id); } catch { return false; } };
   function organizerPanel() {
     const link = BASE + '#/p/' + id; let names = '';
     const okZ = z => { try { TZ.fmtFull(poll.slots[0] || new Date().toISOString(), z); return true; } catch { return false; } };
@@ -892,7 +895,7 @@ async function viewPoll(id, q, here) {
       unl.hidden = !extra.length; unl.replaceChildren(...(extra.length ? ['Also replied, but not on your list: ', asis(extra), '. If that is one of your guests, correct the name above so you don’t remind them again.'] : [])); };
     const named = !!saved; inv.addEventListener('input', () => renderGuests(true)); renderGuests();
     other = () => { let v = saved; try { v = LS.getItem(gKey) || ''; } catch {} if (inv.isConnected && v !== saved) { inv.value = saved = v; renderGuests(); } }; // each tab saves the whole box: names typed in one were erased by the next key in the other
-    const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual,
+    const body = [el('div', { class: 'chipsrow sharebtns' }, copyLink, copySnip), manual, !poll.finalSlot && coming().length && cameBack() ? remind() : '',
       ...fixRow(),
       !poll.finalSlot && outlives(coming()) ? el('p', { class: 'newans closes' }, 'This poll page closes on ' + closeDay() + ', before some of your times. A new answer or picking the final time keeps it open for 30 more days.') : '',
       el('p', { class: 'hint' }, 'Guests open the link, tap the times that work in their own time zone, and add their name. ' + (coming().length > 8 ? 'The email snippet lists 8 of your ' + coming().length + ' times, spread over the days,' : 'The email snippet lists each option') + ' in ' + (zones.length > 1 ? 'your guests’ cities' : zcity(me) + ' time') + ' with a "Works for me" link that opens the poll with that time selected.'), el('details', {}, el('summary', {}, 'Preview email HTML'), ta),
@@ -903,7 +906,7 @@ async function viewPoll(id, q, here) {
         el('button', { type: 'button', class: 'sec', onclick: delPoll }, 'Delete poll and all answers'))];
     // 12-13 product: once the final time is set, the share card is secondary → collapsed card below the final card (guests' link still one tap away)
     return poll.finalSlot || !coming().length ? el('details', { class: 'card orgdone' }, el('summary', {}, 'Poll link, guest emails & delete'), ...body)
-      : el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, lead ? 'Share it with more guests' : '🎉 Your poll is ready — share it'), ...body);
+      : el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, lead ? 'Share it with more guests' : cameBack() ? 'No answers yet' : '🎉 Your poll is ready — share it'), ...body);
   }
   const forget = i => { try { ['org_', 'zones_', 'tz_', 'fin_', 'guests_'].forEach(k => LS.removeItem(k + i)); MYP.hide(i); ['form:', 'old:'].forEach(k => sessionStorage.removeItem(k + i)); } catch {} };
   // W135: a wrong name, city, day or hour seen right after creating. The form as it was sent is kept in this tab only ('form:<id>') and comes back as a draft; a poll cannot be edited, so the corrected one gets its own link.
