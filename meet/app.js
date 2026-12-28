@@ -678,6 +678,7 @@ async function viewPoll(id, q, here) {
   // W140: a time on a public holiday where the guest is looked like any other day. Judged by the date shown, so it follows 'Times shown in'.
   const hday = s => isOff(tz, TZ.dateKey(s, tz)), holIn = () => 'public holiday in ' + zcity(tz);
   // W144: the same fact for everyone in the poll, where a final time is picked and shown. Each city by its own date.
+  const offTxt = (s, z) => isOff(z, TZ.dateKey(s, z)) ? ' (public holiday)' : ''; // W145: the same fact in every text that leaves the page (email, chat, calendar)
   const offLine = (s, zs, cls) => { const o = [...new Set(zs.filter(z => isOff(z, TZ.dateKey(s, z))).map(zcity))].map(x => x.replace(/ /g, '\u00a0')); return o.length ? el(cls ? 'span' : 'p', { class: 'ho ' + (cls || '') }, '📅 Public holiday in ' + o.join(', ')) : ''; };
   function quickCard() {
     if (!quick) return '';
@@ -700,7 +701,7 @@ async function viewPoll(id, q, here) {
   function finalZones() {
     const zs = [...new Set([tz, poll.orgTz, ...votes.map(v => v.tz), ...pz].filter(z => typeof z === 'string' && z))].filter(z => { try { TZ.fmtFull(poll.finalSlot, z); return true; } catch { return false; } });
     return zs; } // W118: only cities someone is in; a local dinner used to be announced in New York, London, Kolkata and Tokyo time.
-  function finalText(withTitle) { return (withTitle ? iso(poll.title) + ' (' + durFmt(poll.duration) + ')\n' + (moved ? 'New time (it was ' + zfull(moved, tz) + '):\n' : '') : '') + finalZones().map(z => zcity(z) + ': ' + zfull(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
+  function finalText(withTitle) { return (withTitle ? iso(poll.title) + ' (' + durFmt(poll.duration) + ')\n' + (moved ? 'New time (it was ' + zfull(moved, tz) + '):\n' : '') : '') + finalZones().map(z => zcity(z) + ': ' + zfull(poll.finalSlot, z) + offTxt(poll.finalSlot, z)).join('\n') + '\nPoll: ' + BASE + '#/p/' + id + '\n(Overlap: free time zone meeting poll)'; }
   // W39: the organizer can change the final time. 'fin_<id>' = 'last seen|the one before' in this browser only, so whoever saw the old time is told it moved.
   let chg = false, altOpen = false, bestN = 5, moved = '';
   const seen = () => { if (!poll.finalSlot) return; let [cur, old] = ls('fin').split('|'); if (cur !== poll.finalSlot) { old = cur; ls('fin', poll.finalSlot + '|' + (old || '')); } moved = old && !isNaN(Date.parse(old)) ? old : ''; };
@@ -832,8 +833,8 @@ async function viewPoll(id, q, here) {
       return ds.flatMap((d, i) => spread(d, n[i])); };
     // W61: one city per line up to 3; from 4 on, cities sharing a date share its line (9 cities made the email 2,270 px tall on a phone). Every link of a personal email carries the name.
     const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'), nb = t => t.replace(/\s/g, '\u00a0');
-    const cityTimes = s => { if (zones.length < 4) return zones.map(z => esc(zcity(z)) + ': ' + zfull(s, z)).join('<br>');
-      const by = {}; [...zones].sort((a, b) => TZ.offsetMin(Date.parse(s), a) - TZ.offsetMin(Date.parse(s), b)).forEach(z => { const d = TZ.fmtDay(s, z); (by[d] ||= []).push('<b>' + esc(nb(zcity(z))) + '</b>\u00a0' + nb(zfull(s, z).replace(d + ', ', ''))); });
+    const cityTimes = s => { if (zones.length < 4) return zones.map(z => esc(zcity(z)) + ': ' + zfull(s, z) + offTxt(s, z)).join('<br>');
+      const by = {}; [...zones].sort((a, b) => TZ.offsetMin(Date.parse(s), a) - TZ.offsetMin(Date.parse(s), b)).forEach(z => { const d = TZ.fmtDay(s, z); (by[d] ||= []).push('<b>' + esc(nb(zcity(z))) + '</b>\u00a0' + nb(zfull(s, z).replace(d + ', ', '')) + offTxt(s, z)); });
       return Object.entries(by).map(([d, c]) => d + ': ' + c.join(' · ')).join('<br>'); };
     const ask = who => (who ? 'Hi ' + iso(who) + ', can' : 'Can') + ' you pick the times that work for you? "' + iso(poll.title) + '" (' + durFmt(poll.duration) + ')', to = who => link + (who ? '?as=' + encName(who) : '');
     const mkText = who => ask(who) + '\n' + to(who) + '\nTimes are shown in your own time zone.';
