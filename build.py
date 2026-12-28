@@ -97,8 +97,10 @@ for f in sorted(glob.glob("hq/marketing/blog/*.md")):
         GUIDE_BEACON if meta.get("topic")=="meet" else "", meta.get("head")))
     posts.append((meta["slug"],meta["title"],meta["description"])); SRC["blog/"+meta["slug"]+"/"]=(f,)
 items="".join(f'<li><a href="{s}/">{html.escape(t)}</a><br><span class="note">{html.escape(d)}</span></li>' for s,t,d in posts)
-_bd="Plain-English guides to scheduling meetings across time zones."
-open("blog/index.html","w").write(page("Guides",_bd,f"<h1>Guides: meetings across time zones</h1><ul>{items}</ul>","blog/",og("Guides: meetings across time zones",_bd,"blog/","website")))
+_bd="Free guides to scheduling meetings across time zones: daylight saving dates, shared work hours by region, fair rotation and when to go async."
+# W151 12-28: the guide list says what it is in the result list, and declares its guides to machines (same list as on the page)
+_ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"CollectionPage","name":"Guides: meetings across time zones","description":_bd,"url":BASE+"/blog/","mainEntity":{"@type":"ItemList","numberOfItems":len(posts),"itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"url":f"{BASE}/blog/{s}/"} for i,(s,t,d) in enumerate(posts)]}})+'</script>'
+open("blog/index.html","w").write(page("Guides for Meetings Across Time Zones",_bd,f"<h1>Guides: meetings across time zones</h1><ul>{items}</ul>","blog/",og("Guides: meetings across time zones",_bd,"blog/","website")+_ld))
 import build_meet_time, build_dst
 build_dst.main(TODAY)
 mt=build_meet_time.main()

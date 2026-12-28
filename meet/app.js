@@ -226,12 +226,15 @@ function calendar(dates, onChange, tzOf) {
   const root = el('div'); const tk0 = zkey(); let y = +tk0.slice(0, 4), m = +tk0.slice(5, 7) - 1;
   const key = (yy, mm, dd) => yy + '-' + String(mm + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
   const draw = () => held(root, draw0);
+  // W152: in the last days of a month the days filled in for you fall in two months and the calendar shows one: name the picked days in the other.
+  const away = tk => { const c = {}, here = key(y, m, 1).slice(0, 7); [...dates].sort().forEach(k => { const g = k.slice(0, 7); if (k >= tk && g !== here) c[g] = (c[g] || 0) + 1; });
+    return Object.keys(c).map(g => { const yy = +g.slice(0, 4), mm = +g.slice(5) - 1; return el('button', { type: 'button', class: 'chipb calmore', onclick: () => { y = yy; m = mm; draw(); root.querySelector('.calmore')?.focus({ preventScroll: true }); } }, '+ ' + c[g] + ' more picked in ' + new Date(yy, mm, 1).toLocaleString('en-US', { month: 'long' })); }); };
   function draw0() {
     const tk = zkey();
     const first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
     const grid = el('div', { class: 'cal' }, ...['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => el('div', { class: 'dow' }, d)), ...Array(first).fill(0).map(() => el('div')));
     for (let d = 1; d <= n; d++) { const k = key(y, m, d); const b = el('button', { type: 'button', class: (dates.has(k) ? 'sel ' : '') + (k < tk ? 'past ' : '') + (k === tk ? 'today' : ''), 'aria-pressed': dates.has(k), ...(k < tk && !dates.has(k) ? { disabled: true, title: 'Already over in your time zone' } : {}), onclick: () => { dates.has(k) ? dates.delete(k) : dates.add(k); onChange(); draw(); } }, String(d)); grid.append(b); }
-    root.replaceChildren(el('div', { class: 'calhead' }, el('button', { type: 'button', class: 'sec', 'aria-label': 'Previous month', onclick: () => { m--; if (m < 0) { m = 11; y--; } draw(); } }, '‹'), el('b', {}, new Date(y, m, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' })), el('button', { type: 'button', class: 'sec', 'aria-label': 'Next month', onclick: () => { m++; if (m > 11) { m = 0; y++; } draw(); } }, '›')), grid);
+    root.replaceChildren(el('div', { class: 'calhead' }, el('button', { type: 'button', class: 'sec', 'aria-label': 'Previous month', onclick: () => { m--; if (m < 0) { m = 11; y--; } draw(); } }, '‹'), el('b', {}, new Date(y, m, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' })), el('button', { type: 'button', class: 'sec', 'aria-label': 'Next month', onclick: () => { m++; if (m > 11) { m = 0; y++; } draw(); } }, '›')), grid, ...away(tk));
   }
   // Quick picks jump the calendar to the month holding most picked days.
   root.show = () => { const c = {}; [...dates].forEach(k => c[k.slice(0, 7)] = (c[k.slice(0, 7)] || 0) + 1); const best = Object.keys(c).sort((p, q) => c[q] - c[p] || (p < q ? -1 : 1))[0]; if (best) { y = +best.slice(0, 4); m = +best.slice(5, 7) - 1; } draw(); };
