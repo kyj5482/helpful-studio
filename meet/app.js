@@ -536,7 +536,7 @@ const readGuests = (text, replied) => { const m = new Map();
   return [...m.values()].map(x => x[0]).slice(0, 60); };
 const encName = n => encodeURIComponent(n).replace(/[.!~*'()]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 function loadFail(e) {
-  if (e.gone) return el('div', { class: 'card' }, el('h2', {}, 'Poll not found or expired'), el('p', {}, 'Check that the whole link was copied, or ask the organizer for a new one. Polls are deleted 30 days after the last activity.'), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll'));
+  if (e.gone) return el('div', { class: 'card' }, el('h2', {}, 'Poll not found or expired'), el('p', {}, 'The organizer may have deleted it, or part of the link is missing. Polls are also deleted 30 days after the last activity.'), el('p', {}, 'Is the meeting in your calendar? Ask the organizer if it is still on. Deleting a poll does not change calendars.'), el('a', { href: BASE, class: 'calbtn' }, 'Make a new poll'));
   const again = () => { if (box.isConnected) render(); };
   const box = el('div', { class: 'card', role: 'alert' }, el('h2', {}, 'We couldn’t load this poll'), el('p', {}, e.message), el('p', { class: 'hint' }, 'This does not mean the poll is gone.'), el('button', { type: 'button', class: 'big', onclick: again }, 'Try again'));
   addEventListener('online', again, { once: true });
