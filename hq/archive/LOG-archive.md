@@ -280,3 +280,5 @@
 - 2026-12-27 07:12 UTC DISTRIBUTION: W122, city search understands country codes ('Berlin, DE'; poll, clock, DST page, /mcp); KPI re-run 0; LIVE 114/114 incl. two-minute PASS
 - 2026-12-27 08:11 UTC PRODUCT: W123, a day tapped off and on again keeps its own marked hours (/meet/ form); LIVE 115/115 incl. two-minute PASS (local 114/114).
 - 2026-12-27 09:09 UTC QA: W124, a guest's save can no longer outlive a poll deleted or closed at the same moment (Worker); leftover answers on LIVE: 0; LIVE 116/116 incl. two-minute PASS.
+- 2026-12-27 10:00 UTC PLANNER (short check): no change to PLAN §67; COMPANY.md rotation corrected to the 5-slot rule; docs only.
+- 2026-12-27 11:10 UTC GROWTH: W125, wrong shared-hours claims fixed in guides 24, 25, 26 + FAQ data + llms-full; small guide tables now guarded; LIVE 116/116 incl. two-minute PASS.

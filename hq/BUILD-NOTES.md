@@ -1,4 +1,4 @@
-# BUILD NOTES — how finished items (W16–W136) work, which function owns what, and the test that guards it
+# BUILD NOTES — how finished items (W16–W137) work, which function owns what, and the test that guards it
 Moved out of hq/BRIEF.md on 2026-12-25 (text unchanged). Do not read whole: grep it by function, file or W number BEFORE changing meet/app.js, meet/clock/, meet/dst/ or the worker. New entries go on top, one line per item.
 
 - W137 DONE 12-27: guest names typed under Personal emails move to the corrected poll ('Fix it', W135). On create, when `fixes` is set, 'guests_<old>' is copied to 'guests_<new>' (localStorage, this browser only) BEFORE anyone can delete the first version (forget(old) drops the old copy). A form after 'Start over' has no `fixes`, so an unrelated poll gets no names. Guard: fixpoll.playwright.js 'guest names' + 'names, start over'.
