@@ -12,7 +12,7 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3];
     const put = (votes, org) => p.evaluate(([T, votes, org]) => { localStorage.setItem('meetMock', JSON.stringify({ orgback00001: { poll: { id: 'orgback00001', title: 'Kickoff', slots: T, duration: 60, finalSlot: null }, org: 'x', votes } })); org ? localStorage.setItem('org_orgback00001', 'x') : localStorage.removeItem('org_orgback00001'); }, [T, votes, org]);
     const open = async (votes, org) => { await p.goto(U); await put(votes, org); await p.goto('about:blank'); await p.goto(U + '#/p/orgback00001'); await p.waitForSelector('.slot[data-s]'); };
     const heads = () => p.$$eval('.card > h2', a => a.map(x => x.textContent)); const at = (h, re) => h.findIndex(x => re.test(x));
-    await open({}, true); let h = await heads(); ok(/Your poll is ready/.test(h[0]), w + ' no replies yet: share card first (' + h[0] + ')');
+    await open({}, true); let h = await heads(); ok(/No answers yet/.test(h[0]), w + ' back with no replies: share card first, not called new (W157) (' + h[0] + ')');
     // a reply arrives while the tab is in the background
     await put({ Mina: [T[0]] }, true); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForSelector('.best li', { timeout: 5000 }).catch(() => {});
     h = await heads(); ok(/Best times/.test(h[0]), w + ' back to the tab after a reply: best times first (' + h[0] + ')');
