@@ -789,3 +789,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 11:15 UTC GROWTH/W147: the organizer picks the final time or deletes the poll, a guest removes an answer, and the server refuses or the reply is lost, 390 + 1000 (screenshots read, local build):
   Leak: the reason faded after 1.8 s; then the button stood there as if nothing had been pressed.
   Fix: the reason stays next to the button until the next press; 'We can't tell' when the reply was lost. Guard: orgfail.playwright.js (FAIL on old LIVE).
+- 2026-12-28 12:12 UTC DISTRIBUTION/W148: create a poll, Back, Forward, the same poll in a second tab, 390 (LIVE page, mock API); 390 + 1000 screenshots read (local build):
+  Leak: the tab, bookmark and history entry of every poll read 'Overlap — Find a Meeting Time…', the same as the start page.
+  Fix: '<poll name> · Overlap'; no guest name in it. Guard: tabtitle.playwright.js (FAIL on old LIVE). Back brings the whole form back: no bug.
