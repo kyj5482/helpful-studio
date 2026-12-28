@@ -1,4 +1,3 @@
-- 2026-12-28 00:55 UTC GROWTH W138: guides 30, 31, 32, 35 corrected (text only). Guide 35 at 390 px and guide 32 at 1000 px read: clean; the four pages have no sideways scroll at 390 or 1000.
 - 2026-12-28 02:15 UTC DISTRIBUTION/W139: a Los Angeles organizer picks days around a guest's public holiday, 390 + 1000 (screenshots read, local build):
   Leak: the holiday note used the organizer's date, so it named the wrong day (Tokyo's Monday holiday on LA's Monday evening) and missed the right one.
   Fix: 'Feb 10 (Feb 11 in Tokyo, a day off)' + Skip; partly affected days get 'Unmark them'. Guard: guestholiday.playwright.js (FAIL on old LIVE). Open: the guest's own page does not mention holidays.
@@ -14,3 +13,6 @@
 - 2026-12-28 08:12 UTC PRODUCT/W145: the organizer in Los Angeles sends the invite and the final time to a Tokyo guest, 390 + 1000 (screenshots read, local build):
   Leak: the page warned of the holiday on Feb 11 in Tokyo, but the email, the chat text and the calendar entry did not.
   Fix: '(public holiday)' after that city's time in all four. Guard: textholiday.playwright.js (FAIL on old LIVE). Open: the ranking of best times does not use holidays; not tried in real Gmail or Outlook.
+- 2026-12-28 09:15 UTC QA/W146: a guest saves, the server refuses (poll full, too many requests) or the reply is lost, 390 + 1000 (one screenshot read per width, local build):
+  Leak: the reason faded after 1.8 s; then 'does this work for you?' stood there as if nothing had been pressed.
+  Fix: the reason stays above the name field until a save works. Guard: notsaved.playwright.js (FAIL on old LIVE). Open: the organizer's failed final time / delete.

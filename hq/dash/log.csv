@@ -41,3 +41,4 @@ date,entry
 2026-12-27,"Distribution slot: nothing queued; W126 map outline loads on demand, /meet/ 59.9 -> 53.9 KB gz; LIVE 117/117 incl. two-minute PASS"
 2026-12-28,"Distribution slot: nothing queued; W144 public holidays named in best times and on the final card; LIVE 127/127 incl. two-minute PASS"
 2026-12-28,"Product slot: W145 public holidays named in the invite email, chat text and calendar entry; LIVE 128/128 incl. two-minute PASS"
+2026-12-28,"QA slot: W146 a guest's answer that was not saved says so until a save works; LIVE 129/129 incl. two-minute PASS"
