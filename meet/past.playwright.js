@@ -29,7 +29,7 @@ const { chromium } = require('playwright');
       ok(!(await p.isVisible('.card.final')), vw + 'px a time that passed while the page was open cannot be picked'); });
     await step('all gone', async () => { await open({ slots: S.slice(0, 3), votes: { Ann: [S[0]] } }); ok(await p.isVisible('text=All times in this poll have passed') && !(await p.isVisible('.bar button.big')) && !(await seen()).length, vw + 'px guest: all passed is said plainly, no dead Save button'); await shot('allgone');
       await open({ slots: S.slice(0, 3), votes: { Ann: [S[0]] }, org: true }); ok(await p.isVisible('a:has-text("Make a new poll")') && !(await p.isVisible('text=Your poll is ready')), vw + 'px organizer: offered a new poll, not "share it"'); await shot('allgone-org'); });
-    await step('final time in the past', async () => { await open({ slots: S, votes: { Ann: [S[0]] }, fin: S[0] }); ok(await p.isVisible('.card.final') && /Can make it:\s*Ann/.test(await p.innerText('.card.final')), vw + 'px a finished meeting still shows its final card'); });
+    await step('final time in the past', async () => { await open({ slots: S, votes: { Ann: [S[0]] }, fin: S[0] }); ok(await p.isVisible('.card.final') && /This meeting is over[^]*Said yes:\s*Ann/.test(await p.innerText('.card.final')), vw + 'px a finished meeting still shows its final card'); });
     const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= vw, vw + 'px no horizontal overflow'); ok(!errs.length, vw + 'px no page errors ' + errs.join('|')); await c.close();
   }));
   await b.close(); process.exit(fail ? 1 : 0);
