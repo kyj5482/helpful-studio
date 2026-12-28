@@ -67,23 +67,27 @@ Los Angeles shares **no** 9-to-6 hour with any of these cities in any season. An
 |---|---|---|
 | Saudi Arabia, Qatar, Kuwait, Bahrain, Oman | Sunday – Thursday | Friday – Saturday |
 | Egypt | Sunday – Thursday | Friday – Saturday |
-| Israel | Sunday – Thursday (some offices half a day Friday) | Friday – Saturday |
-| United Arab Emirates (since 2022) | Monday – Friday (Friday shorter, public sector ends around noon) | Saturday – Sunday |
+| Israel | Sunday – Thursday (some offices half a day Friday; the Tel Aviv Stock Exchange trades Monday – Friday since January 2026) | Friday – Saturday |
+| United Arab Emirates (since 2022) | Monday – Friday (Friday shorter, federal offices close at noon); Sharjah's government works Monday – Thursday | Saturday – Sunday (Sharjah's government: Friday – Sunday) |
 | Turkey, Europe, US, India, Singapore | Monday – Friday | Saturday – Sunday |
 
 What this means in practice:
 
 - **Friday is a weekend day** in Riyadh, Doha, Cairo and (mostly) Tel Aviv. A "Friday morning New York" slot with a Saudi team is Friday afternoon in Riyadh, which is their weekend.
 - **Sunday is a workday** there. A Saudi or Israeli colleague may send a question on Sunday and expect an answer; a London team will see it Monday. If you want a weekly sync that starts their week, Monday is the first day everyone is at work.
-- **Dubai is in between.** UAE offices work Monday to Friday, so Dubai lines up with Europe and the US, but Friday is short and Friday midday is prayer time. Avoid Friday afternoons in Dubai.
+- **Dubai is in between.** UAE offices work Monday to Friday, so Dubai lines up with Europe and the US, but Friday is short and the Friday prayer is at 12:45 PM across the country (since January 2026). Avoid Friday from noon on in Dubai.
 
 ## 4. Ramadan and holidays
 
-During Ramadan, Saudi Arabia and the UAE shorten the working day by law (about two hours for most private-sector staff), and many offices start later and finish around 3 PM. Ramadan 2027 is expected to run from about **8 February to 9 March** (exact dates depend on the moon sighting), followed by Eid al-Fitr, a holiday of several days. Eid al-Adha follows about ten weeks later. In Israel, Rosh Hashanah, Yom Kippur and Sukkot fall in September or October; in 2027 all three are in October (from the evening of 1 October to 23 October). Check before you lock a launch date or a recurring series.
+During Ramadan the working day is shorter by law in all six Gulf states, but the rules differ. The UAE takes two hours off the day for all private-sector staff, fasting or not (its two financial free zones have their own rules). Saudi Arabia and Bahrain cap the day at 6 hours (36 a week) for Muslim employees, Oman at 6 hours (30 a week) for Muslim employees, and Kuwait and Qatar set 36 hours a week for everyone ([Morgan Lewis summary, February 2026](https://www.morganlewis.com/blogs/shiftingsandsoflaborlaw/2026/02/ramadan-in-the-arab-gulf-cooperation-countries-what-employers-need-to-know)). Colleagues in one office can therefore keep different hours, so ask. Ramadan 2027 is expected to run from about **8 February to 9 March** (exact dates depend on the moon sighting), followed by Eid al-Fitr, a holiday of several days. Eid al-Adha follows about ten weeks later.
+
+If an office in the Gulf stops at 3 PM during Ramadan 2027, plan for this: 3 PM in Riyadh is noon in London and 7 AM in New York, and 3 PM in Dubai is 11 AM in London and 6 AM in New York. So **9 to 11 AM London works for both**, while New York has no shared office hour with either; an early New York call or a message works better in those weeks.
+
+In Israel, Rosh Hashanah, Yom Kippur and Sukkot fall in September or October; in 2027 all three are in October (from the evening of 1 October to 23 October). Check before you lock a launch date or a recurring series.
 
 ## 5. A simple routine that works
 
-1. **With Europe:** meet late morning in Europe (10 AM to noon London), which is early afternoon in the Gulf, Monday to Thursday.
+1. **With Europe:** meet late morning in Europe (10 AM to noon London), which is between noon and 4 PM in the Gulf, Monday to Thursday. In Ramadan, start at 9 AM London.
 2. **With the US East Coast:** use the New York morning, Monday to Thursday. 9 to 11 AM works for Cairo and Tel Aviv all year and for Riyadh in summer; in winter Riyadh has only 9 to 10 AM. Dubai has 9 to 10 AM from mid-March to early November. In winter Dubai is 9 hours ahead and the only option is 8 to 9 AM New York at the edge of Dubai's day.
 3. **With India and Singapore:** Gulf mornings. Dubai–Mumbai shares 7.5 office hours; Tel Aviv–Singapore only 3 to 4.
 4. **Re-check recurring meetings** on the second Sunday of March (US), the last Friday before the last Sunday of March (Israel), the last Sunday of March (Europe), the last Friday of April (Egypt) and the matching autumn dates. The Gulf never moves, so every change happens on the other side.

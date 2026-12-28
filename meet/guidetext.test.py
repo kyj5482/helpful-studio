@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 R = Path(__file__).resolve().parent.parent / 'hq/marketing/blog'
 Z = {k: ZoneInfo(v) for k, v in dict(HNL='Pacific/Honolulu', LA='America/Los_Angeles', CHI='America/Chicago', NY='America/New_York', SP='America/Sao_Paulo', LON='Europe/London', BER='Europe/Berlin',
- CAI='Africa/Cairo', ACC='Africa/Accra', LOS='Africa/Lagos', JNB='Africa/Johannesburg', NBO='Africa/Nairobi', DXB='Asia/Dubai', BOM='Asia/Kolkata', SIN='Asia/Singapore', PER='Australia/Perth',
+ CAI='Africa/Cairo', ACC='Africa/Accra', LOS='Africa/Lagos', JNB='Africa/Johannesburg', NBO='Africa/Nairobi', DXB='Asia/Dubai', RUH='Asia/Riyadh', BOM='Asia/Kolkata', SIN='Asia/Singapore', PER='Australia/Perth',
  SEL='Asia/Seoul', TYO='Asia/Tokyo', SYD='Australia/Sydney', AKL='Pacific/Auckland').items()}
 W, S, G, G2, C = (2027, 1, 12), (2027, 7, 13), (2027, 3, 16), (2027, 11, 2), (2027, 4, 13)  # winter, summer, US-Europe gap weeks, Cairo's five weeks
 # (guide number, quote, [(date, 'CITY hour CITY hour …')]) : 24-hour local times, +1 / -1 = next / previous day
@@ -53,6 +53,8 @@ T = [(24, 'they share one, 9 to 10 AM in Los Angeles', [(d, x) for d in (W, S) f
  (35, 'Tokyo noon is 2 PM in Sydney from October to March and 1 PM from April to September', [(W, 'TYO 12 SYD 14'), (S, 'TYO 12 SYD 13')]),
  (36, 'call at 10 AM London is noon in Cairo most of the year but 11 AM in those five weeks', [(W, 'LON 10 CAI 12'), (S, 'LON 10 CAI 12'), (C, 'LON 10 CAI 11')]),
  (36, '9 to 10 AM in New York is 5 to 6 PM in Dubai', [(S, 'NY 9 DXB 17')]),
+ (36, '3 PM in Riyadh is noon in London and 7 AM in New York, and 3 PM in Dubai is 11 AM in London and 6 AM in New York', [(d, x) for d in ((2027, 2, 8), (2027, 3, 9)) for x in ('RUH 15 LON 12 NY 7', 'DXB 15 LON 11 NY 6')]),
+ (36, '(10 AM to noon London), which is between noon and 4 PM in the Gulf', [(S, 'LON 10 RUH 12'), (W, 'LON 12 DXB 16')]),
  (37, 'for those weeks the window grows to two hours: 9 to 11 AM in San Francisco, which is 4 to 6 PM in London', [(d, x) for d in (G, G2) for x in ('LA 9 LON 16', 'LA 11 LON 18')]),
  (37, 'alternate 6:30 AM New York / 7:30 PM Singapore with 8 AM New York / 9 PM Singapore (London is 11:30 AM or 1 PM', [(W, 'NY 6:30 LON 11:30 SIN 19:30'), (W, 'NY 8 LON 13 SIN 21')]),
  (37, '9 AM in San Francisco is 4 PM in London and 10 AM works too', [(d, x) for d in (G, G2) for x in ('LA 9 LON 16', 'LA 10 LON 17')]),
@@ -88,7 +90,7 @@ off = lambda c, d: dt.datetime(*d, 12, tzinfo=dt.timezone.utc).astimezone(Z[c]).
 for g, q, L in A:
     for d, a, b, v in L: ck(f'guide {g} "{q[:60]}…" {d} {a}→{b}', off(b, d) - off(a, d), v)
 # W133: sentences without a converted hour (guides 28, 33, 34, 36, 38): shared hours, ranges of gaps, who changes clocks and when
-Z.update({k: ZoneInfo(v) for k, v in dict(RUH='Asia/Riyadh', TLV='Asia/Jerusalem', ZRH='Europe/Zurich', OSL='Europe/Oslo', BEG='Europe/Belgrade', KYI='Europe/Kyiv', MOW='Europe/Moscow', MSQ='Europe/Minsk',
+Z.update({k: ZoneInfo(v) for k, v in dict(TLV='Asia/Jerusalem', ZRH='Europe/Zurich', OSL='Europe/Oslo', BEG='Europe/Belgrade', KYI='Europe/Kyiv', MOW='Europe/Moscow', MSQ='Europe/Minsk',
  IST='Europe/Istanbul', REK='Atlantic/Reykjavik', SCL='America/Santiago', ATH='Europe/Athens').items()})
 YEAR = [(dt.date(2027, 1, 1) + dt.timedelta(i)).timetuple()[:3] for i in range(365)]
 def sh(a, b, d, lo=9, hi=18):
