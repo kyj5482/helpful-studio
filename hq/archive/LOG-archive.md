@@ -289,3 +289,4 @@
 - 2026-12-27 17:15 UTC DISTRIBUTION+ANALYTICS: W130, guests pasted from an email's To line are read as people, no address in a link; LIVE 118/119 incl. two-minute PASS (hubphone once missed a page's content, alone PASS).
 - 2026-12-27 18:20 UTC PRODUCT: W131, a typed guest city keeps its name in the email, on the final card and after a reload, and no longer leaks into the next poll; LIVE 120/120 incl. two-minute PASS.
 - 2026-12-27 19:16 UTC QA/TRUST: W132, the world clock in two tabs no longer loses cities or names; LIVE 121/121 incl. two-minute PASS.
+- 2026-12-27 19:56 UTC PLANNER: short check, §67 stands (DAU 0, gap 10,000, no prune, no new ask); docs only, two-minute PASS LIVE.
