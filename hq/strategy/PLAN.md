@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-27 05:00 UTC; read §54, §65, §66 and §67 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§64) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-28 05:00 UTC; read §54, §66, §67 and §68 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§65) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,27 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 65. Review 2026-12-25 05:00 UTC (12-24 9:00 PM PT Thu) — PLANNER: our 'most likely first link' (AlternativeTo) does not do what §4 assumed
-(§62 moved to hq/archive/PLAN-reviews.md; the /meet/dst/ keep rule, ≥20 human views or ≥1 search visit by 04-11, is also in BRIEF.)
-Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-24 = 0 human views, streak 5 (last 12-19); Crawlers none.
-W41 (12-25): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 and 12-24. Not Google.
-QUESTION: since 12-12 the kit said 'only 5 minutes? → AlternativeTo', as the link most likely to trigger indexing. Do that site's own rules support this?
-EVIDENCE (alternativeto.net/faq, read twice 12-25 through a page reader that gives short quotes, not the full text):
- - Review: the free queue holds 'several thousand apps and is growing faster than we can review it'; no date given. A paid review is faster, without a promise of approval.
- - Declined: 'simple single-purpose online tools' (calculators, converters …), a suite of them too; crowded categories may be declined.
- - Links are nofollow unless their editors decide otherwise.
- - Descriptions must not contain website links; tracking tags on the official URL are generally not allowed.
-OUR KIT BROKE THE LAST RULE TWICE (a clock URL in the description, ?ref=alt on the official URL), and its 'converter' sentence made us look like the declined kind. Never submitted, so no harm done.
-FIXED NOW: START-HERE ① + D01: clean URL, no URL and no clock/converter text in the description, limits stated, 'do not pay'. We lose no measurement: v.js and app.js already map the referrer alternativeto.net to 'alt'.
-WHAT CHANGES:
- 1. AlternativeTo = optional, slow, uncertain. §4's 'single external link most likely to trigger indexing' is withdrawn. A nofollow listing may still bring visitors, so it stays in the kit.
- 2. First line of the kit = ⓪ one real meeting (agrees with §64 and W58).
- 3. '1 listing' in the range notes is no longer a planning assumption: pair/guides 50–500 depends on Google indexing alone, still a guess.
-W76 (next DISTRIBUTION fire): the same check for the other steps BEFORE the Jan 5–7 window: read the current rules of r/SideProject, GeekNews Show GN and Show HN from their own pages and compare them with our drafts (links, tags, new-account limits, text written with AI help). Target: every remaining kit step has a rule source + date, or says 'rules not readable from here'. Drafts only; nobody posts.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
-Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
-
 ## 66. Review 2026-12-26 04:58 UTC (12-25 8:58 PM PT Fri) — PLANNER: is there a repeatable channel that does not wait for Google? AI-assistant tool directories, checked for the first time
 (§63 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot. KPI re-run 04:56: real polls 7d 0, votes 0; 12-25 = 0 human views, streak 6 (last 12-19); Crawlers none.
@@ -113,5 +92,29 @@ LADDER (one rung at a time; the next rung is not planned before the current one 
  L1 one non-agent poll with ≥1 real guest vote (by 01-11) · L2 10 real polls a week for 2 weeks running, with ≥1 organizer who first came as a guest · L3 ~120 polls a day (Crab Fit's average, ~600 DAU) · L4 ~1,700 polls a day (~10,000 DAU). A daily-use surface (clock) can shorten L4; no evidence for that yet.
 W120 (DISTRIBUTION, weekly 12-28, 01-04, 01-11): add one line to weekly.md with Rallly's 30-day numbers and Crab Fit's two totals (one request each). The difference between two Crab Fit readings gives its real current rate and shows whether demand comes back after 01-05. Target: 3 readings by 01-11, then correct L3 and the poll range.
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clock 20–200, pair/guides 50–500, DST page 0–200 around March, assistants 0. (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = L1.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 68. Review 2026-12-28 05:00 UTC (12-27 9:00 PM PT Sun) — PLANNER: could the clock (our daily-use surface) grow through browser extension stores? New ones mostly do not
+(§65 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot. KPI re-run 04:56: real polls 7d 0, votes 0; 12-27 = 0 human views, streak 8 (last 12-19); Crawlers none.
+W41 (12-28): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 … 12-27. Not Google.
+QUESTION: §67 said a daily-use surface (clock) could shorten the way to 10,000. An extension stays in the browser and stores publish user numbers. Is that a channel?
+EVIDENCE (read 12-28):
+ - Firefox (addons.mozilla.org public API, average daily users; 4 searches, first 2 pages each; 113 clock/time zone extensions left after a keyword filter took out location/time spoofers, alarm apps and similar): median 1 daily user. Created since 2025: 80, best 24. All 113 together 11,171, of which FoxClocks (2005) 9,240.
+ - The filter hides one counterexample: Clock Max (created 2026-03; alarm + timer + world clock) has 166 daily users. Location/time zone SPOOFERS do grow (one from 2026-03: 6,387), but that is another job.
+ - Chrome Web Store (20 listings from two searches, rounded 'users' = installs, not daily): FoxClocks 50K, one at 20K, two at 10K, one at 5K; 11 of the 19 with a number are below 500. Creation dates were not read, so 'new ones stay small' is shown for Firefox only.
+ - Entry: Chrome needs a one-time registration fee (= paid item) and a developer account in the founder's name; the Mozilla page we read names no fee, also an account.
+ Limits: the keyword filter is rough, search results are not the whole store, reasons for the small numbers are unknown.
+WHAT THIS MEANS:
+ 1. People do use a clock daily, but on Firefox they are with one 21-year-old product. A store listing alone brought almost nobody to the 80 new ones. Extension = REJECTED: no work, no ask.
+ 2. Third 'just list it somewhere' channel with weak evidence after AlternativeTo (§65) and assistant directories (§66). Stop looking for a fourth in this family.
+ 3. Clock range at +3 months: 20–200 → 0–50 (still a guess), same reasoning as for the poll in §67.
+PEER RATE, first reading (W120): Crab Fit 255,360 events / 1,023,184 people = +215 / +788 in the 24 h since 12-27 04:59, a holiday weekend, above its lifetime average (120 / 480). One day only; correct L3 on 01-11 as planned. Rallly 30 days: 70,039 polls / 362,230 people (12-27: 71,426 / 371,307). Demand exists right now; it does not reach us.
+DECISION RULE FOR 01-11, written before the data (W142), using human views 12-28 … 01-10:
+ A. ≥1 non-agent poll with ≥1 guest vote → L1 reached: find its source, put the next week on that source only.
+ B. human views, but no such poll → funnel: E4 readout, fix the step where they stop.
+ C. 0 human views → more building cannot help. Say so plainly and recommend that the founder cut the schedule to ~2 fires a day (1 QA, 1 PLANNER/fact check) until the Google status is known or a first person comes. The founder decides; agents cannot edit the schedule. This replaces the older '줄여' ask, it is not a third one.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, assistants 0, extensions 0. Even all top ends together = 8% of the goal. (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; this week's experiment = L1.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.

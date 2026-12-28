@@ -519,3 +519,24 @@ W59 (PLANNER, from now): one full review per UTC day. A later PLANNER fire the s
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 65. Review 2026-12-25 05:00 UTC (12-24 9:00 PM PT Thu) — PLANNER: our 'most likely first link' (AlternativeTo) does not do what §4 assumed
+(§62 moved to hq/archive/PLAN-reviews.md; the /meet/dst/ keep rule, ≥20 human views or ≥1 search visit by 04-11, is also in BRIEF.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-24 = 0 human views, streak 5 (last 12-19); Crawlers none.
+W41 (12-25): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 and 12-24. Not Google.
+QUESTION: since 12-12 the kit said 'only 5 minutes? → AlternativeTo', as the link most likely to trigger indexing. Do that site's own rules support this?
+EVIDENCE (alternativeto.net/faq, read twice 12-25 through a page reader that gives short quotes, not the full text):
+ - Review: the free queue holds 'several thousand apps and is growing faster than we can review it'; no date given. A paid review is faster, without a promise of approval.
+ - Declined: 'simple single-purpose online tools' (calculators, converters …), a suite of them too; crowded categories may be declined.
+ - Links are nofollow unless their editors decide otherwise.
+ - Descriptions must not contain website links; tracking tags on the official URL are generally not allowed.
+OUR KIT BROKE THE LAST RULE TWICE (a clock URL in the description, ?ref=alt on the official URL), and its 'converter' sentence made us look like the declined kind. Never submitted, so no harm done.
+FIXED NOW: START-HERE ① + D01: clean URL, no URL and no clock/converter text in the description, limits stated, 'do not pay'. We lose no measurement: v.js and app.js already map the referrer alternativeto.net to 'alt'.
+WHAT CHANGES:
+ 1. AlternativeTo = optional, slow, uncertain. §4's 'single external link most likely to trigger indexing' is withdrawn. A nofollow listing may still bring visitors, so it stays in the kit.
+ 2. First line of the kit = ⓪ one real meeting (agrees with §64 and W58).
+ 3. '1 listing' in the range notes is no longer a planning assumption: pair/guides 50–500 depends on Google indexing alone, still a guess.
+W76 (next DISTRIBUTION fire): the same check for the other steps BEFORE the Jan 5–7 window: read the current rules of r/SideProject, GeekNews Show GN and Show HN from their own pages and compare them with our drafts (links, tags, new-account limits, text written with AI help). Target: every remaining kit step has a rule source + date, or says 'rules not readable from here'. Drafts only; nobody posts.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.

@@ -1,4 +1,3 @@
-- 2026-12-27 16:15 UTC GROWTH: W129, wrong clock-change facts fixed in guides 21, 29, 37 + llms-full; their date tables are now guarded; LIVE 119/119 incl. two-minute PASS.
 - 2026-12-27 17:15 UTC DISTRIBUTION+ANALYTICS: W130, guests pasted from an email's To line are read as people, no address in a link; LIVE 118/119 incl. two-minute PASS (hubphone once missed a page's content, alone PASS).
 - 2026-12-27 18:20 UTC PRODUCT: W131, a typed guest city keeps its name in the email, on the final card and after a reload, and no longer leaks into the next poll; LIVE 120/120 incl. two-minute PASS.
 - 2026-12-27 19:16 UTC QA/TRUST: W132, the world clock in two tabs no longer loses cities or names; LIVE 121/121 incl. two-minute PASS.
@@ -11,3 +10,4 @@
 - 2026-12-28 02:15 UTC DISTRIBUTION (01:55 fire): W139, a guest's day off is judged by the guest's own date; LIVE 124/124 incl. two-minute PASS.
 - 2026-12-28 03:25 UTC PRODUCT (02:55 fire): W140, a guest sees which offered days are a public holiday where they are; LIVE 125/125 incl. two-minute PASS.
 - 2026-12-28 04:16 UTC QA (03:55 fire): W141, 'Create poll' pressed again after a lost reply gives the same poll; LIVE 126/126 incl. two-minute PASS.
+- 2026-12-28 05:00 UTC PLANNER (04:55 fire): PLAN §68, extension stores rejected with store numbers, rule for 01-11 written in advance (W142); docs only, LIVE two-minute PASS.
