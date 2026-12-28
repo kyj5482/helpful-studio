@@ -4,7 +4,7 @@ characters and it starts with the city; the pair description is <= 200 character
 July gap that zoneinfo gives (worked out here, not with the builder's functions). W80 12-25: guides + the
 main pages: title <= 65, description 70-160 characters (longer ones are cut in result lists), all different.
 Usage: python3 meet/titles.test.py [siteBase] (no arg = local built files). Exit = number of failures."""
-import re, glob, sys, html, time, datetime as dt, urllib.request
+import re, json, glob, sys, html, time, datetime as dt, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 sys.path.insert(0, '.'); from build_meet_time import C, YEAR
@@ -16,7 +16,7 @@ def get(p):
         except Exception:
             if i == 2: raise
             time.sleep(2 * (i + 1))
-paths = [p[:-10] for g in ('meet/time/*-and-*/', 'meet/time/city/*/', 'blog/*/', '', 'meet/', 'meet/clock/', 'meet/dst/') for p in sorted(glob.glob(g + 'index.html'))]
+paths = [p[:-10] for g in ('meet/time/*-and-*/', 'meet/time/city/*/', 'blog/*/', '', 'meet/', 'meet/clock/', 'meet/dst/', 'blog/', 'meet/time/') for p in sorted(glob.glob(g + 'index.html'))]
 with ThreadPoolExecutor(6) as ex: pages = dict(zip(paths, ex.map(get, paths)))
 bad = pairs = hubs = guides = 0; seen = {}
 def fail(*a):
@@ -28,7 +28,14 @@ def words(g): return f"{abs(g):g} hour" + ('' if abs(g) == 1 else 's')
 for p, s in pages.items():
     if 'noindex' in s: continue
     t = html.unescape(re.search(r'<title>(.*?)</title>', s).group(1)); d = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s).group(1))
-    if not p.startswith('meet/time/'):
+    if p in ('blog/', 'meet/time/'):  # W151: the two list pages declare exactly the pages they link to
+        seg = 'blog/' if p == 'blog/' else 'meet/time/city/'; m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s)
+        it = json.loads(m.group(1))['mainEntity'] if m else {'itemListElement': [], 'numberOfItems': 0}
+        said = [x['url'].split('/helpful-studio/')[1] for x in it['itemListElement']]
+        body = s.split('<body>')[1]; linked = [p + x for x in re.findall(r'href="((?:city/)?[a-z0-9-]+/)"', body) if (p + x).startswith(seg)]
+        if not said or said != linked or it['numberOfItems'] != len(said): fail(p, 'list data does not match the links on the page', len(said), len(linked))
+        if t.split(' |')[0] in ('Guides', 'City pairs'): fail(p, 'title does not name the subject', t)
+    if not p.startswith('meet/time/') or p == 'meet/time/':
         guides += 1
         if len(t) > 65: fail(p, 'title', len(t), t)
         if not 70 <= len(d) <= 160: fail(p, 'description', len(d), d)
