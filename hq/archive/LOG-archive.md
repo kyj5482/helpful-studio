@@ -284,3 +284,4 @@
 - 2026-12-27 11:10 UTC GROWTH: W125, wrong shared-hours claims fixed in guides 24, 25, 26 + FAQ data + llms-full; small guide tables now guarded; LIVE 116/116 incl. two-minute PASS.
 - 2026-12-27 13:14 UTC PRODUCT: W127, browsing the time zone map no longer drops guests from the list; LIVE 118/118 incl. two-minute PASS.
 - 2026-12-27 14:10 UTC QA: W128, a pick no longer goes through on a guest who took their answer back; LIVE 119/119 incl. two-minute PASS.
+- 2026-12-27 15:00 UTC PLANNER: short check, §67 stands; /CLAUDE.md added (fetch main alone, first); docs only; two-minute LIVE PASS.
