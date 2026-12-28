@@ -795,3 +795,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 13:24 UTC PRODUCT/W149: organizer and guest open the poll after the meeting, 390 + 1000 (organizer screenshots read, local build):
   Leak: the page still said 'Final time' with calendar buttons; the organizer had no button for the next poll once a guest had replied.
   Fix: 'This meeting is over' + 'Make a new poll' with name, length and cities. Guard: over.playwright.js (FAIL on old LIVE). Open: invited guest names are not carried over.
+- 2026-12-28 14:14 UTC QA/W150: the organizer taps 'Make a new poll' on a finished meeting, 390 + 1000 (form screenshots read, local build):
+  Leak: name, length and cities came along, the guest names typed under Personal emails did not.
+  Fix: the list is copied in the browser and the form says 'Your list of 2 guest names comes along too'. Guard: over.playwright.js (FAIL on old LIVE). Open: guests who only answered are not put on the list.

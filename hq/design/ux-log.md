@@ -1,6 +1,3 @@
-- 2026-12-28 14:14 UTC QA/W150: the organizer taps 'Make a new poll' on a finished meeting, 390 + 1000 (form screenshots read, local build):
-  Leak: name, length and cities came along, the guest names typed under Personal emails did not.
-  Fix: the list is copied in the browser and the form says 'Your list of 2 guest names comes along too'. Guard: over.playwright.js (FAIL on old LIVE). Open: guests who only answered are not put on the list.
 - 2026-12-28 16:20 UTC GROWTH/W152: the form opened at the end of a month (clock set to Wed 30 Dec), 390 + 1000 (calendar screenshots read, local build):
   Leak: the calendar opens on January with 4 days marked; the day marked in December is out of sight.
   Fix: '+ 1 more picked in December' under the calendar, one tap there and back. Guard: twomonths.playwright.js (FAIL on old LIVE).
@@ -13,3 +10,6 @@
 - 2026-12-28 19:15 UTC QA/W155: a guest opens a deleted poll's link, 390 + 1000 (screenshots read, local build):
   Leak: 'Check that the whole link was copied' only; nothing about a deleted poll or a meeting still in the calendar.
   Fix: names deletion as a possible reason and says to ask if the meeting is still on. Guard: lost.playwright.js.
+- 2026-12-28 21:10 UTC GROWTH/W156: an organizer comes back when some guests replied and others did not, 390 + 1000 (screenshots read, local build):
+  Leak: nothing to send to the rest but the first invitation again.
+  Fix: 'Still waiting for someone? Copy a reminder' under the replies, for a group chat. Guard: reminder.playwright.js (FAIL on old LIVE).

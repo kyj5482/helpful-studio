@@ -1,0 +1,31 @@
+// W156: some guests replied, others did not: the organizer can copy a reminder for the group. No names and no private key in it; guests, a poll without answers and a poll with a final time do not show it.
+// Usage: node meet/reminder.playwright.js [meetUrl] [shotDir]   (mock API, nothing reaches the server)
+const { chromium } = require('playwright');
+const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3], ID = 'reminder0001', KEY = 'goodkey123456789';
+(async () => {
+  const b = await chromium.launch(); let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
+  const T = ['2027-01-12T23:00:00.000Z', '2027-01-13T17:00:00.000Z'];
+  await Promise.all([390, 1000].map(async w => {
+    const c = await b.newContext({ timezoneId: 'America/Los_Angeles', viewport: { width: w, height: 844 } }), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.setDefaultTimeout(8000);
+    await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+    // Copying is recorded, or refused as in some in-app browsers.
+    await p.addInitScript(() => { window.copied = ''; const no = () => sessionStorage.getItem('noCopy');
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { if (no()) throw new Error('no'); window.copied = t; }, write: async () => { throw new Error('no'); } } });
+      const ex = document.execCommand.bind(document); document.execCommand = (n, ...a) => n === 'copy' && no() ? false : ex(n, ...a); });
+    const open = async (q, fin, now, votes) => {
+      await p.clock.setFixedTime(new Date(now || '2027-01-08T17:00:00Z')); await p.goto('about:blank'); await p.goto(U);
+      await p.evaluate(([T, ID, KEY, fin, votes]) => { localStorage.clear(); localStorage.setItem('meetMock', JSON.stringify({ [ID]: { poll: { id: ID, title: 'Kickoff', slots: T, duration: 60, finalSlot: fin, orgTz: 'America/Los_Angeles' }, org: KEY, votes } })); }, [T, ID, KEY, fin || null, votes || { Mina: [T[0]], Lee: [T[0], T[1]] }]);
+      await p.goto('about:blank'); await p.goto(U + '#/p/' + ID + q); await p.waitForSelector('.pinfo'); };
+    const step = async (n, f) => { try { await f(); } catch (e) { ok(false, w + ' ' + n + ': ' + e.message.split('\n')[0]); } };
+    const r = p.locator('.remind');
+    await step('some replied', async () => { await open('?o=' + KEY); ok(await r.count() === 1, w + ' some replied: a reminder is offered'); await r.locator('button').click(); await p.waitForFunction(() => window.copied);
+      const t = await p.evaluate(() => window.copied); ok(/^Reminder: “Kickoff” \(/.test(t) && t.includes('#/p/' + ID + '\n'), w + ' it names the meeting and has the guest link: ' + JSON.stringify(t)); ok(!t.includes(KEY) && !/Mina|Lee/.test(t), w + ' no private key and no guest names in it');
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow'); if (S) await p.screenshot({ path: S + '/reminder-' + w + '.png' }); });
+    await step('copy blocked', async () => { await open('?o=' + KEY); await p.evaluate(() => sessionStorage.setItem('noCopy', '1')); await r.locator('button').click(); await p.waitForFunction(() => !document.querySelector('.remind textarea').hidden); ok(/^Reminder/.test(await r.locator('textarea').inputValue()), w + ' copying blocked: the text is shown'); await p.evaluate(() => sessionStorage.removeItem('noCopy')); });
+    await step('not shown', async () => { await open(''); ok(await r.count() === 0, w + ' a guest does not see it'); await open('?o=' + KEY, null, null, {}); ok(await r.count() === 0, w + ' nobody replied yet: the share card is enough');
+      await open('?o=' + KEY, T[0]); ok(await r.count() === 0, w + ' final time set: not shown'); await open('?o=' + KEY, null, '2027-01-20T17:00:00Z'); ok(await r.count() === 0, w + ' all times passed: not shown');
+      await open('?o=' + KEY, null, null, { Mina: [] }); ok(await r.count() === 0, w + ' no time works for anyone who replied: a new poll is offered instead'); });
+    ok(!errs.length, w + ' no page errors ' + errs.join()); await c.close();
+  }));
+  await b.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });
