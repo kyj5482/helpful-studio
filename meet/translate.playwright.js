@@ -37,7 +37,7 @@ const translate = () => {
         if (out) await p.screenshot({ path: out + '/translate-list-' + vw + '.png', fullPage: true });
         votes.push({ name: 'Mark', tz: 'Europe/London', slots: [slots[1]] }); await p.locator('.best button').first().click(); await p.locator('.news').waitFor(); await keeps('.news', ['Mark'], 'the new-answer warning keeps the name'); await p.locator('.best button').first().click(); await p.locator('.card.final').waitFor(); ok(picks.length === 1, T + 'the final time is set once'); await keeps('.card.final', ['Will, Grace', 'Mark'], 'the final card keeps who can and can’t'); }
       if (out) await p.screenshot({ path: out + '/translate-' + kind + '-' + vw + '.png' });
-      if (kind === 'org') { const del = p.locator('.delpoll'); await p.locator('details.orgdone > summary').click(); await del.locator('summary').click(); await del.locator('button').click(); ok(dels === 0, T + 'delete asks first'); await del.locator('button').click(); await p.locator('.pinfo').waitFor({ state: 'detached' }); ok(dels === 1, T + 'delete works'); }
+      if (kind === 'org') { const del = p.locator('.delpoll'); await p.locator('details.orgdone > summary').click(); await del.locator('summary').click(); await del.locator('button.sec').click(); ok(dels === 0, T + 'delete asks first'); await del.locator('button.sec').click(); await p.locator('.pinfo').waitFor({ state: 'detached' }); ok(dels === 1, T + 'delete works'); }
       ok(await p.evaluate(() => document.documentElement.scrollWidth) <= vw, T + 'no horizontal overflow');
     } catch (e) { ok(false, T + e.message.split('\n').slice(0, 3).join(' ')); }
     ok(!errs.length, T + 'no page errors ' + errs.join('|')); await c.close();

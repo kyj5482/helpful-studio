@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
         ok(await best.first().isEnabled() && await best.first().innerText() === 'Pick this time', T + 'the button comes back'); lost = false; await best.first().click();
         await p.locator('.card.final').waitFor(); ok(await toast('Final time set ✓'), T + 'the same pick again is a success, not "already set"');
       } else {
-        const del = p.locator('.delpoll button'); await p.locator('.delpoll summary').click(); await del.click();
+        const del = p.locator('.delpoll button.sec'); await p.locator('.delpoll summary').click(); await del.click();
         if (kind === 'del') { hold = new Promise(f => { free = f; }); await del.click(); ok(await toast('Deleting…'), T + 'the button says it is working'); await p.screenshot({ path: out + '/slowfinal-del-' + vw + '.png' }); await del.click(); await p.waitForTimeout(300); free(); }
         else { lost = true; await del.click(); await p.waitForTimeout(300); await p.clock.runFor(21000); ok(await toast('taking too long'), T + 'the page says why nothing happened'); ok(/Tap again/.test(await del.innerText()), T + 'the button comes back'); lost = false; await del.click(); }
         await p.waitForFunction(() => location.hash === '#/', null, { timeout: 3000 }).catch(() => {});
