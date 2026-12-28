@@ -49,7 +49,7 @@ const { chromium } = require('playwright');
       ok(new RegExp('organize · ' + word).test(await p.textContent('.mypolls')), vw + 'px opened ' + h + ' h ago reads ' + word); }
     // organizer self-delete: two taps (arm, confirm), poll gone from mock + list, local keys cleared
     await p.goto(base + '#/p/aaaaaaaaaaaa'); await p.waitForSelector('text=Delete this poll');
-    await p.click('.delpoll summary'); const db = p.locator('.delpoll button');
+    await p.click('.delpoll summary'); const db = p.locator('.delpoll button.sec');
     await db.click(); ok(/Tap again/.test(await db.textContent()) && await p.evaluate(() => !!JSON.parse(localStorage.getItem('meetMock')).aaaaaaaaaaaa), vw + 'px first delete tap only arms');
     await db.click(); await p.waitForSelector('text=Who are you meeting?');
     ok(await p.evaluate(() => !JSON.parse(localStorage.getItem('meetMock')).aaaaaaaaaaaa && !localStorage.getItem('org_aaaaaaaaaaaa')), vw + 'px second tap deletes poll + organizer token');

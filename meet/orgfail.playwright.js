@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
       await p.goto(base + '#/p/' + ID + (act === 'remove' ? '' : '?o=' + 'o'.repeat(16))); await p.locator('.pinfo').waitFor();
       if (act === 'change') await p.getByRole('button', { name: /different time|Change/i }).first().click();
       if (act === 'del') await p.locator('.delpoll summary').click();
-      const btn = /set|change/.test(act) ? p.locator('.best button').first() : p.locator(act === 'del' ? '.delpoll button' : act === 'old' ? '.oldver button' : '.rmv button');
+      const btn = /set|change/.test(act) ? p.locator('.best button').first() : p.locator(act === 'del' ? '.delpoll button.sec' : act === 'old' ? '.oldver button' : '.rmv button');
       if (!/set|change/.test(act)) await btn.click(); // first tap arms it
       mode = kind; await btn.click(); await p.waitForTimeout(2600); // the short message is gone after 1.8 s
       const t = await note.count() ? (await note.first().innerText()).trim() : '', sure = kind !== 'lost';
