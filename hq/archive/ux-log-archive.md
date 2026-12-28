@@ -755,3 +755,4 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-27 18:20 UTC PRODUCT/W131: an organizer makes a second poll right after the first and reloads, 390 + 1000 (screenshots read, local build):
   Leak: 'Boston' typed in step 1 became 'New York' in the invite email and on the final card, and '+ Boston' in the next form added New York.
   Fix: the typed name stays with its own poll. Guard: cityname.playwright.js (FAIL on old LIVE). Open: guests on their own device still see the zone's main city.
+- 2026-12-27 19:16 UTC QA/W132: a visitor has the world clock open in two tabs, 390 + 1000 (screenshots read, local build):
