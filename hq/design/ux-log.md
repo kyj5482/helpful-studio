@@ -1,6 +1,3 @@
-- 2026-12-28 17:14 UTC DISTRIBUTION/W153: the organizer opens the plain poll link on a second device, 390 + 1000 (screenshots read, local build):
-  Leak: the guest page, without 'Pick this time' and without a word why; the poll looked as if it could not be finished.
-  Fix: folded 'Did you make this poll?' says where the buttons are and names 'Copy organizer link'. Guard: orghelp.playwright.js (FAIL on old LIVE).
 - 2026-12-28 18:15 UTC PRODUCT/W154: the organizer calls the meeting off, 390 + 1000 (screenshots read, local build):
   Leak: only 'Change the time' or Delete; nobody is told, the page did not say so, the meeting stays in the guests' calendars.
   Fix: 'Copy a cancellation message' on the final card and next to Delete. Guard: calloff.playwright.js (FAIL on old LIVE).
@@ -13,3 +10,6 @@
 - 2026-12-28 22:12 UTC DISTRIBUTION/W157: an organizer comes back and nobody has answered, 390 + 1000 (screenshots read, local build):
   Leak: the page still said 'Your poll is ready — share it', as if new, with nothing to send but the first invitation.
   Fix: 'No answers yet' + 'Already sent it? Copy a reminder' under the share buttons. Guard: reminder.playwright.js (FAIL on old LIVE).
+- 2026-12-28 23:16 UTC PRODUCT/W158: the organizer returns to the tab that made the poll, two days later, 390 + 1000 (screenshots read, local build):
+  Leak: that tab went on saying 'Your poll is ready — share it', also after a reload, without the reminder (left open by W157).
+  Fix: one hour after creating it counts as coming back. Guard: reminder.playwright.js (new checks FAIL on old LIVE).

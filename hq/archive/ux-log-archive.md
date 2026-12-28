@@ -801,3 +801,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 16:20 UTC GROWTH/W152: the form opened at the end of a month (clock set to Wed 30 Dec), 390 + 1000 (calendar screenshots read, local build):
   Leak: the calendar opens on January with 4 days marked; the day marked in December is out of sight.
   Fix: '+ 1 more picked in December' under the calendar, one tap there and back. Guard: twomonths.playwright.js (FAIL on old LIVE).
+- 2026-12-28 17:14 UTC DISTRIBUTION/W153: the organizer opens the plain poll link on a second device, 390 + 1000 (screenshots read, local build):
+  Leak: the guest page, without 'Pick this time' and without a word why; the poll looked as if it could not be finished.
+  Fix: folded 'Did you make this poll?' says where the buttons are and names 'Copy organizer link'. Guard: orghelp.playwright.js (FAIL on old LIVE).
