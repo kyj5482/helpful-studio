@@ -43,7 +43,7 @@ To hand someone a ready-to-fill poll, link https://kyj5482.github.io/helpful-stu
 - [Scheduling Across the Date Line: When Tuesday in Tokyo Is Still Monday in Los Angeles](https://kyj5482.github.io/helpful-studio/blog/scheduling-across-the-international-date-line/): Tuesday 9 AM in Tokyo is still Monday in Los Angeles. Winter and summer tables for Tokyo, Sydney and Auckland, plus rules to avoid booking the wrong day.
 - [The US–Europe Daylight Saving Gap Weeks: Why Your Transatlantic Meeting Moves Twice a Year](https://kyj5482.github.io/helpful-studio/blog/us-europe-daylight-saving-gap-weeks/): The US and Europe change clocks on different dates, so for a few weeks a year New York and London are 4 hours apart, not 5. Dates, tables and how to cope.
 - [Scheduling With India, Nepal and Other Half-Hour Time Zones](https://kyj5482.github.io/helpful-studio/blog/scheduling-with-half-hour-and-45-minute-time-zones/): India is UTC+5:30 and Nepal UTC+5:45, so 9:00 AM in London is 2:30 PM in Mumbai in winter. Tables for London, New York and Los Angeles, and how to book.
-- [Scheduling Between the Americas and Asia: The Evening-Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-americas-and-asia/): The shared hours are an evening in the Americas and the next morning in East Asia. Winter and summer tables for New York, Los Angeles and São Paulo.
+- [Scheduling Between the Americas and Asia: The Evening-Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-americas-and-asia/): The shared hours are mostly an evening in the Americas and the next morning in East Asia. Winter and summer tables for New York, Los Angeles and São Paulo.
 - [Scheduling Between Europe and Asia: The Morning Window](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-europe-and-asia/): Europe and Asia meet in the European morning. Dubai and Mumbai are easy; London and Tokyo share no office hour in winter. Winter and summer tables.
 - [Scheduling Between the US and Europe: Who Gets the Afternoon](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-us-and-europe/): New York and London share 9 AM to 1 PM New York time. Los Angeles and Berlin share no office hour most of the year. Tables for seven cities.
 - [Scheduling Between the US and Australia or New Zealand: Your Afternoon, Their Tomorrow](https://kyj5482.github.io/helpful-studio/blog/scheduling-between-the-us-and-australia-new-zealand/): The shared hours are the US late afternoon, which is the next morning in Australia and New Zealand. Tables by season, and why the gap swings by two hours.
@@ -1047,7 +1047,7 @@ The [best-time pages](../../meet/time/) list overlap hours for city pairs with d
 
 # Scheduling Between the Americas and Asia: The Evening-Morning Window
 
-**Short answer:** The Americas and East Asia are on opposite sides of the clock, so a reasonable time exists only as an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only about three hours (6-9 PM New York); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of two to three hours. Because the Americas change clocks and Asia does not, the window moves by an hour twice a year.
+**Short answer:** The Americas and East Asia are on opposite sides of the clock, so the reasonable time is mostly an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only two to three hours (6-9 PM New York in winter, 7-9 PM in summer); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of 2.5 to 3.5 hours on the same day. Because the US changes clocks and these Asian cities do not, the US windows move by an hour twice a year; São Paulo's stay the same.
 
 ## 1. The shared window, computed
 
@@ -1092,9 +1092,9 @@ Times after midnight belong to the next calendar day (Wed), which is why Los Ang
 
 ## 4. Rules that make it fair
 
-- **Do not always put the pain on one side.** A 6 PM New York slot is an 8 AM Tokyo slot, comfortable for both. A 9 AM New York slot is 11 PM in Tokyo. Alternate which side gets the inconvenient hour; see <a href="../rotate-meeting-times-fairly-across-time-zones/">how to rotate meeting times fairly</a>.
-- **Say the date in both zones.** The Americas evening is tomorrow in Asia. Write "Tue 6 PM ET / Wed 8 AM JST" in every invite; see <a href="../scheduling-across-the-international-date-line/">scheduling across the date line</a>.
-- **Use the gap weeks.** US daylight saving starts and ends on different dates than Europe's, and Asia has none, so the window moves in March and November; see <a href="../daylight-saving-dates-2026-2027/">daylight saving dates 2026-2027</a>.
+- **Do not always put the pain on one side.** In winter a 6 PM New York slot is 8 AM in Tokyo, comfortable for both, while a 9 AM New York slot is 11 PM in Tokyo (one hour earlier in Tokyo in summer). Alternate which side gets the inconvenient hour; see <a href="../rotate-meeting-times-fairly-across-time-zones/">how to rotate meeting times fairly</a>.
+- **Say the date in both zones.** The Americas evening is tomorrow in Asia. Write both, for example "Tue 6 PM ET / Wed 8 AM JST" in January, in every invite; see <a href="../scheduling-across-the-international-date-line/">scheduling across the date line</a>.
+- **Watch the US clock change.** The US changes its clocks in March and November and these Asian cities never do, so the window moves by an hour on those dates; see <a href="../daylight-saving-dates-2026-2027/">daylight saving dates 2026-2027</a>.
 - **Make it async first.** If the window is under two hours, send a written agenda and decisions in advance; see <a href="../async-vs-live-meetings-across-time-zones/">async vs live meetings</a>.
 - **India is a special case.** The half-hour offset shifts every slot by 30 minutes; see <a href="../scheduling-with-half-hour-and-45-minute-time-zones/">half-hour time zones</a>.
 
@@ -1106,13 +1106,13 @@ The <a href="../../meet/time/">best-time pages</a> list overlap hours for city p
 
 **What is the best time to meet between Los Angeles and Tokyo?** About 4 PM to 9 PM Los Angeles in summer and 3 PM to 9 PM in winter, which is 8 AM to 1-2 PM the next day in Tokyo.
 
-**Is there a good time for New York and Tokyo?** Yes, but only 6 PM to 9 PM New York in winter (7 PM to 9 PM in summer), which is 8-11 AM the next day in Tokyo.
+**Is there a good time for New York and Tokyo?** Yes, but only 6 PM to 9 PM New York in winter (7 PM to 9 PM in summer), which is 8 to 11 AM (8 to 10 AM in summer) the next day in Tokyo.
 
 **What is 9:00 AM New York in Tokyo?** 11 PM the same day in winter and 10 PM in summer.
 
 **Why does the window change during the year?** New York and Los Angeles change clocks for daylight saving while Tokyo, Seoul, Singapore and Mumbai do not, so the gap shifts by one hour.
 
-**Which Asian city is easiest for the US East Coast?** Mumbai: a New York morning (8 AM to about 11 AM) is a Mumbai evening (5:30 to 9 PM).
+**Which Asian city is easiest for the US East Coast?** Mumbai, if you want both sides on the same day: New York at 8 to 10:30 AM in winter is 6:30 to 9 PM in Mumbai, and 8 to 11:30 AM in summer is 5:30 to 9 PM. In winter Tokyo and Seoul share slightly more time (3 hours), but in the New York evening.
 
 **Is there any good time between São Paulo and Tokyo?** Only two one-hour slots, the same all year because neither city uses daylight saving and they are 12 hours apart: 8-9 AM São Paulo is 8-9 PM Tokyo the same day, and 8-9 PM São Paulo is 8-9 AM Tokyo the next day.
 
@@ -1121,7 +1121,7 @@ The <a href="../../meet/time/">best-time pages</a> list overlap hours for city p
 
 # Scheduling Between Europe and Asia: The Morning Window
 
-**Short answer:** Europe and Asia overlap in the European morning, which is the Asian afternoon or evening. With Dubai and Mumbai that is easy (four to six shared office hours). With Singapore and Shanghai it is a one- to three-hour window right after Europe starts work. With Tokyo and Seoul it is tight: in winter, London 9 AM is already 6 PM in Tokyo, so the two cities share **no** 9-to-6 office hour at all and someone must start early or stay late. Because Europe changes clocks and Asia does not, every window is one hour wider in the European summer (from 28 March to 31 October 2027).
+**Short answer:** Europe and Asia overlap in the European morning, which is the Asian afternoon or evening. With Dubai and Mumbai that is easy (3.5 to 7 shared office hours). With Singapore and Shanghai it is a one- to three-hour window right after Europe starts work. With Tokyo and Seoul it is tight: in winter, London 9 AM is already 6 PM in Tokyo, so the two cities share **no** 9-to-6 office hour at all and someone must start early or stay late. Because Europe changes clocks and Asia does not, every window is one hour wider in the European summer (28 March to 30 October 2027).
 
 ## 1. Shared office hours (9 AM to 6 PM for both)
 
@@ -1156,7 +1156,7 @@ If one side accepts an 8 AM start or a call up to 9 PM, the window grows a lot:
 | Berlin ↔ Tokyo | 8 AM–1 PM Berlin = 4 PM–9 PM Tokyo (5 h) | 8 AM–2 PM Berlin = 3 PM–9 PM Tokyo (6 h) |
 | Berlin ↔ Singapore | 8 AM–2 PM Berlin = 3 PM–9 PM Singapore (6 h) | 8 AM–3 PM Berlin = 2 PM–9 PM Singapore (7 h) |
 
-The extra hours are almost all Asian evening. That is fine once in a while, but if it becomes the standing slot, the Asian side is the one paying for it every week.
+The extra hours are mostly Asian evening. That is fine once in a while, but if it becomes the standing slot, the Asian side is the one paying for it every week.
 
 ## 3. London at 9:00 AM
 
@@ -1176,11 +1176,11 @@ The extra hours are almost all Asian evening. That is fine once in a while, but 
 - **Watch the clock change.** Europe moves to summer time on 28 March 2027 and back on 31 October 2027, and Asia does not, so a standing 9 AM London call is 5 PM in Tokyo in summer but 6 PM in winter; see [daylight saving dates 2026-2027](../daylight-saving-dates-2026-2027/).
 - **India adds half an hour.** Mumbai is 5:30 hours ahead of London in winter, so slots land on the half hour; see [half-hour time zones](../scheduling-with-half-hour-and-45-minute-time-zones/).
 - **Short window, written first.** With one shared hour, send the agenda and decisions in writing and keep the call for what needs a conversation; see [async vs live meetings](../async-vs-live-meetings-across-time-zones/).
-- **Mind the weekend.** Dubai and most of Asia work Monday to Friday like Europe, but a Friday afternoon in Tokyo is already the evening before the weekend; Monday morning in Europe is Monday afternoon in Asia.
+- **Mind the weekend.** Dubai and most of Asia work Monday to Friday like Europe, but a Friday morning in Europe is already late afternoon or evening in Tokyo; Monday morning in Europe is Monday afternoon in Asia.
 
 ## 5. Check the exact pair
 
-The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs with daylight saving included (for example [London and Tokyo](../../meet/time/tokyo-and-london/)), the [world clock](../../meet/clock/) converts any date and time, and [Overlap](../../meet/) lets everyone mark their own hours in their own time zone without signing up. Guests can even answer with one tap from a personal email link. If the Asia team also works with Sydney or Auckland, see [Asia–Australia/NZ](../scheduling-between-asia-and-australia-new-zealand/): same calendar date, six to nine shared hours.
+The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs with daylight saving included (for example [London and Tokyo](../../meet/time/tokyo-and-london/)), the [world clock](../../meet/clock/) converts any date and time, and [Overlap](../../meet/) lets everyone mark their own hours in their own time zone without signing up. Guests can even answer with one tap from a personal email link. If the Asia team also works with Sydney or Auckland, see [Asia–Australia/NZ](../scheduling-between-asia-and-australia-new-zealand/): same calendar date, four to nine shared office hours with East Asia.
 
 ## FAQ
 
@@ -1192,14 +1192,14 @@ The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs w
 
 **Why does the overlap change in March and October?** Europe moves its clocks forward on the last Sunday of March and back on the last Sunday of October. Asian countries such as Japan, Korea, China, Singapore, India and the UAE do not use daylight saving, so the gap shrinks by one hour during the European summer.
 
-**Is Dubai easy to schedule with Europe?** Yes. Dubai is 3 hours ahead of Berlin in winter and 2 in summer, which leaves five to seven shared office hours.
+**Is Dubai easy to schedule with Europe?** Yes. Dubai is 3 hours ahead of Berlin in winter and 2 in summer, which leaves six to seven shared office hours. From London it is five to six.
 
 
 ---
 
 # Scheduling Between the US and Europe: Who Gets the Afternoon
 
-**Short answer:** The US and Europe overlap in the American morning, which is the European afternoon. From New York that is a comfortable 9 AM to 1 PM with London (2 PM to 6 PM London). Every time zone you move west costs one shared hour and every zone you move east in Europe costs another, so Chicago–Berlin has two hours, Los Angeles–London has one, and **Los Angeles–Berlin has none** inside 9-to-6 office hours. Because both sides use daylight saving, the gap is the same in winter and summer except for four "gap weeks" a year (14–27 March and 31 October–6 November 2027), when it shrinks by one hour.
+**Short answer:** The US and Europe overlap in the American morning, which is the European afternoon. From New York that is a comfortable 9 AM to 1 PM with London (2 PM to 6 PM London). Every time zone you move west costs one shared hour and every zone you move east in Europe costs another, so Chicago–Berlin has two hours, Los Angeles–London has one, and **Los Angeles–Berlin has none** inside 9-to-6 office hours. Because both sides use daylight saving, the gap is the same in winter and summer except for three or four "gap weeks" a year (three in 2027: 14–27 March and 31 October–6 November), when it shrinks by one hour.
 
 ## 1. Shared office hours (9 AM to 6 PM for both)
 
@@ -1237,7 +1237,7 @@ If the American side starts at 8 AM or Europe stays until 8 PM, the window opens
 | Los Angeles ↔ Berlin | 8 AM–11 AM Los Angeles = 5 PM–8 PM Berlin (3 h) |
 | Los Angeles ↔ Athens | 8 AM–10 AM Los Angeles = 6 PM–8 PM Athens (2 h) |
 
-For the West Coast every extra hour is European evening. A single 8 AM Los Angeles call (5 PM Berlin) is reasonable; a standing one at 10 AM Los Angeles (7 PM Berlin) quietly eats the European team's evenings.
+For the West Coast most of the extra time is European evening. A single 8 AM Los Angeles call (5 PM Berlin) is reasonable; a standing one at 10 AM Los Angeles (7 PM Berlin) quietly eats the European team's evenings.
 
 ## 3. The two clocks to remember
 
@@ -1264,9 +1264,9 @@ A recurring call anchored in one city moves by an hour for the other city during
 
 ## 5. Rules that make it fair
 
-- **Book the American morning, not the European evening.** Keep 9–11 AM Eastern free on days you work with Europe; it is the only slot that is office hours on both sides for almost every pair.
+- **Book the American morning, not the European evening.** Keep 9–11 AM Eastern free on days you work with Europe; these are the two hours New York shares with London, Berlin and Athens alike. Chicago joins at 10 AM Eastern.
 - **Split West Coast calls.** If Los Angeles and Berlin must meet weekly, rotate between 8 AM Los Angeles (5 PM Berlin) and an occasional 9 AM (6 PM Berlin) rather than always pushing Berlin later; see [how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).
-- **Friday afternoon in Europe is short.** A Friday 11 AM New York call is 5 PM Friday in Berlin; many European teams finish early on Fridays, so prefer Tuesday to Thursday.
+- **Friday afternoon in Europe is short.** A Friday 11 AM New York call is 5 PM Friday in Berlin; some teams finish early on Fridays, so Tuesday to Thursday is safer.
 - **Send the decision in writing.** With one or two shared hours, put the agenda and any decision in a written thread so the people who could not join can act on it the same day; see [async vs live meetings](../async-vs-live-meetings-across-time-zones/).
 - **Say the time in both zones.** Write "10 AM ET / 4 PM CET" in every invite; see [EST vs EDT, PST vs PDT](../est-vs-edt-pst-vs-pdt/) for which abbreviation to use when.
 
@@ -1278,13 +1278,13 @@ The [best-time pages](../../meet/time/) list overlap hours for 160+ city pairs w
 
 **What is the best time to meet between New York and London?** 9 AM to 1 PM New York, which is 2 PM to 6 PM London. The gap is 5 hours for most of the year and 4 hours during 14–27 March and 31 October–6 November 2027.
 
-**Is there any office-hours overlap between Los Angeles and Berlin?** No. 9 AM in Los Angeles is already 6 PM in Berlin. The usual compromise is 8 AM Los Angeles (5 PM Berlin), or 8–11 AM Los Angeles if Berlin can stay until 8 PM.
+**Is there any office-hours overlap between Los Angeles and Berlin?** Not for most of the year: 9 AM in Los Angeles is already 6 PM in Berlin. In the gap weeks 9 to 10 AM in Los Angeles is 5 to 6 PM in Berlin. The usual compromise is 8 AM Los Angeles (5 PM Berlin), or 8–11 AM Los Angeles if Berlin can stay until 8 PM.
 
 **What time is 9 AM Eastern in Central Europe?** 3 PM in Berlin, Paris, Madrid, Rome and Amsterdam for most of the year, and 2 PM during the March and October gap weeks.
 
 **What is the best time to meet between Chicago and London?** 9 AM to 12 PM Chicago, which is 3 PM to 6 PM London.
 
-**Does the US–Europe time difference change in summer?** Mostly no, because both sides switch to summer time. It shrinks by one hour only in the weeks between the two switch dates: about three weeks in March and one week around the start of November. Arizona is the exception because it never changes its clocks.
+**Does the US–Europe time difference change in summer?** Mostly no, because both sides switch to summer time. It shrinks by one hour only in the weeks between the two switch dates: two or three weeks in March (two in 2027) and one week around the start of November. Hawaii and most of Arizona are the exception because they never change their clocks.
 
 
 ---
@@ -1471,7 +1471,7 @@ For a single pair, see the city pages, for example [London and Sydney](https://k
 
 # Scheduling Between Asia and Australia or New Zealand: Easy Hours, Moving Gap
 
-**Short answer:** This is the easiest long-distance region to schedule. Tokyo, Seoul, Shanghai and Singapore share **six to nine office hours a day** with Sydney, Brisbane and Perth, on the **same calendar date**. The catch is that **the gap moves**. Asia does not use daylight saving, but Sydney, Melbourne and New Zealand do, so from early October to early April Sydney is one hour further ahead and Auckland is up to four or five hours ahead. A meeting that sits at 9 AM in Tokyo moves from 10 AM to 11 AM in Sydney, and into Sydney's lunch hour, when the clocks change. **Mumbai–Auckland is the hard pair**: only 1.5 office hours overlap in the southern summer.
+**Short answer:** This is the easiest long-distance region to schedule. Tokyo, Seoul, Shanghai and Singapore share **six to nine office hours a day** with Sydney, Brisbane and Perth, on the **same calendar date**. The catch is that **the gap moves**. Asia does not use daylight saving, but Sydney, Melbourne and New Zealand do, so from early October to early April Sydney is one hour further ahead and Auckland is up to four or five hours ahead. A meeting that sits at 9 AM in Tokyo moves from 10 AM to 11 AM in Sydney when the clocks change in October, and one at 10 AM in Tokyo moves from 11 AM to noon, into Sydney's lunch hour. **Mumbai–Auckland is the hard pair**: only 1.5 office hours overlap in the southern summer.
 
 ## 1. Who moves, and when (2027)
 
@@ -1512,7 +1512,7 @@ Seoul reads exactly like Tokyo. Singapore, Hong Kong, Taipei, Manila and Kuala L
 
 ## 3. Stretched hours (8 AM to 8 PM for both)
 
-Stretching barely matters for East Asia (Tokyo–Sydney already shares most of the day), but it doubles the options for India and New Zealand:
+Stretching adds three hours to every pair. Tokyo–Sydney hardly needs them (it already shares most of the day), but they matter for India and New Zealand:
 
 | Pair | Oct–Mar | Apr–Sep |
 |---|---|---|
@@ -1527,23 +1527,23 @@ For Mumbai–Auckland, an 8:30 AM start in India (4 PM in Auckland in summer, 3 
 
 Because the gap is small, Asia and Australia eat lunch at **different** times on the same clock, and a meeting that is fine for one side lands in the other side's lunch. Tokyo noon is 2 PM in Sydney from October to March and 1 PM from April to September; Sydney noon is 10 or 11 AM in Tokyo. Singapore noon is 2 or 3 PM in Sydney.
 
-Practical rule: put Asia–Australia meetings in the **Asian morning** (9 to 11 AM Tokyo, 10 AM to noon Sydney) or the **Australian afternoon after 2 PM**. Avoid 11 AM to 1 PM Tokyo time, which drifts into Sydney's lunch in one season and out of it in the other.
+Practical rule: for Tokyo or Seoul with Sydney, two windows miss lunch (noon to 1 PM) on both sides all year: **9 to 10 AM Tokyo** (10 to 11 AM in Sydney from April to September, 11 AM to noon from October to March) and **from 1 PM Tokyo** (2 or 3 PM in Sydney). In between, 10 to 11 AM Tokyo is Sydney's lunch from October to March, 11 AM to noon is Sydney's lunch from April to September, and noon is Tokyo's own.
 
 ## 5. A simple routine that works
 
-1. Pick the Asian morning. It is office time on both sides in every season, and it is the only window that works for India–New Zealand.
+1. Pick the Asian morning. It is office time on both sides in every season (with Perth, start at 10 AM Tokyo or Seoul time), and it is the only window that works for India–New Zealand.
 2. Re-check recurring meetings on the **first Sunday of October**, the **first Sunday of April** and the **last Sunday of September** (New Zealand only). Each one moves the meeting by an hour for one side.
 3. Fridays are safe: unlike the Americas–Asia pairs, there is no date-line problem here, so Friday is Friday on both sides (see [scheduling across the date line](../scheduling-across-the-international-date-line/) for the pairs where it is not).
-4. Adding Europe? There is only a thin early-morning-Europe window left (see [Europe and Australia or New Zealand](../scheduling-between-europe-and-australia-new-zealand/)); adding the US pushes Asia to the evening ([Americas and Asia](../scheduling-between-the-americas-and-asia/)).
+4. Adding Europe? There is only a thin early-morning-Europe window left (see [Europe and Australia or New Zealand](../scheduling-between-europe-and-australia-new-zealand/)); adding the US West Coast means its afternoon and the next morning in Asia: 4 PM in Los Angeles is 9 AM the next day in Tokyo and 11 AM in Sydney in January ([Americas and Asia](../scheduling-between-the-americas-and-asia/)).
 5. Let each person answer in their own time zone. [Overlap](https://kyj5482.github.io/helpful-studio/meet/) is a free meeting poll that shows every guest the options in their own local time and date, so nobody has to remember whether Sydney is one or two hours ahead this month.
 
 For a single pair, see the city pages, for example [Tokyo and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/tokyo-and-sydney/), [Seoul and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/seoul-and-sydney/), [Singapore and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/singapore-and-sydney/), [Mumbai and Sydney](https://kyj5482.github.io/helpful-studio/meet/time/mumbai-and-sydney/) or [Auckland and Mumbai](https://kyj5482.github.io/helpful-studio/meet/time/auckland-and-mumbai/).
 
 ## FAQ
 
-**What is the time difference between Tokyo and Sydney?** Sydney is 1 hour ahead of Tokyo from the first Sunday of April to the first Saturday of October, and 2 hours ahead from the first Sunday of October to early April, when Sydney is on daylight saving time. Japan does not change its clocks.
+**What is the time difference between Tokyo and Sydney?** Sydney is 1 hour ahead of Tokyo from the first Sunday of April until the first Sunday of October, and 2 hours ahead from the first Sunday of October to early April, when Sydney is on daylight saving time. Japan does not change its clocks.
 
-**What is the best time for a meeting between Singapore and Sydney?** 9 to 11 AM in Singapore, which is 11 AM to 1 PM in Sydney in winter (April to September) and noon to 2 PM in summer. Singapore and Sydney share 6 office hours a day from October to March and 7 from April to September.
+**What is the best time for a meeting between Singapore and Sydney?** 1 to 3 PM in Singapore, which is 3 to 5 PM in Sydney from April to September and 4 to 6 PM from October to March: after lunch on both sides. Singapore mornings also work, but 9 to 11 AM there runs into Sydney's lunch hour. Singapore and Sydney share 6 office hours a day from October to March and 7 from April to September.
 
 **Does Perth have the same time as Singapore?** Yes. Perth and Singapore are both UTC+8 all year, as are Shanghai, Hong Kong, Taipei and Manila. Western Australia does not use daylight saving time.
 
