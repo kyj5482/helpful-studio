@@ -215,6 +215,10 @@ function keyClicks(grid, sel, flip) { let pt = -1e9; for (const ev of ['pointerd
   grid.addEventListener('click', e => { e.preventDefault(); const b = e.target.closest(sel); if (b && e.timeStamp - pt > 800) flip(b); }); }
 // Redrawing removes the focused button, which sent keyboard users back to the top of the page: focus the button in the same place again.
 function held(root, fn) { const i = [...root.querySelectorAll('button')].indexOf(document.activeElement); fn(); if (i >= 0) root.querySelectorAll('button')[i]?.focus({ preventScroll: true }); }
+// W147: why a press on the server's side failed, for text that stays on the page. `maybe` = the request may still have arrived (its reply got lost), so nothing is claimed either way.
+function whyNot(e, no, maybe) { document.getElementById('toast').classList.remove('show'); return (maybe ? 'We can’t tell if ' + maybe : no) + '. ' + e.message + (/[.!?]$/.test(e.message) ? '' : '.'); }
+// The reason stays under the button that failed until the next press: sayAt(button) takes it away.
+function sayAt(b, t) { const o = b.nextElementSibling; if (o?.matches('.whynot')) o.remove(); if (t) { const p = el('p', { class: 'newans whynot', role: 'alert' }, t); b.after(p); p.scrollIntoView({ block: 'center' }); } }
 function land(sel) { const x = document.querySelector(sel); if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); } }
 
 function calendar(dates, onChange, tzOf) {
@@ -591,7 +595,7 @@ async function viewPoll(id, q, here) {
   // W146: a save that failed was told in a 2-second message only; then the page looked as if nothing had been pressed. The reason now stays in the bar until
   // a save works. No answer from the server = the save may still have arrived (its reply got lost), so the page does not claim either way.
   let failed = ''; const failMsg = el('p', { class: 'dup unsaved', role: 'alert' });
-  const notSaved = e => { failed = (e.maybe ? 'We can’t tell if your answer was saved. ' : 'Your answer was not saved. ') + e.message + (/[.!?]$/.test(e.message) ? '' : '.'); document.getElementById('toast').classList.remove('show'); updBar(); };
+  const notSaved = e => { failed = whyNot(e, 'Your answer was not saved', e.maybe && 'your answer was saved'); updBar(); };
   const trying = () => { failed = ''; failMsg.hidden = true; };
   async function send(n) {
     // W71: what was sent, noted before the wait: a time tapped while 'Saving…' is on is not saved, so the bar must not say so.
@@ -676,9 +680,9 @@ async function viewPoll(id, q, here) {
   let voted = (() => { try { return !isOrg && !!LS.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
   // W116: take an answer back. Only where the key of the last save is kept (this browser), so knowing a name is never enough. Works after the final time too.
-  const undoLine = () => { const n = ls('name'), key = ls('vkey'); let armed = false; return !key || !votes.some(v => v.name === n) ? '' : el('p', { class: 'hint rmv' }, 'You answered as ', asis(n), '. ', el('button', { type: 'button', class: 'linkb', onclick: async e => {
-    const b = e.currentTarget; if (!armed) { armed = true; b.textContent = 'Tap again to remove it'; return; } b.disabled = true;
-    try { await api('POST', '/api/polls/' + id + '/votes', { name: n, key }); } catch (x) { if (!goneNow(x)) { b.disabled = false; toast(x.message); } return; }
+  const undoLine = () => { const n = ls('name'), key = ls('vkey'); let armed = false, sent = false; return !key || !votes.some(v => v.name === n) ? '' : el('p', { class: 'hint rmv' }, 'You answered as ', asis(n), '. ', el('button', { type: 'button', class: 'linkb', onclick: async e => {
+    const b = e.currentTarget; if (!armed) { armed = true; b.textContent = 'Tap again to remove it'; return; } b.disabled = true; sayAt(b);
+    try { await api('POST', '/api/polls/' + id + '/votes', { name: n, key }); } catch (x) { if (!goneNow(x)) { sent ||= !x.said; b.disabled = false; sayAt(b, whyNot(x, 'Your answer was not removed', sent && 'your answer was removed')); } return; }
     ls('name', ''); ls('vkey', ''); ls('was', ''); if (!here()) return; dropDraft(); await render(); land('.pinfo h2'); toast('Your answer is removed'); } }, 'Remove my answer')); };
   // W140: a time on a public holiday where the guest is looked like any other day. Judged by the date shown, so it follows 'Times shown in'.
   const hday = s => isOff(tz, TZ.dateKey(s, tz)), holIn = () => 'public holiday in ' + zcity(tz);
@@ -716,7 +720,7 @@ async function viewPoll(id, q, here) {
     const msg = 'I can’t make “' + iso(poll.title) + '” on ' + zfull(poll.finalSlot, oz) + (oz === tz ? '' : ' (' + zfull(poll.finalSlot, tz) + ' for me)') + '. Could we find another time?\n' + BASE + '#/p/' + id;
     return el('div', { class: 'nocome' }, el('p', { class: 'hint' }, (mineNow || late ? '' : 'The organizer already picked this time, so the poll takes no more answers. ') + 'Can’t come? ', el('button', { type: 'button', class: 'linkb', style: 'margin-left:0', onclick: async () => {
       if (await copyOut(msg)) return toast('Copied. Send it to the organizer'); box.value = msg; box.hidden = false; box.focus(); box.select(); toast('This browser blocks copying. Copy the text below'); } }, 'Copy a message for the organizer')), box); };
-  const change = on => { chg = on; draw(); if (!on) return showFinal(); const h = document.querySelector('.chg'); h.scrollIntoView({ block: 'start' }); h.querySelector('button').focus({ preventScroll: true }); };
+  const change = on => { chg = on; news = ''; draw(); if (!on) return showFinal(); const h = document.querySelector('.chg'); h.scrollIntoView({ block: 'start' }); h.querySelector('button').focus({ preventScroll: true }); };
   // W56: one picker for the whole visit. A new one per redraw closed itself after every ◀ ▶ or map tap, and the next tap hit the time grid.
   const zpick = tzPicker(tz, z => { tz = z; ls('tz', z === MY_TZ && !NICK[z] ? '' : z + '|' + (NICK[z] || '')); draw(); });
   // W64: a marked time in a day column cut off by the edge of a phone is scrolled into view, from a column start and no further than needed.
@@ -793,20 +797,20 @@ async function viewPoll(id, q, here) {
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, failMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
   // Re-read answers before setting the final time; stop only when a new answer cannot make it, or (W128) when fewer people can: a guest took their answer back.
-  let news = '', busy = '', delSent = false;
+  let news = '', busy = '', delSent = false, finSent = false; // …Sent = a request went out and no answer came back: it may have worked
   const voteKey = v => v.name + '|' + [...v.slots].sort().join(',');
   async function pull() { const d = await api('GET', '/api/polls/' + id), was = votes, old = new Set(was.map(voteKey)); votes = d.votes; Object.assign(poll, d.poll); return [votes.filter(v => !old.has(voteKey(v))), was.filter(v => !votes.some(x => x.name === v.name))]; }
   // W72: while one pick is on its way the button says so and the others wait: a second pick used to replace the first without a word.
   async function finalize(s) {
-    if (busy) return; busy = s; draw(); const was = poll.finalSlot, yes = () => votes.filter(v => v.slots.includes(s)).length, had = yes();
+    if (busy) return; busy = s; news = ''; draw(); const was = poll.finalSlot, yes = () => votes.filter(v => v.slots.includes(s)).length, had = yes();
     try {
-      const [fresh, left] = await pull(); if (poll.finalSlot !== was || !up(s)) busy = '';
+      const [fresh, left] = await pull(); finSent = false; if (poll.finalSlot !== was || !up(s)) busy = '';
       const no = fresh.filter(v => !v.slots.includes(s)).map(v => v.name);
       if (poll.finalSlot !== was) { chg = false; toast(poll.finalSlot === s ? (was ? 'Final time changed ✓' : 'Final time set ✓') : was ? 'The final time was already changed' : 'A final time was already set'); draw(); return showFinal(); }
       if (!up(s)) { toast('That time has already passed'); return draw(); }
       if (no.length || yes() < had && left.length) { busy = ''; news = no.length ? ['New since you opened this page: ', no, ' can\'t make ' + zfmt(s, tz) + '. Nothing is set yet. Check the list, then pick again.'] : ['Since you opened this page, this answer was removed: ', left.filter(v => v.slots.includes(s)).map(v => v.name), '. Nothing is set yet.' + (votes.length ? ' Check the list, then pick again.' : '')]; draw(); land('.news'); return document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
-      poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; busy = ''; poll.finalSlot = s; chg = false; news = ''; try { LS.setItem('org_' + id, org); } catch {} toast(was ? 'Final time changed ✓' : 'Final time set ✓'); draw(); showFinal();
-    } catch (e) { busy = ''; if (goneNow(e) || refused(e)) return; draw(); toast(e.message); }
+      finSent = true; poll.closes = (await api('POST', '/api/polls/' + id + '/finalize', { orgToken: org, slot: s })).closes; finSent = false; busy = ''; poll.finalSlot = s; chg = false; news = ''; try { LS.setItem('org_' + id, org); } catch {} toast(was ? 'Final time changed ✓' : 'Final time set ✓'); draw(); showFinal();
+    } catch (e) { busy = ''; if (goneNow(e) || refused(e)) return; if (e.said) finSent = false; const d = was ? 'changed' : 'set'; news = [whyNot(e, 'The final time was not ' + d, finSent && 'the final time was ' + d), [], '']; draw(); land('.news'); document.querySelector('.news')?.scrollIntoView({ block: 'center' }); }
   }
   function refused(e) {
     if (!/not the organizer/i.test(e.message)) return false;
@@ -889,12 +893,12 @@ async function viewPoll(id, q, here) {
   function fixRow() {
     const get = k => { try { return sessionStorage.getItem(k + id) || ''; } catch { return ''; } }, form = get('form:'), old = get('old:'); let oldOrg = ''; try { oldOrg = old && LS.getItem('org_' + old) || ''; } catch {}
     const say = el('span', {}, 'This is the corrected poll. The first version still has its own link.');
-    const del = oldOrg && el('button', { type: 'button', class: 'chipb', onclick: async () => {
+    let sent = false; const del = oldOrg && el('button', { type: 'button', class: 'chipb', onclick: async () => {
       if (!del.dataset.armed) { del.dataset.armed = '1'; del.textContent = 'Tap again to delete it'; return; }
-      del.disabled = true;
+      del.disabled = true; sayAt(del); let post = false;
       try { const d = await api('GET', '/api/polls/' + old); // someone may have answered the first link meanwhile: never delete an answer nobody has seen
         if (d.votes.length) { say.textContent = 'The first version already has an answer (' + d.votes.map(v => v.name).join(', ') + '), so it was not deleted.'; del.replaceWith(el('a', { href: '#/p/' + old, class: 'chipb' }, 'Open it')); return; }
-        await api('POST', '/api/polls/' + old + '/delete', { orgToken: oldOrg }); } catch (x) { if (!x.gone) { del.disabled = false; return toast(x.message); } }
+        sent = false; post = true; await api('POST', '/api/polls/' + old + '/delete', { orgToken: oldOrg }); } catch (x) { if (!x.gone) { sent ||= post && !x.said; del.disabled = false; return sayAt(del, whyNot(x, 'The first version was not deleted', sent && 'the first version was deleted')); } }
       forget(old); try { sessionStorage.removeItem('old:' + id); } catch {} del.remove(); say.textContent = '✓ The first version is deleted. Only this link works now.';
     } }, 'Delete the first version');
     return [del ? el('p', { class: 'linkcue oldver', role: 'status' }, say, del) : '', votes.length || poll.finalSlot ? '' : el('p', { class: 'hint fixrow' }, 'Wrong name, city, day or hour? ', form ? el('button', { type: 'button', class: 'chipb', onclick: () => {
@@ -903,8 +907,8 @@ async function viewPoll(id, q, here) {
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
     // W72: 'gone' on a second try means the first one worked and only its reply was lost.
-    if (b.dataset.busy) return; b.dataset.busy = '1'; b.textContent = 'Deleting…'; const again = delSent; delSent = true;
-    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!(x.gone && again)) { if (!goneNow(x) && !refused(x)) { delete b.dataset.busy; b.textContent = 'Tap again to delete for everyone'; toast(x.message); } return; } }
+    if (b.dataset.busy) return; b.dataset.busy = '1'; b.textContent = 'Deleting…'; sayAt(b); const again = delSent;
+    try { await api('POST', '/api/polls/' + id + '/delete', { orgToken: org }); } catch (x) { if (!(x.gone && again)) { if (!goneNow(x) && !refused(x)) { delete b.dataset.busy; delSent ||= !x.said; b.textContent = 'Tap again to delete for everyone'; sayAt(b, whyNot(x, 'The poll was not deleted', delSent && 'the poll was deleted')); } return; } }
     forget(id); dropDraft(); toast('Poll deleted'); if (here()) location.hash = '#/';
   }
   // W66: a guest who comes back finds the times saved before; on a late day they used to start off the screen. Needs the page to be laid out first.
