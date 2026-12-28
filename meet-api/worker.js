@@ -9,6 +9,10 @@ async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new Text
 // W119 12-27: names and titles without characters nobody can see (pasted from chats and documents): 'Mina' + a zero-width space was a second Mina,
 // a name of only such characters was blank, and a cut through an emoji left '�'. Joiners inside a word stay (emoji, Persian). The SAME line is in meet/app.js.
 const tidy = (s, n) => { const f = t => t.replace(/^[\s\u200c\u200d]+|[\s\u200c\u200d]+$/g, ''); return f(f(String(s || '').normalize('NFC').replace(/[\u00ad\u034f\u115f\u1160\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\u2800\u3164\ufeff\uffa0]/g, '').replace(/[\s\p{Cc}]+/gu, ' ')).slice(0, n).replace(/\p{Cs}/gu, '')); };
+// W141 12-28: the reply to 'Create poll' can get lost after the poll was stored. The page then sends the same random form key again: link and organizer key are
+// computed from that key + the content, so the second try gets the SAME poll, not a twin nobody can delete. Only the usual hash is stored, never the form key.
+const ONCE = /^[a-z0-9]{20,40}$/;
+const from = async (n, ...a) => (await sha(JSON.stringify(a))).match(/../g).slice(0, n).map(h => ALPHA[parseInt(h, 16) % 31]).join('');
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DAY = 86400000;
 // W24 12-22: proof that this answer is yours, so a guest can fix a typo in their name. Names are public to everyone with the link, so a name alone
@@ -111,9 +115,11 @@ async function handle(req, env) {
       if (!Array.isArray(slots) || !slots.length || slots.length > 200 || !slots.every(realTime)) return err('Invalid slots');
       if (!slots.some(s => Date.parse(s) > now)) return err('These times have already passed');
       if (!Number.isInteger(duration) || duration % 15 || duration < 15 || duration > 240) return err('Invalid duration'); // UI stepper: 15-min steps up to 4 h
-      const pid = rid(12), org = rid(16), ref = REFS.has(body.ref) ? body.ref : null;
+      const ref = REFS.has(body.ref) ? body.ref : null;
       const otz = /^[A-Za-z0-9_\/+-]{1,40}$/.test(String(body.tz || '')) ? String(body.tz) : null; // organizer's zone: guests' final card shows the organizer's local time too
-      await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated,ref,tz) VALUES (?,?,?,?,?,NULL,?,?,?,?)').bind(pid, title, JSON.stringify(slots), duration, await sha(org), now, now, ref, otz).run();
+      const same = typeof body.once === 'string' && ONCE.test(body.once) && [body.once, title, slots, duration, otz], pid = same ? await from(12, 'id', ...same) : rid(12), org = same ? await from(16, 'org', ...same) : rid(16), hash = await sha(org);
+      const put = await env.DB.prepare('INSERT INTO polls (id,title,slots,duration,org_hash,final_slot,created,updated,ref,tz) VALUES (?,?,?,?,?,NULL,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(pid, title, JSON.stringify(slots), duration, hash, now, now, ref, otz).run();
+      if (put?.meta?.changes === 0 && (await env.DB.prepare('SELECT org_hash FROM polls WHERE id=?').bind(pid).first())?.org_hash !== hash) return err('Please try again', 503); // someone else's poll has this id: never hand out a key that does not fit
       return json({ id: pid, orgToken: org });
     }
     if (!id) return err('Not found', 404);

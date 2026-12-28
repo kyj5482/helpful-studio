@@ -264,7 +264,7 @@ const offMemo = {}, isOff = (z, d) => offMemo[z + d] ??= (() => { const y = +d.s
   return (subDays(y).includes(d) && SUBZ.test(z)) || (nzDays(y).includes(d) && z === 'Pacific/Auckland') || natDays(y).some(x => x[0] === d && has(x[1])) || (md === '01-01' || md === '12-25' && !has('jp')) && Object.keys(NATZ).some(has); })();
 function viewHome() {
   noNicks();
-  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '';
+  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '', once = rid(20), sent = false; // W141: `once` = random key of this form; a second try of the same form gets the same poll
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
     const tzp = pq.get('tz'); if (tzp && okz(tzp)) st.tz = CANON[tzp] || tzp;
@@ -276,10 +276,10 @@ function viewHome() {
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   // W69: a phone drops a tab in the background, and a reload threw the half-made poll away. The unfinished form is kept in this tab only (sessionStorage) and comes back on the same address.
-  const at = 'draft:' + location.hash.replace(/^#\/?$/, ''), dropDraft = () => { try { sessionStorage.removeItem(at); } catch {} }, snap = () => JSON.stringify({ fix: fixes, tz: st.tz, guests: st.guests, step: st.step, dur: st.dur, allHours: st.allHours, touched: st.touched, dates: [...st.dates].sort(), avail: st.touched ? [...st.avail].sort() : [], title: title.value, nick: [st.tz, ...st.guests].map(z => [z, NICK[z] || '']) });
+  const at = 'draft:' + location.hash.replace(/^#\/?$/, ''), dropDraft = () => { try { sessionStorage.removeItem(at); } catch {} }, snap = () => JSON.stringify({ once, fix: fixes, tz: st.tz, guests: st.guests, step: st.step, dur: st.dur, allHours: st.allHours, touched: st.touched, dates: [...st.dates].sort(), avail: st.touched ? [...st.avail].sort() : [], title: title.value, nick: [st.tz, ...st.guests].map(z => [z, NICK[z] || '']) });
   let back = null; try { const d = JSON.parse(sessionStorage.getItem(at)); if (d && ZINFO[d.tz] && d.guests.every(z => ZINFO[z])) {
     const today = TZ.dateKey(new Date().toISOString(), d.tz), on = d.dates.filter(x => x >= today), av = d.avail.filter(k => on.includes(k.split('|')[0]));
-    Object.assign(st, { tz: d.tz, guests: d.guests, step: d.step, dur: d.dur, allHours: d.allHours, touched: d.touched && on.length > 0, avail: new Set(av) }); again = d.title; fixes = d.fix || ''; d.nick.forEach(([z, n]) => { if (n) NICK[z] = n; else delete NICK[z]; }); back = on; } } catch {}
+    Object.assign(st, { tz: d.tz, guests: d.guests, step: d.step, dur: d.dur, allHours: d.allHours, touched: d.touched && on.length > 0, avail: new Set(av) }); again = d.title; fixes = d.fix || ''; once = d.once || once; d.nick.forEach(([z, n]) => { if (n) NICK[z] = n; else delete NICK[z]; }); back = on; } } catch {}
   const fromLink = !back && st.guests.length > 0;
   const title = el('input', { type: 'text', placeholder: 'Optional — e.g. Project kickoff', maxLength: 120, dir: 'auto', id: 'title', value: again, 'aria-label': 'Meeting name (optional)' });
   const summary = el('p', { class: 'hint' }), miss = el('p', { class: 'anote miss', role: 'status', hidden: true }), many = el('div', { class: 'anote miss many', role: 'status', hidden: true }), wknd = miss.cloneNode(), msg = el('p', { class: 'err', role: 'alert' });
@@ -455,8 +455,8 @@ function viewHome() {
     msg.textContent = ''; const fail = t => { msg.textContent = t; go.classList.remove('shake'); void go.offsetWidth; go.classList.add('shake'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if (!st.dates.size) return fail('Tap at least one day on the calendar.');
     const s = slotsList(); if (!s.length) return fail(missing(s.on) || 'Mark at least one time you can meet in the grid.'); if (s.length > MAXS) return fail('Too many times for one poll. See the note above.');
-    go.disabled = true; go.textContent = 'Creating…';
-    try { const r = await api('POST', '/api/polls', { title: tidy(title.value, 120) || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests].map(zkeep))); } catch {} MYP.put({ id: r.id, title: tidy(title.value, 120) || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests.map(zkeep), ...zread('recentGuests').map(x => x[1] ? x.join('|') : x[0])].filter((x, i, a) => a.findIndex(y => y.split('|')[0] === x.split('|')[0]) === i).slice(0, 6))); } catch {} try { sessionStorage.setItem('form:' + r.id, snap()); if (fixes) sessionStorage.setItem('old:' + r.id, fixes); } catch {} try { const g = fixes && LS.getItem('guests_' + fixes); if (g) LS.setItem('guests_' + r.id, g); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
+    go.disabled = true; go.textContent = 'Creating…'; sent = true; try { sessionStorage.setItem(at, snap()); } catch {}
+    try { const r = await api('POST', '/api/polls', { once, title: tidy(title.value, 120) || defTitle(), slots: s, duration: st.dur, tz: st.tz, ...(LAND_REF ? { ref: LAND_REF } : {}) }); stepBeacon('meet_share'); try { LS.setItem('org_' + r.id, r.orgToken); if (st.tz !== MY_TZ) LS.setItem('tz_' + r.id, st.tz + '|' + (NICK[st.tz] || '')); } catch {} try { if (st.guests.length) LS.setItem('zones_' + r.id, JSON.stringify([st.tz, ...st.guests].map(zkeep))); } catch {} MYP.put({ id: r.id, title: tidy(title.value, 120) || 'Meeting', org: true }); try { LS.setItem('recentGuests', JSON.stringify([...st.guests.map(zkeep), ...zread('recentGuests').map(x => x[1] ? x.join('|') : x[0])].filter((x, i, a) => a.findIndex(y => y.split('|')[0] === x.split('|')[0]) === i).slice(0, 6))); } catch {} try { sessionStorage.setItem('form:' + r.id, snap()); if (fixes) sessionStorage.setItem('old:' + r.id, fixes); } catch {} try { const g = fixes && LS.getItem('guests_' + fixes); if (g) LS.setItem('guests_' + r.id, g); } catch {} if (!gridBox.isConnected) { try { sessionStorage.removeItem(at); } catch {} return toast('Your poll is ready: see “Your polls on this device” on the start page'); } keepDraft = null; dropDraft(); location.hash = '#/p/' + r.id + '?o=' + r.orgToken; }
     catch (e) { fail(e.message); go.disabled = false; go.textContent = 'Create poll →'; }
   } }, 'Create poll →');
   const card4 = trackStep(el('div', { class: 'card', id: 'hours' }, el('h2', {}, el('span', { class: 'n' }, '4'), 'When can YOU meet?'), gridBox), 'meet_s4');
@@ -477,7 +477,7 @@ function viewHome() {
   const onShow = () => { if (!root.isConnected) return document.removeEventListener('visibilitychange', onShow); if (document.hidden) return;
     if ([...gridBox.querySelectorAll('.ac[data-k]')].some(b => { const [d, t] = b.dataset.k.split('|'); return cellMs(d, +t) === null; })) { drawGrid(); countUpd(); } cal.redraw(); };
   document.addEventListener('visibilitychange', onShow);
-  drawG(); const fresh = back ? '' : snap(); keepDraft = () => { try { const s = snap(); s === fresh ? dropDraft() : sessionStorage.setItem(at, s); } catch {} };
+  drawG(); const fresh = back ? '' : snap(); keepDraft = () => { try { const s = snap(); s === fresh && !sent ? dropDraft() : sessionStorage.setItem(at, s); } catch {} };
   return root;
 }
 
@@ -890,7 +890,7 @@ async function viewPoll(id, q, here) {
       forget(old); try { sessionStorage.removeItem('old:' + id); } catch {} del.remove(); say.textContent = '✓ The first version is deleted. Only this link works now.';
     } }, 'Delete the first version');
     return [del ? el('p', { class: 'linkcue oldver', role: 'status' }, say, del) : '', votes.length || poll.finalSlot ? '' : el('p', { class: 'hint fixrow' }, 'Wrong name, city, day or hour? ', form ? el('button', { type: 'button', class: 'chipb', onclick: () => {
-      try { sessionStorage.setItem('draft:', JSON.stringify({ ...JSON.parse(form), fix: id })); } catch {} location.hash = '#/'; scrollTo(0, 0); } }, 'Fix it') : againLink())];
+      try { sessionStorage.setItem('draft:', JSON.stringify({ ...JSON.parse(form), once: '', fix: id })); } catch {} location.hash = '#/'; scrollTo(0, 0); } }, 'Fix it') : againLink())];
   }
   async function delPoll(e) {
     const b = e.currentTarget; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete for everyone'; return; }
