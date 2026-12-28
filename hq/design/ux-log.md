@@ -1,6 +1,3 @@
-- 2026-12-28 04:15 UTC QA/W141: the organizer presses 'Create poll', the connection drops before the reply, and they press again, 390 + 1000 (screenshots read, local build):
-  Leak: two polls; the first had a title and times on our server that nobody could delete for 30 days. Same after a reload while 'Creating…' and in a copied tab.
-  Fix: the same form gives the same poll and the same organizer key. Guard: onepoll.playwright.js (FAIL on old LIVE). Open: a form changed after the lost reply makes a second poll.
 - 2026-12-28 07:10 UTC DISTRIBUTION/W144: the organizer in Los Angeles picks a final time with a Tokyo guest, 390 + 1000 (screenshots read, local build):
   Leak: Wed Feb 10, 4 PM looked like any other time, though it is Feb 11, a public holiday, in Tokyo; the final card was silent too.
   Fix: '📅 Public holiday in Tokyo' under that time and on the final card. Guard: pickholiday.playwright.js (FAIL on old LIVE). Open: the ranking and the copied texts (chat, .ics, email) do not use holidays.
@@ -16,3 +13,6 @@
 - 2026-12-28 12:12 UTC DISTRIBUTION/W148: create a poll, Back, Forward, the same poll in a second tab, 390 (LIVE page, mock API); 390 + 1000 screenshots read (local build):
   Leak: the tab, bookmark and history entry of every poll read 'Overlap — Find a Meeting Time…', the same as the start page.
   Fix: '<poll name> · Overlap'; no guest name in it. Guard: tabtitle.playwright.js (FAIL on old LIVE). Back brings the whole form back: no bug.
+- 2026-12-28 13:24 UTC PRODUCT/W149: organizer and guest open the poll after the meeting, 390 + 1000 (organizer screenshots read, local build):
+  Leak: the page still said 'Final time' with calendar buttons; the organizer had no button for the next poll once a guest had replied.
+  Fix: 'This meeting is over' + 'Make a new poll' with name, length and cities. Guard: over.playwright.js (FAIL on old LIVE). Open: invited guest names are not carried over.
