@@ -57,7 +57,7 @@ const { chromium } = require('playwright');
     const gz = await p.$$eval('.best li .gz', a => a.map(x => x.textContent.replace(/\u00a0/g, ' ')));
     ok(gz.length && gz.every(t => /^Berlin \S/.test(t) && !/Seoul/.test(t)), vw + 'px best times list guest-city local time, not the viewer\'s own (' + gz[0] + ')');
     ok(/🌙/.test(gz[0]), vw + 'px night hour for a guest city is marked 🌙 (' + gz[0] + ')');
-    const em = await p.inputValue('textarea[readonly]');
+    const em = await p.inputValue('details:has(> summary:text-is("Preview email HTML")) textarea');
     ok(/Seoul: /.test(em) && /Berlin: /.test(em) && !/New York|Los Angeles/.test(em), vw + 'px email snippet uses the poll\'s guest cities (Seoul+Berlin), not fixed US/UK zones');
     await p.click('summary:has-text("Personal emails per guest")');
     await p.fill('textarea[aria-label^="Guest names"]', 'Mina\nTom\nAna');
