@@ -1,4 +1,3 @@
-- 2026-12-27 19:16 UTC QA/W132: a visitor has the world clock open in two tabs, 390 + 1000 (screenshots read, local build):
   Leak: a city or name added in one tab was erased by the next change in the other.
   Fix: tabs follow each other at once; typing a name is not disturbed. Guard: twoclocks.playwright.js (FAIL on old LIVE). Open: the poll form in two tabs not walked.
 - 2026-12-27 22:13 UTC DISTRIBUTION/W134: an organizer has Overlap open in two tabs, 390 + 1000 (screenshots read, local build):
@@ -10,3 +9,4 @@
 - 2026-12-28 00:05 UTC QA/W137: the organizer taps 'Fix it' after typing guest names, 390 + 1000 (screenshots read, local build):
   Leak: the corrected poll started with an empty guest list, and deleting the first version erased the names for good.
   Fix: the names move along, list open, one personal email per guest. Guard: fixpoll.playwright.js (FAIL on old LIVE). Open: personal links already sent for the first version still lead there.
+- 2026-12-28 00:55 UTC GROWTH W138: guides 30, 31, 32, 35 corrected (text only). Guide 35 at 390 px and guide 32 at 1000 px read: clean; the four pages have no sideways scroll at 390 or 1000.
