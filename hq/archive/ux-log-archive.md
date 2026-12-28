@@ -783,3 +783,9 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 08:12 UTC PRODUCT/W145: the organizer in Los Angeles sends the invite and the final time to a Tokyo guest, 390 + 1000 (screenshots read, local build):
   Leak: the page warned of the holiday on Feb 11 in Tokyo, but the email, the chat text and the calendar entry did not.
   Fix: '(public holiday)' after that city's time in all four. Guard: textholiday.playwright.js (FAIL on old LIVE). Open: the ranking of best times does not use holidays; not tried in real Gmail or Outlook.
+- 2026-12-28 09:15 UTC QA/W146: a guest saves, the server refuses (poll full, too many requests) or the reply is lost, 390 + 1000 (one screenshot read per width, local build):
+  Leak: the reason faded after 1.8 s; then 'does this work for you?' stood there as if nothing had been pressed.
+  Fix: the reason stays above the name field until a save works. Guard: notsaved.playwright.js (FAIL on old LIVE). Open: the organizer's failed final time / delete.
+- 2026-12-28 11:15 UTC GROWTH/W147: the organizer picks the final time or deletes the poll, a guest removes an answer, and the server refuses or the reply is lost, 390 + 1000 (screenshots read, local build):
+  Leak: the reason faded after 1.8 s; then the button stood there as if nothing had been pressed.
+  Fix: the reason stays next to the button until the next press; 'We can't tell' when the reply was lost. Guard: orgfail.playwright.js (FAIL on old LIVE).
