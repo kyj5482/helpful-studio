@@ -1,5 +1,3 @@
-- 2026-12-27 17:15 UTC DISTRIBUTION+ANALYTICS: W130, guests pasted from an email's To line are read as people, no address in a link; LIVE 118/119 incl. two-minute PASS (hubphone once missed a page's content, alone PASS).
-- 2026-12-27 18:20 UTC PRODUCT: W131, a typed guest city keeps its name in the email, on the final card and after a reload, and no longer leaks into the next poll; LIVE 120/120 incl. two-minute PASS.
 - 2026-12-27 19:16 UTC QA/TRUST: W132, the world clock in two tabs no longer loses cities or names; LIVE 121/121 incl. two-minute PASS.
 - 2026-12-27 19:56 UTC PLANNER: short check, §67 stands (DAU 0, gap 10,000, no prune, no new ask); docs only, two-minute PASS LIVE.
 - 2026-12-27 21:10 UTC GROWTH: W133, wrong shared-hour and clock-change sentences fixed in guides 28, 33, 36, 38 and guarded; LIVE 121/121 incl. two-minute PASS.
@@ -11,3 +9,4 @@
 - 2026-12-28 03:25 UTC PRODUCT (02:55 fire): W140, a guest sees which offered days are a public holiday where they are; LIVE 125/125 incl. two-minute PASS.
 - 2026-12-28 04:16 UTC QA (03:55 fire): W141, 'Create poll' pressed again after a lost reply gives the same poll; LIVE 126/126 incl. two-minute PASS.
 - 2026-12-28 05:00 UTC PLANNER (04:55 fire): PLAN §68, extension stores rejected with store numbers, rule for 01-11 written in advance (W142); docs only, LIVE two-minute PASS.
+- 2026-12-28 06:14 UTC GROWTH (05:55 fire): W143, Ramadan hours, Sharjah week, Friday prayer time and Tel Aviv exchange week corrected in the Middle East guide; LIVE 126/126 incl. two-minute PASS.
