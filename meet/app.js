@@ -51,11 +51,11 @@ const mock = { load() { try { return JSON.parse(LS.getItem('meetMock') || '{}');
 async function api(method, path, body) {
   if (window.MEET_API) {
     // A lost connection or a server error is not a missing poll: e.gone is set only for a real 404.
-    const no = (m, gone) => Object.assign(new Error(m), { gone });
+    const no = (m, gone, said) => Object.assign(new Error(m), { gone, said }); // said = the server itself refused, so nothing was stored
     // W71: a stalled connection never answered and never failed: 'Saving…' stayed for minutes on a dead button. 20 s, then say so.
     const ac = new AbortController(), late = setTimeout(() => ac.abort(), 20000), slow = () => ac.signal.aborted && no('This is taking too long. Check your internet and try again.');
     let r, j; try { r = await fetch(window.MEET_API + path, { method, signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); j = await r.json().catch(() => null); } catch { throw slow() || no('No connection to our server. Check your internet and try again.'); } finally { clearTimeout(late); }
-    if (!j && slow()) throw slow(); if (!r.ok || !j) throw no(j && j.error || 'Our server had a problem. Please try again in a minute.', r.status === 404); return j;
+    if (!j && slow()) throw slow(); if (!r.ok || !j) throw no(j && j.error || 'Our server had a problem. Please try again in a minute.', r.status === 404, !!j && r.status < 500); return j;
   }
   const db = mock.load(); const m = path.match(/^\/api\/polls(?:\/([a-z0-9]+))?(?:\/(votes|finalize|delete))?$/);
   if (method === 'POST' && !m[1]) { const id = rid(12), org = rid(16); db[id] = { poll: { id, title: body.title, slots: body.slots, duration: body.duration, finalSlot: null, orgTz: body.tz || null }, org, votes: {} }; mock.save(db); return { id, orgToken: org }; }
@@ -588,9 +588,14 @@ async function viewPoll(id, q, here) {
   // W24: a new name in the box is either a typo fix (the old answer moves) or a second person on this device (both stay): the guest says which.
   let mode = ''; const fixFrom = () => { const o = ls('name'), n = tidy(name.value, 40); return mode !== 'add' && n && o && n !== o && !(notMe && o === asName) && !(o === before && n === q.get('as')) && ls('vkey') && votes.some(v => v.name === o) ? o : ''; };
   const fixTxt = el('span'), fixMsg = el('p', { class: 'dup fix', role: 'status' }, fixTxt, ' ', el('button', { type: 'button', class: 'linkb', onclick: () => { mode = 'add'; saveBtn.click(); } }, 'Someone else? Add them too'));
+  // W146: a save that failed was told in a 2-second message only; then the page looked as if nothing had been pressed. The reason now stays in the bar until
+  // a save works. No answer from the server = the save may still have arrived (its reply got lost), so the page does not claim either way.
+  let failed = ''; const failMsg = el('p', { class: 'dup unsaved', role: 'alert' });
+  const notSaved = e => { failed = (e.maybe ? 'We can’t tell if your answer was saved. ' : 'Your answer was not saved. ') + e.message + (/[.!?]$/.test(e.message) ? '' : '.'); document.getElementById('toast').classList.remove('show'); updBar(); };
+  const trying = () => { failed = ''; failMsg.hidden = true; };
   async function send(n) {
     // W71: what was sent, noted before the wait: a time tapped while 'Saving…' is on is not saved, so the bar must not say so.
-    const sent = sig(), times = [...mine], z = tz === MY_TZ ? RAW_TZ : tz, o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: z, slots: times, ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) });
+    const sent = sig(), times = [...mine], z = tz === MY_TZ ? RAW_TZ : tz, o = ls('name'), key = ls('vkey'), r = await api('PUT', '/api/polls/' + id + '/votes', { name: n, tz: z, slots: times, ...(key && (o === n || mode === 'fix') ? { was: o, key } : {}) }).catch(e => { e.maybe = !e.said && !e.gone; throw e; });
     theirs = []; if (r.renamed) ls('was', o); else if (notMe && n !== asName && o !== asName) ls('was', asName); ls('name', n); ls('vkey', r.key || '');
     const kept = mode === 'fix' && !r.renamed ? o : ''; mode = '';
     // The answer is on the server now. If only the re-read fails, show it from here instead of an error.
@@ -659,14 +664,14 @@ async function viewPoll(id, q, here) {
     if ((quick === 'ask' || quick === 'had') && !preUp.some(up)) quick = '';
     draw(); if (bar.contains(f)) f.focus({ preventScroll: true }); return p.length;
   }
-  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = tidy(name.value, 40); if (!n) { name.focus(); return toast('Enter your name first'); } cut = lapse(); if (cut && !mine.size) return toast(LATE); if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
+  const saveBtn = el('button', { type: 'button', class: 'big', onclick: async () => { const kb = bar.contains(document.activeElement); let n = tidy(name.value, 40); if (!n) { name.focus(); return toast('Enter your name first'); } cut = lapse(); if (cut && !mine.size) return toast(LATE); if (!mine.size && !noneArm) { noneArm = true; updBar(); return toast('No times picked. Tap again to tell the organizer none work.'); } noneArm = false; mode ||= fixFrom() ? 'fix' : 'add'; trying(); saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try {
       if (dupFor === n) n = dupName;
       else if (!isMe(n)) {
         const vs = (await api('GET', '/api/polls/' + id)).votes, v = seek(vs, n);
         if (v && !(mode === 'fix' && v.name === ls('name'))) { if (isMe(v.name)) n = v.name; else { votes = vs; dupName = v.name; dupFor = n; saveBtn.disabled = false; return updBar(); } }
       }
-      name.value = n; await send(n); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) { saveBtn.disabled = false; return; } toast(e.message); } saveBtn.disabled = false; draw(); if (kb) saveBtn.focus({ preventScroll: true }); } }, 'Save my times');
+      name.value = n; await send(n); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) { saveBtn.disabled = false; return; } notSaved(e); } saveBtn.disabled = false; draw(); if (kb) saveBtn.focus({ preventScroll: true }); } }, 'Save my times');
   // Voter → organizer loop: after answering (or once a time is final) a guest sees one quiet link to start their own poll; attribution stays the session's 'invite' word.
   let voted = (() => { try { return !isOrg && !!LS.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
@@ -685,8 +690,8 @@ async function viewPoll(id, q, here) {
     const picks = pre.map(i => poll.slots[i]).filter(up);
     if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, el('span', {}, '✓ Saved, ', asis(ls('name') || asName))), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
     if (quick === 'had') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, el('span', {}, '✓ Already saved, ', asis(asName))), el('p', {}, 'You said yes to:'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration))))), el('p', { class: 'hint' }, 'Changed your mind? Change your times below and press Save.'), notYou());
-    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { cut = lapse(); if (!picks.some(up)) return toast(LATE); const n = tidy(name.value, 40); if (n && n !== asName) { notMe = true; quick = ''; picks.filter(up).forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ yes.disabled = true; yes.textContent = 'Saving…'; picks.filter(up).forEach(s => mine.add(s));
-      try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
+    const yes = el('button', { type: 'button', class: 'big', onclick: async () => { cut = lapse(); if (!picks.some(up)) return toast(LATE); const n = tidy(name.value, 40); if (n && n !== asName) { notMe = true; quick = ''; picks.filter(up).forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ trying(); yes.disabled = true; yes.textContent = 'Saving…'; picks.filter(up).forEach(s => mine.add(s));
+      try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; notSaved(e); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); showMine(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asis(asName), ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : '', hday(s) ? el('span', { class: 'qn' }, ' 📅 ' + holIn()) : ''))),
@@ -695,7 +700,7 @@ async function viewPoll(id, q, here) {
   // Quick card flags night picks, so nobody one-taps a midnight answer unnoticed.
   // 12-18: native confirm() on an empty save → in-app two-tap (no default-looking dialogs; guests who can make none still answer).
   // Organizer sees the name/save bar only after tapping a time (else a 2nd primary CTA next to 'Copy guest link').
-  function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === tidy(name.value, 40) && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.replaceChildren(asis(dupName), ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'); } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.replaceChildren(...(fx ? ['You answered as ', asis(fx), '. Fixing your name keeps one answer.'] : [])); fixMsg.hidden = !fx; saveBtn.textContent = done ? (mine.size || isOrg || seek(votes, name.value)?.slots.length ? 'Saved ✓' : 'Saved ✓ None work') : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
+  function updBar() { if (mine.size) noneArm = false; bar.classList.toggle('orgidle', isOrg && !mine.size && !savedSig && !noneArm && !failed); const done = savedSig && savedSig === sig(); saveBtn.classList.toggle('saved', !!done); const dup = !done && dupFor && dupFor === tidy(name.value, 40) && !isMe(dupName); if (dup) { const k = seek(votes, dupName).slots.filter(up).length; dupTxt.replaceChildren(asis(dupName), ' already answered this poll (' + (k || 'no') + ' time' + (k === 1 ? '' : 's') + ').'); } else dupTxt.textContent = ''; dupMsg.hidden = !dup; const fx = !done && !dup && fixFrom(); fixTxt.replaceChildren(...(fx ? ['You answered as ', asis(fx), '. Fixing your name keeps one answer.'] : [])); fixMsg.hidden = !fx; failMsg.hidden = !failed || !!done; if (failMsg.textContent !== failed) failMsg.textContent = failed; saveBtn.textContent = done ? (mine.size || isOrg || seek(votes, name.value)?.slots.length ? 'Saved ✓' : 'Saved ✓ None work') : dup ? 'Replace that answer' : noneArm ? 'None work · tap to save' : fx ? 'Fix my name' : mine.size ? 'Save ' + mine.size + ' time' + (mine.size > 1 ? 's' : '') : 'Save my times'; }
   // Final-time text shared by chat copy, .ics and Google Calendar: everyone's zones + the poll link (attendees can re-check; new organizers discover Overlap).
   function zcity(z) { return NICK[z] || (ZINFO[z] && ZINFO[z].city) || zname(z); }
   function finalZones() {
@@ -785,7 +790,7 @@ async function viewPoll(id, q, here) {
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       undoLine(), ownCard());
     if (wasX) grid.scrollLeft = wasX;
-    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
+    const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, failMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
   // Re-read answers before setting the final time; stop only when a new answer cannot make it, or (W128) when fewer people can: a guest took their answer back.
   let news = '', busy = '', delSent = false;
