@@ -1,6 +1,3 @@
-- 2026-12-28 03:25 UTC PRODUCT/W140: a Tokyo guest answers a Los Angeles organizer's poll that includes Feb 11, a holiday in Tokyo, 390 + 1000 (screenshots read, local build):
-  Leak: the holiday looked like any other day, in the list and on the one-tap card.
-  Fix: '📅 holiday' under the day + 'public holiday in Tokyo' on the card; other guests see nothing extra. Guard: ownholiday.playwright.js (FAIL on old LIVE). Open: the organizer's best-times list does not name holidays.
 - 2026-12-28 04:15 UTC QA/W141: the organizer presses 'Create poll', the connection drops before the reply, and they press again, 390 + 1000 (screenshots read, local build):
   Leak: two polls; the first had a title and times on our server that nobody could delete for 30 days. Same after a reload while 'Creating…' and in a copied tab.
   Fix: the same form gives the same poll and the same organizer key. Guard: onepoll.playwright.js (FAIL on old LIVE). Open: a form changed after the lost reply makes a second poll.
@@ -16,3 +13,6 @@
 - 2026-12-28 11:15 UTC GROWTH/W147: the organizer picks the final time or deletes the poll, a guest removes an answer, and the server refuses or the reply is lost, 390 + 1000 (screenshots read, local build):
   Leak: the reason faded after 1.8 s; then the button stood there as if nothing had been pressed.
   Fix: the reason stays next to the button until the next press; 'We can't tell' when the reply was lost. Guard: orgfail.playwright.js (FAIL on old LIVE).
+- 2026-12-28 12:12 UTC DISTRIBUTION/W148: create a poll, Back, Forward, the same poll in a second tab, 390 (LIVE page, mock API); 390 + 1000 screenshots read (local build):
+  Leak: the tab, bookmark and history entry of every poll read 'Overlap — Find a Meeting Time…', the same as the start page.
+  Fix: '<poll name> · Overlap'; no guest name in it. Guard: tabtitle.playwright.js (FAIL on old LIVE). Back brings the whole form back: no bug.

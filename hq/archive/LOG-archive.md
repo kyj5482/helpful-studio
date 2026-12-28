@@ -293,3 +293,4 @@
 - 2026-12-27 21:10 UTC GROWTH: W133, wrong shared-hour and clock-change sentences fixed in guides 28, 33, 36, 38 and guarded; LIVE 121/121 incl. two-minute PASS.
 - 2026-12-27 22:13 UTC DISTRIBUTION: W134, Overlap in two tabs no longer erases guest names and the poll list follows; LIVE 122/122 incl. two-minute PASS.
 - 2026-12-27 23:27 UTC PRODUCT: W135, a mistake seen right after creating a poll can be fixed without starting over; W136, a second tab no longer overwrites guest names being typed; LIVE after the deploys 123/123 incl. two-minute PASS.
+- 2026-12-28 00:10 UTC QA (23:55 fire): W137, guest names move to the corrected poll after 'Fix it'; LIVE 123/123 incl. two-minute PASS.
