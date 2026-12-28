@@ -242,6 +242,26 @@ const FITNAME = ['night', 'early/late', 'comfortable'];
 const durFmt = m => (m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min');
 let keepDraft = null;
 document.addEventListener('visibilitychange', () => { if (document.hidden) keepDraft?.(); }); addEventListener('pagehide', () => keepDraft?.());
+// UK/AU/NZ move weekend holidays to the next Mon/Tue; only when such a guest is in the poll. Not Ireland (its law does not).
+const SUBZ = /^(Europe\/London$|Australia\/|Pacific\/Auckland$)/;
+const subDays = y => { const wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay(), f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), o = [];
+  const pair = (m, a, w) => { if (w === 6) o.push(f(m, a + 2), f(m, a + 3)); else if (w === 0) o.push(f(m, a + 2)); else if (w === 5) o.push(f(m, a + 3)); };
+  pair(12, 25, wd(12, 25)); const j = wd(1, 1); if (j === 6) o.push(f(1, 3)); else if (j === 0) o.push(f(1, 2)); return o; };
+// 12-15c QA: NZ also keeps Jan 2 (Day after New Year's Day), Mondayised: 2027 Jan 2 Sat → Mon Jan 4 off in Auckland only.
+const nzDays = y => { const j = new Date(Date.UTC(y, 0, 1)).getUTCDay(), f = d => y + '-01-0' + d; return j >= 1 && j <= 4 ? [f(2)] : j === 5 ? [f(4)] : j === 6 ? [f(4)] : [f(3)]; };
+// One-country days that break cross-zone meetings; only named when such a guest is in the poll. Yearly rules cover Jan–Feb;
+// N[year] lists the rest (12-22 W14: gov.uk, Japan Cabinet Office, nsw.gov.au, Korean 2027 almanac). US Columbus/Veterans Day left out: most companies work.
+const natDays = y => { const f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  const mon = (m, n) => 1 + (8 - wd(m, 1)) % 7 + 7 * (n - 1), mz = (m, d) => { const w = wd(m, d); return f(m, w === 6 ? d + 2 : w === 0 ? d + 1 : d); }, js = d => f(2, wd(2, d) ? d : d + 1);
+  const N = { 2027: { us: '0531 0618 0705 0906 1125 1126', ca: '0326 0524 0701 0906 1011', uk: '0326 0329 0503 0531 0830', jp: '0322 0429 0503 0504 0505 0719 0811 0920 0923 1011 1103 1123',
+    kr: '0208 0209 0301 0503 0505 0513 0719 0816 0914 0915 0916 1004 1011 1227', au: '0326 0329', syd: '0426 1004', kb: '0614', nz: '0326 0329 0426 0607 0625 1025', gf: '0326', em: '0329' } }[y] || {};
+  return [[f(1, mon(1, 2)), 'jp'], [f(1, mon(1, 3)), 'us'], [mz(1, 26), 'au'], [mz(2, 6), 'nz'], [js(11), 'jp'], [f(2, mon(2, 3)), 'us'], [f(2, mon(2, 3)), 'ca'], [js(23), 'jp'],
+    ...Object.keys(N).flatMap(c => N[c].split(' ').map(k => [y + '-' + k.slice(0, 2) + '-' + k.slice(2), c]))]; };
+const NATZ = { us: /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*)|Pacific\/Honolulu)$/, ca: /^America\/(Toronto|Edmonton|Vancouver|Regina|Winnipeg|Halifax)$/, jp: /^Asia\/Tokyo$/, au: /^Australia\//, nz: /^Pacific\/Auckland$/,
+  uk: /^Europe\/London$/, kr: /^Asia\/Seoul$/, syd: /^Australia\/Sydney$/, kb: /^Australia\/(Sydney|Melbourne)$/, gf: /^Europe\/(Berlin|Zurich|Stockholm|Copenhagen|Oslo)$/, em: /^Europe\/(Dublin|Paris|Berlin|Zurich|Stockholm|Copenhagen|Oslo|Amsterdam|Brussels|Rome|Vienna|Warsaw)$/ };
+// Is this date (on the guest's own calendar) a day off there, whichever list it comes from? Dec 25 and Jan 1 count where they are public holidays (Japan works on Dec 25).
+const offMemo = {}, isOff = (z, d) => offMemo[z + d] ??= (() => { const y = +d.slice(0, 4), md = d.slice(5), has = r => NATZ[r].test(z);
+  return (subDays(y).includes(d) && SUBZ.test(z)) || (nzDays(y).includes(d) && z === 'Pacific/Auckland') || natDays(y).some(x => x[0] === d && has(x[1])) || (md === '01-01' || md === '12-25' && !has('jp')) && Object.keys(NATZ).some(has); })();
 function viewHome() {
   noNicks();
   const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '';
@@ -285,26 +305,6 @@ function viewHome() {
   // Holiday note (12-15): 'Next week' in late Dec silently included Dec 25 → guests can't attend. Widely observed days only; one tap skips them.
   const HOL = { '12-25': 'Dec 25', '12-26': 'Dec 26', '01-01': 'Jan 1' };
   const holn = el('p', { class: 'holn', 'aria-live': 'polite' });
-  // UK/AU/NZ move weekend holidays to the next Mon/Tue; only when such a guest is in the poll. Not Ireland (its law does not).
-  const SUBZ = /^(Europe\/London$|Australia\/|Pacific\/Auckland$)/;
-  const subDays = y => { const wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay(), f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), o = [];
-    const pair = (m, a, w) => { if (w === 6) o.push(f(m, a + 2), f(m, a + 3)); else if (w === 0) o.push(f(m, a + 2)); else if (w === 5) o.push(f(m, a + 3)); };
-    pair(12, 25, wd(12, 25)); const j = wd(1, 1); if (j === 6) o.push(f(1, 3)); else if (j === 0) o.push(f(1, 2)); return o; };
-  // 12-15c QA: NZ also keeps Jan 2 (Day after New Year's Day), Mondayised: 2027 Jan 2 Sat → Mon Jan 4 off in Auckland only.
-  const nzDays = y => { const j = new Date(Date.UTC(y, 0, 1)).getUTCDay(), f = d => y + '-01-0' + d; return j >= 1 && j <= 4 ? [f(2)] : j === 5 ? [f(4)] : j === 6 ? [f(4)] : [f(3)]; };
-  // One-country days that break cross-zone meetings; only named when such a guest is in the poll. Yearly rules cover Jan–Feb;
-  // N[year] lists the rest (12-22 W14: gov.uk, Japan Cabinet Office, nsw.gov.au, Korean 2027 almanac). US Columbus/Veterans Day left out: most companies work.
-  const natDays = y => { const f = (m, d) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), wd = (m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-    const mon = (m, n) => 1 + (8 - wd(m, 1)) % 7 + 7 * (n - 1), mz = (m, d) => { const w = wd(m, d); return f(m, w === 6 ? d + 2 : w === 0 ? d + 1 : d); }, js = d => f(2, wd(2, d) ? d : d + 1);
-    const N = { 2027: { us: '0531 0618 0705 0906 1125 1126', ca: '0326 0524 0701 0906 1011', uk: '0326 0329 0503 0531 0830', jp: '0322 0429 0503 0504 0505 0719 0811 0920 0923 1011 1103 1123',
-      kr: '0208 0209 0301 0503 0505 0513 0719 0816 0914 0915 0916 1004 1011 1227', au: '0326 0329', syd: '0426 1004', kb: '0614', nz: '0326 0329 0426 0607 0625 1025', gf: '0326', em: '0329' } }[y] || {};
-    return [[f(1, mon(1, 2)), 'jp'], [f(1, mon(1, 3)), 'us'], [mz(1, 26), 'au'], [mz(2, 6), 'nz'], [js(11), 'jp'], [f(2, mon(2, 3)), 'us'], [f(2, mon(2, 3)), 'ca'], [js(23), 'jp'],
-      ...Object.keys(N).flatMap(c => N[c].split(' ').map(k => [y + '-' + k.slice(0, 2) + '-' + k.slice(2), c]))]; };
-  const NATZ = { us: /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.*)|Pacific\/Honolulu)$/, ca: /^America\/(Toronto|Edmonton|Vancouver|Regina|Winnipeg|Halifax)$/, jp: /^Asia\/Tokyo$/, au: /^Australia\//, nz: /^Pacific\/Auckland$/,
-    uk: /^Europe\/London$/, kr: /^Asia\/Seoul$/, syd: /^Australia\/Sydney$/, kb: /^Australia\/(Sydney|Melbourne)$/, gf: /^Europe\/(Berlin|Zurich|Stockholm|Copenhagen|Oslo)$/, em: /^Europe\/(Dublin|Paris|Berlin|Zurich|Stockholm|Copenhagen|Oslo|Amsterdam|Brussels|Rome|Vienna|Warsaw)$/ };
-  // Is this date (on the guest's own calendar) a day off there, whichever list it comes from? Dec 25 and Jan 1 count where they are public holidays (Japan works on Dec 25).
-  const offMemo = {}, isOff = (z, d) => offMemo[z + d] ??= (() => { const y = +d.slice(0, 4), md = d.slice(5), has = r => NATZ[r].test(z);
-    return (subDays(y).includes(d) && SUBZ.test(z)) || (nzDays(y).includes(d) && z === 'Pacific/Auckland') || natDays(y).some(x => x[0] === d && has(x[1])) || (md === '01-01' || md === '12-25' && !has('jp')) && Object.keys(NATZ).some(has); })();
   // W139: Monday evening in Los Angeles is Tuesday in Tokyo. A picked day is named only when every time marked on it falls on the guest's day off, by the guest's date.
   const mDay = d => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }).format(new Date(d + 'T12:00:00Z'));
   const gDate = (ms, g) => TZ.dateKey(new Date(ms).toISOString(), g);
@@ -675,6 +675,8 @@ async function viewPoll(id, q, here) {
     const b = e.currentTarget; if (!armed) { armed = true; b.textContent = 'Tap again to remove it'; return; } b.disabled = true;
     try { await api('POST', '/api/polls/' + id + '/votes', { name: n, key }); } catch (x) { if (!goneNow(x)) { b.disabled = false; toast(x.message); } return; }
     ls('name', ''); ls('vkey', ''); ls('was', ''); if (!here()) return; dropDraft(); await render(); land('.pinfo h2'); toast('Your answer is removed'); } }, 'Remove my answer')); };
+  // W140: a time on a public holiday where the guest is looked like any other day. Judged by the date shown, so it follows 'Times shown in'.
+  const hday = s => isOff(tz, TZ.dateKey(s, tz)), holIn = () => 'public holiday in ' + zcity(tz);
   function quickCard() {
     if (!quick) return '';
     const picks = pre.map(i => poll.slots[i]).filter(up);
@@ -684,7 +686,7 @@ async function viewPoll(id, q, here) {
       try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; toast(e.message); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); showMine(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
-      el('p', {}, asis(asName), ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : ''))),
+      el('p', {}, asis(asName), ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), fitOf(Date.parse(s), tz) === 0 ? el('span', { class: 'qn' }, ' 🌙 night for you') : '', hday(s) ? el('span', { class: 'qn' }, ' 📅 ' + holIn()) : ''))),
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'), notYou());
   }
   // Quick card flags night picks, so nobody one-taps a midnight answer unnoticed.
@@ -721,9 +723,9 @@ async function viewPoll(id, q, here) {
     const f = document.activeElement, fs = root.contains(f) && (f.dataset.s ? '[data-s="' + f.dataset.s + '"]' : f.closest('.tzbtn, .tzpanel') ? '.tzbtn' : '');
     seen(); const c = counts(), max = Math.max(1, ...Object.values(c).map(a => a.length));
     const live = coming(), gone = poll.slots.length - live.length; const days = {}; live.forEach(s => (days[TZ.dateKey(s, tz)] ||= []).push(s));
-    const grid = el('div', { class: 'days' });
-    for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz)), ...arr.map(s => { const n = (c[s] || []).length;
-      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-label': TZ.fmtDay(s, tz) + ', ' + ztime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ', night for you' : '') + (n ? ', ' + n + ' yes' : ''), 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, ztime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n ? n + ' yes' : '\u00a0')); })));
+    const grid = el('div', { class: 'days' }), hol = live.some(hday);
+    for (const arr of Object.values(days)) grid.append(el('div', { class: 'col' }, el('h3', {}, TZ.fmtDay(arr[0], tz), hol ? el('span', { class: 'hd' }, hday(arr[0]) ? '📅 holiday' : '\u00a0') : ''), ...arr.map(s => { const n = (c[s] || []).length;
+      return el('button', { type: 'button', class: 'slot' + (mine.has(s) ? ' mine' : ''), 'data-s': s, 'aria-label': TZ.fmtDay(s, tz) + ', ' + ztime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ', night for you' : '') + (hday(s) ? ', ' + holIn() : '') + (n ? ', ' + n + ' yes' : ''), 'aria-pressed': mine.has(s), title: (c[s] || []).join(', ') || 'No votes yet', style: 'background:rgba(29,99,237,' + (n ? (0.07 + 0.4 * n / max).toFixed(2) : 0) + ')' }, ztime(s, tz) + (fitOf(Date.parse(s), tz) === 0 ? ' 🌙' : ''), el('small', {}, n ? n + ' yes' : '\u00a0')); })));
     // Scroll cue: when days overflow sideways, fade the right edge and say how many days are hidden (only while there is more to see); ‹ › = dayPager.
     const vhint = el('p', { class: 'vhint nohint', 'aria-live': 'polite' }, ''), vrow = dayPager(grid, vhint, () => grid.children, () => 0);
     const cue = () => { const over = grid.scrollWidth - grid.clientWidth > 4, more = over && grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 4; grid.classList.toggle('more', more); vhint.classList.toggle('nohint', !over);
@@ -775,7 +777,7 @@ async function viewPoll(id, q, here) {
         !isOrg && !poll.finalSlot && live.length && tz !== MY_TZ ? el('p', { class: 'hint tzn' }, 'Saving your times also tells the organizer you are on ' + zlabel(tz) + ' time.') : ''),
       chg ? bestCard : '', fin,
       poll.finalSlot ? '' : !live.length ? el('div', { class: 'card', role: 'status' }, el('h2', {}, 'All times in this poll have passed'), el('p', {}, isOrg ? 'No final time was set. Start a new poll with fresh days.' : 'Ask the organizer for new times.'), isOrg ? againLink() : '')
-        : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', keptCue(), vrow, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), (hc ? '✓' : 'Green ✓') + ' = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), (hc ? 'a number under a time = how many said yes' : 'darker blue = more people said yes') + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you.' : '.') + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
+        : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', keptCue(), vrow, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), (hc ? '✓' : 'Green ✓') + ' = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), (hc ? 'a number under a time = how many said yes' : 'darker blue = more people said yes') + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you' : '') + (hol ? ' · 📅 = ' + holIn() : '') + '.' + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
       undoLine(), ownCard());
