@@ -685,6 +685,8 @@ async function viewPoll(id, q, here) {
   let voted = (() => { try { return !isOrg && !!LS.getItem('name_' + id); } catch { return false; } })();
   const ownCard = () => !isOrg && (voted || poll.finalSlot) ? el('div', { class: 'card own' }, el('p', { class: 'hint' }, 'Scheduling across time zones yourself?'), el('a', { href: BASE + '?ref=invite', class: 'calbtn' }, 'Make your own poll: free, no sign-up')) : '';
   // W116: take an answer back. Only where the key of the last save is kept (this browser), so knowing a name is never enough. Works after the final time too.
+  // W153: made on a laptop, opened from the chat on a phone: the plain link shows the guest page there, with no 'Pick this time' and no word why.
+  const orgHelp = () => isOrg || !up(poll.finalSlot || poll.slots.find(up)) ? '' : el('details', { class: 'orghelp' }, el('summary', {}, 'Did you make this poll?'), el('p', { class: 'hint' }, 'To ' + (poll.finalSlot ? 'change the final time' : 'pick the final time') + ' or delete the poll, open it in the browser where you made it. To use this device instead, press “Copy organizer link” in that browser and open the copied link here.'));
   const undoLine = () => { const n = ls('name'), key = ls('vkey'); let armed = false, sent = false; return !key || !votes.some(v => v.name === n) ? '' : el('p', { class: 'hint rmv' }, 'You answered as ', asis(n), '. ', el('button', { type: 'button', class: 'linkb', onclick: async e => {
     const b = e.currentTarget; if (!armed) { armed = true; b.textContent = 'Tap again to remove it'; return; } b.disabled = true; sayAt(b);
     try { await api('POST', '/api/polls/' + id + '/votes', { name: n, key }); } catch (x) { if (!goneNow(x)) { sent ||= !x.said; b.disabled = false; sayAt(b, whyNot(x, 'Your answer was not removed', sent && 'your answer was removed')); } return; }
@@ -799,7 +801,7 @@ async function viewPoll(id, q, here) {
         : el('div', { class: 'card' }, el('h2', {}, 'Tap every time that works for you'), pre.some(i => poll.slots[i]) && !pre.some(i => up(poll.slots[i])) ? el('p', { class: 'newans', role: 'status' }, 'The time in your link has already passed. Pick from the times below.') : '', gone ? el('p', { class: 'hint' }, gone + ' earlier time' + (gone > 1 ? 's have' : ' has') + ' passed and ' + (gone > 1 ? 'are' : 'is') + ' hidden.') : '', keptCue(), vrow, grid, el('p', { class: 'hint vlg' }, el('span', { class: 'sw swm', 'aria-hidden': 'true' }), (hc ? '✓' : 'Green ✓') + ' = your picks · ', el('span', { class: 'sw swh', 'aria-hidden': 'true' }), (hc ? 'a number under a time = how many said yes' : 'darker blue = more people said yes') + (live.some(x => fitOf(Date.parse(x), tz) === 0) ? ' · 🌙 = night for you' : '') + (hol ? ' · 📅 = ' + holIn() : '') + '.' + (matchMedia('(hover:none)').matches ? '' : ' Tip: with a mouse you can also drag across several times.'))),
       first || chg ? '' : bestCard,
       isOrg && (poll.finalSlot || !live.length) ? organizerPanel() : '',
-      undoLine(), ownCard());
+      orgHelp(), undoLine(), ownCard());
     if (wasX) grid.scrollLeft = wasX;
     const shut = poll.finalSlot || !live.length; bar.replaceChildren(...(shut ? [] : [dupMsg, fixMsg, failMsg, el('div', {}, name, saveBtn)])); bar.style.display = shut ? 'none' : ''; updBar(); if (fs) (f.isConnected ? f : root.querySelector(fs))?.focus({ preventScroll: true });
   }
