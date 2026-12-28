@@ -295,3 +295,4 @@
 - 2026-12-27 23:27 UTC PRODUCT: W135, a mistake seen right after creating a poll can be fixed without starting over; W136, a second tab no longer overwrites guest names being typed; LIVE after the deploys 123/123 incl. two-minute PASS.
 - 2026-12-28 00:10 UTC QA (23:55 fire): W137, guest names move to the corrected poll after 'Fix it'; LIVE 123/123 incl. two-minute PASS.
 - 2026-12-28 01:12 UTC GROWTH (00:55 fire): W138, wrong shared hours, gap weeks and lunch advice fixed in guides 30, 31, 32, 35; LIVE 123/123 incl. two-minute PASS.
+- 2026-12-28 02:15 UTC DISTRIBUTION (01:55 fire): W139, a guest's day off is judged by the guest's own date; LIVE 124/124 incl. two-minute PASS.
