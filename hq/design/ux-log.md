@@ -1,6 +1,3 @@
-- 2026-12-28 13:24 UTC PRODUCT/W149: organizer and guest open the poll after the meeting, 390 + 1000 (organizer screenshots read, local build):
-  Leak: the page still said 'Final time' with calendar buttons; the organizer had no button for the next poll once a guest had replied.
-  Fix: 'This meeting is over' + 'Make a new poll' with name, length and cities. Guard: over.playwright.js (FAIL on old LIVE). Open: invited guest names are not carried over.
 - 2026-12-28 14:14 UTC QA/W150: the organizer taps 'Make a new poll' on a finished meeting, 390 + 1000 (form screenshots read, local build):
   Leak: name, length and cities came along, the guest names typed under Personal emails did not.
   Fix: the list is copied in the browser and the form says 'Your list of 2 guest names comes along too'. Guard: over.playwright.js (FAIL on old LIVE). Open: guests who only answered are not put on the list.
@@ -13,3 +10,6 @@
 - 2026-12-28 18:15 UTC PRODUCT/W154: the organizer calls the meeting off, 390 + 1000 (screenshots read, local build):
   Leak: only 'Change the time' or Delete; nobody is told, the page did not say so, the meeting stays in the guests' calendars.
   Fix: 'Copy a cancellation message' on the final card and next to Delete. Guard: calloff.playwright.js (FAIL on old LIVE).
+- 2026-12-28 19:15 UTC QA/W155: a guest opens a deleted poll's link, 390 + 1000 (screenshots read, local build):
+  Leak: 'Check that the whole link was copied' only; nothing about a deleted poll or a meeting still in the calendar.
+  Fix: names deletion as a possible reason and says to ask if the meeting is still on. Guard: lost.playwright.js.
