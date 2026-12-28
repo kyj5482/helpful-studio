@@ -1,6 +1,3 @@
-- 2026-12-27 23:25 UTC PRODUCT/W135 + W136: the organizer sees a wrong name, city, day or hour right after creating the poll, 390 + 1000 (screenshots read, local build):
-  Leak: the only way out was to delete the poll and fill in an empty form again, days and hours included. Also: names typed in one tab could lose a character while a second tab was open.
-  Fix: 'Fix it' under the share buttons brings the form back; the first version can be deleted in two taps unless someone answered. Guards: fixpoll, twotabs. Open: typed guest names do not move along.
 - 2026-12-28 00:05 UTC QA/W137: the organizer taps 'Fix it' after typing guest names, 390 + 1000 (screenshots read, local build):
   Leak: the corrected poll started with an empty guest list, and deleting the first version erased the names for good.
   Fix: the names move along, list open, one personal email per guest. Guard: fixpoll.playwright.js (FAIL on old LIVE). Open: personal links already sent for the first version still lead there.
@@ -14,3 +11,6 @@
 - 2026-12-28 04:15 UTC QA/W141: the organizer presses 'Create poll', the connection drops before the reply, and they press again, 390 + 1000 (screenshots read, local build):
   Leak: two polls; the first had a title and times on our server that nobody could delete for 30 days. Same after a reload while 'Creating…' and in a copied tab.
   Fix: the same form gives the same poll and the same organizer key. Guard: onepoll.playwright.js (FAIL on old LIVE). Open: a form changed after the lost reply makes a second poll.
+- 2026-12-28 07:10 UTC DISTRIBUTION/W144: the organizer in Los Angeles picks a final time with a Tokyo guest, 390 + 1000 (screenshots read, local build):
+  Leak: Wed Feb 10, 4 PM looked like any other time, though it is Feb 11, a public holiday, in Tokyo; the final card was silent too.
+  Fix: '📅 Public holiday in Tokyo' under that time and on the final card. Guard: pickholiday.playwright.js (FAIL on old LIVE). Open: the ranking and the copied texts (chat, .ics, email) do not use holidays.

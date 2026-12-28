@@ -761,3 +761,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-27 22:13 UTC DISTRIBUTION/W134: an organizer has Overlap open in two tabs, 390 + 1000 (screenshots read, local build):
   Leak: guest names typed in one tab were erased by the first key in the other; the start page did not list a poll made in the other tab.
   Fix: both follow at once, the half-made form is not disturbed. Guard: twotabs.playwright.js (FAIL on old LIVE). Open: a duplicated half-made form can create the poll twice.
+- 2026-12-27 23:25 UTC PRODUCT/W135 + W136: the organizer sees a wrong name, city, day or hour right after creating the poll, 390 + 1000 (screenshots read, local build):
+  Leak: the only way out was to delete the poll and fill in an empty form again, days and hours included. Also: names typed in one tab could lose a character while a second tab was open.
+  Fix: 'Fix it' under the share buttons brings the form back; the first version can be deleted in two taps unless someone answered. Guards: fixpoll, twotabs. Open: typed guest names do not move along.
