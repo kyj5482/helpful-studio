@@ -152,6 +152,12 @@ def window(za, zb, d, lo=480, hi=1260):
 def range_txt(r):
     return ", ".join(f"{fmt(a//60,a%60)}–{fmt(b//60,b%60)}" for a,b in r)
 def mins(r): return sum(b-a for a,b in r)
+def both_txt(r, na, nb, dh):
+    """W160: the shared hours on BOTH clocks, with the day: '3 PM–9 PM Los Angeles time (8 AM–2 PM the next day in Seoul)'. Guard: windows.test.py."""
+    t=f"{range_txt(r)} {na} time"; s=int(round(dh*60))
+    if not s: return t
+    day=[(a+s)//1440 for a,b in r]; name={-1:" the previous day",0:" the same day" if any(day) else "",1:" the next day"}
+    return t+" ("+", ".join(range_txt([[(a+s)%1440,(a+s)%1440+b-a]])+name[k] for (a,b),k in zip(r,day))+f" in {nb})"
 def transitions(za, zb):
     """Dates in YEAR where the A->B difference changes."""
     out=[]; prev=diff_h(za,zb,dt.date(YEAR,1,1)); d=dt.date(YEAR,1,2)
@@ -204,7 +210,7 @@ def page(a,b):
     def gap_txt(dh): 
         return f"{nb} is {hrs(dh)} {'ahead of' if dh>0 else 'behind'} {na}" if dh!=0 else f"{na} and {nb} share the same time"
     def cw_txt(s): 
-        return range_txt(s[3])+f" {na} time" if s[3] else None
+        return both_txt(s[3],na,nb,s[2]) if s[3] else None
     if s0[3]: short=f"In {s0[0]} ({gap_txt(s0[2])}), the hours when both cities are within 8 AM–9 PM are {cw_txt(s0)}."
     else: short=f"In {s0[0]} ({gap_txt(s0[2])}) there is no hour when both cities are between 8 AM and 9 PM; someone has to take an early or late slot."
     if s1[3]: short+=f" In {s1[0]} ({gap_txt(s1[2])}) they are {cw_txt(s1)}."
@@ -222,7 +228,7 @@ def page(a,b):
         return f"<table><caption>{sn} {YEAR}: {na} → {nb}</caption><thead><tr><th>{na}</th><th>{nb}</th><th>Verdict</th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
     # business hours overlap 9-17 both
     bz=[window(za,zb,s[1],540,1020) for s in seas]
-    def bz_txt(r,sn): return (f"{sn}: {range_txt(r)} {na} time" if r else f"{sn}: none")
+    def bz_txt(r,sn): return (f"{sn}: {both_txt(r,na,nb,s0[2] if sn==s0[0] else s1[2])}" if r else f"{sn}: none")
     faq=[
      (f"What is the time difference between {na} and {nb}?", f"In {s0[0]} {YEAR}, {gap_txt(s0[2])}. In {s1[0]} {YEAR}, {gap_txt(s1[2])}."),
      (f"What is the best time for a meeting between {na} and {nb}?", short),

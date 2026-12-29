@@ -27,6 +27,21 @@ def window(za, zb, d, lo, hi):
             else: out.append([m, m + 5])
         t += dt.timedelta(minutes=5)
     return ', '.join(f'{lab(x)}–{lab(y)}' for x, y in out) or 'none'
+def other(za, zb, d, lo, hi, nb):
+    """W160: the same shared hours on zb's clock, day named, as ' (… in <city>)'; '' when the clocks agree. Real UTC steps again."""
+    A, Z = ZoneInfo(za), ZoneInfo(zb); t = dt.datetime(d.year, d.month, d.day, tzinfo=A).astimezone(U); out = []; same = True; gone = True
+    while t.astimezone(A).date() <= d:
+        a, b = t.astimezone(A), t.astimezone(Z); m, k = a.hour*60 + a.minute, b.hour*60 + b.minute
+        if lo <= m < hi and lo <= k < hi:
+            same &= a.replace(tzinfo=None) == b.replace(tzinfo=None)
+            if gone: out.append([k, k + 5, (b.date() - d).days])
+            else: out[-1][1] = k + 5
+            gone = False
+        else: gone = True
+        t += dt.timedelta(minutes=5)
+    if same: return ''
+    day = {-1: ' the previous day', 0: ' the same day' if any(o[2] for o in out) else '', 1: ' the next day'}
+    return ' (' + ', '.join(f'{lab(x)}–{lab(y)}{day[k]}' for x, y, k in out) + f' in {nb})'
 def check(where, want, got):
     global bad, n; n += 1
     if want != got: bad += 1; print(f'FAIL  {where}: page says {got!r}, real {want!r}')
@@ -41,8 +56,12 @@ def pair(slug, t):
     for sn, part, want in (('January', j, w[0]), ('July', y, w[1])):
         g = re.search(r'(?:9 PM|\)) (?:are|they are) (.*?) ' + re.escape(na) + ' time', part)
         check(f'{slug} short answer {sn}', want, g[1] if g else 'none' if 'there is no hour when both' in part else None)
-    say = lambda r: r if r == 'none' else f'{r} {na} time'
-    check(slug + ' 9-to-5', f'January: {say(z[0])}. July: {say(z[1])}.', re.search(r'9-to-5 overlap\s*(.*)', txt)[1].strip())
+        o = other(za, zb, D[sn == 'July'], 480, 1260, nb)
+        check(f'{slug} short answer {sn}, {nb} clock', True, f'{want} {na} time{o}.' in part)
+        q = html.unescape(re.search(r'best time for a meeting between.*?"text": "(.*?)"}', json.dumps(json.loads(re.search(r'<script type="application/ld\+json">(\{[^<]*?FAQPage.*?)</script>', t)[1]), ensure_ascii=False))[1])
+        check(f'{slug} FAQ data {sn}, {nb} clock', True, f'{want} {na} time{o}.' in q)
+    say = lambda i: 'none' if z[i] == 'none' else f'{z[i]} {na} time' + other(za, zb, D[i], 540, 1020, nb)
+    check(slug + ' 9-to-5', f'January: {say(0)}. July: {say(1)}.', re.search(r'9-to-5 overlap\s*(.*)', txt)[1].strip())
     for d, tab in zip(D, re.findall(r'(?s)<table>.*?</table>', t)):
         for h, r in zip(range(6, 23), re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>', tab)):
             o = dt.datetime(d.year, d.month, d.day, h, tzinfo=ZoneInfo(za)).astimezone(ZoneInfo(zb)); k = kind(h*60), kind(o.hour*60 + o.minute)
