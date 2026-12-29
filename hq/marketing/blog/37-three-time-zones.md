@@ -42,8 +42,8 @@ When there is no shared slot, look for the hour where the **worst-off person** i
 
 Two things stand out:
 
-- **The pattern is "Americas early, Asia late, Europe at lunch."** For almost every group with Europe in the middle, the least-bad hour puts New York or San Francisco at 6 to 7 AM and Asia at 7 to 8 PM. Europe never suffers, so a fair team rotates (next section).
-- **Groups with Australia flip in July.** In January (Australian summer) Sydney takes the early morning. In July, Sydney is two hours less far ahead (9 hours ahead of London instead of 11, and 14 ahead of New York instead of 16), and the best slot becomes a Sydney evening with an early start in New York. If your series runs across April or October, re-check it. Also remember that the Sydney morning is already the **next day**: a Thursday 6:30 AM Sydney call is Wednesday afternoon in New York.
+- **The pattern is "Americas early, Asia late, Europe at lunch."** For almost every group with Europe in the middle, the least-bad hour puts New York or San Francisco at 6 to 7 AM and Asia at 7 to 8 PM. In those groups Europe never suffers, so a fair team rotates (next section). With Sydney it can: the best slot for San Francisco, Berlin and Sydney is 8 PM in Berlin in January and 5:30 AM in July.
+- **Groups with Australia flip in July.** In January (Australian summer) Sydney takes the early morning. In July, Sydney is two hours less far ahead (9 hours ahead of London instead of 11, and 14 ahead of New York instead of 16), and the best slot becomes a Sydney evening with an early start in New York. If your series runs across April or October, re-check it. Also remember that the Sydney morning is already the **next day**: a Thursday 6:30 AM Sydney call is Wednesday afternoon in New York. So keep a Sydney morning slot to Tuesday to Friday in Sydney: on Monday morning there it is still Sunday in New York, San Francisco and Europe. The July slot for San Francisco, Berlin and Sydney (8:30 PM in San Francisco) works from Monday to Thursday in San Francisco.
 
 ## 3. Three ways to make it fair
 
@@ -66,9 +66,9 @@ For a single pair of cities, the city pages list shared hours in winter and summ
 
 ## FAQ
 
-**Is there a time that works for New York, London and Singapore?** Not inside normal office hours. The least-bad one-hour slot is 7 AM New York / noon London / 7 PM Singapore in July (6:30 AM / 11:30 AM / 7:30 PM in January). Most teams rotate it with a slot that is early for Singapore instead, or split into two meetings with London in both.
+**Is there a time that works for New York, London and Singapore?** Not inside normal office hours. The least-bad one-hour slot is 7 AM New York / noon London / 7 PM Singapore in July (6:30 AM / 11:30 AM / 7:30 PM in January). In January you can alternate it with 8 AM New York / 9 PM Singapore, so the same person does not always pay, or split into two meetings with London in both.
 
-**What is the best meeting time for San Francisco, New York and London?** 9 AM in San Francisco, which is noon in New York and 5 PM in London. It is the only hour inside 9 to 6 for all three for most of the year. In the few weeks each spring and autumn when the US and the UK change their clocks on different dates, 9 AM in San Francisco is 4 PM in London and 10 AM works too.
+**What is the best meeting time for San Francisco, New York and London?** 9 AM in San Francisco, which is noon in New York and 5 PM in London. It is the only hour inside 9 to 6 for all three for most of the year. In the two or three weeks in March and the week around the start of November when only one of the US and the UK has changed its clocks, 9 AM in San Francisco is 4 PM in London and 10 AM works too.
 
 **How do I schedule a meeting across three time zones fairly?** Find the least-bad hour (where the worst-off person is the least far outside their workday), then rotate it with a second slot so the same person isn't always up at 6 AM. If one city sits in the middle, two shorter meetings with that person as the bridge are often better than one meeting for everyone.
 

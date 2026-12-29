@@ -6,7 +6,7 @@ topic: meet
 ---
 # Daylight Saving Time Dates 2026–2028: When Time Zone Gaps Change
 
-**Short answer:** The US changes clocks on a different weekend than Europe, so for a few weeks each spring and autumn the gap between New York and London is 4 hours instead of 5. Australia and New Zealand change in the opposite direction (their summer is our winter). Asia, India, most of Africa and Mexico do not change at all, so their gap to the US or Europe shifts by one hour twice a year.
+**Short answer:** The US changes clocks on a different weekend than Europe, so for two or three weeks in March and one week around the start of November the gap between New York and London is 4 hours instead of 5. In 2027 the US changes on March 14 and November 7, the UK and EU on March 28 and October 31. Australia and New Zealand change in the opposite direction (their summer is our winter). India, China, Japan and most of the rest of Asia, most of Africa and most of Mexico do not change at all, so their gap to the US or Europe shifts by one hour twice a year.
 
 ## Clock-change dates (verified against the IANA tz database)
 | Region | 2026 | 2027 | 2028 |
@@ -35,16 +35,18 @@ The US and Europe weeks are worked through day by day, with a 2027 calendar, in 
 
 ## How to avoid getting caught
 1. Never anchor a recurring meeting to "my local time" without saying so; anchor it to one city and tell everyone which.
-2. Re-send the invite (or re-run the poll) in the transition weeks: the second week of March (US), the end of March and of October (Europe), the first week of April and of October (Sydney), and the first week of November (US).
+2. Re-send the invite (or re-run the poll) in the transition weeks: the second week of March (US), the end of March and of October (Europe), the first week of April (Sydney, New Zealand), the end of September (New Zealand), the first week of October (Sydney), and the first week of November (US).
 3. Put the city in the invite, not the abbreviation: see [time zone meeting etiquette](../time-zone-meeting-etiquette/).
 4. Check your exact pair on the [city pair guides](../../meet/time/), which compute the overlap with daylight saving included.
 5. For a weekly or recurring meeting, run the [recurring-meeting DST check](../../meet/dst/): pick the city, time and weekday the series is anchored to, and it lists every date in the next 12 months when someone's local time moves.
 6. For one-off meetings across several zones, send an [Overlap poll](../../meet/): every guest sees times in their own zone, so nobody does the arithmetic.
 
 ## FAQ
-**When does daylight saving time start in 2026?** In the US and Canada it starts Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
+**When does daylight saving time start and end in 2027?** In the US and most of eastern Canada it starts Sunday Mar 14 and ends Sunday Nov 7, 2027. In the UK and EU it starts Sunday Mar 28 and ends Sunday Oct 31, 2027. New York is therefore 4 hours from London from Mar 14 to Mar 27 and from Oct 31 to Nov 6, 2027, and 5 hours the rest of the year.
 
-**When does it end in 2026?** UK and EU on Sunday Oct 25, 2026; the US and most of eastern Canada on Sunday Nov 1, 2026. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
+**When did daylight saving time start in 2026?** In the US and most of Canada it started Sunday Mar 8, 2026; in the UK and EU on Sunday Mar 29, 2026.
+
+**When did it end in 2026?** UK and EU on Sunday Oct 25, 2026; the US and most of eastern Canada on Sunday Nov 1, 2026. British Columbia, Alberta and Manitoba did not move back: they now stay on daylight time year-round (tz database 2026e).
 
 **Is Vancouver on the same time as Los Angeles in winter?** Not any more. From Nov 1, 2026 Vancouver stays on UTC−7 while Los Angeles goes back to UTC−8, so Vancouver is one hour ahead until the US springs forward on Mar 14, 2027. As of December 2026, BC's new government is taking another look at the end of clock changes; no reversal has been decided.
 
