@@ -11,7 +11,7 @@ topic: meet
 
 ## Step by step
 1. **List the time zones first.** Write down where each person is (city, not "EST"). City names carry daylight saving rules; abbreviations often do not.
-2. **Find the shared window.** For a team in Los Angeles, New York and London, the overlap is narrow: 9 AM in Los Angeles is 12 PM in New York and 5 PM in London (when the US and UK are both on standard time). Start from the most constrained person.
+2. **Find the shared window.** For a team in Los Angeles, New York and London, the overlap of 9-to-6 days is one hour for most of the year: 9 AM in Los Angeles is 12 PM in New York and 5 PM in London. (In the weeks when only the US or only the UK has changed its clocks, it is two hours.) Start from the most constrained person.
 3. **Offer 4 to 8 slots, not an open question.** "When are you free?" produces a long reply chain. A short list gets answers.
 4. **Show every slot in the reader's own zone.** Never make guests do the math. Most scheduling mistakes come from one person converting wrongly.
 5. **Confirm with the date, zone and a calendar file.** Send an .ics invite so each calendar converts the time automatically.
@@ -19,7 +19,7 @@ topic: meet
 ## Traps to avoid
 - **Daylight saving mismatch.** The US changes clocks on different dates than Europe, so the gap between New York and London is not always 5 hours. Check the actual date.
 - **Half-hour zones.** India (UTC+5:30) and Nepal (UTC+5:45) do not line up on the hour with most US slots.
-- **"Tomorrow" across the date line.** A late evening in California is already the next day in Tokyo.
+- **"Tomorrow" across the date line.** From 8 AM in California it is already the next day in Tokyo, so a Friday call in California is on a Saturday there.
 - **Abbreviations.** "CST" can mean US Central or China Standard Time. Use city names.
 
 Choosing a poll tool? See [When2meet and Doodle alternatives for different time zones](../when2meet-doodle-alternatives/). Guests are clients or partners on another company's calendar? See [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
