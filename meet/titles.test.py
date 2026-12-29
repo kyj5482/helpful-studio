@@ -16,7 +16,7 @@ def get(p):
         except Exception:
             if i == 2: raise
             time.sleep(2 * (i + 1))
-paths = [p[:-10] for g in ('meet/time/*-and-*/', 'meet/time/city/*/', 'blog/*/', '', 'meet/', 'meet/clock/', 'meet/dst/', 'blog/', 'meet/time/') for p in sorted(glob.glob(g + 'index.html'))]
+paths = [p[:-10] for g in ('meet/time/*-and-*/', 'meet/time/city/*/', 'blog/*/', '', 'meet/', 'meet/clock/', 'meet/dst/', 'meet/korea-time/', 'blog/', 'meet/time/') for p in sorted(glob.glob(g + 'index.html'))]
 with ThreadPoolExecutor(6) as ex: pages = dict(zip(paths, ex.map(get, paths)))
 bad = pairs = hubs = guides = 0; seen = {}
 def fail(*a):

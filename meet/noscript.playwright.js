@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const B = (process.argv[2] || 'https://kyj5482.github.io/helpful-studio/').replace(/\/?$/, '/'), S = process.argv[3];
 const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36 HSQA';
 const PAGES = [['meet/#/p/abcdefgh12', 'poll', /app\.js/, /does not mean the poll is gone/], ['meet/', 'meet', /app\.js/, /needs JavaScript/],
-  ['meet/clock/', 'clock', /clock\/app\.js/, /needs JavaScript/], ['meet/dst/', 'dst', /dst\/app\.js/, /needs JavaScript/], ['feedback/', 'feedback', /note\.js/, /needs JavaScript/]];
+  ['meet/clock/', 'clock', /clock\/app\.js/, /needs JavaScript/], ['meet/dst/', 'dst', /dst\/app\.js/, /needs JavaScript/], ['meet/korea-time/', 'ko', /korea-time\/app\.js/, /JavaScript가 필요/], ['feedback/', 'feedback', /note\.js/, /needs JavaScript/]];
 let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
 (async () => {
   const b = await chromium.launch();
