@@ -32,7 +32,7 @@ If you start at 4:00 PM in Los Angeles on Tuesday, the other side is already on 
 | Summer 4:00 PM | Wed 8:00 AM | Wed 9:00 AM | Wed 11:00 AM |
 | Summer 5:00 PM | Wed 9:00 AM | Wed 10:00 AM | Wed 12:00 PM |
 
-So the realistic shared window is the late afternoon in the Americas and the next morning in Asia-Pacific.
+So the realistic shared window is the late afternoon in the Americas and the next morning in Asia-Pacific. It works from Monday to Thursday in the Americas, which is Tuesday to Friday in Asia-Pacific.
 
 ## 3. Why the gap changes during the year
 
@@ -44,7 +44,7 @@ Los Angeles and New York move their clocks in March and November. Sydney and Auc
 - **Name the zone.** Use a city or a zone name instead of "my time". See [EST vs EDT and PST vs PDT](../est-vs-edt-pst-vs-pdt/).
 - **Avoid "tomorrow".** Tomorrow depends on who is reading.
 - **Put the deadline in UTC when it matters.** One UTC time has no date ambiguity.
-- **Check weekends.** A Monday evening in Los Angeles is already Tuesday morning in Tokyo, and a Friday afternoon in Los Angeles is Saturday in Tokyo.
+- **Check weekends.** Monday morning in Tokyo is still Sunday afternoon in Los Angeles, and Friday afternoon in Los Angeles is already Saturday morning in Tokyo. Offer neither.
 - **Rotate the inconvenient slot.** See [rotating meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).
 
 ## 5. Check the exact pair
