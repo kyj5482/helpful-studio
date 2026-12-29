@@ -1,6 +1,3 @@
-- 2026-12-28 21:10 UTC GROWTH/W156: an organizer comes back when some guests replied and others did not, 390 + 1000 (screenshots read, local build):
-  Leak: nothing to send to the rest but the first invitation again.
-  Fix: 'Still waiting for someone? Copy a reminder' under the replies, for a group chat. Guard: reminder.playwright.js (FAIL on old LIVE).
 - 2026-12-28 22:12 UTC DISTRIBUTION/W157: an organizer comes back and nobody has answered, 390 + 1000 (screenshots read, local build):
   Leak: the page still said 'Your poll is ready — share it', as if new, with nothing to send but the first invitation.
   Fix: 'No answers yet' + 'Already sent it? Copy a reminder' under the share buttons. Guard: reminder.playwright.js (FAIL on old LIVE).
@@ -13,3 +10,6 @@
 - 2026-12-29 02:13 UTC DISTRIBUTION/W161: a first visit to the world clock, then 'Make a free poll' (the path of the 12-28 session), 390 + 1000 (screenshots read, local build):
   Leak: the clock's example cities became 3-4 guests nobody chose; the grid showed someone asleep at every hour.
   Fix: an untouched example list opens the form without guests; a changed or shared list is carried. Guard: clockexample.playwright.js (FAIL on old LIVE).
+- 2026-12-29 03:15 UTC PRODUCT/W162: a first visit to the world clock, one city added, then 'Make a free poll', 390 + 1000 (screenshots read, local build):
+  Leak: the untouched example cities still became guests next to the one city the visitor added.
+  Fix: only added or named cities go along and the button names them. Guard: clockexample.playwright.js (new checks FAIL on old LIVE).
