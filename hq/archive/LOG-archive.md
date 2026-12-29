@@ -324,3 +324,4 @@
 - 2026-12-29 06:17 UTC GROWTH (05:55 fire): W165, Seoul pages link to the Korean time difference calculator, opened on their city; LIVE 137/138 incl. two-minute PASS (the one failure = the new count check closed the tab before v.js had loaded; test fixed, alone 3 of 3 PASS on LIVE).
 - 2026-12-29 07:16 UTC DISTRIBUTION (06:55 fire): W166, the Korean calculator opens on the visitor's own city and its poll starts from their own clock; LIVE 138/138 incl. two-minute PASS.
 - 2026-12-29 08:20 UTC PRODUCT (07:55 fire): W167, a day picked in the clock's converter or the Korean calculator is the day picked in the poll form; LIVE 139/139 incl. two-minute PASS.
+- 2026-12-29 09:14 UTC QA (08:55 fire): W168, the Korean calculator no longer calls a Saturday or Sunday working hours; LIVE 139/139 incl. two-minute PASS.
