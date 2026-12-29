@@ -271,7 +271,7 @@ const offMemo = {}, isOff = (z, d) => offMemo[z + d] ??= (() => { const y = +d.s
   return (subDays(y).includes(d) && SUBZ.test(z)) || (nzDays(y).includes(d) && z === 'Pacific/Auckland') || natDays(y).some(x => x[0] === d && has(x[1])) || (md === '01-01' || md === '12-25' && !has('jp')) && Object.keys(NATZ).some(has); })();
 function viewHome() {
   noNicks();
-  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '', from = '', once = rid(20), sent = false; // W141: `once` = random key of this form; a second try of the same form gets the same poll
+  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '', wish = '', from = '', once = rid(20), sent = false; // W141: `once` = random key of this form; a second try of the same form gets the same poll
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
     const tzp = pq.get('tz'); if (tzp && okz(tzp)) st.tz = CANON[tzp] || tzp;
@@ -280,6 +280,8 @@ function viewHome() {
     const me = CANON[MY_TZ] || MY_TZ; if (!pq.get('d') && st.guests.includes(me)) { st.guests = [st.tz, ...st.guests.filter(z => z !== me)]; st.tz = me; }
     // W37: 'Make a new poll' from a poll brings its name and length along (againLink in viewPoll).
     const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; if (pq.get('s') === '30') st.step = 30; again = tidy(pq.get('t'), 120); from = pq.get('from') || '';
+    // W167: a day picked in a converter comes along as a moment (UTC minutes), read as the organizer's own date.
+    const on = pq.get('on') * 6e4; if (on > Date.now() && on < Date.now() + 366 * 864e5) wish = TZ.dateKey(new Date(on).toISOString(), st.tz);
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   // W69: a phone drops a tab in the background, and a reload threw the half-made poll away. The unfinished form is kept in this tab only (sessionStorage) and comes back on the same address.
@@ -481,7 +483,7 @@ function viewHome() {
   fc.onclick = () => { const n = [many, miss, wknd].find(x => !x.hidden); n ? n.scrollIntoView({ block: 'center' }) : go.click(); }; // W47: the note about an empty day is read before the poll is made
   document.body.append(fc);
   if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { for (const e of es) { if (e.target === card4) vis4 = e.isIntersecting; else visGo = e.isIntersecting; } fcUpd(); }); io.observe(card4); io.observe(go); }
-  if (back && back.length) { back.forEach(d => st.dates.add(d)); seenDays = new Set(back); cal.show(); refresh(true); } else setDays(wk(0));
+  if (back && back.length) { back.forEach(d => st.dates.add(d)); seenDays = new Set(back); cal.show(); refresh(true); } else setDays(wish ? [new Date(wish + 'T12:00')] : wk(0));
   // W79: a form left open overnight kept offering hours (and a calendar 'today') that were over.
   const onShow = () => { if (!root.isConnected) return document.removeEventListener('visibilitychange', onShow); if (document.hidden) return;
     if ([...gridBox.querySelectorAll('.ac[data-k]')].some(b => { const [d, t] = b.dataset.k.split('|'); return cellMs(d, +t) === null; })) { drawGrid(); countUpd(); } cal.redraw(); };
