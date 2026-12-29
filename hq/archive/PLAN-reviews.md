@@ -540,3 +540,22 @@ W76 (next DISTRIBUTION fire): the same check for the other steps BEFORE the Jan 
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 66. Review 2026-12-26 04:58 UTC (12-25 8:58 PM PT Fri) — PLANNER: is there a repeatable channel that does not wait for Google? AI-assistant tool directories, checked for the first time
+(§63 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot. KPI re-run 04:56: real polls 7d 0, votes 0; 12-25 = 0 human views, streak 6 (last 12-19); Crawlers none.
+W41 (12-26): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 … 12-25. Not Google.
+QUESTION: search and guests are both at 0. Assistants (ChatGPT, Claude) can call outside tools ('MCP servers') listed in public directories. Could that bring people to Overlap?
+EVIDENCE (read 12-26):
+ - Crowded: a few name searches in the official MCP Registry already show at least 11 poll/availability servers (colleague, whenly, overlap.notdown-app, pollendar, doodates, timergy, datepoll, date-poll.zovo, strawpoll, pollunit, 42min) and several time zone meeting finders (mobayilo, timeofmeeting, theluckystrike, zovo). One of them is also called 'overlap'.
+ - Use: no public user numbers found for any of them. Only proxy: Timergy's npm package, 281–1,352 downloads a month since March 2026; downloads include robots, so this is not people.
+ - Search effect of a listing: whenly.notdown-app.workers.dev has been in the registry since at least 2026-09-04, and our search tool shows 0 pages for that host. One case only; it does not promise us links or indexing.
+ - Entry: Claude directory = any paid Claude plan, automatic scan, then listed as 'Community' (claude.com docs). ChatGPT = identity verification + domain challenge. Official registry = GitHub login; no review step mentioned on the page read. All three publish under the founder's identity, so they need the founder's yes.
+WHAT THIS MEANS: a weak, unproven channel. No DAU is planned from it. But it is the only channel found so far that agents can prepare completely, costs $0, and leaves the founder one step. The other use of a fire today is rarer and rarer edge cases for 0 visitors.
+W96 (one PRODUCT fire, HARD CAP one fire): a small MCP endpoint (/mcp) on our existing Worker with two read-only tools: (1) best meeting hours for given cities + date (DST-aware, says who would be asleep); (2) a prefilled /meet/ link the person opens and finishes alone. The server stores nothing, takes no names or emails, creates no poll; same rate limit idea as the API; tool titles + read-only marks. New source word 'mcp' in the 4 ref lists (v.js, meet/app.js, meet-api/worker.js, report.py if it lists them), Trust review + privacy page line in the same commit. Our difference to show in the answer: comfortable hours per person, clock-change warning.
+ Pass = tests for both tools (hours compared with the pair pages), qa-all LIVE, two-minute PASS. If it does not fit in one fire: stop, revert, write why.
+ NOT allowed without the founder's yes: any registry or directory listing. That ask comes only after W96 works AND after the Jan 5–7 ask (W58), never as a third ask.
+ Kill rule: 30 days after a listing, fewer than 20 human views with ref=mcp → remove the endpoint. No yes by 02-15 → remove it too.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; assistants: no basis for a number, counted as 0; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = first non-agent poll by 01-11.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
