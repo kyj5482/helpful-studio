@@ -831,3 +831,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-29 04:15 UTC QA/W163: new Korean time difference calculator, 390 + 1000 (screenshots read, local build):
   Seen: the phone table had very tall rows and the result broke in the middle of the date.
   Fix: wider last column, city and date wrap as whole parts. Guard: koreatime.playwright.js.
+- 2026-12-29 06:17 UTC GROWTH/W165: from a Seoul city page to the Korean calculator, 390 + 1000 (screenshots read, local build):
+  Leak: no way there from the pages about Seoul, and the calculator always opened on LA.
+  Fix: a link in Related that opens it on the page's city. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).
