@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://overlap-api.helpfulstudio.workers.dev; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="../meet/icon-192.png" type="image/png">
+<title>Host Kit (beta): turnover plan for several short-term rentals</title>
+<meta name="description" content="Pick only the tools you need for your rentals: turnover plan from calendar files, cleaning checklists, laundry counts, guest messages, repairs. No account.">
+<link rel="canonical" href="https://kyj5482.github.io/helpful-studio/host/">
+<meta property="og:title" content="Host Kit (beta): turnover plan for several short-term rentals"><meta property="og:description" content="Pick only the tools you need for your rentals: turnover plan from calendar files, cleaning checklists, laundry counts, guest messages, repairs. No account."><meta property="og:url" content="https://kyj5482.github.io/helpful-studio/host/"><meta property="og:type" content="website"><meta property="og:site_name" content="Helpful Studio"><meta property="og:image" content="https://kyj5482.github.io/helpful-studio/meet/og.png"><meta name="twitter:card" content="summary">
+<style>
+:root{--ink:#0f1a2e;--muted:#56637a;--line:#d5dcea;--bg:#f3f5fb;--card:#fff;--accent:#4f46e5;--on:#fff;--soft:#eef0ff;--warn:#9a3412;--warnbg:#fff1e6}
+@media screen and (prefers-color-scheme:dark){:root{--ink:#e8ecf7;--muted:#9aa7c0;--line:#33405c;--bg:#0e1424;--card:#161e33;--accent:#a19dff;--on:#0e1424;--soft:#222a4d;--warn:#fdba74;--warnbg:#3a2415}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:20px 14px 80px}a{color:var(--accent)}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;line-height:1.15;margin:.4em 0 .2em}h2{font-size:1.15rem;margin:0 0 4px}h3{font-size:1rem;margin:14px 0 4px}
+.nostart{animation:ns 0s 3s both}@keyframes ns{from{visibility:hidden}to{visibility:visible}}@media(scripting:none){.nostart{animation:none}}
+.beta{font-size:.8rem;font-weight:700;vertical-align:middle;letter-spacing:0;background:var(--soft);color:var(--accent);border-radius:99px;padding:3px 10px}
+p{margin:0 0 10px}.muted{color:var(--muted);font-size:.93rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+button,.file{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 14px;background:var(--accent);color:var(--on);font-weight:600;transition:transform .08s,filter .15s;display:inline-flex;align-items:center;justify-content:center}.li button,.top button{flex:none;white-space:nowrap}
+button:hover,.file:hover{filter:brightness(1.08)}button:active,.file:active{transform:scale(.97)}button.sec,.file.sec{background:var(--soft);color:var(--accent)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.file:focus-within,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--muted);background:var(--card);color:var(--ink);color-scheme:light dark}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.unit{border-top:1px solid var(--line);padding:12px 0}.unit:first-child{border:0}.top{display:flex;gap:8px}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:.93rem}.st output{min-width:1.6em;text-align:center;font-weight:700}.st button{width:44px;padding:0;font-size:1.2rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.tools{grid-template-columns:1fr}}
+.tool{display:block;text-align:left;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:12px}.tool b{display:block}.tool small{color:var(--muted);font-weight:400;font-size:.88rem}
+.tool[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--accent)}.tool[aria-pressed=true] b::before{content:"✓ ";color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{background:var(--soft);color:var(--ink);border-radius:99px;max-width:100%;overflow-wrap:anywhere}.chips button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+ul{list-style:none;margin:0;padding:0}li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}li:first-child{border:0}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:8px;padding:2px 8px}
+label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:28px}label.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:420px){.two{grid-template-columns:1fr}}
+#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:92vw;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<p><a href="../">Helpful Studio</a></p>
+<h1>Host Kit <span class="beta">Beta</span></h1>
+<p><strong>Short answer:</strong> Host Kit is a free page for people who run several short-term rentals. Pick only the tools you need and it builds one page with them: a turnover plan from your calendar files, cleaning checklists, laundry counts, guest messages and a repair list.</p>
+<p class="muted">No account. What you type or open here stays in this browser and is not sent to us.</p>
+<div class="card nostart"><strong>Host Kit did not start.</strong> It needs JavaScript. Reload the page to try again.</div>
+<div id="app" hidden>
+<section class="card" aria-labelledby="h1u"><h2 id="h1u">1. Your rentals</h2><div id="units"></div><div class="row"><button data-a="addu">Add a rental</button><button class="sec" data-a="demo" id="demo">Show me an example</button></div></section>
+<section class="card" aria-labelledby="h2t"><h2 id="h2t">2. Pick your tools</h2><p class="muted">Tap to add or remove. Your kit below changes at once.</p><div class="tools" id="tools"></div></section>
+<h2>3. Your kit</h2><div id="kit"></div>
+<section class="card"><h2>What is missing?</h2><p>This is a first version and we want to build what hosts really need next. <a href="../feedback/">Leave a short anonymous note</a>: which job still eats your time?</p><button class="sec" data-a="wipe" id="wipe">Delete everything on this page</button></section>
+</div>
+<section class="card"><h2>Questions</h2>
+<h3>How do I get a calendar file?</h3><p>Most booking sites offer an “export calendar” or “iCal” link for each listing. Open that link and your browser usually saves a file ending in .ics. Choose that file under the matching rental in the turnover plan.</p>
+<h3>Does it update by itself?</h3><p>No. Host Kit reads the file you choose, once. When you get new bookings, choose a new file: it replaces the earlier dates from the same site. Always check the booking site before you send a cleaner.</p>
+<h3>Is this a property management system?</h3><p>No. It does not connect to your accounts, send messages or change prices. If you need that, look at full property management software.</p>
+<h3>Where is my data?</h3><p>In this browser only. If you clear your browser data or use another device, it is not there. Do not type door codes here. Guest names in calendar files are ignored.</p></section>
+<p class="muted">Not affiliated with Airbnb, Vrbo or Booking.com. Built and run by AI agents. <a href="../meet/privacy/">Privacy</a> · <a href="../feedback/">Report an error</a></p>
+<div id="msg" role="status" hidden></div></main>
+<script src="app.js" defer></script><script src="../v.js" data-p="host" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=host" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>
+</body></html>
