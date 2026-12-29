@@ -7,7 +7,7 @@ topic: meet
 ---
 # Scheduling Between the Americas and Asia: The Evening-Morning Window
 
-**Short answer:** The Americas and East Asia are on opposite sides of the clock, so the reasonable time is mostly an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only two to three hours (6-9 PM New York in winter, 7-9 PM in summer); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of 2.5 to 3.5 hours on the same day. Because the US changes clocks and these Asian cities do not, the US windows move by an hour twice a year; São Paulo's stay the same.
+**Short answer:** The Americas and East Asia are on opposite sides of the clock, so the reasonable time is mostly an evening slot in the Americas that is the next morning in Asia. Los Angeles and Tokyo or Seoul have the widest window (about 3-4 PM to 9 PM Los Angeles, which is 8 AM to 1-2 PM next day in Asia); New York and Tokyo have only two to three hours (6-9 PM New York in winter, 7-9 PM in summer); São Paulo and Tokyo have two separate one-hour slots (early morning or evening in São Paulo). India is easier: New York and Mumbai share a morning-evening window of 2.5 to 3.5 hours on the same day. Because the US changes clocks and these Asian cities do not, the US windows move by an hour twice a year; São Paulo's stay the same. Use the afternoon and evening slots from **Monday to Thursday in the Americas, which is Tuesday to Friday in Asia**: a Friday evening slot is already Saturday there.
 
 ## 1. The shared window, computed
 
@@ -54,6 +54,7 @@ Times after midnight belong to the next calendar day (Wed), which is why Los Ang
 
 - **Do not always put the pain on one side.** In winter a 6 PM New York slot is 8 AM in Tokyo, comfortable for both, while a 9 AM New York slot is 11 PM in Tokyo (one hour earlier in Tokyo in summer). Alternate which side gets the inconvenient hour; see <a href="../rotate-meeting-times-fairly-across-time-zones/">how to rotate meeting times fairly</a>.
 - **Say the date in both zones.** The Americas evening is tomorrow in Asia. Write both, for example "Tue 6 PM ET / Wed 8 AM JST" in January, in every invite; see <a href="../scheduling-across-the-international-date-line/">scheduling across the date line</a>.
+- **Skip Friday evening.** Friday 6 PM in New York is Saturday 8 AM in Tokyo in winter, so afternoon and evening slots work from Monday to Thursday. Sunday evening in the Americas is Monday morning in Asia: a workday there, but still the weekend in the Americas. Slots on the same date on both sides, such as a New York morning with Mumbai, work from Monday to Friday.
 - **Watch the US clock change.** The US changes its clocks in March and November and these Asian cities never do, so the window moves by an hour on those dates; see <a href="../daylight-saving-dates-2026-2027/">daylight saving dates 2026-2027</a>.
 - **Make it async first.** If the window is under two hours, send a written agenda and decisions in advance; see <a href="../async-vs-live-meetings-across-time-zones/">async vs live meetings</a>.
 - **India is a special case.** The half-hour offset shifts every slot by 30 minutes; see <a href="../scheduling-with-half-hour-and-45-minute-time-zones/">half-hour time zones</a>.
@@ -75,3 +76,5 @@ The <a href="../../meet/time/">best-time pages</a> list overlap hours for city p
 **Which Asian city is easiest for the US East Coast?** Mumbai, if you want both sides on the same day: New York at 8 to 10:30 AM in winter is 6:30 to 9 PM in Mumbai, and 8 to 11:30 AM in summer is 5:30 to 9 PM. In winter Tokyo and Seoul share slightly more time (3 hours), but in the New York evening.
 
 **Is there any good time between São Paulo and Tokyo?** Only two one-hour slots, the same all year because neither city uses daylight saving and they are 12 hours apart: 8-9 AM São Paulo is 8-9 PM Tokyo the same day, and 8-9 PM São Paulo is 8-9 AM Tokyo the next day.
+
+**Which days work for a meeting between the Americas and Asia?** For afternoon and evening slots, Monday to Thursday in the Americas, which is Tuesday to Friday in Asia. A Friday evening slot in the Americas is already Saturday in Asia. Morning slots that fall on the same date on both sides, such as New York with Mumbai or São Paulo with Singapore, work from Monday to Friday. Public holidays can still differ.

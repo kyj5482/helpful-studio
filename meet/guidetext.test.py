@@ -128,6 +128,27 @@ quote(28, 'The EU members, the UK, Switzerland, Norway, Serbia and Ukraine follo
 for c in 'LON BER ZRH OSL BEG KYI'.split(): ck(f'guide 28 {c} changes on the EU dates', moves(c), [(3, 28), (10, 31)])
 for c in 'MOW MSQ IST REK'.split(): ck(f'guide 28 {c} never changes', moves(c), [])
 for c in 'SYD AKL SCL'.split(): ck(f'guide 28 {c} changes in the opposite season', [m[0] in x for m, x in zip(moves(c), ((4,), (9, 10)))], [True, True])
+# W170: guide 30 weekdays. Walk a real week in winter and summer over every shared 15 minutes (8 AM to 9 PM on both sides, Monday to Friday on both sides)
+for q in ('from Monday to Thursday in the Americas, which is Tuesday to Friday in Asia: a Friday evening slot is already Saturday there', 'Sunday evening in the Americas is Monday morning in Asia',
+          'Morning slots that fall on the same date on both sides, such as New York with Mumbai or São Paulo with Singapore, work from Monday to Friday'): quote(30, q)
+ck('guide 30: Friday 6 PM New York is Saturday 8 AM Tokyo in winter', (5, 8), (lambda x: (x.weekday(), x.hour))(dt.datetime(2027, 1, 15, 18, tzinfo=Z['NY']).astimezone(Z['TYO'])))
+for a in ('NY', 'LA', 'SP'):
+    for b in ('TYO', 'SEL', 'SIN', 'BOM'):
+        late, same = set(), set()
+        for d in (W, S):
+            for i in range(7 * 96):
+                t = dt.datetime(*d, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=15 * i); x, y = t.astimezone(Z[a]), t.astimezone(Z[b])
+                if 8 <= x.hour < 21 and 8 <= y.hour < 21 and x.weekday() < 5 and y.weekday() < 5:
+                    if x.date() == y.date(): same.add(x.weekday()); ck(f'guide 30 {a}-{b}: a same-date slot is a morning in the Americas', True, x.hour <= 12)
+                    else: late.add((x.weekday(), y.weekday())); ck(f'guide 30 {a}-{b}: a two-date slot is an afternoon or evening', True, x.hour >= 15)
+        ck(f'guide 30 {a}-{b}: slots on two dates', True, late in (set(), {(i, i + 1) for i in range(4)})); ck(f'guide 30 {a}-{b}: slots on the same date', True, same in (set(), {0, 1, 2, 3, 4}))
+        if a + b in ('NYBOM', 'SPSIN'): ck(f'guide 30 {a}-{b}: same-date slots exist', 5, len(same))
+        if b == 'TYO': ck(f'guide 30 {a}-{b}: evening slots exist', 4, len(late))
+q = 'That evening works from Monday to Wednesday for Riyadh, because Thursday evening in Los Angeles is already Friday there, a weekend day; for Dubai it works from Monday to Thursday'; quote(36, q)
+for c, last, rest in (('RUH', 2, (4, 5)), ('DXB', 3, (5, 6))):
+    for d in (W, S): # Tuesday; 9 PM in Los Angeles, Monday to Friday of that week
+        t = [dt.datetime(*d, 21, tzinfo=Z['LA']) + dt.timedelta(i) for i in range(-1, 4)]
+        ck(f'guide 36 {c} {d}: evenings that work', list(range(last + 1)), [x.weekday() for x in t if x.astimezone(Z[c]).weekday() not in rest])
 # The rule of guide 37: whole-hour gaps of 9 to 15 share nothing inside 9 to 18, gaps up to 8 and above 15 share at least one hour
 q = 'If any two cities are 9 to 15 hours apart, those two share none'; ck('guide 37 rule', True, q in text(37))
 for k in range(24): ck(f'guide 37 rule, gap {k} h', max(0, 9 - k) + max(0, k - 15) == 0, 9 <= k <= 15)
