@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-29 05:05 UTC; read §54, §67, §68 and §69 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§66) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-29 04:57 UTC; read §54, §67, §68 and §69 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§66) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -100,7 +100,7 @@ Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clo
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
 
-## 69. Review 2026-12-29 05:05 UTC (12-28 9:05 PM PT Mon) — PLANNER: the founder asked for wider topics and whether search can work. Which topic has an opening?
+## 69. Review 2026-12-29 04:57 UTC (12-28 8:57 PM PT Mon) — PLANNER: the founder asked for wider topics and whether search can work. Which topic has an opening?
 (§66 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: 12-28 19:50 PT (no DAU → widen topics, check whether search via the blog can work, keep checking SEO/GEO). No answer yet to our question about the page freeze. #3 moot; notes 0. KPI: real polls 7d 0, votes 0; 12-28 = 2 clock + 2 /meet/ views, visitor unknown; Crawlers none.
 W41 (12-29): kyj5482.github.io → 0 pages (also in Korean, 'extended' mode); control → 2 pages. Not Google.
