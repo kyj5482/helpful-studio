@@ -1,6 +1,7 @@
 """Programmatic SEO pages: meet/time/<a>-and-<b>/index.html with DST-aware computed overlap tables.
 Run: python3 build_meet_time.py  (also called from build.py). Uses Python zoneinfo (system tzdata)."""
 import json, os, re, subprocess, datetime as dt
+import build_ko
 def gdate(*paths):
     """Last git commit date (YYYY-MM-DD) touching any of paths, so sitemap lastmod / dateModified change only when content does.
     A commit whose message contains [style-only] (CSS, no words changed) does not count: ~200 pages must not claim new content for a border (W91).
@@ -244,6 +245,7 @@ def page(a,b):
     guide=guide_for(za,zb)
     relhtml+=f'<li><a href="{BASE}/blog/{guide[0]}/">{guide[1]}</a></li>' if guide else ""
     # 12-14 growth: contextual links for the 3 weakest-linked guides, only where the pair actually has that problem
+    if "seoul" in (a,b) and (k:=ko_link(C[b if a=="seoul" else a][1])): relhtml+=f"<li>{k}</li>"
     if any(s[2]%1 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with half-hour and 45-minute time zones</a></li>'
     if max(abs(s[2]) for s in seas)>=7: relhtml+=f'<li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li>'
     if any(mins(s[3])<=180 for s in seas): relhtml+=f'<li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Little shared time? Follow-the-sun handoffs instead of meetings</a></li>'
@@ -344,12 +346,17 @@ def hub(c):
 <p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Sorted by smallest gap.</p>
 <div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[1] for x in rows)}</tbody></table></div>
 <p class="muted" style="font-size:14px">Computed from the IANA time zone database for {YEAR}. Click a city for the hour-by-hour table, 9-to-5 overlap and FAQ.</p>
-{guides_html}
+{"<p>"+ko_link()+"</p>" if c=="seoul" else ""}{guides_html}
 </main>{BEACON("hub","../../../../")}</body></html>"""
     os.makedirs(f"meet/time/city/{c}",exist_ok=True)
     open(f"meet/time/city/{c}/index.html","w").write(body)
     SHORT[f"city/{c}"]=(f"{n} time zone hub",short)
     return f"city/{c}"
+def ko_link(z=None):
+    """W165: Seoul pages link to the Korean calculator, opened on the page's other city (#zone, read by meet/korea-time/app.js). '' for a city it does not have."""
+    name=dict((q,n) for n,q in build_ko.CITIES).get(z) if z else ""
+    if name is None: return ""
+    return f'<a lang="ko" hreflang="ko" href="{BASE}/meet/korea-time/{"#"+z if z else ""}">한국 시차 계산기{": "+name if z else ""}</a> (time difference calculator in Korean)'
 SHORT={}  # slug -> (llms label, short answer) for llms.txt (GEO: facts, not boilerplate)
 def main():
     items=[page(a,b) for a,b in P]
