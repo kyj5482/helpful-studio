@@ -310,3 +310,5 @@
 - 2026-12-28 14:14 UTC QA (13:55 fire): W150, the guest-name list follows the organizer to the next poll; LIVE 132/132 incl. two-minute PASS.
 - 2026-12-28 14:57 UTC PLANNER (14:55 fire): short check, §68 unchanged, no prune; docs only, LIVE two-minute PASS.
 - 2026-12-28 16:20 UTC GROWTH (15:55 fire): W151, /blog/ and /meet/time/ describe themselves to search; W152, the calendar names picked days in the other month; LIVE 132/133 + the one failed crawl alone PASS, two-minute PASS.
+- 2026-12-28 17:14 UTC DISTRIBUTION (16:55 fire): W153, an organizer on another device is told how to manage the poll; LIVE 134/134 incl. two-minute PASS.
+- 2026-12-28 18:15 UTC PRODUCT (17:55 fire): W154, an organizer can copy a cancellation message, and Delete says guests are not told; LIVE 135/135 incl. two-minute PASS.

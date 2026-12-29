@@ -1,5 +1,3 @@
-- 2026-12-28 17:14 UTC DISTRIBUTION (16:55 fire): W153, an organizer on another device is told how to manage the poll; LIVE 134/134 incl. two-minute PASS.
-- 2026-12-28 18:15 UTC PRODUCT (17:55 fire): W154, an organizer can copy a cancellation message, and Delete says guests are not told; LIVE 135/135 incl. two-minute PASS.
 - 2026-12-28 19:15 UTC QA/TRUST (18:55 fire): W155, the page of a missing poll says the organizer may have deleted it; LIVE 135/135 incl. two-minute PASS.
 - 2026-12-28 20:00 UTC PLANNER (19:55 fire): short check, no new data, §68 unchanged, no prune; docs only, LIVE two-minute PASS.
 - 2026-12-28 21:12 UTC GROWTH (20:55 fire): W156, an organizer can copy a reminder for guests who have not answered; LIVE 136/136 incl. two-minute PASS.
@@ -11,3 +9,4 @@
 - 2026-12-29 03:15 UTC PRODUCT (02:55 fire): W162, on the world clock only cities the visitor added or named become poll guests; LIVE 137/137 incl. two-minute PASS.
 - 2026-12-29 06:17 UTC GROWTH (05:55 fire): W165, Seoul pages link to the Korean time difference calculator, opened on their city; LIVE 137/138 incl. two-minute PASS (the one failure = the new count check closed the tab before v.js had loaded; test fixed, alone 3 of 3 PASS on LIVE).
 - 2026-12-29 07:16 UTC DISTRIBUTION (06:55 fire): W166, the Korean calculator opens on the visitor's own city and its poll starts from their own clock; LIVE 138/138 incl. two-minute PASS.
+- 2026-12-29 08:20 UTC PRODUCT (07:55 fire): W167, a day picked in the clock's converter or the Korean calculator is the day picked in the poll form; LIVE 139/139 incl. two-minute PASS.
