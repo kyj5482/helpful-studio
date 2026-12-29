@@ -1,6 +1,3 @@
-- 2026-12-28 23:16 UTC PRODUCT/W158: the organizer returns to the tab that made the poll, two days later, 390 + 1000 (screenshots read, local build):
-  Leak: that tab went on saying 'Your poll is ready — share it', also after a reload, without the reminder (left open by W157).
-  Fix: one hour after creating it counts as coming back. Guard: reminder.playwright.js (new checks FAIL on old LIVE).
 - 2026-12-29 01:12 UTC GROWTH/W160: a searcher in the second city reads a city pair page, 390 + 1000 (screenshots read, local build):
   Leak: the short answer gave the hours on the first city's clock only; the reader had to convert, and the next day was not named.
   Fix: '3 PM–9 PM Los Angeles time (8 AM–2 PM the next day in Seoul)' in short answer, FAQ, 9-to-5. Guard: windows.test.py (FAIL on old LIVE).
@@ -16,3 +13,6 @@
 - 2026-12-29 06:17 UTC GROWTH/W165: from a Seoul city page to the Korean calculator, 390 + 1000 (screenshots read, local build):
   Leak: no way there from the pages about Seoul, and the calculator always opened on LA.
   Fix: a link in Related that opens it on the page's city. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).
+- 2026-12-29 07:16 UTC DISTRIBUTION/W166: a Korean living in New York opens the Korean calculator, then the poll, 390 + 1000 (screenshots read, local build):
+  Leak: it opened on LA, and after picking London the poll form said 'your time zone: Seoul', without New York.
+  Fix: own city first, own zone as organizer. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).
