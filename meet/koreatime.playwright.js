@@ -14,6 +14,11 @@ let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};const
   ok(await T('to')==='로스앤젤레스 (LA) 1월 12일(화) 오후 4시',w+' LA: '+await T('to'));ok(/17시간 느려요/.test(await T('diff')),w+' '+await T('diff'));
   ok((await p.locator('#out').boundingBox()).y<h,w+' the answer starts on the first screen');
   await p.screenshot({path:`${S}/koreatime-${w}.png`,fullPage:true});
+  // W168: the hour alone does not make it working time: Seoul's Monday morning is Sunday in LA, LA's Friday afternoon is Saturday in Seoul
+  ok(/현지는 낮 근무 시간대예요\.$/.test(await T('diff')),w+' weekday on both sides: '+await T('diff'));
+  for(const[d,re]of[[/^1월 16일\(토\)/,/현지는 낮 근무 시간대지만 한국은 토요일이에요\.$/],[/^1월 17일\(일\)/,/현지는 낮이지만 토요일이에요\.$/],[/^1월 18일\(월\)/,/현지는 낮이지만 일요일이에요\.$/],[/^1월 19일\(화\)/,/현지는 낮 근무 시간대예요\.$/]]){
+    for(let i=0;i<9&&!d.test(await T('d'));i++)await p.click('#dp');ok(d.test(await T('d'))&&re.test(await T('diff')),w+' '+await T('d')+' 9 AM: '+await T('diff'));if(/18/.test(d))await p.screenshot({path:`${S}/koreatime-monday-${w}.png`})}
+  for(let i=0;i<9&&!/^1월 13일/.test(await T('d'));i++)await p.click('#dm');
   await tap('#way','현지 시간');ok(/^로스앤젤레스 \(LA\) 1월 12일\(화\) 오후 4시/.test(await T('from'))&&await T('to')==='한국 1월 13일(수) 오전 9시',w+' other way round keeps the moment');
   await tap('#way','한국 시간');await tap('#tq','오후 9시');await tap('#zs','뉴욕');ok(await T('to')==='뉴욕 1월 13일(수) 오전 7시',w+' New York: '+await T('to'));
   await p.click('#tp');ok(await T('t')==='오후 9시 30분',w+' half an hour later');await tap('#tq','지금');ok(await T('t')==='낮 12시'&&/^1월 12일/.test(await T('d')),w+' now: '+await T('d')+' '+await T('t'));
