@@ -13,3 +13,6 @@
 - 2026-12-29 03:15 UTC PRODUCT/W162: a first visit to the world clock, one city added, then 'Make a free poll', 390 + 1000 (screenshots read, local build):
   Leak: the untouched example cities still became guests next to the one city the visitor added.
   Fix: only added or named cities go along and the button names them. Guard: clockexample.playwright.js (new checks FAIL on old LIVE).
+- 2026-12-29 04:15 UTC QA/W163: new Korean time difference calculator, 390 + 1000 (screenshots read, local build):
+  Seen: the phone table had very tall rows and the result broke in the middle of the date.
+  Fix: wider last column, city and date wrap as whole parts. Guard: koreatime.playwright.js.
