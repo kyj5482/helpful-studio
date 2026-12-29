@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-28 05:00 UTC; read §54, §66, §67 and §68 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§65) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-29 05:05 UTC; read §54, §67, §68 and §69 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§66) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,25 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 66. Review 2026-12-26 04:58 UTC (12-25 8:58 PM PT Fri) — PLANNER: is there a repeatable channel that does not wait for Google? AI-assistant tool directories, checked for the first time
-(§63 moved to hq/archive/PLAN-reviews.md.)
-Founder Slack 24 h: none (all 🤖); #3 moot. KPI re-run 04:56: real polls 7d 0, votes 0; 12-25 = 0 human views, streak 6 (last 12-19); Crawlers none.
-W41 (12-26): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 … 12-25. Not Google.
-QUESTION: search and guests are both at 0. Assistants (ChatGPT, Claude) can call outside tools ('MCP servers') listed in public directories. Could that bring people to Overlap?
-EVIDENCE (read 12-26):
- - Crowded: a few name searches in the official MCP Registry already show at least 11 poll/availability servers (colleague, whenly, overlap.notdown-app, pollendar, doodates, timergy, datepoll, date-poll.zovo, strawpoll, pollunit, 42min) and several time zone meeting finders (mobayilo, timeofmeeting, theluckystrike, zovo). One of them is also called 'overlap'.
- - Use: no public user numbers found for any of them. Only proxy: Timergy's npm package, 281–1,352 downloads a month since March 2026; downloads include robots, so this is not people.
- - Search effect of a listing: whenly.notdown-app.workers.dev has been in the registry since at least 2026-09-04, and our search tool shows 0 pages for that host. One case only; it does not promise us links or indexing.
- - Entry: Claude directory = any paid Claude plan, automatic scan, then listed as 'Community' (claude.com docs). ChatGPT = identity verification + domain challenge. Official registry = GitHub login; no review step mentioned on the page read. All three publish under the founder's identity, so they need the founder's yes.
-WHAT THIS MEANS: a weak, unproven channel. No DAU is planned from it. But it is the only channel found so far that agents can prepare completely, costs $0, and leaves the founder one step. The other use of a fire today is rarer and rarer edge cases for 0 visitors.
-W96 (one PRODUCT fire, HARD CAP one fire): a small MCP endpoint (/mcp) on our existing Worker with two read-only tools: (1) best meeting hours for given cities + date (DST-aware, says who would be asleep); (2) a prefilled /meet/ link the person opens and finishes alone. The server stores nothing, takes no names or emails, creates no poll; same rate limit idea as the API; tool titles + read-only marks. New source word 'mcp' in the 4 ref lists (v.js, meet/app.js, meet-api/worker.js, report.py if it lists them), Trust review + privacy page line in the same commit. Our difference to show in the answer: comfortable hours per person, clock-change warning.
- Pass = tests for both tools (hours compared with the pair pages), qa-all LIVE, two-minute PASS. If it does not fit in one fire: stop, revert, write why.
- NOT allowed without the founder's yes: any registry or directory listing. That ask comes only after W96 works AND after the Jan 5–7 ask (W58), never as a third ask.
- Kill rule: 30 days after a listing, fewer than 20 human views with ref=mcp → remove the endpoint. No yes by 02-15 → remove it too.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; assistants: no basis for a number, counted as 0; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = first non-agent poll by 01-11.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
-Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
-
 ## 67. Review 2026-12-27 05:00 UTC (12-26 9:00 PM PT Sat) — PLANNER: what does 10,000 DAU look like at tools that already have users? First real peer numbers
 (§64 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-26 = 0 human views, streak 7 (last 12-19).
@@ -118,3 +99,21 @@ DECISION RULE FOR 01-11, written before the data (W142), using human views 12-28
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, assistants 0, extensions 0. Even all top ends together = 8% of the goal. (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; this week's experiment = L1.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 69. Review 2026-12-29 05:05 UTC (12-28 9:05 PM PT Mon) — PLANNER: the founder asked for wider topics and whether search can work. Which topic has an opening?
+(§66 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: 12-28 19:50 PT (no DAU → widen topics, check whether search via the blog can work, keep checking SEO/GEO). No answer yet to our question about the page freeze. #3 moot; notes 0. KPI: real polls 7d 0, votes 0; 12-28 = 2 clock + 2 /meet/ views, visitor unknown; Crawlers none.
+W41 (12-29): kyj5482.github.io → 0 pages (also in Korean, 'extended' mode); control → 2 pages. Not Google.
+EVIDENCE (12-29; one search per topic in our search tool, plus Google autocomplete, which shows that people type a phrase, not how many):
+ - '2027 long weekends' Philippines / India / Singapore: autocomplete full; results full of banks, news, travel sites (BPI, SunStar, Trip.com, Esquire India, Business Today, Time Out, MoneySmart) and leave planners that already exist (madegooddesigns, datehubtools). REJECTED: this was the 'next candidate'; crowded, and dates disagree between sources = risk of wrong facts.
+ - Jet lag calculator: autocomplete full; at least 5 free tools, two say 'no sign-up' (SleepShift, Aerobase), and it is health advice. REJECTED.
+ - Korean, meeting + time difference ('시차 회의', '해외 회의 시간', '회의 시간 투표'): 0 completions. A Korean poll page has no search case today.
+ - Korean, time difference calculator: results are mostly small sites (devcomma, mimmi, a wikidocs blog) + a newspaper = an opening; W163 is already there. '미국 서머타임' has 10 completions, one is about stock market hours; results NOT checked for that one.
+ - Japanese, meeting + time difference: '時差 会議' 9 completions (first: '時差 会議 調整'), '日程調整 時差' 3, '時差 計算' 10. Results: Laxis (Japanese page), timeanddate (English), App Store apps, Lifehacker articles from 2014 and 2018. The only language of the three where people type OUR job and the results are thin. BEST CANDIDATE.
+ - Host: our search tool shows at least 10 calculator sites on other github.io addresses, so the host alone does not keep a site out. It does not say those sites get visitors.
+CAN SEARCH VIA THE BLOG WORK? Not shown. ~230 pages exist and no visit from search is recorded; more English articles would test nothing new. Whether Google has indexed us is still visible only to the founder.
+NEXT EXPERIMENT (W164, PROPOSED; needs the founder's answer on the page freeze first): ONE Japanese page 'time difference for meetings' (Japan ↔ main cities, shared working hours, link to the poll). Build on build_ko.py; offsets computed, not typed. Say on the page that the poll itself is in English. No one here is a native reader: keep sentences few and say so to the founder.
+ Measure: page kind + ref in our own view counts. Judge W163 and W164 together 30 days after each ships: ≥1 view with ref=search or ≥20 human views → next language/topic; else no third language page.
+Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page no basis for a number (counted 0). (2) PRUNE: none (re-judge 01-11 with W142). (3) Loop unchanged; primary channel = search, now also in languages with thinner results.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
+Asks: ① Search Console status + Request indexing (now with /meet/korea-time/) ② the answer on new topics. The Jan 5–7 meeting ask waits for its dates. Top lever = ①.
