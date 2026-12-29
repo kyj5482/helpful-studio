@@ -7,6 +7,7 @@ const toUtc=(c,w)=>{const os=[...new Set(C[c][2].map(x=>x[1]))].sort((a,b)=>b-a)
 const nowU=()=>Math.floor(Date.now()/6e4),day=w=>Math.floor(w/DAY);
 const dTxt=w=>{const d=new Date(w*6e4);return d.getUTCMonth()+1+'월 '+d.getUTCDate()+'일('+W[d.getUTCDay()]+')'};
 const tTxt=w=>{const m=((w%DAY)+DAY)%DAY,h=Math.floor(m/60),i=m%60;return(h===0?'밤 ':h===12?'낮 ':h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(i?' '+i+'분':'')};
+const off=w=>{const d=W[new Date(w*6e4).getUTCDay()];return d==='토'||d==='일'?d:''};// W168: Monday 9 AM in Seoul is Sunday in the Americas; every city listed rests Sat + Sun
 const hTxt=n=>{const a=Math.abs(n);return Math.floor(a/60)+'시간'+(a%60?' '+a%60+'분':'')};
 // W166: the visitor's own zone (read here only, never sent): opens the page on their city; the poll starts from their clock
 const OLD={'Asia/Calcutta':'Asia/Kolkata','Asia/Saigon':'Asia/Ho_Chi_Minh'},ME=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return OLD[z]||z}catch{return''}})();
@@ -21,7 +22,7 @@ function chips(){$('zs').replaceChildren(...C.map((x,i)=>{if(!more&&i>7&&i!==c)r
 function draw(){limits();const u=utc(),k=u+K,o=offAt(c,u),l=u+o,n=C[c][0],diff=o-K,A=way==='k'?['한국',k,n,l]:[n,l,'한국',k];
   $('d').textContent=dTxt(wall);$('t').textContent=tTxt(wall);$('dm').disabled=day(wall)<=day(min);$('dp').disabled=day(wall)>=day(max);
   $('from').textContent=A[0]+' '+dTxt(A[1])+' '+tTxt(A[1])+(/시$/.test(tTxt(A[1]))?'는':'은');$('to').replaceChildren(...[A[2],' ',dTxt(A[3])+' '+tTxt(A[3])].map(x=>x===' '?x:Object.assign(document.createElement('span'),{textContent:x})));
-  const h=((l%DAY)+DAY)%DAY/60;$('diff').textContent='이 날 '+n+' 시간은 '+(diff?'한국보다 '+hTxt(diff)+(diff<0?' 느려요.':' 빨라요.'):'한국과 같아요.')+(h>=9&&h<18?' 현지는 낮 근무 시간대예요.':h>=7&&h<22?' 현지는 근무 시간 밖이에요.':' 현지는 밤이나 이른 새벽이에요.');
+  const h=((l%DAY)+DAY)%DAY/60;$('diff').textContent='이 날 '+n+' 시간은 '+(diff?'한국보다 '+hTxt(diff)+(diff<0?' 느려요.':' 빨라요.'):'한국과 같아요.')+(h>=9&&h<18?(off(l)?' 현지는 낮이지만 '+off(l)+'요일이에요.':' 현지는 낮 근무 시간대'+(off(k)?'지만 한국은 '+off(k)+'요일이에요.':'예요.')):h>=7&&h<22?' 현지는 근무 시간 밖이에요.':' 현지는 밤이나 이른 새벽이에요.');
   for(const b of $('way').children){const on=b.dataset.w===way;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
   for(const b of $('tq').children)if(b.dataset.m){const on=+b.dataset.m===((wall%DAY)+DAY)%DAY;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
   $('poll').href='../?ref=ko#/?tz='+(away&&ME!==C[c][1]?encodeURIComponent(ME)+'&g=Asia/Seoul':'Asia%2FSeoul')+'&g='+C[c][1]+(picked?'&on='+u:'')}// W167: a day chosen here is the day picked in the poll form
