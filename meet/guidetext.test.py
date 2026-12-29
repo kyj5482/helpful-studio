@@ -149,6 +149,28 @@ for c, last, rest in (('RUH', 2, (4, 5)), ('DXB', 3, (5, 6))):
     for d in (W, S): # Tuesday; 9 PM in Los Angeles, Monday to Friday of that week
         t = [dt.datetime(*d, 21, tzinfo=Z['LA']) + dt.timedelta(i) for i in range(-1, 4)]
         ck(f'guide 36 {c} {d}: evenings that work', list(range(last + 1)), [x.weekday() for x in t if x.astimezone(Z[c]).weekday() not in rest])
+# W173: guides 23, 25, 26, 27: gap weeks and the weekdays that work, walked over a real week in winter and summer
+quote(23, 'is 4 hours instead of the usual 5 for two or three weeks in March and one week around the start of November') # = gapdays() above
+for g, q in ((25, 'around the changes in March, late October and early November'), (26, 'changes in March, late October and early November')): quote(g, q)
+ck('guides 25 + 26: months in which the US or the UK changes clocks', {3, 10, 11}, {m[0] for c in ('LA', 'LON') for m in moves(c)})
+def days(a, b, d, lo, hi): # weekdays in a on which both cities are inside lo to hi, Monday to Friday, at the same moment
+    L = [dt.datetime(*d, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=30 * i) for i in range(7 * 48)]
+    return {(x.weekday(), y.weekday()) for x, y in ((t.astimezone(Z[a]), t.astimezone(Z[b])) for t in L) if lo <= x.hour < hi and lo <= y.hour < hi and x.weekday() < 5 and y.weekday() < 5}
+NEXT = {(i, i + 1) for i in range(4)}
+quote(26, 'with strict 9 to 5 days there is no shared hour for most of the year, and one hour in the weeks in March and around the start of November')
+ck('guide 26 London to San Francisco, shared 9 to 5 hours', [0, 0, 1, 1], [sh('LON', 'LA', d, 9, 17) for d in (W, S, G, G2)])
+quote(26, 'the San Francisco to Tokyo handoff works live from Monday to Thursday only'); quote(26, 'The winter hour works from Monday to Thursday in San Francisco'); quote(26, '(1 h, late afternoon in San Francisco)')
+ck('guide 26 San Francisco to Tokyo weekdays', NEXT, days('LA', 'TYO', W, 9, 17))
+quote(27, 'It works from Monday to Thursday in the Americas, which is Tuesday to Friday in Asia-Pacific')
+for a in ('LA', 'NY'):
+    for b in ('TYO', 'SYD', 'AKL'):
+        for d in (W, S): ck(f'guide 27 {a}-{b} {d}: afternoon weekdays', NEXT, {x for x in days(a, b, d, 8, 21) if x[0] != x[1]})
+q = 'Monday morning in Tokyo is still Sunday afternoon in Los Angeles, and Friday afternoon in Los Angeles is already Saturday morning in Tokyo'; quote(27, q)
+at = lambda a, d, h, b: (lambda x: (x.weekday(), x.hour))(dt.datetime(*d, h, tzinfo=Z[a]).astimezone(Z[b]))
+ck('guide 27 Monday 9 AM Tokyo', [(6, 16), (6, 17)], [at('TYO', d, 9, 'LA') for d in ((2027, 1, 11), (2027, 7, 12))]); ck('guide 27 Friday 4 PM Los Angeles', [(5, 9), (5, 8)], [at('LA', d, 16, 'TYO') for d in ((2027, 1, 15), (2027, 7, 16))])
+quote(25, 'Do not put the Tokyo morning call on a Monday: it is still Sunday evening in New York'); ck('guide 25 Monday 8 AM Tokyo', [(6, 18), (6, 19)], [at('TYO', d, 8, 'NY') for d in ((2027, 1, 11), (2027, 7, 12))])
+quote(25, 'Pick a Tuesday, Wednesday or Thursday (UTC date).'); quote(25, '00:00 UTC on a Monday is still Sunday afternoon in Los Angeles, and 16:00 UTC on a Friday is already Saturday in Tokyo')
+ck('guide 25 UTC days on which all three slots are weekdays everywhere', [1, 2, 3], [k for k in range(7) if all((dt.datetime(2027, 1, 11 + k, h, tzinfo=dt.timezone.utc)).astimezone(Z[c]).weekday() < 5 for h in (0, 8, 16) for c in ('LA', 'LON', 'TYO'))])
 # The rule of guide 37: whole-hour gaps of 9 to 15 share nothing inside 9 to 18, gaps up to 8 and above 15 share at least one hour
 q = 'If any two cities are 9 to 15 hours apart, those two share none'; ck('guide 37 rule', True, q in text(37))
 for k in range(24): ck(f'guide 37 rule, gap {k} h', max(0, 9 - k) + max(0, k - 15) == 0, 9 <= k <= 15)

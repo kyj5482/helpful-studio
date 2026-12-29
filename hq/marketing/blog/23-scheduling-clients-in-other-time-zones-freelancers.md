@@ -18,7 +18,7 @@ Put one line in your proposal and email signature: "Calls: Tue-Thu, 9 AM-1 PM Lo
 For one client, two or three options in an email is enough. For a client team, create an [Overlap poll](../../meet/): pick the cities, mark your own hours, and share the link. Each guest sees the options in their own zone and nobody needs an account.
 
 ## 4. Watch the daylight saving weeks
-The US and Europe change clocks on different dates, so the usual gap between, say, New York and London shrinks or grows by an hour for a few weeks each spring and autumn. A recurring weekly call can silently move for one side. Re-confirm the first call after each change; see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/) and [EST vs EDT explained](../est-vs-edt-pst-vs-pdt/).
+The US and Europe change clocks on different dates, so the gap between, say, New York and London is 4 hours instead of the usual 5 for two or three weeks in March and one week around the start of November. A recurring weekly call can silently move for one side. Re-confirm the first call after each change; see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/) and [EST vs EDT explained](../est-vs-edt-pst-vs-pdt/).
 
 ## 5. Protect your own hours
 Decide in advance how many early or late calls per month you accept, and for which clients. Rotate awkward times fairly if you work with a client team, and put the rule in your contract or onboarding doc so it is not a negotiation each time.

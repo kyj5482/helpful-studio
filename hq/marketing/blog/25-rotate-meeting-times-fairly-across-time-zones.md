@@ -22,7 +22,11 @@ In December, Los Angeles is UTC-8, London UTC+0 and Tokyo UTC+9. Three candidate
 | 08:00 | 12:00 AM (midnight) | 8:00 AM | 5:00 PM | Los Angeles |
 | 16:00 | 8:00 AM | 4:00 PM | 1:00 AM | Tokyo |
 
-Every slot costs exactly one region a night call, and each region is the one affected once in three meetings. Run the slots in order, week after week, and the burden is equal. In summer the offsets shift because the US and Europe change clocks on different dates, so recheck the table around the March and October changes (see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/)).
+Every slot costs exactly one region a night call, and each region is the one affected once in three meetings. Run the slots in order, week after week, and the burden is equal.
+
+**Pick a Tuesday, Wednesday or Thursday (UTC date).** 00:00 UTC on a Monday is still Sunday afternoon in Los Angeles, and 16:00 UTC on a Friday is already Saturday in Tokyo. From Tuesday to Thursday all three slots are on a weekday in all three cities.
+
+In summer the offsets shift because the US and Europe change clocks on different dates, so recheck the table around the changes in March, late October and early November (see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/)).
 
 ## 3. Rules that keep it fair
 
@@ -34,7 +38,7 @@ Every slot costs exactly one region a night call, and each region is the one aff
 
 ## 4. Two time zones: alternate, do not split the difference
 
-With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example New York and Tokyo: one week 8:00 AM New York (10:00 PM in Tokyo in winter, 9:00 PM in summer), the next week 8:00 AM Tokyo (6:00 PM the day before in New York in winter, 7:00 PM in summer). Picking the exact midpoint often lands both sides in a bad hour.
+With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example New York and Tokyo: one week 8:00 AM New York (10:00 PM in Tokyo in winter, 9:00 PM in summer), the next week 8:00 AM Tokyo (6:00 PM the day before in New York in winter, 7:00 PM in summer). Do not put the Tokyo morning call on a Monday: it is still Sunday evening in New York. Picking the exact midpoint often lands both sides in a bad hour.
 
 ## 5. Let the group choose
 
@@ -50,4 +54,4 @@ Meeting with three or more time zones? See [computed least-bad hours for nine co
 
 **Is it fair to always put the call in the headquarters time zone?** Only if everyone has agreed to it. Otherwise it quietly makes the same people work nights, which hurts retention and attendance.
 
-**Does daylight saving break a rotation?** It can shift a slot by an hour for part of the year because regions change clocks on different dates. Recompute the table around the March and October changes, or fix slots in UTC and let local times move.
+**Does daylight saving break a rotation?** It can shift a slot by an hour for part of the year because regions change clocks on different dates. Recompute the table around the changes in March, late October and early November, or fix slots in UTC and let local times move.

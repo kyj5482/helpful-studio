@@ -673,7 +673,7 @@ Put one line in your proposal and email signature: "Calls: Tue-Thu, 9 AM-1 PM Lo
 For one client, two or three options in an email is enough. For a client team, create an [Overlap poll](../../meet/): pick the cities, mark your own hours, and share the link. Each guest sees the options in their own zone and nobody needs an account.
 
 ## 4. Watch the daylight saving weeks
-The US and Europe change clocks on different dates, so the usual gap between, say, New York and London shrinks or grows by an hour for a few weeks each spring and autumn. A recurring weekly call can silently move for one side. Re-confirm the first call after each change; see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/) and [EST vs EDT explained](../est-vs-edt-pst-vs-pdt/).
+The US and Europe change clocks on different dates, so the gap between, say, New York and London is 4 hours instead of the usual 5 for two or three weeks in March and one week around the start of November. A recurring weekly call can silently move for one side. Re-confirm the first call after each change; see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/) and [EST vs EDT explained](../est-vs-edt-pst-vs-pdt/).
 
 ## 5. Protect your own hours
 Decide in advance how many early or late calls per month you accept, and for which clients. Rotate awkward times fairly if you work with a client team, and put the rule in your contract or onboarding doc so it is not a negotiation each time.
@@ -745,7 +745,11 @@ In December, Los Angeles is UTC-8, London UTC+0 and Tokyo UTC+9. Three candidate
 | 08:00 | 12:00 AM (midnight) | 8:00 AM | 5:00 PM | Los Angeles |
 | 16:00 | 8:00 AM | 4:00 PM | 1:00 AM | Tokyo |
 
-Every slot costs exactly one region a night call, and each region is the one affected once in three meetings. Run the slots in order, week after week, and the burden is equal. In summer the offsets shift because the US and Europe change clocks on different dates, so recheck the table around the March and October changes (see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/)).
+Every slot costs exactly one region a night call, and each region is the one affected once in three meetings. Run the slots in order, week after week, and the burden is equal.
+
+**Pick a Tuesday, Wednesday or Thursday (UTC date).** 00:00 UTC on a Monday is still Sunday afternoon in Los Angeles, and 16:00 UTC on a Friday is already Saturday in Tokyo. From Tuesday to Thursday all three slots are on a weekday in all three cities.
+
+In summer the offsets shift because the US and Europe change clocks on different dates, so recheck the table around the changes in March, late October and early November (see the [daylight saving dates guide](../daylight-saving-dates-2026-2027/)).
 
 ## 3. Rules that keep it fair
 
@@ -757,7 +761,7 @@ Every slot costs exactly one region a night call, and each region is the one aff
 
 ## 4. Two time zones: alternate, do not split the difference
 
-With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example New York and Tokyo: one week 8:00 AM New York (10:00 PM in Tokyo in winter, 9:00 PM in summer), the next week 8:00 AM Tokyo (6:00 PM the day before in New York in winter, 7:00 PM in summer). Picking the exact midpoint often lands both sides in a bad hour.
+With only two regions, alternate between a call that is early for one side and a call that is late for the other, for example New York and Tokyo: one week 8:00 AM New York (10:00 PM in Tokyo in winter, 9:00 PM in summer), the next week 8:00 AM Tokyo (6:00 PM the day before in New York in winter, 7:00 PM in summer). Do not put the Tokyo morning call on a Monday: it is still Sunday evening in New York. Picking the exact midpoint often lands both sides in a bad hour.
 
 ## 5. Let the group choose
 
@@ -773,7 +777,7 @@ Meeting with three or more time zones? See [computed least-bad hours for nine co
 
 **Is it fair to always put the call in the headquarters time zone?** Only if everyone has agreed to it. Otherwise it quietly makes the same people work nights, which hurts retention and attendance.
 
-**Does daylight saving break a rotation?** It can shift a slot by an hour for part of the year because regions change clocks on different dates. Recompute the table around the March and October changes, or fix slots in UTC and let local times move.
+**Does daylight saving break a rotation?** It can shift a slot by an hour for part of the year because regions change clocks on different dates. Recompute the table around the changes in March, late October and early November, or fix slots in UTC and let local times move.
 
 
 ---
@@ -800,13 +804,15 @@ Times below are UTC for a normal 9:00 to 17:00 workday on the 15th of the month.
 | Tokyo to Bangalore | 03:30 to 08:00 UTC (4.5 h) | 03:30 to 08:00 UTC (4.5 h) |
 | Bangalore to London | 09:00 to 11:30 UTC (2.5 h) | 08:00 to 11:30 UTC (3.5 h) |
 | London to San Francisco | none at 9 to 5 (they touch at 17:00 UTC) | none (they touch at 16:00 UTC) |
-| San Francisco to Tokyo | 00:00 to 01:00 UTC (1 h, evening in San Francisco) | none |
+| San Francisco to Tokyo | 00:00 to 01:00 UTC (1 h, late afternoon in San Francisco) | none |
 
-The weak link is London to San Francisco: with strict 9 to 5 days there is no shared hour. A common compromise is a 30-minute call in London's late afternoon (for example 16:30 London, 8:30 AM San Francisco in winter), and in summer the same trick works at 16:30 London, 8:30 AM San Francisco. Check the exact local times for your date with the [world clock](../../meet/clock/).
+The weak link is London to San Francisco: with strict 9 to 5 days there is no shared hour for most of the year, and one hour in the weeks in March and around the start of November when only one side has changed its clocks. A common compromise is a 30-minute call in London's late afternoon (for example 16:30 London, 8:30 AM San Francisco in winter), and in summer the same trick works at 16:30 London, 8:30 AM San Francisco. Check the exact local times for your date with the [world clock](../../meet/clock/).
+
+**The week has a gap too.** Friday afternoon in San Francisco is already Saturday in Tokyo, so the San Francisco to Tokyo handoff works live from Monday to Thursday only. Write Friday's note for Tokyo's Monday morning, when it is still Sunday in San Francisco and nobody there can answer a question.
 
 ## 3. Handoff note template
 
-A handoff fails when the next region has to ask a question that the previous region has already gone to bed. Write the note so it can be acted on without a reply:
+A handoff fails when the next region has a question and the previous region has already gone to bed. Write the note so it can be acted on without a reply:
 
 - **State:** what is done, what is half done, what is blocked.
 - **Next action:** the single next step, with the file, link or ticket.
@@ -818,7 +824,7 @@ A handoff fails when the next region has to ask a question that the previous reg
 - Keep the one live window per handoff to 25 or 30 minutes. See [how long a cross-time-zone meeting should be](../how-long-should-a-cross-time-zone-meeting-be/).
 - Rotate who takes the early or late slot. See [rotating meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).
 - Move status updates to writing. See [async vs live meetings](../async-vs-live-meetings-across-time-zones/).
-- Recompute around the March and October daylight saving changes. See [daylight saving dates 2026 to 2027](../daylight-saving-dates-2026-2027/).
+- Recompute around the daylight saving changes in March, late October and early November. See [daylight saving dates 2026 to 2027](../daylight-saving-dates-2026-2027/).
 
 ## 5. Pick the window with your team
 
@@ -830,7 +836,7 @@ Create an [Overlap poll](../../meet/) with the candidate handoff slots. Each per
 
 **How much overlap do I need for a handoff?** Often 30 minutes is enough if the written handoff note is good. Longer windows are only needed for decisions that cannot be written down.
 
-**Is there any shared hour between San Francisco and Tokyo?** In winter there is one hour, from 4:00 PM to 5:00 PM in San Francisco, which is 9:00 AM to 10:00 AM the next day in Tokyo. In summer there is none at strict 9 to 5 hours.
+**Is there any shared hour between San Francisco and Tokyo?** In winter there is one hour, from 4:00 PM to 5:00 PM in San Francisco, which is 9:00 AM to 10:00 AM the next day in Tokyo. In summer there is none at strict 9 to 5 hours. The winter hour works from Monday to Thursday in San Francisco, because Friday afternoon there is already Saturday in Tokyo.
 
 **Does India change its clocks for daylight saving?** No. India stays on UTC+5:30 all year, so only the gaps with US and European cities change.
 
@@ -864,7 +870,7 @@ If you start at 4:00 PM in Los Angeles on Tuesday, the other side is already on 
 | Summer 4:00 PM | Wed 8:00 AM | Wed 9:00 AM | Wed 11:00 AM |
 | Summer 5:00 PM | Wed 9:00 AM | Wed 10:00 AM | Wed 12:00 PM |
 
-So the realistic shared window is the late afternoon in the Americas and the next morning in Asia-Pacific.
+So the realistic shared window is the late afternoon in the Americas and the next morning in Asia-Pacific. It works from Monday to Thursday in the Americas, which is Tuesday to Friday in Asia-Pacific.
 
 ## 3. Why the gap changes during the year
 
@@ -876,7 +882,7 @@ Los Angeles and New York move their clocks in March and November. Sydney and Auc
 - **Name the zone.** Use a city or a zone name instead of "my time". See [EST vs EDT and PST vs PDT](../est-vs-edt-pst-vs-pdt/).
 - **Avoid "tomorrow".** Tomorrow depends on who is reading.
 - **Put the deadline in UTC when it matters.** One UTC time has no date ambiguity.
-- **Check weekends.** A Monday evening in Los Angeles is already Tuesday morning in Tokyo, and a Friday afternoon in Los Angeles is Saturday in Tokyo.
+- **Check weekends.** Monday morning in Tokyo is still Sunday afternoon in Los Angeles, and Friday afternoon in Los Angeles is already Saturday morning in Tokyo. Offer neither.
 - **Rotate the inconvenient slot.** See [rotating meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/).
 
 ## 5. Check the exact pair
