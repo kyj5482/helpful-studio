@@ -17,7 +17,7 @@ topic: meet
 | US Mountain | MST | UTC−7 | MDT | UTC−6 |
 | US Pacific | PST | UTC−8 | PDT | UTC−7 |
 
-The generic names ET, CT, MT and PT cover both halves of the year and are always correct for the US region (western Canada is different, see below).
+The generic names ET, CT, MT and PT cover both halves of the year, so they are the safe choice for the US. Two exceptions: most of Arizona does not follow MT in summer, and western Canada is different (see below).
 
 ## When the US switches
 
@@ -72,4 +72,4 @@ With an [Overlap poll](../../meet/) every guest sees the options in their own zo
 
 **Do Saskatchewan and Yukon change their clocks?** No. Saskatchewan (Regina, Saskatoon) has stayed on UTC−6 all year for decades, and Yukon (Whitehorse) has stayed on UTC−7 all year since 2020. Since November 2026 that means Regina shows the same clock time as Calgary and Edmonton all year, and Whitehorse the same as Vancouver all year (tz database 2026e). Compared with the US, Regina matches Chicago in winter and Denver in summer; Whitehorse matches Denver in winter and Los Angeles in summer. In a poll, pick the city rather than typing "CST" or "MST".
 
-**Do the Northwest Territories and Nunavut change their clocks?** The Northwest Territories no longer do: Yellowknife and Inuvik kept UTC−6 when the rest of North America fell back on November 1, 2026, and stay there all year (tz database 2026e), so they show the same clock time as Calgary and Edmonton. Nunavut still switches, and its three regions follow different neighbours: Iqaluit keeps Toronto time (UTC−5 in winter, UTC−4 in summer), Rankin Inlet keeps Chicago time (UTC−6 / UTC−5) and Cambridge Bay keeps Denver time (UTC−7 / UTC−6), changing on the US dates (March 14 and November 7, 2027). So in winter Yellowknife is one hour ahead of Cambridge Bay, even though both are in the same Arctic time band on most maps.
+**Do the Northwest Territories and Nunavut change their clocks?** The Northwest Territories no longer do: Yellowknife and Inuvik kept UTC−6 when the rest of North America fell back on November 1, 2026, and stay there all year (tz database 2026e), so they show the same clock time as Calgary and Edmonton. Almost all of Nunavut still switches (Coral Harbour stays on UTC−5 all year), and its three regions follow different neighbours: Iqaluit keeps Toronto time (UTC−5 in winter, UTC−4 in summer), Rankin Inlet keeps Chicago time (UTC−6 / UTC−5) and Cambridge Bay keeps Denver time (UTC−7 / UTC−6), changing on the US dates (March 14 and November 7, 2027). So in winter Yellowknife is one hour ahead of Cambridge Bay, even though both are in the same Arctic time band on most maps.
