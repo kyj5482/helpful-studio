@@ -33,7 +33,7 @@ Holiday weeks are where cross-border polls quietly fail: one region is online, a
 - **Lunar New Year is Saturday Feb 6, 2027** in China and Vietnam, and **Sunday Feb 7** in Korea (the new moon falls just after midnight there). Expect a week-long break in mainland China, several days off in Vietnam, and Korea off through Tuesday Feb 9; avoid that week for first meetings with Asian partners.
 - Dec 24 and Dec 31 are half days or quiet days in many offices even where they are not official holidays.
 <!--/until-->
-## January–February 2027: one-country holidays that break recurring calls
+<!--until:2027-02-20-->## January–February 2027: one-country holidays that break recurring calls
 These are holidays in only one or two of your attendees' countries, so the person organizing from elsewhere rarely notices them.
 
 - **Thursday Jan 7, 2027** is Orthodox Christmas, a public holiday in Russia, Serbia, Georgia and Ethiopia, among others.
@@ -41,14 +41,14 @@ These are holidays in only one or two of your attendees' countries, so the perso
 - **Monday Jan 18, 2027** is Martin Luther King Jr. Day in the US. US federal offices, banks and many companies close; a Monday call with US colleagues may be half empty.
 - **Tuesday Jan 26, 2027** is Australia Day, a national public holiday in every Australian state.
 - **Monday Feb 8, 2027** is a day off in New Zealand: Waitangi Day (Feb 6) falls on a Saturday, so it is observed on Monday. Lunar New Year is that weekend (Saturday Feb 6 in China and Vietnam, Sunday Feb 7 in Korea): expect a week-long break in mainland China, several days off in Vietnam, and Korea off on Monday Feb 8 and Tuesday Feb 9, so Asian partners may also be away.
-- **Monday Feb 15, 2027** is Presidents' Day in the US and Family Day in several Canadian provinces, including Ontario, Alberta and British Columbia.
+- **Monday Feb 15, 2027** is Presidents' Day in the US and Family Day in several Canadian provinces, including Ontario, Alberta and British Columbia.<!--/until-->
 
-## Spring 2027: holidays that collide with clock changes
+<!--until:2027-06-01-->## Spring 2027: holidays that collide with clock changes<!--/until-->
 <!--until:2027-03-29-->- **Easter weekend is Europe's clock-change weekend.** Good Friday is **Mar 26, 2027** and Easter Monday **Mar 29**, public holidays in much of Europe, Australia and New Zealand (Scotland observes Good Friday but not Easter Monday). The UK and EU spring forward on Easter Sunday **Mar 28**, while the US already moved on **Mar 14**. So for Mar 14–27 New York is 4 hours behind London instead of 5, and the first working day after the European change is a holiday in London, Paris and Sydney.
-<!--/until-->- **Australia and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter. A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/dst/).
-- **Ramadan is expected to begin around Feb 8, 2027**, with Eid al-Fitr on about Mar 9 or 10 (exact dates depend on the moon sighting and vary by country). Many offices in the Gulf shorten working hours during Ramadan and close for several days at Eid, so keep calls with the region short and early in the local day.
+<!--/until--><!--until:2027-04-20-->- **Australia and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter. A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/dst/).<!--/until-->
+<!--until:2027-03-29-->- **Ramadan is expected to begin around Feb 8, 2027**, with Eid al-Fitr on about Mar 9 or 10 (exact dates depend on the moon sighting and vary by country). Many offices in the Gulf shorten working hours during Ramadan and close for several days at Eid, so keep calls with the region short and early in the local day.<!--/until-->
 <!--until:2027-05-05-->- **Japan's Golden Week:** Thursday Apr 29 and Monday May 3 to Wednesday May 5, 2027 are holidays, and many people take the whole stretch off. China's Labour Day break also falls around May 1–5.
-<!--/until-->- **Monday May 3, 2027** is the UK's early May bank holiday; **Monday May 31** is Memorial Day in the US and the UK's spring bank holiday.
+<!--/until--><!--until:2027-06-01-->- **Monday May 3, 2027** is the UK's early May bank holiday; **Monday May 31** is Memorial Day in the US and the UK's spring bank holiday.<!--/until-->
 
 <!--until:2027-01-04-->When you build a poll in [Overlap](../../meet/), the days step flags Dec 25, Dec 26 and Jan 1 if you picked them, also flags Monday Dec 28 when a guest is in London, Dublin, Australia or Auckland (and Monday Jan 4 for Auckland guests), and removes them in one tap.<!--/until--><!--from:2027-01-05-->When you build a poll in [Overlap](../../meet/), the days step flags national holidays in 2027 when a guest is in the US, Canada, the UK, Japan, Korea, Australia or New Zealand (not US Columbus Day or Veterans Day, when most companies work), and removes them in one tap.<!--/from-->
 
@@ -76,11 +76,11 @@ Many teams in Japan and Korea value a firm agenda and punctual starts. The worki
 
 <!--/until-->**Which days are safe for a meeting with the Middle East?** Monday to Thursday. Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices have a Friday–Saturday weekend and work on Sunday; the UAE works Monday to Friday.
 
-**When is Lunar New Year in 2027?** Saturday Feb 6, 2027 in China and Vietnam; Sunday Feb 7, 2027 in Korea, where Monday Feb 8 and Tuesday Feb 9 are also days off. Offices in mainland China, Vietnam and other places close for several days around it too, so schedule first meetings with Asian partners outside that week.
+<!--until:2027-02-20-->**When is Lunar New Year in 2027?** Saturday Feb 6, 2027 in China and Vietnam; Sunday Feb 7, 2027 in Korea, where Monday Feb 8 and Tuesday Feb 9 are also days off. Offices in mainland China, Vietnam and other places close for several days around it too, so schedule first meetings with Asian partners outside that week.<!--/until--><!--from:2027-02-21-->**When is Lunar New Year in 2028?** Wednesday Jan 26, 2028 in China and Vietnam; Thursday Jan 27, 2028 in Korea, because the new moon falls just after midnight there. Offices in mainland China, Vietnam and Korea close for several days around it, so schedule first meetings with Asian partners outside that week.<!--/from-->
 
-**Is Monday Feb 8, 2027 a holiday in New Zealand?** Yes. Waitangi Day (Feb 6) falls on a Saturday in 2027, so the public holiday is observed on Monday Feb 8. Avoid that Monday for calls with Auckland or Wellington.
+<!--until:2027-02-20-->**Is Monday Feb 8, 2027 a holiday in New Zealand?** Yes. Waitangi Day (Feb 6) falls on a Saturday in 2027, so the public holiday is observed on Monday Feb 8. Avoid that Monday for calls with Auckland or Wellington.<!--/until-->
 
-**Is Easter 2027 on the same weekend as the European clock change?** Yes. Easter Sunday is Mar 28, 2027, the day the UK and EU move clocks forward; Good Friday (Mar 26) and Easter Monday (Mar 29) are holidays in much of Europe, Australia and New Zealand. The US changed two weeks earlier, on Mar 14.
+<!--until:2027-04-05-->**Is Easter 2027 on the same weekend as the European clock change?** Yes. Easter Sunday is Mar 28, 2027, the day the UK and EU move clocks forward; Good Friday (Mar 26) and Easter Monday (Mar 29) are holidays in much of Europe, Australia and New Zealand. The US changed two weeks earlier, on Mar 14.<!--/until-->
 
 <!--until:2027-10-11-->**Is Monday Oct 11, 2027 a holiday?** Yes, in four countries: the US (Columbus Day / Indigenous Peoples' Day, mainly federal offices and banks), Canada (Thanksgiving), Japan (Sports Day) and Korea (Hangul Day substitute). The UK, India, China and Australia have a normal working day.
 
