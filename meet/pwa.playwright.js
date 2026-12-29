@@ -48,9 +48,9 @@ const URL0 = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/meet/'
     const sw = await q.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(r => !!r.active), new Promise(r => setTimeout(() => r(false), 10000))])); let same = false;
     if (sw) { await q.reload({ waitUntil: 'load' }); await q.waitForTimeout(800); const was = await q.innerText('#tool'); await c3.setOffline(true); try { await q.reload({ waitUntil: 'load', timeout: 15000 }); same = await q.innerText('#tool') === was; } catch {} if (process.argv[3]) await q.screenshot({ path: process.argv[3] + '/dstoff-' + w + '.png' }); }
     ok(sw && same, w + ' dst alone: opens offline with the same answer'); await c3.close(); }
-  // New visitor in LA (fresh storage, default cities): own zone comes first and is the poll organizer zone — never every visitor = Seoul organizer.
+  // New visitor in LA (fresh storage, example cities + one of their own): own zone comes first and is the poll organizer zone — never every visitor = Seoul organizer.
   { const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Los_Angeles' }); const q = await c2.newPage();
-    await q.goto(URL0 + 'clock/', { waitUntil: 'load' }); const h = await q.getAttribute('#mkpolltop', 'href');
-    ok(/#\/\?tz=America%2FLos_Angeles&g=Asia%2FSeoul/.test(h || ''), 'clock default: LA browser organizes from LA, Seoul is a guest: ' + h); await c2.close(); }
+    await q.goto(URL0 + 'clock/', { waitUntil: 'load' }); await q.fill('#q', 'Tokyo'); await q.press('#q', 'Enter'); await q.waitForFunction(() => /Tokyo/.test(document.getElementById('mkpolltop').href)); const h = await q.getAttribute('#mkpolltop', 'href'); // W161: the untouched example list is not carried
+    ok(/#\/\?tz=America%2FLos_Angeles&g=Asia%2FSeoul/.test(h || ''), 'clock: LA browser organizes from LA, Seoul is a guest: ' + h); await c2.close(); }
   await b.close(); console.log(fails ? `PWA: ${fails} FAIL` : 'PWA: all PASS'); process.exit(fails ? 1 : 0);
 })();
