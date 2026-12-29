@@ -11,7 +11,10 @@ function useMine(){const m=mine();if(!m.zones.length)return;zones=m.zones;names=
 const sig=(zs,n,k)=>JSON.stringify(zs.map(z=>[z,n[z]||'',k[z]||'']));
 // W132: our own address in a tab that was closed, dropped or restored (history.state 'own', set in toBar) is not somebody's link: show the list as it is saved now.
 let guest=false;if(zones.length&&history.state==='own'&&mine().zones.length)useMine();else if(zones.length){const m=mine();guest=m.zones.length>0&&sig(m.zones,m.names,m.nick)!==sig(zones,names,nick)}else useMine();
-if(!zones.length){zones=[...new Set([MY,'Asia/Seoul','America/Los_Angeles','America/New_York','Europe/London'])]}
+// W161: these cities are only an example. 'Make a poll' must not turn them into guests (pollLink) until the visitor changes the list. A list from somebody's link is always carried.
+const EX=[...new Set([MY,'Asia/Seoul','America/Los_Angeles','America/New_York','Europe/London'])],fromLink=guest||zones.length>0&&!mine().zones.length;
+const example=()=>!fromLink&&sig(zones,names,nick)===sig(EX,{},{});
+if(!zones.length)zones=[...EX];
 // #add=<zone> (from city hub pages): add one city to the visitor's saved clock instead of replacing it: last, their own order stays (W88).
 // Clock already full: nothing changes yet; `want` = the city that waits while the #full card asks which one to take out.
 let added=null,want=null;try{const a=canon(new URLSearchParams(location.hash.slice(1)).get('add')||'');if(a){Intl.DateTimeFormat('en',{timeZone:a});if(zones.includes(a))added=a;else if(zones.length<12)zones.push(added=a);else want=a}}catch{}
@@ -30,7 +33,9 @@ for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{hit=true;shareU
 // W83: a typed name is marked translate="no", so the browser's translate cannot turn 'Will' into an ordinary word. Returns nodes for append().
 const who=(z,city=info(z)[1])=>names[z]?[Object.assign(document.createElement('bdi'),{translate:false,textContent:names[z]}),' · '+city]:[city];
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
-function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const q=new URLSearchParams();const me=zones.includes(MY)?MY:zones[0];q.set('tz',me);const gs=zones.filter(z=>z!==me).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities →':'Make a free meeting poll →';const t=$('mkpolltop');if(t){t.setAttribute('href',a.getAttribute('href'));const sp=t.querySelector('span');if(sp)sp.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities':'Make a free meeting poll'}}
+function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const t=$('mkpolltop');
+  if(example()){a.href='../?ref=clock';a.textContent='Make a free meeting poll →';if(t){t.setAttribute('href','../?ref=clock');t.querySelector('span').textContent='Make a free meeting poll'}return}
+  const q=new URLSearchParams();const me=zones.includes(MY)?MY:zones[0];q.set('tz',me);const gs=zones.filter(z=>z!==me).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);a.href='../?ref=clock#/?'+q.toString();a.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities →':'Make a free meeting poll →';if(t){t.setAttribute('href',a.getAttribute('href'));const sp=t.querySelector('span');if(sp)sp.textContent=zones.length>1?'Make a free poll with '+(zones.length>9?'9 of your ':'these ')+zones.length+' cities':'Make a free meeting poll'}}
 function draw(){pollLink();ownDraw();
   const ms=seen=conv?conv.ms:Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();
   zones.forEach((z,i)=>{const [,city,country]=info(z),p=parts(ms,z),o=off(ms,z),d=o-base,row=document.createElement('div');row.className='row'+(z===MY?' mine':'')+(i===0?' home':'');
