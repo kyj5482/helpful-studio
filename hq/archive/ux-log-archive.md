@@ -810,3 +810,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 19:15 UTC QA/W155: a guest opens a deleted poll's link, 390 + 1000 (screenshots read, local build):
   Leak: 'Check that the whole link was copied' only; nothing about a deleted poll or a meeting still in the calendar.
   Fix: names deletion as a possible reason and says to ask if the meeting is still on. Guard: lost.playwright.js.
+- 2026-12-28 21:10 UTC GROWTH/W156: an organizer comes back when some guests replied and others did not, 390 + 1000 (screenshots read, local build):
+  Leak: nothing to send to the rest but the first invitation again.
+  Fix: 'Still waiting for someone? Copy a reminder' under the replies, for a group chat. Guard: reminder.playwright.js (FAIL on old LIVE).
