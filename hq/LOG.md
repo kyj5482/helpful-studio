@@ -1,4 +1,3 @@
-- 2026-12-29 02:13 UTC DISTRIBUTION (01:55 fire): W161, the world clock's example cities no longer become poll guests on a first visit; LIVE 137/137 incl. two-minute PASS.
 - 2026-12-29 03:15 UTC PRODUCT (02:55 fire): W162, on the world clock only cities the visitor added or named become poll guests; LIVE 137/137 incl. two-minute PASS.
 - 2026-12-29 06:17 UTC GROWTH (05:55 fire): W165, Seoul pages link to the Korean time difference calculator, opened on their city; LIVE 137/138 incl. two-minute PASS (the one failure = the new count check closed the tab before v.js had loaded; test fixed, alone 3 of 3 PASS on LIVE).
 - 2026-12-29 07:16 UTC DISTRIBUTION (06:55 fire): W166, the Korean calculator opens on the visitor's own city and its poll starts from their own clock; LIVE 138/138 incl. two-minute PASS.
@@ -8,3 +7,4 @@
 - 2026-12-29 11:16 UTC GROWTH (10:55 fire): W169, 42 pair pages name the weekdays that work when the shared hours fall on two dates; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 12:13 UTC DISTRIBUTION (11:55 fire): W170, two guides name the weekdays that work between the Americas and Asia / the Gulf; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 13:15 UTC PRODUCT (12:55 fire): W171, the final time of a meeting over an hour shows when it ends, in every city; LIVE 140/140 incl. two-minute PASS.
+- 2026-12-29 14:20 UTC QA (13:55 fire): W172, a meeting over an hour gets the night mark when any part of it is night, and the best-times list shows its end; LIVE 141/141 incl. two-minute PASS.

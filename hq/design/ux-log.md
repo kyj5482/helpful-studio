@@ -13,3 +13,6 @@
 - 2026-12-29 13:15 UTC PRODUCT/W171: 3-hour meeting past midnight, final card, 390 + 1000 (screenshots read, local build):
   Leak: only the start in each city; everybody had to work out the end.
   Fix: '11:00 PM–2:00 AM GMT' on the card, in the chat and calendar text. Guard: finalend.playwright.js (FAILS on old LIVE).
+- 2026-12-29 14:20 UTC QA/W172: 3-hour meeting from 8 PM, vote page 390 + 1000, final card 390 (screenshots read, local build):
+  Leak: no night mark, because only the start was judged; the best-times list hid the end.
+  Fix: mark + 'runs into your night', end times in the list, times without a night first. Guard: longnight.playwright.js (FAILS on old LIVE).

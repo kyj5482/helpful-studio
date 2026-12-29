@@ -319,3 +319,4 @@
 - 2026-12-28 23:16 UTC PRODUCT (22:55 fire): W158, the tab that made a poll, left open for over an hour, says 'No answers yet' and offers a reminder; LIVE 136/136 incl. two-minute PASS.
 - 2026-12-29 00:09 UTC QA (23:55 fire): W159, the stale-date guard was blind for table headers; dated holiday texts now expire on time; LIVE 136/136 incl. two-minute PASS.
 - 2026-12-29 01:12 UTC GROWTH (00:55 fire): W160, city pair pages give the shared hours on both clocks with the day; first views since 12-19 seen (12-28: 2 clock, 2 poll page, 0 polls); LIVE 136/136 incl. two-minute PASS.
+- 2026-12-29 02:13 UTC DISTRIBUTION (01:55 fire): W161, the world clock's example cities no longer become poll guests on a first visit; LIVE 137/137 incl. two-minute PASS.
