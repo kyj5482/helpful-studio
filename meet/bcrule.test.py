@@ -20,6 +20,10 @@ for z, want in RULE.items():
     for day in ((2027, 1, 15), (2027, 7, 15), (2027, 12, 15)):
         got = off(z, day)
         if got != want: fail(f'{z} on {day} is UTC{got:+g} in tz data, our text says UTC{want:+d} all year → edit: ' + ', '.join(FILES))
+# W163: the Korean page carries its own offsets: Vancouver is UTC-7 all year there
+import json as _j, re
+_ko = {z: s for _, z, s in _j.loads(re.search(r'id="kd">(.*?)</script>', open('meet/korea-time/index.html', encoding='utf-8').read()).group(1))}
+if [o for _, o in _ko['America/Vancouver']] != [-420]: fail(f"korea-time: Vancouver offsets {_ko['America/Vancouver']}")
 # W54: /meet/dst/ names the 2027 days when US cities change against western Canada; compare them with tz data
 def gap(a, b, d): return off(a, (d.year, d.month, d.day)) - off(b, (d.year, d.month, d.day))
 faq = open('meet/dst/index.html', encoding='utf-8').read()

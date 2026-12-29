@@ -1,0 +1,34 @@
+// W163 /meet/korea-time/: Korean time difference calculator. Tool = Intl for every city over a year of clock changes, tap paths, day edges, copy, poll link, no overflow. API mocked.
+// Usage: node meet/koreatime.playwright.js [siteBase] [shotdir]
+const {chromium}=require('playwright');const B=process.argv[2]||'https://kyj5482.github.io/helpful-studio/',S=process.argv[3]||require('os').tmpdir();
+let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};const U=B+'meet/korea-time/';
+(async()=>{await Promise.all([[390,844],[1000,900]].map(async([w,h])=>{
+  const b=await chromium.launch(),c=await b.newContext({viewport:{width:w,height:h},locale:'ko-KR',timezoneId:'Asia/Seoul',permissions:['clipboard-read','clipboard-write']});const hits=[];
+  await c.route('**/api/v?**',r=>{hits.push(new URL(r.request().url()).search);r.fulfill({status:204,body:''})});
+  const p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+  await p.clock.install({time:new Date('2027-01-12T03:00:00Z')});// Tue Jan 12, noon in Seoul
+  const r=await p.goto(U);ok(r.status()===200,w+' page 200');if(r.status()!==200){await b.close();return}
+  await p.waitForSelector('#tool:not([hidden])',{timeout:5000});const T=i=>p.textContent('#'+i),tap=(q,t)=>p.click(q+' button:text-is("'+t+'")');
+  // first view: LA, 9 AM tomorrow in Seoul = 4 PM the day before in LA
+  ok(await T('from')==='한국 1월 13일(수) 오전 9시는',w+' first view: '+await T('from'));
+  ok(await T('to')==='로스앤젤레스 (LA) 1월 12일(화) 오후 4시',w+' LA: '+await T('to'));ok(/17시간 느려요/.test(await T('diff')),w+' '+await T('diff'));
+  ok((await p.locator('#out').boundingBox()).y<h,w+' the answer starts on the first screen');
+  await p.screenshot({path:`${S}/koreatime-${w}.png`,fullPage:true});
+  await tap('#way','현지 시간');ok(/^로스앤젤레스 \(LA\) 1월 12일\(화\) 오후 4시/.test(await T('from'))&&await T('to')==='한국 1월 13일(수) 오전 9시',w+' other way round keeps the moment');
+  await tap('#way','한국 시간');await tap('#tq','오후 9시');await tap('#zs','뉴욕');ok(await T('to')==='뉴욕 1월 13일(수) 오전 7시',w+' New York: '+await T('to'));
+  await p.click('#tp');ok(await T('t')==='오후 9시 30분',w+' half an hour later');await tap('#tq','지금');ok(await T('t')==='낮 12시'&&/^1월 12일/.test(await T('d')),w+' now: '+await T('d')+' '+await T('t'));
+  ok(await p.isDisabled('#dm'),w+' no day before today');await p.click('#tm');ok(await T('t')==='오전 11시 30분',w+' half an hour earlier');
+  await tap('#zs','도시 더 보기');ok(await p.locator('#zs button').count()===22,w+' all 22 cities');await tap('#zs','인도 (뭄바이·델리)');ok(/3시간 30분 느려요/.test(await T('diff')),w+' India half hour');
+  ok(await p.getAttribute('#poll','href')==='../?ref=ko#/?tz=Asia%2FSeoul&g=Asia/Kolkata',w+' poll link');
+  await p.click('#cp');await p.clock.runFor(100);const txt=await p.evaluate(()=>navigator.clipboard.readText());ok(/^한국: .+\n인도 \(뭄바이·델리\): .+/.test(txt),w+' copied: '+JSON.stringify(txt));
+  // page data = the browser's own rules, 3 moments a week for a year; zones whose rules changed in 2026 are skipped (old browsers), bcrule.test.py checks them
+  const diffs=await p.evaluate(()=>{const C=JSON.parse(document.getElementById('kd').textContent),out=[];let n=0;for(const[name,z,st]of C){if(z==='America/Vancouver')continue;const f=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+    for(let u=st[0][0];u<st[0][0]+365*1440;u+=3360){const o={};for(const q of f.formatToParts(new Date(u*6e4)))o[q.type]=+q.value;const real=Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)/6e4-u;let v=st[0][1];for(const[a,x]of st)if(u>=a)v=x;n++;if(v!==real)out.push([name,u,v,real])}}return[n,out.length,out.slice(0,3)]});
+  ok(diffs[0]>3000&&!diffs[1],w+' data = Intl: '+JSON.stringify(diffs));
+  // summer time night in New York, Mar 14 2027: 2:30 AM does not exist → 3:30 AM EDT = 4:30 PM in Seoul
+  await tap('#zs','뉴욕');await tap('#way','현지 시간');for(let i=0;i<80&&!/^3월 14일/.test(await T('d'));i++)await p.click('#dp');
+  await tap('#tq','오전 9시');for(let i=0;i<13;i++)await p.click('#tm');ok(await T('t')==='오전 2시 30분'&&await T('to')==='한국 3월 14일(일) 오후 4시 30분',w+' skipped hour: '+await T('t')+' → '+await T('to'));
+  await tap('#tq','오전 9시');ok(await T('to')==='한국 3월 14일(일) 오후 10시',w+' after the change: '+await T('to'));
+  const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(o<=0,w+' no sideways scroll '+o);
+  ok(hits.length===1&&/p=ko/.test(hits[0]),w+' one count, kind ko: '+hits);ok(!errs.length,w+' no errors '+errs);await b.close()}));
+process.exit(bad)})();

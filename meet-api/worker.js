@@ -20,7 +20,7 @@ const DAY = 86400000;
 const voteKey = (poll, name, updated) => sha(['vote', poll.org_hash, poll.id, updated, name].join('|'));
 const realTime = s => typeof s === 'string' && ISO.test(s) && Number.isFinite(Date.parse(s)); // '2027-13-40T…' fits the pattern but is no date; formatting it throws
 // Coarse acquisition channel (enum only, no URL/referrer/PII) so the founder can see which posts bring real organizers
-const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','mcp','search','ai','social','web']);
+const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','ko','mcp','search','ai','social','web']);
 const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
 const HITS = new Map(), VHITS = new Map(), MHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)
@@ -32,7 +32,7 @@ async function writeLimited(env, ip, now, own = '', map = HITS) { // own = a sep
   return limited(ip, now, map);
 }
 // Cookieless page-view counter: only (UTC day, page enum, ref enum) += 1. No IP, UA, URL, referrer or ID is stored. Bots/headless (incl. our tests) are not counted.
-const PAGES = new Set(['meet','poll','clock','dst','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share','home','guide']); // home/guide via /v.js (X1 12-15); meet_s* = organizer funnel steps (E4): +1 per step per tab session
+const PAGES = new Set(['meet','poll','clock','dst','ko','pair','hub','time','meet_s2','meet_s3','meet_s4','meet_share','home','guide']); // home/guide via /v.js (X1 12-15); meet_s* = organizer funnel steps (E4): +1 per step per tab session
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 // E5 anonymous note box (12-14): one short note, no account. Stored as (UTC day, page enum, text) only — no IP, UA, name or ID.
 // Emails, URLs and phone-like digit runs are replaced before storage (notes are exported to the public repo). Max 50 notes/day overall.
