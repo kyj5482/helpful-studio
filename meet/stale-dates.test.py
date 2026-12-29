@@ -7,6 +7,8 @@ Usage: python3 meet/stale-dates.test.py   (local built files; exit = #fails)"""
 import re, glob, datetime, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 GRACE = 14
+# W159: the build joins dates with no-break spaces ('12\u00a0Jan 2027'); a plain ' ' in the patterns below skipped them all without a word.
+read = lambda f: re.sub("[\u00a0\u202f\u2060]|&nbsp;|&#160;", lambda m: "" if m[0] == "\u2060" else " ", open(f, encoding="utf8").read())
 M = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 D = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 pat = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?\.?,? (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})\b(?:,? (20\d\d))?")
@@ -14,7 +16,7 @@ today = datetime.date.fromisoformat(os.environ.get("HS_BUILD_DATE") or datetime.
 files = glob.glob("blog/*/index.html") + ["llms.txt", "llms-full.txt", "index.html"]
 for f in files:
     if not os.path.exists(f): continue
-    txt = open(f, encoding="utf8").read()
+    txt = read(f)
     if 'noindex' in txt[:3000]: continue  # tax stubs
     t = re.sub(r"<[^>]+>", " ", txt)
     for x in pat.finditer(t):
@@ -39,7 +41,7 @@ hd = re.compile(r"\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[
 nh = 0
 for f in files:
     if not os.path.exists(f) or not f.endswith(".html"): continue
-    txt = open(f, encoding="utf8").read()
+    txt = read(f)
     if 'noindex' in txt[:3000]: continue
     for th in re.findall(r"<th[^>]*>(.*?)</th>", txt, re.S):
         for x in hd.finditer(re.sub(r"<[^>]+>", " ", th)):
@@ -48,6 +50,7 @@ for f in files:
             try: dt = datetime.date(int(y), M[mo], int(d))
             except ValueError: fails += 1; print(f"FAIL {f}: header date '{x.group(0)}' invalid"); continue
             if (today - dt).days > GRACE: fails += 1; print(f"FAIL {f}: table header date '{x.group(0)}' = {dt}, {(today-dt).days} days past — roll it forward")
+if nh < 10 or n < 100: fails += 1; print(f"FAIL only {nh} header dates and {n} weekday dates found: the patterns no longer match the pages")
 print(f"stale-dates: {nh} table-header dates checked")
 print(f"stale-dates: {n} weekday dates checked, {fails} fail(s)")
 raise SystemExit(fails)
