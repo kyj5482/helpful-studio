@@ -813,3 +813,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-28 21:10 UTC GROWTH/W156: an organizer comes back when some guests replied and others did not, 390 + 1000 (screenshots read, local build):
   Leak: nothing to send to the rest but the first invitation again.
   Fix: 'Still waiting for someone? Copy a reminder' under the replies, for a group chat. Guard: reminder.playwright.js (FAIL on old LIVE).
+- 2026-12-28 22:12 UTC DISTRIBUTION/W157: an organizer comes back and nobody has answered, 390 + 1000 (screenshots read, local build):
+  Leak: the page still said 'Your poll is ready — share it', as if new, with nothing to send but the first invitation.
+  Fix: 'No answers yet' + 'Already sent it? Copy a reminder' under the share buttons. Guard: reminder.playwright.js (FAIL on old LIVE).

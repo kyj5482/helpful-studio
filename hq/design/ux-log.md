@@ -1,6 +1,3 @@
-- 2026-12-28 22:12 UTC DISTRIBUTION/W157: an organizer comes back and nobody has answered, 390 + 1000 (screenshots read, local build):
-  Leak: the page still said 'Your poll is ready — share it', as if new, with nothing to send but the first invitation.
-  Fix: 'No answers yet' + 'Already sent it? Copy a reminder' under the share buttons. Guard: reminder.playwright.js (FAIL on old LIVE).
 - 2026-12-28 23:16 UTC PRODUCT/W158: the organizer returns to the tab that made the poll, two days later, 390 + 1000 (screenshots read, local build):
   Leak: that tab went on saying 'Your poll is ready — share it', also after a reload, without the reminder (left open by W157).
   Fix: one hour after creating it counts as coming back. Guard: reminder.playwright.js (new checks FAIL on old LIVE).
@@ -16,3 +13,6 @@
 - 2026-12-29 04:15 UTC QA/W163: new Korean time difference calculator, 390 + 1000 (screenshots read, local build):
   Seen: the phone table had very tall rows and the result broke in the middle of the date.
   Fix: wider last column, city and date wrap as whole parts. Guard: koreatime.playwright.js.
+- 2026-12-29 06:17 UTC GROWTH/W165: from a Seoul city page to the Korean calculator, 390 + 1000 (screenshots read, local build):
+  Leak: no way there from the pages about Seoul, and the calculator always opened on LA.
+  Fix: a link in Related that opens it on the page's city. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).
