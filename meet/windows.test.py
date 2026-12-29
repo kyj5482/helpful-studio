@@ -42,6 +42,23 @@ def other(za, zb, d, lo, hi, nb):
     if same: return ''
     day = {-1: ' the previous day', 0: ' the same day' if any(o[2] for o in out) else '', 1: ' the next day'}
     return ' (' + ', '.join(f'{lab(x)}–{lab(y)}{day[k]}' for x, y, k in out) + f' in {nb})'
+WD = 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()
+def days(za, zb, na, nb):
+    """W169: shared 8 AM-9 PM hours on two dates: the weekdays that are Monday-Friday in both cities, found by walking a real week in each season. None = same date."""
+    A, Z = ZoneInfo(za), ZoneInfo(zb); ok = set(); clash = set(); split = same = False
+    for d in D:
+        t = dt.datetime.combine(d - dt.timedelta(days=d.weekday()), dt.time(), A).astimezone(U); end = d + dt.timedelta(days=6 - d.weekday())
+        while t.astimezone(A).date() <= end:
+            a, b = t.astimezone(A), t.astimezone(Z); t += dt.timedelta(minutes=15)
+            if not (480 <= a.hour*60 + a.minute < 1260 and 480 <= b.hour*60 + b.minute < 1260): continue
+            if a.date() == b.date(): same = True; continue
+            split = True; x, y = a.weekday(), b.weekday()
+            if x < 5 and y < 5: ok.add((x, y))
+            elif x < 5: clash.add((x, y))
+    if not split: return None
+    ok = sorted(ok); (x, y), = clash; span = lambda i: f'{WD[ok[0][i]]} to {WD[ok[-1][i]]}'
+    assert len(ok) == 4
+    return same, f'{span(0)} in {na} ({span(1)} in {nb})', f'{WD[x]} in {na} is {"already" if y == 5 else "still"} {WD[y]} in {nb}.', 'the next day' if y == 5 else 'the previous day'
 def check(where, want, got):
     global bad, n; n += 1
     if want != got: bad += 1; print(f'FAIL  {where}: page says {got!r}, real {want!r}')
@@ -60,6 +77,11 @@ def pair(slug, t):
         check(f'{slug} short answer {sn}, {nb} clock', True, f'{want} {na} time{o}.' in part)
         q = html.unescape(re.search(r'best time for a meeting between.*?"text": "(.*?)"}', json.dumps(json.loads(re.search(r'<script type="application/ld\+json">(\{[^<]*?FAQPage.*?)</script>', t)[1]), ensure_ascii=False))[1])
         check(f'{slug} FAQ data {sn}, {nb} clock', True, f'{want} {na} time{o}.' in q)
+    dd = days(za, zb, na, nb); g = re.findall(r'Days: (.*)', txt); q = re.findall(r'Which days of the week work.*?"text": "(.*?)"}', json.dumps(json.loads(re.search(r'<script type="application/ld\+json">(\{[^<]*?FAQPage.*?)</script>', t)[1]), ensure_ascii=False))
+    if not dd: check(slug + ' days (one date)', ([], []), (g, q))
+    else:
+        lead = f'The shared hours marked “{dd[3]}” are' if dd[0] else 'The shared hours are'; x = f'{lead} on a weekday in both cities from {dd[1]}. At those hours, {dd[2]}'
+        check(slug + ' days', ([x], [x]), (g, q))
     say = lambda i: 'none' if z[i] == 'none' else f'{z[i]} {na} time' + other(za, zb, D[i], 540, 1020, nb)
     check(slug + ' 9-to-5', f'January: {say(0)}. July: {say(1)}.', re.search(r'9-to-5 overlap\s*(.*)', txt)[1].strip())
     for d, tab in zip(D, re.findall(r'(?s)<table>.*?</table>', t)):
