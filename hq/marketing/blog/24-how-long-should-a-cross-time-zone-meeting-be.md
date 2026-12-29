@@ -25,7 +25,7 @@ If the shared window is W hours wide and the meeting is L minutes long, start ti
 If the overlap window is under an hour, do not stretch the call. Send the context as a written update or a short recording, then hold a 25-minute call for decisions only. More on this in [async vs live meetings](../async-vs-live-meetings-across-time-zones/).
 
 ## 5. Set the length when you create the poll
-In an [Overlap poll](../../meet/) you set the length with a minus/plus stepper in 15-minute steps up to 4 hours. Guests see candidate start times in their own zone and the best times show who cannot make it. Check offsets first with the [world clock](../../meet/clock/), and re-confirm recurring calls around [daylight saving changes](../daylight-saving-dates-2026-2027/).
+In an [Overlap poll](../../meet/) you set the length with a minus/plus stepper in 15-minute steps up to 4 hours. For a 25-minute call choose 30 minutes and end five minutes early. Guests see candidate start times in their own zone and the best times show who cannot make it. Check offsets first with the [world clock](../../meet/clock/), and re-confirm recurring calls around [daylight saving changes](../daylight-saving-dates-2026-2027/).
 
 ## FAQ
 **What is the best length for a meeting across time zones?** 25 or 45 minutes for most meetings. Shorter calls fit narrow overlap windows and leave a buffer before the next one.

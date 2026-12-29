@@ -264,7 +264,7 @@ Helpful Studio retired its US tax tools and tax guides in December 2026; it give
 
 ## Step by step
 1. **List the time zones first.** Write down where each person is (city, not "EST"). City names carry daylight saving rules; abbreviations often do not.
-2. **Find the shared window.** For a team in Los Angeles, New York and London, the overlap is narrow: 9 AM in Los Angeles is 12 PM in New York and 5 PM in London (when the US and UK are both on standard time). Start from the most constrained person.
+2. **Find the shared window.** For a team in Los Angeles, New York and London, the overlap of 9-to-6 days is one hour for most of the year: 9 AM in Los Angeles is 12 PM in New York and 5 PM in London. (In the weeks when only the US or only the UK has changed its clocks, it is two hours.) Start from the most constrained person.
 3. **Offer 4 to 8 slots, not an open question.** "When are you free?" produces a long reply chain. A short list gets answers.
 4. **Show every slot in the reader's own zone.** Never make guests do the math. Most scheduling mistakes come from one person converting wrongly.
 5. **Confirm with the date, zone and a calendar file.** Send an .ics invite so each calendar converts the time automatically.
@@ -272,7 +272,7 @@ Helpful Studio retired its US tax tools and tax guides in December 2026; it give
 ## Traps to avoid
 - **Daylight saving mismatch.** The US changes clocks on different dates than Europe, so the gap between New York and London is not always 5 hours. Check the actual date.
 - **Half-hour zones.** India (UTC+5:30) and Nepal (UTC+5:45) do not line up on the hour with most US slots.
-- **"Tomorrow" across the date line.** A late evening in California is already the next day in Tokyo.
+- **"Tomorrow" across the date line.** From 8 AM in California it is already the next day in Tokyo, so a Friday call in California is on a Saturday there.
 - **Abbreviations.** "CST" can mean US Central or China Standard Time. Use city names.
 
 Choosing a poll tool? See [When2meet and Doodle alternatives for different time zones](../when2meet-doodle-alternatives/). Guests are clients or partners on another company's calendar? See [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
@@ -407,7 +407,7 @@ Reply chains with three or more people tend to produce conflicting suggestions a
 
 # Async vs Live Meetings Across Time Zones: When to Skip the Call
 
-**Short answer:** Use a live call only when the group must decide something quickly, resolve a disagreement, or build trust. For status updates, reviews and announcements, write it down and let people reply in their own working hours. When you do meet live across time zones, protect one shared hour instead of rotating the pain.
+**Short answer:** Use a live call only when the group must decide something quickly, resolve a disagreement, or build trust. For status updates, reviews and announcements, write it down and let people reply in their own working hours. When you do meet live, keep one fixed hour if there is one that is comfortable for everyone; rotate the start time only when there is not.
 
 ## A quick decision rule
 | Situation | Better choice | Why |
@@ -419,11 +419,11 @@ Reply chains with three or more people tend to produce conflicting suggestions a
 | Kickoff, onboarding, retros | Live, scheduled early in the project | Builds trust that makes async work later |
 
 ## How much overlap do you need?
-A common working target is at least 2 hours of shared comfortable time (roughly 8 AM to 9 PM for everyone) per week day. Between zones 8 or more hours apart that window is often narrow or zero, so pick one slot and keep it stable. Look up your exact pair in the [overlap guides by city](../../meet/time/): they compute the shared hours with daylight saving time, which changes the gap twice a year.
+A common working target is at least 2 hours of shared comfortable time (roughly 8 AM to 9 PM for everyone) per weekday. Any two cities have at least that much on the clock, but from 11 hours apart it is only about 2 hours, early for one side and late for the other. Inside 9-to-6 office days, cities 8 hours apart share one hour and cities 9 to 15 hours apart share none. With three or more cities even the wider window can be empty. If a comfortable hour exists, pick it and keep it stable. Look up your exact pair in the [overlap guides by city](../../meet/time/): they compute the shared hours with daylight saving time. Clock changes move the gap between New York and Tokyo twice a year, and the gap between New York and London four times, because the US and the UK change on different dates.
 
 ## Make the live hour count
 1. Send the agenda and any reading 24 hours before.
-2. Rotate the inconvenient slot fairly if zones differ a lot, and say so openly ([how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/)).
+2. If no hour is comfortable for everyone, rotate the inconvenient slot fairly and say so openly ([how to rotate meeting times fairly](../rotate-meeting-times-fairly-across-time-zones/)).
 3. Record the call or write notes so absent people can catch up in async.
 4. Confirm the time as date plus city, for example "Thu Feb 11, 9 AM Los Angeles" (more in [time zone meeting etiquette](../time-zone-meeting-etiquette/)).
 
@@ -713,7 +713,7 @@ If the shared window is W hours wide and the meeting is L minutes long, start ti
 If the overlap window is under an hour, do not stretch the call. Send the context as a written update or a short recording, then hold a 25-minute call for decisions only. More on this in [async vs live meetings](../async-vs-live-meetings-across-time-zones/).
 
 ## 5. Set the length when you create the poll
-In an [Overlap poll](../../meet/) you set the length with a minus/plus stepper in 15-minute steps up to 4 hours. Guests see candidate start times in their own zone and the best times show who cannot make it. Check offsets first with the [world clock](../../meet/clock/), and re-confirm recurring calls around [daylight saving changes](../daylight-saving-dates-2026-2027/).
+In an [Overlap poll](../../meet/) you set the length with a minus/plus stepper in 15-minute steps up to 4 hours. For a 25-minute call choose 30 minutes and end five minutes early. Guests see candidate start times in their own zone and the best times show who cannot make it. Check offsets first with the [world clock](../../meet/clock/), and re-confirm recurring calls around [daylight saving changes](../daylight-saving-dates-2026-2027/).
 
 ## FAQ
 **What is the best length for a meeting across time zones?** 25 or 45 minutes for most meetings. Shorter calls fit narrow overlap windows and leave a buffer before the next one.

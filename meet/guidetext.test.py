@@ -22,7 +22,7 @@ T = [(24, 'they share one, 9 to 10 AM in Los Angeles', [(d, x) for d in (W, S) f
  (26, 'from 4:00 PM to 5:00 PM in San Francisco, which is 9:00 AM to 10:00 AM the next day in Tokyo', [(W, 'LA 16 TYO 9+1'), (W, 'LA 17 TYO 10+1')]),
  (17, "with the 9 March offset, London's hour is wrong on 16 March and Seoul's is wrong on both later dates", [((2027, 3, 9), 'NY 8 LON 13 SEL 22'), ((2027, 3, 16), 'NY 8 LON 12 SEL 21'), ((2027, 3, 30), 'NY 8 LON 13 SEL 21')]),
  (22, 'A 9 AM Honolulu call is 11 AM in Los Angeles in winter but noon in summer', [(W, 'HNL 9 LA 11'), (S, 'HNL 9 LA 12')]),
- (16, '9 AM in Los Angeles is 12 PM in New York and 5 PM in London', [(W, 'LA 9 NY 12 LON 17')]),
+ (16, '9 AM in Los Angeles is 12 PM in New York and 5 PM in London', [(d, 'LA 9 NY 12 LON 17') for d in (W, S)]),
  (27, 'A Tuesday 9:00 AM meeting in Tokyo is Monday 4:00 PM in Los Angeles (winter)', [(W, 'TYO 9 LA 16-1')]),
  (29, '9:00 AM in London is 2:30 PM in Mumbai in winter', [(W, 'LON 9 BOM 14:30')]),
  (30, '8-9 AM São Paulo is 8-9 PM Tokyo the same day, and 8-9 PM São Paulo is 8-9 AM Tokyo the next day', [(d, x) for d in (W, S) for x in ('SP 8 TYO 20', 'SP 20 TYO 8+1')]),
@@ -171,6 +171,22 @@ ck('guide 27 Monday 9 AM Tokyo', [(6, 16), (6, 17)], [at('TYO', d, 9, 'LA') for 
 quote(25, 'Do not put the Tokyo morning call on a Monday: it is still Sunday evening in New York'); ck('guide 25 Monday 8 AM Tokyo', [(6, 18), (6, 19)], [at('TYO', d, 8, 'NY') for d in ((2027, 1, 11), (2027, 7, 12))])
 quote(25, 'Pick a Tuesday, Wednesday or Thursday (UTC date).'); quote(25, '00:00 UTC on a Monday is still Sunday afternoon in Los Angeles, and 16:00 UTC on a Friday is already Saturday in Tokyo')
 ck('guide 25 UTC days on which all three slots are weekdays everywhere', [1, 2, 3], [k for k in range(7) if all((dt.datetime(2027, 1, 11 + k, h, tzinfo=dt.timezone.utc)).astimezone(Z[c]).weekday() < 5 for h in (0, 8, 16) for c in ('LA', 'LON', 'TYO'))])
+# W174: guides 16, 19, 24
+quote(16, 'the overlap of 9-to-6 days is one hour for most of the year'); quote(16, 'In the weeks when only the US or only the UK has changed its clocks, it is two hours')
+ck('guide 16 Los Angeles, New York and London, shared 9 to 6 hours', [1, 1, 2, 2], [sh('LA', 'LON', d) for d in (W, S, G, G2)])
+for d in (W, S, G, G2): # New York sits between the two: every hour LA and London share is an office hour there too
+    ck(f'guide 16 {d}: New York is inside 9 to 6', True, all(9 <= dt.datetime(*d, h, tzinfo=Z['LA']).astimezone(Z['NY']).hour < 18 for h in ((9,) if d in (W, S) else (9, 10))))
+quote(16, 'From 8 AM in California it is already the next day in Tokyo, so a Friday call in California is on a Saturday there')
+ck('guide 16 Friday 8 AM and 11 PM in Los Angeles', {5}, {at('LA', d, h, 'TYO')[0] for d in ((2027, 1, 15), (2027, 7, 16)) for h in (8, 23)})
+def gapsh(g, lo, hi): return sum(lo * 4 <= (q + round(g * 4)) % 96 < hi * 4 for q in range(lo * 4, hi * 4)) / 4 # shared hours of two cities g hours apart
+quote(19, 'Any two cities have at least that much on the clock, but from 11 hours apart it is only about 2 hours, early for one side and late for the other')
+ck('guide 19: fewest shared hours from 8 AM to 9 PM', 2, min(gapsh(q / 4, 8, 21) for q in range(96))); ck('guide 19: 11 to 13 hours apart', {2}, {gapsh(q / 4, 8, 21) for q in range(44, 53)})
+quote(19, 'cities 8 hours apart share one hour and cities 9 to 15 hours apart share none'); ck('guide 19: 9 to 6, 8 h then 9 to 15 h apart', (1, {0}), (gapsh(8, 9, 18), {gapsh(q / 4, 9, 18) for q in range(36, 61)}))
+quote(19, 'With three or more cities even the wider window can be empty')
+ck('guide 19: Los Angeles, London and Tokyo from 8 AM to 9 PM', 0, sum(all(8 <= t.astimezone(Z[c]).hour < 21 for c in ('LA', 'LON', 'TYO')) for t in (dt.datetime(*W, h, tzinfo=dt.timezone.utc) for h in range(24))))
+quote(19, 'Clock changes move the gap between New York and Tokyo twice a year, and the gap between New York and London four times')
+for c, k in (('TYO', 2), ('LON', 4)): ck(f'guide 19: gap changes New York to {c}', k, sum((off('NY', p) - off(c, p)) != (off('NY', d) - off(c, d)) for p, d in zip(YEAR, YEAR[1:])))
+quote(24, 'For a 25-minute call choose 30 minutes and end five minutes early'); ck('guide 24: the length stepper moves in 15 minutes', True, "mk('+', 15, 'Longer by 15 minutes')" in (R.parent.parent.parent / 'meet/app.js').read_text())
 # The rule of guide 37: whole-hour gaps of 9 to 15 share nothing inside 9 to 18, gaps up to 8 and above 15 share at least one hour
 q = 'If any two cities are 9 to 15 hours apart, those two share none'; ck('guide 37 rule', True, q in text(37))
 for k in range(24): ck(f'guide 37 rule, gap {k} h', max(0, 9 - k) + max(0, k - 15) == 0, 9 <= k <= 15)
