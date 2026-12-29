@@ -1,4 +1,3 @@
-- 2026-12-29 07:16 UTC DISTRIBUTION (06:55 fire): W166, the Korean calculator opens on the visitor's own city and its poll starts from their own clock; LIVE 138/138 incl. two-minute PASS.
 - 2026-12-29 08:20 UTC PRODUCT (07:55 fire): W167, a day picked in the clock's converter or the Korean calculator is the day picked in the poll form; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 09:14 UTC QA (08:55 fire): W168, the Korean calculator no longer calls a Saturday or Sunday working hours; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 09:57 UTC PLANNER (09:55 fire): short check, nothing new since §69; docs only, two-minute LIVE PASS.
@@ -8,3 +7,4 @@
 - 2026-12-29 14:20 UTC QA (13:55 fire): W172, a meeting over an hour gets the night mark when any part of it is night, and the best-times list shows its end; LIVE 141/141 incl. two-minute PASS.
 - 2026-12-29 16:17 UTC GROWTH (15:55 fire): W173, guides 23, 25, 26, 27: gap weeks, November clock change, weekdays that work; LIVE 141/141 incl. two-minute PASS.
 - 2026-12-29 17:18 UTC DISTRIBUTION (16:55 fire): W174, guides 16, 19, 24: shared hours of two cities, when to rotate, four US-UK gap changes, 25-minute calls; LIVE 139/141 incl. two-minute PASS, the 2 timeouts pass alone.
+- 2026-12-29 18:17 UTC PRODUCT (17:55 fire): W175, the form says when a long meeting on short marked hours runs into a guest's night; LIVE 142/142 incl. two-minute PASS.
