@@ -59,7 +59,7 @@ Middle East times first, the other city after the "=". Computed for a Tuesday in
 | Cairo ↔ Berlin | 10 AM–6 PM = 9 AM–5 PM (8 h) | same (8 h) |
 | Cairo ↔ New York | 4–6 PM = 9–11 AM (2 h) | same (2 h) |
 
-Los Angeles shares **no** 9-to-6 hour with any of these cities in any season. An LA–Dubai call means 8 AM in Los Angeles and 7 or 8 PM in Dubai, or an evening in LA that is the next morning in the Gulf.
+Los Angeles shares **no** 9-to-6 hour with any of these cities in any season. An LA–Dubai call means 8 AM in Los Angeles and 7 or 8 PM in Dubai, or an evening in LA that is the next morning in the Gulf. That evening works from Monday to Wednesday for Riyadh, because Thursday evening in Los Angeles is already Friday there, a weekend day; for Dubai it works from Monday to Thursday, but Friday is the short day.
 
 ## 3. The workweek: Monday to Thursday is the safe zone
 
