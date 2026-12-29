@@ -834,3 +834,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-29 06:17 UTC GROWTH/W165: from a Seoul city page to the Korean calculator, 390 + 1000 (screenshots read, local build):
   Leak: no way there from the pages about Seoul, and the calculator always opened on LA.
   Fix: a link in Related that opens it on the page's city. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).
+- 2026-12-29 07:16 UTC DISTRIBUTION/W166: a Korean living in New York opens the Korean calculator, then the poll, 390 + 1000 (screenshots read, local build):
+  Leak: it opened on LA, and after picking London the poll form said 'your time zone: Seoul', without New York.
+  Fix: own city first, own zone as organizer. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).

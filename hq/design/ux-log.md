@@ -1,6 +1,3 @@
-- 2026-12-29 07:16 UTC DISTRIBUTION/W166: a Korean living in New York opens the Korean calculator, then the poll, 390 + 1000 (screenshots read, local build):
-  Leak: it opened on LA, and after picking London the poll form said 'your time zone: Seoul', without New York.
-  Fix: own city first, own zone as organizer. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).
 - 2026-12-29 08:20 UTC PRODUCT/W167: pick a day in a converter, then make a poll, 390 + 1000 (screenshots read, local build):
   Leak: the picked day was dropped; the form showed the next 5 weekdays.
   Fix: that day is picked in the calendar, by the organizer's date. Guard: dayalong.playwright.js (new checks FAIL on old LIVE).
@@ -10,3 +7,6 @@
 - 2026-12-29 11:16 UTC GROWTH/W169: LA and Seoul, New York and Manila pages, 390 + 1000 (screenshots read, local build):
   Leak: 'the next day in Seoul' without saying that LA's Friday is then Saturday there.
   Fix: a short 'Days' line above the button, which stays on the first phone screen. Guard: windows.test.py (42 checks FAIL on old LIVE).
+- 2026-12-29 12:13 UTC DISTRIBUTION/W170: Americas-Asia guide, 390 + 1000 (screenshots read, local build):
+  Leak: 'next day in Asia' without saying that a Friday evening is then Saturday there.
+  Fix: weekdays in the short answer, a rule and an FAQ. Guard: guidetext.test.py (3 checks FAIL on the old guide).
