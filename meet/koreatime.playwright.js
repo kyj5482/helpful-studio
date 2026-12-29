@@ -39,6 +39,15 @@ let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};const
   for(const[s,k]of[['mexico-city-and-seoul',0],['city/seoul',1],['los-angeles-and-london',0]]){const q=await go('meet/time/'+s+'/');ok(await q.locator('main a[lang=ko]').count()===k,w+' '+s+': '+k+' link(s)');
     ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' '+s+' no sideways scroll');await q.close()}
   {const q=await go('meet/korea-time/#Nowhere/City');await q.waitForSelector('#tool:not([hidden])',{timeout:5000});ok(await q.textContent('#zs .on')==='로스앤젤레스 (LA)',w+' unknown #city = LA');await q.close()}
+  // W166: a visitor abroad: the page opens on their own city and the poll starts from their own clock, never from Seoul; a link's #city still wins
+  for(const[z,city,href]of[['America/New_York','뉴욕','tz=Asia%2FSeoul&g=America/New_York'],['Asia/Calcutta','인도 (뭄바이·델리)','tz=Asia%2FSeoul&g=Asia/Kolkata'],['America/Phoenix','로스앤젤레스 (LA)','tz=America%2FPhoenix&g=Asia/Seoul&g=America/Los_Angeles'],['UTC','로스앤젤레스 (LA)','tz=Asia%2FSeoul&g=America/Los_Angeles']]){
+    const a=await b.newContext({viewport:{width:w,height:h},locale:'ko-KR',timezoneId:z});await a.route('**/api/**',r=>r.fulfill({status:204,body:''}));const q=await a.newPage();q.on('pageerror',e=>errs.push(e.message));
+    await q.goto(U);await q.waitForSelector('#tool:not([hidden])',{timeout:5000});ok(await q.textContent('#zs .on')===city,w+' '+z+' opens on '+await q.textContent('#zs .on'));
+    ok(await q.getAttribute('#poll','href')==='../?ref=ko#/?'+href,w+' '+z+' poll link '+await q.getAttribute('#poll','href'));
+    if(z==='America/New_York'){await q.screenshot({path:`${S}/koreatime-ny-${w}.png`});await q.click('#zs button:text-is("런던")');await q.click('#poll');await q.waitForSelector('#title',{timeout:8000});
+      const t=await q.locator('main').innerText();ok(/New York/.test(t)&&/Seoul/.test(t)&&/London/.test(t),w+' poll form has New York, Seoul, London');await q.screenshot({path:`${S}/koreatime-poll-${w}.png`});await q.goto('about:blank');
+      await q.goto(U+'#Europe/Paris');await q.waitForSelector('#tool:not([hidden])',{timeout:5000});ok(await q.textContent('#zs .on')==='파리',w+' #city wins over the own city')}
+    await a.close()}
   const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(o<=0,w+' no sideways scroll '+o);
   ok(/p=ko/.test(hits[0])&&!/r=/.test(hits[0])&&hits.filter(x=>/p=ko&r=pair/.test(x)).length===2,w+' counts: kind ko, from Seoul pages with ref pair: '+hits);ok(!errs.length,w+' no errors '+errs);await b.close()}));
 process.exit(bad)})();
