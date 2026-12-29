@@ -60,7 +60,7 @@ const { chromium } = require('playwright');
     await p.goto(base + '#/p/fin'); await p.waitForSelector('.card.final .zl');
     const fz = await p.evaluate(() => { const rows = document.querySelectorAll('.final .calrow').length, zlB = document.querySelector('.final .zl')?.getBoundingClientRect().bottom || 0, rowT = document.querySelector('.final .calrow')?.getBoundingClientRect().top || 0; const lis = [...document.querySelectorAll('.final .zl li')], cb = [...document.querySelectorAll('.final .calrow > *')].map(e => Math.round(e.getBoundingClientRect().width));
       return { rows, below: rowT - zlB, n: lis.length, seoul: lis.some(l => /Seoul/.test(l.textContent)), maxH: Math.max(...lis.map(l => l.getBoundingClientRect().height)), cb, cant: document.querySelector('.final .cant')?.textContent || '' }; });
-    ok(fz.n >= 3 && !fz.seoul && fz.maxH < 30, vw + 'px final card: other-zone list skips own zone, one line per zone ' + JSON.stringify(fz));
+    ok(fz.n >= 3 && !fz.seoul && fz.maxH < 50, vw + 'px final card: other-zone list skips own zone, at most two lines per zone (75 min: start and end, W171; one line for an hour: finalend.playwright.js) ' + JSON.stringify(fz));
     ok(fz.rows === 1 && fz.below >= 8, vw + 'px final card: zone list first, then ONE button row with gap ≥8px ' + JSON.stringify({ rows: fz.rows, below: fz.below }));
     ok(fz.cb.length === 3 && Math.max(...fz.cb) - Math.min(...fz.cb) <= 2 && /Can't make it: Alexandra/.test(fz.cant), vw + 'px final card: equal copy/calendar buttons + can\'t-make-it line');
     const nw = await p.evaluate(() => { const e = document.querySelector('.final p .nw'); if (!e) return null; const r = e.getClientRects(); return { lines: r.length, t: e.textContent }; });
