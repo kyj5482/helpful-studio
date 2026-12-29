@@ -12,8 +12,8 @@ await p.click('#cvq button[data-h="21"]');for(let i=0;i<6;i++)await p.click('#cv
 const d1=await p.textContent('#cvd');await p.click('#cvdm');await p.click('#cvdp');await p.click('#cvdm');
 await p.click('#cvq button[data-h="9"]');await p.click('#cvgo');await p.waitForTimeout(300);
 const txt=await p.textContent('#list');ok(/9:00/.test(txt),'list shows 9:00 after convert');
-// Seoul row: LA 9 AM in Dec = Seoul 2 AM next day
-ok(/2:00/.test(txt),'Seoul 2:00 AM shown');
+// Seoul row: LA 9 AM = Seoul 2 AM the next day in winter, 1 AM in summer (W176: the winter hour alone would FAIL from 14 March on)
+const hr=/-07/.test(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'longOffset'}).formatToParts(new Date(new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'})+'T17:00:00Z')).find(x=>x.type==='timeZoneName').value)?1:2;ok(new RegExp('(^|\\D)'+hr+':00').test(txt),'Seoul '+hr+':00 AM shown');
 await p.click('#cvdp');await p.waitForTimeout(200);ok((await p.textContent('#list'))!==txt,'live update after convert');
 const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok(sw<=w,'no overflow sw='+sw);
 ok(errs.length===0,'no console errors '+errs.join('|'));

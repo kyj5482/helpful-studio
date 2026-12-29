@@ -28,7 +28,8 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
     for (const [name, o] of [['swipe up', { dy: -160 }], ['swipe down', { dy: 160 }], ['swipe up that drifts sideways', { dy: -160, dx: 30 }], ['swipe up after resting 0.9 s', { dy: -160, hold: 900 }]]) {
       const at = await spot(1), y0 = await y(); await swipe(at, o); const y1 = await y(), z = await zone();
       ok(Math.abs(y1 - y0) > 60, `${name} on the map scrolls the page (${Math.round(y1 - y0)} px)`); ok(z === home, `${name} on the map keeps the time zone (${home} -> ${z})`);
-      const sel = await p.locator('.band.sel').getAttribute('aria-label'); ok(z !== home || /UTC−8/.test(sel), `${name}: the map still marks the zone in use (${sel})`);
+      const homeOff = /-07/.test(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'longOffset'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName').value) ? 7 : 8; // W176: LA is UTC−7 from March to November
+      const sel = await p.locator('.band.sel').getAttribute('aria-label'); ok(z !== home || sel.includes('UTC−'+homeOff), `${name}: the map still marks the zone in use (${sel})`);
       if (z !== home) { await p.locator('button:has-text("Use my device")').click(); await p.locator('.tzbtn').first().click(); await p.waitForSelector('.bands'); await p.waitForTimeout(200); } }
     await swipe(await spot(9)); const tap = await zone(); ok(/Tokyo|Seoul/.test(tap), `a tap picks the column (${tap})`);
     await swipe(await spot(1), { hold: 900 }); const slow = await zone(); ok(slow !== tap && slow !== home, `a 0.9 s tap picks the column (${slow})`);

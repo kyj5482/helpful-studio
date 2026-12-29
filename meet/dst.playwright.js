@@ -6,7 +6,10 @@ await p.click('#dstw button:has-text("Wed")');
 const items=await p.$$eval('#dstl li',l=>l.map(x=>x.innerText.replace(/\n/g,' | ')));console.log(w,items);
 const s=await p.textContent('#dsts');console.log(s);
 const href=await p.getAttribute('#dstpoll','href');console.log(href);
-const ok=items.some(t=>/Mar 1[0-9], 2027/.test(t)&&/New York/.test(t))&&items.some(t=>/London/.test(t))&&items.some(t=>/Sydney/.test(t))&&href.includes('ref=dst')&&href.includes('g=America')&&errs.length===0;
+// W176: the date is computed, not typed: the first Wednesday whose New York offset differs from the Wednesday before it
+const ny=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'longOffset'}).formatToParts(t).find(x=>x.type==='timeZoneName').value;let q=new Date();while(q.getUTCDay()!==3)q=new Date(+q+864e5);q.setUTCHours(18,0,0,0);const o0=ny(q);while(ny(q)===o0)q=new Date(+q+7*864e5);
+const day=q.toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});console.log('New York expected on',day);
+const ok=items.some(t=>t.includes(day)&&/New York/.test(t))&&items.some(t=>/London/.test(t))&&items.some(t=>/Sydney/.test(t))&&href.includes('ref=dst')&&href.includes('g=America')&&errs.length===0;
 const ov=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
 if(!ok||ov){fails++;console.log('FAIL',errs,ov)}
 // switch pin to New York: Seoul should now move
