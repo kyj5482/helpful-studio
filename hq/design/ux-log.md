@@ -10,3 +10,6 @@
 - 2026-12-29 12:13 UTC DISTRIBUTION/W170: Americas-Asia guide, 390 + 1000 (screenshots read, local build):
   Leak: 'next day in Asia' without saying that a Friday evening is then Saturday there.
   Fix: weekdays in the short answer, a rule and an FAQ. Guard: guidetext.test.py (3 checks FAIL on the old guide).
+- 2026-12-29 13:15 UTC PRODUCT/W171: 3-hour meeting past midnight, final card, 390 + 1000 (screenshots read, local build):
+  Leak: only the start in each city; everybody had to work out the end.
+  Fix: '11:00 PM–2:00 AM GMT' on the card, in the chat and calendar text. Guard: finalend.playwright.js (FAILS on old LIVE).
