@@ -1,6 +1,3 @@
-- 2026-12-29 09:14 UTC QA/W168: Monday 9 AM in Seoul against LA, 390 + 1000 (screenshots read, local build):
-  Leak: LA was on Sunday 4 PM and the page said it was working hours there.
-  Fix: the line names the Saturday or Sunday, on either side; table note + FAQ say it too. Guard: koreatime.playwright.js (new checks FAIL on old LIVE).
 - 2026-12-29 11:16 UTC GROWTH/W169: LA and Seoul, New York and Manila pages, 390 + 1000 (screenshots read, local build):
   Leak: 'the next day in Seoul' without saying that LA's Friday is then Saturday there.
   Fix: a short 'Days' line above the button, which stays on the first phone screen. Guard: windows.test.py (42 checks FAIL on old LIVE).
@@ -16,3 +13,6 @@
 - 2026-12-29 18:17 UTC PRODUCT/W175: New York with Tokyo, 3-hour meeting, the form, 390 + 1000 (screenshots read, local build):
   Leak: our pre-selected 6 AM is a green 8 PM in Tokyo, but the meeting ends there at 11 PM; nothing said so.
   Fix: a note names the city, one tap unmarks those hours. Guard: longpick.playwright.js (FAILS on old LIVE).
+- 2026-12-29 22:15 UTC DISTRIBUTION/W178: a guest votes on a 3-hour (390) and a 90-minute (1000) meeting (screenshots read, local build):
+  Leak: hourly buttons look like one-hour slots; nothing said a yes to 4 PM means free until 7 PM.
+  Fix: one line above the times names length and end, screen readers hear the end. Guard: startnote.playwright.js (FAILS on old LIVE).
