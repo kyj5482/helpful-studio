@@ -307,3 +307,4 @@
 - 2026-12-28 11:15 UTC GROWTH (10:55 fire): W147, a failed final time, poll delete or 'Remove my answer' says so until the next press; LIVE 130/130 incl. two-minute PASS.
 - 2026-12-28 12:12 UTC DISTRIBUTION (11:55 fire): W148, the browser tab, bookmarks and history name the poll; LIVE 131/131 incl. two-minute PASS.
 - 2026-12-28 13:24 UTC PRODUCT (12:55 fire): W149, a finished meeting says it is over and offers the organizer the next poll; LIVE 132/132 incl. two-minute PASS.
+- 2026-12-28 14:14 UTC QA (13:55 fire): W150, the guest-name list follows the organizer to the next poll; LIVE 132/132 incl. two-minute PASS.

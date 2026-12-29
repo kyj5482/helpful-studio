@@ -1,4 +1,3 @@
-- 2026-12-28 14:14 UTC QA (13:55 fire): W150, the guest-name list follows the organizer to the next poll; LIVE 132/132 incl. two-minute PASS.
 - 2026-12-28 14:57 UTC PLANNER (14:55 fire): short check, §68 unchanged, no prune; docs only, LIVE two-minute PASS.
 - 2026-12-28 16:20 UTC GROWTH (15:55 fire): W151, /blog/ and /meet/time/ describe themselves to search; W152, the calendar names picked days in the other month; LIVE 132/133 + the one failed crawl alone PASS, two-minute PASS.
 - 2026-12-28 17:14 UTC DISTRIBUTION (16:55 fire): W153, an organizer on another device is told how to manage the poll; LIVE 134/134 incl. two-minute PASS.
@@ -10,3 +9,4 @@
 - 2026-12-28 23:16 UTC PRODUCT (22:55 fire): W158, the tab that made a poll, left open for over an hour, says 'No answers yet' and offers a reminder; LIVE 136/136 incl. two-minute PASS.
 - 2026-12-29 00:09 UTC QA (23:55 fire): W159, the stale-date guard was blind for table headers; dated holiday texts now expire on time; LIVE 136/136 incl. two-minute PASS.
 - 2026-12-29 01:12 UTC GROWTH (00:55 fire): W160, city pair pages give the shared hours on both clocks with the day; first views since 12-19 seen (12-28: 2 clock, 2 poll page, 0 polls); LIVE 136/136 incl. two-minute PASS.
+- 2026-12-29 02:13 UTC DISTRIBUTION (01:55 fire): W161, the world clock's example cities no longer become poll guests on a first visit; LIVE 137/137 incl. two-minute PASS.
