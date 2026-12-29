@@ -159,6 +159,14 @@ def both_txt(r, na, nb, dh):
     if not s: return t
     day=[(a+s)//1440 for a,b in r]; name={-1:" the previous day",0:" the same day" if any(day) else "",1:" the next day"}
     return t+" ("+", ".join(range_txt([[(a+s)%1440,(a+s)%1440+b-a]])+name[k] for (a,b),k in zip(r,day))+f" in {nb})"
+def days_txt(a, b):
+    """W169: shared hours on two dates: which weekdays are a weekday in BOTH cities ('' when the dates agree in both seasons). Guard: windows.test.py."""
+    na,za,_=C[a]; nb,zb,_=C[b]; k={(t+int(round(diff_h(za,zb,d)*60)))//1440 for _,d in SEASONS for x,y in window(za,zb,d) for t in range(x,y,15)}
+    if k<={0}: return ""
+    assert len(k-{0})==1 and "cairo" not in (a,b), f"{a}/{b}: days_txt knows one shift and Saturday-Sunday weekends only"
+    nxt=1 in k; mt,tf="Monday to Thursday","Tuesday to Friday"; here,there=(mt,tf) if nxt else (tf,mt)
+    lead=f"The shared hours marked “{'the next day' if nxt else 'the previous day'}” are" if 0 in k else "The shared hours are"
+    return f"{lead} on a weekday in both cities from {here} in {na} ({there} in {nb}). At those hours, "+(f"Friday in {na} is already Saturday in {nb}." if nxt else f"Monday in {na} is still Sunday in {nb}.")
 def transitions(za, zb):
     """Dates in YEAR where the A->B difference changes."""
     out=[]; prev=diff_h(za,zb,dt.date(YEAR,1,1)); d=dt.date(YEAR,1,2)
@@ -236,6 +244,8 @@ def page(a,b):
      (f"Do {na} and {nb} share 9-to-5 working hours?", "Overlap of 9 AM–5 PM in both places: " + "; ".join(bz_txt(r,s[0]) for r,s in zip(bz,seas)) + "."),
      (f"Does daylight saving time change the {na}–{nb} gap?", dst_note(a,b)),
     ]
+    days=days_txt(a,b)
+    if days: faq.insert(2,(f"Which days of the week work for a meeting between {na} and {nb}?", days))
     # E6 (12-14): British Columbia stays on daylight time year-round from Nov 2026 (IANA tz 2026e)
     if "vancouver" in (a,b): faq.append(("Does Vancouver still switch between PST and PDT?", "No. British Columbia moved forward on March 8, 2026 and did not move back on November 1, 2026: the IANA tz database (release 2026e) keeps Vancouver on UTC−7 all year, so in winter it is one hour ahead of Los Angeles. The times on this page use that rule. As of December 2026, BC's new government is taking another look at the end of clock changes; no reversal has been decided. If your phone or computer still shows Vancouver on PST, update its operating system."))
     rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
@@ -274,7 +284,8 @@ def page(a,b):
 {''.join('<script type="application/ld+json">'+json.dumps(x)+'</script>' for x in ld)}</head><body><main>
 <nav><a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a></nav>
 <h1>Best Time to Meet: {na} and {nb}</h1>
-<p><strong>Short answer:</strong> {esc(short)}</p>
+<p><strong>Short answer:</strong> {esc(short)}</p>{f"""
+<p><strong>Days:</strong> {esc(days)}</p>""" if days else ""}
 <p><a class="cta" href="{link.replace("&","&amp;")}">Poll your {na} + {nb} group in 2 minutes →</a></p>
 <p class="note">Free, no signup. Each guest sees every option in their own time zone.</p>
 <h2>Time difference</h2>
