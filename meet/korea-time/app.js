@@ -27,5 +27,6 @@ for(const b of $('tq').children)b.onclick=()=>{wall=b.dataset.m?day(wall)*DAY+ +
 $('dm').onclick=()=>move(-DAY);$('dp').onclick=()=>move(DAY);$('tm').onclick=()=>move(-30);$('tp').onclick=()=>move(30);
 $('cp').onclick=async()=>{const u=utc(),k=u+K,l=u+offAt(c,u),s='한국: '+dTxt(k)+' '+tTxt(k)+'\n'+C[c][0]+': '+dTxt(l)+' '+tTxt(l);let r='복사했어요 ✓';
   try{await navigator.clipboard.writeText(s)}catch{r='복사하지 못했어요'}$('cp').textContent=r;setTimeout(()=>{$('cp').textContent='두 시간 복사'},2000)};
+c=Math.max(0,C.findIndex(x=>x[1]===location.hash.slice(1)));// W165: #Europe/London opens on that city (links on the Seoul pages)
 wall=day(here())*DAY+540;if(wall<here())wall+=DAY;chips();draw();$('tool').hidden=false;document.querySelector('.nostart').remove();
 })();

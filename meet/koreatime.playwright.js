@@ -29,6 +29,15 @@ let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};const
   await tap('#zs','뉴욕');await tap('#way','현지 시간');for(let i=0;i<80&&!/^3월 14일/.test(await T('d'));i++)await p.click('#dp');
   await tap('#tq','오전 9시');for(let i=0;i<13;i++)await p.click('#tm');ok(await T('t')==='오전 2시 30분'&&await T('to')==='한국 3월 14일(일) 오후 4시 30분',w+' skipped hour: '+await T('t')+' → '+await T('to'));
   await tap('#tq','오전 9시');ok(await T('to')==='한국 3월 14일(일) 오후 10시',w+' after the change: '+await T('to'));
+  // W165: every Seoul page the calculator has a city for links here, opened on that city; an unknown #city = the usual first view
+  const go=async(path)=>{const q=await c.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto(B+path);return q};
+  for(const[s,n]of[['seoul-and-london','런던'],['manila-and-seoul','마닐라']]){const q=await go('meet/time/'+s+'/'),l=q.locator('main a[lang=ko]');
+    if(await l.count()!==1){ok(false,w+' '+s+' links to the calculator');await q.close();continue}
+    await l.evaluate((x,B)=>{x.href=x.href.replace('https://kyj5482.github.io/helpful-studio/',B)},B);// the links are absolute: stay on the site under test
+    await l.click();await q.waitForSelector('#tool:not([hidden])',{timeout:5000});ok(await q.textContent('#zs .on')===n&&(await q.textContent('#to')).startsWith(n),w+' '+s+' → '+await q.textContent('#to'));await q.close()}
+  for(const[s,k]of[['mexico-city-and-seoul',0],['city/seoul',1],['los-angeles-and-london',0]]){const q=await go('meet/time/'+s+'/');ok(await q.locator('main a[lang=ko]').count()===k,w+' '+s+': '+k+' link(s)');
+    ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' '+s+' no sideways scroll');await q.close()}
+  {const q=await go('meet/korea-time/#Nowhere/City');await q.waitForSelector('#tool:not([hidden])',{timeout:5000});ok(await q.textContent('#zs .on')==='로스앤젤레스 (LA)',w+' unknown #city = LA');await q.close()}
   const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(o<=0,w+' no sideways scroll '+o);
-  ok(hits.length===1&&/p=ko/.test(hits[0]),w+' one count, kind ko: '+hits);ok(!errs.length,w+' no errors '+errs);await b.close()}));
+  ok(/p=ko/.test(hits[0])&&!/r=/.test(hits[0])&&hits.filter(x=>/p=ko&r=pair/.test(x)).length===2,w+' counts: kind ko, from Seoul pages with ref pair: '+hits);ok(!errs.length,w+' no errors '+errs);await b.close()}));
 process.exit(bad)})();
