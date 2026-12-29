@@ -11,7 +11,7 @@ const hTxt=n=>{const a=Math.abs(n);return Math.floor(a/60)+'시간'+(a%60?' '+a%
 // W166: the visitor's own zone (read here only, never sent): opens the page on their city; the poll starts from their clock
 const OLD={'Asia/Calcutta':'Asia/Kolkata','Asia/Saigon':'Asia/Ho_Chi_Minh'},ME=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return OLD[z]||z}catch{return''}})();
 const at=z=>C.findIndex(x=>x[1]===z),away=/^(America|Europe|Asia|Africa|Australia|Pacific|Atlantic|Indian)\//.test(ME)&&ME!=='Asia/Seoul';
-let c=0,way='k',more=false,wall,min,max;
+let c=0,way='k',more=false,picked=false,wall,min,max;
 const here=()=>nowU()+(way==='k'?K:offAt(c,nowU())),utc=()=>way==='k'?wall-K:toUtc(c,wall);
 function limits(){min=day(here())*DAY;max=min+365*DAY-1}
 function move(n){limits();wall=Math.min(max,Math.max(min,wall+n));draw()}
@@ -24,10 +24,10 @@ function draw(){limits();const u=utc(),k=u+K,o=offAt(c,u),l=u+o,n=C[c][0],diff=o
   const h=((l%DAY)+DAY)%DAY/60;$('diff').textContent='이 날 '+n+' 시간은 '+(diff?'한국보다 '+hTxt(diff)+(diff<0?' 느려요.':' 빨라요.'):'한국과 같아요.')+(h>=9&&h<18?' 현지는 낮 근무 시간대예요.':h>=7&&h<22?' 현지는 근무 시간 밖이에요.':' 현지는 밤이나 이른 새벽이에요.');
   for(const b of $('way').children){const on=b.dataset.w===way;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
   for(const b of $('tq').children)if(b.dataset.m){const on=+b.dataset.m===((wall%DAY)+DAY)%DAY;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
-  $('poll').href='../?ref=ko#/?tz='+(away&&ME!==C[c][1]?encodeURIComponent(ME)+'&g=Asia/Seoul':'Asia%2FSeoul')+'&g='+C[c][1]}
+  $('poll').href='../?ref=ko#/?tz='+(away&&ME!==C[c][1]?encodeURIComponent(ME)+'&g=Asia/Seoul':'Asia%2FSeoul')+'&g='+C[c][1]+(picked?'&on='+u:'')}// W167: a day chosen here is the day picked in the poll form
 for(const b of $('way').children)b.onclick=()=>{const u=utc();way=b.dataset.w;wall=u+(way==='k'?K:offAt(c,u));draw()};
-for(const b of $('tq').children)b.onclick=()=>{wall=b.dataset.m?day(wall)*DAY+ +b.dataset.m:here();draw()};
-$('dm').onclick=()=>move(-DAY);$('dp').onclick=()=>move(DAY);$('tm').onclick=()=>move(-30);$('tp').onclick=()=>move(30);
+for(const b of $('tq').children)b.onclick=()=>{if(b.dataset.m)wall=day(wall)*DAY+ +b.dataset.m;else{wall=here();picked=false}draw()};
+$('dm').onclick=()=>{picked=true;move(-DAY)};$('dp').onclick=()=>{picked=true;move(DAY)};$('tm').onclick=()=>move(-30);$('tp').onclick=()=>move(30);
 $('cp').onclick=async()=>{const u=utc(),k=u+K,l=u+offAt(c,u),s='한국: '+dTxt(k)+' '+tTxt(k)+'\n'+C[c][0]+': '+dTxt(l)+' '+tTxt(l);let r='복사했어요 ✓';
   try{await navigator.clipboard.writeText(s)}catch{r='복사하지 못했어요'}$('cp').textContent=r;setTimeout(()=>{$('cp').textContent='두 시간 복사'},2000)};
 c=at(location.hash.slice(1));if(c<0)c=Math.max(0,at(ME));// W165: #Europe/London opens on that city (links on the Seoul pages); else the visitor's own city (W166), else LA
