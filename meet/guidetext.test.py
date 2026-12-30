@@ -219,4 +219,19 @@ quote(37, 'In January you can alternate it with 8 AM New York / 9 PM Singapore')
 # The rule of guide 37: whole-hour gaps of 9 to 15 share nothing inside 9 to 18, gaps up to 8 and above 15 share at least one hour
 q = 'If any two cities are 9 to 15 hours apart, those two share none'; ck('guide 37 rule', True, q in text(37))
 for k in range(24): ck(f'guide 37 rule, gap {k} h', max(0, 9 - k) + max(0, k - 15) == 0, 9 <= k <= 15)
+# W179: guide 20 (etiquette)
+Z['BNE'] = ZoneInfo('Australia/Brisbane'); GAP = [d for d in YEAR if off('LON', d) - off('NY', d) == 4]
+quote(20, '5 hours most of the year but 4 hours for two or three weeks in March and one week around the start of November')
+ck('guide 20: days with 4 hours in March, then autumn', [14, 7], [sum(d[1] == 3 for d in GAP), sum(d[1] > 3 for d in GAP)])
+quote(20, 'India, China, Japan, Korea and most of the rest of Asia do not change at all'); ck('guide 20: no change', [], [m for c in ('BOM', 'PEK', 'TYO', 'SEL') for m in moves(c)])
+quote(20, 'A 9 AM New York call stays at 6 AM in Los Angeles all year, but in Seoul it is 11 PM in winter and 10 PM in summer')
+ck('guide 20: 9 AM New York in Los Angeles', {6}, {hm('NY', d, 9, 0, 'LA')[1] for d in YEAR}); ck('guide 20: 9 AM New York in Seoul', [23, 22], [hm('NY', d, 9, 0, 'SEL')[1] for d in (W, S)])
+quote(20, 'Friday afternoon in the Americas is already Saturday in Tokyo, Seoul and Sydney, and Monday morning there is still Sunday in the Americas')
+for d in (W, S, G, G2): # W, S, G, G2 are Tuesdays: Friday = +3, Monday = -1
+    fri, mon = ((dt.date(*d) + dt.timedelta(i)).timetuple()[:3] for i in (3, -1))
+    for a in ('LA', 'NY', 'MEX', 'SP'):
+        for b in ('TYO', 'SEL', 'SYD'): ck(f'guide 20 {d} {a}/{b}: Friday 1 to 5 PM, Monday 9 to 11 AM', ({5}, {6}), ({hm(a, fri, h, 0, b)[0] for h in range(13, 18)}, {hm(b, mon, h, 0, a)[0] for h in range(9, 12)}))
+quote(20, 'Sydney, Melbourne and New Zealand fall back on Sunday Apr 4, 2027, one week after Easter (Brisbane and Perth never change)')
+ck('guide 20: 4 April', [True] * 3 + [False] * 2, [[4, 4] in [list(m) for m in moves(c)] for c in ('SYD', 'MEL', 'AKL', 'BNE', 'PER')]); ck('guide 20: Brisbane and Perth', [], moves('BNE') + moves('PER'))
+quote(20, 'Monday to Thursday are workdays in all of these countries')
 print(f"{'FAIL' if bad else 'PASS'}  guidetext: {n} checks, {bad} wrong"); sys.exit(bool(bad))
