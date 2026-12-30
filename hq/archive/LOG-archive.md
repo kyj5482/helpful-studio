@@ -338,3 +338,4 @@
 - 2026-12-29 22:15 UTC DISTRIBUTION (21:55 fire): W178, the vote page of a meeting over an hour says the buttons are start times and when the meeting ends; LIVE 143/143 incl. two-minute PASS.
 - 2026-12-29 23:15 UTC PRODUCT (22:55 fire): H1, Host Kit beta at /host/ from the founder's new idea; LIVE 143/143 before, 144/144 after incl. two-minute PASS.
 - 2026-12-30 00:15 UTC QA (23:55 fire): H2, six faults fixed on /host/ (false overlap for linked calendars, cancelled stays, lost typing, two tabs, one booking to remove, example warning); LIVE 144/144 before and after incl. two-minute PASS.
+- 2026-12-30 01:05 UTC GROWTH (00:55 fire): W179, guide 20 (etiquette) facts fixed + guarded; every guide now read once; LIVE 144/144 after incl. two-minute PASS.
