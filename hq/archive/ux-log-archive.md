@@ -861,3 +861,9 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-29 22:15 UTC DISTRIBUTION/W178: a guest votes on a 3-hour (390) and a 90-minute (1000) meeting (screenshots read, local build):
   Leak: hourly buttons look like one-hour slots; nothing said a yes to 4 PM means free until 7 PM.
   Fix: one line above the times names length and end, screen readers hear the end. Guard: startnote.playwright.js (FAILS on old LIVE).
+- 2026-12-29 23:15 UTC PRODUCT/H1: Host Kit beta, empty, example and full kit, 390 + 1000 (screenshots read, local build):
+  Leak: 'Done' broke over two lines on a phone; checklist ticks were lost on every redraw.
+  Fix: buttons keep one line, ticks are kept, 'Untick all'. Guard: host.playwright.js.
+- 2026-12-30 00:15 UTC QA/H2: Host Kit with two linked calendars, a typed booking and the example, 390 + 1000 (screenshots read, local build):
+  Leak: linked calendars raised a false 'Bookings overlap'; typed dates vanished when a rental was chosen; two tabs wiped each other.
+  Fix: same dates count once with a calm note, typing stays, 'Remove' per typed booking. Guard: host.playwright.js.
