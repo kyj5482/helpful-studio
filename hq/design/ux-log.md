@@ -1,6 +1,3 @@
-- 2026-12-30 04:09 UTC QA/H3: Host Kit with all five tools, 390 + 1000, normal + high contrast, keyboard only (screenshots read, local build):
-  Leak: the cleaner's text said 'today' for a later date; focus jumped to the page top; chosen rental not visible in high contrast; old tab showed past cleanings.
-  Fix: H3 in BUILD-NOTES. Guard: host, contrast and a11y.playwright.js.
 - 2026-12-30 H4 /host/: a checklist could only be copied; now one tap prints one rental on one page with empty boxes (390 + 1000 + PDF read, local).
 - 2026-12-30 W182 /blog/: 23 guides in one run, regions between etiquette and clock changes; 5 phone screens, no way to jump, no poll button (390 light + dark, 1000 light read, local).
   Fix: 4 headed groups, jump links, 'Make a free meeting poll' on the first screen, dark colours like the guides.
@@ -11,3 +8,6 @@
 - 2026-12-30 09:15 UTC QA/W184: note box page /feedback/, 390 light + dark, 1000 dark (screenshots read, local build):
   Leak: white on dark devices; the hint promised names are removed (they are not, and notes are public); host, clock-change and Korean notes lost their page.
   Fix: dark colours, honest hint, fitting example per page. Guard: note.playwright.js, worker.test.mjs.
+- 2026-12-30 11:10 UTC GROWTH/W185: a visitor on an address that does not exist, 390 light + 1000 dark (screenshots read, local files):
+  Leak: asked for Bangkok and Warsaw, got a bare Overlap link; 3 links, no guides or home; capitals and glued punctuation = dead end.
+  Fix: poll with both cities filled in, the two city pages, repaired addresses, 6 links. Guard: notfound.playwright.js, titles.test.py.
