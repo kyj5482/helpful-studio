@@ -35,6 +35,10 @@ const B = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/'), S 
   const c = await b.newContext(), get = async u => (await c.request.get(B + u)).text(), og = (h, k) => (h.match(new RegExp('property="og:' + k + '" content="([^"]*)"')) || [])[1];
   const mh = await get('meet/'); ok(/poll link/.test(og(mh, 'description')) && og(mh, 'description').length <= 110, 'the preview of a poll link tells the guest what to do, in 110 characters');
   for (const u of ['meet/clock/', 'meet/dst/', 'meet/time/', 'meet/time/new-york-and-london/', 'meet/time/city/london/', 'blog/']) { const h = await get(u); ok(og(h, 'image') && og(h, 'image:alt') && og(h, 'site_name') && og(h, 'image:width') === '1200', u + ' preview has picture, size, alt text and site name'); }
-  const png = await (await c.request.get(B + 'meet/og.png')).body(); ok(png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630 && png.length < 300000, 'og.png is 1200×630 and under 300 KB');
+  // W190: a link that is posted shows its own tool, not the meeting poll's picture; the picture must exist, in the size the page states.
+  for (const [u, pic] of [['meet/', 'meet/og.png'], ['meet/clock/', 'meet/clock/og.png'], ['meet/dst/', 'meet/dst/og.png'], ['meet/korea-time/', 'meet/korea-time/og.png'], ['host/', 'host/og.png']]) {
+    const h = await get(u), r = await c.request.get(B + pic), png = await r.body();
+    ok((og(h, 'image') || '').endsWith('/helpful-studio/' + pic) && /summary_large_image/.test(h) && og(h, 'image:alt') && og(h, 'image:width') === '1200', u + ' preview shows its own picture, large, with alt text');
+    ok(r.ok() && png.length > 30 && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630 && png.length < 300000, pic + ' is 1200×630 and under 300 KB'); }
   await b.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });
