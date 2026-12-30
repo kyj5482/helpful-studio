@@ -883,3 +883,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 08:15 UTC PRODUCT/W183: a guest asks 'who sees my answer?', vote page + privacy page, 390 light + dark, 1000 light (screenshots read, local; clicked LIVE):
   Leak: nothing on the vote page; the privacy page named only the organizer although everyone with the link sees names, answers and zones; 7 phone screens, kept data under 'What we do not do'.
   Fix: one line + link beside the poll, corrected texts, 'In short', jump links. Guard: thirdparty.test.py, quickvote.playwright.js.
+- 2026-12-30 09:15 UTC QA/W184: note box page /feedback/, 390 light + dark, 1000 dark (screenshots read, local build):
+  Leak: white on dark devices; the hint promised names are removed (they are not, and notes are public); host, clock-change and Korean notes lost their page.
+  Fix: dark colours, honest hint, fitting example per page. Guard: note.playwright.js, worker.test.mjs.
