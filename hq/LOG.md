@@ -1,4 +1,3 @@
-- 2026-12-29 13:15 UTC PRODUCT (12:55 fire): W171, the final time of a meeting over an hour shows when it ends, in every city; LIVE 140/140 incl. two-minute PASS.
 - 2026-12-29 14:20 UTC QA (13:55 fire): W172, a meeting over an hour gets the night mark when any part of it is night, and the best-times list shows its end; LIVE 141/141 incl. two-minute PASS.
 - 2026-12-29 16:17 UTC GROWTH (15:55 fire): W173, guides 23, 25, 26, 27: gap weeks, November clock change, weekdays that work; LIVE 141/141 incl. two-minute PASS.
 - 2026-12-29 17:18 UTC DISTRIBUTION (16:55 fire): W174, guides 16, 19, 24: shared hours of two cities, when to rotate, four US-UK gap changes, 25-minute calls; LIVE 139/141 incl. two-minute PASS, the 2 timeouts pass alone.
@@ -10,3 +9,4 @@
 - 2026-12-30 00:15 UTC QA (23:55 fire): H2, six faults fixed on /host/ (false overlap for linked calendars, cancelled stays, lost typing, two tabs, one booking to remove, example warning); LIVE 144/144 before and after incl. two-minute PASS.
 - 2026-12-30 01:05 UTC GROWTH (00:55 fire): W179, guide 20 (etiquette) facts fixed + guarded; every guide now read once; LIVE 144/144 after incl. two-minute PASS.
 - 2026-12-30 03:21 UTC PRODUCT (02:55 fire): W181, 33 city hubs name the cities with most and fewest shared hours, date note, way on for other cities; own 404 link found by the LIVE crawl and fixed; LIVE 144/144 at the end incl. two-minute PASS.
+- 2026-12-30 04:09 UTC QA (03:55 fire): H3, four Host Kit faults fixed (wrong 'today' for the cleaner, keyboard place, high contrast, old tab); LIVE 144/144 after incl. two-minute PASS.
