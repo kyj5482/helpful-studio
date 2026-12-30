@@ -28,6 +28,12 @@ def words(g): return f"{abs(g):g} hour" + ('' if abs(g) == 1 else 's')
 for p, s in pages.items():
     if 'noindex' in s: continue
     t = html.unescape(re.search(r'<title>(.*?)</title>', s).group(1)); d = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s).group(1))
+    if p == '':  # W185: the home page's list of tools for search engines = the tools it links to (three were missing)
+        ld = next(x for x in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', s).group(1))['@graph'] if x['@type'] == 'ItemList')['itemListElement']
+        said = {x['url'].split('/helpful-studio/')[1] for x in ld}; linked = set(re.findall(r'<h2><a href="([^"]+)"', s)) - {'blog/'}
+        if said != linked or [x['position'] for x in ld] != list(range(1, len(ld) + 1)): fail('home', 'list of tools does not match the cards', said ^ linked)
+        table = dict(re.findall(r"'([a-z-]+)':'([^']+)'", open('404.html', encoding='utf-8').read().split('C={')[1].split('}')[0]))
+        if table != {k: f'{v[0]}|{v[1]}' for k, v in C.items()}: fail('404.html', 'city table differs from build_meet_time.py')
     if p in ('blog/', 'meet/time/'):  # W151: the two list pages declare exactly the pages they link to
         seg = 'blog/' if p == 'blog/' else 'meet/time/city/'; m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s)
         it = json.loads(m.group(1))['mainEntity'] if m else {'itemListElement': [], 'numberOfItems': 0}
