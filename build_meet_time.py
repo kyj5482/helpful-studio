@@ -206,6 +206,44 @@ def dst_note(a,b):
     why=(f"These changes happen because {fixed[0]} keeps the same clock all year while {nb if fixed[0]==na else na} switches daylight saving time, so the gap is different for months at a time." if len(fixed)==1 else
          "These changes happen because the two places switch daylight saving time on different dates, so for a few weeks a year the usual overlap is off by an hour.")
     return f"The gap between {na} and {nb} is not constant. In {YEAR}, " + "; and ".join(parts) + ". " + why + " Always check the date you are scheduling, or let a poll show each time in every guest's own zone."
+# W189 (12-30): the letters people write in an invite (PST, KST, GMT...). None = the zone has no letters we can use without a mix-up, so the page says '<City> time'.
+# Vancouver: tz data calls the all-year UTC-7 'MST', people still write PST/PDT; Taipei: 'CST' reads as US Central. The rest have only a number in the tz data.
+LETTERS={"America/Vancouver":None,"Asia/Taipei":None,"Asia/Manila":"PHT","America/Sao_Paulo":"BRT","America/Argentina/Buenos_Aires":"ART","America/Bogota":"COT","Asia/Dubai":"GST","Asia/Singapore":"SGT","Asia/Bangkok":"ICT","Europe/Istanbul":"TRT"}
+MIXUP={"manila":"Manila time is also written PST (Philippine Standard Time), the same letters as US Pacific Standard Time.","taipei":"Taipei time is also written CST, the same letters as US Central Standard Time.",
+ "mexico-city":"Mexico City stays on CST in summer too, when Chicago is on CDT."}
+def letters(c, d):
+    z=C[c][1]; t=LETTERS[z] if z in LETTERS else dt.datetime(d.year,d.month,d.day,12,tzinfo=ZoneInfo(z)).tzname()
+    if t is None: return f"{C[c][0]} time"
+    assert t.isalpha(), f"no letters for {z}: {t} (add it to LETTERS)"
+    return t
+def utc(z, d):
+    x=off(z,d).total_seconds()/3600; return "UTC" + (sg(x) if x else "+0")
+def letters_txt(c):
+    n,z=C[c][0],C[c][1]; (_,j),(_,y)=SEASONS; a,b=letters(c,j),letters(c,y); L=lambda t,d: utc(z,d) if t.endswith(" time") else f"{t} ({utc(z,d)})"
+    if off(z,j)==off(z,y) and a==b: return f"{n} is on {L(a,j)} all year."
+    return f"{n} is on {L(a,j)} in January and {L(b,y)} in July."
+def convert_faq(a,b):
+    """Every pair of letters that really occurs in YEAR, with its own gap: EST-GMT 5, EDT-GMT 4 (gap weeks), EDT-BST 5."""
+    seen={}
+    for i in range(365):
+        d=dt.date(YEAR,1,1)+dt.timedelta(i); seen.setdefault((letters(a,d),letters(b,d)),diff_h(C[a][1],C[b][1],d))
+    if all(x==y for x,y in seen): return None  # Berlin-Paris: the same letters all year
+    out=[]
+    for (x,y),g in seen.items():
+        if x==y: out.append(f"{x} is the same in both cities."); continue
+        t,day=hr(900+int(g*60)); how="same time" if g==0 else f"{'add' if g>0 else 'subtract'} {hrs(g)}"
+        out.append(f"{x} to {y}: {how} (3 PM {x} is {t} {y}{' the next day' if day>0 else ' the previous day' if day<0 else ''}).")
+    (x,y)=next(iter(seen)); end=[]
+    if x==y: x,y=next(k for k in seen if k[0]!=k[1])
+    for c in (a,b):
+        n,z=C[c][0],C[c][1]
+        if z in US_Z and (tr:=transitions(z,"UTC")):
+            j,s=letters(c,SEASONS[0][1]),letters(c,SEASONS[1][1])
+            md=lambda q: f"{q:%B} {q.day}"
+            end.append(f"In {YEAR}, {n} is on {s}, not {j}, from {md(tr[0][0])} to {md(tr[1][0]-dt.timedelta(1))}, so check an invite that says {j} for a date in between.")
+        if c in MIXUP: end.append(MIXUP[c])
+    if len(end)==2 and {C[a][1],C[b][1]}<=US_Z: end=end[:1]
+    return (f"How do I convert {x} to {y}?"," ".join(out+end))
 def page(a,b):
     na,za,ra=C[a]; nb,zb,rb=C[b]
     slug=f"{a}-and-{b}"; url=f"{BASE}/meet/time/{slug}/"
@@ -246,6 +284,7 @@ def page(a,b):
     ]
     days=days_txt(a,b)
     if days: faq.insert(2,(f"Which days of the week work for a meeting between {na} and {nb}?", days))
+    if (cv:=convert_faq(a,b)): faq.insert(1,cv)
     # E6 (12-14): British Columbia stays on daylight time year-round from Nov 2026 (IANA tz 2026e)
     if "vancouver" in (a,b): faq.append(("Does Vancouver still switch between PST and PDT?", "No. British Columbia moved forward on March 8, 2026 and did not move back on November 1, 2026: the IANA tz database (release 2026e) keeps Vancouver on UTC−7 all year, so in winter it is one hour ahead of Los Angeles. The times on this page use that rule. As of December 2026, BC's new government is taking another look at the end of clock changes; no reversal has been decided. If your phone or computer still shows Vancouver on PST, update its operating system."))
     rel=[x for x in P if (a in x or b in x) and x!=(a,b)][:6]
@@ -289,7 +328,7 @@ def page(a,b):
 <p><a class="cta" href="{link.replace("&","&amp;")}">Poll your {na} + {nb} group in 2 minutes →</a></p>
 <p class="note">Free, no signup. Each guest sees every option in their own time zone.</p>
 <h2>Time difference</h2>
-<p>{esc(gap_txt(s0[2]))} in {s0[0]}; {esc(gap_txt(s1[2]))} in {s1[0]}. {na} is on {ra} time and {nb} follows {rb} time.</p>
+<p>{esc(gap_txt(s0[2]))} in {s0[0]}; {esc(gap_txt(s1[2]))} in {s1[0]}. {esc(letters_txt(a))} {esc(letters_txt(b))}</p>
 <h2>Overlap hours, season by season</h2>
 <p>"Comfortable" means 8 AM–9 PM local time for that person. Early/late means 7–8 AM or 9–10:30 PM.</p>
 {table(s0[0],s0[1],s0[2])}{table(s1[0],s1[1],s1[2])}
@@ -363,10 +402,7 @@ def hub(c):
     short+=" "+clock_change_txt(n,z)
     title=f"{n} Time Difference & Meeting Hours With {len(partners)} Cities"  # W77: see page()
     desc=f"Time difference and shared working hours between {n} and {len(partners)} other cities, in {SEASONS[0][0]} and {SEASONS[1][0]} {YEAR}, DST-aware."
-    def utc(h):
-        m=int(round(h*60)); return "UTC"+("+" if m>=0 else "−")+f"{abs(m)//60}"+(f":{abs(m)%60:02d}" if m%60 else "")
     oj=off(z,SEASONS[0][1]).total_seconds()/3600; oy=off(z,SEASONS[1][1]).total_seconds()/3600
-    utc_txt=f"{utc(oj)} all year (no daylight saving)" if oj==oy else f"{utc(oj)} in {SEASONS[0][0]} and {utc(oy)} in {SEASONS[1][0]} (daylight saving)"
     esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
     ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Which cities share the most hours with {n}?","acceptedAnswer":{"@type":"Answer","text":short}}]}
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
@@ -379,7 +415,7 @@ def hub(c):
 <p><strong>Short answer:</strong> {esc(short)}</p>
 <p><a class="cta" href="../../../?ref=pair#/?g={z}{kq(c).replace("&","&amp;")}">Poll your {n} group in 2 minutes →</a></p>
 <h2>Time now in {n}</h2>
-<p>{n} is on {utc_txt}. <a href="../../../clock/#add={z}">See the current time in {n} next to your own clock →</a> (free world clock, works offline, no sign-up)</p>
+<p>{letters_txt(c)[:-1]} {"(no daylight saving)" if oj==oy else "(daylight saving)"}. <a href="../../../clock/#add={z}">See the current time in {n} next to your own clock →</a> (free world clock, works offline, no sign-up)</p>
 <h2>{n} vs {len(partners)} cities</h2>
 <p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Most shared hours first.{dates}</p>
 <div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[2] for x in rows)}</tbody></table></div>
