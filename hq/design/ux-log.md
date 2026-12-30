@@ -1,6 +1,3 @@
-- 2026-12-29 18:17 UTC PRODUCT/W175: New York with Tokyo, 3-hour meeting, the form, 390 + 1000 (screenshots read, local build):
-  Leak: our pre-selected 6 AM is a green 8 PM in Tokyo, but the meeting ends there at 11 PM; nothing said so.
-  Fix: a note names the city, one tap unmarks those hours. Guard: longpick.playwright.js (FAILS on old LIVE).
 - 2026-12-29 22:15 UTC DISTRIBUTION/W178: a guest votes on a 3-hour (390) and a 90-minute (1000) meeting (screenshots read, local build):
   Leak: hourly buttons look like one-hour slots; nothing said a yes to 4 PM means free until 7 PM.
   Fix: one line above the times names length and end, screen readers hear the end. Guard: startnote.playwright.js (FAILS on old LIVE).
@@ -13,3 +10,6 @@
 - 2026-12-30 02:00 UTC DISTRIBUTION/W180: city list /meet/time/ for a visitor whose city is missing, 390 + 1000 (screenshots read, local build):
   Leak: 33 cities, then guides and 164 pairs; nothing said what to do with another city.
   Fix: 'City not listed?' line + poll button, on the first phone screen (844 px high). Guard: titles.test.py.
+- 2026-12-30 03:21 UTC PRODUCT/W181: city hub pages, reader who wants the best partner city, 390 + 1000 (screenshots read, local build):
+  Leak: the page's own question had no answer (a count, no names), best cities low in the table, no word on the other date, nothing for a city not listed.
+  Fix: cities named with hours, most shared hours first, date note, link into the poll. Guard: windows.test.py, titles.test.py.
