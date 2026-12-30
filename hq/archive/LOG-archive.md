@@ -329,3 +329,6 @@
 - 2026-12-29 11:16 UTC GROWTH (10:55 fire): W169, 42 pair pages name the weekdays that work when the shared hours fall on two dates; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 12:13 UTC DISTRIBUTION (11:55 fire): W170, two guides name the weekdays that work between the Americas and Asia / the Gulf; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 13:15 UTC PRODUCT (12:55 fire): W171, the final time of a meeting over an hour shows when it ends, in every city; LIVE 140/140 incl. two-minute PASS.
+- 2026-12-29 14:20 UTC QA (13:55 fire): W172, a meeting over an hour gets the night mark when any part of it is night, and the best-times list shows its end; LIVE 141/141 incl. two-minute PASS.
+- 2026-12-29 16:17 UTC GROWTH (15:55 fire): W173, guides 23, 25, 26, 27: gap weeks, November clock change, weekdays that work; LIVE 141/141 incl. two-minute PASS.
+- 2026-12-29 17:18 UTC DISTRIBUTION (16:55 fire): W174, guides 16, 19, 24: shared hours of two cities, when to rotate, four US-UK gap changes, 25-minute calls; LIVE 139/141 incl. two-minute PASS, the 2 timeouts pass alone.
