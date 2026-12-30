@@ -4,7 +4,7 @@ characters and it starts with the city; the pair description is <= 200 character
 July gap that zoneinfo gives (worked out here, not with the builder's functions). W80 12-25: guides + the
 main pages: title <= 65, description 70-160 characters (longer ones are cut in result lists), all different.
 Usage: python3 meet/titles.test.py [siteBase] (no arg = local built files). Exit = number of failures."""
-import re, json, glob, sys, html, time, datetime as dt, urllib.request
+import os, re, json, glob, sys, html, time, datetime as dt, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 sys.path.insert(0, '.'); from build_meet_time import C, YEAR
@@ -49,6 +49,9 @@ for p, s in pages.items():
     slug = p.split('/')[-2]
     if '/city/' in p:
         hubs += 1
+        # W181: site-crawl.py runs LIVE only, so a dead relative link ('../' from a hub = /meet/time/city/, 404) was found only after the deploy.
+        dead = [h for h in re.findall(r'href="(\.\./[^"#?]*)', open(p + 'index.html').read()) if not os.path.isfile(os.path.normpath(p + h) + '/index.html')]
+        if dead: fail(p, 'dead links', sorted(set(dead)))
         if not t.startswith(C[slug][0]): fail(p, 'title does not start with the city', t)
         continue
     pairs += 1; (na, za, _), (nb, zb, _) = (C[x] for x in slug.split('-and-'))
