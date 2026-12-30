@@ -3,7 +3,7 @@
   var API = window.MEET_API || 'https://overlap-api.helpfulstudio.workers.dev';
   var f = document.getElementById('note'); if (!f) return;
   var ta = document.getElementById('nt'), cnt = document.getElementById('ncount'), st = document.getElementById('nstatus'), btn = document.getElementById('nsend');
-  var from = (location.search.match(/[?&]from=(meet|poll|clock)\b/) || [])[1] || 'feedback';
+  var from = (location.search.match(/[?&]from=(meet|poll|clock|dst|ko|host)\b/) || [])[1] || 'feedback';
   function upd() { cnt.textContent = ta.value.length + ' / 280'; }
   // W74: phones drop background tabs, and a reload threw the unsent note away. It is kept in this tab only (sessionStorage) until it is sent or erased.
   var KEY = 'draft:note';
@@ -19,7 +19,8 @@
     }
   } catch (e) {}
   upd();
-  if (from !== 'feedback') ta.placeholder = from === 'clock' ? 'e.g. The clock is missing my city… / I wish it could…' : 'e.g. Making the poll was confusing at… / I wish the poll could…';
+  var HINT = { clock: 'e.g. The clock is missing my city… / I wish it could…', dst: 'e.g. The clock change for my city looks wrong… / I wish it could…', ko: '예: 목록에 없는 도시가 있어요… / 이런 기능이 있으면 좋겠어요…', host: 'e.g. The job that still eats my time is… / I wish Host Kit could…' };
+  if (from !== 'feedback') ta.placeholder = HINT[from] || 'e.g. Making the poll was confusing at… / I wish the poll could…';
   // W101: the button is off in the HTML: without this script the browser would put the note in the address and lose it.
   btn.disabled = false; var nl = document.querySelector('.nostart'); if (nl) nl.remove();
   f.addEventListener('submit', function (e) {
