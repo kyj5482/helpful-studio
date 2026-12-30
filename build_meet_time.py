@@ -383,7 +383,7 @@ def hub(c):
 <h2>{n} vs {len(partners)} cities</h2>
 <p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Most shared hours first.{dates}</p>
 <div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[2] for x in rows)}</tbody></table></div>
-<p><strong>City not listed?</strong> <a href="../../../?ref=pair#/?g={z}{kq(c).replace("&","&amp;")}">Search for it in the poll</a>: it shades the hours that suit your guests, wherever they are. Or <a href="../">pick another city pair</a>.</p>
+<p><strong>City not listed?</strong> <a href="../../../?ref=pair#/?g={z}{kq(c).replace("&","&amp;")}">Search for it in the poll</a>: it shades the hours that suit your guests, wherever they are. Or <a href="../../">pick another city pair</a>.</p>
 <p class="muted" style="font-size:14px">Computed from the IANA time zone database for {YEAR}. Click a city for the hour-by-hour table, 9-to-5 overlap and FAQ.</p>
 {"<p>"+ko_link()+"</p>" if c=="seoul" else ""}{guides_html}
 </main>{BEACON("hub","../../../../")}</body></html>"""
