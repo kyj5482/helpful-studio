@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);// cities, time helpers and the DST check itself: ../zones.js (shared with /meet/dst/)
 const H0=location.hash;// links to clock/#dst (guides, llms, kit): save() rewrites the hash before the browser scrolls, so scroll ourselves
-let zones=[],shift=0,conv=null,cvPick=false,cvz=null,names={},editing=null;
+let zones=[],shift=0,conv=null,cvPick=false,cvTime=false,cvz=null,names={},editing=null;
 // N6: optional person label per city ('Mina · Seoul'). Kept only in this browser and in the share link (#c=…&n=…); never sent to the server.
 const clean=v=>String(v||'').replace(/[,<>\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
 try{const h=new URLSearchParams(location.hash.slice(1)).get('c');if(h){const raw=h.split(','),nn=(new URLSearchParams(location.hash.slice(1)).get('n')||'').split(','),kk=(new URLSearchParams(location.hash.slice(1)).get('k')||'').split(',');raw.forEach((z,i)=>{z=canon(z.replace(/[^\w+\/\s-].*$/,''));try{Intl.DateTimeFormat('en',{timeZone:z});if(zones.length<12&&!zones.includes(z)){zones.push(z);const v=clean(nn[i]);if(v)names[z]=v;const k=okNick(z,kk[i]);if(k)nick[z]=k}}catch{}})}}catch{}
@@ -39,7 +39,7 @@ function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const t=$('m
   if(gs.length){q.set('tz',me);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);href+='#/?'+q.toString();
     say='Make a free poll with '+(go.length<zones.length?(gs.length<3?gs.map(z=>info(z)[1]).join(' and '):'your '+gs.length+' cities'):(zones.length>9?'9 of your ':'these ')+zones.length+' cities')}
   // W167: a day picked in the converter (or sent in the link) goes along; the poll page turns the moment into the organizer's date
-  if(conv&&cvPick)href+=(gs.length?'&':'#/?tz='+encodeURIComponent(MY)+'&')+'on='+conv.ms/6e4;
+  if(conv&&cvPick)href+=(gs.length?'&':'#/?tz='+encodeURIComponent(MY)+'&')+'on='+conv.ms/6e4+(cvTime?'&h=1':'');
   a.href=href;a.textContent=say+' →';if(t){t.setAttribute('href',href);t.querySelector('span').textContent=say}}
 function draw(){pollLink();ownDraw();
   const ms=seen=conv?conv.ms:Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();
@@ -104,13 +104,13 @@ $('cvn_a').onclick=()=>cvApply(false);$('cvn_b').onclick=()=>cvApply(false,true)
 function cvDay(n){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d+n));cv.y=dt.getUTCFullYear();cv.m=dt.getUTCMonth()+1;cv.d=dt.getUTCDate()}
 function cvStep(f){f();cvFmt();if(conv)cvApply(false)}
 $('cvdm').onclick=()=>cvStep(()=>{cvPick=true;cvDay(-1)});$('cvdp').onclick=()=>cvStep(()=>{cvPick=true;cvDay(1)});
-$('cvtm').onclick=()=>cvStep(()=>{cv.min-=30;if(cv.min<0){cv.min+=1440;cvDay(-1)}});
-$('cvtp').onclick=()=>cvStep(()=>{cv.min+=30;if(cv.min>=1440){cv.min-=1440;cvDay(1)}});
-document.querySelectorAll('#cvq button').forEach(b=>{b.textContent=t24(b.textContent)});document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cv.min=+b.dataset.h*60}));
+$('cvtm').onclick=()=>cvStep(()=>{cvTime=true;cv.min-=30;if(cv.min<0){cv.min+=1440;cvDay(-1)}});
+$('cvtp').onclick=()=>cvStep(()=>{cvTime=true;cv.min+=30;if(cv.min>=1440){cv.min-=1440;cvDay(1)}});
+document.querySelectorAll('#cvq button').forEach(b=>{b.textContent=t24(b.textContent)});document.querySelectorAll('#cvq button').forEach(b=>b.onclick=()=>cvStep(()=>{cvTime=true;cv.min=+b.dataset.h*60}));
 // W86: a link that carries a time opens on that time, and says so on top: a clock that does not show the time now must not look as if it did.
 let linked=null;
 {const m=/^(20\d\d)-(\d\d)-(\d\d)T([01]\d|2[0-3]):([0-5]\d),([\w+\/-]+)(,2)?/.exec(new URLSearchParams(H0.slice(1)).get('at')||''),z=m&&canon(m[6]),dt=m&&new Date(Date.UTC(m[1],m[2]-1,m[3]));
-  if(m&&zones.includes(z)&&dt.getUTCMonth()===m[2]-1&&dt.getUTCDate()===+m[3]){Object.assign(cv,{y:+m[1],m:+m[2],d:+m[3],min:m[4]*60+ +m[5]});cvz=z;cvPick=true;
+  if(m&&zones.includes(z)&&dt.getUTCMonth()===m[2]-1&&dt.getUTCDate()===+m[3]){Object.assign(cv,{y:+m[1],m:+m[2],d:+m[3],min:m[4]*60+ +m[5]});cvz=z;cvPick=cvTime=true;
     const r=wallAll(cv.y,cv.m,cv.d,+m[4],+m[5],z);cvn2=m[7]&&r.all[1]?1:0;conv=linked={ms:r.all.length?r.all[cvn2]:r.skip,z,min:cv.min,r}}}
 function shdDraw(){const b=$('shd');if(!b)return;b.hidden=!linked||conv!==linked;if(b.hidden)return;
   const at=z=>fmt(linked.ms,z,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+', '+fmt(linked.ms,z,{hour:'numeric',minute:'2-digit'}).replace(/\s/,' '),z=linked.z;
