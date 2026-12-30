@@ -34,6 +34,8 @@ for p, s in pages.items():
         said = [x['url'].split('/helpful-studio/')[1] for x in it['itemListElement']]
         body = s.split('<body>')[1]; linked = [p + x for x in re.findall(r'href="((?:city/)?[a-z0-9-]+/)"', body) if (p + x).startswith(seg)]
         if not said or said != linked or it['numberOfItems'] != len(said): fail(p, 'list data does not match the links on the page', len(said), len(linked))
+        # W180: a visitor whose city is not among the 33 had no way on from the city list, although its description offers a poll
+        if p == 'meet/time/' and not ('City not listed?' in body and 'class="cta" href="../?ref=pair"' in body and re.search(r'href="[^"]*/meet/clock/"', body)): fail(p, 'no way on for a city that is not listed')
         if t.split(' |')[0] in ('Guides', 'City pairs'): fail(p, 'title does not name the subject', t)
     if not p.startswith('meet/time/') or p == 'meet/time/':
         guides += 1
