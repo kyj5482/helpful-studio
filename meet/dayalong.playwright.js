@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   const B = process.argv[2] || 'http://localhost:8765/', out = process.argv[3]; let fail = 0;
   const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
   const b = await chromium.launch();
-  for (const w of [390, 1000]) {
+  await Promise.all([390, 1000].map(async w => {
     const open = async (path, tz, wait) => {
       const x = await b.newContext({ viewport: { width: w, height: 844 }, timezoneId: tz, locale: 'en-US', serviceWorkers: 'block' }), p = await x.newPage();
       p.setDefaultTimeout(10000); p.setDefaultNavigationTimeout(30000); p.on('pageerror', e => ok(false, w + ' page error ' + e.message));
@@ -60,6 +60,6 @@ const { chromium } = require('playwright');
 
       for (const [v, m] of [['1', 'a day long over'], ['abc', 'no number'], ['99999999999', 'a day far away'], ['', 'empty'], ['-5', 'negative']]) { p = await form('#/?tz=America/New_York&g=Asia/Seoul&on=' + v, NY); await is(p, FIVE, 'on=' + v + ' (' + m + ') = the next 5 weekdays'); await shut(p); }
     } catch (e) { ok(false, w + ' ' + e.message.split('\n')[0]); }
-  }
+  }));
   await b.close(); process.exit(fail ? 1 : 0);
 })();
