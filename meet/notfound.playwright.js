@@ -8,7 +8,7 @@ let bad=0;const ok=(c,n,...x)=>{if(!c)bad++;console.log(c?'PASS':'FAIL',n,...(c?
 (async()=>{const b=await chromium.launch();
 await Promise.all([390,1000].map(async w=>{
   const c=await b.newContext({viewport:{width:w,height:800},colorScheme:w===390?'light':'dark',timezoneId:'America/Denver',userAgent:'Mozilla/5.0 notfound HSQA'});c.setDefaultNavigationTimeout(30000);
-  await c.route('**/api/**',r=>r.abort());
+  const seen=[];await c.route('**/api/**',r=>{const u=new URL(r.request().url());if(u.pathname==='/api/v')seen.push(u.search);r.abort()});
   if(!live)await c.route(L+'**',r=>{let f=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname).replace('/helpful-studio/','/'));
     if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');const y=fs.existsSync(f);if(!y)f=process.env.PAGE404||path.join(root,'404.html');
     r.fulfill({status:y?200:404,contentType:T[path.extname(f)]||'text/plain',body:fs.readFileSync(f)})});
@@ -25,6 +25,8 @@ await Promise.all([390,1000].map(async w=>{
   r=await dead('meet/time/city/zurich/');ok(/no page for Zurich/.test(r.m)&&r.go.length===1,w+' a city without a page',JSON.stringify(r));
   await p.goto(L+'nope/');await p.waitForTimeout(500);r=await p.evaluate(()=>[...document.querySelectorAll('li a')].map(a=>a.href));
   for(const u of ['','meet/','meet/time/','meet/clock/','meet/dst/','blog/'])ok(r.includes(L+u),`${w} links to /${u}`);
+  await p.waitForTimeout(300);seen.length=0;await p.goto(L+'nope/?x=1',{referer:'https://www.google.com/'});await p.waitForTimeout(800);
+  ok(seen.length===1&&seen[0]==='?p=lost&r=search',w+' a dead end is counted once, without its address (W186)',JSON.stringify(seen));
   ok(!(await p.$('#go li')),w+' no city box on another address');ok(!errs.length,w+' no script errors',errs);await c.close();
 }));
 await b.close();console.log(bad?'NOTFOUND FAIL':'NOTFOUND PASS');process.exit(bad?1:0)})();

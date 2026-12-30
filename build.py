@@ -24,6 +24,7 @@ def og(title, desc, path, kind="article"):
             f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Overlap: find a meeting time across time zones">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">')
 # X1 12-15: cookieless view beacon (page kind + one-word source category, see v.js) on every meeting guide
+LIST_BEACON='<script src="../v.js" data-p="glist" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=glist" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>'
 GUIDE_BEACON='<script src="../../v.js" data-p="guide" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=guide" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>'
 def page(title, desc, body, path, extra="", note=None, beacon="", head=None):  # head = shorter <title> for result lists (md front matter "head:"); the H1 keeps the full title
     nav = NAV_MEET.replace("{BASE}", BASE)  # tax set retired 2026-12-12 (DECISIONS.md)
@@ -109,7 +110,8 @@ _css='<style>a{color:#1a5fd0}.cta{display:inline-block;border:1px solid transpar
 _bd="Free guides to scheduling meetings across time zones: daylight saving dates, shared work hours by region, fair rotation and when to go async."
 # W151 12-28: the guide list says what it is in the result list, and declares its guides to machines (same list as on the page)
 _ld='<script type="application/ld+json">'+__import__("json").dumps({"@context":"https://schema.org","@type":"CollectionPage","name":"Guides: meetings across time zones","description":_bd,"url":BASE+"/blog/","mainEntity":{"@type":"ItemList","numberOfItems":len(listed),"itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"url":f"{BASE}/blog/{s}/"} for i,(s,t,d) in enumerate(listed)]}})+'</script>'
-open("blog/index.html","w").write(page("Guides for Meetings Across Time Zones",_bd,f"<h1>Guides: meetings across time zones</h1><p><a class=\"cta\" href=\"../meet/?ref=guide\">Make a free meeting poll</a></p>{items}","blog/",og("Guides: meetings across time zones",_bd,"blog/","website")+_ld+_css))
+# W186: the guide list counts its views too (kind glist)
+open("blog/index.html","w").write(page("Guides for Meetings Across Time Zones",_bd,f"<h1>Guides: meetings across time zones</h1><p><a class=\"cta\" href=\"../meet/?ref=guide\">Make a free meeting poll</a></p>{items}{LIST_BEACON}","blog/",og("Guides: meetings across time zones",_bd,"blog/","website")+_ld+_css))
 import build_meet_time, build_dst, build_ko
 build_dst.main(TODAY); build_ko.main(TODAY)
 mt=build_meet_time.main()
