@@ -336,3 +336,4 @@
 - 2026-12-29 19:27 UTC QA (18:55 fire): W176, hq/shift-run.sh runs the browser tests at other dates; 4 tests with typed-in winter values fixed (they would have failed from 14 March 2027); LIVE 142/142 before, the 4 + two-minute PASS after; site unchanged.
 - 2026-12-29 21:14 UTC GROWTH (20:55 fire): W177, guides 21, 22, 29, 37: the 2027 clock-change dates as an FAQ answer, South Australia, weekdays for India and Sydney; LIVE 142/142 incl. two-minute PASS.
 - 2026-12-29 22:15 UTC DISTRIBUTION (21:55 fire): W178, the vote page of a meeting over an hour says the buttons are start times and when the meeting ends; LIVE 143/143 incl. two-minute PASS.
+- 2026-12-29 23:15 UTC PRODUCT (22:55 fire): H1, Host Kit beta at /host/ from the founder's new idea; LIVE 143/143 before, 144/144 after incl. two-minute PASS.
