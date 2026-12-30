@@ -886,3 +886,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 09:15 UTC QA/W184: note box page /feedback/, 390 light + dark, 1000 dark (screenshots read, local build):
   Leak: white on dark devices; the hint promised names are removed (they are not, and notes are public); host, clock-change and Korean notes lost their page.
   Fix: dark colours, honest hint, fitting example per page. Guard: note.playwright.js, worker.test.mjs.
+- 2026-12-30 11:10 UTC GROWTH/W185: a visitor on an address that does not exist, 390 light + 1000 dark (screenshots read, local files):
+  Leak: asked for Bangkok and Warsaw, got a bare Overlap link; 3 links, no guides or home; capitals and glued punctuation = dead end.
+  Fix: poll with both cities filled in, the two city pages, repaired addresses, 6 links. Guard: notfound.playwright.js, titles.test.py.

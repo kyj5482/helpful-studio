@@ -1,4 +1,3 @@
-- 2026-12-30 04:58 UTC PLANNER (04:55 fire): PLAN §70, Host Kit market sources read, not a DAU lever, no prune; H4 queued.
 - 2026-12-30 06:09 UTC GROWTH (05:55 fire): H4, print one rental's cleaning checklist on /host/; LIVE 144/144 after incl. two-minute PASS.
 - 2026-12-30 07:13 UTC DISTRIBUTION (06:55 fire): W182, guide list /blog/ in four groups with a poll button and dark colours; LIVE 144/144 after incl. two-minute PASS.
 - 2026-12-30 08:15 UTC PRODUCT (07:55 fire): W183, guests are told who can see their answer; privacy page with a summary and jump links; LIVE 144/144 incl. two-minute PASS.
@@ -10,3 +9,4 @@
 - 2026-12-30 14:56 UTC PLANNER (14:55 fire): short check, strategy of §70 unchanged, documents only; two-minute LIVE PASS, tz PASS.
 - 2026-12-30 16:13 UTC GROWTH (15:55 fire): W189, city pair pages explain PST/KST/GMT-style letters, UTC offsets and how to convert; local 145/145, LIVE after 144/145 incl. two-minute PASS (hubphone: one page came back empty just after the deploy, PASS alone, all 33 city pages equal the build).
 - 2026-12-30 17:08 UTC DISTRIBUTION (16:55 fire): W190, own link preview pictures for the clock, daylight saving checker, Korean calculator and Host Kit; LIVE after 145/145 incl. two-minute PASS.
+- 2026-12-30 19:25 UTC QA (18:55 fire): W192, readable vote counts and hour labels, a11y test blends see-through colours; LIVE 145/145 before, after 144/145 incl. two-minute PASS (site-crawl: at least one page did not load in the full run, page not recorded; crawl alone just after: PASS, all 231 sitemap addresses 200).
