@@ -1,6 +1,3 @@
-- 2026-12-30 08:15 UTC PRODUCT/W183: a guest asks 'who sees my answer?', vote page + privacy page, 390 light + dark, 1000 light (screenshots read, local; clicked LIVE):
-  Leak: nothing on the vote page; the privacy page named only the organizer although everyone with the link sees names, answers and zones; 7 phone screens, kept data under 'What we do not do'.
-  Fix: one line + link beside the poll, corrected texts, 'In short', jump links. Guard: thirdparty.test.py, quickvote.playwright.js.
 - 2026-12-30 09:15 UTC QA/W184: note box page /feedback/, 390 light + dark, 1000 dark (screenshots read, local build):
   Leak: white on dark devices; the hint promised names are removed (they are not, and notes are public); host, clock-change and Korean notes lost their page.
   Fix: dark colours, honest hint, fitting example per page. Guard: note.playwright.js, worker.test.mjs.
@@ -16,3 +13,6 @@
 - 2026-12-30 14:20 UTC QA/W188: guest opens the final time, dark 390 + 1000, and on paper (local screenshots read):
   Leak: 'night for you', the one warning on the card, was hard to read in dark mode (3.5:1).
   Fix: lighter red in dark mode; print look of the calendar button; name for the email HTML box. Guard: a11y + contrast + print.
+- 2026-12-30 16:13 UTC GROWTH/W189: someone with '3 PM PST' in an email opens a city pair page, 390 + 1000 (local screenshots read):
+  Leak: the page said 'US Pacific time' and never PST, PDT or KST, so the reader had to know the letters.
+  Fix: letters + UTC offset under Time difference, 'How do I convert PST to KST?' with an example. Guard: oddgap.test.py.
