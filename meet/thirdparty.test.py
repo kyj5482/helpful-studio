@@ -41,6 +41,16 @@ app = (R / "meet/app.js").read_text(); squash = " ".join(priv.split())
 for where, text in (("privacy page", squash), ("delete panel in meet/app.js", next((l for l in app.splitlines() if "Removes the poll" in l), ""))):
     if not re.search(r"restore history.{0,160}7 days", text): print(f"FAIL {where} does not say that the host's restore history keeps deleted polls for up to 7 days"); fails += 1
     if re.search(r"(erased|removes?)[^.]{0,60}from our server (immediately|now)", text, re.I): print(f"FAIL {where} claims instant erasure from our server"); fails += 1
+# W183 12-30: the API gives every guest's name, answer and zone to anyone with the poll link, so no page may say that only the organizer sees them; the privacy page opens with a short summary and its jump links work.
+raw = (R / "meet/privacy/index.html").read_text(); foot = " ".join((R / "meet/index.html").read_text().split())
+if "SELECT name,slots,tz FROM votes" in (R / "meet-api/worker.js").read_text():
+    if not re.search(r"Everyone who has it, organizer or guest, can see [^.]*name, answer and time zone", squash): print("FAIL privacy page does not say that everyone with the link sees guests' names, answers and time zones"); fails += 1
+    if "Anyone with the poll link can see the names, votes and time zones" not in foot: print("FAIL /meet/ footer does not say who can see names, votes and time zones"); fails += 1
+for where, text in (("privacy page", squash), ("/meet/", foot)):
+    if re.search(r"(only )?so the organizer sees times", text): print(f"FAIL {where} says a guest's zone is for the organizer only"); fails += 1
+if not 0 < raw.find("<h2>In short</h2>") < raw.find('<h2 id="store">'): print("FAIL privacy page does not open with 'In short'"); fails += 1
+jumps = re.findall(r'href="#([a-z]+)"', raw)
+if len(jumps) < 7 or [j for j in jumps if f'<h2 id="{j}">' not in raw]: print("FAIL privacy page jump links", jumps); fails += 1
 # W100 12-26: pages go live through auto-merge without a human review step, so no page or paste-ready text may claim one.
 for f in [*R.rglob("*.html"), *R.glob("*.md"), *R.glob("*.txt"), R / "build.py", *(R / "hq/marketing").rglob("*.md")]:
     if any(p in f.parts for p in (".git", "node_modules", "_site")) or f.name == "DEPARTMENT.md": continue

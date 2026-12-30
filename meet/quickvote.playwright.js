@@ -33,6 +33,8 @@ const { chromium } = require('playwright');
     // 12-18 PRODUCT: voter's own picks are GREEN but the hint only explained blue → legend names both (swatches) + moon when any slot is night.
     const lg = await p.$eval('.vlg', e => ({ t: e.textContent, sw: e.querySelectorAll('.sw').length, bg: getComputedStyle(e.querySelector('.swm')).backgroundColor })).catch(() => null);
     ok(lg && /Green ✓ = your picks/.test(lg.t) && /darker blue = more people said yes/.test(lg.t) && lg.sw === 2 && lg.bg !== 'rgba(0, 0, 0, 0)', vw + 'px voter legend explains green picks + blue heat (' + (lg && lg.t.slice(0, 60)) + ')');
+    // W183 12-30: every guest's name, times and zone come back to anyone who has the link, but only the organizer was ever named → said before saving; the link opens beside the poll.
+    const seen = await p.$eval('.seen', e => ({ t: e.textContent, a: e.querySelector('a').getAttribute('href') + '|' + e.querySelector('a').target })).catch(() => null); ok(seen && /Anyone with this link can see your name, times and time zone/.test(seen.t) && seen.a === 'privacy/|_blank', vw + 'px guest is told who can see the answer');
     const tip = /with a mouse/.test(await p.textContent('body')); ok(vw < 500 ? !tip : tip, vw + 'px mouse-drag tip only on hover devices (' + tip + ')');
     { const c2 = await b.newContext({ timezoneId: 'Europe/London', viewport: { width: vw, height: vh } }); const q = await c2.newPage();
       await q.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
