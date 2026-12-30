@@ -867,3 +867,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 00:15 UTC QA/H2: Host Kit with two linked calendars, a typed booking and the example, 390 + 1000 (screenshots read, local build):
   Leak: linked calendars raised a false 'Bookings overlap'; typed dates vanished when a rental was chosen; two tabs wiped each other.
   Fix: same dates count once with a calm note, typing stays, 'Remove' per typed booking. Guard: host.playwright.js.
+- 2026-12-30 02:00 UTC DISTRIBUTION/W180: city list /meet/time/ for a visitor whose city is missing, 390 + 1000 (screenshots read, local build):
+  Leak: 33 cities, then guides and 164 pairs; nothing said what to do with another city.
+  Fix: 'City not listed?' line + poll button, on the first phone screen (844 px high). Guard: titles.test.py.
