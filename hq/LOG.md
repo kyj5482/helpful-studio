@@ -1,4 +1,3 @@
-- 2026-12-30 07:13 UTC DISTRIBUTION (06:55 fire): W182, guide list /blog/ in four groups with a poll button and dark colours; LIVE 144/144 after incl. two-minute PASS.
 - 2026-12-30 08:15 UTC PRODUCT (07:55 fire): W183, guests are told who can see their answer; privacy page with a summary and jump links; LIVE 144/144 incl. two-minute PASS.
 - 2026-12-30 09:15 UTC QA (08:55 fire): W184, the feedback page follows dark mode, no longer says names are removed, and notes keep the page they came from; LIVE 144/144 incl. two-minute PASS.
 - 2026-12-30 11:15 UTC GROWTH (10:55 fire): W185, the 404 page keeps the cities someone asked for and repairs small address mistakes; home page data lists all six tools; LIVE after 144/144 incl. two-minute PASS.
@@ -10,3 +9,4 @@
 - 2026-12-30 17:08 UTC DISTRIBUTION (16:55 fire): W190, own link preview pictures for the clock, daylight saving checker, Korean calculator and Host Kit; LIVE after 145/145 incl. two-minute PASS.
 - 2026-12-30 19:25 UTC QA (18:55 fire): W192, readable vote counts and hour labels, a11y test blends see-through colours; LIVE 145/145 before, after 144/145 incl. two-minute PASS (site-crawl: at least one page did not load in the full run, page not recorded; crawl alone just after: PASS, all 231 sitemap addresses 200).
 - 2026-12-30 19:58 UTC PLANNER (19:55 fire): short check (W59), documents only; two-minute LIVE PASS, tz PASS; no prune.
+- 2026-12-30 21:12 UTC GROWTH (20:55 fire): W193, a night hour chosen in a converter is marked in the poll form, a quarter hour is explained; local 145/145, LIVE after 145/145 incl. two-minute PASS.
