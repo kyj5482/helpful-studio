@@ -154,7 +154,7 @@ function dstDraw(){const box=$('dst');if(!box)return;const pin=cvz||zones[0];if(
   else if(!out.length){ol.replaceChildren(Object.assign(document.createElement('li'),{className:'ok',textContent:'No one’s local time moves in the next 12 months.'}));$('dsttip').textContent=''}
   else{ol.replaceChildren(...out.map(({day,moves})=>{const li=document.createElement('li');li.append(Object.assign(document.createElement('b'),{textContent:'From '+day}),...moves.map(m=>{const s=document.createElement('span');s.append(...who(m.z),': '+m.was+' → '+m.now);return s}));return li}));
     $('dsttip').textContent='A calendar invite keeps the time fixed in the zone it was created in (here '+pc+'), so the others move. To keep it steady for someone else, pick their city in the converter — or rotate who gets the odd hour.'}
-  const q=new URLSearchParams();q.set('tz',pin);const go=chosen(),gs=others.filter(z=>go.includes(z)).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);$('dstmore').href='../dst/'+dstHash([pin,...others],dstW,cv.min);$('dstpoll').href='../?ref=dst'+(gs.length||pin!==MY?'#/?'+q.toString():'')}
+  const q=new URLSearchParams();q.set('tz',pin);const go=chosen(),gs=others.filter(z=>go.includes(z)).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);const no=[pin,...others].filter(z=>!go.includes(z));$('dstmore').href='../dst/'+dstHash([pin,...others],dstW,cv.min)+(no.length?'&x='+no.join(','):'');$('dstpoll').href='../?ref=dst'+(gs.length||pin!==MY?'#/?'+q.toString():'')}
 const _draw2=draw;draw=function(){_draw2();dstDraw()};
 const _cvFmt=cvFmt;cvFmt=function(){_cvFmt();dstDraw()};
 dstDraw();

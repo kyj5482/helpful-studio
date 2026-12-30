@@ -1,22 +1,25 @@
 // /meet/dst/ (W46, 12-23): the recurring-meeting DST check on its own page. City list, time helpers and dstMoves(): ../zones.js.
 // Nothing is saved: the choice lives in the address (#c=…&d=…&t=…), written only after the visitor changes something.
 const $=id=>document.getElementById(id),MAX=9;// 9 = organizer + 8 guests, the most a poll link can carry
-let zs=[],pin='',day=3,min=540;
+// ex (W194) = example cities the visitor never chose: shown and checked, but no guests in the poll link. Kept in history.state (survives a reload, not in a copied link).
+let zs=[],pin='',day=3,min=540,ex=[];
 function read(){const h=new URLSearchParams(location.hash.slice(1)),k=(h.get('k')||'').split(',');zs=[];for(const z in nick)delete nick[z];
   (h.get('c')||'').split(',').forEach((z,i)=>{z=canon(z);try{if(!z)return;Intl.DateTimeFormat('en',{timeZone:z});if(zs.length<MAX&&!zs.includes(z)){zs.push(z);const n=okNick(z,k[i]);if(n)nick[z]=n}}catch{}});
-  if(!zs.length)zs=[...new Set([MY,'America/New_York','Europe/London','Asia/Seoul'])];
-  pin=zs[0];const d=h.get('d'),t=h.get('t');day=/^[0-6]$/.test(d)?+d:3;min=/^\d{1,4}$/.test(t)&&+t<1440?+t:540}
+  const was=history.state&&history.state.ex,x=h.get('x');ex=zs.length?Array.isArray(was)?was:(x||'').split(',').map(canon):0;if(!zs.length)zs=[...new Set([MY,'America/New_York','Europe/London','Asia/Seoul'])];
+  ex=zs.filter(z=>z!==MY&&(ex===0||ex.includes(z)));
+  pin=zs[0];const d=h.get('d'),t=h.get('t');day=/^[0-6]$/.test(d)?+d:3;min=/^\d{1,4}$/.test(t)&&+t<1440?+t:540;if(x)save()}
 const name=z=>info(z)[1],el=(t,p)=>Object.assign(document.createElement(t),p);
 const link=()=>location.origin+location.pathname+dstHash([pin,...zs.filter(z=>z!==pin)],day,min);
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 let text='';
-function changed(){history.replaceState(null,'',link().slice(location.origin.length));draw()}
+function save(){history.replaceState(ex.length?{ex}:null,'',link().slice(location.origin.length))}
+function changed(){save();draw()}
 $('days').append(...WD.map((n,i)=>el('button',{type:'button',textContent:n,onclick:()=>{day=i;changed()}})));
 function draw(){const l=document.querySelector('[rel=canonical]');l.href=l.href.split('#')[0]+location.hash;// W113: Safari's share menu sends this, not the address
   [...$('days').children].forEach((b,i)=>{b.className=i===day?'on':'';b.setAttribute('aria-pressed',i===day)});$('t').textContent=clockTxt(min);
   $('tq').querySelectorAll('button').forEach(b=>{const on=+b.dataset.m===min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)});
   $('zs').replaceChildren(...zs.map(z=>{const w=el('span',{className:'cz'}),b=el('button',{type:'button',textContent:name(z),className:z===pin?'on':'',onclick:()=>{pin=z;changed();$('zs').querySelector('.on').focus()}});b.setAttribute('aria-pressed',z===pin);w.append(b);
-    if(zs.length>1){const x=el('button',{type:'button',className:'x',textContent:'✕',onclick:()=>{const i=zs.indexOf(z);zs.splice(i,1);delete nick[z];if(pin===z)pin=zs[0];changed();$('zs').children[Math.min(i,zs.length-1)].firstChild.focus()}});x.setAttribute('aria-label','Remove '+name(z));w.append(x)}return w}));
+    if(zs.length>1){const x=el('button',{type:'button',className:'x',textContent:'✕',onclick:()=>{const i=zs.indexOf(z);zs.splice(i,1);ex=[];delete nick[z];if(pin===z)pin=zs[0];changed();$('zs').children[Math.min(i,zs.length-1)].firstChild.focus()}});x.setAttribute('aria-label','Remove '+name(z));w.append(x)}return w}));
   const others=zs.filter(z=>z!==pin),out=dstMoves(pin,day,min,others),sum='Every '+WD[day]+' at '+clockTxt(min)+' '+name(pin)+' time',who=[...new Set(out.flatMap(o=>o.moves.map(m=>m.z)))].map(name);
   $('sum').textContent=sum;
   $('verdict').textContent=!others.length?'Add a second city to compare.':!out.length?'No. Nobody’s local time moves in the next 12 months.':'Yes. It moves for '+and(who)+', first on '+out[0].day+'.';
@@ -24,7 +27,8 @@ function draw(){const l=document.querySelector('[rel=canonical]');l.href=l.href.
   $('tip').textContent=out.length?'The invite stays at '+clockTxt(min)+' in '+name(pin)+', so the others move. Tap another city above to see what happens if the invite is set there.':'';
   $('cpd').hidden=!out.length;
   text=sum+'. Local times that change:\n'+out.map(o=>'From '+o.day+': '+o.moves.map(m=>name(m.z)+' '+m.was+' → '+m.now).join('; ')).join('\n');
-  const q=new URLSearchParams(),gs=others.slice(0,8);q.set('tz',pin);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);$('poll').href='../?ref=dst#/?'+q}
+  const q=new URLSearchParams(),gs=others.filter(z=>!ex.includes(z)).slice(0,8),w=[pin,...gs].filter(z=>z!==MY).map(name);q.set('tz',pin);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);$('poll').href='../?ref=dst'+(w.length?'#/?'+q:'');
+  $('poll').textContent='Find a better time'+(w.length?' with '+(w.length<3?and(w):'your '+w.length+' cities'):'')+': make a free poll →'}
 $('tm').onclick=()=>{min=(min+1410)%1440;changed()};$('tp').onclick=()=>{min=(min+30)%1440;changed()};
 // W97: 9 AM to 4 PM was 14 taps on +. Same quick times as the clock's converter. Removing a city must not focus #q: that opens a phone's keyboard over the answer.
 document.querySelectorAll('#tq button,td,td b').forEach(b=>{if(!b.children.length)b.textContent=t24(b.textContent)});$('tq').onclick=e=>{const b=e.target.closest('button');if(b){min=+b.dataset.m;changed()}};
