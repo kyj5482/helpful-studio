@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
       await p.goto(base + 'meet/dst/'); await p.locator('#zs button').first().waitFor(); await chosen('#days button.on', '#days button:not(.on)', 'clock-change weekday'); await edges('clock-change check'); await shot('dst');
       await p.goto(base + 'host/'); await p.click('#demo'); await p.locator('#k-fix').waitFor(); await chosen('#k-clean .chips [aria-pressed=true]', '#k-clean .chips [aria-pressed=false]', 'Host Kit rental'); await p.click('.tool[data-v=laundry]'); await chosen('.tool[aria-pressed=true]', '.tool[aria-pressed=false]', 'Host Kit tool'); await edges('Host Kit'); await p.locator('#k-clean').scrollIntoViewIfNeeded(); await shot('host');
       // W91: the main button of the pages people land on from a search (home, city pair, city, feedback); the guides' box has its own border.
-      for (const [n, u, q] of [['home', '', '.cta'], ['pair', 'meet/time/new-york-and-london/', '.cta'], ['city', 'meet/time/city/cairo/', '.cta'], ['feedback', 'feedback/', '#nsend'], ['guide', 'blog/scheduling-meetings-with-africa/', '.gcta']]) {
+      for (const [n, u, q] of [['home', '', '.cta'], ['pair', 'meet/time/new-york-and-london/', '.cta'], ['city', 'meet/time/city/cairo/', '.cta'], ['feedback', 'feedback/', '#nsend'], ['guide list', 'blog/', '.cta'], ['guide', 'blog/scheduling-meetings-with-africa/', '.gcta']]) {
         await p.goto(base + u); const e = await p.locator(q).evaluateAll(look); ok(e.length && e.every(x => x.edge), T + n + ': the main button has an edge' + (e.length ? '' : ' (none found)'));
         ok(await p.evaluate(() => document.documentElement.scrollWidth) <= vw, T + n + ': no horizontal overflow'); await shot(n);
       }

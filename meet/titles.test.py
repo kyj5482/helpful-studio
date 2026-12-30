@@ -36,6 +36,13 @@ for p, s in pages.items():
         if not said or said != linked or it['numberOfItems'] != len(said): fail(p, 'list data does not match the links on the page', len(said), len(linked))
         # W180: a visitor whose city is not among the 33 had no way on from the city list, although its description offers a poll
         if p == 'meet/time/' and not ('City not listed?' in body and 'class="cta" href="../?ref=pair"' in body and re.search(r'href="[^"]*/meet/clock/"', body)): fail(p, 'no way on for a city that is not listed')
+        # W182: the guide list was one run of 23 guides: every guide stands under a heading, each jump link has its heading, the poll is one tap away, dark colours like the guides
+        if p == 'blog/':
+            jump = re.findall(r'<a href="#([a-z]+)"', body); heads = re.findall(r'<h2 id="([a-z]+)"', body)
+            if len(heads) < 3 or jump != heads: fail(p, 'jump links and headings differ', jump, heads)
+            if not heads or re.search(r'<li>', body.split('<h2 id=')[0]): fail(p, 'a guide stands outside the groups')
+            if 'class="cta" href="../meet/?ref=guide"' not in body: fail(p, 'no poll button')
+            if 'prefers-color-scheme:dark' not in s: fail(p, 'no dark colours')
         if t.split(' |')[0] in ('Guides', 'City pairs'): fail(p, 'title does not name the subject', t)
     if not p.startswith('meet/time/') or p == 'meet/time/':
         guides += 1
