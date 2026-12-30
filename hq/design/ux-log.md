@@ -13,3 +13,6 @@
 - 2026-12-30 13:20 UTC PRODUCT/W187: organizer with a final time, wants to send it, 390 + 1000 (local screenshots read):
   Leak: the calendar entry and 'Copy times for chat' said when but not where; the page did not say that the link was missing.
   Fix: optional 'Call link or place' above the buttons, kept in this browser, never in the poll. Guard: where.playwright.js.
+- 2026-12-30 14:20 UTC QA/W188: guest opens the final time, dark 390 + 1000, and on paper (local screenshots read):
+  Leak: 'night for you', the one warning on the card, was hard to read in dark mode (3.5:1).
+  Fix: lighter red in dark mode; print look of the calendar button; name for the email HTML box. Guard: a11y + contrast + print.
