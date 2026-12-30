@@ -29,10 +29,10 @@
   function icsDate(iso) { return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
   // RFC 5545 line folding: lines > 75 octets continue on the next line with a leading space.
   function fold(line) { const out = []; let cur = '', n = 0; for (const ch of line) { const b = new TextEncoder().encode(ch).length; if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; n = 0; } cur += ch; n += b; } out.push(cur); return out.join('\r\n '); }
-  function makeIcs(title, startIso, durMin, uid, desc, url) {
+  function makeIcs(title, startIso, durMin, uid, desc, url, where) {
     const end = new Date(Date.parse(startIso) + durMin * 60000).toISOString();
     const esc = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Helpful Studio//Meet//EN', 'BEGIN:VEVENT', 'UID:' + uid + '@helpful-studio', 'SEQUENCE:' + Math.floor(Date.now() / 6e4), 'DTSTAMP:' + icsDate(new Date().toISOString()), 'DTSTART:' + icsDate(startIso), 'DTEND:' + icsDate(end), 'SUMMARY:' + esc(title), ...(desc ? ['DESCRIPTION:' + esc(desc)] : []), ...(url ? ['URL:' + url] : []), 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Helpful Studio//Meet//EN', 'BEGIN:VEVENT', 'UID:' + uid + '@helpful-studio', 'SEQUENCE:' + Math.floor(Date.now() / 6e4), 'DTSTAMP:' + icsDate(new Date().toISOString()), 'DTSTART:' + icsDate(startIso), 'DTEND:' + icsDate(end), 'SUMMARY:' + esc(title), ...(desc ? ['DESCRIPTION:' + esc(desc)] : []), ...(where ? ['LOCATION:' + esc(where)] : []), ...(url ? ['URL:' + url] : []), 'END:VEVENT', 'END:VCALENDAR', ''].map(fold).join('\r\n');
   }
   const api = { offsetMin, zonedToUtc, dateKey, fmtTime, fmtDay, fmtFull, makeIcs, icsDate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TZ = api;
