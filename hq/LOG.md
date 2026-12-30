@@ -1,4 +1,3 @@
-- 2026-12-30 09:15 UTC QA (08:55 fire): W184, the feedback page follows dark mode, no longer says names are removed, and notes keep the page they came from; LIVE 144/144 incl. two-minute PASS.
 - 2026-12-30 11:15 UTC GROWTH (10:55 fire): W185, the 404 page keeps the cities someone asked for and repairs small address mistakes; home page data lists all six tools; LIVE after 144/144 incl. two-minute PASS.
 - 2026-12-30 12:09 UTC DISTRIBUTION + ANALYTICS (11:55 fire): W186, views of the guide list and the 404 page are counted; LIVE after 144/144 incl. two-minute PASS.
 - 2026-12-30 13:20 UTC PRODUCT (12:55 fire): W187, call link or place next to the final time goes into the calendar entry and chat text; LIVE after 145/145 incl. two-minute.
@@ -10,3 +9,4 @@
 - 2026-12-30 19:58 UTC PLANNER (19:55 fire): short check (W59), documents only; two-minute LIVE PASS, tz PASS; no prune.
 - 2026-12-30 21:12 UTC GROWTH (20:55 fire): W193, a night hour chosen in a converter is marked in the poll form, a quarter hour is explained; local 145/145, LIVE after 145/145 incl. two-minute PASS.
 - 2026-12-30 22:11 UTC DISTRIBUTION (21:55 fire): W194, the example cities on the daylight saving checker no longer become poll guests; local 146/146, LIVE after 146/146 incl. two-minute PASS.
+- 2026-12-30 23:12 UTC PRODUCT (22:55 fire): W195, a guide's poll button no longer adds the reader's own region as a guest; local 147/147, LIVE after 147/147 incl. two-minute PASS.
