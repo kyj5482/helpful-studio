@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-29 04:57 UTC; read §54, §67, §68 and §69 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§66) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-30 05:00 UTC; read §54, §68, §69 and §70 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§67) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -54,28 +54,6 @@ W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028,
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
-## 67. Review 2026-12-27 05:00 UTC (12-26 9:00 PM PT Sat) — PLANNER: what does 10,000 DAU look like at tools that already have users? First real peer numbers
-(§64 moved to hq/archive/PLAN-reviews.md.)
-Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-26 = 0 human views, streak 7 (last 12-19).
-W41 (12-27): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 … 12-26. Not Google.
-QUESTION: our ranges and the KPI targets in COMPANY.md were guesses. What do comparable tools publish?
-EVIDENCE (read 12-27 from their own pages):
- - Rallly (rallly.co, 'last 30 days'): 371,307 people voted on 71,426 polls = 5.2 per poll, ~12,400 votes + ~2,400 polls a day. The window includes the holidays; a search summary of their press kit showed a higher, undated 433,363 on 80,908.
- - Crab Fit (api.crab.fit/stats, all time): 255,145 events, 1,022,396 people = 4.0 per event. Its Show HN was 2021-03-05: averaged over the 2,123 days since, ~120 events + ~480 people a day.
- - When2meet: 3.0–4.4 million visits a month in April–June (Semrush estimate seen in a search summary; a model, not their data).
- Limits: 'people' may count one person once per poll, so these are upper bounds for DAU. The Crab Fit figure is a lifetime average, not today's rate; old copies of its counter could not be opened from here, so its growth is NOT known. How either tool grew: not found in primary sources.
-WHAT THIS MEANS:
- 1. Our assumption '~4 voters per poll' holds (4.0 and 5.2).
- 2. 10,000 DAU from polls alone = ~1,600–2,000 polls a day = about two thirds of all of Rallly today, a tool first shown in 2015. Crab Fit's lifetime average is ~600 a day.
- 3. So 20–150 DAU for the poll at +3 months was too high for a site with 0 visits: now 0–50 (still a guess). The other ranges have no new evidence.
- 4. The COMPANY.md targets (50 polls a week in week 4, 500 in week 8) had no basis: 500 a week is over half of Crab Fit's lifetime average (~840). Replaced by the ladder below.
-LADDER (one rung at a time; the next rung is not planned before the current one is reached):
- L1 one non-agent poll with ≥1 real guest vote (by 01-11) · L2 10 real polls a week for 2 weeks running, with ≥1 organizer who first came as a guest · L3 ~120 polls a day (Crab Fit's average, ~600 DAU) · L4 ~1,700 polls a day (~10,000 DAU). A daily-use surface (clock) can shorten L4; no evidence for that yet.
-W120 (DISTRIBUTION, weekly 12-28, 01-04, 01-11): add one line to weekly.md with Rallly's 30-day numbers and Crab Fit's two totals (one request each). The difference between two Crab Fit readings gives its real current rate and shows whether demand comes back after 01-05. Target: 3 readings by 01-11, then correct L3 and the poll range.
-Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clock 20–200, pair/guides 50–500, DST page 0–200 around March, assistants 0. (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = L1.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
-Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
-
 ## 68. Review 2026-12-28 05:00 UTC (12-27 9:00 PM PT Sun) — PLANNER: could the clock (our daily-use surface) grow through browser extension stores? New ones mostly do not
 (§65 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot. KPI re-run 04:56: real polls 7d 0, votes 0; 12-27 = 0 human views, streak 8 (last 12-19); Crawlers none.
@@ -117,3 +95,25 @@ NEXT EXPERIMENT (W164, PROPOSED; needs the founder's answer on the page freeze f
 Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page no basis for a number (counted 0). (2) PRUNE: none (re-judge 01-11 with W142). (3) Loop unchanged; primary channel = search, now also in languages with thinner results.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
 Asks: ① Search Console status + Request indexing (now with /meet/korea-time/) ② the answer on new topics. The Jan 5–7 meeting ask waits for its dates. Top lever = ①.
+
+## 70. Review 2026-12-30 05:00 UTC (12-29 9:00 PM PT Tue) — PLANNER: can the Host Kit (founder idea, NEEDS N11) carry DAU? Not to 10,000; it is a small paid-service idea at best
+(§67 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: only the host idea (12-29 14:21 PT), already handled by H1. No answer yet on country / test hosts, new topics, Search Console. #3 moot. KPI: real polls 7d 0, votes 0; 12-29 = 0 human views; Crawlers none.
+W41 (12-30): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
+SOURCES BEHIND N11, now opened:
+ - PriceLabs (read in shorttermrentalz.com's article, not the report): 1,400+ hosts with ONE TO FOUR listings; 8.3 h a week; admin incl. accounting and tax is the top time sink (76%), cleaning + maintenance 72%; 48% use spreadsheets.
+ - Hospitable 2026 report page: 554 hosts, November 2025. The '35.5% struggle with staff' line of N11 is NOT on that page → unconfirmed. 80.9% use AI for guest messages (their own survey, probably close to their customers).
+ - Superhog/Truvi survey: old link now leads to a page for a PDF; numbers NOT confirmed at the source.
+ - Airbnb (May 2026): 5.5M+ hosts, 9M+ listings. Share with several: one study of the whole marketplace from 2017 (arXiv 1701.01645, seen in a search summary): 78.4% one listing, 12.2% two, 9.4% three or more. Other studies differ a lot (38% to 95% with one).
+PRICES AND RIVALS:
+ - Hospitable Essentials = free, unlimited properties (help.hospitable.com): calendar sync, one inbox, scheduled messages, tasks; iCal import per their pricing page. Paid plans from $29 a month. This is the main finding: our 'free' is no advantage; a free product with real sync already does more than /host/.
+ - Turno: about $8–10 per property a month, one property free (search summaries, they disagree; its own page refused us). Its US host app, out since 2018, has 617 ratings.
+ - Rental Summary = the nearest twin (free, no sign-up, iCal): launched on Product Hunt in 2025, 8 points, 4 followers, 0 reviews.
+MATH: 5.5M × 21.6% ≈ 1.2M hosts with 2+ listings worldwide (2017 share on a 2026 total: rough). 10,000 DAU = 1 in ~120 of ALL of them, every day. Not credible for a new tool without calendar sync. Range at +3 months: 0–20 (a guess). A host is worth more as a paying customer than as a daily visitor, but that is another goal than DAU, and it needs accounts, support and connections we do not have.
+WHAT IS LEFT FOR US: only the founder's own angle, 'made to fit one host'. That is proven or not by 1–2 real hosts, not by more tools. So: no second tool batch, no extra /host/ pages, kill rule N11 (01-28) stays.
+SEARCH: autocomplete is full for 'airbnb cleaning checklist' (template, printable, pdf, excel, free), 10 completions; 'airbnb turnover' 10. Uplisting already offers a free bundle; competition otherwise not checked. Korean 'airbnb cleaning' completions are about jobs, firms and fees, not tools; '에어비앤비 관리 프로그램' has 1.
+NEXT EXPERIMENT (H4, for a PRODUCT fire, same page, not a new page or tool): the checklist in /host/ has no print button or print layout. Add 'Print this checklist' (one rental, one page). Measure: human views with page=host by 01-28, the N11 rule. Honest expectation: low; it serves a visitor who comes, it brings nobody by itself.
+PEER RATE (W120): Crab Fit 255,996 events / 1,025,340 people = +318 / +1,078 a day over the 48 h since 12-28 04:56. Rallly 30 days: 70,260 polls / 363,392 people.
+Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none today; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search. The Host Kit is a side test, not part of the loop.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
+Asks (two, no new one): ① Search Console status + Request indexing ② Host Kit: country + 1–2 hosts. 'New topics' waits in third place. Top lever = ①.

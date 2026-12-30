@@ -559,3 +559,25 @@ W96 (one PRODUCT fire, HARD CAP one fire): a small MCP endpoint (/mcp) on our ex
 Answers: (1) No; DAU est 0 → gap 10,000. Ranges unchanged, guesses (poll 20–150, clock 20–200, pair/guides 50–500, DST page 0–200 around March; assistants: no basis for a number, counted as 0; top end ~10% of the goal). (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = first non-agent poll by 01-11.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
+
+## 67. Review 2026-12-27 05:00 UTC (12-26 9:00 PM PT Sat) — PLANNER: what does 10,000 DAU look like at tools that already have users? First real peer numbers
+(§64 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI re-run 04:56: real polls 7d 0, votes 0; 12-26 = 0 human views, streak 7 (last 12-19).
+W41 (12-27): kyj5482.github.io → 0 pages; control → 2 pages. Same as 12-23 … 12-26. Not Google.
+QUESTION: our ranges and the KPI targets in COMPANY.md were guesses. What do comparable tools publish?
+EVIDENCE (read 12-27 from their own pages):
+ - Rallly (rallly.co, 'last 30 days'): 371,307 people voted on 71,426 polls = 5.2 per poll, ~12,400 votes + ~2,400 polls a day. The window includes the holidays; a search summary of their press kit showed a higher, undated 433,363 on 80,908.
+ - Crab Fit (api.crab.fit/stats, all time): 255,145 events, 1,022,396 people = 4.0 per event. Its Show HN was 2021-03-05: averaged over the 2,123 days since, ~120 events + ~480 people a day.
+ - When2meet: 3.0–4.4 million visits a month in April–June (Semrush estimate seen in a search summary; a model, not their data).
+ Limits: 'people' may count one person once per poll, so these are upper bounds for DAU. The Crab Fit figure is a lifetime average, not today's rate; old copies of its counter could not be opened from here, so its growth is NOT known. How either tool grew: not found in primary sources.
+WHAT THIS MEANS:
+ 1. Our assumption '~4 voters per poll' holds (4.0 and 5.2).
+ 2. 10,000 DAU from polls alone = ~1,600–2,000 polls a day = about two thirds of all of Rallly today, a tool first shown in 2015. Crab Fit's lifetime average is ~600 a day.
+ 3. So 20–150 DAU for the poll at +3 months was too high for a site with 0 visits: now 0–50 (still a guess). The other ranges have no new evidence.
+ 4. The COMPANY.md targets (50 polls a week in week 4, 500 in week 8) had no basis: 500 a week is over half of Crab Fit's lifetime average (~840). Replaced by the ladder below.
+LADDER (one rung at a time; the next rung is not planned before the current one is reached):
+ L1 one non-agent poll with ≥1 real guest vote (by 01-11) · L2 10 real polls a week for 2 weeks running, with ≥1 organizer who first came as a guest · L3 ~120 polls a day (Crab Fit's average, ~600 DAU) · L4 ~1,700 polls a day (~10,000 DAU). A daily-use surface (clock) can shorten L4; no evidence for that yet.
+W120 (DISTRIBUTION, weekly 12-28, 01-04, 01-11): add one line to weekly.md with Rallly's 30-day numbers and Crab Fit's two totals (one request each). The difference between two Crab Fit readings gives its real current rate and shows whether demand comes back after 01-05. Target: 3 readings by 01-11, then correct L3 and the poll range.
+Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clock 20–200, pair/guides 50–500, DST page 0–200 around March, assistants 0. (2) PRUNE: none (no new traffic data; re-judge 01-11). (3) Loop unchanged: clock/pair/DST page → poll → guests → invite card; primary channel = search; metric = L1.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
+Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
