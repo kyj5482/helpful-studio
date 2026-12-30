@@ -1,4 +1,3 @@
-- 2026-12-29 12:13 UTC DISTRIBUTION (11:55 fire): W170, two guides name the weekdays that work between the Americas and Asia / the Gulf; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 13:15 UTC PRODUCT (12:55 fire): W171, the final time of a meeting over an hour shows when it ends, in every city; LIVE 140/140 incl. two-minute PASS.
 - 2026-12-29 14:20 UTC QA (13:55 fire): W172, a meeting over an hour gets the night mark when any part of it is night, and the best-times list shows its end; LIVE 141/141 incl. two-minute PASS.
 - 2026-12-29 16:17 UTC GROWTH (15:55 fire): W173, guides 23, 25, 26, 27: gap weeks, November clock change, weekdays that work; LIVE 141/141 incl. two-minute PASS.
@@ -9,3 +8,4 @@
 - 2026-12-29 22:15 UTC DISTRIBUTION (21:55 fire): W178, the vote page of a meeting over an hour says the buttons are start times and when the meeting ends; LIVE 143/143 incl. two-minute PASS.
 - 2026-12-29 23:15 UTC PRODUCT (22:55 fire): H1, Host Kit beta at /host/ from the founder's new idea; LIVE 143/143 before, 144/144 after incl. two-minute PASS.
 - 2026-12-30 00:15 UTC QA (23:55 fire): H2, six faults fixed on /host/ (false overlap for linked calendars, cancelled stays, lost typing, two tabs, one booking to remove, example warning); LIVE 144/144 before and after incl. two-minute PASS.
+- 2026-12-30 01:05 UTC GROWTH (00:55 fire): W179, guide 20 (etiquette) facts fixed + guarded; every guide now read once; LIVE 144/144 after incl. two-minute PASS.
