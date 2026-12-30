@@ -53,7 +53,17 @@ const { chromium } = require('playwright');
       const at = t => Date.parse(t) / 6e4, L = '#/?tz=America/Los_Angeles&g=';
       p = await form(L + 'Europe/London&h=1&on=' + at('2027-01-21T20:00Z'), LA); ok((await marks(p)).includes('01-21|720') === !await said(p).count(), w + ' noon: note only when the hour was not suggested anyway'); await shut(p);
       p = await form(L + 'Asia/Kolkata&h=1&on=' + at('2027-01-21T15:30Z'), LA); m0 = await marks(p); ok(m0.includes('01-21|450'), w + ' 9 PM in India = 7:30 AM in LA: half hours are shown and 7:30 is marked'); await shut(p);
-      p = await form(L + 'Europe/London&h=1&on=' + at('2027-01-21T11:00Z'), LA); m0 = await marks(p); ok(m0.length && m0.every(k => +k.split('|')[1] >= 360) && !await said(p).count(), w + ' 3 AM is outside the grid: left alone'); await shut(p);
+// W193: a night hour opens all 24 hours; a quarter hour is explained
+      const wide = p => p.getByRole('button', { name: 'Show 6a–11p only' }).count();
+      p = await form(L + 'Europe/London&h=1&on=' + at('2027-01-21T13:00Z'), LA); m0 = await marks(p); ok(m0.includes('01-21|300') && m0.length > 1 && await wide(p) === 1 && /^5 AM is marked/.test(await said(p).innerText()), w + ' 5 AM in LA = 1 PM in London: 24 hours open, marked with the reason: ' + m0);
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' night hour: no sideways overflow');
+      if (out) { await p.locator('#hours').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/nightalong-${w}.png`, fullPage: true }); }
+      await p.click('.autosel'); m0 = await marks(p); ok(m0.length && !m0.includes('01-21|300') && !await said(p).count(), w + ' night hour: Select drops it'); await shut(p);
+      p = await form(L + 'Asia/Seoul&h=1&on=' + at('2027-01-22T07:00Z'), LA); m0 = await marks(p); ok(m0.includes('01-21|1380') && await wide(p) === 1, w + ' 4 PM in Seoul = 11 PM in LA: marked: ' + m0);
+      await p.getByRole('button', { name: 'Show 6a–11p only' }).click(); m0 = await marks(p); ok(m0.length && !m0.includes('01-21|1380') && await wide(p) === 0, w + ' back to 6a–11p: the night hour is unmarked'); await shut(p);
+      p = await form(L + 'Asia/Kolkata&h=1&on=' + at('2027-01-21T12:30Z'), LA); m0 = await marks(p); ok(m0.includes('01-21|270'), w + ' 6 PM in India = 4:30 AM in LA: marked: ' + m0); await shut(p);
+      p = await form(L + 'Europe/London&h=1&on=' + at('2027-01-21T16:00Z'), LA); ok(await wide(p) === 0, w + ' a daytime hour: the grid stays 6a–11p'); await shut(p);
+      p = await form(L + 'Asia/Kathmandu&h=1&on=' + at('2027-01-22T03:15Z'), LA); m0 = await marks(p); ok(m0.length && /^You chose 7:15 PM in the converter\. It is not marked/.test(await p.locator('.anote', { hasText: 'You chose' }).innerText()), w + ' 9 AM in Nepal = 7:15 PM in LA: not a start time, said so'); if (out) await p.screenshot({ path: `${out}/quarteralong-${w}.png`, fullPage: true }); await shut(p);
       p = await form(L + 'Europe/London&h=1&on=1', LA); await is(p, FIVE, 'h=1 with a day long over = the next 5 weekdays'); ok(!await said(p).count(), w + ' and no note'); await shut(p);
       p = await ko(LA); for (let i = 0; i < 8; i++) await p.click('#dp'); ok(!/h=1/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: a day only, no hour'); await p.click('#tq button[data-m="540"]');
       ok(/h=1/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: 9 AM chosen'); await p.click('#poll'); await p.waitForSelector('.ac.on'); m0 = await marks(p); ok(m0.includes('01-20|960'), w + ' 9 AM in Seoul = 4 PM the day before in LA, marked: ' + m0); await shut(p);

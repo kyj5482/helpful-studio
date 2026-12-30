@@ -369,8 +369,10 @@ function viewHome() {
   function autoFill() { st.avail.clear(); if (st.dates.size) gone.clear(); st.autoNote = ''; const { pick, best } = autoPick(); if (best < 0) return;
     pick.forEach(([d, t]) => st.avail.add(key(d, t)));
     if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is in everyone\u2019s comfortable daytime, so we pre-selected the early/late hours that come closest. Adjust before sharing.' : 'Someone is asleep at every hour here, so we pre-selected the hours with the fewest guests asleep. Adjust before sharing, or try \u201cShow all 24 hours\u201d.';
-    // W191: the hour chosen in the converter is marked as well, unless the visitor asks for ✨ Select; an hour outside the grid is left alone.
-    if (wishMs) { const d = TZ.dateKey(new Date(wishMs).toISOString(), st.tz), t = localMin(wishMs, st.tz), k = key(d, t); if (cells().rows.includes(t) && st.dates.has(d) && !st.avail.has(k)) { st.avail.add(k); st.autoNote = fmtH(t) + ' is marked because you chose it in the converter. ' + st.autoNote; } } }
+    // W191: the hour chosen in the converter is marked as well, unless the visitor asks for ✨ Select. W193: a night hour (before 6 AM, from 11 PM) opens all 24 hours; a quarter hour cannot be a start time here, so the note says that.
+    if (wishMs) { const d = TZ.dateKey(new Date(wishMs).toISOString(), st.tz), t = localMin(wishMs, st.tz), k = key(d, t); if (st.dates.has(d)) { if (t < 360 || t >= 1380) st.allHours = true;
+      if (cells().rows.includes(t)) { if (!st.avail.has(k)) { st.avail.add(k); st.autoNote = fmtH(t) + ' is marked because you chose it in the converter. ' + st.autoNote; } }
+      else if (t % 30) st.autoNote = 'You chose ' + fmtH(t) + ' in the converter. It is not marked: times here start on the hour or half hour. ' + st.autoNote; } } }
   function drawGrid() { held(gridBox, drawGrid0); }
   function drawGrid0() {
     const { days, rows } = cells();
