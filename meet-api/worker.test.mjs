@@ -60,6 +60,7 @@ ok(NOTES[0].length === 3, 'note row = (day,page,text) only — no IP/UA');
 ok(cleanNote('Poll on 2026-12-14 shows 9:00-17:00 wrong, dec 14 2026').includes('2026-12-14') && cleanNote('dec 14 2026 x').includes('14 2026') && cleanNote('call 010-1234-5678 or 555 0100 22').split('[number]').length === 3, 'dates kept, phone-like runs scrubbed');
 ok(cleanNote('Meet at 9 AM, 2027 plan, 3 time zones').includes('2027') && cleanNote('x'.repeat(400)).length === 280, 'short numbers kept, 280-char cap');
 r = await call('POST', '/api/note', JSON.stringify({ page: 'evil', text: 'hello there' }), '10.0.0.2'); ok(r.status === 200 && NOTES[1][1] === 'feedback', 'unknown page -> feedback');
+for (const [i, pg] of ['dst', 'ko', 'host'].entries()) { r = await call('POST', '/api/note', JSON.stringify({ page: pg, text: 'hello there' }), '10.0.1.' + i); ok(r.status === 200 && NOTES.pop()[1] === pg, 'note keeps its page: ' + pg); }
 r = await call('POST', '/api/note', JSON.stringify({ text: ' ' }), '10.0.0.3'); ok(r.status === 400 && NOTES.length === 2, 'empty note -> 400');
 r = await call('POST', '/api/note', JSON.stringify({ text: 'spam', website: 'x' }), '10.0.0.4'); ok(r.status === 200 && NOTES.length === 2, 'honeypot filled -> silently dropped');
 r = await call('POST', '/api/note', 'x'.repeat(3000), '10.0.0.5'); ok(r.status === 413, 'note > 2 KB -> 413');

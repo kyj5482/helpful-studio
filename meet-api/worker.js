@@ -36,7 +36,7 @@ const PAGES = new Set(['meet','poll','clock','dst','ko','host','pair','hub','tim
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 // E5 anonymous note box (12-14): one short note, no account. Stored as (UTC day, page enum, text) only — no IP, UA, name or ID.
 // Emails, URLs and phone-like digit runs are replaced before storage (notes are exported to the public repo). Max 50 notes/day overall.
-const NOTE_PAGES = new Set(['meet', 'poll', 'clock', 'feedback']);
+const NOTE_PAGES = new Set(['meet', 'poll', 'clock', 'dst', 'ko', 'host', 'feedback']);
 export function cleanNote(t) {
   return String(t || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ')
     .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
