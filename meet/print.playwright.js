@@ -9,15 +9,15 @@ const { chromium } = require('playwright');
   const b = await chromium.launch();
   await Promise.all(['light', 'dark'].map(async scheme => {
     const c = await b.newContext({ timezoneId: 'America/New_York', viewport: { width: 1000, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' }), p = await c.newPage(); p.setDefaultTimeout(15000); p.setDefaultNavigationTimeout(30000);
-    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    const errs = []; let done = false; p.on('pageerror', e => errs.push(e.message));
     await p.route('**/api/**', r => { const q = r.request(); if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors }); if (!/\/api\/polls\//.test(q.url())) return r.fulfill({ status: 200, headers: cors, body: '' });
-      return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ poll: { id: ID, title: 'Budget', slots, duration: 60, finalSlot: null, orgTz: 'America/New_York' }, votes: [{ name: 'Will', tz: 'Europe/London', slots: [slots[0]] }] }) }); });
+      return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ poll: { id: ID, title: 'Budget', slots, duration: 60, finalSlot: done ? slots[0] : null, orgTz: 'America/New_York' }, votes: [{ name: 'Will', tz: 'Europe/London', slots: [slots[0]] }] }) }); });
     await p.clock.setFixedTime(new Date(T0));
-    for (const [n, u, ready, kept] of [['poll', 'meet/#/p/' + ID, '.slot', '.slot,.logo'], ['clock', 'meet/clock/#c=America/New_York,Europe/London', '#list .row', '#list .bar,button,.cta'], ['clock-change check', 'meet/dst/', '#zs button', 'button,.cta'],
+    for (const [n, u, ready, kept] of [['poll', 'meet/#/p/' + ID, '.slot', '.slot,.logo'], ['final time', 'meet/#/p/' + ID, '.card.final', '.calrow > *,.logo'], ['clock', 'meet/clock/#c=America/New_York,Europe/London', '#list .row', '#list .bar,button,.cta'], ['clock-change check', 'meet/dst/', '#zs button', 'button,.cta'],
       ['pair', 'meet/time/new-york-and-london/', '.cta', '.cta'], ['city', 'meet/time/city/cairo/', '.cta', '.cta'], ['pair list', 'meet/time/', 'main', ''], ['home', '', '.cta', '.cta'], ['feedback', 'feedback/', '#nsend', '#nsend'], ['host kit', 'host/', '#demo', 'button,.beta'], ['guide', 'blog/scheduling-meetings-with-africa/', 'main', '']]) {
       const T = scheme + ' ' + n + ': ';
       try {
-        await p.emulateMedia({ media: 'screen' }); await p.goto('about:blank'); await p.goto(base + u); await p.locator(ready).first().waitFor(); if (n === 'poll') await p.locator('.slot').nth(1).click();
+        await p.emulateMedia({ media: 'screen' }); done = n === 'final time'; await p.goto('about:blank'); await p.goto(base + u); await p.locator(ready).first().waitFor(); if (n === 'poll') await p.locator('.slot').nth(1).click();
         await p.emulateMedia({ media: 'print' });
         if (kept) { const k = await p.locator(kept).evaluateAll(els => els.map(e => getComputedStyle(e).printColorAdjust)); ok(k.length && k.every(x => x === 'exact'), T + 'fills are kept on paper (' + k.filter(x => x === 'exact').length + '/' + k.length + ')'); }
         const ink = await p.evaluate(() => Math.max(...getComputedStyle(document.body).color.match(/[\d.]+/g).slice(0, 3).map(Number))); ok(ink < 110, T + 'text prints dark (' + ink + ')');

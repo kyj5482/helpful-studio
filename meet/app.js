@@ -888,7 +888,7 @@ async function viewPoll(id, q, here) {
     const mkText = who => ask(who) + '\n' + to(who) + '\nTimes are shown in your own time zone.';
     const mkHtml = who => { const as = who ? '&as=' + encName(who) : '', total = coming().length, rows = mailSlots().map(([s, i]) => '<tr><td>' + cityTimes(s) + '</td><td><a href="' + link + '?slot=' + i + as + '">Works for me</a></td></tr>').join('');
       return '<p>' + esc(ask(who)) + '</p><table border="1" cellpadding="6" cellspacing="0">' + rows + '</table><p><a href="' + to(who) + '">See all ' + (total > 8 ? total + ' ' : '') + 'options and add more</a> (shown in your own time zone).</p>'; };
-    const ta = el('textarea', { readOnly: true, value: mkHtml() });
+    const ta = el('textarea', { readOnly: true, value: mkHtml(), 'aria-label': 'Invite email as HTML' });
     const manual = el('div', { role: 'status' });
     // Copying blocked → show the text, already selected, instead of claiming 'Copied'.
     const share = async (b, msg, plain, html) => {

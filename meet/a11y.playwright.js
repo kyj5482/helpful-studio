@@ -78,6 +78,20 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         const all = await p.evaluate(audit, [vp.width < 500, 'main, body']); all.issues.forEach(i => uniq.push('organizer page ' + i));
         await p.unroute('**/config.js');
       } catch (e) { uniq.push('organizer state not reached: ' + e.message.split('\n')[0]) }
+      // final-time pass (12-30 QA, W188): the card every guest ends on was never audited: organizer (with the call link field), then a guest whose time moved, then the meeting over. Mock API only.
+      try { await p.route('**/config.js', r => r.fulfill({ body: "window.MEET_API='';", contentType: 'text/javascript' }));
+        const t = new Date(Date.now() + 6 * 864e5); t.setUTCHours(2, 0, 0, 0); const sl = [0, 1, -240].map(i => new Date(+t + i * 36e5).toISOString()), F = 'a11yfinal001';
+        for (const [n, final, org, was] of [['final organizer', sl[0], 1], ['final guest, moved', sl[0], 0, sl[1]], ['final over', sl[2], 0]]) {
+          await p.goto('about:blank'); await p.goto(BASE + 'meet/', { waitUntil: 'networkidle' });
+          await p.evaluate(([s, F, final, org, was]) => { localStorage.setItem('meetMock', JSON.stringify({ [F]: { poll: { id: F, title: 'A11y final check', slots: s, duration: 90, finalSlot: final, orgTz: 'America/New_York' }, org: 'x', votes: { Mina: [s[0]], Sam: [s[1]] } } })); org ? localStorage.setItem('org_' + F, 'x') : localStorage.removeItem('org_' + F); was ? localStorage.setItem('fin_' + F, was + '|') : localStorage.removeItem('fin_' + F); }, [sl, F, final, org, was]);
+          await p.goto('about:blank'); await p.goto(BASE + 'meet/#/p/' + F, { waitUntil: 'networkidle' }); await p.waitForSelector('.card.final', { timeout: 5000 }); await p.waitForTimeout(300);
+          if (org && !await p.$('#where')) uniq.push(n + ': no call link field'); if (was && !await p.$('.moved')) uniq.push(n + ': no moved note');
+          const c = await p.evaluate(audit, [vp.width < 500, '.card.final']); if (!c.checked) uniq.push(n + ': no text found'); c.issues.forEach(i => uniq.push(n + ' ' + i));
+          const all = await p.evaluate(audit, [vp.width < 500, null]); all.issues.forEach(i => uniq.push(n + ' page ' + i)); if (all.overflow) uniq.push(n + ': horizontal overflow');
+          if (process.env.A11Y_SHOTS) await p.screenshot({ path: `${process.env.A11Y_SHOTS}/a11y-${n.replace(/\W+/g, '-')}-${scheme}-${vp.width}.png`, fullPage: true });
+        }
+        await p.unroute('**/config.js');
+      } catch (e) { uniq.push('final state not reached: ' + e.message.split('\n')[0]) }
     }
     // clock #dst pass (12-14 06:25 QA): a picked weekday chip + the dated shift list only render after a tap — the static pass never saw them
     if (path === 'meet/clock/') {
