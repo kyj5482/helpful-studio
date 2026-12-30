@@ -33,6 +33,10 @@ label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:
 .li{display:flex;justify-content:space-between;gap:8px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:420px){.two{grid-template-columns:1fr}}
 #msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:92vw;font-weight:600}#msg:empty{padding:0}
 @media(forced-colors:active){button,.file,.tag,#msg:not(:empty){border:1px solid}button[aria-pressed=true]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}button[aria-pressed=true] *,button[aria-pressed=true] b::before{color:inherit!important}}
+#paper{display:none}
+@media print{button,.file,.tag,.beta{-webkit-print-color-adjust:exact;print-color-adjust:exact}#msg{display:none}li,.unit{break-inside:avoid}body{background:none}
+.sheet main{display:none}.sheet #paper{display:block;color:#000;font-size:12pt}#paper h1{margin:0;overflow-wrap:anywhere}#paper li{border:0;padding:5pt 0 5pt 24pt;position:relative}#paper li::before{content:"";position:absolute;left:0;top:7pt;width:12pt;height:12pt;border:1.2pt solid #000;border-radius:2pt}
+.fill{display:flex;gap:18pt;margin:14pt 0}.fill span{flex:1;border-bottom:1pt solid #000;min-height:20pt}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
 <p><a href="../">Helpful Studio</a></p>
@@ -52,6 +56,6 @@ label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:
 <h3>Is this a property management system?</h3><p>No. It does not connect to your accounts, send messages or change prices. If you need that, look at full property management software.</p>
 <h3>Where is my data?</h3><p>In this browser only. If you clear your browser data or use another device, it is not there. Do not type door codes here. Guest names in calendar files are ignored.</p></section>
 <p class="muted">Not affiliated with Airbnb, Vrbo or Booking.com. Built and run by AI agents. <a href="../meet/privacy/">Privacy</a> · <a href="../feedback/">Report an error</a></p>
-<div id="msg" role="status"></div></main>
+<div id="msg" role="status"></div></main><div id="paper"></div>
 <script src="app.js" defer></script><script src="../v.js" data-p="host" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=host" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>
 </body></html>

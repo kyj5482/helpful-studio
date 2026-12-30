@@ -70,7 +70,7 @@ const K = {
       + '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row"><button class="sec" data-a="addb">Add booking</button></div>'
       + (H.length ? '<ul>' + H.map(b => { const t = name(unit(b.u)) + ', ' + nice(b.s) + ' to ' + nice(b.e); return `<li class="li"><span>${esc(t)}</span><button class="sec" data-a="delb" data-u="${b.u}" data-v="${b.s} ${b.e}" aria-label="Remove booking: ${esc(t)}">Remove</button></li>`; }).join('') + '</ul>' : '');
   },
-  clean() { const u = unit(pickU); return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<ul>' + checklist(u).map(t => `<li><label class="ck"><input type="checkbox" data-u="${u.id}" data-t="${esc(t)}"${(S.done[u.id] || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('') + '</ul><div class="row"><input type="text" id="ex" maxlength="120" placeholder="Your own step, e.g. Water the plants" aria-label="Your own step"><button class="sec" data-a="addx">Add step</button>' + (S.extra.length ? '<button class="sec" data-a="clrx">Remove my steps</button>' : '') + '<button class="sec" data-a="untick">Untick all</button><button data-a="cpclean">Copy checklist</button></div>'; },
+  clean() { const u = unit(pickU); return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<ul>' + checklist(u).map(t => `<li><label class="ck"><input type="checkbox" data-u="${u.id}" data-t="${esc(t)}"${(S.done[u.id] || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('') + '</ul><div class="row"><input type="text" id="ex" maxlength="120" placeholder="Your own step, e.g. Water the plants" aria-label="Your own step"><button class="sec" data-a="addx">Add step</button>' + (S.extra.length ? '<button class="sec" data-a="clrx">Remove my steps</button>' : '') + '<button class="sec" data-a="untick">Untick all</button><button data-a="cpclean">Copy checklist</button><button class="sec" data-a="prclean">Print this checklist</button></div>'; },
   laundry() {
     const T = turnovers(14), R = S.units.map(u => [u, T.filter(x => x.u === u).length]).filter(r => r[1]), sum = f => R.reduce((a, [u, n]) => a + n * f(u), 0);
     return R.length ? `<p><strong>${many(sum(u => u.beds), 'sheet set')}, ${many(sum(u => u.guests), 'bath towel')}, ${many(sum(u => u.guests), 'hand towel')}</strong> for the next 14 days</p><ul>` + R.map(([u, n]) => `<li>${esc(name(u))}: ${many(n, 'cleaning')} · ${many(n * u.beds, 'sheet set')} · ${many(n * u.guests, 'bath towel')}</li>`).join('') + '</ul><p class="muted">Counted as one sheet set per bed and one of each towel per guest, for a full house.</p>' : '<p>No check-outs in the next 14 days. Add bookings in the turnover plan first.</p>' + (S.tools.includes('turn') ? '' : '<button class="sec" data-a="tool" data-v="turn">Add the turnover plan</button>');
@@ -113,8 +113,17 @@ const A = {
   delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
   cpturn() { copy('Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
   cpclean() { const u = unit(pickU); copy(name(u) + '\n' + checklist(u).map(t => '- ' + t).join('\n')); return false; },
+  prclean() { paper(unit(pickU)); return false; },
   cpmsg() { copy($('tx').value.split('{rental}').join(name(unit(pickU)))); return false; },
   wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
+// One rental on paper: empty boxes, whatever is ticked on the screen. Printing the page itself (Ctrl+P) still prints the page.
+const title = document.title, unpaper = () => { document.documentElement.classList.remove('sheet'); $('paper').textContent = ''; document.title = title; };
+function paper(u) {
+  if (!window.print) return say('This browser cannot print. Copy the checklist instead.');
+  $('paper').innerHTML = `<h1>${esc(name(u))}</h1><p>Cleaning checklist · ${many(u.beds, 'bed')} · ${many(u.guests, 'guest')}</p><p class="fill"><span>Date</span><span>Cleaned by</span></p><ul>${checklist(u).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="fill"><span>Damage or missing items</span></p><p class="fill"><span></span></p>`;
+  document.title = name(u) + ' cleaning checklist'; document.documentElement.classList.add('sheet'); $('msg').textContent = ''; print();
+}
+addEventListener('afterprint', unpaper);
 // Anything that removes data needs a second tap; the question goes away after 4 seconds.
 function twice(b, q) { if (b.dataset.t) return true; b.dataset.t = b.textContent; b.textContent = q; setTimeout(() => { if (b.dataset.t) { b.textContent = b.dataset.t; delete b.dataset.t; } }, 4000); return false; }
 // The pressed control is gone after a redraw (last repair done, file read): never drop a keyboard or screen reader user at the top of the page.

@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
       return r.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ poll: { id: ID, title: 'Budget', slots, duration: 60, finalSlot: null, orgTz: 'America/New_York' }, votes: [{ name: 'Will', tz: 'Europe/London', slots: [slots[0]] }] }) }); });
     await p.clock.setFixedTime(new Date(T0));
     for (const [n, u, ready, kept] of [['poll', 'meet/#/p/' + ID, '.slot', '.slot,.logo'], ['clock', 'meet/clock/#c=America/New_York,Europe/London', '#list .row', '#list .bar,button,.cta'], ['clock-change check', 'meet/dst/', '#zs button', 'button,.cta'],
-      ['pair', 'meet/time/new-york-and-london/', '.cta', '.cta'], ['city', 'meet/time/city/cairo/', '.cta', '.cta'], ['pair list', 'meet/time/', 'main', ''], ['home', '', '.cta', '.cta'], ['feedback', 'feedback/', '#nsend', '#nsend'], ['guide', 'blog/scheduling-meetings-with-africa/', 'main', '']]) {
+      ['pair', 'meet/time/new-york-and-london/', '.cta', '.cta'], ['city', 'meet/time/city/cairo/', '.cta', '.cta'], ['pair list', 'meet/time/', 'main', ''], ['home', '', '.cta', '.cta'], ['feedback', 'feedback/', '#nsend', '#nsend'], ['host kit', 'host/', '#demo', 'button,.beta'], ['guide', 'blog/scheduling-meetings-with-africa/', 'main', '']]) {
       const T = scheme + ' ' + n + ': ';
       try {
         await p.emulateMedia({ media: 'screen' }); await p.goto('about:blank'); await p.goto(base + u); await p.locator(ready).first().waitFor(); if (n === 'poll') await p.locator('.slot').nth(1).click();
