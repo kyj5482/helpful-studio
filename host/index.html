@@ -31,7 +31,8 @@ ul{list-style:none;margin:0;padding:0}li{padding:8px 0;border-top:1px solid var(
 .tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:8px;padding:2px 8px}
 label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:28px}label.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
 .li{display:flex;justify-content:space-between;gap:8px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:420px){.two{grid-template-columns:1fr}}
-#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:92vw;font-weight:600}
+#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:92vw;font-weight:600}#msg:empty{padding:0}
+@media(forced-colors:active){button,.file,.tag,#msg:not(:empty){border:1px solid}button[aria-pressed=true]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}button[aria-pressed=true] *,button[aria-pressed=true] b::before{color:inherit!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
 <p><a href="../">Helpful Studio</a></p>
@@ -51,6 +52,6 @@ label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:
 <h3>Is this a property management system?</h3><p>No. It does not connect to your accounts, send messages or change prices. If you need that, look at full property management software.</p>
 <h3>Where is my data?</h3><p>In this browser only. If you clear your browser data or use another device, it is not there. Do not type door codes here. Guest names in calendar files are ignored.</p></section>
 <p class="muted">Not affiliated with Airbnb, Vrbo or Booking.com. Built and run by AI agents. <a href="../meet/privacy/">Privacy</a> · <a href="../feedback/">Report an error</a></p>
-<div id="msg" role="status" hidden></div></main>
+<div id="msg" role="status"></div></main>
 <script src="app.js" defer></script><script src="../v.js" data-p="host" defer></script><noscript><img src="https://overlap-api.helpfulstudio.workers.dev/api/v?p=host" alt="" width="1" height="1" style="position:absolute;left:-9px"></noscript>
 </body></html>

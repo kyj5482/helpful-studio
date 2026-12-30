@@ -21,7 +21,7 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
       document.querySelectorAll('button,a[href],[role=button]').forEach(e => { if (vis(e) && !name(e)) out.issues.push('unnamed ' + e.tagName + ' ' + (e.className || '')) });
       document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(e => { if (!vis(e)) return; const lab = e.labels && e.labels.length || e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.title; if (!lab) out.issues.push('unlabelled ' + e.tagName + '#' + (e.id || e.name || e.type)) });
       document.querySelectorAll('img').forEach(e => { if (!e.hasAttribute('alt')) out.issues.push('img no alt ' + e.src.split('/').pop()) });
-      if (narrow) document.querySelectorAll('button,[role=button],input[type=checkbox],input[type=radio]').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(); if (r.height < 24 || r.width < 24) out.issues.push(`small target ${Math.round(r.width)}x${Math.round(r.height)} "${name(e).slice(0, 20)}"`) });
+      if (narrow) document.querySelectorAll('button,[role=button],input[type=checkbox],input[type=radio]').forEach(e => { if (!vis(e)) return; const r = (/^(checkbox|radio)$/.test(e.type) && e.closest('label') || e).getBoundingClientRect(); /* a tap on its label ticks a box too */ if (r.height < 24 || r.width < 24) out.issues.push(`small target ${Math.round(r.width)}x${Math.round(r.height)} "${name(e).slice(0, 20)}"`) });
       }
       // contrast: text nodes' parent colour vs first opaque ancestor background
       const rgb = s => (s.match(/[\d.]+/g) || []).map(Number); const lum = c => { const [r, g, b] = c.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }); return .2126 * r + .7152 * g + .0722 * b };
@@ -38,6 +38,10 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
     const r = await p.evaluate(audit, [vp.width < 500, null]);
     const kb = Math.round(bytes / 1024), req0 = reqs; // first-load weight only (stateful passes below navigate again)
     const uniq = [...new Set(r.issues)]; if (r.overflow) uniq.push('horizontal overflow');
+    // H3 12-30: Host Kit was only checked empty; the kit with all five tools is what a host uses
+    if (path === 'host/') {
+      try { await p.click('#demo'); await p.waitForSelector('#k-fix', { timeout: 5000 }); await p.waitForTimeout(300); const g = await p.evaluate(audit, [vp.width < 500, null]); g.issues.forEach(i => uniq.push('kit ' + i)); if (g.overflow) uniq.push('kit: horizontal overflow'); } catch (e) { uniq.push('kit state not reached: ' + e.message.split('\n')[0]) }
+    }
     // stateful pass (12-12): selected 'When can YOU meet?' cells — dark-mode green-on-purple bug slipped past the static pass
     if (path === 'meet/') {
       try { await p.click('text=+ Seoul'); await p.click('text=Next week (Mon–Fri)'); await p.waitForSelector('.ac.on', { timeout: 5000 });

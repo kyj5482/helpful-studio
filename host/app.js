@@ -16,7 +16,7 @@ let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false, own = null;
 const stored = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) return { ...fresh(), ...o }; } catch { } return fresh(); };
 S = stored();
 const save = () => { if (demo) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { say('This browser did not save your changes. They are gone when you close the page.'); } };
-let mt; const say = t => { $('msg').textContent = t; $('msg').hidden = false; clearTimeout(mt); mt = setTimeout(() => { $('msg').hidden = true; }, 5000); };
+let mt; const say = t => { $('msg').textContent = t; clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, 5000); };
 const name = u => u.name.trim() || 'Rental ' + (S.units.indexOf(u) + 1), unit = id => S.units.find(u => u.id === id), twin = (a, b) => a.u === b.u && a.s === b.s && a.e === b.e;
 // Linked booking sites copy each other's stays, so the same dates in two calendars count once.
 const of = id => S.books.filter((b, i, L) => b.u === id && L.findIndex(x => twin(x, b)) === i).sort((a, b) => a.s < b.s ? -1 : 1);
@@ -51,7 +51,7 @@ const clashes = () => S.units.flatMap(u => { const B = of(u.id), out = []; let l
 const freeDay = id => { const B = of(id); if (!B.length) return null; for (let i = 0, d = today(); i < 120; i++, d = plus(d, 1)) if (!B.some(b => b.s <= d && d <= b.e)) return d; return ''; };
 const checklist = u => ['Open windows, start the laundry', 'Make ' + many(u.beds, 'bed') + ' with fresh sheets', 'Set out ' + many(u.guests, 'bath towel') + ' and ' + many(u.guests, 'hand towel'),
   'Clean the bathroom, refill soap and toilet paper', 'Clean the kitchen, empty the fridge and the trash', 'Vacuum and mop the floors', 'Check for damage and things left behind', 'Test the lights, Wi-Fi, heating or AC', 'Take photos, lock the door', ...S.extra];
-const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.same ? 'SAME DAY: next guest arrives today' : x.next ? 'next guest ' + nice(x.next) : 'no next booking yet')).join('\n');
+const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.same ? 'SAME DAY: the next guest arrives on this date too' : x.next ? 'next guest ' + nice(x.next) : 'no next booking yet')).join('\n');
 
 const chips = (a, list, on) => '<div class="chips">' + list.map(([v, l]) => `<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(l)}</button>`).join('') + '</div>';
 const step = (u, k, l) => `<span class="st">${l} <button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="-1" aria-label="Fewer ${l.toLowerCase()} at ${esc(name(u))}">−</button><output>${u[k]}</output><button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="1" aria-label="More ${l.toLowerCase()} at ${esc(name(u))}">+</button></span>`;
@@ -80,7 +80,9 @@ const K = {
     return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<div class="row"><input type="text" id="fx" maxlength="160" placeholder="What is broken? e.g. Shower drips" aria-label="What is broken"><button class="sec" data-a="addf">Add repair</button></div>'
       + (S.fixes.length ? '<ul>' + S.fixes.map(f => { const d = freeDay(f.u); return `<li class="li"><span><strong>${esc(name(unit(f.u)))}</strong>: ${esc(f.t)}<br><span class="muted">${d ? 'Next day without a booking: ' + nice(d) : d === '' ? 'No free day in the next 120 days' : 'Add bookings to see a free day'}</span></span><button class="sec" data-a="delf" data-v="${f.id}" aria-label="Done: ${esc(f.t)}">Done</button></li>`; }).join('') + '</ul>' : '<p class="muted">Nothing to repair.</p>');
   } };
+let drawn;
 function draw() {
+  drawn = today();
   if (!unit(pickU)) pickU = S.units.length ? S.units[0].id : 0;
   // What is typed but not added yet stays when another button draws the page again.
   const typed = ['bs', 'be', 'ex', 'fx'].map(i => [i, $(i)?.value]);
@@ -115,13 +117,17 @@ const A = {
   wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
 // Anything that removes data needs a second tap; the question goes away after 4 seconds.
 function twice(b, q) { if (b.dataset.t) return true; b.dataset.t = b.textContent; b.textContent = q; setTimeout(() => { if (b.dataset.t) { b.textContent = b.dataset.t; delete b.dataset.t; } }, 4000); return false; }
+// The pressed control is gone after a redraw (last repair done, file read): never drop a keyboard or screen reader user at the top of the page.
+const headOf = box => { const h = document.querySelector('#' + box + ' h2') || $('demo'); h.tabIndex = -1; return h; };
+const toFile = u => document.querySelector(`#k-turn input[type=file][data-u="${u}"]`)?.focus({ preventScroll: true });
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]'); if (!b) return;
   if (A[b.dataset.a](b) === false) return;
   // The page is drawn again: focus goes back to the same button, or to the new rental's name.
   const d = { ...b.dataset }, box = b.closest('section')?.id; save(); draw();
   const L = [...document.querySelectorAll((box ? '#' + box + ' ' : '') + '[data-a="' + d.a + '"]')], same = L.find(x => x.dataset.v === d.v && x.dataset.u === d.u && x.dataset.k === d.k) || L[0];
-  if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (same) same.focus({ preventScroll: true });
+  if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
+  else (same || (box ? headOf(box) : document.querySelector('[data-a=addu]'))).focus({ preventScroll: true });
 });
 document.addEventListener('change', async ev => {
   const i = ev.target;
@@ -129,10 +135,10 @@ document.addEventListener('change', async ev => {
   if (i.type !== 'file' || !i.files[0]) return;
   const id = +i.dataset.u; let r; try { r = readIcs(await i.files[0].text()); } catch { r = { out: [], skipped: 0 }; }
   // A real calendar without stays: everything that site had before was cancelled.
-  const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
+  const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); toFile(id); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
   if (!r.out.length) { i.value = ''; return say(r.skipped ? 'This file has only blocked days, no bookings.' : 'No bookings found in this file. Is it an .ics calendar file?'); }
   S.books = S.books.filter(b => b.u !== id || b.src !== r.src).concat(r.out.filter(b => b.e >= today()).map(b => ({ u: id, ...b, src: r.src })));
-  save(); draw(); say(many(r.out.filter(b => b.e >= today()).length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : ''));
+  save(); draw(); toFile(id); say(many(r.out.filter(b => b.e >= today()).length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : ''));
 });
 document.addEventListener('input', ev => {
   const i = ev.target; if (i.id === 'tx') { S.tpl[pickT] = i.value; save(); }
@@ -142,5 +148,7 @@ document.addEventListener('input', ev => {
 document.addEventListener('focusout', ev => { if (ev.target.dataset?.f === 'name' && !ev.relatedTarget?.closest?.('[data-a]')) setTimeout(() => { if (!document.activeElement?.closest?.('#units')) draw(); }, 0); });
 // Open in two tabs: take over what the other one saved, or the last tab to save would wipe the other's work.
 addEventListener('storage', ev => { if (ev.key !== KEY && ev.key !== null) return; if (demo) own = stored(); else { S = stored(); draw(); } });
+// A tab left open for days: 'today' has moved, so the plan is drawn again when the host comes back to it.
+for (const e of ['visibilitychange', 'focus']) addEventListener(e, () => { if (!document.hidden && drawn !== today()) draw(); });
 S.books = S.books.filter(b => b.e >= today());
 draw(); $('app').hidden = false; document.querySelector('.nostart').remove();
