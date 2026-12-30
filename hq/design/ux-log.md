@@ -1,6 +1,3 @@
-- 2026-12-30 13:20 UTC PRODUCT/W187: organizer with a final time, wants to send it, 390 + 1000 (local screenshots read):
-  Leak: the calendar entry and 'Copy times for chat' said when but not where; the page did not say that the link was missing.
-  Fix: optional 'Call link or place' above the buttons, kept in this browser, never in the poll. Guard: where.playwright.js.
 - 2026-12-30 14:20 UTC QA/W188: guest opens the final time, dark 390 + 1000, and on paper (local screenshots read):
   Leak: 'night for you', the one warning on the card, was hard to read in dark mode (3.5:1).
   Fix: lighter red in dark mode; print look of the calendar button; name for the email HTML box. Guard: a11y + contrast + print.
@@ -19,3 +16,6 @@
 - 2026-12-30 21:12 UTC GROWTH/W193: someone picks 1 PM London = 5 AM LA in the converter, then makes a poll, 390 + 1000 (local screenshots read):
   Leak: 5 AM was dropped without a word, because the form shows 6 AM-11 PM only; 7:15 PM (9 AM in Nepal) too.
   Fix: all 24 hours open with 5 AM marked and the reason; for 7:15 PM a line says why it cannot be marked. Guard: dayalong.playwright.js.
+- 2026-12-30 22:11 UTC DISTRIBUTION/W194: someone opens the daylight saving checker for the first time, sets Thu 3 PM, then makes a poll, 390 + 1000 (local screenshots read):
+  Leak: New York, London and Seoul, which the page shows as an example, became guests; the form then said no hour suits everyone.
+  Fix: only added cities go along and the button names them ('with Tokyo'). Guard: dstexample.playwright.js.
