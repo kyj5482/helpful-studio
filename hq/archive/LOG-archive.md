@@ -333,3 +333,5 @@
 - 2026-12-29 16:17 UTC GROWTH (15:55 fire): W173, guides 23, 25, 26, 27: gap weeks, November clock change, weekdays that work; LIVE 141/141 incl. two-minute PASS.
 - 2026-12-29 17:18 UTC DISTRIBUTION (16:55 fire): W174, guides 16, 19, 24: shared hours of two cities, when to rotate, four US-UK gap changes, 25-minute calls; LIVE 139/141 incl. two-minute PASS, the 2 timeouts pass alone.
 - 2026-12-29 18:17 UTC PRODUCT (17:55 fire): W175, the form says when a long meeting on short marked hours runs into a guest's night; LIVE 142/142 incl. two-minute PASS.
+- 2026-12-29 19:27 UTC QA (18:55 fire): W176, hq/shift-run.sh runs the browser tests at other dates; 4 tests with typed-in winter values fixed (they would have failed from 14 March 2027); LIVE 142/142 before, the 4 + two-minute PASS after; site unchanged.
+- 2026-12-29 21:14 UTC GROWTH (20:55 fire): W177, guides 21, 22, 29, 37: the 2027 clock-change dates as an FAQ answer, South Australia, weekdays for India and Sydney; LIVE 142/142 incl. two-minute PASS.
