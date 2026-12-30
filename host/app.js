@@ -12,11 +12,15 @@ const TPL = { 'Check-in': 'Hi [guest name], welcome to {rental}! Check-in starts
   'Checkout': 'Hi [guest name], a quick reminder that checkout at {rental} is at 11 AM tomorrow. Please lock the door when you leave. Thank you for staying!',
   'Problem': 'Hi [guest name], thank you for telling me, and I am sorry about this. I am on it and will update you by [time].', 'Review': 'Hi [guest name], thank you for staying at {rental}. If you have a minute, an honest review helps us a lot.' };
 const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean'], tpl: {}, extra: [], done: {}, fixes: [], n: 1 });
-let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false;
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) S = { ...S, ...o }; } catch { }
+let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false, own = null;
+const stored = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) return { ...fresh(), ...o }; } catch { } return fresh(); };
+S = stored();
 const save = () => { if (demo) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { say('This browser did not save your changes. They are gone when you close the page.'); } };
 let mt; const say = t => { $('msg').textContent = t; $('msg').hidden = false; clearTimeout(mt); mt = setTimeout(() => { $('msg').hidden = true; }, 5000); };
-const name = u => u.name.trim() || 'Rental ' + (S.units.indexOf(u) + 1), unit = id => S.units.find(u => u.id === id), of = id => S.books.filter(b => b.u === id).sort((a, b) => a.s < b.s ? -1 : 1);
+const name = u => u.name.trim() || 'Rental ' + (S.units.indexOf(u) + 1), unit = id => S.units.find(u => u.id === id), twin = (a, b) => a.u === b.u && a.s === b.s && a.e === b.e;
+// Linked booking sites copy each other's stays, so the same dates in two calendars count once.
+const of = id => S.books.filter((b, i, L) => b.u === id && L.findIndex(x => twin(x, b)) === i).sort((a, b) => a.s < b.s ? -1 : 1);
+const twins = () => S.books.filter((b, i, L) => L.findIndex(x => twin(x, b)) !== i).filter((b, i, L) => L.findIndex(x => twin(x, b)) === i).map(b => name(unit(b.u)) + ': ' + nice(b.s));
 
 // Calendar file → bookings. Long lines are folded (RFC 5545), a day-only DTEND is the check-out day. Blocked days are not stays.
 function readIcs(txt) {
@@ -34,7 +38,7 @@ function readIcs(txt) {
       if (ev.s && ev.e && ev.e > ev.s) { if (block) skipped++; else if (!out.some(o => o.s === ev.s && o.e === ev.e)) out.push({ s: ev.s, e: ev.e }); } ev = null;
     }
   }
-  return { src, out, skipped };
+  return { src, out, skipped, cal: /BEGIN:VCALENDAR/i.test(txt) };
 }
 // Every check-out from today on: the next check-in at that rental says how much time the cleaner has.
 function turnovers(days) {
@@ -52,17 +56,19 @@ const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.sa
 const chips = (a, list, on) => '<div class="chips">' + list.map(([v, l]) => `<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(l)}</button>`).join('') + '</div>';
 const step = (u, k, l) => `<span class="st">${l} <button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="-1" aria-label="Fewer ${l.toLowerCase()} at ${esc(name(u))}">−</button><output>${u[k]}</output><button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="1" aria-label="More ${l.toLowerCase()} at ${esc(name(u))}">+</button></span>`;
 function drawUnits() {
-  $('units').innerHTML = S.units.map(u => `<div class="unit"><div class="top"><input type="text" maxlength="60" data-u="${u.id}" data-f="name" value="${esc(u.name)}" placeholder="Name, e.g. Beach Loft" aria-label="Name of rental ${S.units.indexOf(u) + 1}"><button class="sec" data-a="delu" data-u="${u.id}" aria-label="Remove ${esc(name(u))}">Remove</button></div><div class="row">${step(u, 'beds', 'Beds')}${step(u, 'guests', 'Guests')}</div></div>`).join('') || '<p class="muted">Add your first rental, or look at an example with three.</p>';
+  $('units').innerHTML = S.units.map(u => `<div class="unit"><div class="top"><input type="text" maxlength="60" data-u="${u.id}" data-f="name" value="${esc(u.name)}" placeholder="Name, e.g. Beach Loft" aria-label="Name of rental ${S.units.indexOf(u) + 1}"><button class="sec" data-a="delu" data-u="${u.id}" aria-label="Remove ${esc(name(u))}">Remove</button></div><div class="row">${step(u, 'beds', 'Beds')}${step(u, 'guests', 'Guests')}</div></div>`).join('') + (demo ? '<p class="muted"><strong>This is an example.</strong> Changes here are not saved. Tap “Add a rental” to start your own.</p>' : '') || '<p class="muted">Add your first rental, or look at an example with three.</p>';
   $('demo').hidden = S.units.length > 0 && !demo; $('demo').textContent = demo ? 'Clear the example' : 'Show me an example';
 }
 const drawTools = () => { $('tools').innerHTML = TOOLS.map(([k, t, d]) => `<button class="tool" data-a="tool" data-v="${k}" aria-pressed="${S.tools.includes(k)}"><b>${t}</b><small>${d}</small></button>`).join(''); };
 const K = {
   turn() {
-    const T = turnovers(30), C = clashes(), same = T.filter(x => x.same).length;
+    const T = turnovers(30), C = clashes(), D = twins(), H = S.books.filter(b => b.src === 'hand'), same = T.filter(x => x.same).length;
     return (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '')
+      + (D.length ? `<p class="muted">Same dates in two calendars, counted once: ${D.map(esc).join(', ')}. This is normal if your booking sites are linked. If they are not, check for a double booking.</p>` : '')
       + (T.length ? `<p><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? '<span class="tag">Same day</span>' : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul><div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>' : '<p>No check-outs in the next 30 days yet. Add bookings below.</p>')
       + '<h3>Add bookings</h3>' + S.units.map(u => `<div class="unit"><strong>${esc(name(u))}</strong> <span class="muted">${many(of(u.id).length, 'booking')}</span><div class="row"><label class="file sec">Choose .ics file<input type="file" accept=".ics,text/calendar" data-u="${u.id}" aria-label="Calendar file for ${esc(name(u))}"></label>${of(u.id).length ? `<button class="sec" data-a="clrb" data-u="${u.id}" aria-label="Clear bookings of ${esc(name(u))}">Clear</button>` : ''}</div></div>`).join('')
-      + '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row"><button class="sec" data-a="addb">Add booking</button></div>';
+      + '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row"><button class="sec" data-a="addb">Add booking</button></div>'
+      + (H.length ? '<ul>' + H.map(b => { const t = name(unit(b.u)) + ', ' + nice(b.s) + ' to ' + nice(b.e); return `<li class="li"><span>${esc(t)}</span><button class="sec" data-a="delb" data-u="${b.u}" data-v="${b.s} ${b.e}" aria-label="Remove booking: ${esc(t)}">Remove</button></li>`; }).join('') + '</ul>' : '');
   },
   clean() { const u = unit(pickU); return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<ul>' + checklist(u).map(t => `<li><label class="ck"><input type="checkbox" data-u="${u.id}" data-t="${esc(t)}"${(S.done[u.id] || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('') + '</ul><div class="row"><input type="text" id="ex" maxlength="120" placeholder="Your own step, e.g. Water the plants" aria-label="Your own step"><button class="sec" data-a="addx">Add step</button>' + (S.extra.length ? '<button class="sec" data-a="clrx">Remove my steps</button>' : '') + '<button class="sec" data-a="untick">Untick all</button><button data-a="cpclean">Copy checklist</button></div>'; },
   laundry() {
@@ -76,8 +82,11 @@ const K = {
   } };
 function draw() {
   if (!unit(pickU)) pickU = S.units.length ? S.units[0].id : 0;
+  // What is typed but not added yet stays when another button draws the page again.
+  const typed = ['bs', 'be', 'ex', 'fx'].map(i => [i, $(i)?.value]);
   drawUnits(); drawTools();
   $('kit').innerHTML = !S.units.length ? '<p class="card">Add a rental in step 1 and your kit appears here.</p>' : TOOLS.filter(t => S.tools.includes(t[0])).map(([k, t]) => `<section class="card" id="k-${k}"><h2>${t}</h2>${K[k]()}</section>`).join('') || '<p class="card">Pick at least one tool in step 2.</p>';
+  for (const [i, v] of typed) if (v && $(i)) $(i).value = v;
 }
 async function copy(t) { try { await navigator.clipboard.writeText(t); say('Copied'); } catch { say('Your browser blocked copying. Select the text and copy it by hand.'); } }
 function example() {
@@ -86,16 +95,19 @@ function example() {
     books: [b(1, -2, 1), b(1, 1, 5), b(1, 8, 12), b(2, 0, 3), b(2, 3, 6), b(3, -1, 4), b(3, 9, 13)], fixes: [{ id: 9, u: 2, t: 'Shower drips' }] };
 }
 const A = {
-  addu() { if (demo) { demo = false; S = fresh(); } S.units.push({ id: S.n++, name: '', beds: 1, guests: 2 }); },
-  demo() { if (demo) { demo = false; S = fresh(); } else { demo = true; example(); say('This is an example. Nothing is saved.'); } },
+  addu() { if (demo) { demo = false; S = own; } S.units.push({ id: S.n++, name: '', beds: 1, guests: 2 }); },
+  demo() { if (demo) { demo = false; S = own; } else { own = S; demo = true; example(); say('This is an example. Nothing is saved.'); } },
   delu(b) { const id = +b.dataset.u, u = unit(id); if (!twice(b, 'Remove for good?')) return false; S.units = S.units.filter(x => x !== u); S.books = S.books.filter(x => x.u !== id); S.fixes = S.fixes.filter(x => x.u !== id); },
   step(b) { const u = unit(+b.dataset.u), k = b.dataset.k; u[k] = Math.min(30, Math.max(1, u[k] + +b.dataset.v)); },
   tool(b) { const v = b.dataset.v; S.tools = S.tools.includes(v) ? S.tools.filter(x => x !== v) : [...S.tools, v]; },
   pu(b) { pickU = +b.dataset.v; }, pt(b) { pickT = b.dataset.v; },
-  addb() { const s = $('bs').value, e = $('be').value; if (!s || !e || e <= s) { say(!s || !e ? 'Pick both dates.' : 'Check-out must be after check-in.'); return false; } S.books.push({ u: pickU, s, e, src: 'hand' }); say('Booking added'); },
+  addb() { const s = $('bs').value, e = $('be').value; if (!s || !e || e <= s) { say(!s || !e ? 'Pick both dates.' : 'Check-out must be after check-in.'); return false; }
+    if (e < today()) { say('That stay is already over.'); return false; } if (S.books.some(b => twin(b, { u: pickU, s, e }))) { say('These dates are already in the plan.'); return false; }
+    S.books.push({ u: pickU, s, e, src: 'hand' }); $('bs').value = $('be').value = ''; say('Booking added'); },
+  delb(b) { const [s, e] = b.dataset.v.split(' '); S.books = S.books.filter(x => x.src !== 'hand' || !twin(x, { u: +b.dataset.u, s, e })); say('Booking removed'); },
   clrb(b) { if (!twice(b, 'Clear all?')) return false; S.books = S.books.filter(x => x.u !== +b.dataset.u); },
-  addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); }, clrx() { S.extra = []; }, untick() { delete S.done[pickU]; },
-  addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); },
+  addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); $('ex').value = ''; }, clrx() { S.extra = []; }, untick() { delete S.done[pickU]; },
+  addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; },
   delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
   cpturn() { copy('Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
   cpclean() { const u = unit(pickU); copy(name(u) + '\n' + checklist(u).map(t => '- ' + t).join('\n')); return false; },
@@ -116,6 +128,8 @@ document.addEventListener('change', async ev => {
   if (i.type === 'checkbox') { const D = (S.done[i.dataset.u] || []).filter(t => t !== i.dataset.t); S.done[i.dataset.u] = i.checked ? [...D, i.dataset.t] : D; return save(); }
   if (i.type !== 'file' || !i.files[0]) return;
   const id = +i.dataset.u; let r; try { r = readIcs(await i.files[0].text()); } catch { r = { out: [], skipped: 0 }; }
+  // A real calendar without stays: everything that site had before was cancelled.
+  const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
   if (!r.out.length) { i.value = ''; return say(r.skipped ? 'This file has only blocked days, no bookings.' : 'No bookings found in this file. Is it an .ics calendar file?'); }
   S.books = S.books.filter(b => b.u !== id || b.src !== r.src).concat(r.out.filter(b => b.e >= today()).map(b => ({ u: id, ...b, src: r.src })));
   save(); draw(); say(many(r.out.filter(b => b.e >= today()).length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : ''));
@@ -126,5 +140,7 @@ document.addEventListener('input', ev => {
 });
 // Names are used all over the kit: draw it again once the name is finished, without touching the field itself.
 document.addEventListener('focusout', ev => { if (ev.target.dataset?.f === 'name' && !ev.relatedTarget?.closest?.('[data-a]')) setTimeout(() => { if (!document.activeElement?.closest?.('#units')) draw(); }, 0); });
+// Open in two tabs: take over what the other one saved, or the last tab to save would wipe the other's work.
+addEventListener('storage', ev => { if (ev.key !== KEY && ev.key !== null) return; if (demo) own = stored(); else { S = stored(); draw(); } });
 S.books = S.books.filter(b => b.e >= today());
 draw(); $('app').hidden = false; document.querySelector('.nostart').remove();
