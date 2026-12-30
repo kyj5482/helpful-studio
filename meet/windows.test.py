@@ -96,6 +96,25 @@ def hub(c, t):
     for s, j, y in rows:
         x = s.split('-and-'); p = x[1] if x[0] == c else x[0]
         check(f'hub {c} vs {p}', tuple(window(C[c][1], C[p][1], d, 480, 1260) for d in D), (j, y))
+    # W181: the answer names the cities with the most and the fewest shared hours, the table runs in that order, and the page says where the date differs.
+    mm = {}; dd = {}
+    for s, _, _ in rows:
+        x = s.split('-and-'); p = x[1] if x[0] == c else x[0]; mm[p] = 0; dd[p] = set()
+        for d in D:
+            for m in range(480, 1260, 15):
+                o = dt.datetime(d.year, d.month, d.day, m//60, m%60, tzinfo=ZoneInfo(C[c][1])).astimezone(ZoneInfo(C[p][1]))
+                if 480 <= o.hour*60 + o.minute < 1260: mm[p] += 15; dd[p].add((o.date() - d).days)
+    if not mm: return
+    v = list(mm.values()); check(c + ' hub order', sorted(v, reverse=True), v)
+    a = re.search(r'shares the most hours with (.*?)\. (?:The fewest: (.*?)\. )?The numbers', t.split('<body>')[1]); check(c + ' hub answer', True, bool(a))
+    if a:
+        hi = [p for p in mm if mm[p] == max(v)]; lo = [p for p in mm if mm[p] == min(v)]
+        check(c + ' hub best named', [], [p for p in hi if C[p][0] not in a[1]])
+        check(c + ' hub fewest named', [], [p for p in lo if C[p][0] not in (a[2] or a[1])])
+    note = re.search(r'Most shared hours first\.(.*?)</p>', t); note = note[1] if note else ''
+    for k, w in ((1, 'already the next day in '), (-1, 'still the previous day in ')):
+        said = ' '.join(re.findall(w + r'(.*?)\.', note)); check(f'{c} hub other date {k}', sorted(C[p][0] for p in mm if k in dd[p]), sorted(C[p][0] for p in mm if re.search(r'\b' + C[p][0] + r'(?!\w)', said)))
+    check(c + ' hub way on for a city not listed', True, 'City not listed?' in t)
 if __name__ == '__main__':
     pairs = json.load(open('meet/time/pages.json')); hubs = sorted({x for p in pairs for x in p.split('-and-')})
     with ThreadPoolExecutor(12) as ex:
