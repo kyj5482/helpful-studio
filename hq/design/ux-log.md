@@ -1,6 +1,3 @@
-- 2026-12-30 14:20 UTC QA/W188: guest opens the final time, dark 390 + 1000, and on paper (local screenshots read):
-  Leak: 'night for you', the one warning on the card, was hard to read in dark mode (3.5:1).
-  Fix: lighter red in dark mode; print look of the calendar button; name for the email HTML box. Guard: a11y + contrast + print.
 - 2026-12-30 16:13 UTC GROWTH/W189: someone with '3 PM PST' in an email opens a city pair page, 390 + 1000 (local screenshots read):
   Leak: the page said 'US Pacific time' and never PST, PDT or KST, so the reader had to know the letters.
   Fix: letters + UTC offset under Time difference, 'How do I convert PST to KST?' with an example. Guard: oddgap.test.py.
@@ -19,3 +16,6 @@
 - 2026-12-30 22:11 UTC DISTRIBUTION/W194: someone opens the daylight saving checker for the first time, sets Thu 3 PM, then makes a poll, 390 + 1000 (local screenshots read):
   Leak: New York, London and Seoul, which the page shows as an example, became guests; the form then said no hour suits everyone.
   Fix: only added cities go along and the button names them ('with Tokyo'). Guard: dstexample.playwright.js.
+- 2026-12-30 23:12 UTC PRODUCT/W195: a Paris reader of the US + Europe guide presses 'Poll your US + Europe group', 390 + 1000 (local screenshots read):
+  Leak: London became a guest next to New York, though the reader is the European side; an extra city narrows the hours and is polled for nobody.
+  Fix: only New York is added; the note says 'Meeting someone in London too? Add them below.' (one tap). Guard: guidepoll.playwright.js.
