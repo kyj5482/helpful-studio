@@ -1,4 +1,4 @@
-// Cookieless view beacon for static pages (home, guides, city pairs/hubs, clock). Sends ONLY the page kind (data-p on this
+// Cookieless view beacon for static pages (home, guides + their list, city pairs/hubs, clock, 404). Sends ONLY the page kind (data-p on this
 // script tag) + one coarse source word: an explicit ?ref= from the whitelist, else the referrer's category (search/ai/social/...).
 // Never the URL, referrer, IP or any identifier. Same word list as meet/app.js LAND_REF and the worker's REFS. See /meet/privacy/
 (()=>{try{const s=document.currentScript,p=s&&s.dataset.p;if(!p)return;
