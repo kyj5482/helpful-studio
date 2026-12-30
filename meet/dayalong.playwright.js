@@ -41,6 +41,23 @@ const { chromium } = require('playwright');
       p = await ko('Asia/Seoul'); for (let i = 0; i < 8; i++) await p.click('#dp'); await p.click('#poll'); await is(p, '1 day · Thu Jan 21', 'Korean page, organizer in Seoul'); await shut(p);
       p = await ko(NY); await p.click('#dp'); await p.click('#now'); ok(!/on=/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: "now" drops the day'); await shut(p);
 
+      // W191: a time of day that was chosen too is marked in the grid, with the reason; one that was not chosen is not.
+      const LA = 'America/Los_Angeles', marks = p => p.$$eval('.ac.on', x => x.map(b => b.dataset.k.replace('2027-', ''))), said = p => p.locator('.anote', { hasText: 'you chose it in the converter' }), T8 = '01-21|480';
+      p = await clock('#c=America/Los_Angeles,Europe/London', LA); await p.click('#cvgo'); for (let i = 0; i < 9; i++) await p.click('#cvdp');
+      ok(!/h=1/.test(await p.getAttribute('#mkpoll', 'href')), w + ' clock: a day only: the hour on screen is not called chosen');
+      for (let i = 0; i < 4; i++) await p.click('#cvtm'); const cvt = await p.textContent('#cvt'); await p.click('#mkpoll'); await p.waitForSelector('.ac.on'); let m0 = await marks(p);
+      ok(/8:00/.test(cvt) && m0.includes(T8) && m0.length > 1 && /^8 AM is marked/.test(await said(p).innerText()), w + ' clock: ' + cvt + ' in LA is marked next to the suggested hours: ' + m0);
+      if (out) await p.screenshot({ path: `${out}/houralong-${w}.png`, fullPage: true });
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow');
+      await p.click('.autosel'); m0 = await marks(p); ok(m0.length && !m0.includes(T8) && !await said(p).count(), w + ' Select what suits everyone: only the suggested hours, note gone'); await shut(p);
+      const at = t => Date.parse(t) / 6e4, L = '#/?tz=America/Los_Angeles&g=';
+      p = await form(L + 'Europe/London&h=1&on=' + at('2027-01-21T20:00Z'), LA); ok((await marks(p)).includes('01-21|720') === !await said(p).count(), w + ' noon: note only when the hour was not suggested anyway'); await shut(p);
+      p = await form(L + 'Asia/Kolkata&h=1&on=' + at('2027-01-21T15:30Z'), LA); m0 = await marks(p); ok(m0.includes('01-21|450'), w + ' 9 PM in India = 7:30 AM in LA: half hours are shown and 7:30 is marked'); await shut(p);
+      p = await form(L + 'Europe/London&h=1&on=' + at('2027-01-21T11:00Z'), LA); m0 = await marks(p); ok(m0.length && m0.every(k => +k.split('|')[1] >= 360) && !await said(p).count(), w + ' 3 AM is outside the grid: left alone'); await shut(p);
+      p = await form(L + 'Europe/London&h=1&on=1', LA); await is(p, FIVE, 'h=1 with a day long over = the next 5 weekdays'); ok(!await said(p).count(), w + ' and no note'); await shut(p);
+      p = await ko(LA); for (let i = 0; i < 8; i++) await p.click('#dp'); ok(!/h=1/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: a day only, no hour'); await p.click('#tq button[data-m="540"]');
+      ok(/h=1/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: 9 AM chosen'); await p.click('#poll'); await p.waitForSelector('.ac.on'); m0 = await marks(p); ok(m0.includes('01-20|960'), w + ' 9 AM in Seoul = 4 PM the day before in LA, marked: ' + m0); await shut(p);
+
       for (const [v, m] of [['1', 'a day long over'], ['abc', 'no number'], ['99999999999', 'a day far away'], ['', 'empty'], ['-5', 'negative']]) { p = await form('#/?tz=America/New_York&g=Asia/Seoul&on=' + v, NY); await is(p, FIVE, 'on=' + v + ' (' + m + ') = the next 5 weekdays'); await shut(p); }
     } catch (e) { ok(false, w + ' ' + e.message.split('\n')[0]); }
   }
