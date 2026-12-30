@@ -25,12 +25,15 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
       }
       // contrast: text nodes' parent colour vs first opaque ancestor background
       const rgb = s => (s.match(/[\d.]+/g) || []).map(Number); const lum = c => { const [r, g, b] = c.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }); return .2126 * r + .7152 * g + .0722 * b };
-      // returns candidate backgrounds: plain colour, or every stop of a colour-only gradient (grid pass only; worst stop counts); null = image/url bg (skip)
-      const bg = e => { for (; e; e = e.parentElement) { const st = getComputedStyle(e), bi = st.backgroundImage;
-        if (bi && bi !== 'none') { if (!only || /url\(/.test(bi)) return null; const stops = (bi.match(/rgba?\([^)]*\)/g) || []).map(rgb).filter(c => c.length < 4 || c[3] > .5); if (stops.length) return stops; return null }
-        const c = rgb(st.backgroundColor); if (c.length && (c.length < 4 || c[3] > .5)) return [c] } return [[255, 255, 255]] };
+      // the colours really behind a text: every see-through layer (tint, gradient stop) blended onto the solid one below; worst stop counts; null = picture (skip).
+      // W192 12-30: tints under 50% and most gradients used to be skipped, so '1 yes' on a popular time (2.94:1) passed for weeks.
+      const over = (t, u) => { const a = t.length < 4 ? 1 : t[3]; return [0, 1, 2].map(i => t[i] * a + u[i] * (1 - a)) }, solid = c => c.length < 4 || c[3] > .99;
+      const bg = e => { const up = []; let base = [[255, 255, 255]]; for (; e; e = e.parentElement) { const st = getComputedStyle(e), bi = st.backgroundImage, c = rgb(st.backgroundColor);
+        if (bi && bi !== 'none') { if (/url\(/.test(bi)) return null; const q = (bi.match(/rgba?\([^)]*\)/g) || []).map(rgb); if (!q.length) return null; if (q.every(solid)) { base = q; break } up.push(q) }
+        if (c.length && solid(c)) { base = [c]; break } if (c.length && c[3] > 0) up.push([c]) }
+        for (const l of up.reverse()) base = base.flatMap(b => l.map(t => over(t, b))).slice(0, 16); return base };
       const seen = new Set(); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (w.nextNode()) { const t = w.currentNode; if (!t.textContent.trim()) continue; const e = t.parentElement; if (!e || seen.has(e) || !vis(e) || (only && !e.closest(only))) continue; seen.add(e); if (only) out.checked = (out.checked || 0) + 1;
+      while (w.nextNode()) { const t = w.currentNode; if (!t.textContent.trim()) continue; const e = t.parentElement; if (!e || seen.has(e) || !vis(e) || (only && !e.closest(only)) || e.closest('[disabled],.ac.x')) continue; seen.add(e); if (only) out.checked = (out.checked || 0) + 1;
         const s = getComputedStyle(e); if (parseFloat(s.opacity) < 1) continue; const fg = rgb(s.color); if (fg.length > 3 && fg[3] < .99) continue; const B = bg(e); if (!B) continue; const L1 = lum(fg); const cr = Math.min(...B.map(c => { const L2 = lum(c); return (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05) }));
         const big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700); if (cr < (big ? 3 : 4.5)) out.issues.push(`contrast ${cr.toFixed(2)} "${t.textContent.trim().slice(0, 24)}" ${s.color}`) }
       out.overflow = document.documentElement.scrollWidth > innerWidth + 1; return out;
@@ -48,6 +51,7 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         const g = await p.evaluate(audit, [false, '.ac.on']);
         if (!g.checked) uniq.push('grid: no selected-cell text found'); g.issues.forEach(i => uniq.push('grid ' + i));
         if (g.overflow) uniq.push('grid: horizontal overflow');
+        const all = await p.evaluate(audit, [vp.width < 500, null]); all.issues.forEach(i => uniq.push('grid page ' + i)); // W192: legend + guests' hours in the cells
       } catch (e) { uniq.push('grid state not reached: ' + e.message.split('\n')[0]) }
       // all-night note pass (12-14 16:25 QA): the calm .anote status card (shipped 15:25 for far-apart guests) only renders in that state — contrast + overflow + role=status
       try { await p.goto(BASE + 'meet/?ref=clock#/?tz=America/Los_Angeles&g=Europe/London&g=Asia/Seoul&g=Asia/Kolkata', { waitUntil: 'networkidle' }); await p.reload({ waitUntil: 'networkidle' });
@@ -58,12 +62,14 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
         const rs = await p.$eval('.anote', e => e.getAttribute('role')); if (rs !== 'status') uniq.push('anote: role=' + rs);
       } catch (e) { uniq.push('anote state not reached: ' + e.message.split('\n')[0]) }
       // voter pass (12-12 15:25): a voter's tapped slots (.slot.mine) were white text on pale green in dark mode. Mocked poll GET, nothing written.
-      try { const t = new Date(Date.now() + 5 * 864e5); t.setUTCHours(15, 0, 0, 0); const sl = [0, 1].map(i => new Date(+t + i * 36e5).toISOString());
-        await p.route('**/api/polls/a11yvoter001', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ poll: { id: 'a11yvoter001', title: 'A11y voter check', slots: sl, duration: 60, finalSlot: null }, votes: [] }) }));
+      try { const t = new Date(Date.now() + 5 * 864e5); t.setUTCHours(15, 0, 0, 0); const sl = [0, 1, 2, 3].map(i => new Date(+t + i * 36e5).toISOString());
+        await p.route('**/api/polls/a11yvoter001', r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ poll: { id: 'a11yvoter001', title: 'A11y voter check', slots: sl, duration: 60, finalSlot: null }, votes: [['Mina', [1, 2]], ['Lee', [1, 2]], ['Ana', [1]]].map(([name, k]) => ({ name, tz: 'Asia/Seoul', slots: k.map(i => sl[i]) })) }) }));
         await p.goto(BASE + 'meet/#/p/a11yvoter001', { waitUntil: 'networkidle' }); await p.reload({ waitUntil: 'networkidle' });
         await p.click('.slot >> nth=0'); await p.waitForSelector('.slot.mine', { timeout: 5000 }); await p.waitForTimeout(400);
         const v = await p.evaluate(audit, [false, '.slot.mine']);
         if (!v.checked) uniq.push('voter: no selected-slot text found'); v.issues.forEach(i => uniq.push('voter ' + i));
+        if (!/3 yes/.test(await p.innerText('.days'))) uniq.push('voter: no counts shown'); const all = await p.evaluate(audit, [vp.width < 500, null]); all.issues.forEach(i => uniq.push('voter page ' + i)); // W192: counts on the tinted buttons
+        if (process.env.A11Y_SHOTS) await p.screenshot({ path: `${process.env.A11Y_SHOTS}/a11y-voter-${scheme}-${vp.width}.png`, fullPage: true });
       } catch (e) { uniq.push('voter state not reached: ' + e.message.split('\n')[0]) }
       // organizer pass (12-14 21:25 QA): the organizer results view (best-times rows + muted .gz guest-city line shipped 20:25, guest list, share card)
       // was never audited. Mock API via config.js override + localStorage meetMock; nothing is written to the live API.
