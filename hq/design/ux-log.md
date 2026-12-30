@@ -1,6 +1,3 @@
-- 2026-12-30 W182 /blog/: 23 guides in one run, regions between etiquette and clock changes; 5 phone screens, no way to jump, no poll button (390 light + dark, 1000 light read, local).
-  Fix: 4 headed groups, jump links, 'Make a free meeting poll' on the first screen, dark colours like the guides.
-  Guard: titles.test.py; a11y and contrast.playwright.js now open /blog/.
 - 2026-12-30 08:15 UTC PRODUCT/W183: a guest asks 'who sees my answer?', vote page + privacy page, 390 light + dark, 1000 light (screenshots read, local; clicked LIVE):
   Leak: nothing on the vote page; the privacy page named only the organizer although everyone with the link sees names, answers and zones; 7 phone screens, kept data under 'What we do not do'.
   Fix: one line + link beside the poll, corrected texts, 'In short', jump links. Guard: thirdparty.test.py, quickvote.playwright.js.
@@ -13,3 +10,6 @@
 - 2026-12-30 12:09 UTC DISTRIBUTION/W186: home page as a first visitor, 390 light + dark, 1000 dark (LIVE screenshots, dark ones read):
   Leak: the Korean card broke a word in two (바 / 꿔); no other fault found; views of the guide list and the 404 page left no trace.
   Fix: Korean text breaks between words; both pages counted by kind. Guard: beacon + notfound.playwright.js, worker.test.mjs (the line break has no guard).
+- 2026-12-30 13:20 UTC PRODUCT/W187: organizer with a final time, wants to send it, 390 + 1000 (local screenshots read):
+  Leak: the calendar entry and 'Copy times for chat' said when but not where; the page did not say that the link was missing.
+  Fix: optional 'Call link or place' above the buttons, kept in this browser, never in the poll. Guard: where.playwright.js.

@@ -877,3 +877,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
   Leak: the cleaner's text said 'today' for a later date; focus jumped to the page top; chosen rental not visible in high contrast; old tab showed past cleanings.
   Fix: H3 in BUILD-NOTES. Guard: host, contrast and a11y.playwright.js.
 - 2026-12-30 H4 /host/: a checklist could only be copied; now one tap prints one rental on one page with empty boxes (390 + 1000 + PDF read, local).
+- 2026-12-30 W182 /blog/: 23 guides in one run, regions between etiquette and clock changes; 5 phone screens, no way to jump, no poll button (390 light + dark, 1000 light read, local).
+  Fix: 4 headed groups, jump links, 'Make a free meeting poll' on the first screen, dark colours like the guides.
+  Guard: titles.test.py; a11y and contrast.playwright.js now open /blog/.
