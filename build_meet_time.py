@@ -311,27 +311,54 @@ def index(items):
     # W151 12-28: the city list declared to machines (hubs only: each hub lists its own pairs)
     ld=json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":"Best meeting times between cities","url":f"{BASE}/meet/time/","mainEntity":{"@type":"ItemList","numberOfItems":len(C),"itemListElement":[{"@type":"ListItem","position":i+1,"name":C[c][0],"url":f"{BASE}/meet/time/city/{c}/"} for i,c in enumerate(C)]}})
     open("meet/time/index.html","w").write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1"><title>Best Meeting Times Between Cities | Helpful Studio</title><meta name="description" content="Time difference and overlap hours between major cities, computed with daylight saving rules. Pick a pair and poll your group free."><link rel="canonical" href="{BASE}/meet/time/"><meta property="og:type" content="website"><meta property="og:title" content="Best meeting times between cities"><meta property="og:description" content="Time difference and overlap hours between major cities, computed with daylight saving rules."><meta property="og:url" content="{BASE}/meet/time/"><meta property="og:image" content="{BASE}/meet/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Overlap: find a meeting time across time zones"><meta property="og:site_name" content="Overlap by Helpful Studio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png"><style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:720px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}nav a{{margin-right:14px;white-space:nowrap;display:inline-block}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}}@media screen and (prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}@media print{{.cta{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}table{{break-inside:avoid}}h2,h3{{break-after:avoid}}}}@media(forced-colors:active){{.cta{{border:1px solid ButtonBorder}}}}</style><script type="application/ld+json">{ld}</script></head><body><main><nav><a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/blog/">Guides</a></nav><h1>Best meeting times between cities</h1><p><strong>By city:</strong> {hubli}</p><p>Each page lists the time difference, the hours that work for both sides in winter and summer, and how daylight saving changes the gap.</p><p><strong>City not listed?</strong> Search for it in the poll: it shades the hours that suit your guests, wherever they are. Only want to compare the time now? Add it to the <a href="{BASE}/meet/clock/">world clock</a>.</p><p><a class="cta" href="../?ref=pair">Make a free poll for any cities →</a></p><h2>Guides</h2><ul><li><a href="{BASE}/blog/how-to-schedule-a-meeting-across-time-zones/">How to schedule a meeting across time zones</a></li><li><a href="{BASE}/blog/find-a-meeting-time-for-three-time-zones/">Finding a meeting time for 3+ time zones</a></li><li><a href="{BASE}/blog/async-vs-live-meetings-across-time-zones/">Async vs live meetings across time zones</a></li><li><a href="{BASE}/blog/time-zone-meeting-etiquette/">Time zone meeting etiquette</a></li><li><a href="{BASE}/blog/est-vs-edt-pst-vs-pdt/">EST vs EDT, PST vs PDT explained</a></li><li><a href="{BASE}/blog/scheduling-clients-other-time-zones-freelancer/">Scheduling clients in other time zones</a></li><li><a href="{BASE}/blog/how-long-should-a-cross-time-zone-meeting-be/">How long should a cross-time-zone meeting be?</a></li><li><a href="{BASE}/blog/rotate-meeting-times-fairly-across-time-zones/">How to rotate meeting times fairly</a></li><li><a href="{BASE}/blog/scheduling-across-the-international-date-line/">Scheduling across the date line</a></li><li><a href="{BASE}/blog/scheduling-with-half-hour-and-45-minute-time-zones/">Scheduling with India, Nepal and half-hour time zones</a></li><li><a href="{BASE}/blog/scheduling-between-the-americas-and-asia/">Scheduling between the Americas and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-europe/">Scheduling between the US and Europe</a></li><li><a href="{BASE}/blog/scheduling-between-the-us-and-australia-new-zealand/">Scheduling between the US and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-asia/">Scheduling between Europe and Asia</a></li><li><a href="{BASE}/blog/scheduling-between-europe-and-australia-new-zealand/">Scheduling between Europe and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-between-asia-and-australia-new-zealand/">Scheduling between Asia and Australia or New Zealand</a></li><li><a href="{BASE}/blog/scheduling-meetings-with-the-middle-east/">Scheduling meetings with the Middle East</a></li><li><a href="{BASE}/blog/scheduling-meetings-with-africa/">Scheduling meetings with Africa</a></li><li><a href="{BASE}/blog/follow-the-sun-handoff-across-time-zones/">Follow-the-sun handoffs across four time zones</a></li><li><a href="{BASE}/blog/daylight-saving-dates-2026-2027/">Daylight saving dates 2026–2027</a></li><li><a href="{BASE}/blog/when2meet-doodle-alternatives/">When2meet and Doodle alternatives for different time zones</a></li></ul><h2>City pairs</h2><ul>{li}</ul></main>{BEACON("time","../../")}</body></html>""")
+def hub_best(n,share,shift):
+    """W181: the answer of a hub page names the cities (it only counted them), and says where the date differs. Guard: windows.test.py."""
+    tot=lambda p:sum(share[p]); o=sorted(share,key=lambda p:(-tot(p),C[p][0])); nm=lambda l:[C[p][0] for p in l]
+    top=[p for p in o if tot(p)>=tot(o[min(2,len(o)-1)])]
+    if len(top)>5: top=[p for p in top if tot(p)>tot(top[-1])] or top
+    low=[p for p in o if tot(p)==tot(o[-1]) and p not in top]
+    num=lambda m:f"{m/60:g}"
+    def say(l):
+        out=[]
+        for p in l:
+            x,y=sorted(share[p]); k=num(x) if x==y else f"{num(x)}–{num(y)}"
+            if out and out[-1][1]==k: out[-1][0].append(C[p][0])
+            else: out.append([[C[p][0]],k])
+        t=[f"{both(a)} ({k}{' each' if len(a)>1 else ''})" for a,k in out]
+        return "; ".join(t) if any(len(a)>1 for a,_ in out) else both(t)
+    short=f"Of the {len(o)} cities we compare, {n} shares the most hours with {say(top)}."
+    if low: short+=f" The fewest: {say(low)}."
+    short+=f" The numbers are hours a day when it is 8 AM–9 PM in both cities, in {SEASONS[0][0]} and {SEASONS[1][0]} {YEAR}."
+    d=""
+    for k,w in ((1,"already the next day"),(-1,"still the previous day")):
+        full=[p for p in o if shift.get(p)=={k}]; part=[p for p in o if k in shift.get(p,()) and len(shift[p])>1]
+        if full: d+=f" At the shared hours it is {w} in {both(nm(full))}."
+        if part: d+=f" For part of the shared hours it is {w} in {both(nm(part))}."
+    if d: d+=" Open the city to see which weekdays work."
+    return short,d
+def both(a): return a[0] if len(a)<2 else ", ".join(a[:-1])+" and "+a[-1]
 def hub(c):
     n,z,r=C[c]; url=f"{BASE}/meet/time/city/{c}/"
     partners=[(y if x==c else x) for x,y in P if c in (x,y)]
-    rows=[]
+    rows=[]; share={}; shift={}  # W181: minutes shared (January, July); which day it is there at those hours (-1, 0, 1)
     for p in partners:
         pn,pz,_=C[p]
         d0=diff_h(z,pz,SEASONS[0][1]); d1=diff_h(z,pz,SEASONS[1][1])
         cw=window(z,pz,SEASONS[0][1]); cw1=window(z,pz,SEASONS[1][1])
         slug=f"{c}-and-{p}" if (c,p) in P else f"{p}-and-{c}"
         t=lambda x:re.sub(r" (?=[AP]M)","\u00a0",range_txt(x)) if x else "none"  # W108: a time never splits; a line may break only after the dash or comma
-        rows.append((abs(d0),f'<tr><td><a href="../../{slug}/">{pn}</a></td><td>{sg(d0)}\u00a0h</td><td>{sg(d1)}\u00a0h</td><td>{t(cw)}</td><td>{t(cw1)}</td></tr>'))
-    rows.sort(key=lambda x:x[0])
+        share[p]=(mins(cw),mins(cw1))
+        for x,g in ((cw,d0),(cw1,d1)):
+            for a,b in x: shift.setdefault(p,set()).update((m+int(round(g*60)))//1440 for m in range(a,b,15))
+        rows.append((-sum(share[p]),abs(d0),f'<tr><td><a href="../../{slug}/">{pn}</a></td><td>{sg(d0)}\u00a0h</td><td>{sg(d1)}\u00a0h</td><td>{t(cw)}</td><td>{t(cw1)}</td></tr>'))
+    rows.sort(key=lambda x:x[:2])
     gl=[]
     for p in partners:
         g=guide_for(z,C[p][1])
         if g and g not in gl: gl.append(g)
     guides_html=("<h2>Regional guides</h2><ul>"+"".join(f'<li><a href="{BASE}/blog/{g[0]}/">{g[1]}</a></li>' for g in gl)+"</ul>") if gl else ""
-    easy=[pn for pn in [C[p][0] for p in partners]][:0]
-    best=[(C[p][0]) for p in partners if window(z,C[p][1],SEASONS[0][1]) and window(z,C[p][1],SEASONS[1][1])]
     none=[C[p][0] for p in partners if not window(z,C[p][1],SEASONS[0][1]) and not window(z,C[p][1],SEASONS[1][1])]
-    short=f"{n} ({r} time) has comfortable shared hours (8 AM-9 PM for both) with {len(best)} of {len(partners)} cities we compare, year-round."
+    short,dates=hub_best(n,share,shift)  # W181
     if none: short+=f" No shared comfortable hour in either season with: {', '.join(none)}."
     short+=" "+clock_change_txt(n,z)
     title=f"{n} Time Difference & Meeting Hours With {len(partners)} Cities"  # W77: see page()
@@ -341,21 +368,22 @@ def hub(c):
     oj=off(z,SEASONS[0][1]).total_seconds()/3600; oy=off(z,SEASONS[1][1]).total_seconds()/3600
     utc_txt=f"{utc(oj)} all year (no daylight saving)" if oj==oy else f"{utc(oj)} in {SEASONS[0][0]} and {utc(oy)} in {SEASONS[1][0]} (daylight saving)"
     esc=lambda s:s.replace("&","&amp;").replace("<","&lt;")
-    ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Which cities overlap best with {n} working hours?","acceptedAnswer":{"@type":"Answer","text":short}}]}
+    ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f"Which cities share the most hours with {n}?","acceptedAnswer":{"@type":"Answer","text":short}}]}
     body=f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{CSP}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/meet/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Overlap: find a meeting time across time zones"><meta property="og:site_name" content="Overlap by Helpful Studio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE}/meet/og.png">
 <style>body{{margin:0;font:17px/1.65 system-ui,sans-serif;color:#1d2433;background:#f7f8fa}}main{{max-width:820px;margin:0 auto;padding:24px 16px 64px}}a{{color:#1a5fd0}}nav a{{margin-right:14px;white-space:nowrap;display:inline-block}}.w{{overflow-x:auto}}.muted{{color:#5b6577}}table{{border-collapse:collapse;width:100%;font-size:15px}}td,th{{border-bottom:1px solid #dde2ea;padding:6px 8px;text-align:left}}@media(max-width:480px){{.w{{margin:0 -10px}}table{{font-size:13px}}td,th{{padding:7px 2px}}}}.cta{{display:inline-block;background:#1f6feb;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}}@media screen and (prefers-color-scheme:dark){{:root{{color-scheme:dark}}body{{background:#12151c;color:#e6e9f0}}a{{color:#8ab8ff}}table{{background:#1a1f2a}}th,td{{border-color:#323a4b}}.note,.muted{{color:#a7b0c0}}.cta{{background:#8ab8ff;color:#0b1220}}}}@media print{{.cta{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}table{{break-inside:avoid}}h2,h3{{break-after:avoid}}}}@media(forced-colors:active){{.cta{{border:1px solid ButtonBorder}}}}</style>
 <script type="application/ld+json">{json.dumps(ld)}</script></head><body><main>
 <nav><a href="{BASE}/meet/">Overlap meeting poll</a><a href="{BASE}/meet/clock/">World clock</a><a href="{BASE}/meet/time/">City pairs</a><a href="{BASE}/blog/">Guides</a></nav>
 <h1>Best Time to Meet With {n}</h1>
-<h2>Which cities overlap best with {n} working hours?</h2>
+<h2>Which cities share the most hours with {n}?</h2>
 <p><strong>Short answer:</strong> {esc(short)}</p>
 <p><a class="cta" href="../../../?ref=pair#/?g={z}{kq(c).replace("&","&amp;")}">Poll your {n} group in 2 minutes →</a></p>
 <h2>Time now in {n}</h2>
 <p>{n} is on {utc_txt}. <a href="../../../clock/#add={z}">See the current time in {n} next to your own clock →</a> (free world clock, works offline, no sign-up)</p>
 <h2>{n} vs {len(partners)} cities</h2>
-<p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Sorted by smallest gap.</p>
-<div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[1] for x in rows)}</tbody></table></div>
+<p>Gap = how far ahead (+) or behind (-) the other city is from {n}. Shared window = hours both people are within 8 AM-9 PM, shown in {n} time. Most shared hours first.{dates}</p>
+<div class="w"><table><thead><tr><th>City</th><th>Gap {SEASONS[0][0]}</th><th>Gap {SEASONS[1][0]}</th><th>Shared {SEASONS[0][0]}</th><th>Shared {SEASONS[1][0]}</th></tr></thead><tbody>{"".join(x[2] for x in rows)}</tbody></table></div>
+<p><strong>City not listed?</strong> <a href="../../../?ref=pair#/?g={z}{kq(c).replace("&","&amp;")}">Search for it in the poll</a>: it shades the hours that suit your guests, wherever they are. Or <a href="../">pick another city pair</a>.</p>
 <p class="muted" style="font-size:14px">Computed from the IANA time zone database for {YEAR}. Click a city for the hour-by-hour table, 9-to-5 overlap and FAQ.</p>
 {"<p>"+ko_link()+"</p>" if c=="seoul" else ""}{guides_html}
 </main>{BEACON("hub","../../../../")}</body></html>"""
