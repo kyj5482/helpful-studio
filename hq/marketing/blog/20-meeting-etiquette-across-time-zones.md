@@ -15,11 +15,11 @@ topic: meet
 - Say 12 hour or 24 hour once and stay consistent. "12 AM" and "midnight" confuse people; write "Thursday 00:00" or "end of Wednesday".
 
 ## Daylight saving traps
-The US and Europe change clocks on different dates, so the gap between New York and London is 5 hours most of the year but 4 hours for a few weeks in March and in autumn. India, Japan, Korea and much of Asia do not change at all. Recurring meetings anchored to one city's local time move for everyone else. Check the [city pair guides](../../meet/time/), which list those transition weeks.
+The US and Europe change clocks on different dates, so the gap between New York and London is 5 hours most of the year but 4 hours for two or three weeks in March and one week around the start of November. India, China, Japan, Korea and most of the rest of Asia do not change at all. A recurring meeting keeps its hour in the city it is anchored to; it moves for every guest whose clocks do not change on the same day. A 9 AM New York call stays at 6 AM in Los Angeles all year, but in Seoul it is 11 PM in winter and 10 PM in summer. Check the [city pair guides](../../meet/time/), which list those transition weeks.
 
 ## Fairness
 - Do not always give one region the 6 AM or 10 PM slot. Rotate, or alternate between two slots.
-- Avoid weekends and local public holidays; check them for every attendee's country.
+- Avoid weekends and local public holidays; check them for every attendee's country. Look at the weekday on both sides: Friday afternoon in the Americas is already Saturday in Tokyo, Seoul and Sydney, and Monday morning there is still Sunday in the Americas.
 - Respect lunch and school-run hours when you can.
 - With clients, vendors or partners, offer the options in their time and set a reply-by date; see [scheduling with people outside your company](../schedule-meeting-with-people-outside-your-company/).
 
@@ -44,8 +44,8 @@ These are holidays in only one or two of your attendees' countries, so the perso
 - **Monday Feb 15, 2027** is Presidents' Day in the US and Family Day in several Canadian provinces, including Ontario, Alberta and British Columbia.<!--/until-->
 
 <!--until:2027-06-01-->## Spring 2027: holidays that collide with clock changes<!--/until-->
-<!--until:2027-03-29-->- **Easter weekend is Europe's clock-change weekend.** Good Friday is **Mar 26, 2027** and Easter Monday **Mar 29**, public holidays in much of Europe, Australia and New Zealand (Scotland observes Good Friday but not Easter Monday). The UK and EU spring forward on Easter Sunday **Mar 28**, while the US already moved on **Mar 14**. So for Mar 14–27 New York is 4 hours behind London instead of 5, and the first working day after the European change is a holiday in London, Paris and Sydney.
-<!--/until--><!--until:2027-04-20-->- **Australia and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter. A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/dst/).<!--/until-->
+<!--until:2027-03-29-->- **Easter weekend is Europe's clock-change weekend.** Good Friday is **Mar 26, 2027** and Easter Monday **Mar 29**, public holidays in much of Europe, Australia and New Zealand (Scotland observes Good Friday but not Easter Monday). The UK and EU spring forward on Easter Sunday **Mar 28**, while the US already moved on **Mar 14**. So for Mar 14–27 New York is 4 hours behind London instead of 5, and the first weekday after the European change is a holiday in London, Paris and Sydney.
+<!--/until--><!--until:2027-04-20-->- **Sydney, Melbourne and New Zealand fall back on Sunday Apr 4, 2027**, one week after Easter (Brisbane and Perth never change). A weekly call with Sydney or Auckland moves for them twice in two weeks if Europe is also on the invite: check it with the [recurring-meeting DST check](../../meet/dst/).<!--/until-->
 <!--until:2027-03-29-->- **Ramadan is expected to begin around Feb 8, 2027**, with Eid al-Fitr on about Mar 9 or 10 (exact dates depend on the moon sighting and vary by country). Many offices in the Gulf shorten working hours during Ramadan and close for several days at Eid, so keep calls with the region short and early in the local day.<!--/until-->
 <!--until:2027-05-05-->- **Japan's Golden Week:** Thursday Apr 29 and Monday May 3 to Wednesday May 5, 2027 are holidays, and many people take the whole stretch off. China's Labour Day break also falls around May 1–5.
 <!--/until--><!--until:2027-06-01-->- **Monday May 3, 2027** is the UK's early May bank holiday; **Monday May 31** is Memorial Day in the US and the UK's spring bank holiday.<!--/until-->
@@ -63,7 +63,7 @@ These are holidays in only one or two of your attendees' countries, so the perso
 <!--/until--><!--until:2028-01-04-->- **Christmas 2027 falls on a weekend, and countries move it in opposite directions.** Dec 25, 2027 is a Saturday. US federal offices take the Friday before (**Dec 24**, and **Dec 31** for New Year's Day). The UK, New Zealand and most of Australia take **Monday Dec 27** and **Tuesday Dec 28**, then **Monday Jan 3, 2028**; Scotland and New Zealand are also off on Tuesday Jan 4. Korea is off on Monday Dec 27, 2027.
 
 <!--/until-->## Regional notes
-Many teams in Japan and Korea value a firm agenda and punctual starts. The working week also differs: Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices work Sunday to Thursday (Friday and Saturday are the weekend), while the UAE has worked Monday to Friday since 2022. Monday to Thursday is the only stretch that is a workday everywhere; see [scheduling meetings with the Middle East](../scheduling-meetings-with-the-middle-east/). When unsure, ask instead of assuming.
+The working week is not the same everywhere: Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and most Israeli offices work Sunday to Thursday (Friday and Saturday are the weekend), while the UAE has worked Monday to Friday since 2022. Monday to Thursday are workdays in all of these countries and in Europe, the Americas and East Asia; see [scheduling meetings with the Middle East](../scheduling-meetings-with-the-middle-east/). When unsure, ask instead of assuming.
 
 ## FAQ
 **Should I use UTC in invites?** For engineering groups UTC works; for mixed audiences, local times with a city are friendlier.
