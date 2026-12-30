@@ -327,3 +327,4 @@
 - 2026-12-29 09:14 UTC QA (08:55 fire): W168, the Korean calculator no longer calls a Saturday or Sunday working hours; LIVE 139/139 incl. two-minute PASS.
 - 2026-12-29 09:57 UTC PLANNER (09:55 fire): short check, nothing new since §69; docs only, two-minute LIVE PASS.
 - 2026-12-29 11:16 UTC GROWTH (10:55 fire): W169, 42 pair pages name the weekdays that work when the shared hours fall on two dates; LIVE 139/139 incl. two-minute PASS.
+- 2026-12-29 12:13 UTC DISTRIBUTION (11:55 fire): W170, two guides name the weekdays that work between the Americas and Asia / the Gulf; LIVE 139/139 incl. two-minute PASS.
