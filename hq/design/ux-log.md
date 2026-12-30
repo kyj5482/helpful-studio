@@ -1,6 +1,3 @@
-- 2026-12-29 14:20 UTC QA/W172: 3-hour meeting from 8 PM, vote page 390 + 1000, final card 390 (screenshots read, local build):
-  Leak: no night mark, because only the start was judged; the best-times list hid the end.
-  Fix: mark + 'runs into your night', end times in the list, times without a night first. Guard: longnight.playwright.js (FAILS on old LIVE).
 - 2026-12-29 18:17 UTC PRODUCT/W175: New York with Tokyo, 3-hour meeting, the form, 390 + 1000 (screenshots read, local build):
   Leak: our pre-selected 6 AM is a green 8 PM in Tokyo, but the meeting ends there at 11 PM; nothing said so.
   Fix: a note names the city, one tap unmarks those hours. Guard: longpick.playwright.js (FAILS on old LIVE).
@@ -13,3 +10,6 @@
 - 2026-12-30 00:15 UTC QA/H2: Host Kit with two linked calendars, a typed booking and the example, 390 + 1000 (screenshots read, local build):
   Leak: linked calendars raised a false 'Bookings overlap'; typed dates vanished when a rental was chosen; two tabs wiped each other.
   Fix: same dates count once with a calm note, typing stays, 'Remove' per typed booking. Guard: host.playwright.js.
+- 2026-12-30 02:00 UTC DISTRIBUTION/W180: city list /meet/time/ for a visitor whose city is missing, 390 + 1000 (screenshots read, local build):
+  Leak: 33 cities, then guides and 164 pairs; nothing said what to do with another city.
+  Fix: 'City not listed?' line + poll button, on the first phone screen (844 px high). Guard: titles.test.py.
