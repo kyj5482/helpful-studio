@@ -347,3 +347,5 @@
 - 2026-12-30 08:15 UTC PRODUCT (07:55 fire): W183, guests are told who can see their answer; privacy page with a summary and jump links; LIVE 144/144 incl. two-minute PASS.
 - 2026-12-30 09:15 UTC QA (08:55 fire): W184, the feedback page follows dark mode, no longer says names are removed, and notes keep the page they came from; LIVE 144/144 incl. two-minute PASS.
 - 2026-12-30 11:15 UTC GROWTH (10:55 fire): W185, the 404 page keeps the cities someone asked for and repairs small address mistakes; home page data lists all six tools; LIVE after 144/144 incl. two-minute PASS.
+- 2026-12-30 12:09 UTC DISTRIBUTION + ANALYTICS (11:55 fire): W186, views of the guide list and the 404 page are counted; LIVE after 144/144 incl. two-minute PASS.
+- 2026-12-30 13:20 UTC PRODUCT (12:55 fire): W187, call link or place next to the final time goes into the calendar entry and chat text; LIVE after 145/145 incl. two-minute.

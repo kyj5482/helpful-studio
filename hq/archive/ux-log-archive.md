@@ -901,3 +901,9 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 16:13 UTC GROWTH/W189: someone with '3 PM PST' in an email opens a city pair page, 390 + 1000 (local screenshots read):
   Leak: the page said 'US Pacific time' and never PST, PDT or KST, so the reader had to know the letters.
   Fix: letters + UTC offset under Time difference, 'How do I convert PST to KST?' with an example. Guard: oddgap.test.py.
+- 2026-12-30 17:08 UTC DISTRIBUTION/W190: someone gets a link to Host Kit, the daylight saving checker, the clock or the Korean calculator in a chat (4 preview pictures read):
+  Leak: every link showed 'Find a meeting time that works in every time zone', so a host or a Korean reader saw the wrong product.
+  Fix: each tool has its own picture with one example. Guard: shareurl.playwright.js.
+- 2026-12-30 18:15 UTC PRODUCT/W191: someone finds 8 AM LA = 4 PM London in the clock's converter for a set day, then makes a poll, 390 + 1000 (local screenshots read):
+  Leak: the poll form had the day but marked 9 AM-1 PM; the hour they had just chosen was missing. Same from the Korean calculator.
+  Fix: that hour is marked too, with one line saying why; '✨ Select' goes back to the suggestion. Guard: dayalong.playwright.js.

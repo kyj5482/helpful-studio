@@ -1,5 +1,3 @@
-- 2026-12-30 12:09 UTC DISTRIBUTION + ANALYTICS (11:55 fire): W186, views of the guide list and the 404 page are counted; LIVE after 144/144 incl. two-minute PASS.
-- 2026-12-30 13:20 UTC PRODUCT (12:55 fire): W187, call link or place next to the final time goes into the calendar entry and chat text; LIVE after 145/145 incl. two-minute.
 - 2026-12-30 14:20 UTC QA/TRUST (13:55 fire): W188, the final-time card is now covered by the accessibility, high contrast and print tests; three faults found there fixed; LIVE after 145/145 incl. two-minute PASS.
 - 2026-12-30 14:56 UTC PLANNER (14:55 fire): short check, strategy of §70 unchanged, documents only; two-minute LIVE PASS, tz PASS.
 - 2026-12-30 16:13 UTC GROWTH (15:55 fire): W189, city pair pages explain PST/KST/GMT-style letters, UTC offsets and how to convert; local 145/145, LIVE after 144/145 incl. two-minute PASS (hubphone: one page came back empty just after the deploy, PASS alone, all 33 city pages equal the build).
@@ -11,3 +9,4 @@
 - 2026-12-30 23:12 UTC PRODUCT (22:55 fire): W195, a guide's poll button no longer adds the reader's own region as a guest; local 147/147, LIVE after 147/147 incl. two-minute PASS.
 - 2026-12-31 00:13 UTC QA (12-30 23:55 fire): W196, feedback notes: links with any ending and full-width emails/phone numbers are removed before storage; LIVE 147/147 before, LIVE after 147/147 incl. two-minute PASS.
 - 2026-12-31 01:20 UTC GROWTH (00:55 fire): W197, a pair page's poll keeps the reader's own time zone and makes both cities guests; local 148/148, LIVE after 148/148 incl. two-minute PASS.
+- 2026-12-31 02:11 UTC DISTRIBUTION (01:55 fire): W198, a time chosen in a converter without a day is marked on each day of the poll form; local 148 jobs (1 outdated check updated), LIVE after 148/148 incl. two-minute PASS.
