@@ -925,3 +925,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-31 02:11 UTC DISTRIBUTION/W198: someone in LA picks 8 AM in the clock's converter, no day, then makes a poll with London, 390 + 1000 (local screenshots read):
   Leak: the form marked 9 AM-1 PM and said nothing about the 8 AM that was just checked; the same from the Korean calculator.
   Fix: 8 AM is marked on all 5 days with the reason; Select drops it. Guard: dayalong.playwright.js.
+- 2026-12-31 03:11 UTC PRODUCT/W199: a Paris reader opens a friend's clock link (Los Angeles + Seoul) and makes a poll, 390 + 1000 (local screenshots read):
+  Leak: 'Your time zone' said Los Angeles and only Seoul was a guest; the daylight saving checker did the same, also when the meeting was set in another city.
+  Fix: Paris (auto-detected) organizes, Los Angeles + Seoul are guests and the button names them. Guard: sharedpoll.playwright.js.
