@@ -45,7 +45,12 @@ export function cleanNote(t) {
     .replace(/(?:[a-z][a-z0-9+.-]{1,20}:\/\/|www\.)\S+/gi, '[link]')
     .replace(/(?:[\p{L}\p{N}-]{1,63}\.)+\p{L}{2,24}\/\S*/giu, '[link]')
     .replace(/(?:[\p{L}\p{N}-]{1,63}\.)+(?:com|net|org|io|co|me|app|dev|ai|xyz|ly|gg|kr|jp|uk|de|fr|ca|au|nz|br|nl|eu|site|page|online|shop|link)(?![\w-])(?:[?#]\S+)?/giu, '[link]')
-    .replace(/\+?\d[\d\s().-]{5,}\d/g, n => n.replace(/\b20\d\d-\d{1,2}-\d{1,2}\b/g, '').replace(/\D/g, '').length < 7 ? n : '[number]') // a date with an hour ('2026-12-14 10 AM') stays too
+    // W205 12-31: numbers copied from web pages carry other dashes (010‑1234‑5678, – — −), and \d knows no Arabic or Hindi digits: both stayed readable.
+    .replace(/\+?\p{Nd}[\p{Nd}\s().\p{Pd}\u2212]{5,}\p{Nd}/gu, n => { // a date with an hour ('2026-12-14 10 AM') stays too, and so do two years ('2026–2027', '14–18 2026')
+      const t = n.replace(/[\p{Pd}\u2212]/gu, '-');
+      return /^(?:20\d\d|\d\d?) ?- ?(?:20\d\d|\d\d? 20\d\d)$/.test(t) || t.replace(/\b20\d\d-\d{1,2}-\d{1,2}\b/g, '').replace(/\P{Nd}/gu, '').length < 7 ? n : '[number]'; })
+    // 02/1234/5678, 010·1234·5678: signs that dates and lists use as well, so only without spaces and from 9 digits on, dates not counted
+    .replace(/\p{Nd}+(?:[\/_~\u00b7\u2022\u2027\u30fb\p{Pd}\u2212.]\p{Nd}+)+/gu, n => n.replace(/20\d\d\/\d{1,2}\/\d{1,2}(?!\d)|(?<!\d)\d{1,2}\/\d{1,2}(?:[-–]\d{1,2})?\/20\d\d(?!\d)/g, '').replace(/\P{Nd}/gu, '').length < 9 ? n : '[number]')
     .replace(/\s+/g, ' ').trim().slice(0, 280) // 12-14 QA: dates kept ('2026-12-14', 'dec 14 2026': bug reports need them); phone-like runs (≥7 digits) still scrubbed
     .replace(/^[=+\-@]/, "'$&"); // 12-14 QA: neutralize spreadsheet formula injection (notes.csv may be opened in Sheets/Excel)
 }
