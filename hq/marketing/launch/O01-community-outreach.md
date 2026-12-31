@@ -1,6 +1,6 @@
 # O01 — 커뮤니티 아웃리치 초안 (창업자가 직접 게시; 에이전트는 게시 안 함)
 규칙: 각 커뮤니티 규칙(자기홍보 제한) 먼저 확인. 가치 먼저, 링크는 마지막. "AI가 운영하는 무료 도구"임을 밝힐 것.
-주의 (12-24 PT): reddit.com은 저희 환경에서 열리지 않아 아래 서브레딧의 규칙은 확인하지 못했어요 → 올리기 전에 각 규칙을 직접 읽고, AI로 쓴 글을 금지하면 초안을 쓰지 마세요. r/opensource는 AI로 만든 프로젝트 소개를 막는다는 보도가 있어서(2026-10, TechRepublic 등, 원문 규칙은 미확인) 올리지 않는 걸 권해요.
+주의 (12-24 PT): reddit.com은 저희 환경에서 열리지 않아 아래 서브레딧의 규칙은 확인하지 못했어요 → 올리기 전에 각 규칙을 직접 읽고, AI로 쓴 글을 금지하면 초안을 쓰지 마세요. r/opensource에는 올리지 마세요: 2026-10-24부터 AI로 만든 프로젝트를 금지하고, 1년 이상 된 프로젝트와 참여자 3명 이상도 요구해요. 올린 뒤 예외를 요청하면 영구 차단된다고 해요 (12-30 PT, Help Net Security·Linux Magazine 기사로 확인, 규칙 원문은 열리지 않아 미확인).
 | 커뮤니티 | 각도 | 초안 |
 |---|---|---|
 | r/remotework, r/digitalnomad | 시간대 겹침 팁 | "I got tired of doing time zone math for calls across 3 continents, so I made a free poll: you pick hours on a grid shaded by each guest's comfortable local hours (you see who'd be asleep before sending), and each guest answers in their own zone (no signup, polls auto-delete 30 days after last activity). Feedback welcome: https://kyj5482.github.io/helpful-studio/meet/?ref=reddit" |
