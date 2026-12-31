@@ -11,6 +11,9 @@ function parts(ms,tz){const o={};for(const p of DF(tz,{hourCycle:'h23',year:'num
 function off(ms,tz){const p=parts(ms,tz);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(ms/60000)*60000)/60000)}
 // 'Mumbai / Delhi' travels as its first city, not as the zone name Kolkata.
 // W16: city names shown here travel with the poll link (&k=Barcelona); /meet/ takes only names from the shared list.
+// W199: who organizes a poll made from a list of cities, and who are the guests. The visitor always organizes on their own clock, also when the list (somebody's link) does not have their city;
+// only a browser that hides its zone (UTC) falls back to `first`. 9 cities of the list go along at most.
+const pollSplit=(list,first)=>{const me=list.includes(MY)||!/^(Etc\/.*|UTC|GMT|Atlantic\/Reykjavik)$/.test(MY)?MY:first;return[me,list.filter(z=>z!==me).slice(0,list.includes(me)?8:9)]};
 const addK=(q,zs)=>zs.forEach(z=>{const k=okNick(z,info(z)[1].split(' / ')[0]);if(k)q.append('k',k)});
 // W85: every moment a wall time names in tz: [ms] on a normal day, [first, second] when the clocks go back over it, and [] when they jump over it.
 // skip = the moment to use then: the time moves on by the jump (2:30 AM → 3:30 AM), as calendars do (RFC 5545), in every zone alike.

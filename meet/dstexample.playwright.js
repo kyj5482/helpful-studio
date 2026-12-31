@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
       await p.reload(); await p.waitForSelector('#tool:not([hidden])'); g = await go(p); ok(g.s === LA + '>Asia/Tokyo', w + ' the same after a reload');
       if (out) await p.screenshot({ path: `${out}/dstexample-${w}.png`, fullPage: true });
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow');
-      await city(p, 'London').click(); g = await go(p); ok(g.s === 'Europe/London>' + LA + ',Asia/Tokyo' && /with London and Tokyo:/.test(g.t), w + ' meeting set in London: London goes along: ' + g.t);
+      await city(p, 'London').click(); g = await go(p); ok(g.s === LA + '>Europe/London,Asia/Tokyo' && /with London and Tokyo:/.test(g.t), w + ' meeting set in London: London goes along: ' + g.t);
       await city(p, 'Los Angeles').click(); g = await go(p); ok(g.s === LA + '>Asia/Tokyo', w + ' set back: it does not');
       await p.getByRole('button', { name: 'Remove New York' }).click(); g = await go(p); ok(g.s === LA + '>Europe/London,Asia/Seoul,Asia/Tokyo' && /with your 3 cities:/.test(g.t), w + ' a city taken out = the list is the visitor’s own: ' + g.t);
       await p.reload(); await p.waitForSelector('#tool:not([hidden])'); g = await go(p); ok(g.s === LA + '>Europe/London,Asia/Seoul,Asia/Tokyo', w + ' the same after a reload'); await shut(p);

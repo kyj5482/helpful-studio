@@ -35,9 +35,9 @@ for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{hit=true;shareU
 const who=(z,city=info(z)[1])=>names[z]?[Object.assign(document.createElement('bdi'),{translate:false,textContent:names[z]}),' · '+city]:[city];
 // Deep link: 'Make a poll' opens /meet/ with these cities pre-filled (first = organizer zone, rest = guests).
 function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const t=$('mkpolltop');
-  const go=chosen(),me=go.includes(MY)?MY:go[0],gs=go.filter(z=>z!==me).slice(0,8),q=new URLSearchParams();let href='../?ref=clock',say='Make a free meeting poll';
+  const go=chosen(),[me,gs]=pollSplit(go,go[0]),q=new URLSearchParams();let href='../?ref=clock',say='Make a free meeting poll';
   if(gs.length){q.set('tz',me);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);href+='#/?'+q.toString();
-    say='Make a free poll with '+(go.length<zones.length?(gs.length<3?gs.map(z=>info(z)[1]).join(' and '):'your '+gs.length+' cities'):(zones.length>9?'9 of your ':'these ')+zones.length+' cities')}
+    say='Make a free poll with '+(go.length<zones.length||gs.length<3&&!zones.includes(me)?(gs.length<3?gs.map(z=>info(z)[1]).join(' and '):'your '+gs.length+' cities'):(zones.length>9?'9 of your ':'these ')+zones.length+' cities')}
   // W167: a day picked in the converter (or sent in the link) goes along; the poll page turns the moment into the organizer's date. W198: h=2 = only a time was chosen
   if(conv&&(cvPick||cvTime))href+=(gs.length?'&':'#/?tz='+encodeURIComponent(MY)+'&')+'on='+conv.ms/6e4+(cvTime?cvPick?'&h=1':'&h=2':'');
   a.href=href;a.textContent=say+' →';if(t){t.setAttribute('href',href);t.querySelector('span').textContent=say}}
@@ -154,7 +154,7 @@ function dstDraw(){const box=$('dst');if(!box)return;const pin=cvz||zones[0];if(
   else if(!out.length){ol.replaceChildren(Object.assign(document.createElement('li'),{className:'ok',textContent:'No one’s local time moves in the next 12 months.'}));$('dsttip').textContent=''}
   else{ol.replaceChildren(...out.map(({day,moves})=>{const li=document.createElement('li');li.append(Object.assign(document.createElement('b'),{textContent:'From '+day}),...moves.map(m=>{const s=document.createElement('span');s.append(...who(m.z),': '+m.was+' → '+m.now);return s}));return li}));
     $('dsttip').textContent='A calendar invite keeps the time fixed in the zone it was created in (here '+pc+'), so the others move. To keep it steady for someone else, pick their city in the converter — or rotate who gets the odd hour.'}
-  const q=new URLSearchParams();q.set('tz',pin);const go=chosen(),gs=others.filter(z=>go.includes(z)).slice(0,8);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);const no=[pin,...others].filter(z=>!go.includes(z));$('dstmore').href='../dst/'+dstHash([pin,...others],dstW,cv.min)+(no.length?'&x='+no.join(','):'');$('dstpoll').href='../?ref=dst'+(gs.length||pin!==MY?'#/?'+q.toString():'')}
+  const q=new URLSearchParams(),go=chosen(),[me,gs]=pollSplit([pin,...others.filter(z=>go.includes(z))],pin);q.set('tz',me);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);const no=[pin,...others].filter(z=>!go.includes(z));$('dstmore').href='../dst/'+dstHash([pin,...others],dstW,cv.min)+(no.length?'&x='+no.join(','):'');$('dstpoll').href='../?ref=dst'+(gs.length?'#/?'+q.toString():'')}
 const _draw2=draw;draw=function(){_draw2();dstDraw()};
 const _cvFmt=cvFmt;cvFmt=function(){_cvFmt();dstDraw()};
 dstDraw();
