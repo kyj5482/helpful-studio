@@ -25,6 +25,20 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
       ok(!(await p.evaluate(() => localStorage.getItem('meetMock'))).includes('zoom'), w + ' not saved in the poll');
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow'); if (S) await p.screenshot({ path: S + '/where-' + w + '.png', fullPage: true });
       await p.reload(); await p.waitForSelector('#where'); ok(await field.inputValue() === L && (await goog()).get('location') === L, w + ' still there after a reload');
+      // W204: copying refused (browsers inside chat apps) → the text itself, selected, never a stale one.
+      await p.evaluate(() => { window.exec = document.execCommand; Object.defineProperty(navigator.clipboard, 'writeText', { value: async () => { throw new Error('denied'); }, configurable: true }); document.execCommand = () => false; });
+      const box = p.locator('.calrow + textarea'), btn = p.getByRole('button', { name: 'Copy times for chat' });
+      ok(await box.count() === 1 && !(await box.isVisible()), w + ' no text box before copying');
+      await btn.click(); await box.waitFor({ timeout: 3000 }).catch(() => {});
+      await box.evaluate(async t => { const until = performance.now() + 2000, r = () => t.getBoundingClientRect(); for (let y; performance.now() < until && (y !== r().top || r().bottom > innerHeight);) { y = r().top; await new Promise(f => setTimeout(f, 150)); } }, null, { timeout: 3000 }).catch(() => {}); // the page may scroll smoothly
+      const r = await box.evaluate(t => { const q = t.getBoundingClientRect(); return { v: t.value, on: document.activeElement === t, sel: t.selectionEnd - t.selectionStart, seen: q.top >= 0 && q.bottom <= innerHeight, wide: document.documentElement.scrollWidth > innerWidth }; }, null, { timeout: 3000 }).catch(() => ({ v: '' }));
+      ok(r.v.startsWith('Kickoff (1 hr)') && r.v.includes('\nWhere: ' + L + '\nPoll: ') && r.on && r.sel === r.v.length, w + ' copy blocked: the text is shown, selected ' + JSON.stringify(r)); ok(r.seen && !r.wide, w + ' copy blocked: in view, no sideways overflow');
+      ok(/blocks copying/.test(await p.textContent('#toast')), w + ' copy blocked: says so'); if (S) await p.screenshot({ path: S + '/where-blocked-' + w + '.png' });
+      await field.fill('Room 4'); ok(!(await box.isVisible()), w + ' place edited: the old text is gone');
+      await btn.click(); await box.waitFor({ timeout: 3000 }).catch(() => {}); ok(/\nWhere: Room 4\n/.test(await box.inputValue({ timeout: 3000 }).catch(() => '')), w + ' pressed again: the new place');
+      await p.evaluate(() => { document.execCommand = window.exec; }); await btn.click(); await p.waitForFunction(() => /^Copied/.test(document.querySelector('#toast').textContent), null, { timeout: 3000 }).then(() => ok(true, w + ' old copy command works: says Copied'), () => ok(false, w + ' old copy command works: says Copied'));
+      ok(!(await box.isVisible()), w + ' copied: no text box left');
+      await p.evaluate(() => Object.defineProperty(navigator.clipboard, 'writeText', { value: async t => { window.copied = t; }, configurable: true }));
       await field.fill(''); ok(!/Where:/.test(await chat()), w + ' cleared: gone from the text'); await field.fill(L);
       await open('', '2027-01-20T17:00:00Z'); ok(await field.count() === 0, w + ' meeting over: not shown');
       await open(); await p.click('.orgdone > summary'); await p.click('.delpoll > summary'); await p.click('.delpoll button.sec'); await p.click('.delpoll button.sec'); await p.waitForFunction(i => !localStorage.getItem('org_' + i), ID); ok(!(await p.evaluate(i => localStorage.getItem('where_' + i), ID)), w + ' deleted with the poll');
