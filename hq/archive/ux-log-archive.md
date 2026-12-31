@@ -931,3 +931,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-31 04:06 UTC QA/W200: someone in LA opens the poll form at 10 PM on New Year's Eve, 390 + 1000 (local screenshots read):
   No leak: the calendar opens on January 2027, 5 weekdays from Fri Jan 1 are marked, and Jan 1 is named as a holiday with 'Skip it'.
   Clock and Korean calculator show the right day on both sides of midnight (text read at 390).
+- 2026-12-31 06:12 UTC GROWTH/W202: someone opens a ready-poll link an AI assistant wrote, 23 ways of writing it, 390 + 1000 (local screenshots read):
+  Leak: a comma, a city name or '?g=' before the '#' and the guests were gone; the form looked empty, without a word.
+  Fix: these are read; a place that cannot be read is said ('One place in your link could not be read. Add it below.'). Guard: ailink.playwright.js.
