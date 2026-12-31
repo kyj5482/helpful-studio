@@ -284,13 +284,15 @@ function viewHome() {
     st.guests = pq.getAll('g').filter(z => okz(z)).map(z => CANON[z] || z).filter((z, i, a) => z !== st.tz && a.indexOf(z) === i).slice(0, 8);
     // Pair pages link '?tz=A&g=B': a visitor who lives in B organizes from B (A becomes the guest), never a guest of themselves.
     const me = CANON[MY_TZ] || MY_TZ; if (!pq.get('d') && st.guests.includes(me)) { st.guests = [st.tz, ...st.guests.filter(z => z !== me)]; st.tz = me; }
+    // W197: a visitor who lives in neither city of a pair page was put on the first city's clock. They organize from their own; both cities are guests, except one on the visitor's own clock.
+    const pair = /[?&]ref=pair\b/.test(location.search) && tzp && !pq.get('d') && !MASKED && st.tz !== me && st.guests.length === 1; if (pair) { st.guests.unshift(st.tz); st.tz = me; }
     // W195: a guide's button carries one stand-in city per region ('US + Europe' = New York + London). The one for the visitor's own region (same continent, at most 4 hours away) is no guest of theirs.
-    const land = z => z.split('/')[0].replace('Pacific', 'Australia'), min = z => TZ.offsetMin(Date.now(), z); if (/[?&]ref=guide\b/.test(location.search) && !tzp && st.guests.length > 1) { near = st.guests.find(z => land(z) === land(me) && Math.abs(min(z) - min(me)) <= 240) || ''; st.guests = st.guests.filter(z => z !== near); }
+    const land = z => z.split('/')[0].replace('Pacific', 'Australia'), min = z => TZ.offsetMin(Date.now(), z); if ((pair || /[?&]ref=guide\b/.test(location.search) && !tzp) && st.guests.length > 1) { near = st.guests.find(z => land(z) === land(me) && Math.abs(min(z) - min(me)) <= (pair ? 0 : 240)) || ''; st.guests = st.guests.filter(z => z !== near); }
     // W37: 'Make a new poll' from a poll brings its name and length along (againLink in viewPoll).
     const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; if (pq.get('s') === '30') st.step = 30; again = tidy(pq.get('t'), 120); from = pq.get('from') || '';
     // W167: a day picked in a converter comes along as a moment (UTC minutes), read as the organizer's own date.
     const on = pq.get('on') * 6e4; if (on > Date.now() && on < Date.now() + 366 * 864e5) { wish = TZ.dateKey(new Date(on).toISOString(), st.tz); if (pq.get('h')) { wishMs = on; if (localMin(on, st.tz) % 60 === 30) st.step = 30; } } // W191: &h=1 = the time of day was chosen too, so that hour is marked (autoFill)
-    pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests].find(z => c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
+    pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests, near].find(z => z && c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   // W69: a phone drops a tab in the background, and a reload threw the half-made poll away. The unfinished form is kept in this tab only (sessionStorage) and comes back on the same address.
   const at = 'draft:' + location.hash.replace(/^#\/?$/, ''), dropDraft = () => { try { sessionStorage.removeItem(at); } catch {} }, snap = () => JSON.stringify({ once, fix: fixes, tz: st.tz, guests: st.guests, step: st.step, dur: st.dur, allHours: st.allHours, touched: st.touched, dates: [...st.dates].sort(), avail: st.touched ? [...st.avail].sort() : [], title: title.value, nick: [st.tz, ...st.guests].map(z => [z, NICK[z] || '']) });
