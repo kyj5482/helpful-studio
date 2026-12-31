@@ -38,10 +38,14 @@ const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAA
 // Emails, URLs and phone-like digit runs are replaced before storage (notes are exported to the public repo). Max 50 notes/day overall.
 const NOTE_PAGES = new Set(['meet', 'poll', 'clock', 'dst', 'ko', 'host', 'feedback']);
 export function cleanNote(t) {
-  return String(t || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ')
-    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
-    .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link]').replace(/\b[a-z0-9-]+\.(?:com|net|org|io|co|me|app|dev|ai|xyz|ly|gg|kr|jp|uk|de)(?:\/\S*)?\b/gi, '[link]')
-    .replace(/\+?\d[\d\s().-]{5,}\d/g, n => /^\d{4}-\d{1,2}-\d{1,2}$/.test(n) || n.replace(/\D/g, '').length < 7 ? n : '[number]')
+  // W196 12-31: the link rule knew a short list of endings, so 'airbnb.co.uk/h/name' and 'airbnb.fr/h/name' kept the address of a home, and full-width
+  // letters (＠, ０１０: Korean and Japanese keyboards) passed every rule. Now: any name.ending/path is a link, whatever the ending.
+  return String(t || '').slice(0, 600).normalize('NFKC').replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ')
+    .replace(/[^\s@]+ ?@ ?[^\s@]+\.\p{L}[^\s@]*/gu, '[email]')
+    .replace(/(?:[a-z][a-z0-9+.-]{1,20}:\/\/|www\.)\S+/gi, '[link]')
+    .replace(/(?:[\p{L}\p{N}-]{1,63}\.)+\p{L}{2,24}\/\S*/giu, '[link]')
+    .replace(/(?:[\p{L}\p{N}-]{1,63}\.)+(?:com|net|org|io|co|me|app|dev|ai|xyz|ly|gg|kr|jp|uk|de|fr|ca|au|nz|br|nl|eu|site|page|online|shop|link)(?![\w-])(?:[?#]\S+)?/giu, '[link]')
+    .replace(/\+?\d[\d\s().-]{5,}\d/g, n => n.replace(/\b20\d\d-\d{1,2}-\d{1,2}\b/g, '').replace(/\D/g, '').length < 7 ? n : '[number]') // a date with an hour ('2026-12-14 10 AM') stays too
     .replace(/\s+/g, ' ').trim().slice(0, 280) // 12-14 QA: dates kept ('2026-12-14', 'dec 14 2026': bug reports need them); phone-like runs (≥7 digits) still scrubbed
     .replace(/^[=+\-@]/, "'$&"); // 12-14 QA: neutralize spreadsheet formula injection (notes.csv may be opened in Sheets/Excel)
 }
