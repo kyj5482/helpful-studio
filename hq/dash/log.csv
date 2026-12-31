@@ -51,3 +51,4 @@ date,entry
 2026-12-31,"QA slot: W200 New Year check without a fault; the time-shift test runner no longer loses a test; LIVE 149/149 incl. two-minute PASS"
 2026-12-31,"Distribution slot: W203 copy buttons outside the poll show the text when the browser refuses the clipboard; LIVE after 151/151 incl. two-minute PASS"
 2026-12-31,W204: final card shows the chat text when the browser refuses the clipboard
+2026-12-31,"QA slot: W213 API write limits count one IPv6 network (/64) as one sender; LIVE after 155/155 incl. two-minute PASS"
