@@ -913,3 +913,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 21:12 UTC GROWTH/W193: someone picks 1 PM London = 5 AM LA in the converter, then makes a poll, 390 + 1000 (local screenshots read):
   Leak: 5 AM was dropped without a word, because the form shows 6 AM-11 PM only; 7:15 PM (9 AM in Nepal) too.
   Fix: all 24 hours open with 5 AM marked and the reason; for 7:15 PM a line says why it cannot be marked. Guard: dayalong.playwright.js.
+- 2026-12-30 22:11 UTC DISTRIBUTION/W194: someone opens the daylight saving checker for the first time, sets Thu 3 PM, then makes a poll, 390 + 1000 (local screenshots read):
+  Leak: New York, London and Seoul, which the page shows as an example, became guests; the form then said no hour suits everyone.
+  Fix: only added cities go along and the button names them ('with Tokyo'). Guard: dstexample.playwright.js.
