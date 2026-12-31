@@ -28,6 +28,12 @@ let last; for (let i = 0; i < 31; i++) last = await call('POST', '/api/polls', '
   const env3 = { DB, WRITES: { limit: async () => { throw new Error('down'); } } };
   const r3 = await worker.fetch(new Request('https://x/api/polls', { method: 'POST', body: '{}', headers: { 'CF-Connecting-IP': '6.6.6.6' } }), env3);
   ok(r3.status === 400, 'binding error falls back to in-memory limiter (not 429/500)'); }
+// W213 12-31: one IPv6 connection owns a whole /64 (2^64 addresses): a new address for every request must not be a new allowance.
+{ let l; for (let i = 0; i < 31; i++) l = await call('POST', '/api/polls', '{}', `2001:db8:5:6:${i + 1}::${i + 1}`); ok(l.status === 429, '31st write/min from one IPv6 /64, each from another address -> 429');
+  ok((await call('POST', '/api/polls', '{}', '2001:db8:5:7::1')).status === 400, 'the /64 next to it has its own allowance');
+  const keys = [], e = { DB, WRITES: { limit: async ({ key }) => (keys.push(key), { success: true }) } };
+  for (const ip of ['2001:db8::1', '2001:0db8:0:0:9::2', '2001:db8:0:1::1', '::ffff:1.2.3.4', '8.8.8.8']) await worker.fetch(new Request('https://x/api/polls', { method: 'POST', body: '{}', headers: { 'CF-Connecting-IP': ip } }), e);
+  ok(JSON.stringify(keys) === JSON.stringify(['2001:db8:0:0', '2001:db8:0:0', '2001:db8:0:1', '::ffff:1.2.3.4', '8.8.8.8']), 'keys: IPv6 = its /64 however it is written, IPv4 = whole address ' + keys); }
 r = await call('GET', '/api/v?p=pair', null, '7.7.7.1'); ok(r.status === 200 && r.headers.get('Content-Type') === 'image/gif' && VIEWS.length === 1 && VIEWS[0][1] === 'pair' && VIEWS[0][2] === '' && /^\d{4}-\d{2}-\d{2}$/.test(VIEWS[0][0]), 'view beacon: gif + counts (day,page,"")');
 r = await call('GET', '/api/v?p=meet&r=reddit', null, '7.7.7.2'); ok(VIEWS.length === 2 && VIEWS[1][2] === 'reddit', 'view beacon stores ref enum');
 for (const q of ['p=evil', 'p=meet&r=https://x.example/?e=a@b']) { r = await call('GET', '/api/v?' + q, null, '7.7.7.3'); ok(r.status === 200 && VIEWS.length === 2, 'view beacon ignores unknown ' + q.split('&').pop().slice(0, 12)); }

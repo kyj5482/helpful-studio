@@ -23,6 +23,11 @@ const realTime = s => typeof s === 'string' && ISO.test(s) && Number.isFinite(Da
 const REFS = new Set(['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','ko','mcp','search','ai','social','web']);
 const MAX_BODY = 16384; // 200 slots ≈ 5 KB; anything bigger is abuse
 
+// W213 12-31: who is counted. One IPv6 connection owns a whole /64 (its first four groups) and may send each request from another address in it,
+// so the full address was no limit at all there. IPv4 (also written '::ffff:1.2.3.4') counts as a whole.
+const who = req => { const ip = req.headers.get('CF-Connecting-IP') || 'x'; if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [h, t = ''] = ip.split('::'), a = h ? h.split(':') : [], b = t ? t.split(':') : [];
+  return [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b].slice(0, 4).map(g => g.replace(/^0+(?=.)/, '')).join(':'); };
 const HITS = new Map(), VHITS = new Map(), MHITS = new Map(); // best-effort per-isolate limiters: 30 writes/min per IP (views: own bucket)
 function limited(ip, now, map = HITS) { const h = (map.get(ip) || []).filter(t => now - t < 60000); h.push(now); map.set(ip, h); if (map.size > 5000) map.clear(); return h.length > 30; }
 // 12-13 QA: LIVE probe sent 40 writes/min from one IP and got 0×429 — the in-memory map is per isolate, so requests spread
@@ -96,17 +101,17 @@ async function handle(req, env) {
       if (url.searchParams.has('db')) await env.DB.prepare('SELECT 1 AS ok').first();
       return json({ ok: true });
     }
-    if (url.pathname === '/mcp') return mcp(req, { json, limited: () => writeLimited(env, req.headers.get('CF-Connecting-IP') || 'x', Date.now(), 'mcp:', MHITS) }); // W96: read-only, stores nothing
+    if (url.pathname === '/mcp') return mcp(req, { json, limited: () => writeLimited(env, who(req), Date.now(), 'mcp:', MHITS) }); // W96: read-only, stores nothing
     if (url.pathname === '/api/v' && req.method === 'GET') {
       const p = url.searchParams.get('p'), r = url.searchParams.get('r') || '';
-      if (PAGES.has(p) && (!r || REFS.has(r)) && !agentHit(req.headers) && !limited(req.headers.get('CF-Connecting-IP') || 'x', Date.now(), VHITS))
+      if (PAGES.has(p) && (!r || REFS.has(r)) && !agentHit(req.headers) && !limited(who(req), Date.now(), VHITS))
         await env.DB.prepare('INSERT INTO views (day,page,ref,n) VALUES (?,?,?,1) ON CONFLICT(day,page,ref) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), p, r).run();
       const c = PAGES.has(p) ? crawler(req) : '';
       if (c) { try { await env.DB.prepare('INSERT INTO crawls (day,bot,page,n) VALUES (?,?,?,1) ON CONFLICT(day,bot,page) DO UPDATE SET n=n+1').bind(new Date().toISOString().slice(0, 10), c, p).run(); } catch {} }
       return new Response(GIF, { headers: { 'Content-Type': 'image/gif', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...CORS } });
     }
     if (url.pathname === '/api/note' && req.method === 'POST') {
-      if (await writeLimited(env, req.headers.get('CF-Connecting-IP') || 'x', Date.now())) return err('Too many requests, please wait a minute', 429);
+      if (await writeLimited(env, who(req), Date.now())) return err('Too many requests, please wait a minute', 429);
       if (+(req.headers.get('Content-Length') || 0) > 2048) return err('Request too large', 413);
       const text = await req.text(); if (text.length > 2048) return err('Request too large', 413);
       let b; try { b = JSON.parse(text); } catch { return err('Bad JSON'); }
@@ -121,7 +126,7 @@ async function handle(req, env) {
     }
     if (!m) return err('Not found', 404);
     const [, id, sub] = m; const now = Date.now();
-    if (req.method !== 'GET' && await writeLimited(env, req.headers.get('CF-Connecting-IP') || 'x', now)) return err('Too many requests, please wait a minute', 429);
+    if (req.method !== 'GET' && await writeLimited(env, who(req), now)) return err('Too many requests, please wait a minute', 429);
     let body = {}; if (req.method !== 'GET') {
       if (+(req.headers.get('Content-Length') || 0) > MAX_BODY) return err('Request too large', 413);
       const text = await req.text(); if (text.length > MAX_BODY) return err('Request too large', 413);
