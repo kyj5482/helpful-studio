@@ -943,3 +943,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-31 09:16 UTC QA/W205: a visitor pastes a phone number from a web page into the feedback box (server code only, no page changed, no screenshots):
   Leak: '010‑1234‑5678' with a non-breaking hyphen, '02/1234/5678' and Arabic digits would have been stored and exported readable (no note received so far).
   Fix: they become [number]; dates, date ranges and hours stay. Guard: worker.test.mjs.
+- 2026-12-31 11:21 UTC GROWTH/W206: an organizer types all guest cities at once, 390 and 1000 (screenshots read):
+  Leak: 'London, Tokyo' in the first box said 'No city found', although both cities are known; same on the clock and in the checker.
+  Fix: one row 'Add London and Tokyo'; an unknown name is called out and stays in the box; 'Paris, Texas' stays unknown. Guard: manycities.playwright.js.

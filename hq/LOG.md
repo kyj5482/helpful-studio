@@ -1,4 +1,3 @@
-- 2026-12-31 08:08 UTC PRODUCT (07:55 fire): W204, 'Copy times for chat' on the final card shows its text when the clipboard is refused; local 151/151, LIVE after 151/151 incl. two-minute PASS.
 - 2026-12-31 09:16 UTC QA (08:55 fire): W205, feedback notes: phone numbers with other dashes, digits, slashes or dots are removed before storage; LIVE 151/151 before, LIVE after 151/151 incl. two-minute PASS.
 - 2026-12-31 09:56 UTC PLANNER (09:55 fire): short check, no new evidence, §71 stands; no prune, no product change; LIVE two-minute PASS, tz PASS.
 - 2026-12-31 11:21 UTC GROWTH (10:55 fire): W206, several cities at once ('London, Tokyo') in the city boxes of the poll form, clock and checker; local 152/152, LIVE after 152/152 incl. two-minute PASS.
@@ -10,3 +9,4 @@
 - 2026-12-31 18:17 UTC PRODUCT (17:55 fire): W212, a poll for later today starts at the next hour; no page added; local 155/155, LIVE after 155/155 incl. two-minute PASS.
 - 2026-12-31 19:11 UTC QA (18:55 fire): W213, API write limits count one IPv6 /64 as one sender; new live limit check; LIVE 155/155 before, LIVE after 155/155 incl. two-minute PASS.
 - 2026-12-31 20:00 UTC PLANNER (19:55 fire): short check, no new evidence, §71 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
+- 2026-12-31 21:15 UTC GROWTH (20:55 fire): W214, an organizer who opens a guest's own link is told whose it is and that saving answers for that guest; no page added; LIVE after 156/156 incl. two-minute PASS.
