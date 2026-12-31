@@ -53,3 +53,4 @@ date,entry
 2026-12-31,W204: final card shows the chat text when the browser refuses the clipboard
 2026-12-31,"QA slot: W213 API write limits count one IPv6 network (/64) as one sender; LIVE after 155/155 incl. two-minute PASS"
 2026-12-31,"GROWTH slot: W214 the organizer opening a guest's own link is told so before a trial save counts as that guest; LIVE after 156/156 incl. two-minute PASS"
+2026-12-31,"DISTRIBUTION slot: W215 a poll with one time asks one question and shows how to say no; LIVE after 157/157 incl. two-minute PASS"
