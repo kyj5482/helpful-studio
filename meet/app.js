@@ -736,13 +736,16 @@ async function viewPoll(id, q, here) {
   function quickCard() {
     if (!quick) return '';
     const picks = pre.map(i => poll.slots[i]).filter(up);
-    if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, el('span', {}, '✓ Saved, ', asis(ls('name') || asName))), el('p', { class: 'hint' }, 'You can tap more times below and press Save, or just close this page.'));
+    // W210: a second link from the same email adds a time, it does not replace the first; a guest who meant to switch days offered both without knowing.
+    const said = (seek(votes, quick === 'done' ? ls('name') : asName)?.slots || []).filter(up), more = said.filter(s => !picks.includes(s)).length;
+    if (quick === 'done') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, el('span', {}, '✓ Saved, ', asis(ls('name') || asName))), el('p', { class: 'hint' }, (more ? 'You said yes to ' + said.length + ' times in all, green below. Tap one to take it off or add more, then press Save.' : 'You can tap more times below and press Save, or just close this page.')));
     if (quick === 'had') return el('div', { class: 'card', role: 'status', style: 'border-color:var(--accent)' }, el('h2', {}, el('span', {}, '✓ Already saved, ', asis(asName))), el('p', {}, 'You said yes to:'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration))))), el('p', { class: 'hint' }, 'Changed your mind? Change your times below and press Save.'), notYou());
     const yes = el('button', { type: 'button', class: 'big', onclick: async () => { cut = lapse(); if (!picks.some(up)) return toast(LATE); const n = tidy(name.value, 40); if (n && n !== asName) { notMe = true; quick = ''; picks.filter(up).forEach(s => mine.add(s)); draw(); return saveBtn.click(); } /* W63: another name typed in the bar is the one that answers */ trying(); yes.disabled = true; yes.textContent = 'Saving…'; picks.filter(up).forEach(s => mine.add(s));
       try { await send(asName); quick = 'done'; draw(); land('.card[role=status] h2'); } catch (e) { if (goneNow(e, true)) return; if (await closedNow()) return; notSaved(e); yes.disabled = false; yes.textContent = 'Yes, save'; } } }, 'Yes, save');
     const no = el('button', { type: 'button', class: 'sec', onclick: () => { quick = ''; draw(); showMine(); document.querySelector('.slot')?.focus({ preventScroll: true }); document.querySelector('.days')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 'Pick other times');
     return el('div', { class: 'card', style: 'border-color:var(--accent)' }, el('h2', {}, 'One tap to answer'),
       el('p', {}, asis(asName), ', does this work for you?'), el('ul', {}, picks.map(s => el('li', {}, el('b', {}, zfmtSpan(s, tz, poll.duration)), atNight(s, tz, poll.duration) ? el('span', { class: 'qn' }, ' 🌙 ' + nightTxt(s, tz, poll.duration)) : '', hday(s) ? el('span', { class: 'qn' }, ' 📅 ' + holIn()) : ''))),
+      more ? el('p', { class: 'hint keeps' }, 'You already said yes to ' + more + ' other time' + (more > 1 ? 's. They stay' : '. It stays') + ' too, unless you take ' + (more > 1 ? 'them' : 'it') + ' off below.') : '',
       el('div', { class: 'chipsrow' }, yes, no), el('p', { class: 'hint' }, 'Shown in your time zone. Nothing is saved until you tap Yes.'), notYou());
   }
   // Quick card flags night picks, so nobody one-taps a midnight answer unnoticed.
