@@ -38,8 +38,8 @@ function pollLink(){const a=$('mkpoll');if(!a||!zones.length)return;const t=$('m
   const go=chosen(),me=go.includes(MY)?MY:go[0],gs=go.filter(z=>z!==me).slice(0,8),q=new URLSearchParams();let href='../?ref=clock',say='Make a free meeting poll';
   if(gs.length){q.set('tz',me);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);href+='#/?'+q.toString();
     say='Make a free poll with '+(go.length<zones.length?(gs.length<3?gs.map(z=>info(z)[1]).join(' and '):'your '+gs.length+' cities'):(zones.length>9?'9 of your ':'these ')+zones.length+' cities')}
-  // W167: a day picked in the converter (or sent in the link) goes along; the poll page turns the moment into the organizer's date
-  if(conv&&cvPick)href+=(gs.length?'&':'#/?tz='+encodeURIComponent(MY)+'&')+'on='+conv.ms/6e4+(cvTime?'&h=1':'');
+  // W167: a day picked in the converter (or sent in the link) goes along; the poll page turns the moment into the organizer's date. W198: h=2 = only a time was chosen
+  if(conv&&(cvPick||cvTime))href+=(gs.length?'&':'#/?tz='+encodeURIComponent(MY)+'&')+'on='+conv.ms/6e4+(cvTime?cvPick?'&h=1':'&h=2':'');
   a.href=href;a.textContent=say+' →';if(t){t.setAttribute('href',href);t.querySelector('span').textContent=say}}
 function draw(){pollLink();ownDraw();
   const ms=seen=conv?conv.ms:Math.floor(Date.now()/60000)*60000+shift*60000,base=off(ms,zones[0]),box=$('list');box.replaceChildren();

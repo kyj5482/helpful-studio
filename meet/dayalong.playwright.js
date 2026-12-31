@@ -35,7 +35,7 @@ const { chromium } = require('playwright');
       ok(!await p.locator('.linkcue').count(), w + ' and no guest does'); await shut(p);
 
       p = await ko(NY); ok(!/on=/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: no day chosen, nothing extra'); await p.click('#tq button[data-m="900"]');
-      ok(!/on=/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: only a time of day, nothing extra');
+      ok(/on=\d+&h=2$/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: only a time of day: sent as such');
       const d0 = await p.textContent('#d'); for (let i = 0; i < 8; i++) await p.click('#dp'); await p.click('#tq button[data-m="540"]');
       const d1 = await p.textContent('#d'); await p.click('#poll'); await is(p, '1 day · Wed Jan 20', 'Korean page ' + d0 + ' → ' + d1 + ' 9 AM in Seoul = the evening before in New York'); await shut(p);
       p = await ko('Asia/Seoul'); for (let i = 0; i < 8; i++) await p.click('#dp'); await p.click('#poll'); await is(p, '1 day · Thu Jan 21', 'Korean page, organizer in Seoul'); await shut(p);
@@ -67,6 +67,17 @@ const { chromium } = require('playwright');
       p = await form(L + 'Europe/London&h=1&on=1', LA); await is(p, FIVE, 'h=1 with a day long over = the next 5 weekdays'); ok(!await said(p).count(), w + ' and no note'); await shut(p);
       p = await ko(LA); for (let i = 0; i < 8; i++) await p.click('#dp'); ok(!/h=1/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: a day only, no hour'); await p.click('#tq button[data-m="540"]');
       ok(/h=1/.test(await p.getAttribute('#poll', 'href')), w + ' Korean page: 9 AM chosen'); await p.click('#poll'); await p.waitForSelector('.ac.on'); m0 = await marks(p); ok(m0.includes('01-20|960'), w + ' 9 AM in Seoul = 4 PM the day before in LA, marked: ' + m0); await shut(p);
+
+      // W198: only a time was chosen: the usual 5 weekdays stay, the hour is marked on each of them, also when it is over for today.
+      const each = (m, t) => m.filter(k => k.endsWith('|' + t)).length;
+      p = await clock('#c=America/Los_Angeles,Europe/London', LA); await p.click('#cvgo'); for (let i = 0; i < 4; i++) await p.click('#cvtm'); const h2 = await p.getAttribute('#mkpoll', 'href'); await p.click('#mkpoll'); await is(p, FIVE, 'clock, only 8 AM chosen (' + h2.replace(/.*&on/, 'on') + ')'); m0 = await marks(p);
+      ok(each(m0, 480) === 5 && m0.length > 5 && await said(p).count() === 1 && /^8 AM is marked/.test(await said(p).innerText()), w + ' 8 AM is marked on all 5 days with the reason: ' + m0); if (out) await p.screenshot({ path: `${out}/timealong-${w}.png`, fullPage: true });
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' only a time: no sideways overflow'); await p.click('.autosel'); m0 = await marks(p); ok(m0.length && each(m0, 480) === 0 && !await said(p).count(), w + ' only a time: Select drops it'); await shut(p);
+      p = await clock('#c=America/Los_Angeles,Europe/London', LA); await p.click('#cvgo'); await p.click('#cvtm'); await p.click('#cvx'); ok(!/on=/.test(await p.getAttribute('#mkpoll', 'href')), w + ' clock: back to now = the time no longer goes along'); await shut(p);
+      p = await ko(LA); await p.click('#tq button[data-m="540"]'); await p.click('#poll'); await is(p, FIVE, 'Korean page, only 9 AM in Seoul chosen'); m0 = await marks(p); ok(each(m0, 960) === 5, w + ' = 4 PM in LA, marked on all 5 days: ' + m0); await shut(p);
+      p = await form(L + 'Europe/London&h=2&on=' + at('2027-01-12T13:00Z'), LA); m0 = await marks(p); ok(each(m0, 300) === 5 && await wide(p) === 1, w + ' only 5 AM: 24 hours open, marked on all 5 days'); await shut(p);
+      p = await form(L + 'Asia/Kathmandu&h=2&on=' + at('2027-01-12T03:15Z'), LA); ok(/^You chose 7:15 PM in the converter\. It is not marked/.test(await p.locator('.anote', { hasText: 'You chose' }).innerText()), w + ' only a quarter hour: explained'); await shut(p);
+      p = await form(L + 'Europe/London&h=2', LA); await is(p, FIVE, 'h=2 without a moment'); ok(!await said(p).count(), w + ' and no note'); await shut(p);
 
       for (const [v, m] of [['1', 'a day long over'], ['abc', 'no number'], ['99999999999', 'a day far away'], ['', 'empty'], ['-5', 'negative']]) { p = await form('#/?tz=America/New_York&g=Asia/Seoul&on=' + v, NY); await is(p, FIVE, 'on=' + v + ' (' + m + ') = the next 5 weekdays'); await shut(p); }
     } catch (e) { ok(false, w + ' ' + e.message.split('\n')[0]); }

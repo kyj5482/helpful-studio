@@ -24,7 +24,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};const
   await p.click('#tp');ok(await T('t')==='오후 9시 30분',w+' half an hour later');await tap('#tq','지금');ok(await T('t')==='낮 12시'&&/^1월 12일/.test(await T('d')),w+' now: '+await T('d')+' '+await T('t'));
   ok(await p.isDisabled('#dm'),w+' no day before today');await p.click('#tm');ok(await T('t')==='오전 11시 30분',w+' half an hour earlier');
   await tap('#zs','도시 더 보기');ok(await p.locator('#zs button').count()===22,w+' all 22 cities');await tap('#zs','인도 (뭄바이·델리)');ok(/3시간 30분 느려요/.test(await T('diff')),w+' India half hour');
-  ok(await p.getAttribute('#poll','href')==='../?ref=ko#/?tz=Asia%2FSeoul&g=Asia/Kolkata',w+' poll link');
+  ok(await p.getAttribute('#poll','href')==='../?ref=ko#/?tz=Asia%2FSeoul&g=Asia/Kolkata&on='+Date.parse('2027-01-12T02:30Z')/6e4+'&h=2',w+' poll link carries the 11:30 AM chosen above (W198)');
   await p.click('#cp');await p.clock.runFor(100);const txt=await p.evaluate(()=>navigator.clipboard.readText());ok(/^한국: .+\n인도 \(뭄바이·델리\): .+/.test(txt),w+' copied: '+JSON.stringify(txt));
   // page data = the browser's own rules, 3 moments a week for a year; zones whose rules changed in 2026 are skipped (old browsers), bcrule.test.py checks them
   const diffs=await p.evaluate(()=>{const C=JSON.parse(document.getElementById('kd').textContent),out=[];let n=0;for(const[name,z,st]of C){if(z==='America/Vancouver')continue;const f=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});

@@ -277,7 +277,7 @@ const offMemo = {}, isOff = (z, d) => offMemo[z + d] ??= (() => { const y = +d.s
   return (subDays(y).includes(d) && SUBZ.test(z)) || (nzDays(y).includes(d) && z === 'Pacific/Auckland') || natDays(y).some(x => x[0] === d && has(x[1])) || (md === '01-01' || md === '12-25' && !has('jp')) && Object.keys(NATZ).some(has); })();
 function viewHome() {
   noNicks();
-  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '', wish = '', wishMs = 0, near = '', from = '', once = rid(20), sent = false; // W141: `once` = random key of this form; a second try of the same form gets the same poll
+  const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '', wish = '', wishMs = 0, daily = false, near = '', from = '', once = rid(20), sent = false; // W141: `once` = random key of this form; a second try of the same form gets the same poll
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
     const tzp = pq.get('tz'); if (tzp && okz(tzp)) st.tz = CANON[tzp] || tzp;
@@ -291,7 +291,7 @@ function viewHome() {
     // W37: 'Make a new poll' from a poll brings its name and length along (againLink in viewPoll).
     const d = +pq.get('d'); if (d >= 15 && d <= 240 && d % 15 === 0) st.dur = d; if (pq.get('s') === '30') st.step = 30; again = tidy(pq.get('t'), 120); from = pq.get('from') || '';
     // W167: a day picked in a converter comes along as a moment (UTC minutes), read as the organizer's own date.
-    const on = pq.get('on') * 6e4; if (on > Date.now() && on < Date.now() + 366 * 864e5) { wish = TZ.dateKey(new Date(on).toISOString(), st.tz); if (pq.get('h')) { wishMs = on; if (localMin(on, st.tz) % 60 === 30) st.step = 30; } } // W191: &h=1 = the time of day was chosen too, so that hour is marked (autoFill)
+    const on = pq.get('on') * 6e4; daily = pq.get('h') === '2'; if (on > (daily ? Date.now() - 366 * 864e5 : Date.now()) && on < Date.now() + 366 * 864e5) { if (!daily) wish = TZ.dateKey(new Date(on).toISOString(), st.tz); if (pq.get('h')) { wishMs = on; if (localMin(on, st.tz) % 60 === 30) st.step = 30; } } // W191: &h=1 = the time of day was chosen too, so that hour is marked (autoFill). W198: &h=2 = only the time was chosen: the usual days stay and the hour is marked on each (the moment itself may be over)
     pq.getAll('k').forEach(c => { const z = [st.tz, ...st.guests, near].find(z => z && c && cityHit(z, c) === c); if (z) NICK[z] = c; }); // W16: clock's typed names ('Barcelona' on Europe/Madrid)
   } catch {}
   // W69: a phone drops a tab in the background, and a reload threw the half-made poll away. The unfinished form is kept in this tab only (sessionStorage) and comes back on the same address.
@@ -374,8 +374,8 @@ function viewHome() {
     pick.forEach(([d, t]) => st.avail.add(key(d, t)));
     if (st.guests.length && best < 2) st.autoNote = best === 1 ? 'No hour is in everyone\u2019s comfortable daytime, so we pre-selected the early/late hours that come closest. Adjust before sharing.' : 'Someone is asleep at every hour here, so we pre-selected the hours with the fewest guests asleep. Adjust before sharing, or try \u201cShow all 24 hours\u201d.';
     // W191: the hour chosen in the converter is marked as well, unless the visitor asks for ✨ Select. W193: a night hour (before 6 AM, from 11 PM) opens all 24 hours; a quarter hour cannot be a start time here, so the note says that.
-    if (wishMs) { const d = TZ.dateKey(new Date(wishMs).toISOString(), st.tz), t = localMin(wishMs, st.tz), k = key(d, t); if (st.dates.has(d)) { if (t < 360 || t >= 1380) st.allHours = true;
-      if (cells().rows.includes(t)) { if (!st.avail.has(k)) { st.avail.add(k); st.autoNote = fmtH(t) + ' is marked because you chose it in the converter. ' + st.autoNote; } }
+    if (wishMs) { const t = localMin(wishMs, st.tz), ds = (daily ? [...st.dates] : [TZ.dateKey(new Date(wishMs).toISOString(), st.tz)]).filter(d => st.dates.has(d) && cellMs(d, t) !== null); if (ds.length) { if (t < 360 || t >= 1380) st.allHours = true;
+      if (cells().rows.includes(t)) { const add = ds.map(d => key(d, t)).filter(k => !st.avail.has(k)); if (add.length) { add.forEach(k => st.avail.add(k)); st.autoNote = fmtH(t) + ' is marked because you chose it in the converter. ' + st.autoNote; } }
       else if (t % 30) st.autoNote = 'You chose ' + fmtH(t) + ' in the converter. It is not marked: times here start on the hour or half hour. ' + st.autoNote; } } }
   function drawGrid() { held(gridBox, drawGrid0); }
   function drawGrid0() {
