@@ -907,3 +907,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 18:15 UTC PRODUCT/W191: someone finds 8 AM LA = 4 PM London in the clock's converter for a set day, then makes a poll, 390 + 1000 (local screenshots read):
   Leak: the poll form had the day but marked 9 AM-1 PM; the hour they had just chosen was missing. Same from the Korean calculator.
   Fix: that hour is marked too, with one line saying why; '✨ Select' goes back to the suggestion. Guard: dayalong.playwright.js.
+- 2026-12-30 19:25 UTC QA/W192: a guest reads how many said yes on each time, 390 light + 1000 dark (local screenshots read):
+  Leak: the more people said yes, the darker the button and the harder the small count was to read (2.94:1); night and early/late labels a little under the minimum too.
+  Fix: darker text in light, lighter in dark; layout unchanged. Guard: a11y.playwright.js now mixes see-through colours.
