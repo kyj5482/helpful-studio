@@ -7,8 +7,9 @@
 ## ⓪ 1분: 진짜 미팅 1개를 Overlap으로 잡기 (가장 빠른 첫 실제 사용자)
 다른 시간대에 있는 지인·동료·가족과 잡을 일이 있으면, 그 약속 하나를 https://kyj5482.github.io/helpful-studio/meet/?ref=friend 에서 만들어 링크를 보내 주세요. 게시글보다 이게 먼저예요: 실제 게스트 투표 1건이 생기고, 남이 처음 써 보는 모습(헷갈린 곳)을 바로 들을 수 있어요.
 보낼 문구 (그대로 복붙, 링크만 바꾸기):
-- 한국어: "시간대가 달라서 시간 맞추기 어렵네요. 여기 누르면 각자 현지 시간으로 보여요 — 되는 시간만 눌러 주세요 (가입 없음): <폴 링크>"
-- English: "Picking a time across our time zones — this shows each slot in your local time. Just tap what works, no signup: <poll link>"
+- 한국어: "시간대가 달라서 시간 맞추기 어렵네요. 여기 누르면 각자 현지 시간으로 보여요. 되는 시간을 모두 누르고, 아래 칸에 이름을 적은 뒤 Save 버튼까지 눌러 주세요 (화면은 영어, 가입 없음): <폴 링크>"
+- English: "Picking a time across our time zones — this shows each slot in your local time. Tap every time that works, add your name and press Save (no signup): <poll link>"
+보낸 다음 (12-31 확인): 답이 와도 알림은 가지 않아요 → 폴을 만든 그 브라우저에서 같은 폴을 다시 열면 맨 위에 "Best times so far"가 나와요 → "Pick this time"을 누르면 확정, "Copy times for chat"으로 상대에게 보내면 끝. 다른 기기에서 확정하려면 만들 때 "Copy organizer link"를 복사해 두세요 (상대에게는 보내지 않기). 상대가 시간만 누르고 Save를 안 누르면 답이 0건으로 보여요.
 상대가 헷갈려 한 점이 있으면 Slack에 한 줄 남겨 주세요 → 다음 제품 실행에서 고쳐요. (에이전트가 만든 테스트 폴과 섞이지 않도록 제목에 [hs-test]만 넣지 않으면 KPI에 실제 사용으로 잡혀요.)
 
 ## ⓪½ 30초: GitHub 저장소 "About" 채우기 (로그인만, 게시 아님)

@@ -55,4 +55,11 @@ if len(jumps) < 7 or [j for j in jumps if f'<h2 id="{j}">' not in raw]: print("F
 for f in [*R.rglob("*.html"), *R.glob("*.md"), *R.glob("*.txt"), R / "build.py", *(R / "hq/marketing").rglob("*.md")]:
     if any(p in f.parts for p in (".git", "node_modules", "_site")) or f.name == "DEPARTMENT.md": continue
     if re.search(r"(reviewed|checked|approved|verified) by (a |our )?(human|person|people)|human[- ]review", f.read_text(errors="ignore"), re.I): print(f"FAIL {f.relative_to(R)} claims a human review that does not exist"); fails += 1
+# W207: the text the founder pastes to a friend must say that an answer needs a name and Save, and name buttons that exist.
+kit, app = (R / "hq/marketing/START-HERE.md").read_text(), (R / "meet/app.js").read_text()
+for start, words in (('- 한국어: "', ("이름", "Save", "영어")), ('- English: "', ("name", "Save"))):
+    line = next((l for l in kit.splitlines() if l.startswith(start)), "")
+    if [w for w in words if w not in line]: print(f"FAIL START-HERE item 0 text {start!r} lacks one of {words}"); fails += 1
+for b in ("Best times so far", "Pick this time", "Copy times for chat", "Copy organizer link"):
+    if b not in kit or b not in app: print(f"FAIL START-HERE item 0 names '{b}', not found in kit or app.js"); fails += 1
 print(f"thirdparty: {len(hosts)} host(s), {fails} fail(s)"); sys.exit(1 if fails else 0)
