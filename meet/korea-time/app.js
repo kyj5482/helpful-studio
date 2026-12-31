@@ -29,8 +29,8 @@ function draw(){limits();const u=utc(),k=u+K,o=offAt(c,u),l=u+o,n=C[c][0],diff=o
 for(const b of $('way').children)b.onclick=()=>{const u=utc();way=b.dataset.w;wall=u+(way==='k'?K:offAt(c,u));draw()};
 for(const b of $('tq').children)b.onclick=()=>{if(b.dataset.m){wall=day(wall)*DAY+ +b.dataset.m;timed=true}else{wall=here();picked=timed=false}draw()};
 $('dm').onclick=()=>{picked=true;move(-DAY)};$('dp').onclick=()=>{picked=true;move(DAY)};$('tm').onclick=()=>{timed=true;move(-30)};$('tp').onclick=()=>{timed=true;move(30)};
-$('cp').onclick=async()=>{const u=utc(),k=u+K,l=u+offAt(c,u),s='한국: '+dTxt(k)+' '+tTxt(k)+'\n'+C[c][0]+': '+dTxt(l)+' '+tTxt(l);let r='복사했어요 ✓';
-  try{await navigator.clipboard.writeText(s)}catch{r='복사하지 못했어요'}$('cp').textContent=r;setTimeout(()=>{$('cp').textContent='두 시간 복사'},2000)};
+$('cp').onclick=async()=>{const u=utc(),k=u+K,l=u+offAt(c,u),s='한국: '+dTxt(k)+' '+tTxt(k)+'\n'+C[c][0]+': '+dTxt(l)+' '+tTxt(l);const r=await copyOr($('cp'),s)?'복사했어요 ✓':'아래에서 복사해 주세요';
+  $('cp').textContent=r;setTimeout(()=>{$('cp').textContent='두 시간 복사'},2000)};
 c=at(location.hash.slice(1));if(c<0)c=Math.max(0,at(ME));// W165: #Europe/London opens on that city (links on the Seoul pages); else the visitor's own city (W166), else LA
 wall=day(here())*DAY+540;if(wall<here())wall+=DAY;chips();draw();$('tool').hidden=false;document.querySelector('.nostart').remove();
 })();

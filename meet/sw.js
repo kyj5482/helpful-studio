@@ -1,7 +1,7 @@
 // Overlap offline shell. Tiny on purpose: while online it never touches requests (the network answers as usual);
 // offline it serves the cached /meet/, clock and daylight saving pages + scripts so they still open. The API is never cached.
-const CACHE = 'overlap-shell-v6';
-const SHELL = ['./', 'config.js', 'tz.js', 'geo.js', 'land.js', 'cities.js', 'zones.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'clock/', 'clock/app.js', 'clock/manifest.webmanifest', 'dst/', 'dst/app.js'];
+const CACHE = 'overlap-shell-v7';
+const SHELL = ['./', 'config.js', 'tz.js', 'geo.js', 'land.js', 'cities.js', 'zones.js', 'copy.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'clock/', 'clock/app.js', 'clock/manifest.webmanifest', 'dst/', 'dst/app.js'];
 const refresh = () => caches.open(CACHE).then(c => c.addAll(SHELL));
 self.addEventListener('install', e => { e.waitUntil(refresh().catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

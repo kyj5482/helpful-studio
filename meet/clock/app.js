@@ -73,7 +73,7 @@ q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.isComposing)return;if(e.key==
 $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=>{shift=0;conv=null;draw()};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(conv){shift=Math.round((conv.ms-Math.floor(Date.now()/60000)*60000)/60000);conv=null}shift=Math.max(-720,Math.min(1440,shift+ +b.dataset.d));draw()});
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
 let copied=0;const shLab=()=>{if(!copied)$('share').textContent=conv||shift?'Copy link to this time':'Copy link'};
-$('share').onclick=async()=>{save();toBar(!!(conv||shift));clearTimeout(copied);copied=-1;let t='Copied ✓';try{await navigator.clipboard.writeText(location.href)}catch{t='Copy from address bar'}$('share').textContent=t;clearTimeout(copied);copied=setTimeout(()=>{copied=0;shLab()},1800)};
+$('share').onclick=async()=>{save();toBar(!!(conv||shift));clearTimeout(copied);copied=-1;$('share').textContent=await copyOr($('share'),location.href)?'Copied ✓':'Copy it below';clearTimeout(copied);copied=setTimeout(()=>{copied=0;shLab()},1800)};
 function chipsDraw(){const w=$('cvz');w.replaceChildren();if(!zones.includes(cvz))cvz=zones[0];zones.forEach(z=>{const b=document.createElement('button');b.type='button';b.dataset.z=z;b.textContent=info(z)[1];b.className=z===cvz?'on':'';b.setAttribute('aria-pressed',z===cvz);b.onclick=()=>{cvz=z;if(conv)cvApply(false);else draw()};w.append(b)})}
 // A redraw replaces every row. So: one that nobody pressed for waits until the press is over (else the click is lost), and the focused button is found again afterwards.
 let held=false,due=false,drawn=0,rt=0;
