@@ -1,4 +1,3 @@
-- 2026-12-30 22:11 UTC DISTRIBUTION (21:55 fire): W194, the example cities on the daylight saving checker no longer become poll guests; local 146/146, LIVE after 146/146 incl. two-minute PASS.
 - 2026-12-30 23:12 UTC PRODUCT (22:55 fire): W195, a guide's poll button no longer adds the reader's own region as a guest; local 147/147, LIVE after 147/147 incl. two-minute PASS.
 - 2026-12-31 00:13 UTC QA (12-30 23:55 fire): W196, feedback notes: links with any ending and full-width emails/phone numbers are removed before storage; LIVE 147/147 before, LIVE after 147/147 incl. two-minute PASS.
 - 2026-12-31 01:20 UTC GROWTH (00:55 fire): W197, a pair page's poll keeps the reader's own time zone and makes both cities guests; local 148/148, LIVE after 148/148 incl. two-minute PASS.
@@ -9,3 +8,4 @@
 - 2026-12-31 06:12 UTC GROWTH (05:55 fire): W202, ready-poll links written by AI assistants or by hand keep their guests; llms.txt: city names work too; local 150/150, LIVE after 150/150 incl. two-minute PASS.
 - 2026-12-31 07:14 UTC DISTRIBUTION (06:55 fire): W203, copy buttons of the clock, daylight saving checker, Korean calculator and Host Kit work or show the text when the clipboard is refused; local 151/151, LIVE after 151/151 incl. two-minute PASS.
 - 2026-12-31 08:08 UTC PRODUCT (07:55 fire): W204, 'Copy times for chat' on the final card shows its text when the clipboard is refused; local 151/151, LIVE after 151/151 incl. two-minute PASS.
+- 2026-12-31 09:16 UTC QA (08:55 fire): W205, feedback notes: phone numbers with other dashes, digits, slashes or dots are removed before storage; LIVE 151/151 before, LIVE after 151/151 incl. two-minute PASS.
