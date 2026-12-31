@@ -1,6 +1,3 @@
-- 2026-12-31 07:14 UTC DISTRIBUTION/W203: someone presses Copy on the clock, the daylight saving checker, the Korean calculator or Host Kit where the browser refuses the clipboard, 390 + 1000 (local screenshots read):
-  Leak: 'Copy from address bar' where there may be no address bar; two tools only said it failed; three never tried the old copy command.
-  Fix: old command first, else the text appears under the button, selected. Guard: chatcopy.playwright.js.
 - 2026-12-31 08:08 UTC PRODUCT/W204: an organizer presses 'Copy times for chat' on the final card where the browser refuses the clipboard, 390 + 1000 (local screenshots read):
   Leak: 'Copy not allowed here' and nothing to copy; the first version of the fix put the text half below the edge of a phone screen, showing its end.
   Fix: the text is selected, starts at its first line and is scrolled into view; editing the place hides the old text. Guard: where.playwright.js.
@@ -16,3 +13,6 @@
 - 2026-12-31 13:07 UTC PRODUCT/W208: an organizer marks hours by hand, then changes length, time options, 24 hours and the days, 390 + 1000 (LIVE + local, simulated API; screenshots read):
   No leak: hand marks survive every change and come back after 'Next week' → 'Next 5 weekdays'; a dropped half hour is said; a night hour goes when 24 hours are hidden.
   The guest's page offers exactly the starts that fit the length (1 hr 30 min: 3 PM and 4 PM from a 3–6 PM block). Nothing changed.
+- 2026-12-31 16:13 UTC GROWTH/W210: a guest taps a second one-tap link from the same email, 390 + 1000 (local, simulated API; screenshots read):
+  Leak: both times are saved, but the card only said '✓ Saved'; a guest who meant to switch days could be given the wrong one.
+  Fix: 'You already said yes to 1 other time. It stays too, unless you take it off below.' before, the total after. Guard: secondlink.playwright.js.
