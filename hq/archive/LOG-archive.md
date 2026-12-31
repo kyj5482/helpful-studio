@@ -360,3 +360,4 @@
 - 2026-12-30 23:12 UTC PRODUCT (22:55 fire): W195, a guide's poll button no longer adds the reader's own region as a guest; local 147/147, LIVE after 147/147 incl. two-minute PASS.
 - 2026-12-31 00:13 UTC QA (12-30 23:55 fire): W196, feedback notes: links with any ending and full-width emails/phone numbers are removed before storage; LIVE 147/147 before, LIVE after 147/147 incl. two-minute PASS.
 - 2026-12-31 01:20 UTC GROWTH (00:55 fire): W197, a pair page's poll keeps the reader's own time zone and makes both cities guests; local 148/148, LIVE after 148/148 incl. two-minute PASS.
+- 2026-12-31 02:11 UTC DISTRIBUTION (01:55 fire): W198, a time chosen in a converter without a day is marked on each day of the poll form; local 148 jobs (1 outdated check updated), LIVE after 148/148 incl. two-minute PASS.
