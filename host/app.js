@@ -90,7 +90,7 @@ function draw() {
   $('kit').innerHTML = !S.units.length ? '<p class="card">Add a rental in step 1 and your kit appears here.</p>' : TOOLS.filter(t => S.tools.includes(t[0])).map(([k, t]) => `<section class="card" id="k-${k}"><h2>${t}</h2>${K[k]()}</section>`).join('') || '<p class="card">Pick at least one tool in step 2.</p>';
   for (const [i, v] of typed) if (v && $(i)) $(i).value = v;
 }
-async function copy(t) { try { await navigator.clipboard.writeText(t); say('Copied'); } catch { say('Your browser blocked copying. Select the text and copy it by hand.'); } }
+async function copy(b, t) { if (await copyOr(b, t)) say('Copied'); }
 function example() {
   const t = today(), id = [1, 2, 3], b = (u, a, z) => ({ u, s: plus(t, a), e: plus(t, z), src: 'demo' });
   S = { ...fresh(), units: [{ id: 1, name: 'Beach Loft', beds: 2, guests: 4 }, { id: 2, name: 'Garden Studio', beds: 1, guests: 2 }, { id: 3, name: 'City House', beds: 4, guests: 8 }], tools: TOOLS.map(x => x[0]), n: 10,
@@ -111,10 +111,10 @@ const A = {
   addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); $('ex').value = ''; }, clrx() { S.extra = []; }, untick() { delete S.done[pickU]; },
   addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; },
   delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
-  cpturn() { copy('Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
-  cpclean() { const u = unit(pickU); copy(name(u) + '\n' + checklist(u).map(t => '- ' + t).join('\n')); return false; },
+  cpturn(b) { copy(b, 'Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
+  cpclean(b) { const u = unit(pickU); copy(b, name(u) + '\n' + checklist(u).map(t => '- ' + t).join('\n')); return false; },
   prclean() { paper(unit(pickU)); return false; },
-  cpmsg() { copy($('tx').value.split('{rental}').join(name(unit(pickU)))); return false; },
+  cpmsg(b) { copy(b, $('tx').value.split('{rental}').join(name(unit(pickU)))); return false; },
   wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
 // One rental on paper: empty boxes, whatever is ticked on the screen. Printing the page itself (Ctrl+P) still prints the page.
 const title = document.title, unpaper = () => { document.documentElement.classList.remove('sheet'); $('paper').textContent = ''; document.title = title; };

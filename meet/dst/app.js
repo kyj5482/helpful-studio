@@ -32,8 +32,7 @@ function draw(){const l=document.querySelector('[rel=canonical]');l.href=l.href.
 $('tm').onclick=()=>{min=(min+1410)%1440;changed()};$('tp').onclick=()=>{min=(min+30)%1440;changed()};
 // W97: 9 AM to 4 PM was 14 taps on +. Same quick times as the clock's converter. Removing a city must not focus #q: that opens a phone's keyboard over the answer.
 document.querySelectorAll('#tq button,td,td b').forEach(b=>{if(!b.children.length)b.textContent=t24(b.textContent)});$('tq').onclick=e=>{const b=e.target.closest('button');if(b){min=+b.dataset.m;changed()}};
-async function copy(b,t){const was=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}
-  catch{const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();b.focus();b.textContent=ok?'Copied ✓':'Could not copy'}
+async function copy(b,t){const was=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=await copyOr(b,t)?'Copied ✓':'Copy it below';
   setTimeout(()=>b.textContent=was,1800)}
 $('cpd').onclick=e=>copy(e.currentTarget,text+'\nCheck: '+link());$('cpl').onclick=e=>copy(e.currentTarget,link());
 // City picker: same ranking as /meet/ and the clock (cityFind in ../cities.js).
