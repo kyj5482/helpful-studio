@@ -49,3 +49,4 @@ date,entry
 2026-12-30,"QA slot: W188 the final-time card is in the accessibility, high contrast and print tests; 3 faults fixed; LIVE after 145/145 incl. two-minute PASS"
 2026-12-30,"Product slot: W195 a guide's poll button leaves out the reader's own region; LIVE after 147/147 incl. two-minute PASS"
 2026-12-31,"QA slot: W200 New Year check without a fault; the time-shift test runner no longer loses a test; LIVE 149/149 incl. two-minute PASS"
+2026-12-31,"Distribution slot: W203 copy buttons outside the poll show the text when the browser refuses the clipboard; LIVE after 151/151 incl. two-minute PASS"

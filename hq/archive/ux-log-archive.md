@@ -916,3 +916,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 22:11 UTC DISTRIBUTION/W194: someone opens the daylight saving checker for the first time, sets Thu 3 PM, then makes a poll, 390 + 1000 (local screenshots read):
   Leak: New York, London and Seoul, which the page shows as an example, became guests; the form then said no hour suits everyone.
   Fix: only added cities go along and the button names them ('with Tokyo'). Guard: dstexample.playwright.js.
+- 2026-12-30 23:12 UTC PRODUCT/W195: a Paris reader of the US + Europe guide presses 'Poll your US + Europe group', 390 + 1000 (local screenshots read):
+  Leak: London became a guest next to New York, though the reader is the European side; an extra city narrows the hours and is polled for nobody.
+  Fix: only New York is added; the note says 'Meeting someone in London too? Add them below.' (one tap). Guard: guidepoll.playwright.js.
