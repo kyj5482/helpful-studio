@@ -367,3 +367,4 @@
 - 2026-12-31 06:12 UTC GROWTH (05:55 fire): W202, ready-poll links written by AI assistants or by hand keep their guests; llms.txt: city names work too; local 150/150, LIVE after 150/150 incl. two-minute PASS.
 - 2026-12-31 07:14 UTC DISTRIBUTION (06:55 fire): W203, copy buttons of the clock, daylight saving checker, Korean calculator and Host Kit work or show the text when the clipboard is refused; local 151/151, LIVE after 151/151 incl. two-minute PASS.
 - 2026-12-31 08:08 UTC PRODUCT (07:55 fire): W204, 'Copy times for chat' on the final card shows its text when the clipboard is refused; local 151/151, LIVE after 151/151 incl. two-minute PASS.
+- 2026-12-31 09:16 UTC QA (08:55 fire): W205, feedback notes: phone numbers with other dashes, digits, slashes or dots are removed before storage; LIVE 151/151 before, LIVE after 151/151 incl. two-minute PASS.
