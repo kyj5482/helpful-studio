@@ -37,11 +37,21 @@ const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAA
 // E5 anonymous note box (12-14): one short note, no account. Stored as (UTC day, page enum, text) only — no IP, UA, name or ID.
 // Emails, URLs and phone-like digit runs are replaced before storage (notes are exported to the public repo). Max 50 notes/day overall.
 const NOTE_PAGES = new Set(['meet', 'poll', 'clock', 'dst', 'ko', 'host', 'feedback']);
+// W209 12-31: emails written so that machines miss them: 'mina(at)naver.com', 'mina at naver dot com', 'mina@naver dot com', 'mina@naver', '골뱅이'.
+// A plain ' at ' is an ordinary word, so there the rest must be a mail service with its ending, or an ending spelled out ('dot com').
+const WHO = "[\\p{L}\\p{N}._%+'-]{1,64}", END = '(?:com|net|org|io|co|me|app|dev|kr|jp|uk|de|fr|ca|au|nz|br|nl|eu|edu)', SVC = '(?:gmail|googlemail|naver|daum|hanmail|kakao|nate|outlook|hotmail|live|yahoo|icloud|proton|protonmail|gmx|qq|163)';
+const SAID = '(?:\\s?[(\\[{<]\\s?(?:dot|\\.|점|닷)\\s?[)\\]}>]\\s?|\\s(?:dot|점|닷)\\s)', HOST = '[\\p{L}\\p{N}-]{1,63}';
+const TOLD = `${HOST}(?:(?:\\.|${SAID})${HOST}){0,3}${SAID}${END}(?:(?:\\.|${SAID})${END})?`; // at least one dot written as a word
+const MAILS = [
+  `${WHO}(?:\\s?[(\\[{<]\\s?(?:at|@|골뱅이)\\s?[)\\]}>]\\s?|\\s?골뱅이\\s?|\\s?@\\s?)(?:${TOLD}|(?:${HOST}\\.)+\\p{L}{2,24}|${SVC})`,
+  `${WHO}\\sat\\s(?:${TOLD}|${SVC}\\.${HOST}(?:\\.${HOST})?)`,
+].map(r => new RegExp(r + '(?![\\p{L}\\p{N}])', 'giu'));
 export function cleanNote(t) {
   // W196 12-31: the link rule knew a short list of endings, so 'airbnb.co.uk/h/name' and 'airbnb.fr/h/name' kept the address of a home, and full-width
   // letters (＠, ０１０: Korean and Japanese keyboards) passed every rule. Now: any name.ending/path is a link, whatever the ending.
   return String(t || '').slice(0, 600).normalize('NFKC').replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ')
     .replace(/[^\s@]+ ?@ ?[^\s@]+\.\p{L}[^\s@]*/gu, '[email]')
+    .replace(MAILS[0], '[email]').replace(MAILS[1], '[email]')
     .replace(/(?:[a-z][a-z0-9+.-]{1,20}:\/\/|www\.)\S+/gi, '[link]')
     .replace(/(?:[\p{L}\p{N}-]{1,63}\.)+\p{L}{2,24}\/\S*/giu, '[link]')
     .replace(/(?:[\p{L}\p{N}-]{1,63}\.)+(?:com|net|org|io|co|me|app|dev|ai|xyz|ly|gg|kr|jp|uk|de|fr|ca|au|nz|br|nl|eu|site|page|online|shop|link)(?![\w-])(?:[?#]\S+)?/giu, '[link]')

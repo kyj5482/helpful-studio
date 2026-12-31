@@ -66,7 +66,13 @@ for (const t of ['9.30am/10.30am and a.m./p.m. e.g. this', 'add and/or remove.Th
 // W205: other dashes, other digits, slashes and dots between the groups
 for (const t of ['010\u20111234\u20115678', '010–1234–5678', '010—1234—5678', '415−555−0199', '+1 (415) 555‐0199', '٠١٠ ١٢٣٤ ٥٦٧٨', '०१०-१२३४-५६७८', '02/1234/5678', '02/123/4567', '010·1234·5678', '010•1234•5678', '010_1234_5678', '010~1234~5678', '2026/12/14/010/1234/5678']) ok(cleanNote('call ' + t + ' now') === 'call [number] now', 'number scrubbed: ' + t + ' => ' + cleanNote('call ' + t + ' now'));
 for (const t of ['12/14/2026 10 AM', '2026/12/14', 'Dec 14–18 2026', '9:00–17:30', '2026–2027', '2026-2027', '12/14/2026–12/20/2026', '2026–12–14 – 2026–12–20', '2026/12/14-2026/12/20', '10/12-14/2026', '9–10, 11–12, 13–14', 'UTC+5:30 to UTC−8', '12/14 12/15 12/16 12/17', '9:00~17:30']) ok(cleanNote(t) === t, 'note kept: ' + t + ' => ' + cleanNote(t));
-{ const t0 = Date.now(); for (const c of ['1/', '1–', '1', 'a', 'a.', '1 ', '@a', 'a-']) cleanNote(c.repeat(2048 / c.length)); ok(Date.now() - t0 < 500, 'a hostile note is quick to clean'); }
+// W209: emails with the @ or the dot written as a word
+for (const [t, w] of [['mina(at)naver.com', '[email]'], ['ask mina (at) naver.com please', 'ask [email] please'], ['mina [at] naver [dot] com', '[email]'], ['mina.kim at gmail dot com', '[email]'], ['mina at gmail.com', '[email]'],
+  ['mina@naver dot com', '[email]'], ['mina@naver(dot)com', '[email]'], ['mail mina@naver thanks', 'mail [email] thanks'], ['mina골뱅이naver.com', '[email]'], ['mina 골뱅이 naver 점 com', '[email]'],
+  ['jane{at}mail.bnb{dot}co{dot}uk', '[email]'], ['JANE AT YAHOO DOT CO DOT UK', '[email]'], ['mina（at）naver.com', '[email]']]) ok(cleanNote(t) === w, `email in words: ${t} → ${cleanNote(t)}`);
+for (const t of ['Look at the dot in the grid', 'meet at 9 AM (at noon in London)', 'the map shows a dot at Seoul', 'the button (at) top is hidden', 'Teams at work dot not shown', 'open at gmail please', 'I vote @ 9 AM', 'dot com style colours', 'I looked at Overlap. Nice'])
+  ok(cleanNote(t) === t, `ordinary text kept: ${t} → ${cleanNote(t)}`);
+{ const t0 = Date.now(); for (const c of ['a(at)', 'a dot ', 'a at ', 'a.dot ', '1/', '1–', '1', 'a', 'a.', '1 ', '@a', 'a-']) cleanNote(c.repeat(2048 / c.length)); ok(Date.now() - t0 < 500, 'a hostile note is quick to clean'); }
 ok(cleanNote('Meet at 9 AM, 2027 plan, 3 time zones').includes('2027') && cleanNote('x'.repeat(400)).length === 280, 'short numbers kept, 280-char cap');
 r = await call('POST', '/api/note', JSON.stringify({ page: 'evil', text: 'hello there' }), '10.0.0.2'); ok(r.status === 200 && NOTES[1][1] === 'feedback', 'unknown page -> feedback');
 for (const [i, pg] of ['dst', 'ko', 'host'].entries()) { r = await call('POST', '/api/note', JSON.stringify({ page: pg, text: 'hello there' }), '10.0.1.' + i); ok(r.status === 200 && NOTES.pop()[1] === pg, 'note keeps its page: ' + pg); }
