@@ -1,7 +1,7 @@
 // Channel attribution: one coarse word per session (explicit ?ref= wins, else referrer category). Only this word is sent with a new poll — never the URL, referrer or anything personal.
 const LAND_REF = (() => { const REFS = ['reddit','alt','gn','hn','ph','shorts','friend','email','invite','pair','guide','clock','dst','ko','mcp','search','ai','social','web']; try {
   const prev = sessionStorage.getItem('hs_ref'); if (prev !== null) return prev || null;
-  let r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase(); if (!REFS.includes(r)) r = '';
+  let r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().match(/^[a-z]*/)[0]; if (!REFS.includes(r)) r = '';
   if (!r && /^#\/p\//.test(location.hash)) r = 'invite';
   if (!r && document.referrer) { const u = new URL(document.referrer), h = u.hostname, here = location.hostname === h;
     r = here ? (/\/meet\/time\//.test(u.pathname) ? 'pair' : /\/meet\/clock\//.test(u.pathname) ? 'clock' : /\/blog\//.test(u.pathname) ? 'guide' : '')
@@ -275,8 +275,22 @@ const NATZ = { us: /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anch
 // Is this date (on the guest's own calendar) a day off there, whichever list it comes from? Dec 25 and Jan 1 count where they are public holidays (Japan works on Dec 25).
 const offMemo = {}, isOff = (z, d) => offMemo[z + d] ??= (() => { const y = +d.slice(0, 4), md = d.slice(5), has = r => NATZ[r].test(z);
   return (subDays(y).includes(d) && SUBZ.test(z)) || (nzDays(y).includes(d) && z === 'Pacific/Auckland') || natDays(y).some(x => x[0] === d && has(x[1])) || (md === '01-01' || md === '12-25' && !has('jp')) && Object.keys(NATZ).some(has); })();
+// W202: links to a ready poll are also written by hand and by AI assistants, and a small slip lost the guests without a word: ?g= before the #, '&amp;', 'A,B', a city name, small letters, a glued full stop.
+// Rewrites the address to the normal form once (zone ids, other city names as &k=); a normal link is not touched. Returns how many places could not be read. A bare UTC offset is no place: it would name a city nobody chose.
+function fixLink() {
+  const all = (location.search + location.hash).replace(/&amp;/gi, '&').replace(/%23/g, '#'), q = new URLSearchParams(all.replace(/^[?#/]+/, '').replace(/[?#][?#/]*/g, '&')), g = q.getAll('g'), ok = z => ZINFO[CANON[z] || z];
+  if (!g.length || g.every(ok) && /^#\/?\?/.test(location.hash) && new URLSearchParams(location.hash.split('?')[1]).getAll('g').length === g.length) return 0;
+  const zones = [], names = q.getAll('k'); let bad = 0;
+  const read = t => { t = t.replace(/^[\s<[("'`*]+|[\s.,;:!?)\]>"'`*]+$/g, ''); if (ok(t)) return CANON[t] || t; if (!/\p{L}/u.test(t) || /^(utc|gmt)\W*\d/i.test(t)) return '';
+    if (t.includes('/')) try { const z = new Intl.DateTimeFormat('en', { timeZone: t.replace(/\s+/g, '_') }).resolvedOptions().timeZone; if (ok(z)) return CANON[z] || z; } catch {}
+    const c = t.split('/').pop().replace(/_/g, ' '); zsearch(''); const f = cityFind(ZROWS, c)[0]; if (!f || f[0] >= 3) return ''; const n = cityHit(f[1], c); if (n) names.push(n); return f[1]; };
+  g.forEach(t => { const z = /\/.*[,;|]|[,;|].*\//.test(t) ? '' : read(t); (z ? [z] : t.split(/[,;|]/).map(read)).forEach(z => z ? zones.push(z) : bad++); });
+  const u = new URLSearchParams(); q.forEach((v, k) => { if (!/^(g|k|ref|tz|utm_.*)$/.test(k)) u.append(k, v); }); const o = q.get('tz') && read(q.get('tz')); if (o) u.append('tz', o);
+  new Set(zones).forEach(z => u.append('g', z)); new Set(names).forEach(n => u.append('k', n)); const ref = (q.get('ref') || '').match(/^[a-z]*/i)[0];
+  history.replaceState(null, '', location.pathname + (ref ? '?ref=' + ref : '') + '#/?' + String(u).replace(/%2F/g, '/')); return bad;
+}
 function viewHome() {
-  noNicks();
+  noNicks(); let bad = 0; try { bad = fixLink(); } catch {}
   const st = { tz: MY_TZ, dates: new Set(), guests: [], avail: new Set(), touched: false, step: 60, dur: 60, allHours: false }; let again = '', fixes = '', wish = '', wishMs = 0, daily = false, near = '', from = '', once = rid(20), sent = false; // W141: `once` = random key of this form; a second try of the same form gets the same poll
   try { // deep link from /meet/time/ pages: #/?tz=Asia/Seoul&g=America/Los_Angeles
     const pq = new URLSearchParams((location.hash.split('?')[1] || '')); const okz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/.test(z); } catch { return false; } };
@@ -490,7 +504,8 @@ function viewHome() {
   // visitors from a guide / city-pair link arrive with guests set and days + hours auto-filled: say so and offer a jump to the grid (Create sits right below it)
   // W150: names typed under Personal emails follow the organizer to the next poll (this browser only); the form says so.
   let names = 0; try { names = !back && from ? readGuests(LS.getItem('guests_' + from) || '', new Set()).length : 0; } catch {}
-  const linkCue = fromLink || names ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + (fromLink ? st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.' + (near ? ' Meeting someone in ' + zlabel(near) + ' too? Add them below.' : '') : '') + (names ? (fromLink ? ' ' : '') + 'Your list of ' + names + ' guest name' + (names > 1 ? 's' : '') + ' comes along too.' : '')), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : back ? el('p', { class: 'linkcue', role: 'status' }, el('span', {}, fixes ? '✓ Everything you entered is here. Change what was wrong, then create the poll again: it gets a new link.' : '✓ Your unfinished poll is still here.'), el('button', { type: 'button', class: 'chipb', onclick: async () => { keepDraft = null; dropDraft(); await render(); scrollTo(0, 0); land('#app h2'); } }, 'Start over')) : null;
+  const unread = bad ? (bad > 1 ? bad + ' places' : 'One place') + ' in your link could not be read. Add ' + (bad > 1 ? 'them' : 'it') + ' below.' : '';
+  const linkCue = fromLink || names ? el('p', { class: 'linkcue' }, el('span', {}, '✓ ' + (fromLink ? st.guests.map(zlabel).join(' + ') + ' added. Days and hours are pre-filled for them.' + (near ? ' Meeting someone in ' + zlabel(near) + ' too? Add them below.' : '') + (unread && ' ' + unread) : '') + (names ? (fromLink ? ' ' : '') + 'Your list of ' + names + ' guest name' + (names > 1 ? 's' : '') + ' comes along too.' : '')), el('button', { type: 'button', class: 'chipb', onclick: () => { card4.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }, 'Review & create ↓')) : back ? el('p', { class: 'linkcue', role: 'status' }, el('span', {}, fixes ? '✓ Everything you entered is here. Change what was wrong, then create the poll again: it gets a new link.' : '✓ Your unfinished poll is still here.'), el('button', { type: 'button', class: 'chipb', onclick: async () => { keepDraft = null; dropDraft(); await render(); scrollTo(0, 0); land('#app h2'); } }, 'Start over')) : unread ? el('p', { class: 'linkcue', role: 'status' }, unread) : null;
   const root = el('div', {}, myPollsCard(),
     trackStep(el('div', { class: 'card' }, el('h2', {}, el('span', { class: 'n' }, '1'), 'Who are you meeting?'), el('p', { class: 'hint' }, 'Add where your guests are. We will show which of your hours also work for them, so you never do the time-zone math. All in your time zone? Skip this step.'), linkCue, gbox,
       el('label', {}, 'Your time zone'), tzPicker(st.tz, ownZone)), 'meet_s2'),
