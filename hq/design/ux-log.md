@@ -1,6 +1,3 @@
-- 2026-12-31 04:06 UTC QA/W200: someone in LA opens the poll form at 10 PM on New Year's Eve, 390 + 1000 (local screenshots read):
-  No leak: the calendar opens on January 2027, 5 weekdays from Fri Jan 1 are marked, and Jan 1 is named as a holiday with 'Skip it'.
-  Clock and Korean calculator show the right day on both sides of midnight (text read at 390).
 - 2026-12-31 06:12 UTC GROWTH/W202: someone opens a ready-poll link an AI assistant wrote, 23 ways of writing it, 390 + 1000 (local screenshots read):
   Leak: a comma, a city name or '?g=' before the '#' and the guests were gone; the form looked empty, without a word.
   Fix: these are read; a place that cannot be read is said ('One place in your link could not be read. Add it below.'). Guard: ailink.playwright.js.
@@ -16,3 +13,6 @@
 - 2026-12-31 11:21 UTC GROWTH/W206: an organizer types all guest cities at once, 390 and 1000 (screenshots read):
   Leak: 'London, Tokyo' in the first box said 'No city found', although both cities are known; same on the clock and in the checker.
   Fix: one row 'Add London and Tokyo'; an unknown name is called out and stays in the box; 'Paris, Texas' stays unknown. Guard: manycities.playwright.js.
+- 2026-12-31 11:57 UTC DISTRIBUTION/W207: the founder sets up one real meeting with a friend in Seoul from the kit, 390 + 1000 (local, simulated API; 390 screenshots read for every step but the final card, 1000 for the share page):
+  No leak in the tool: poll, reply, 'Best times so far', final time all work; a tapped but unsaved answer is kept and named on return.
+  Leak in our text to paste: it never mentioned name and Save, so a friend could tap, leave, and the poll shows 0 replies. Fixed. Guard: thirdparty.test.py.
