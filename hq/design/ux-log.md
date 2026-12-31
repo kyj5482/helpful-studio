@@ -1,6 +1,3 @@
-- 2026-12-31 11:21 UTC GROWTH/W206: an organizer types all guest cities at once, 390 and 1000 (screenshots read):
-  Leak: 'London, Tokyo' in the first box said 'No city found', although both cities are known; same on the clock and in the checker.
-  Fix: one row 'Add London and Tokyo'; an unknown name is called out and stays in the box; 'Paris, Texas' stays unknown. Guard: manycities.playwright.js.
 - 2026-12-31 11:57 UTC DISTRIBUTION/W207: the founder sets up one real meeting with a friend in Seoul from the kit, 390 + 1000 (local, simulated API; 390 screenshots read for every step but the final card, 1000 for the share page):
   No leak in the tool: poll, reply, 'Best times so far', final time all work; a tapped but unsaved answer is kept and named on return.
   Leak in our text to paste: it never mentioned name and Save, so a friend could tap, leave, and the poll shows 0 replies. Fixed. Guard: thirdparty.test.py.
@@ -16,3 +13,6 @@
 - 2026-12-31 18:17 UTC PRODUCT/W212: a poll for later today at 2:20 PM and at 10:20 PM, 390 + 1000 (local, simulated API; screenshots read):
   Leak: nine '—' rows (6 AM to 2 PM) stood above the first hour that can be tapped.
   Fix: hours over on every picked day are not drawn; adding tomorrow brings the morning back. Guard: todayonly.playwright.js.
+- 2026-12-31 21:15 UTC GROWTH/W214: an organizer opens Mina's link in the browser that made the poll, 390 + 1000 (local, simulated API; screenshots read):
+  Leak: the usual organizer page, 'Mina' and her time filled in; a trial save counted as Mina's yes.
+  Fix: a note at the top says whose link it is, what saving does and how to see the guest's page (first try below the panel was off the first phone screen). Guard: trylink.playwright.js.
