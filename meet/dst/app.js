@@ -36,18 +36,21 @@ async function copy(b,t){const was=b.dataset.t||(b.dataset.t=b.textContent);b.te
   setTimeout(()=>b.textContent=was,1800)}
 $('cpd').onclick=e=>copy(e.currentTarget,text+'\nCheck: '+link());$('cpl').onclick=e=>copy(e.currentTarget,link());
 // City picker: same ranking as /meet/ and the clock (cityFind in ../cities.js).
-const q=$('q'),res=$('res');let hits=[],hl=0;
-function search(){const s=q.value.trim();let msg='';hits=[];
-  if(s){const all=cityFind(CITIES.map(c=>[c[0],c[1],c[2],'',Math.round(off(Date.now(),c[0]))]),s).map(x=>[x[1],cityHit(x[1],s)||CITIES.find(c=>c[0]===x[1])[1],CITIES.find(c=>c[0]===x[1])[2]]);
-    if(!all.length)msg='No city found. Try a big nearby city or a zone like CET, IST';else if(zs.length>=MAX)msg=MAX+' cities is the maximum. Remove one first';
+const q=$('q'),res=$('res');let hits=[],hl=0,many;
+function search(){const s=q.value.trim();let msg='';hits=[];many=null;
+  if(s){const rows=CITIES.map(c=>[c[0],c[1],c[2],'',Math.round(off(Date.now(),c[0]))]),all=cityFind(rows,s).map(x=>[x[1],cityHit(x[1],s)||CITIES.find(c=>c[0]===x[1])[1],CITIES.find(c=>c[0]===x[1])[2]]);
+    if(!all.length&&zs.length<MAX)many=cityMany(rows,s,zs,MAX-zs.length);// W206: several cities at once
+    if(many)msg=many[2];else if(!all.length)msg='No city found. Try a big nearby city or a zone like CET, IST';else if(zs.length>=MAX)msg=MAX+' cities is the maximum. Remove one first';
     else{hits=all.filter(c=>!zs.includes(c[0])).slice(0,8);if(zs.includes(all[0][0]))msg=all[0][1]===name(all[0][0])?name(all[0][0])+' is already in your list':all[0][1]+' has the same time as '+name(all[0][0])+', already in your list'}}
   hl=Math.max(0,Math.min(hl,hits.length-1));
   res.replaceChildren(...hits.map(([z,n,c],i)=>{const li=el('li',{id:'o'+i,textContent:n+' · '+c,className:i===hl?'hl':'',onclick:()=>add(i)});li.setAttribute('role','option');li.setAttribute('aria-selected',i===hl);return li}));
+  if(many&&many[1]){const li=el('li',{id:'o0',textContent:many[1],className:'hl',onclick:addMany});li.setAttribute('role','option');li.setAttribute('aria-selected',true);res.append(li)}
   if(msg){const li=el('li',{className:'nomatch',textContent:msg});li.setAttribute('role','status');res.prepend(li)}
-  res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!hits.length);if(hits.length)q.setAttribute('aria-activedescendant','o'+hl);else q.removeAttribute('aria-activedescendant')}
+  res.style.display=res.children.length?'block':'none';const any=hits.length||many&&many[1];q.setAttribute('aria-expanded',!!any);if(any)q.setAttribute('aria-activedescendant','o'+hl);else q.removeAttribute('aria-activedescendant')}
+function addMany(){const m=many;m[0].forEach(([z,t])=>{zs.push(z);const k=okNick(z,t);if(k)nick[z]=k});q.value=m[3];hl=0;search();changed();q.focus()}
 function add(i){const[z,n]=hits[i];zs.push(z);const k=okNick(z,n);if(k)nick[z]=k;q.value='';hl=0;search();changed();q.focus()}
 q.oninput=()=>{hl=0;search()};
-q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){hl+=e.key==='ArrowDown'?1:-1;search();e.preventDefault()}else if(e.key==='Enter'&&hits[hl]){e.preventDefault();add(hl)}else if(e.key==='Escape'){q.value='';search()}};
+q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){hl+=e.key==='ArrowDown'?1:-1;search();e.preventDefault()}else if(e.key==='Enter'&&hits[hl]){e.preventDefault();add(hl)}else if(e.key==='Enter'&&many&&many[1]){e.preventDefault();addMany()}else if(e.key==='Escape'){q.value='';search()}};
 // Ready-made examples in the FAQ: the link sets the choice (hashchange), this brings the checker back into view.
 document.querySelectorAll('.try').forEach(a=>a.addEventListener('click',()=>{const t=$('tool');t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true});t.scrollIntoView()}));
 addEventListener('hashchange',()=>{read();draw()});
