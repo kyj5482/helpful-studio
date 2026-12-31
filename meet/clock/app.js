@@ -59,17 +59,21 @@ function draw(){pollLink();ownDraw();
     if(zones.length>1){const b=document.createElement('button');b.className='rm';b.type='button';b.textContent='✕';b.title='Remove '+city;b.setAttribute('aria-label','Remove '+city);b.onclick=()=>{if(want)return swap(z);zones=zones.filter(x=>x!==z);save();draw()};row.querySelector('.city').after(b);b.style.gridColumn=2;b.style.gridRow=1;t.style.gridColumn=2;t.style.gridRow=2}
     row.dataset.z=z;box.append(row);if(editing===z)row.querySelector('.nmi').focus()});
   $('shl').textContent=conv?'Showing the converted time (move the slider to go back to now)':'Time shift: '+(shift===0?'now':(shift>0?'+':'−')+Math.floor(Math.abs(shift)/60)+' h'+(Math.abs(shift)%60?' '+Math.abs(shift)%60+' min':''));$('sh').value=shift}
-const q=$('q'),res=$('res');let hl=0,list=[];
+const q=$('q'),res=$('res');let hl=0,list=[],many;
 const typed=(c,s)=>cityHit(c[0],s,c[1]);// other city of this zone that was typed, or ''
-function find(s){return cityFind(CITIES.map(c=>[c[0],c[1],c[2],'',Math.round(off(Date.now(),c[0]))]),s).map(x=>Object.assign([],CITIES.find(c=>c[0]===x[1]),{sc:x[0]}))}// ranking: ../cities.js
+const rows=()=>CITIES.map(c=>[c[0],c[1],c[2],'',Math.round(off(Date.now(),c[0]))]);
+function find(s){return cityFind(rows(),s).map(x=>Object.assign([],CITIES.find(c=>c[0]===x[1]),{sc:x[0]}))}// ranking: ../cities.js
 function search(){const s=q.value.trim(),all=find(s),top=all[0],full=zones.length>=12;had=top&&zones.includes(top[0]);list=full?[]:all.filter(c=>!zones.includes(c[0])&&!(had&&top.sc<3&&c.sc>2)).slice(0,8);
   // The best match is already on the clock: say so instead of showing nothing (or only weaker matches).
-  let msg='';if(s){if(!top)msg='No city found. Try a big nearby city or a zone like CET, IST';else if(full)msg='12 cities is the maximum. Remove one first';else if(had&&(!list.length||top.sc<3)){const n=typed(top,s)||top[1],l=info(top[0])[1];msg=n===l?l+' is already in your list':n+' has the same time as '+l+', already in your list'}}
+  many=s&&!top&&cityMany(rows(),s,zones,12-zones.length);// W206: several cities at once
+  let msg='';if(many&&!full)msg=many[2];else if(s){if(!top&&!many)msg='No city found. Try a big nearby city or a zone like CET, IST';else if(full)msg='12 cities is the maximum. Remove one first';else if(had&&(!list.length||top.sc<3)){const n=typed(top,s)||top[1],l=info(top[0])[1];msg=n===l?l+' is already in your list':n+' has the same time as '+l+', already in your list'}}
   res.replaceChildren(...list.map((c,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=(typed(c,s)||c[1])+' · '+c[2]+' · '+fmt(Date.now(),c[0],{hour:'numeric',minute:'2-digit'});li.onclick=()=>add(c[0]);if(i===hl)li.className='hl';return li}));
+  if(many&&many[1]){const li=document.createElement('li');li.setAttribute('role','option');li.textContent=many[1];li.className='hl';li.onclick=addMany;res.append(li)}
   if(msg){const li=document.createElement('li');li.className='nomatch';li.setAttribute('role','status');li.textContent=msg;res.prepend(li)}
-  res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!list.length)}
+  res.style.display=res.children.length?'block':'none';q.setAttribute('aria-expanded',!!(list.length||many&&many[1]))}
+function addMany(){const m=many;m[0].forEach(([z,t])=>{q.value=t;add(z)});q.value=m[3];search()}
 function add(z){if(zones.length>=12&&!zones.includes(z))return;const n=typed(CITIES.find(c=>c[0]===z)||['',''],q.value);if(n)nick[z]=n;else delete nick[z];if(!zones.includes(z))zones.push(z);q.value='';hl=0;search();save();draw()}
-q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);search();e.preventDefault()}else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);search();e.preventDefault()}else if(e.key==='Enter'&&list[hl]){add(list[hl][0])}};
+q.oninput=()=>{hl=0;search()};q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='ArrowDown'){hl=Math.min(hl+1,list.length-1);search();e.preventDefault()}else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);search();e.preventDefault()}else if(e.key==='Enter'&&list[hl]){add(list[hl][0])}else if(e.key==='Enter'&&many&&many[1])addMany()};
 $('sh').oninput=e=>{shift=+e.target.value;conv=null;draw()};$('now').onclick=()=>{shift=0;conv=null;draw()};document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(conv){shift=Math.round((conv.ms-Math.floor(Date.now()/60000)*60000)/60000);conv=null}shift=Math.max(-720,Math.min(1440,shift+ +b.dataset.d));draw()});
 $('tom').onclick=()=>{shift=1440;conv=null;draw()};
 let copied=0;const shLab=()=>{if(!copied)$('share').textContent=conv||shift?'Copy link to this time':'Copy link'};
