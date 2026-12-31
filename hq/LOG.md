@@ -10,3 +10,4 @@
 - 2026-12-30 21:12 UTC GROWTH (20:55 fire): W193, a night hour chosen in a converter is marked in the poll form, a quarter hour is explained; local 145/145, LIVE after 145/145 incl. two-minute PASS.
 - 2026-12-30 22:11 UTC DISTRIBUTION (21:55 fire): W194, the example cities on the daylight saving checker no longer become poll guests; local 146/146, LIVE after 146/146 incl. two-minute PASS.
 - 2026-12-30 23:12 UTC PRODUCT (22:55 fire): W195, a guide's poll button no longer adds the reader's own region as a guest; local 147/147, LIVE after 147/147 incl. two-minute PASS.
+- 2026-12-31 00:13 UTC QA (12-30 23:55 fire): W196, feedback notes: links with any ending and full-width emails/phone numbers are removed before storage; LIVE 147/147 before, LIVE after 147/147 incl. two-minute PASS.
