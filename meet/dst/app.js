@@ -27,7 +27,7 @@ function draw(){const l=document.querySelector('[rel=canonical]');l.href=l.href.
   $('tip').textContent=out.length?'The invite stays at '+clockTxt(min)+' in '+name(pin)+', so the others move. Tap another city above to see what happens if the invite is set there.':'';
   $('cpd').hidden=!out.length;
   text=sum+'. Local times that change:\n'+out.map(o=>'From '+o.day+': '+o.moves.map(m=>name(m.z)+' '+m.was+' → '+m.now).join('; ')).join('\n');
-  const q=new URLSearchParams(),gs=others.filter(z=>!ex.includes(z)).slice(0,8),w=[pin,...gs].filter(z=>z!==MY).map(name);q.set('tz',pin);gs.forEach(z=>q.append('g',z));addK(q,[pin,...gs]);$('poll').href='../?ref=dst'+(w.length?'#/?'+q:'');
+  const q=new URLSearchParams(),[me,gs]=pollSplit([pin,...others.filter(z=>!ex.includes(z))],pin),w=[me,...gs].filter(z=>z!==MY).map(name);q.set('tz',me);gs.forEach(z=>q.append('g',z));addK(q,[me,...gs]);$('poll').href='../?ref=dst'+(w.length?'#/?'+q:'');
   $('poll').textContent='Find a better time'+(w.length?' with '+(w.length<3?and(w):'your '+w.length+' cities'):'')+': make a free poll →'}
 $('tm').onclick=()=>{min=(min+1410)%1440;changed()};$('tp').onclick=()=>{min=(min+30)%1440;changed()};
 // W97: 9 AM to 4 PM was 14 taps on +. Same quick times as the clock's converter. Removing a city must not focus #q: that opens a phone's keyboard over the answer.
