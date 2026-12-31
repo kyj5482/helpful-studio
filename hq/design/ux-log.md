@@ -1,6 +1,3 @@
-- 2026-12-31 01:20 UTC GROWTH/W197: a Paris reader of the Los Angeles + Seoul page presses 'Poll your Los Angeles + Seoul group', 390 + 1000 (local screenshots read):
-  Leak: 'Your time zone' said Los Angeles and only Seoul was a guest; the reader marked hours on a clock that is not theirs.
-  Fix: Paris (auto-detected) organizes, Los Angeles + Seoul are guests; a city on the reader's own clock is offered with one tap. Guard: pairpoll.playwright.js.
 - 2026-12-31 02:11 UTC DISTRIBUTION/W198: someone in LA picks 8 AM in the clock's converter, no day, then makes a poll with London, 390 + 1000 (local screenshots read):
   Leak: the form marked 9 AM-1 PM and said nothing about the 8 AM that was just checked; the same from the Korean calculator.
   Fix: 8 AM is marked on all 5 days with the reason; Select drops it. Guard: dayalong.playwright.js.
@@ -16,3 +13,6 @@
 - 2026-12-31 07:14 UTC DISTRIBUTION/W203: someone presses Copy on the clock, the daylight saving checker, the Korean calculator or Host Kit where the browser refuses the clipboard, 390 + 1000 (local screenshots read):
   Leak: 'Copy from address bar' where there may be no address bar; two tools only said it failed; three never tried the old copy command.
   Fix: old command first, else the text appears under the button, selected. Guard: chatcopy.playwright.js.
+- 2026-12-31 08:08 UTC PRODUCT/W204: an organizer presses 'Copy times for chat' on the final card where the browser refuses the clipboard, 390 + 1000 (local screenshots read):
+  Leak: 'Copy not allowed here' and nothing to copy; the first version of the fix put the text half below the edge of a phone screen, showing its end.
+  Fix: the text is selected, starts at its first line and is scrolled into view; editing the place hides the old text. Guard: where.playwright.js.

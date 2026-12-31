@@ -919,3 +919,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-30 23:12 UTC PRODUCT/W195: a Paris reader of the US + Europe guide presses 'Poll your US + Europe group', 390 + 1000 (local screenshots read):
   Leak: London became a guest next to New York, though the reader is the European side; an extra city narrows the hours and is polled for nobody.
   Fix: only New York is added; the note says 'Meeting someone in London too? Add them below.' (one tap). Guard: guidepoll.playwright.js.
+- 2026-12-31 01:20 UTC GROWTH/W197: a Paris reader of the Los Angeles + Seoul page presses 'Poll your Los Angeles + Seoul group', 390 + 1000 (local screenshots read):
+  Leak: 'Your time zone' said Los Angeles and only Seoul was a guest; the reader marked hours on a clock that is not theirs.
+  Fix: Paris (auto-detected) organizes, Los Angeles + Seoul are guests; a city on the reader's own clock is offered with one tap. Guard: pairpoll.playwright.js.
