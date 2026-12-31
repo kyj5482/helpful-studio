@@ -25,7 +25,7 @@ function draw(){limits();const u=utc(),k=u+K,o=offAt(c,u),l=u+o,n=C[c][0],diff=o
   const h=((l%DAY)+DAY)%DAY/60;$('diff').textContent='이 날 '+n+' 시간은 '+(diff?'한국보다 '+hTxt(diff)+(diff<0?' 느려요.':' 빨라요.'):'한국과 같아요.')+(h>=9&&h<18?(off(l)?' 현지는 낮이지만 '+off(l)+'요일이에요.':' 현지는 낮 근무 시간대'+(off(k)?'지만 한국은 '+off(k)+'요일이에요.':'예요.')):h>=7&&h<22?' 현지는 근무 시간 밖이에요.':' 현지는 밤이나 이른 새벽이에요.');
   for(const b of $('way').children){const on=b.dataset.w===way;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
   for(const b of $('tq').children)if(b.dataset.m){const on=+b.dataset.m===((wall%DAY)+DAY)%DAY;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
-  $('poll').href='../?ref=ko#/?tz='+(away&&ME!==C[c][1]?encodeURIComponent(ME)+'&g=Asia/Seoul':'Asia%2FSeoul')+'&g='+C[c][1]+(picked?'&on='+u+(timed?'&h=1':''):'')}// W167: a day chosen here is the day picked in the poll form
+  $('poll').href='../?ref=ko#/?tz='+(away&&ME!==C[c][1]?encodeURIComponent(ME)+'&g=Asia/Seoul':'Asia%2FSeoul')+'&g='+C[c][1]+(picked||timed?'&on='+u+(timed?picked?'&h=1':'&h=2':''):'')}// W167: a day chosen here is the day picked in the poll form
 for(const b of $('way').children)b.onclick=()=>{const u=utc();way=b.dataset.w;wall=u+(way==='k'?K:offAt(c,u));draw()};
 for(const b of $('tq').children)b.onclick=()=>{if(b.dataset.m){wall=day(wall)*DAY+ +b.dataset.m;timed=true}else{wall=here();picked=timed=false}draw()};
 $('dm').onclick=()=>{picked=true;move(-DAY)};$('dp').onclick=()=>{picked=true;move(DAY)};$('tm').onclick=()=>{timed=true;move(-30)};$('tp').onclick=()=>{timed=true;move(30)};
