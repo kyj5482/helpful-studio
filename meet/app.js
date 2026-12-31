@@ -369,7 +369,7 @@ function viewHome() {
   gbox.append(el('div', { class: 'chipsrow' }, ...quick), gin, gres, gchips);
   // --- availability grid ---
   const gridBox = el('div'); let paint = null;
-  const cells = () => { const out = []; const rows = []; const lo = st.allHours ? 0 : 360, hi = st.allHours ? 1440 : 1380; for (let t = lo; t + (st.step === 30 ? 30 : 60) <= hi + 1; t += st.step) rows.push(t);
+  const cells = () => { const rows = []; const lo = st.allHours ? 0 : 360, hi = st.allHours ? 1440 : 1380; for (let t = lo; t + (st.step === 30 ? 30 : 60) <= hi + 1; t += st.step) rows.push(t);
     return { days: [...st.dates].sort(), rows }; };
   // Past moments (e.g. 'today' 9 AM at 7 PM, or a calendar day that is already over in the chosen zone) are not offered: null = '—' cell, never auto-filled or sent.
   const msMemo = {}, cellMs = (d, t) => { const [y, m, dd] = d.split('-').map(Number), k = st.tz + d + '|' + t, ms = k in msMemo ? msMemo[k] : (msMemo[k] = TZ.zonedToUtc(y, m, dd, Math.floor(t / 60), t % 60, st.tz)); return ms !== null && ms < Date.now() ? null : ms; };
@@ -395,7 +395,7 @@ function viewHome() {
       else if (t % 30) st.autoNote = 'You chose ' + fmtH(t) + ' in the converter. It is not marked: times here start on the hour or half hour. ' + st.autoNote; } } }
   function drawGrid() { held(gridBox, drawGrid0); }
   function drawGrid0() {
-    const { days, rows } = cells();
+    let { days, rows } = cells(); rows = rows.slice(rows.findIndex(t => days.some(d => cellMs(d, t) !== null))); // W212: only today picked = the hours already over are not drawn (nothing left: -1 = one '—' row)
     // W65: a redraw (guest, 30 min, 24 hours, a day added or removed) threw a grid with 6+ days back to the first day. The place is kept by date, not pixels: columns can come and go.
     const ow = gridBox.querySelector('.agridwrap'), wasX = ow ? ow.scrollLeft : 0, colX = (g, i) => { const h = g.querySelectorAll('.ah[data-d]'); return h[i].offsetLeft - h[0].offsetLeft; };
     let wasD = '', wasO = 0; if (wasX) ow.querySelectorAll('.ah[data-d]').forEach((h, i) => { const x = colX(ow, i); if (x <= wasX + 1) { wasD = h.dataset.d; wasO = wasX - x; } });
