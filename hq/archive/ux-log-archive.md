@@ -940,3 +940,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-31 08:08 UTC PRODUCT/W204: an organizer presses 'Copy times for chat' on the final card where the browser refuses the clipboard, 390 + 1000 (local screenshots read):
   Leak: 'Copy not allowed here' and nothing to copy; the first version of the fix put the text half below the edge of a phone screen, showing its end.
   Fix: the text is selected, starts at its first line and is scrolled into view; editing the place hides the old text. Guard: where.playwright.js.
+- 2026-12-31 09:16 UTC QA/W205: a visitor pastes a phone number from a web page into the feedback box (server code only, no page changed, no screenshots):
+  Leak: '010‑1234‑5678' with a non-breaking hyphen, '02/1234/5678' and Arabic digits would have been stored and exported readable (no note received so far).
+  Fix: they become [number]; dates, date ranges and hours stay. Guard: worker.test.mjs.

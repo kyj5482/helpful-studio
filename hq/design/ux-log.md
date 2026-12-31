@@ -1,6 +1,3 @@
-- 2026-12-31 09:16 UTC QA/W205: a visitor pastes a phone number from a web page into the feedback box (server code only, no page changed, no screenshots):
-  Leak: '010‑1234‑5678' with a non-breaking hyphen, '02/1234/5678' and Arabic digits would have been stored and exported readable (no note received so far).
-  Fix: they become [number]; dates, date ranges and hours stay. Guard: worker.test.mjs.
 - 2026-12-31 11:21 UTC GROWTH/W206: an organizer types all guest cities at once, 390 and 1000 (screenshots read):
   Leak: 'London, Tokyo' in the first box said 'No city found', although both cities are known; same on the clock and in the checker.
   Fix: one row 'Add London and Tokyo'; an unknown name is called out and stays in the box; 'Paris, Texas' stays unknown. Guard: manycities.playwright.js.
@@ -16,3 +13,6 @@
 - 2026-12-31 17:18 UTC DISTRIBUTION/W211: an organizer types in answers of several guests, 390 + 1000 (local, simulated API; screenshots read):
   Leak: the second name replaced the first guest's answer; the first guest's green marks stayed on for the second.
   Fix: 'Mina's answer stays saved. Now mark this guest's times.' + 'Same guest? Only fix the name'; marks start empty. Guard: orgenters.playwright.js.
+- 2026-12-31 18:17 UTC PRODUCT/W212: a poll for later today at 2:20 PM and at 10:20 PM, 390 + 1000 (local, simulated API; screenshots read):
+  Leak: nine '—' rows (6 AM to 2 PM) stood above the first hour that can be tapped.
+  Fix: hours over on every picked day are not drawn; adding tomorrow brings the morning back. Guard: todayonly.playwright.js.
