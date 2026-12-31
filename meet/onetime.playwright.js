@@ -20,11 +20,20 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), w + ' no sideways overflow');
     if (S) await p.screenshot({ path: S + '/onetime-' + w + '.png' });
     // Doing what the line says stores a 'no' for that guest.
-    await p.locator('input[placeholder*="name" i]').last().fill('Mina'); await p.click('text=Save my times'); await p.locator('.bar button', { hasText: 'None work' }).click(); await p.waitForSelector('text=You answered as');
+    await p.locator('input[placeholder*="name" i]').last().fill('Mina'); await p.click('text=Save my times'); const arm = await p.locator('.bar button.big').innerText(); ok(/^Can.t make it · tap to save$/.test(arm), w + ' one time: the button says "Can’t make it" (' + arm + ')');
+    ok(await p.locator('text=tell the organizer you can’t make it').count() === 1, w + ' one time: the message says the same');
+    if (S) await p.screenshot({ path: S + '/onetime-arm-' + w + '.png' });
+    await p.locator('.bar button.big').click(); await p.waitForSelector('text=You answered as'); const done = await p.locator('.bar button.big').innerText(); ok(/^Saved ✓ Can.t make it$/.test(done), w + ' one time: saved as "Can’t make it" (' + done + ')');
     ok(JSON.stringify((await votes()).Mina) === '[]', w + ' following the line saves a no');
     await open(T); t = await card(); ok(/Tap every time that works for you/.test(t) && /None work\? Save without picking/.test(t), w + ' two times: the usual heading, and how to say none work');
     now = '2027-01-13T00:30:00Z'; await open(T); ok(/Does this time work for you\?/.test(await card()), w + ' two times, one already passed: asks about the one left');
-    now = '2027-01-08T17:00:00Z'; await open([T[0]], true); ok(!/without picking/.test(await card()), w + ' the organizer is not told how to decline');
+    now = '2027-01-08T17:00:00Z';
+    for (const [slots, names, want] of [[[T[0]], ['Mina'], /This time does not work for Mina\./], [[T[0]], ['Mina', 'Lee'], /This time does not work for anyone who replied \(2\)\./], [T, ['Mina'], /None of these times work for Mina\./]]) {
+      await open(slots, true); await p.evaluate(([ID, names]) => { const m = JSON.parse(localStorage.getItem('meetMock')); names.forEach(n => m[ID].votes[n] = []); localStorage.setItem('meetMock', JSON.stringify(m)); }, [ID, names]);
+      await p.reload(); await p.waitForSelector('.nofit').catch(() => {}); const f = (await p.locator('.nofit').allInnerTexts()).join(' ').replace(/\s+/g, ' '); ok(want.test(f), w + ' organizer, ' + slots.length + ' time(s), ' + names.length + ' no: ' + f);
+      if (S && names.length === 1 && !slots[1]) await p.screenshot({ path: S + '/onetime-org-' + w + '.png' });
+    }
+    await open([T[0]], true); ok(!/without picking/.test(await card()), w + ' the organizer is not told how to decline');
     ok(!errs.length, w + ' no page errors ' + errs.join()); await c.close();
   }));
   await b.close(); process.exit(bad ? 1 : 0);
