@@ -121,3 +121,4 @@
 - 2026-12-27 04:56 UTC PLANNER (W41): host-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Peer usage read: Rallly 371,307 people / 71,426 polls in 30 days; Crab Fit 1,022,396 people / 255,145 events all time (PLAN §67).
 - 2026-12-28 04:57 UTC PLANNER (W41): site-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Extension stores read: Firefox API + 20 Chrome listings (PLAN §68).
 - 2026-12-30 04:57 UTC PLANNER (W41): site-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Host market sources read (PLAN §70).
+- 2026-12-31 04:56 UTC PLANNER (W41): site-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. First users of comparable tools read (PLAN §71).

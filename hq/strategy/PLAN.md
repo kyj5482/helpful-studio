@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-30 05:00 UTC; read §54, §68, §69 and §70 FIRST (§54 corrects site age + sitemap claim; §60 corrected '48 fires/day' to ~24 and holds the W36 text); all other reviews (§10–§53, §55–§67) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-31 05:00 UTC; read §68 (rule for 01-11), §69, §70 and §71 FIRST; all other reviews (§10–§67, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -37,22 +37,6 @@ Founder ask (this week, only one): **AlternativeTo listing of Overlap (5 min, te
 
 ## 5. Prune log
 - 2026-12-12: tax tools (5) + 16 tax posts removed → redirect stubs (noindex, 4 s → home). Reason in hq/DECISIONS.md. Next candidates to review 12-19: pair pages with 0 views after 7 days of counting (merge into hubs if thin).
-
-## 54. Review 2026-12-21 19:55 UTC (12-21 11:55 AM PT Mon) — PLANNER: two standing claims were WRONG
-Founder Slack 24 h: none (all 🤖); issues: #3 moot; notes 0. kpi 12-21: real_* 0; no 12-21 views row yet (12-20 = 0 human).
-CORRECTION 1 (site age): "52–59 days unindexed" is false. Repo created 2026-12-06 03:23 UTC (GitHub API) → site is 15 days old. Little or no indexing at 15 days with 0 inbound links is not unusual, so it is weaker evidence of a defect than §43–§53 made it sound.
-CORRECTION 2 (sitemap): "sitemap never submitted / unconfirmed" (§44–§53) is false. hq/archive/LOG-archive.md + STATE-archive.md (12-06): property verified AND sitemap submitted, status "Couldn't fetch", to re-check in 1–2 days. No re-check is recorded. We asked the founder to redo a finished task.
-CORRECTION 3: "no user-site repo" (§44) is false: https://kyj5482.github.io/ = 200 (founder's personal site); only its robots.txt/sitemap.xml are 404.
-Evidence on "Couldn't fetch": Google help (support.google.com/webmasters/answer/7451001): Google retries a few days, then stops; a new submit is needed. One GitHub Pages owner (dev.to/hexisteme): stuck 25 days, resubmits did not help, 11 of 289 URLs known to Google, found via links; suggests Request indexing on hubs (~10/day). Single anecdote, cause unconfirmed.
-Our side today: sitemap 200, application/xml, parses, 228 unique URLs all on our prefix; verification file live. No fault found. CURRENT Search Console status = UNKNOWN (founder login only).
-Limit of our search checks: WebSearch is not Google's index; "0 own results" = not ranking there, NOT proof of 0 indexed pages. Only Search Console can say.
-Search (2): 'find a meeting time across time zones poll link … no account free privacy' → 0 own; SERP Koalendar, Zoom, Calendly, meetergo, Morgen, Rallly. Name + repo query → 0 own.
-Answers: (1) No; DAU est 0 → gap 10,000. Per-product ranges unchanged and still guesses (no traffic to calibrate): poll 20–150, clock 20–200, pair/guides 50–500 after indexing + 1 listing. (2) PRUNE: none (re-judge 01-11). (3) Loop unchanged: clock/pair → poll → guests → invite card.
-Bottlenecks: ① discovery: 0 inbound links, Google status unknown ② holiday lull to 01-05 ③ fire count vs 0 visitors.
-Ask ① REPLACED: not "submit" but LOOK + request: Search Console → (a) Sitemaps: tell us the status (b) URL Inspection → Request indexing for /meet/, /meet/clock/, /meet/time/, /blog/. If status is still "Couldn't fetch", resubmit once, then rely on Request indexing + links. ② '줄여' unchanged. Alternative kept in reserve (founder's own site and call): one link to /meet/ from https://kyj5482.github.io/.
-W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028, recomputed with zoneinfo, before 01-27. Target: stale-dates 0 FAIL with a simulated 2027-01-28.
-W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
-Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
 
 ## 68. Review 2026-12-28 05:00 UTC (12-27 9:00 PM PT Sun) — PLANNER: could the clock (our daily-use surface) grow through browser extension stores? New ones mostly do not
 (§65 moved to hq/archive/PLAN-reviews.md.)
@@ -117,3 +101,27 @@ PEER RATE (W120): Crab Fit 255,996 events / 1,025,340 people = +318 / +1,078 a d
 Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none today; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search. The Host Kit is a side test, not part of the loop.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
 Asks (two, no new one): ① Search Console status + Request indexing ② Host Kit: country + 1–2 hosts. 'New topics' waits in third place. Top lever = ①.
+
+## 71. Review 2026-12-31 05:00 UTC (12-30 9:00 PM PT Wed) — PLANNER: how did comparable tools get their FIRST users, and can we copy it? Mostly not: the open-source route is shut to us
+(§54 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI (run 03:56): real polls 7d 0, votes 0; no human view on 12-29 and 12-30 UTC; Crawlers none.
+W41 (12-31): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
+QUESTION: §67 found peer sizes but not how they grew. Where did the first users come from?
+EVIDENCE (12-31):
+ - Schej, now Timeful (Product Hunt page, read): launched 2023-10-20, 162 points, #5 of the day. The co-founder says they are college students and had shown it to 'college students who typically use When2Meet or Lettucemeet (on Reddit, in-person, or otherwise)'. So: their own circle, in person and on Reddit. Repo: AGPL-3.0, 1,765 stars (ecosyste.ms, read). r/opensource posts in 2024 and 2025, the second with 405 upvotes: search summary only.
+ - Rallly: 'no marketing', organic growth: search summary of a small news site, which refused us (403). Open source (AGPL), ~5,000 stars: search summary. Show HN 2015: 4 points (HN API).
+ - Crab Fit: Show HN 2021: 2 points (HN API). Its origin story: not found.
+ - r/opensource today: since 2026-10-24 no projects that use, are made by or are meant for AI; a project must be a year old with an open licence, an existing community and 3+ contributors; asking for an exception after trying to post = permanent ban (Help Net Security 10-26, Linux Magazine 10-30, both read; the rule page itself cannot be opened from here).
+ - awesome-selfhosted (its CONTRIBUTING file, read): first release more than 4 months ago, a free licence, no LLM-made submissions (ban), no software that depends on a specific cloud provider (ours runs on Cloudflare D1).
+ - Our repo: public, but NO licence file, so it is not open source; 0 stars; About empty.
+ Limits: three tools, two of them only through summaries; survivors only; 'open source helped' is likely, not proven.
+WHAT THIS MEANS:
+ 1. The open-source route = REJECTED as a channel: we are AI-made, 25 days old, without a licence and tied to one cloud provider. A licence alone would open none of these doors, so no ask for one.
+ 2. The only first step with a direct quote behind it is people the makers know, who already have the problem. That is START-HERE ⓪ (one real meeting), the cheapest ask we have, and agents cannot do it.
+ 3. More search for 'places to post' has now ended the same way in §64 (launch posts), §65 (AlternativeTo), §66 (assistant directories), §68 (extensions) and here. Do not open a sixth.
+EXPERIMENT (W201, for the Monday weekly 01-04 PT, DISTRIBUTION): put ⓪ FIRST in the founder message, above Search Console, with the ready text to copy and the link /meet/?ref=friend. Measure: L1 (one non-agent poll with ≥1 guest vote) by 01-11, visible as ref=friend in meet-refs.csv. Feeds W142.
+RHYTHM (changes W59): the last reviews mostly had no new data of our own. From now on a full review only when there is new evidence (founder message, a human view or poll, a crawler hit) or on the UTC day of a dated duty: 01-04, 01-11, 01-28. All other PLANNER fires = short check. W41 next on 01-04.
+PEER RATE (W120): Crab Fit 256,252 events / 1,026,301 people = +256 / +961 in ~24 h since 12-30 04:57. Rallly 30 days: 67,095 polls / 344,741 people (12-30: 70,260 / 363,392), falling as the holidays enter its window.
+Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges unchanged, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search.
+Bottlenecks: ① discovery (Google status unknown) ② no first real user, and only the founder can bring one ③ ~24 fires/day vs 0–2 visitors.
+Asks (two, no new one): ① Search Console status + Request indexing ② Host Kit: country + 1–2 hosts. From 01-04 PT ⓪ goes first. Top lever = ①, from 01-04 PT ⓪.
