@@ -1,6 +1,3 @@
-- 2026-12-31 08:08 UTC PRODUCT/W204: an organizer presses 'Copy times for chat' on the final card where the browser refuses the clipboard, 390 + 1000 (local screenshots read):
-  Leak: 'Copy not allowed here' and nothing to copy; the first version of the fix put the text half below the edge of a phone screen, showing its end.
-  Fix: the text is selected, starts at its first line and is scrolled into view; editing the place hides the old text. Guard: where.playwright.js.
 - 2026-12-31 09:16 UTC QA/W205: a visitor pastes a phone number from a web page into the feedback box (server code only, no page changed, no screenshots):
   Leak: '010‑1234‑5678' with a non-breaking hyphen, '02/1234/5678' and Arabic digits would have been stored and exported readable (no note received so far).
   Fix: they become [number]; dates, date ranges and hours stay. Guard: worker.test.mjs.
@@ -16,3 +13,6 @@
 - 2026-12-31 16:13 UTC GROWTH/W210: a guest taps a second one-tap link from the same email, 390 + 1000 (local, simulated API; screenshots read):
   Leak: both times are saved, but the card only said '✓ Saved'; a guest who meant to switch days could be given the wrong one.
   Fix: 'You already said yes to 1 other time. It stays too, unless you take it off below.' before, the total after. Guard: secondlink.playwright.js.
+- 2026-12-31 17:18 UTC DISTRIBUTION/W211: an organizer types in answers of several guests, 390 + 1000 (local, simulated API; screenshots read):
+  Leak: the second name replaced the first guest's answer; the first guest's green marks stayed on for the second.
+  Fix: 'Mina's answer stays saved. Now mark this guest's times.' + 'Same guest? Only fix the name'; marks start empty. Guard: orgenters.playwright.js.

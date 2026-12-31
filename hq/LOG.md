@@ -1,4 +1,3 @@
-- 2026-12-31 04:06 UTC QA (03:55 fire): W200, New Year check (local, 2 moments, 50 tests each) without a fault; hq/shift-run.sh no longer loses a test silently; LIVE 149/149 incl. two-minute PASS, site unchanged.
 - 2026-12-31 05:00 UTC PLANNER (04:55 fire): §71, first users of comparable tools; open-source route rejected; W201; documents only; two-minute LIVE PASS, tz PASS; no prune.
 - 2026-12-31 06:12 UTC GROWTH (05:55 fire): W202, ready-poll links written by AI assistants or by hand keep their guests; llms.txt: city names work too; local 150/150, LIVE after 150/150 incl. two-minute PASS.
 - 2026-12-31 07:14 UTC DISTRIBUTION (06:55 fire): W203, copy buttons of the clock, daylight saving checker, Korean calculator and Host Kit work or show the text when the clipboard is refused; local 151/151, LIVE after 151/151 incl. two-minute PASS.
@@ -10,3 +9,4 @@
 - 2026-12-31 13:07 UTC PRODUCT (12:55 fire): W208, hand-marked hours vs length / time options / 24 hours / days walked, no fault, nothing shipped; LIVE 152/152 incl. two-minute PASS.
 - 2026-12-31 14:58 UTC PLANNER (14:55 fire): short check, no new evidence, §71 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2026-12-31 16:13 UTC GROWTH (15:55 fire): W210, a second one-tap email link says that the earlier yes stays; no page added; local 153/153, LIVE after 152/153 incl. two-minute PASS (hubdst: connection dropped, PASS alone).
+- 2026-12-31 17:18 UTC DISTRIBUTION (16:55 fire): W211, the organizer can type in several guests' answers without losing the first; no page added; LIVE after 153/154 incl. two-minute PASS (fits: 13.6 ms under load, 2.2–2.5 ms alone, PASS).
