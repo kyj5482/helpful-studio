@@ -6,7 +6,7 @@ function clean(o) {
   const zone = z => { try { return typeof z === 'string' && /^[\w+\/-]{1,60}$/.test(z) && !!new Intl.DateTimeFormat('en', { timeZone: z }); } catch { return false; } };
   const date = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && plus(d, 0) === d, time = x => typeof x === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x), N = fresh(), ids = new Set();
   for (const u of arr(o.units).slice(0, 300)) { if (!id(u.id) || ids.has(u.id)) continue; ids.add(u.id); const v = { id: u.id, name: str(u.name, 60), beds: num(u.beds), guests: num(u.guests) };
-    if (zone(u.z)) { v.z = u.z; v.zn = str(u.zn, 60) || u.z; } for (const k of ['in', 'out']) if (time(u[k])) v[k] = u[k]; N.units.push(v); }
+    if (str(u.cl, 40).trim()) v.cl = str(u.cl, 40); if (zone(u.z)) { v.z = u.z; v.zn = str(u.zn, 60) || u.z; } for (const k of ['in', 'out']) if (time(u[k])) v[k] = u[k]; N.units.push(v); }
   for (const b of arr(o.books).slice(0, 9000)) if (ids.has(b.u) && date(b.s) && date(b.e) && b.e > b.s && b.e >= today()) { const v = { u: b.u, s: b.s, e: b.e, src: str(b.src, 80) || 'file' }; if (zone(b.g)) { v.g = b.g; v.gn = str(b.gn, 60) || b.g; } N.books.push(v); }
   if (Array.isArray(o.tools)) N.tools = TOOLS.map(x => x[0]).filter(k => o.tools.includes(k));
   for (const k of Object.keys(TPL)) if (typeof o.tpl?.[k] === 'string') N.tpl[k] = o.tpl[k].slice(0, 1500);
@@ -15,11 +15,13 @@ function clean(o) {
     // Ticks of a cleaning that is over stay out (H13); arr(o.books) still has the stays that ended since the file was saved.
     const on = date(o.on?.[u]) && o.on[u] < today() ? o.on[u] : today(); if (!arr(o.books).some(b => b.u === u && date(b.e) && b.e > on && b.e <= today())) { N.done[u] = d; N.on[u] = on; } }
   const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
-  // Lines of a rental that was removed need its name from n (H15); its number is never given to a new rental.
-  const gone = {}, lines = L => arr(L).filter(l => { if (!/^\d+ \d{4}-\d\d-\d\d \d\d:\d\d (\d\d:\d\d)?$/.test(l)) return false; const [u, d] = l.split(' '), w = str(o.sent.n?.[u], 60); if (!id(+u) || !date(d) || !ids.has(+u) && !w) return false; if (w) gone[u] = w; return true; }).slice(0, 2000);
-  const names = n => Object.fromEntries(Object.entries(n || {}).filter(([k, v]) => gone[k] && str(v, 60)).map(([k, v]) => [k, str(v, 60)]));
-  const t = o.sent; if (t && date(t.d) && t.d <= today()) N.sent = { d: t.d, L: lines(t.L), p: arr(t.p).filter(x => date(x.d) && x.d <= t.d).slice(0, 50).map(x => ({ d: x.d, L: lines(x.L), n: names(x.n) })), n: gone };
-  N.n = Math.max(0, ...ids, ...fid, ...Object.keys(gone).map(Number)) + 1; return N;
+  // Lines of a rental that was removed need its name from n (H15); its number is never given to a new rental. by = the plans per cleaner (H17), w = the name as written.
+  const all = {}, sent = t => {
+    if (!t || !date(t.d) || t.d > today()) return null; const gone = {}, lines = L => arr(L).filter(l => { if (!/^\d+ \d{4}-\d\d-\d\d \d\d:\d\d (\d\d:\d\d)?$/.test(l)) return false; const [u, d] = l.split(' '), w = str(t.n?.[u], 60); if (!id(+u) || !date(d) || !ids.has(+u) && !w) return false; if (w) gone[u] = all[u] = w; return true; }).slice(0, 2000);
+    const names = n => Object.fromEntries(Object.entries(n || {}).filter(([k, v]) => gone[k] && str(v, 60)).map(([k, v]) => [k, str(v, 60)]));
+    return { d: t.d, L: lines(t.L), p: arr(t.p).filter(x => date(x.d) && x.d <= t.d).slice(0, 50).map(x => ({ d: x.d, L: lines(x.L), n: names(x.n) })), n: gone }; };
+  N.sent = sent(o.sent); for (const [k, v] of Object.entries(o.by || {}).slice(0, 300)) { const x = /^c:./.test(k) && k.length < 99 && str(v?.w, 40) && sent(v); if (x) N.by[k] = { ...x, w: str(v.w, 40) }; }
+  N.n = Math.max(0, ...ids, ...fid, ...Object.keys(all).map(Number)) + 1; return N;
 }
 async function readFile(i) {
   const no = t => { i.value = ''; say(t); }; let o; if (i.files[0].size > 5e6) return no('This file is too large to be a Host Kit file.');

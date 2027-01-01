@@ -5,7 +5,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if
 (async () => { const b = await chromium.launch(); await Promise.all([390, 1000].map(async w => { const T = w + ' '; try {
   const c = await b.newContext({ viewport: { width: w, height: 844 }, locale: 'en-US', timezoneId: 'America/Los_Angeles' }), p = await c.newPage(), errs = []; p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message));
   await c.route('**/api/v?**', r => r.fulfill({ status: 204, body: '' })); await p.clock.install({ time: new Date('2027-03-12T20:00:00Z') }); // Fri noon in Los Angeles
-  const txt = async s => (await p.innerText(s)).replace(/\s+/g, ' '), nav = h => p.click(`#nav a[href="#${h}"]`), ask = async q => { await p.fill('#aq', q); await p.keyboard.press('Enter'); return txt('#log .qa >> nth=0'); };
+  const txt = async s => (await p.innerText(s)).replace(/\s+/g, ' '), nav = h => p.click(`#nav a[href="#${h}"]`), ask = async q => { await p.fill('#aq', q); await p.keyboard.press('Enter'); await p.waitForFunction(() => !/One moment…/.test(document.getElementById('log').textContent)); return txt('#log .qa >> nth=0'); };
   await p.goto(B + 'host/'); await p.waitForSelector('#addu, [data-a=addu]'); ok(!await p.locator('#book').isVisible(), T + 'no rental yet: no next step shown');
   await p.click('#v-units [data-a=addu]'); await p.keyboard.type('Beach Loft'); ok(await p.locator('#book').isVisible(), T + 'a rental without bookings shows the next step'); await p.screenshot({ path: `${S}/hoststart-${w}-rental.png` });
   ok(await p.evaluate(() => { const r = document.querySelector('#book').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 44; }), T + 'it is on the first screen, big enough to tap');

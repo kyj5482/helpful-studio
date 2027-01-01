@@ -18,14 +18,14 @@ const bk = (u, s, e) => ({ u, s: '2027-03-' + s, e: '2027-03-' + e, src: 'hand' 
   await move('2027-03-09 2027-03-12', '2027-03-13'); t = await copied(); ok(has(head(t), gone(12, 'Beach Loft'), add(13, 'Beach Loft')), T + 'one stay moved: ' + head(t).join(' '));
   await move('2027-03-14 2027-03-18', '2027-03-19'); ok(/since you copied it on Wed, Mar 10/.test(await turn()), T + 'the page names the day of the plan the cleaner surely has'); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${S}/hosttwice-${w}-second.png` });
   t = await copied(); ok(/the plan of Wed, Mar 10:/.test(t) && has(head(t), gone(12, 'Beach Loft'), add(13, 'Beach Loft'), gone(18, 'Oak Barn'), add(19, 'Oak Barn')), T + 'the second text of the day names both moves: ' + head(t).join(' '));
-  ok(await copied() === t, T + 'copied twice: same text'); await p.reload(); await p.waitForSelector('[data-a=cpturn]'); ok(!await p.locator('#chg').count(), T + 'nothing new: quiet'); ok(await copied() === t, T + 'same text after a reload');
+  ok(await copied() === t, T + 'copied twice: same text'); await p.reload(); await p.waitForSelector('[data-a=cpturn]'); ok(!await p.locator('[data-chg]').count(), T + 'nothing new: quiet'); ok(await copied() === t, T + 'same text after a reload');
 
   // the same stay moves again, then back to its first dates: the day named in an earlier text of today is called off
   await move('2027-03-09 2027-03-13', '2027-03-15'); t = await copied(); ok(has(head(t), gone(12, 'Beach Loft'), gone(13, 'Beach Loft'), add(15, 'Beach Loft'), gone(18, 'Oak Barn'), add(19, 'Oak Barn')), T + 'moved twice: both old days are called off');
   await move('2027-03-09 2027-03-15', '2027-03-12'); t = await copied(); ok(has(head(t), gone(13, 'Beach Loft'), gone(15, 'Beach Loft'), add(12, 'Beach Loft'), gone(18, 'Oak Barn'), add(19, 'Oak Barn')), T + 'moved back: the first day is on again: ' + head(t).join(' '));
 
   // next day: only what is new since the last text
-  await day('2027-03-12'); ok(!await p.locator('#chg').count(), T + 'next day: quiet'); t = await copied(); ok(!head(t).length, T + 'next day: yesterday is not told again');
+  await day('2027-03-12'); ok(!await p.locator('[data-chg]').count(), T + 'next day: quiet'); t = await copied(); ok(!head(t).length, T + 'next day: yesterday is not told again');
 
   // a rental is removed: its cleanings are called off by name
   await press('#nav a[href="#rentals"]'); await press('[data-a=delu][data-u="2"]'); await press('[data-a=delu][data-u="2"]'); t = await turn().catch(() => ''); ok(/Plan changed/.test(t) && /No cleaning any more: Fri, Mar 19 · Oak Barn/.test(t), T + 'rental removed: the plan opens and names it'); ok(/Copy the new plan/.test(await p.innerText('#msg')), T + 'message');
