@@ -92,7 +92,8 @@ const _draw=draw;draw=function(){
   const n=[...box.children].find(x=>x.dataset.z===h.dataset.z)||box.children[Math.min(i,box.children.length-1)];
   if(n)(n.matches('button')?n:rm&&n.querySelector('.rm')||n.querySelector('.nm')).focus({preventScroll:true})};
 // Custom date/time steppers (no native date/time inputs): cv = wall-clock date + minutes in the chosen city.
-const cv=(()=>{const n=parts(Date.now(),zones[0]);return{y:n.year,m:n.month,d:n.day,min:(n.hour%24)*60+Math.round(n.minute/15)*15}})();
+// W219: round the moment, not the minutes: from 11:53 PM the nearest quarter hour is midnight of the NEXT day (it read '12:00 PM' of this one, and its link said T24:00).
+const cvNow=()=>{const n=parts(Math.round(Date.now()/9e5)*9e5,zones[0]);return{y:n.year,m:n.month,d:n.day,min:(n.hour%24)*60+n.minute}},cv=cvNow();
 function cvFmt(){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d));$('cvd').textContent=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});$('cvt').textContent=clockTxt(cv.min);document.querySelectorAll('#cvq button').forEach(b=>{const on=+b.dataset.h*60===cv.min;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
 // W85: on a clock-change night the chosen time may come twice (cvn2 = the second one is shown) or not at all: say so above the results.
 let cvn2=0;
@@ -108,7 +109,7 @@ $('cvn_a').onclick=()=>cvApply(false);$('cvn_b').onclick=()=>cvApply(false,true)
 function cvDay(n){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d+n));cv.y=dt.getUTCFullYear();cv.m=dt.getUTCMonth()+1;cv.d=dt.getUTCDate()}
 // W218: a tab left open until the next day: the converter's date moves on to today, unless the visitor picked a day or looks at a converted time
 function cvRoll(){if(conv||cvPick)return;const n=parts(Date.now(),zones[0]);if(Date.UTC(cv.y,cv.m-1,cv.d)>=Date.UTC(n.year,n.month-1,n.day))return;
-  Object.assign(cv,{y:n.year,m:n.month,d:n.day});if(!cvTime)cv.min=(n.hour%24)*60+Math.round(n.minute/15)*15;cvFmt()}
+  Object.assign(cv,cvTime?{y:n.year,m:n.month,d:n.day}:cvNow());cvFmt()}
 function cvStep(f){cvRoll();f();cvFmt();if(conv)cvApply(false)}
 $('cvdm').onclick=()=>cvStep(()=>{cvPick=true;cvDay(-1)});$('cvdp').onclick=()=>cvStep(()=>{cvPick=true;cvDay(1)});
 $('cvtm').onclick=()=>cvStep(()=>{cvTime=true;cv.min-=30;if(cv.min<0){cv.min+=1440;cvDay(-1)}});
