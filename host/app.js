@@ -98,7 +98,8 @@ function example() {
     books: [b(1, -2, 1), b(1, 1, 5, 'Asia/Seoul', 'Seoul'), b(1, 8, 12), b(2, 0, 3), b(2, 3, 6, 'Europe/London', 'London'), b(3, -1, 4), b(3, 9, 13)], fixes: [{ id: 9, u: 2, t: 'Shower drips' }] };
 }
 // ---- H5: one workspace (founder 12-31): a menu with one view at a time, one set of data under all of them. '#all' = everything on one page, as before.
-let view = '', log = [], seek = null, zones = 0;
+let view = '', log = [], seek = null, zones = 0, back = null, sayer = 0; // back = the Undo of the sentence just answered (H7)
+const WAIT = 'One moment…';
 const views = () => [['today', 'Today'], ['rentals', 'Rentals'], ...TOOLS.filter(t => S.tools.includes(t[0])), ['tools', 'Add tools'], ['file', 'Save and move'], ['all', 'All on one page']];
 const go = v => { view = v; if (location.hash !== '#' + v) location.hash = v; };
 function drawNav() { if (!views().some(v => v[0] === view)) view = TOOLS.some(t => t[0] === view) ? 'tools' : 'today'; // a link to a tool that is not picked opens the picker
@@ -115,13 +116,23 @@ addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v =
 // ---- Time zones: the city list and clock rules of the world clock, loaded only when a city is used.
 const needZones = () => S.units.some(u => u.z) || S.books.some(b => b.g);
 function loadZones() {
-  if (zones) return; zones = 1; const add = (f, next) => { const s = document.createElement('script'); s.src = '../meet/' + f; s.onload = next; s.onerror = () => { zones = 0; say('The city list did not load. Check your connection.'); }; document.head.append(s); };
+  if (zones) return; zones = 1; const add = (f, next) => { const s = document.createElement('script'); s.src = '../meet/' + f; s.onload = next; s.onerror = () => { zones = 0; say('The city list did not load. Check your connection.'); lost(); }; document.head.append(s); };
   add('cities.js', () => add('zones.js', () => { zones = 2; clocks(); }));
 }
+// H7: the rules for sentences that change something come in their own file, when the first one is typed.
+function loadSay() {
+  if (sayer) return; sayer = 1; const s = document.createElement('script'); s.src = 'say.js'; s.onload = () => { if (late()) { save(); draw(); } else drawLog(); }; s.onerror = () => { sayer = 0; lost(); }; document.head.append(s);
+}
+const run = x => { back = null; x.a = answer(x.q); x.back = back; return !!back; };
+const late = () => log.filter(x => x.a === WAIT).map(run).some(Boolean);
+// A change that could not be made now must not happen by itself minutes later.
+const lost = () => { for (const x of log) if (x.a === WAIT) x.a = 'A part of this page did not load, so nothing was changed. Check your connection and ask again.'; drawLog(); };
+const logHtml = () => log.map((x, i) => `<div class="qa"><strong>${esc(x.q)}</strong><div>${x.a}</div>${x.back ? `<div class="row"><button class="sec" data-a="undo" data-v="${i}" aria-label="Undo: ${esc(x.q)}">Undo</button></div>` : ''}</div>`).join(''), drawLog = () => { if ($('log')) $('log').innerHTML = logHtml(); };
 // The list arrives late: only the parts that show clocks are drawn again. A full draw() here took away a text shown for copying, or a button under the finger.
 function clocks() {
   const on = document.activeElement, keep = on?.closest?.('#home,#k-zone') && { ...on.dataset }, id = on?.id, typed = ['aq', 'cq'].map(i => [i, $(i)?.value]);
   for (const x of log) if (x.a.includes('Loading clocks…')) x.a = answer(x.q);
+  if (late()) { save(); draw(); }
   if (S.units.length) { $('home').innerHTML = home(); if ($('k-zone')) $('k-zone').innerHTML = '<h2>Guest times</h2>' + K.zone(); }
   for (const [i, v] of typed) if (v && $(i)) $(i).value = v; results();
   if (!on?.isConnected) (id === 'h0' ? headOf('v-home') : id ? $(id) : keep?.a && [...document.querySelectorAll(`#app [data-a="${keep.a}"]`)].find(x => x.dataset.u === keep.u && x.dataset.v === keep.v))?.focus({ preventScroll: true });
@@ -210,9 +221,9 @@ function home() {
   const C = clashes(), F = S.fixes.length, days = [...new Set(E.map(x => x[0]))];
   return `<h2 id="h0">Today, ${nice(today())}</h2>` + (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + (F ? `<p><a href="#fix">${many(F, 'open repair')}</a></p>` : '')
     + (days.length ? '<ul>' + days.map(d => `<li><strong>${d === today() ? 'Today' : nice(d)}</strong>${E.filter(x => x[0] === d).map(x => '<br>' + x[2]).join('')}</li>`).join('') + '</ul>' : '<p>Nothing in the next 7 days. <a href="#turn">Add bookings</a> to fill this page.</p>')
-    + `<h2 class="gap">Ask your workspace</h2><p class="muted">Answers come from your own data by fixed rules, in this browser. This is not an AI model.</p><div class="top"><input type="text" id="aq" maxlength="160" autocomplete="off" placeholder="e.g. Who arrives this week?" aria-label="Ask your workspace"><button data-a="ask">Ask</button></div>`
-    + '<div class="chips">' + ['What do I clean this week?', 'Who arrives this week?', 'Can I write to my guests now?', 'Which rentals are free?', 'How many towels do I need?'].map(q => `<button data-a="askx" data-v="${q}">${q}</button>`).join('') + '</div>'
-    + `<div id="log" role="log">${log.map(x => `<div class="qa"><strong>${esc(x.q)}</strong><div>${x.a}</div></div>`).join('')}</div>`;
+    + `<h2 class="gap">Ask your workspace</h2><p class="muted">Answers come from your own data by fixed rules, in this browser. This is not an AI model. You can also add bookings, guests’ cities and repairs, and tick cleaning steps.</p><div class="top"><input type="text" id="aq" maxlength="160" autocomplete="off" placeholder="e.g. Who arrives this week?" aria-label="Ask your workspace"><button data-a="ask">Ask</button></div>`
+    + '<div class="chips">' + ['What do I clean this week?', 'Who arrives this week?', 'Can I write to my guests now?', 'Which rentals are free?', 'How many towels do I need?'].map(q => `<button data-a="askx" data-v="${q}">${q}</button>`).join('') + '<button data-a="fillq">Add a booking by typing</button></div>'
+    + `<div id="log" role="log">${logHtml()}</div>`;
 }
 const list = (L, no) => L.length ? '<ul>' + L.map(x => `<li>${x}</li>`).join('') + '</ul>' : no;
 // Where a rental's name stands in a question, as a whole word: a rental called 'Ten' is not meant by 'often'.
@@ -226,17 +237,22 @@ function answer(q) {
   if (add) {
     let x = without(add[1], u); x = x.replace(/^\s*(?:(?:for|at|in)\b)?[\s:,-]*|(?:\s+(?:for|at|in))?[\s:,-]*$/gi, '');
     const r = u || (S.units.length === 1 ? S.units[0] : null); if (!r) return 'Which rental? Write for example: add repair ' + esc(name(S.units[0])) + ': shower drips'; if (!x) return 'What is broken? Write for example: add repair ' + esc(name(r)) + ': shower drips';
-    S.fixes.push({ id: S.n++, u: r.id, t: x }); if (!S.tools.includes('fix')) S.tools.push('fix'); return `Added to <a href="#fix">Repairs</a>: ${esc(name(r))}: ${esc(x)}`;
+    const id = S.n++; S.fixes.push({ id, u: r.id, t: x }); back = () => { S.fixes = S.fixes.filter(f => f.id !== id); return 'Undone: the repair is removed.'; }; if (!S.tools.includes('fix')) S.tools.push('fix'); return `Added to <a href="#fix">Repairs</a>: ${esc(name(r))}: ${esc(x)}`;
   }
+  // Sentences that change something (say.js). A question is never one: 'Is my guest from Seoul?' must not set a city.
+  if (/^(?:please )?(?:(?:add|new|log|enter)(?: an?)?(?: new)? (?:booking|stay|reservation|guest)\b(?!['’])|(?:tick|check off|mark)\b)/i.test(q) || !/\?\s*$|^\s*(?:who|what|when|where|which|how|is|are|does|do|can)\b/i.test(q) && /\bguest\b/.test(t) && /\b(?:is|are|lives?|comes?) (?:from|in)\b|^(?:please )?(?:set|change)\b.*\b(?:city|home)\b/.test(t)) { if (window.SAY) return SAY(q, u); loadSay(); return WAIT; }
   if (/repair|broken|fix/.test(t)) return list(S.fixes.filter(f => !u || f.u === u.id).map(f => esc(name(unit(f.u))) + ': ' + esc(f.t)), 'No open repairs.') + '<p class="muted">To add one: add repair ' + esc(name(u || S.units[0])) + ': shower drips</p>';
   if (/towel|sheet|laundry|linen/.test(t)) return K.laundry();
+  const io = /\b(?:what|which) (?:time|hour)\b/.test(t) && /check(?:s|ed|ing)?[- ]?(in|out)s?\b/.exec(t);
+  if (io) return list(S.units.filter(x => !u || x === u).map(x => { const o = io[1] === 'out', b = of(x.id).find(b => (o ? b.e : b.s) >= at0); return esc(name(x)) + ': ' + (o ? 'checkout by ' : 'check-in from ') + hour(hm(x, io[1])) + (b ? ', next on ' + nice(o ? b.e : b.s) : ''); }), '') + '<p class="muted">Rental time. Change it under <a href="#rentals">Rentals</a>.</p>';
+  if (/\bstay(s|ing)?\b|\bsleep(s|ing)?\b/.test(t)) { const [a, z, w] = /\bweek\b/.test(t) || when !== 'in the next 7 days' ? [from, to, when] : [at0, at0, 'tonight']; return list(stays().filter(x => mine(x) && x.b.s <= z && x.b.e > a).map(({ u, b }) => esc(name(u)) + ' · ' + nice(b.s) + ' to ' + nice(b.e) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'Nobody stays ' + (w === 'today' ? 'tonight' : w) + '.'); }
   if (/\bwrite\b|\bmessage|\bcall\b|\btime\b|asleep|awake/.test(t)) return list(stays().filter(x => mine(x) && x.b.g).slice(0, 5).map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), 'No guest has a home city yet. Add it under <a href="#' + (S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools') + '</a>.');
   if (/clean|turnover|check(s|ed|ing)?[- ]?outs?\b|leav/.test(t)) return list(turnovers(30).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (x.same ? ' <span class="tag">Same day</span>' : '')), 'No cleanings ' + when + '.');
   if (/arriv|check(s|ed|ing)?[- ]?in(s|to)?\b|coming|guests?\b/.test(t)) return list(stays().filter(x => mine(x) && inn(x.b.s)).map(({ u, b }) => nice(b.s) + ', ' + hour(hm(u, 'in')) + ' · ' + esc(name(u)) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'No arrivals ' + when + '.');
   if (/free|empty|vacant|available|open/.test(t)) return list(S.units.filter(x => !u || x === u).map(x => { const d = freeDay(x.id); return esc(name(x)) + ': ' + (d ? 'next day without a booking is ' + nice(d) : d === '' ? 'no free day in the next 120 days' : 'no bookings added yet'); }), '');
-  return 'I did not understand that. I can answer about cleanings, arrivals, guest times, free days, laundry and repairs, and I can add a repair: “add repair ' + esc(name(S.units[0])) + ': shower drips”.';
+  return 'I did not understand that. I can answer about cleanings, arrivals, guest times, free days, laundry and repairs, and I can add a repair, a booking or a guest’s city, or tick a cleaning step: “add repair ' + esc(name(S.units[0])) + ': shower drips”.';
 }
-function ask(q) { q = q.trim(); if (!q) { say('Type a question first.'); return; } log = [{ q, a: answer(q) }, ...log].slice(0, 5); $('aq').value = ''; }
+function ask(q) { q = q.trim(); if (!q) { say('Type a question first.'); return; } const x = { q }; run(x); log = [x, ...log].slice(0, 5); $('aq').value = ''; }
 document.addEventListener('keydown', ev => { if (ev.key !== 'Enter' || ev.isComposing) return; if (ev.target.id === 'aq') document.querySelector('[data-a=ask]').click(); if (ev.target.id === 'cq') $('cr').querySelector('button')?.click(); });
 const A = {
   addu() { if (demo) { demo = false; S = own; log = []; } if (view !== 'all') go('rentals'); S.units.push({ id: S.n++, name: '', beds: 1, guests: 2 }); },
@@ -264,6 +280,8 @@ const A = {
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('File made: ' + sum(o) + (demo ? '. The example is not in it.' : '')); return false; },
   usefile() { useFile(); return false; }, nofile() { pend = null; draw(); headOf('v-file').focus({ preventScroll: true }); say('Nothing was changed'); return false; },
   ask() { ask($('aq').value); }, askx(b) { ask(b.dataset.v); },
+  undo(b) { const x = log[+b.dataset.v]; x.a = x.back(); x.back = null; },
+  fillq() { const i = $('aq'), d = n => nice(plus(today(), n)).slice(5); i.value = `add booking ${name(S.units[0])} ${d(7)} to ${d(10)} from Seoul`; i.focus(); loadSay(); loadZones(); say('Change the example, then tap Ask'); return false; },
   wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; log = []; seek = null; pend = null; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
 // One rental on paper: empty boxes, whatever is ticked on the screen. Printing the page itself (Ctrl+P) still prints the page.
 const title = document.title, unpaper = () => { document.documentElement.classList.remove('sheet'); $('paper').textContent = ''; document.title = title; };
@@ -284,7 +302,7 @@ document.addEventListener('click', ev => {
   // The page is drawn again: focus goes back to the same button, or to the new rental's name.
   const d = { ...b.dataset }, box = b.closest('section')?.id; save(); draw();
   const L = [...document.querySelectorAll((box ? '#' + box + ' ' : '') + '[data-a="' + d.a + '"]')], same = L.find(x => x.dataset.v === d.v && x.dataset.u === d.u && x.dataset.k === d.k) || L[0];
-  if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'ask' || d.a === 'askx') $('aq')?.focus({ preventScroll: true });
+  if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'undo') { $('log').tabIndex = -1; $('log').focus({ preventScroll: true }); } else if (d.a === 'ask' || d.a === 'askx') $('aq')?.focus({ preventScroll: true });
   else if (d.a === 'setc') document.querySelector(`[data-a=openc][data-k="${d.k}"][data-u="${d.u}"]${d.s ? `[data-v="${d.s}"]` : ''}`)?.focus({ preventScroll: true });
   else if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
   else (same || (box ? headOf(box) : document.querySelector('[data-a=addu]'))).focus({ preventScroll: true });
