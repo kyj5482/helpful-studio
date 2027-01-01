@@ -17,7 +17,8 @@ function clean(o) {
   const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
   // Lines of a rental that was removed need its name from n (H15); its number is never given to a new rental.
   const gone = {}, lines = L => arr(L).filter(l => { if (!/^\d+ \d{4}-\d\d-\d\d \d\d:\d\d (\d\d:\d\d)?$/.test(l)) return false; const [u, d] = l.split(' '), w = str(o.sent.n?.[u], 60); if (!id(+u) || !date(d) || !ids.has(+u) && !w) return false; if (w) gone[u] = w; return true; }).slice(0, 2000);
-  const t = o.sent; if (t && date(t.d) && t.d <= today()) N.sent = { d: t.d, L: lines(t.L), p: arr(t.p).filter(x => date(x.d) && x.d <= t.d).slice(0, 50).map(x => ({ d: x.d, L: lines(x.L) })), n: gone };
+  const names = n => Object.fromEntries(Object.entries(n || {}).filter(([k, v]) => gone[k] && str(v, 60)).map(([k, v]) => [k, str(v, 60)]));
+  const t = o.sent; if (t && date(t.d) && t.d <= today()) N.sent = { d: t.d, L: lines(t.L), p: arr(t.p).filter(x => date(x.d) && x.d <= t.d).slice(0, 50).map(x => ({ d: x.d, L: lines(x.L), n: names(x.n) })), n: gone };
   N.n = Math.max(0, ...ids, ...fid, ...Object.keys(gone).map(Number)) + 1; return N;
 }
 async function readFile(i) {

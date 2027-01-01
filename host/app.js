@@ -54,12 +54,14 @@ const fixText = () => 'Repairs\n' + S.fixes.map(f => { const u = unit(f.u), d = 
 const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.same ? 'SAME DAY: ' : '') + 'checkout ' + hour(hm(x.u, 'out')) + ', ' + (x.same ? 'the next guest arrives at ' + hour(hm(x.u, 'in')) : x.next ? 'next guest ' + nice(x.next) : 'no next booking yet')).join('\n');
 
 // The cleaner has the plans copied before (H14, H15): S.sent = { d, L } of the last one (its day, its lines 'rental day checkout [check-in on a same-day change]'), p = the plans before it that count too, n = rental names.
+// Each plan has its own n: after a rename the cleaner still knows the old name (H16).
 // Several plans of one day count, with the last one of an earlier day: nobody knows which of today's texts was really sent, so a change against any of them is named.
 const sentL = T => T.map(x => [x.u.id, x.d, hm(x.u, 'out'), x.same ? hm(x.u, 'in') : ''].join(' '));
 const plans = () => S.sent ? [...S.sent.d === today() && S.sent.p || [], S.sent] : [], known = id => unit(+id) ? name(unit(+id)) : S.sent?.n?.[id];
 const diff = P => {
   const T = turnovers(30), N = sentL(T), k = l => l.split(' ', 2).join(' '), M = {};
   for (const l of P.flatMap(x => x.L)) { const [u, d] = l.split(' '), n = known(u); if (d >= today() && n && !N.some(y => k(y) === k(l))) M[k(l)] = [d, 'No cleaning any more: ' + nice(d) + ' · ' + n]; }
+  for (const x of P) for (const i in x.n) { const u = unit(+i); if (u && x.n[i] !== name(u)) M[i + x.n[i]] = ['', 'New name: ' + x.n[i] + ' is now ' + name(u)]; }
   T.forEach((x, i) => { const W = P.filter(y => x.d <= plus(y.d, 30)).map(y => y.L.find(l => k(l) === k(N[i]))); if (W.some(w => w !== N[i])) M[k(N[i])] = [x.d, (W.includes(undefined) ? 'New: ' : 'Changed: ') + turnText([x])]; });
   return Object.values(M).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(x => x[1]);
 };
@@ -97,7 +99,9 @@ const K = {
     return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<div class="row"><input type="text" id="fx" maxlength="160" placeholder="What is broken? e.g. Shower drips" aria-label="What is broken"><button class="sec" data-a="addf">Add repair</button></div>'
       + (S.fixes.length ? '<ul>' + S.fixes.map(f => { const d = freeDay(f.u), g = d === '' && between(unit(f.u)); return `<li class="li"><span><strong>${esc(name(unit(f.u)))}</strong>: ${esc(f.t)}<br><span class="muted">${d ? 'Next day without a booking: ' + nice(d) : d === '' ? 'No free day in the next 120 days' + (g ? '. Between guests: ' + g : '') : 'Add bookings to see a free day'}</span></span><button class="sec" data-a="delf" data-v="${f.id}" aria-label="Done: ${esc(f.t)}">Done</button></li>`; }).join('') + '</ul><div class="row"><button data-a="cpfix">Copy repairs</button></div>' : '<p class="muted">Nothing to repair.</p>');
   } };
-let drawn, draws = 0;
+// A change made outside the plan (calendar file, hours, name) says that the cleaner has an old one: chgd = the changes at the last draw.
+let drawn, draws = 0, chgd = '';
+const redraw = () => { const o = chgd; draw(); return chgd && chgd !== o ? 'The plan for your cleaner changed. Copy it again in the Turnover plan.' : ''; };
 function draw() {
   drawn = today(); draws++; expire(); if (needZones()) loadZones();
   if (!unit(pickU)) pickU = S.units.length ? S.units[0].id : 0;
@@ -106,7 +110,7 @@ function draw() {
   drawNav(); drawUnits(); drawTools(); drawFile(); $('home').innerHTML = S.units.length ? home() : '';
   $('kit').innerHTML = !S.units.length ? '<p class="card">Add a rental first. Your tools use its bookings, beds and city.</p>' + told() : TOOLS.filter(t => S.tools.includes(t[0])).map(([k, t]) => `<section class="card" id="k-${k}"><h2>${t}</h2>${K[k]()}</section>`).join('') || '<p class="card">Pick at least one tool.</p>';
   for (const [i, v] of typed) if (v && $(i)) $(i).value = v;
-  results(); outMin(); show();
+  results(); outMin(); show(); chgd = changes().join();
 }
 const outMin = () => { const s = $('bs')?.value; if ($('be')) $('be').min = s ? plus(s, 1) : ''; }; // the check-out calendar opens at the check-in month
 async function copy(b, t) { if (await copyOr(b, t)) say('Copied'); }
@@ -271,7 +275,7 @@ const A = {
   addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; },
   delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
   cpturn(b) {
-    const T = turnovers(30), P = plans(), G = diff(P), L = sentL(T), p = P.filter(x => x.L.join() !== L.join() || x.d !== today()).map(x => ({ d: x.d, L: x.L })), n = {};
+    const T = turnovers(30), P = plans(), G = diff(P), L = sentL(T), p = P.filter(x => x.d !== today() || diff([x]).length).map(x => ({ d: x.d, L: x.L, n: x.n })), n = {};
     for (const l of [...p.flatMap(x => x.L), ...L]) { const u = l.split(' ')[0]; n[u] = known(u); }
     copy(b, (G.length ? 'Changed since the plan of ' + nice(P[0].d) + ':\n' + G.map(x => '- ' + x).join('\n') + '\n\n' : '') + 'Cleanings, next 30 days\n' + (turnText(T) || 'None')); S.sent = { d: today(), L, p, n }; save(); if ($('chg')) $('chg').textContent = '· in the text for your cleaner:'; return false; },
   cpfix(b) { copy(b, fixText()); return false; },
@@ -315,12 +319,12 @@ document.addEventListener('input', ev => {
   if (i.id === 'cq') results(); if (i.id === 'bs') outMin();
   if (i.dataset.f === 'name') { unit(+i.dataset.u).name = i.value; save(); }
 });
-// Names are used all over the kit: draw it again once the name is finished, without touching the field itself.
+// Names and hours are used all over the kit: draw it again once the field is finished, without touching the field itself.
 // Not while a finger or mouse button is down: the menu would be replaced under it and the tap lost (H10). Safari gives no relatedTarget for links and buttons.
 let press = false; for (const [e, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) addEventListener(e, () => { press = v; }, true);
 document.addEventListener('focusout', ev => {
-  if (ev.target.dataset?.f !== 'name' || ev.relatedTarget?.closest?.('[data-a],a')) return; const n = draws;
-  const f = () => { if (press) setTimeout(f, 50); else if (n === draws && !document.activeElement?.closest?.('#units')) draw(); }; setTimeout(f, 50);
+  if (!ev.target.dataset?.f || ev.relatedTarget?.closest?.('[data-a],a')) return; const n = draws;
+  const f = () => { if (press) setTimeout(f, 50); else if (n === draws && !document.activeElement?.closest?.('#units')) { const t = redraw(); if (t) say(t); } }; setTimeout(f, 50);
 });
 // Open in two tabs: take over what the other one saved, or the last tab to save would wipe the other's work.
 addEventListener('storage', ev => { if (ev.key !== KEY && ev.key !== null) return; if (demo) own = stored(); else { S = stored(); draw(); } });
