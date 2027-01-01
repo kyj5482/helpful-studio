@@ -1,0 +1,29 @@
+// H6: read a saved workspace file. Loaded by app.js only when a file is chosen (size budget, H10). A new stored field must be added to clean() or it is lost here.
+// A file can be damaged or come from someone else: only known fields of the right kind are taken over, never the object itself.
+function clean(o) {
+  if (!o || !Array.isArray(o.units)) return null;
+  const arr = x => Array.isArray(x) ? x.filter(y => y !== null && y !== undefined) : [], str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', id = x => Number.isSafeInteger(x) && x > 0 && x < 1e9, num = x => Math.min(30, Math.max(1, Math.round(+x) || 1));
+  const zone = z => { try { return typeof z === 'string' && /^[\w+\/-]{1,60}$/.test(z) && !!new Intl.DateTimeFormat('en', { timeZone: z }); } catch { return false; } };
+  const date = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && plus(d, 0) === d, time = x => typeof x === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x), N = fresh(), ids = new Set();
+  for (const u of arr(o.units).slice(0, 300)) { if (!id(u.id) || ids.has(u.id)) continue; ids.add(u.id); const v = { id: u.id, name: str(u.name, 60), beds: num(u.beds), guests: num(u.guests) };
+    if (zone(u.z)) { v.z = u.z; v.zn = str(u.zn, 60) || u.z; } for (const k of ['in', 'out']) if (time(u[k])) v[k] = u[k]; N.units.push(v); }
+  for (const b of arr(o.books).slice(0, 9000)) if (ids.has(b.u) && date(b.s) && date(b.e) && b.e > b.s && b.e >= today()) { const v = { u: b.u, s: b.s, e: b.e, src: str(b.src, 80) || 'file' }; if (zone(b.g)) { v.g = b.g; v.gn = str(b.gn, 60) || b.g; } N.books.push(v); }
+  if (Array.isArray(o.tools)) N.tools = TOOLS.map(x => x[0]).filter(k => o.tools.includes(k));
+  for (const k of Object.keys(TPL)) if (typeof o.tpl?.[k] === 'string') N.tpl[k] = o.tpl[k].slice(0, 1500);
+  N.extra = arr(o.extra).map(x => str(x, 120)).filter(Boolean).slice(0, 200);
+  for (const u of ids) { const d = arr(o.done?.[u]).map(x => str(x, 120)).filter(Boolean).slice(0, 300); if (d.length) N.done[u] = d; }
+  const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
+  N.n = Math.max(0, ...ids, ...fid) + 1; return N;
+}
+async function readFile(i) {
+  const no = t => { i.value = ''; say(t); }; let o; if (i.files[0].size > 5e6) return no('This file is too large to be a Host Kit file.');
+  try { o = JSON.parse(await i.files[0].text()); } catch { return no('This is not a Host Kit file. Nothing was changed.'); }
+  i.value = ''; const d = o && o.app === 'host-kit' ? clean(o.data) : null; if (!d) return no('This is not a Host Kit file. Nothing was changed.');
+  if (o.v > 1) return no('This file is from a newer Host Kit. Reload this page, then open it again.');
+  const w = new Date(o.saved); pend = { o: d, when: typeof o.saved === 'string' && !isNaN(w) ? w.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '' };
+  if (!hasData(mine())) return useFile(); draw(); $('v-file').querySelector('[data-a=usefile]').focus();
+}
+function useFile() {
+  const o = pend.o; pend = null; demo = false; own = null; log = []; seek = null; S = o; const kept = save(); if (view !== 'all') go('today');
+  draw(); scrollTo(0, 0); headOf(view === 'all' || !S.units.length ? 'v-units' : 'v-home').focus({ preventScroll: true }); if (kept) say('Opened: ' + sum(S));
+}

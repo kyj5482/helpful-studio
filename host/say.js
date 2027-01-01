@@ -12,7 +12,6 @@ function datesIn(t) {
   R('\\b(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?\\.?,?\\s+(?=@)', ''); return t;
 }
 const DAY = '@(\\d+)-(\\d+)-(\\d+)', real = (y, m, d) => { const s = y + '-' + pad(m) + '-' + pad(d); return m && plus(s, 0) === s ? s : ''; };
-const nicer = s => nice(s) + (s.slice(0, 4) === today().slice(0, 4) ? '' : ', ' + s.slice(0, 4));
 // → { s, e, rest } or { no: why }. Without a year: the first such stay that is not over.
 function stayIn(t) {
   const m = new RegExp('(?:\\b(?:from|on|between)\\s+)?' + DAY + '(?:(?:' + reTo + '|\\s+and\\s+)' + DAY + '|,?\\s*(?:for\\s+)?(\\d{1,2})\\s+nights?\\b)').exec(t);
