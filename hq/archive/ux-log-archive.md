@@ -970,3 +970,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-31 23:15 UTC PRODUCT/W216: a guest says no to a poll with one time, then the organizer looks, 390 + 1000 (LIVE page, simulated API; screenshots read):
   Leak: the page asked 'Does this time work for you?', but the button answered 'None work' and the organizer read 'None of these times'.
   Fix: 'Can’t make it · tap to save', 'Saved ✓ Can’t make it', 'This time does not work for Mina.' Guard: onetime.playwright.js.
+- 2027-01-01 01:10 UTC GROWTH/W218: a converter tab left open until the next days, 390 + 1000 (simulated clock; screenshots read: Korean page 390, clock 1000):
+  Leak: the Korean calculator still showed a day that was over, and 'next day' turned 9 AM into midnight; the world clock converted the day the tab was opened.
+  Fix: the day moves on to today and the time stays; a day the visitor picked is not touched. Guard: nextday.playwright.js.

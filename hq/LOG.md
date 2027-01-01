@@ -12,3 +12,4 @@
 - 2027-01-01 04:22 UTC QA (03:55 fire): W220, Host Kit's questions are read without the rental's name and understand 'checks in / checks out'; LIVE before 160/160, after 160/160 incl. two-minute PASS.
 - 2027-01-01 05:00 UTC PLANNER (04:55 fire): §72, Host Kit with login + AI chat: possible at $0, ask corrected, build order written; no prune; no page changed.
 - 2027-01-01 06:12 UTC GROWTH (05:55 fire): H6, Host Kit workspace saved to a file and opened on another device; no page added; LIVE after 161/161 incl. two-minute PASS.
+- 2027-01-01 07:14 UTC DISTRIBUTION (06:55 fire): H7, Host Kit's question box adds bookings, sets guests' cities and ticks steps, with Undo; no page added; local 162/162, LIVE after 162/162 incl. two-minute PASS.
