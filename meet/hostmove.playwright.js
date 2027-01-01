@@ -11,7 +11,7 @@ const bk = (u, s, e, x) => ({ u, s: '2027-03-' + s, e: '2027-03-' + e, src: 'han
   await p.goto(B + 'host/#turn'); await p.waitForSelector('[data-a=cpturn]');
   const press = async s => { const l = p.locator(s).first(); await l.scrollIntoViewIfNeeded(); const r = await l.boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await p.waitForTimeout(150); await p.mouse.up(); await p.waitForTimeout(100); };
   const txt = s => p.innerText(s), data = () => p.evaluate(() => JSON.parse(localStorage.hs_host)), copied = async () => { await p.evaluate(() => { window.clip = ''; }); await press('[data-a=cpturn]'); return p.evaluate(() => window.clip); }, row = (a, v) => `#k-turn [data-a=${a}][data-v="${v}"]`;
-  let t = await copied(); ok(/^Cleanings, next 30 days\n/.test(t) && !/Changed/.test(t), T + 'first plan: no changes named'); ok(!await p.locator('#chg').count(), T + 'nothing marked');
+  let t = await copied(); ok(/^Cleanings, next 30 days\n/.test(t) && !/Changed/.test(t), T + 'first plan: no changes named'); ok(!await p.locator('[data-chg]').count(), T + 'nothing marked');
 
   // one night longer: now a same-day change
   ok(/Guest from Seoul/.test(await txt('#k-turn')), T + 'the list names the guest city'); await press(row('edb', '2027-03-09 2027-03-12'));
@@ -22,7 +22,7 @@ const bk = (u, s, e, x) => ({ u, s: '2027-03-' + s, e: '2027-03-' + e, src: 'han
   t = await txt('#k-turn'); ok(/Plan changed since you copied it on Wed, Mar 10/.test(t) && /No cleaning any more: Fri, Mar 12 · Beach Loft/.test(t) && /New: Sat, Mar 13 · Beach Loft · SAME DAY/.test(t), T + 'the page names both changes'); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${S}/hostmove-${w}-changed.png` });
   await press('#nav a[href="#today"]'); ok(/Plan changed/.test(await txt('#home')), T + 'Today says so too'); await press('#nav a[href="#turn"]');
   t = await copied(); ok(/^Changed since the plan of Wed, Mar 10:\n- No cleaning any more: Fri, Mar 12 · Beach Loft\n- New: Sat, Mar 13 [^\n]+\n\nCleanings, next 30 days\n/.test(t), T + 'the copied text starts with them: ' + t.split('\n').slice(0, 3).join(' | ')); ok(await copied() === t, T + 'copied twice: same text');
-  await p.reload(); await p.waitForSelector('[data-a=cpturn]'); ok(!await p.locator('#chg').count(), T + 'told once, quiet after that');
+  await p.reload(); await p.waitForSelector('[data-a=cpturn]'); ok(!await p.locator('[data-chg]').count(), T + 'told once, quiet after that');
 
   // keep the old dates, wrong dates, other view
   await press(row('edb', '2027-03-14 2027-03-18')); await press('[data-a=noed]'); ok(await p.inputValue('#be') === '' && (await data()).books.some(x => x.e === '2027-03-18'), T + 'Keep the old dates');
