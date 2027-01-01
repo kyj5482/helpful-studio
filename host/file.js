@@ -43,8 +43,15 @@ function saveFile() {
 const title = document.title, unpaper = () => { document.documentElement.classList.remove('sheet'); $('paper').textContent = ''; document.title = title; };
 function printList() {
   const u = unit(pickU);
-  if (!window.print) return say('This browser cannot print. Copy the checklist instead.');
-  $('paper').innerHTML = `<h1>${esc(name(u))}</h1><p>Cleaning checklist · ${many(u.beds, 'bed')} · ${many(u.guests, 'guest')}</p><p class="fill"><span>Date</span><span>Cleaned by</span></p><ul>${checklist(u).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="fill"><span>Damage or missing items</span></p><p class="fill"><span></span></p>`;
-  document.title = name(u) + ' cleaning checklist'; document.documentElement.classList.add('sheet'); $('msg').textContent = ''; print();
+  onPaper(name(u) + ' cleaning checklist', `<h1>${esc(name(u))}</h1><p>Cleaning checklist · ${many(u.beds, 'bed')} · ${many(u.guests, 'guest')}</p><p class="fill"><span>Date</span><span>Cleaned by</span></p><ul>${checklist(u).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="fill"><span>Damage or missing items</span></p><p class="fill"><span></span></p>`);
+}
+// The turnover plan on paper (H22): every cleaning of the next 30 days, week by week, with an empty box.
+function printPlan() {
+  const T = turnovers(30);
+  onPaper('Turnover plan ' + today(), `<h1>Turnover plan</h1><p>${nice(today())} to ${nice(plus(today(), 30))} · ${many(T.length, 'cleaning')}</p>` + weeks(T, x => `<li>${esc(turnText([x]))}${ck(x.u) ? ' · ' + esc(label(ck(x.u))) : ''}</li>`));
+}
+function onPaper(t, h) {
+  if (!window.print) return say('This browser cannot print. Copy the text instead.');
+  $('paper').innerHTML = h; document.title = t; document.documentElement.classList.add('sheet'); $('msg').textContent = ''; print();
 }
 addEventListener('afterprint', unpaper);
