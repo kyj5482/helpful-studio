@@ -979,3 +979,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2027-01-01 03:30 UTC PRODUCT/H5: a host with guests abroad, 390 + 1000 (simulated clock; local screenshots read):
   Leak: one long page; nothing said what time check-in is for a guest in Seoul, or when to write to them.
   Fix: a menu with one view at a time, 'Today', guest times and questions over the same data. Left: on a phone the menu scrolls sideways. Guard: hostwork.playwright.js.
+- 2027-01-01 04:22 UTC QA/W220: a host asks about a rental called 'Guest House' or 'Clean Cabin', 390 + 1000 (simulated clock):
+  Leak: 'When is Guest House free?' listed arrivals, 'Who arrives at Clean Cabin?' listed cleanings, 'Who checks out this week?' was not understood.
+  Fix: the name only says which rental; the other words pick the answer. Guard: hostwork.playwright.js.

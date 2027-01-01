@@ -1,4 +1,3 @@
-- 2026-12-31 19:11 UTC QA (18:55 fire): W213, API write limits count one IPv6 /64 as one sender; new live limit check; LIVE 155/155 before, LIVE after 155/155 incl. two-minute PASS.
 - 2026-12-31 20:00 UTC PLANNER (19:55 fire): short check, no new evidence, §71 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2026-12-31 21:15 UTC GROWTH (20:55 fire): W214, an organizer who opens a guest's own link is told whose it is and that saving answers for that guest; no page added; LIVE after 156/156 incl. two-minute PASS.
 - 2026-12-31 22:15 UTC DISTRIBUTION (21:55 fire): W215, a poll with one time asks 'Does this time work for you?' and guests see how to say no before pressing Save; no page added; LIVE after 157/157 incl. two-minute PASS.
@@ -14,3 +13,4 @@
 - 2027-01-01 08:16 UTC PRODUCT (07:55 fire): H10, Host Kit for a new host: next step after a rental, far bookings named, slow menu press works; no page added; local 163/163, LIVE after 163/163 incl. two-minute PASS.
 - 2027-01-01 09:18 UTC QA (08:55 fire): H11, Host Kit with calendar files for two rentals: same file twice is pointed out, a lost guest city is said, messages use the screen width; no page added; LIVE before 163/163, local 164/164, LIVE after 163/164: the one failure was the new test itself (it tapped the menu while the chosen file was still being read; happened again in 1 of 6 runs at once), fixed, then 6 of 6 PASS LIVE at once; two-minute PASS.
 - 2027-01-01 09:56 UTC PLANNER (09:55 fire): short check, no new evidence, §72 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
+- 2027-01-01 11:14 UTC GROWTH (10:55 fire): H12, Host Kit, one week of use: hours in the cleaner's plan, repairs to copy, hours between guests at a full rental, notices let taps through; no page added; local 165/165, LIVE after 165/165 incl. two-minute PASS.
