@@ -11,7 +11,9 @@ function clean(o) {
   if (Array.isArray(o.tools)) N.tools = TOOLS.map(x => x[0]).filter(k => o.tools.includes(k));
   for (const k of Object.keys(TPL)) if (typeof o.tpl?.[k] === 'string') N.tpl[k] = o.tpl[k].slice(0, 1500);
   N.extra = arr(o.extra).map(x => str(x, 120)).filter(Boolean).slice(0, 200);
-  for (const u of ids) { const d = arr(o.done?.[u]).map(x => str(x, 120)).filter(Boolean).slice(0, 300); if (d.length) N.done[u] = d; }
+  for (const u of ids) { const d = arr(o.done?.[u]).map(x => str(x, 120)).filter(Boolean).slice(0, 300); if (!d.length) continue;
+    // Ticks of a cleaning that is over stay out (H13); arr(o.books) still has the stays that ended since the file was saved.
+    const on = date(o.on?.[u]) && o.on[u] < today() ? o.on[u] : today(); if (!arr(o.books).some(b => b.u === u && date(b.e) && b.e > on && b.e <= today())) { N.done[u] = d; N.on[u] = on; } }
   const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
   N.n = Math.max(0, ...ids, ...fid) + 1; return N;
 }
