@@ -376,3 +376,4 @@
 - 2026-12-31 16:13 UTC GROWTH (15:55 fire): W210, a second one-tap email link says that the earlier yes stays; no page added; local 153/153, LIVE after 152/153 incl. two-minute PASS (hubdst: connection dropped, PASS alone).
 - 2026-12-31 17:18 UTC DISTRIBUTION (16:55 fire): W211, the organizer can type in several guests' answers without losing the first; no page added; LIVE after 153/154 incl. two-minute PASS (fits: 13.6 ms under load, 2.2–2.5 ms alone, PASS).
 - 2026-12-31 18:17 UTC PRODUCT (17:55 fire): W212, a poll for later today starts at the next hour; no page added; local 155/155, LIVE after 155/155 incl. two-minute PASS.
+- 2026-12-31 19:11 UTC QA (18:55 fire): W213, API write limits count one IPv6 /64 as one sender; new live limit check; LIVE 155/155 before, LIVE after 155/155 incl. two-minute PASS.
