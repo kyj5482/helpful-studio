@@ -32,7 +32,7 @@ const ics = (id, ...x) => ({ name: 'a.ics', mimeType: 'text/calendar', buffer: B
   // typed booking
   await btn('#k-turn', 'Studio B'); await p.fill('#bs', '2027-01-20'); await p.fill('#be', '2027-01-19'); await btn('#kit', 'Add booking'); ok(/after check-in/.test(await p.innerText('#msg')), w + ' wrong dates are explained'); await p.fill('#be', '2027-01-22'); await btn('#kit', 'Add booking'); ok(/Fri, Jan 22 · Studio B/.test(await kit()), w + ' typed booking');
   // H2: a mistake in a typed booking, dates kept while choosing the rental, linked calendars, cancellations
-  await btn('#kit', 'Remove'); ok(!/Jan 22/.test(await kit()) && /3 cleanings/.test(await kit()), w + ' one typed booking can be removed, the rest stays');
+  await btn('#kit', 'Remove'); ok(/Jan 22/.test(await kit()), w + ' Remove asks first (H14)'); await btn('#kit', 'Remove?'); ok(!/Jan 22/.test(await kit()) && /3 cleanings/.test(await kit()), w + ' one typed booking can be removed, the rest stays');
   await p.fill('#bs', '2027-01-20'); await p.fill('#be', '2027-01-22'); await btn('#k-turn', 'Loft <b>A</b>'); ok(await p.inputValue('#bs') === '2027-01-20' && await p.inputValue('#be') === '2027-01-22', w + ' typed dates stay when a rental is chosen'); await btn('#k-turn', 'Studio B'); await btn('#kit', 'Add booking'); ok(await p.inputValue('#bs') === '', w + ' the fields are empty after adding');
   await p.fill('#bs', '2027-01-02'); await p.fill('#be', '2027-01-05'); await btn('#kit', 'Add booking'); ok(/already over/.test(await p.innerText('#msg')), w + ' a past stay is refused with a reason'); await p.fill('#bs', ''); await p.fill('#be', '');
   const before = await p.evaluate(() => localStorage.getItem('hs_host'));
