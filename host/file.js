@@ -1,4 +1,4 @@
-// H6: read a saved workspace file. Loaded by app.js only when a file is chosen (size budget, H10). A new stored field must be added to clean() or it is lost here.
+// H6: save to a file, read a saved workspace file. Loaded by app.js only when a file is chosen (size budget, H10). A new stored field must be added to clean() or it is lost here.
 // A file can be damaged or come from someone else: only known fields of the right kind are taken over, never the object itself.
 function clean(o) {
   if (!o || !Array.isArray(o.units)) return null;
@@ -15,6 +15,7 @@ function clean(o) {
     // Ticks of a cleaning that is over stay out (H13); arr(o.books) still has the stays that ended since the file was saved.
     const on = date(o.on?.[u]) && o.on[u] < today() ? o.on[u] : today(); if (!arr(o.books).some(b => b.u === u && date(b.e) && b.e > on && b.e <= today())) { N.done[u] = d; N.on[u] = on; } }
   const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
+  const t = o.sent; if (t && date(t.d) && t.d <= today()) N.sent = { d: t.d, c: str(t.c, 9000), L: arr(t.L).filter(l => /^\d+ \d{4}-\d\d-\d\d \d\d:\d\d (\d\d:\d\d)?$/.test(l) && ids.has(+l.split(' ')[0]) && date(l.split(' ')[1])).slice(0, 2000) };
   N.n = Math.max(0, ...ids, ...fid) + 1; return N;
 }
 async function readFile(i) {
@@ -28,4 +29,8 @@ async function readFile(i) {
 function useFile() {
   const o = pend.o; pend = null; demo = false; own = null; log = []; seek = null; S = o; const kept = save(); if (view !== 'all') go('today');
   draw(); scrollTo(0, 0); headOf(view === 'all' || !S.units.length ? 'v-units' : 'v-home').focus({ preventScroll: true }); if (kept) say('Opened: ' + sum(S));
+}
+function saveFile() {
+  const a = document.createElement('a'), o = mine(); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'host-kit', v: 1, saved: new Date().toISOString(), data: o })], { type: 'application/json' })); a.download = 'host-kit-' + today() + '.json';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('File made: ' + sum(o) + (demo ? '. The example is not in it.' : ''));
 }

@@ -12,8 +12,8 @@ const TOOLS = [['turn', 'Turnover plan', 'Who checks out when, and which cleanin
 const TPL = { 'Check-in': 'Hi [guest name], welcome to {rental}! Check-in starts at {checkin}. I will send the door code separately. Any questions, just reply here.',
   'Checkout': 'Hi [guest name], a quick reminder that checkout at {rental} is at {checkout} tomorrow. Please lock the door when you leave. Thank you for staying!',
   'Problem': 'Hi [guest name], thank you for telling me, and I am sorry about this. I am on it and will update you by [time].', 'Review': 'Hi [guest name], thank you for staying at {rental}. If you have a minute, an honest review helps us a lot.' };
-const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean', 'zone'], tpl: {}, extra: [], done: {}, on: {}, fixes: [], n: 1 });
-let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false, own = null;
+const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean', 'zone'], tpl: {}, extra: [], done: {}, on: {}, fixes: [], sent: null, n: 1 });
+let S = fresh(), ed = null, pickU = 0, pickT = 'Check-in', demo = false, own = null;
 const stored = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) return { ...fresh(), ...o }; } catch { } return fresh(); };
 S = stored();
 const save = () => { if (demo) return true; try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { say('This browser did not save your changes. They are gone when you close the page.'); } };
@@ -53,6 +53,15 @@ const between = u => { const x = turnovers(120).find(x => x.u === u && x.same &&
 const fixText = () => 'Repairs\n' + S.fixes.map(f => { const u = unit(f.u), d = freeDay(f.u), g = d === '' && between(u); return name(u) + ' · ' + f.t + (d ? ' · free on ' + nice(d) : g ? ' · ' + g + ', between guests' : ''); }).join('\n');
 const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.same ? 'SAME DAY: ' : '') + 'checkout ' + hour(hm(x.u, 'out')) + ', ' + (x.same ? 'the next guest arrives at ' + hour(hm(x.u, 'in')) : x.next ? 'next guest ' + nice(x.next) : 'no next booking yet')).join('\n');
 
+// The cleaner has the plan that was copied last (H14): S.sent = its day, its lines 'rental day checkout [check-in on a same-day change]' and the changes it named.
+const sentL = T => T.map(x => [x.u.id, x.d, hm(x.u, 'out'), x.same ? hm(x.u, 'in') : ''].join(' '));
+const changes = () => {
+  const o = S.sent, out = []; if (!o) return out; const T = turnovers(30), N = sentL(T), k = l => l.split(' ', 2).join(' ');
+  for (const l of o.L) { const [u, d] = l.split(' '); if (d >= today() && unit(+u) && !N.some(n => k(n) === k(l))) out.push([d, 'No cleaning any more: ' + nice(d) + ' · ' + name(unit(+u))]); }
+  T.forEach((x, i) => { const w = o.L.find(l => k(l) === k(N[i])); if (x.d <= plus(o.d, 30) && w !== N[i]) out.push([x.d, (w ? 'Changed: ' : 'New: ') + turnText([x])]); });
+  return out.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0).map(x => x[1]);
+};
+
 const chips = (a, list, on) => '<div class="chips">' + list.map(([v, l]) => `<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(l)}</button>`).join('') + '</div>';
 const step = (u, k, l) => `<span class="st">${l} <button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="-1" aria-label="Fewer ${l.toLowerCase()} at ${esc(name(u))}">−</button><output>${u[k]}</output><button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="1" aria-label="More ${l.toLowerCase()} at ${esc(name(u))}">+</button></span>`;
 function drawUnits() {
@@ -63,13 +72,14 @@ function drawUnits() {
 const drawTools = () => { $('tools').innerHTML = TOOLS.map(([k, t, d]) => `<button class="tool" data-a="tool" data-v="${k}" aria-pressed="${S.tools.includes(k)}"><b>${t}</b><small>${d}</small></button>`).join(''); };
 const K = {
   turn() {
-    const T = turnovers(30), C = clashes(), D = twins(), H = S.books.filter(b => b.src === 'hand'), same = T.filter(x => x.same).length;
+    const T = turnovers(30), C = clashes(), D = twins(), H = S.books.filter(b => b.src === 'hand'), same = T.filter(x => x.same).length, G = changes(), cp = '<div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>'; if (ed && !H.some(b => twin(b, ed))) ed = null;
     return (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + same2()
       + (D.length ? `<p class="muted">Same dates in two calendars, counted once: ${D.map(esc).join(', ')}. This is normal if your booking sites are linked. If they are not, check for a double booking.</p>` : '')
-      + (T.length ? `<p><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? `<span class="tag">Same day</span> <span class="muted">${gap(x.u)}</span>` : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul><div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>' : `<p>No check-outs in the next 30 days.${ahead('out') || ' Add bookings below.'}</p>`)
+      + (G.length ? `<p><span class="tag">Plan changed</span> <span id="chg">since you copied it on ${nice(S.sent.d)}. Copy it again for your cleaner:</span></p>${list(G.map(esc))}` : '')
+      + (T.length ? `<p${G.length ? ' class="gap"' : ''}><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? `<span class="tag">Same day</span> <span class="muted">${gap(x.u)}</span>` : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul>' + cp : `<p>No check-outs in the next 30 days.${ahead('out') || ' Add bookings below.'}</p>` + (G.length ? cp : ''))
       + '<h3>Add bookings</h3>' + S.units.map(u => `<div class="unit"><strong>${esc(name(u))}</strong> <span class="muted">${many(of(u.id).length, 'booking')}</span><div class="row"><label class="file sec">Choose .ics file<input type="file" accept=".ics,text/calendar" data-u="${u.id}" aria-label="Calendar file for ${esc(name(u))}"></label>${of(u.id).length ? `<button class="sec" data-a="clrb" data-u="${u.id}" aria-label="Clear bookings of ${esc(name(u))}">Clear</button>` : ''}</div></div>`).join('')
-      + '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row"><button class="sec" data-a="addb">Add booking</button></div>'
-      + (H.length ? '<ul>' + H.map(b => { const t = name(unit(b.u)) + ', ' + nice(b.s) + ' to ' + nice(b.e); return `<li class="li"><span>${esc(t)}</span><button class="sec" data-a="delb" data-u="${b.u}" data-v="${b.s} ${b.e}" aria-label="Remove booking: ${esc(t)}">Remove</button></li>`; }).join('') + '</ul>' : '');
+      + (ed ? `<h3 id="edh" tabindex="-1">New dates</h3><p>${esc(name(unit(ed.u)))}, now ${nice(ed.s)} to ${nice(ed.e)}</p>` : '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU)) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row">' + (ed ? '<button data-a="addb">Save new dates</button><button class="sec" data-a="noed">Keep the old dates</button>' : '<button class="sec" data-a="addb">Add booking</button>') + '</div>'
+      + (H.length ? '<ul>' + H.map(b => { const t = name(unit(b.u)) + ', ' + nice(b.s) + ' to ' + nice(b.e), at = `data-u="${b.u}" data-v="${b.s} ${b.e}" aria-label=`; return `<li class="li"><span>${esc(t)}${b.gn ? '<br><span class="muted">Guest from ' + esc(b.gn) + '</span>' : ''}</span><span class="two2"><button class="sec" data-a="edb" ${at}"Change dates: ${esc(t)}">Change</button><button class="sec" data-a="delb" ${at}"Remove booking: ${esc(t)}">Remove</button></span></li>`; }).join('') + '</ul>' : '');
   },
   clean() { const u = unit(pickU); return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<ul>' + checklist(u).map(t => `<li><label class="ck"><input type="checkbox" data-u="${u.id}" data-t="${esc(t)}"${(S.done[u.id] || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('') + '</ul><p class="muted" id="tk">' + tickNote(u) + '</p><div class="row"><input type="text" id="ex" maxlength="120" placeholder="Your own step, e.g. Water the plants" aria-label="Your own step"><button class="sec" data-a="addx">Add step</button>' + (S.extra.length ? '<button class="sec" data-a="clrx">Remove my steps</button>' : '') + '<button class="sec" data-a="untick">Untick all</button><button data-a="cpclean">Copy checklist</button><button class="sec" data-a="prclean">Print this checklist</button></div>'; },
   laundry() {
@@ -113,7 +123,7 @@ function show() {
   $('demobar').innerHTML = demo && !units ? '<strong>This is an example.</strong> Changes are not saved. <button class="sec" data-a="demo">Clear the example</button>' : ''; $('demobar').hidden = !demo || units; $('intro').hidden = !none && !all;
   const a = $('nav').querySelector('[aria-current]'); $('nav').scrollLeft = a.offsetLeft - 60;
 }
-addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v === view) return; view = v; seek = null; draw(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v === view) return; view = v; seek = null; noEd(); draw(); scrollTo(0, 0); });
 
 // ---- Time zones: the city list and clock rules of the world clock, loaded only when a city is used.
 const needZones = () => S.units.some(u => u.z) || S.books.some(b => b.g);
@@ -189,7 +199,7 @@ function drawFile() {
 }
 // Reading a file is in file.js (a saved workspace: clean, readFile, useFile) and ics.js (a calendar: readCal), loaded when one is chosen (size budget).
 function openFile(i, src, f) {
-  if (window[f]) return window[f](i); const e = document.createElement('script'); e.src = src; e.onload = () => window[f](i); e.onerror = () => { i.value = ''; say('A part of this page did not load, so nothing was changed. Check your connection and choose the file again.'); }; document.head.append(e);
+  if (window[f]) return window[f](i); const e = document.createElement('script'); e.src = src; e.onload = () => window[f](i); e.onerror = () => { i.value = ''; say('A part of this page did not load, so nothing was changed. Check your connection and try again.'); }; document.head.append(e);
 }
 
 // ---- Today: what all tools say about the next 7 days.
@@ -197,7 +207,7 @@ function home() {
   const end = plus(today(), 7), E = turnovers(7).map(x => [x.d, 0, `Clean <a href="#turn">${esc(name(x.u))}</a> ${x.same ? '<span class="tag">Same day</span>' : ''}`])
     .concat(stays().filter(x => x.b.s >= today() && x.b.s <= end).map(({ u, b }) => [b.s, 1, `Guest arrives at <a href="#zone">${esc(name(u))}</a>, ${hour(hm(u, 'in'))}` + (b.g && zones === 2 ? ` <span class="muted">(${at(arrives(u, b), b.g)} in ${esc(b.gn)})</span>` : '')])).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]);
   const C = clashes(), F = S.fixes.length, days = [...new Set(E.map(x => x[0]))];
-  return `<h2 id="h0">Today, ${nice(today())}</h2>` + (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + same2() + (F ? `<p><a href="#fix">${many(F, 'open repair')}</a></p>` : '')
+  return `<h2 id="h0">Today, ${nice(today())}</h2>` + (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + same2() + (changes().length ? '<p><span class="tag">Plan changed</span> <a href="#turn">Copy it again for your cleaner</a></p>' : '') + (F ? `<p><a href="#fix">${many(F, 'open repair')}</a></p>` : '')
     + (days.length ? '<ul>' + days.map(d => `<li><strong>${d === today() ? 'Today' : nice(d)}</strong>${E.filter(x => x[0] === d).map(x => '<br>' + x[2]).join('')}</li>`).join('') + '</ul>' : `<p>Nothing in the next 7 days.${ahead() || ' <a href="#turn">Add bookings</a> to fill this page.'}</p>`)
     + `<h2 class="gap">Ask your workspace</h2><p class="muted">Answers come from your own data by fixed rules, in this browser. This is not an AI model. You can also add bookings, guests’ cities and repairs, and tick cleaning steps.</p><div class="top"><input type="text" id="aq" maxlength="160" autocomplete="off" placeholder="e.g. Who arrives this week?" aria-label="Ask your workspace"><button data-a="ask">Ask</button></div>`
     + '<div class="chips">' + ['What do I clean this week?', 'Who arrives this week?', 'Can I write to my guests now?', 'Which rentals are free?', 'How many towels do I need?'].map(q => `<button data-a="askx" data-v="${q}">${q}</button>`).join('') + '<button data-a="fillq">Add a booking by typing</button></div>'
@@ -219,6 +229,7 @@ function answer(q) {
   }
   // Sentences that change something (say.js). A question is never one: 'Is my guest from Seoul?' must not set a city.
   if (/^(?:please )?(?:(?:add|new|log|enter)(?: an?)?(?: new)? (?:booking|stay|reservation|guest)\b(?!['’])|(?:tick|check off|mark)\b)/i.test(q) || !/\?\s*$|^\s*(?:who|what|when|where|which|how|is|are|does|do|can)\b/i.test(q) && /\bguest\b/.test(t) && /\b(?:is|are|lives?|comes?) (?:from|in)\b|^(?:please )?(?:set|change)\b.*\b(?:city|home)\b/.test(t)) { if (window.SAY) return SAY(q, u); loadSay(); return WAIT; }
+  if (/\b(?:cancel|extend|move|change|remove|delete)/.test(t) && /book|stay|guest|night|date|reserv/.test(t)) return 'I cannot do that by typing. Use Change or Remove next to the booking in the <a href="#turn">Turnover plan</a>. Bookings from a calendar file: change them on the booking site, then choose a new file.';
   if (/repair|broken|fix/.test(t)) return list(S.fixes.filter(f => !u || f.u === u.id).map(f => esc(name(unit(f.u))) + ': ' + esc(f.t)), 'No open repairs.') + '<p class="muted">To add one: add repair ' + esc(name(u || S.units[0])) + ': shower drips</p>';
   if (/towel|sheet|laundry|linen/.test(t)) return K.laundry();
   const io = /\b(?:what|which) (?:time|hour)\b/.test(t) && /check(?:s|ed|ing)?[- ]?(in|out)s?\b/.exec(t);
@@ -232,6 +243,7 @@ function answer(q) {
 }
 function ask(q) { q = q.trim(); if (!q) { say('Type a question first.'); return; } const x = { q }; run(x); log = [x, ...log].slice(0, 5); $('aq').value = ''; }
 document.addEventListener('keydown', ev => { if (ev.key !== 'Enter' || ev.isComposing) return; if (ev.target.id === 'aq') document.querySelector('[data-a=ask]').click(); if (ev.target.id === 'cq') $('cr').querySelector('button')?.click(); });
+const noEd = () => { if (ed) { ed = null; if ($('bs')) $('bs').value = $('be').value = ''; } };
 const A = {
   addu() { if (demo) { demo = false; S = own; log = []; } if (view !== 'all') go('rentals'); S.units.push({ id: S.n++, name: '', beds: 1, guests: 2 }); },
   demo() { log = []; if (demo) { demo = false; S = own; } else { own = S; demo = true; example(); say('This is an example. Nothing is saved.'); } },
@@ -241,23 +253,28 @@ const A = {
   tool(b) { const v = b.dataset.v; if (!S.tools.includes(v) && view !== 'all' && view !== 'tools') go(v); S.tools = S.tools.includes(v) ? S.tools.filter(x => x !== v) : [...S.tools, v]; },
   pu(b) { pickU = +b.dataset.v; }, pt(b) { pickT = b.dataset.v; },
   addb() { const s = $('bs').value, e = $('be').value; if (!s || !e || e <= s) { say(!s || !e ? 'Pick both dates.' : 'Check-out must be after check-in.'); return false; }
-    if (e < today()) { say('That stay is already over.'); return false; } if (S.books.some(b => twin(b, { u: pickU, s, e }))) { say('These dates are already in the plan.'); return false; }
+    if (e < today()) { say('That stay is already over.'); return false; }
+    if (ed && twin(ed, { u: ed.u, s, e })) { noEd(); say('The dates stay as they were'); return; } if (ed) pickU = ed.u; if (S.books.some(b => twin(b, { u: pickU, s, e }))) { say('These dates are already in the plan.'); return false; }
+    // The same guest with other dates (H14): the home city stays.
+    if (ed) { const b = S.books.find(b => b.src === 'hand' && twin(b, ed)), g = b.gn; b.s = s; b.e = e; noEd(); say('Dates changed' + (g ? '. Guest still from ' + g : '')); return; }
     S.books.push({ u: pickU, s, e, src: 'hand' }); $('bs').value = $('be').value = ''; say('Booking added'); },
-  delb(b) { const [s, e] = b.dataset.v.split(' '); S.books = S.books.filter(x => x.src !== 'hand' || !twin(x, { u: +b.dataset.u, s, e })); say('Booking removed'); },
+  edb(b) { const [s, e] = b.dataset.v.split(' '); ed = { u: +b.dataset.u, s, e }; $('bs').value = s; $('be').value = e; }, noed() { noEd(); },
+  delb(b) { if (!twice(b, 'Remove?')) return false; const [s, e] = b.dataset.v.split(' '); S.books = S.books.filter(x => x.src !== 'hand' || !twin(x, { u: +b.dataset.u, s, e })); say('Booking removed'); },
   clrb(b) { if (!twice(b, 'Clear all?')) return false; S.books = S.books.filter(x => x.u !== +b.dataset.u); },
   addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); $('ex').value = ''; }, clrx() { S.extra = []; }, untick() { delete S.done[pickU]; delete S.on[pickU]; },
   addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; },
   delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
-  cpturn(b) { copy(b, 'Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
+  cpturn(b) {
+    // Copied twice on one day: the second text names the same changes, the first may never have been sent.
+    const T = turnovers(30), G = changes(), d = today(), c = G.length ? 'Changed since the plan of ' + nice(S.sent.d) + ':\n' + G.map(x => '- ' + x).join('\n') + '\n\n' : S.sent?.d === d ? S.sent.c : '';
+    copy(b, c + 'Cleanings, next 30 days\n' + (turnText(T) || 'None')); S.sent = { d, L: sentL(T), c }; save(); if ($('chg')) $('chg').textContent = '· in the text for your cleaner:'; return false; },
   cpfix(b) { copy(b, fixText()); return false; },
   cpclean(b) { const u = unit(pickU); copy(b, name(u) + '\n' + checklist(u).map(t => '- ' + t).join('\n')); return false; },
   prclean() { paper(unit(pickU)); return false; },
   cpmsg(b) { copy(b, fill($('tx').value, unit(pickU))); return false; },
   setc(b) { const f = seek, z = b.dataset.v, n = b.dataset.n; seek = null; if (f.t === 'u') { const u = unit(f.u); u.z = z; u.zn = n; } else for (const x of S.books) if (twin(x, f)) { x.g = z; x.gn = n; } say(n + ' saved'); },
   openc(b) { const [s, e] = (b.dataset.v || '').split(' '); const f = { t: b.dataset.k, u: +b.dataset.u, s, e }; seek = sameSeek(f) ? null : f; loadZones(); if ($('cq')) $('cq').value = ''; },
-  savefile() {
-    const a = document.createElement('a'), o = mine(); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'host-kit', v: 1, saved: new Date().toISOString(), data: o })], { type: 'application/json' })); a.download = 'host-kit-' + today() + '.json';
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('File made: ' + sum(o) + (demo ? '. The example is not in it.' : '')); return false; },
+  savefile(b) { openFile(b, 'file.js', 'saveFile'); return false; },
   usefile() { useFile(); return false; }, nofile() { pend = null; draw(); headOf('v-file').focus({ preventScroll: true }); say('Nothing was changed'); return false; },
   ask() { ask($('aq').value); }, askx(b) { ask(b.dataset.v); },
   undo(b) { const x = log[+b.dataset.v]; x.a = x.back(); x.back = null; },
@@ -282,7 +299,7 @@ document.addEventListener('click', ev => {
   // The page is drawn again: focus goes back to the same button, or to the new rental's name.
   const d = { ...b.dataset }, box = b.closest('section')?.id; save(); draw();
   const L = [...document.querySelectorAll((box ? '#' + box + ' ' : '') + '[data-a="' + d.a + '"]')], same = L.find(x => x.dataset.v === d.v && x.dataset.u === d.u && x.dataset.k === d.k) || L[0];
-  if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'undo') { $('log').tabIndex = -1; $('log').focus({ preventScroll: true }); } else if (d.a === 'ask' || d.a === 'askx') $('aq')?.focus({ preventScroll: true });
+  if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'edb') { $('edh').focus({ preventScroll: true }); $('edh').scrollIntoView({ block: 'center' }); } else if (d.a === 'undo') { $('log').tabIndex = -1; $('log').focus({ preventScroll: true }); } else if (d.a === 'ask' || d.a === 'askx') $('aq')?.focus({ preventScroll: true });
   else if (d.a === 'setc') document.querySelector(`[data-a=openc][data-k="${d.k}"][data-u="${d.u}"]${d.s ? `[data-v="${d.s}"]` : ''}`)?.focus({ preventScroll: true });
   else if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
   else (same || (box ? headOf(box) : document.querySelector('[data-a=addu]'))).focus({ preventScroll: true });
