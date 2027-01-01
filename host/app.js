@@ -23,24 +23,6 @@ const name = u => u.name.trim() || 'Rental ' + (S.units.indexOf(u) + 1), unit = 
 const of = id => S.books.filter((b, i, L) => b.u === id && L.findIndex(x => twin(x, b)) === i).sort((a, b) => a.s < b.s ? -1 : 1);
 const twins = () => S.books.filter((b, i, L) => L.findIndex(x => twin(x, b)) !== i).filter((b, i, L) => L.findIndex(x => twin(x, b)) === i).map(b => name(unit(b.u)) + ': ' + nice(b.s));
 
-// Calendar file → bookings. Long lines are folded (RFC 5545), a day-only DTEND is the check-out day. Blocked days are not stays.
-function readIcs(txt) {
-  const L = txt.replace(/\r?\n[ \t]/g, '').split(/\r?\n/), out = []; let ev = null, src = 'file', skipped = 0;
-  const day = l => { const v = l.slice(l.indexOf(':') + 1).trim(), m = /^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)(Z?))?$/.exec(v); if (!m) return null;
-    return m[7] ? iso(new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]))) : m[1] + '-' + m[2] + '-' + m[3]; };
-  for (const l of L) {
-    if (/^PRODID/i.test(l)) src = l.slice(l.indexOf(':') + 1).trim().slice(0, 80);
-    else if (/^BEGIN:VEVENT/i.test(l)) ev = {};
-    else if (!ev) continue;
-    else if (/^DTSTART[;:]/i.test(l)) ev.s = day(l); else if (/^DTEND[;:]/i.test(l)) ev.e = day(l); else if (/^SUMMARY[;:]/i.test(l)) ev.t = l.slice(l.indexOf(':') + 1); else if (/^STATUS:CANCELLED/i.test(l)) ev.x = 1;
-    else if (/^END:VEVENT/i.test(l)) {
-      // Booking.com writes 'CLOSED - Not available' for real stays too, so only plain blocks are left out.
-      const block = ev.x || (/not available|^\s*blocked|unavailable/i.test(ev.t || '') && !/^\s*closed/i.test(ev.t || ''));
-      if (ev.s && ev.e && ev.e > ev.s) { if (block) skipped++; else if (!out.some(o => o.s === ev.s && o.e === ev.e)) out.push({ s: ev.s, e: ev.e }); } ev = null;
-    }
-  }
-  return { src, out, skipped, cal: /BEGIN:VCALENDAR/i.test(txt) };
-}
 // Every check-out from today on: the next check-in at that rental says how much time the cleaner has.
 function turnovers(days) {
   const t = today(), end = plus(t, days), out = [];
@@ -60,7 +42,12 @@ const same2 = () => {
 const freeDay = id => { const B = of(id); if (!B.length) return null; for (let i = 0, d = today(); i < 120; i++, d = plus(d, 1)) if (!B.some(b => b.s <= d && d <= b.e)) return d; return ''; };
 const checklist = u => ['Open windows, start the laundry', 'Make ' + many(u.beds, 'bed') + ' with fresh sheets', 'Set out ' + many(u.guests, 'bath towel') + ' and ' + many(u.guests, 'hand towel'),
   'Clean the bathroom, refill soap and toilet paper', 'Clean the kitchen, empty the fridge and the trash', 'Vacuum and mop the floors', 'Check for damage and things left behind', 'Test the lights, Wi-Fi, heating or AC', 'Take photos, lock the door', ...S.extra];
-const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.same ? 'SAME DAY: the next guest arrives on this date too' : x.next ? 'next guest ' + nice(x.next) : 'no next booking yet')).join('\n');
+// The cleaner and the repair person need the hours, not only the day (H12).
+const gap = u => hour(hm(u, 'out')) + ' to ' + hour(hm(u, 'in'));
+// A rental without a free day: the next same-day change that is not over yet on this device's clock.
+const between = u => { const x = turnovers(120).find(x => x.u === u && x.same && (x.d > today() || new Date().toTimeString().slice(0, 5) < hm(u, 'in'))); return x ? nice(x.d) + ', ' + gap(u) : ''; };
+const fixText = () => 'Repairs\n' + S.fixes.map(f => { const u = unit(f.u), d = freeDay(f.u), g = d === '' && between(u); return name(u) + ' · ' + f.t + (d ? ' · free on ' + nice(d) : g ? ' · ' + g + ', between guests' : ''); }).join('\n');
+const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.same ? 'SAME DAY: ' : '') + 'checkout ' + hour(hm(x.u, 'out')) + ', ' + (x.same ? 'the next guest arrives at ' + hour(hm(x.u, 'in')) : x.next ? 'next guest ' + nice(x.next) : 'no next booking yet')).join('\n');
 
 const chips = (a, list, on) => '<div class="chips">' + list.map(([v, l]) => `<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(l)}</button>`).join('') + '</div>';
 const step = (u, k, l) => `<span class="st">${l} <button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="-1" aria-label="Fewer ${l.toLowerCase()} at ${esc(name(u))}">−</button><output>${u[k]}</output><button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="1" aria-label="More ${l.toLowerCase()} at ${esc(name(u))}">+</button></span>`;
@@ -75,7 +62,7 @@ const K = {
     const T = turnovers(30), C = clashes(), D = twins(), H = S.books.filter(b => b.src === 'hand'), same = T.filter(x => x.same).length;
     return (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + same2()
       + (D.length ? `<p class="muted">Same dates in two calendars, counted once: ${D.map(esc).join(', ')}. This is normal if your booking sites are linked. If they are not, check for a double booking.</p>` : '')
-      + (T.length ? `<p><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? '<span class="tag">Same day</span>' : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul><div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>' : `<p>No check-outs in the next 30 days.${ahead('out') || ' Add bookings below.'}</p>`)
+      + (T.length ? `<p><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? `<span class="tag">Same day</span> <span class="muted">${gap(x.u)}</span>` : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul><div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>' : `<p>No check-outs in the next 30 days.${ahead('out') || ' Add bookings below.'}</p>`)
       + '<h3>Add bookings</h3>' + S.units.map(u => `<div class="unit"><strong>${esc(name(u))}</strong> <span class="muted">${many(of(u.id).length, 'booking')}</span><div class="row"><label class="file sec">Choose .ics file<input type="file" accept=".ics,text/calendar" data-u="${u.id}" aria-label="Calendar file for ${esc(name(u))}"></label>${of(u.id).length ? `<button class="sec" data-a="clrb" data-u="${u.id}" aria-label="Clear bookings of ${esc(name(u))}">Clear</button>` : ''}</div></div>`).join('')
       + '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row"><button class="sec" data-a="addb">Add booking</button></div>'
       + (H.length ? '<ul>' + H.map(b => { const t = name(unit(b.u)) + ', ' + nice(b.s) + ' to ' + nice(b.e); return `<li class="li"><span>${esc(t)}</span><button class="sec" data-a="delb" data-u="${b.u}" data-v="${b.s} ${b.e}" aria-label="Remove booking: ${esc(t)}">Remove</button></li>`; }).join('') + '</ul>' : '');
@@ -88,7 +75,7 @@ const K = {
   guest() { return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + chips('pt', Object.keys(TPL).map(t => [t, t]), pickT) + `<label class="muted" for="tx">Edit it once; {rental}, {checkin} and {checkout} are filled in when you copy.</label><textarea id="tx" rows="5" maxlength="1500">${esc(S.tpl[pickT] ?? TPL[pickT])}</textarea><div class="row"><button data-a="cpmsg">Copy for ${esc(name(unit(pickU)))}</button></div>`; },
   fix() {
     return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<div class="row"><input type="text" id="fx" maxlength="160" placeholder="What is broken? e.g. Shower drips" aria-label="What is broken"><button class="sec" data-a="addf">Add repair</button></div>'
-      + (S.fixes.length ? '<ul>' + S.fixes.map(f => { const d = freeDay(f.u); return `<li class="li"><span><strong>${esc(name(unit(f.u)))}</strong>: ${esc(f.t)}<br><span class="muted">${d ? 'Next day without a booking: ' + nice(d) : d === '' ? 'No free day in the next 120 days' : 'Add bookings to see a free day'}</span></span><button class="sec" data-a="delf" data-v="${f.id}" aria-label="Done: ${esc(f.t)}">Done</button></li>`; }).join('') + '</ul>' : '<p class="muted">Nothing to repair.</p>');
+      + (S.fixes.length ? '<ul>' + S.fixes.map(f => { const d = freeDay(f.u), g = d === '' && between(unit(f.u)); return `<li class="li"><span><strong>${esc(name(unit(f.u)))}</strong>: ${esc(f.t)}<br><span class="muted">${d ? 'Next day without a booking: ' + nice(d) : d === '' ? 'No free day in the next 120 days' + (g ? '. Between guests: ' + g : '') : 'Add bookings to see a free day'}</span></span><button class="sec" data-a="delf" data-v="${f.id}" aria-label="Done: ${esc(f.t)}">Done</button></li>`; }).join('') + '</ul><div class="row"><button data-a="cpfix">Copy repairs</button></div>' : '<p class="muted">Nothing to repair.</p>');
   } };
 let drawn, draws = 0;
 function draw() {
@@ -196,9 +183,9 @@ function drawFile() {
       + (has ? '<p class="muted gap">The file is a copy: later changes on one device do not reach the other. It holds your rentals, bookings, guests’ cities, messages and repairs, and anyone who has the file can read it.</p>' : '');
   if (h !== fileHtml) $('file').innerHTML = fileHtml = h;
 }
-// Reading a file (clean, readFile, useFile) is in file.js, loaded when one is chosen (size budget).
-function openFile(i) {
-  if (window.readFile) return readFile(i); const e = document.createElement('script'); e.src = 'file.js'; e.onload = () => readFile(i); e.onerror = () => { i.value = ''; say('A part of this page did not load, so nothing was changed. Check your connection and choose the file again.'); }; document.head.append(e);
+// Reading a file is in file.js (a saved workspace: clean, readFile, useFile) and ics.js (a calendar: readCal), loaded when one is chosen (size budget).
+function openFile(i, src, f) {
+  if (window[f]) return window[f](i); const e = document.createElement('script'); e.src = src; e.onload = () => window[f](i); e.onerror = () => { i.value = ''; say('A part of this page did not load, so nothing was changed. Check your connection and choose the file again.'); }; document.head.append(e);
 }
 
 // ---- Today: what all tools say about the next 7 days.
@@ -258,6 +245,7 @@ const A = {
   addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; },
   delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
   cpturn(b) { copy(b, 'Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
+  cpfix(b) { copy(b, fixText()); return false; },
   cpclean(b) { const u = unit(pickU); copy(b, name(u) + '\n' + checklist(u).map(t => '- ' + t).join('\n')); return false; },
   prclean() { paper(unit(pickU)); return false; },
   cpmsg(b) { copy(b, fill($('tx').value, unit(pickU))); return false; },
@@ -295,23 +283,12 @@ document.addEventListener('click', ev => {
   else if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
   else (same || (box ? headOf(box) : document.querySelector('[data-a=addu]'))).focus({ preventScroll: true });
 });
-document.addEventListener('change', async ev => {
+document.addEventListener('change', ev => {
   const i = ev.target;
   if (i.type === 'checkbox') { const D = (S.done[i.dataset.u] || []).filter(t => t !== i.dataset.t); S.done[i.dataset.u] = i.checked ? [...D, i.dataset.t] : D; return save(); }
   if (i.type !== 'file' || !i.files[0]) return;
-  if (i.id === 'wf') return openFile(i);
-  const id = +i.dataset.u; let r; try { r = readIcs(await i.files[0].text()); } catch { r = { out: [], skipped: 0 }; }
-  // A real calendar without stays: everything that site had before was cancelled.
-  const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); toFile(id); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
-  if (!r.out.length) { i.value = ''; return say(r.skipped ? 'This file has only blocked days, no bookings.' : 'No bookings found in this file. Is it an .ics calendar file?'); }
-  // A newer file knows no guest cities: keep the ones already set for the same dates.
-  const was = of(id).filter(b => b.g && b.e >= today()), now = r.out.filter(b => b.e >= today());
-  S.books = S.books.filter(b => b.u !== id || b.src !== r.src); const gone = S.books.length < old;
-  S.books = S.books.concat(now.map(b => { const w = was.find(w => w.s === b.s && w.e === b.e); return { u: id, ...b, src: r.src, ...w && { g: w.g, gn: w.gn } }; }));
-  // Other dates may be another guest, so a city is not moved along; the host is told.
-  const lost = was.filter(w => !S.books.some(b => twin(b, w))).length;
-  save(); draw(); toFile(id); say((now.length ? many(now.length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : '') : 'Only past stays in this file.' + (gone ? ' The earlier ones from this site were removed.' : ''))
-    + (lost && now.length ? '. ' + (lost > 1 ? lost + ' guests’ cities were' : '1 guest’s city was') + ' removed: those dates are not in the new file. If the stay only moved, add it again under Guest times.' : ''));
+  if (i.id === 'wf') return openFile(i, 'file.js', 'readFile');
+  openFile(i, 'ics.js', 'readCal');
 });
 document.addEventListener('input', ev => {
   const i = ev.target; if (i.id === 'tx') { S.tpl[pickT] = i.value; save(); }
