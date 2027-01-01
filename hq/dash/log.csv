@@ -64,3 +64,4 @@ date,entry
 2027-01-01,"PRODUCT slot: H14 Host Kit: change a booking in place, cleaner plan names what changed, Remove asks first; local 166/167 then test updated, LIVE after 167/167 incl. two-minute PASS"
 2027-01-01,"QA slot: H15 Host Kit: the cleaner text names every change of the day and the cleanings of a removed rental; LIVE before 167/167, local 167/168 then test fixed, LIVE after 168/168 incl. two-minute PASS"
 2027-01-01,"PLANNER slot: short check, no new evidence, PLAN §72 stands, no prune; documents only; LIVE two-minute PASS"
+2027-01-01,"GROWTH slot: H16 Host Kit: a newer calendar file, other hours or a new rental name are told to the host and the cleaner; local 169/169, LIVE after 169/169 incl. two-minute PASS"

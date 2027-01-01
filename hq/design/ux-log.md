@@ -1,6 +1,3 @@
-- 2027-01-01 09:18 UTC QA/H11: a host loads calendar files for two rentals, adds a guest's city, copies a message, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
-  Leak: both files are called listing.ics; choosing one twice gave cleanings on wrong days and no hint. A changed stay lost its guest's city without a word.
-  Fix: 'Same dates at two rentals' on the plan and on Today; the message says what was removed. Guard: hostcal.playwright.js.
 - 2027-01-01 11:14 UTC GROWTH/H12: a host's week: two calendars, the plan and checklist to the cleaner, two repairs, four days later, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: the cleaner got days but no hours; repairs had no copy button and a full rental only 'No free day'; on a phone the notice covered the copy button and ate the tap.
   Fix: checkout and arrival hours, 'Copy repairs', 'Between guests: Mon, Mar 15, 10:30 AM to 4 PM', taps go through notices. Guard: hostweek.playwright.js.
@@ -13,3 +10,6 @@
 - 2027-01-01 14:29 UTC QA/H15: two plan changes on one day, and a rental removed after the plan was copied, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: the second text of the day named only the second change, so a cleaner who never got the first one missed a moved cleaning; a removed rental's cleanings vanished without a word.
   Fix: every text names all changes since the last plan of an earlier day; removing a rental opens the plan with 'No cleaning any more: Fri, Mar 19 · Oak Barn'. Guard: hosttwice.playwright.js.
+- 2027-01-01 16:20 UTC GROWTH/H16: the plan changes from elsewhere after the cleaner got it: newer calendar file, checkout hour, rental renamed, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
+  Leak: a renamed rental reached the cleaner as an unknown name; new hours left the plan on 'All on one page' old; a stay cancelled on one site stayed in the plan because a linked calendar still had it, without a word.
+  Fix: 'New name: Oak Barn is now Harbor House'; the message after a file, an hour or a name says the plan changed; 'Still here from another calendar'. Guard: hostlater.playwright.js.
