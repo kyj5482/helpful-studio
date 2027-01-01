@@ -106,7 +106,10 @@ function cvNote(){const n=conv&&conv.z===cvz?conv.r.all.length:1,box=$('cvn');bo
   if(n)['cvn_a','cvn_b'].forEach((id,i)=>{const b=$(id);b.textContent=(i?'Second':'First')+' '+t+' ('+utcTxt(off(conv.r.all[i],conv.z))+')';b.className=i===cvn2?'on':'';b.setAttribute('aria-pressed',i===cvn2)})}
 $('cvn_a').onclick=()=>cvApply(false);$('cvn_b').onclick=()=>cvApply(false,true);
 function cvDay(n){const dt=new Date(Date.UTC(cv.y,cv.m-1,cv.d+n));cv.y=dt.getUTCFullYear();cv.m=dt.getUTCMonth()+1;cv.d=dt.getUTCDate()}
-function cvStep(f){f();cvFmt();if(conv)cvApply(false)}
+// W218: a tab left open until the next day: the converter's date moves on to today, unless the visitor picked a day or looks at a converted time
+function cvRoll(){if(conv||cvPick)return;const n=parts(Date.now(),zones[0]);if(Date.UTC(cv.y,cv.m-1,cv.d)>=Date.UTC(n.year,n.month-1,n.day))return;
+  Object.assign(cv,{y:n.year,m:n.month,d:n.day});if(!cvTime)cv.min=(n.hour%24)*60+Math.round(n.minute/15)*15;cvFmt()}
+function cvStep(f){cvRoll();f();cvFmt();if(conv)cvApply(false)}
 $('cvdm').onclick=()=>cvStep(()=>{cvPick=true;cvDay(-1)});$('cvdp').onclick=()=>cvStep(()=>{cvPick=true;cvDay(1)});
 $('cvtm').onclick=()=>cvStep(()=>{cvTime=true;cv.min-=30;if(cv.min<0){cv.min+=1440;cvDay(-1)}});
 $('cvtp').onclick=()=>cvStep(()=>{cvTime=true;cv.min+=30;if(cv.min>=1440){cv.min-=1440;cvDay(1)}});
@@ -136,12 +139,12 @@ if($('fullk'))$('fullk').onclick=()=>{want=null;draw()};
 function sync(){if(guest)return ownDraw();const m=mine();if(!m.zones.length||sig(m.zones,m.names,m.nick)===sig(zones,names,nick))return;useMine();
   if(want&&(zones.includes(want)||zones.length<12)){if(!zones.includes(want))zones.push(want);want=null;save()}
   if(!editing)later()}
-addEventListener('storage',e=>{if(!e.key||e.key.startsWith('clock'))sync()});addEventListener('pageshow',e=>{if(e.persisted)sync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+addEventListener('storage',e=>{if(!e.key||e.key.startsWith('clock'))sync()});addEventListener('pageshow',e=>{if(e.persisted)sync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();cvRoll()}});
 addEventListener('hashchange',()=>location.reload());// another clock link pasted into this tab (our own changes use replaceState, which does not fire this)
 cvFmt();
-$('cvgo').onclick=()=>cvApply(true);
+$('cvgo').onclick=()=>{cvRoll();cvApply(true)};
 $('cvx').onclick=()=>{conv=null;shift=0;draw()};
-save();draw();if(added)requestAnimationFrame(()=>showRow(added));if(H0==='#dst')requestAnimationFrame(()=>$('dst').scrollIntoView({block:'start'}));setInterval(()=>{if(shift===0&&!conv&&!editing&&Math.floor(Date.now()/60000)!==drawn)later()},15000);
+save();draw();if(added)requestAnimationFrame(()=>showRow(added));if(H0==='#dst')requestAnimationFrame(()=>$('dst').scrollIntoView({block:'start'}));setInterval(()=>{cvRoll();if(shift===0&&!conv&&!editing&&Math.floor(Date.now()/60000)!==drawn)later()},15000);
 
 // Installable + offline: the shared /meet/ service worker also caches this page (passes everything through while online).
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').then(r=>{const w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage('refresh')}).catch(()=>{})});

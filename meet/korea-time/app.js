@@ -15,7 +15,9 @@ const at=z=>C.findIndex(x=>x[1]===z),away=/^(America|Europe|Asia|Africa|Australi
 let c=0,way='k',more=false,picked=false,timed=false,wall,min,max;
 const here=()=>nowU()+(way==='k'?K:offAt(c,nowU())),utc=()=>way==='k'?wall-K:toUtc(c,wall);
 function limits(){min=day(here())*DAY;max=min+365*DAY-1}
-function move(n){limits();wall=Math.min(max,Math.max(min,wall+n));draw()}
+// W218: a tab left open until the day shown is over. lift() = the same time today; roll() does it by itself, unless the visitor picked that day
+const lift=()=>{limits();if(wall>=min)return false;wall=min+((wall%DAY)+DAY)%DAY;return true},roll=()=>{if(!picked&&lift())draw()};
+function move(n){if(lift()&&n%DAY===0)n=0;wall=Math.min(max,Math.max(min,wall+n));draw()}
 function chips(){$('zs').replaceChildren(...C.map((x,i)=>{if(!more&&i>7&&i!==c)return null;const b=document.createElement('button');b.type='button';b.textContent=x[0];b.setAttribute('aria-pressed',i===c);b.className=i===c?'on':'';
   b.onclick=()=>{const u=utc();c=i;if(way==='c')wall=u+offAt(c,u);chips();$('zs').querySelector('.on').focus();draw()};return b}).filter(Boolean));
   if(!more){const b=document.createElement('button');b.type='button';b.textContent='도시 더 보기';b.onclick=()=>{more=true;chips();$('zs').children[8].focus()};$('zs').append(b)}}
@@ -27,10 +29,11 @@ function draw(){limits();const u=utc(),k=u+K,o=offAt(c,u),l=u+o,n=C[c][0],diff=o
   for(const b of $('tq').children)if(b.dataset.m){const on=+b.dataset.m===((wall%DAY)+DAY)%DAY;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
   $('poll').href='../?ref=ko#/?tz='+(away&&ME!==C[c][1]?encodeURIComponent(ME)+'&g=Asia/Seoul':'Asia%2FSeoul')+'&g='+C[c][1]+(picked||timed?'&on='+u+(timed?picked?'&h=1':'&h=2':''):'')}// W167: a day chosen here is the day picked in the poll form
 for(const b of $('way').children)b.onclick=()=>{const u=utc();way=b.dataset.w;wall=u+(way==='k'?K:offAt(c,u));draw()};
-for(const b of $('tq').children)b.onclick=()=>{if(b.dataset.m){wall=day(wall)*DAY+ +b.dataset.m;timed=true}else{wall=here();picked=timed=false}draw()};
+for(const b of $('tq').children)b.onclick=()=>{if(b.dataset.m){lift();wall=day(wall)*DAY+ +b.dataset.m;timed=true}else{wall=here();picked=timed=false}draw()};
 $('dm').onclick=()=>{picked=true;move(-DAY)};$('dp').onclick=()=>{picked=true;move(DAY)};$('tm').onclick=()=>{timed=true;move(-30)};$('tp').onclick=()=>{timed=true;move(30)};
 $('cp').onclick=async()=>{const u=utc(),k=u+K,l=u+offAt(c,u),s='한국: '+dTxt(k)+' '+tTxt(k)+'\n'+C[c][0]+': '+dTxt(l)+' '+tTxt(l);const r=await copyOr($('cp'),s)?'복사했어요 ✓':'아래에서 복사해 주세요';
   $('cp').textContent=r;setTimeout(()=>{$('cp').textContent='두 시간 복사'},2000)};
 c=at(location.hash.slice(1));if(c<0)c=Math.max(0,at(ME));// W165: #Europe/London opens on that city (links on the Seoul pages); else the visitor's own city (W166), else LA
 wall=day(here())*DAY+540;if(wall<here())wall+=DAY;chips();draw();$('tool').hidden=false;document.querySelector('.nostart').remove();
+setInterval(roll,3e4);addEventListener('pageshow',roll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll()});
 })();
