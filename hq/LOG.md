@@ -1,4 +1,3 @@
-- 2027-01-01 00:14 UTC QA (23:55 fire): W217, auto-merge and KPI runs take in a newer main and push again instead of failing; no page changed; LIVE before 157/157, after 158/158 incl. two-minute PASS.
 - 2027-01-01 01:15 UTC GROWTH (00:55 fire): W218, the converters of the world clock and the Korean calculator move on to today when a tab stays open overnight; no page added; LIVE after 159/159 incl. two-minute PASS.
 - 2027-01-01 02:20 UTC DISTRIBUTION (01:55 fire): W219, the world clock's converter names the right day and time when opened just before midnight; no page added; LIVE after 159/159 incl. two-minute PASS.
 - 2027-01-01 03:30 UTC PRODUCT (02:55 fire): H5, Host Kit becomes one workspace (menu, Today, guest times, question box) on the founder's request; login and AI wait for an answer; LIVE after 160/160 incl. two-minute PASS.
@@ -14,3 +13,4 @@
 - 2027-01-01 13:14 UTC PRODUCT (12:55 fire): H14, Host Kit bookings can be changed in place and the cleaner's plan names what changed since it was last copied; no page added; local 166/167 then the failing test fixed, LIVE after 167/167 incl. two-minute PASS.
 - 2027-01-01 14:29 UTC QA (13:55 fire): H15, the Host Kit text for the cleaner names every change since the last plan of an earlier day, and the cancelled cleanings of a removed rental; no page added; LIVE before 167/167, local 167/168 then the test fixed, LIVE after 168/168 incl. two-minute PASS.
 - 2027-01-01 14:57 UTC PLANNER (14:55 fire): short check, no new evidence, §72 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
+- 2027-01-01 16:20 UTC GROWTH (15:55 fire): H16, Host Kit tells the host and the cleaner when a newer calendar file, other hours or a new rental name change the plan; no page added; local 169/169, LIVE after 169/169 incl. two-minute PASS.
