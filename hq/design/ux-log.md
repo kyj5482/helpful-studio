@@ -1,6 +1,3 @@
-- 2027-01-01 12:14 UTC DISTRIBUTION/H13: a host cleans two rentals in one week and ticks the list, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
-  Leak: the next cleaning opened already ticked; nothing said which cleaning the ticks were for.
-  Fix: '3 of 9 ticked, last on Fri, Mar 12. Ticks clear by themselves on the next checkout day, Tue, Mar 16.' Guard: hosttick.playwright.js.
 - 2027-01-01 13:14 UTC PRODUCT/H14: plans change after the cleaner got the plan: one night longer, a cancellation, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: a typed booking could only be removed and typed again, without the guest's city; nothing told the host or the cleaner what was different; one tap on Remove deleted it.
   Fix: 'Change' next to each booking; 'Plan changed since you copied it on Wed, Mar 10' and the same list on top of the copied text; 'Remove?'. Guard: hostmove.playwright.js.
@@ -13,3 +10,6 @@
 - 2027-01-01 17:16 UTC DISTRIBUTION/H17: a host with three rentals and two cleaners, one rental goes to the other cleaner, 390 + 1000 (simulated clock; local after; screenshots read):
   Leak: one plan for everyone: each cleaner got the other one's rentals and changes, or the host cut the text by hand.
   Fix: a name per rental; 'Copy for Ana' and 'Copy for Ben'; 'Plan changed … Copy it again for Ben'; a cleaner who loses a rental is told. Guard: hostcrew.playwright.js.
+- 2027-01-01 18:15 UTC PRODUCT/H18: a host with two named cleaners asks about one of them and sends the checklists, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
+  Leak: 'What does Ana clean this week?' answered with everyone's cleanings, also for a name nobody has; each checklist had to be copied alone.
+  Fix: answers for one cleaner, 'Who cleans Oak Barn?', an unknown name is said; 'Copy 2 checklists for Ana'. Guard: hostask.playwright.js.
