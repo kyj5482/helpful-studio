@@ -1,6 +1,3 @@
-- 2027-01-01 17:16 UTC DISTRIBUTION/H17: a host with three rentals and two cleaners, one rental goes to the other cleaner, 390 + 1000 (simulated clock; local after; screenshots read):
-  Leak: one plan for everyone: each cleaner got the other one's rentals and changes, or the host cut the text by hand.
-  Fix: a name per rental; 'Copy for Ana' and 'Copy for Ben'; 'Plan changed … Copy it again for Ben'; a cleaner who loses a rental is told. Guard: hostcrew.playwright.js.
 - 2027-01-01 18:15 UTC PRODUCT/H18: a host with two named cleaners asks about one of them and sends the checklists, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: 'What does Ana clean this week?' answered with everyone's cleanings, also for a name nobody has; each checklist had to be copied alone.
   Fix: answers for one cleaner, 'Who cleans Oak Barn?', an unknown name is said; 'Copy 2 checklists for Ana'. Guard: hostask.playwright.js.
@@ -13,3 +10,6 @@
 - 2027-01-01 22:12 UTC DISTRIBUTION/H21: a host plans ahead with the question box ('Who cleans in April?', 'Is Beach Loft free next month?', 'How many towels in April?'), 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: every month and 'in 3 days' got the next 7 or 30 days; towels always the next 14 days.
   Fix: the time is read and its dates named; a partly booked month says how many nights are free. Guard: hostmonth.playwright.js.
+- 2027-01-01 23:14 UTC PRODUCT/H22: a host with 4 rentals and 40 typed bookings opens the turnover plan, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
+  Leak: the copy buttons stood under 30 cleanings (2,311 px down at 390); typed bookings in typing order, 4,400 px long; no way to print only the plan.
+  Fix: buttons first, a heading per week, one rental's bookings at a time in date order, a print sheet. Guard: hostlong.playwright.js.
