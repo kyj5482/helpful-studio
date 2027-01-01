@@ -1,4 +1,3 @@
-- 2026-12-31 13:07 UTC PRODUCT (12:55 fire): W208, hand-marked hours vs length / time options / 24 hours / days walked, no fault, nothing shipped; LIVE 152/152 incl. two-minute PASS.
 - 2026-12-31 14:58 UTC PLANNER (14:55 fire): short check, no new evidence, §71 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2026-12-31 16:13 UTC GROWTH (15:55 fire): W210, a second one-tap email link says that the earlier yes stays; no page added; local 153/153, LIVE after 152/153 incl. two-minute PASS (hubdst: connection dropped, PASS alone).
 - 2026-12-31 17:18 UTC DISTRIBUTION (16:55 fire): W211, the organizer can type in several guests' answers without losing the first; no page added; LIVE after 153/154 incl. two-minute PASS (fits: 13.6 ms under load, 2.2–2.5 ms alone, PASS).
@@ -11,3 +10,4 @@
 - 2027-01-01 00:14 UTC QA (23:55 fire): W217, auto-merge and KPI runs take in a newer main and push again instead of failing; no page changed; LIVE before 157/157, after 158/158 incl. two-minute PASS.
 - 2027-01-01 01:15 UTC GROWTH (00:55 fire): W218, the converters of the world clock and the Korean calculator move on to today when a tab stays open overnight; no page added; LIVE after 159/159 incl. two-minute PASS.
 - 2027-01-01 02:20 UTC DISTRIBUTION (01:55 fire): W219, the world clock's converter names the right day and time when opened just before midnight; no page added; LIVE after 159/159 incl. two-minute PASS.
+- 2027-01-01 03:30 UTC PRODUCT (02:55 fire): H5, Host Kit becomes one workspace (menu, Today, guest times, question box) on the founder's request; login and AI wait for an answer; LIVE after 160/160 incl. two-minute PASS.

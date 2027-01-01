@@ -371,3 +371,4 @@
 - 2026-12-31 09:56 UTC PLANNER (09:55 fire): short check, no new evidence, §71 stands; no prune, no product change; LIVE two-minute PASS, tz PASS.
 - 2026-12-31 11:21 UTC GROWTH (10:55 fire): W206, several cities at once ('London, Tokyo') in the city boxes of the poll form, clock and checker; local 152/152, LIVE after 152/152 incl. two-minute PASS.
 - 2026-12-31 11:57 UTC DISTRIBUTION (11:55 fire): W207, START-HERE item 0 walked and its text to paste corrected (name + Save, page in English, what to do after the reply); no page changed; LIVE two-minute PASS.
+- 2026-12-31 13:07 UTC PRODUCT (12:55 fire): W208, hand-marked hours vs length / time options / 24 hours / days walked, no fault, nothing shipped; LIVE 152/152 incl. two-minute PASS.
