@@ -159,9 +159,11 @@ function loadSay() {
   if (sayer) return; sayer = 1; const s = document.createElement('script'); s.src = 'say.js'; s.onload = () => { if (late()) { save(); draw(); } else drawLog(); }; s.onerror = () => { sayer = 0; lost(); }; document.head.append(s);
 }
 const run = x => { back = null; if (!window.SAY) { loadSay(); x.a = WAIT; return false; } x.a = answer(x.q); x.back = back; return !!back; };
-const late = () => log.filter(x => x.a === WAIT).map(run).some(Boolean);
+// The newest answer is on the screen, also when it comes late and is longer than 'One moment…' (H19).
+const seeLog = () => $('log')?.firstChild?.scrollIntoView({ block: 'nearest' });
+const late = () => { const L = log.filter(x => x.a === WAIT); if (L.length) queueMicrotask(seeLog); return L.map(run).some(Boolean); };
 // A change that could not be made now must not happen by itself minutes later.
-const lost = () => { for (const x of log) if (x.a === WAIT) x.a = 'A part of this page did not load, so nothing was changed. Check your connection and ask again.'; drawLog(); };
+const lost = () => { for (const x of log) if (x.a === WAIT) x.a = 'A part of this page did not load, so nothing was changed. Check your connection and ask again.'; drawLog(); seeLog(); };
 const logHtml = () => log.map((x, i) => `<div class="qa"><strong>${esc(x.q)}</strong><div>${x.a}</div>${x.back ? `<div class="row"><button class="sec" data-a="undo" data-v="${i}" aria-label="Undo: ${esc(x.q)}">Undo</button></div>` : ''}</div>`).join(''), drawLog = () => { if ($('log')) $('log').innerHTML = logHtml(); };
 // The list arrives late: only the parts that show clocks are drawn again. A full draw() here took away a text shown for copying, or a button under the finger.
 function clocks() {
@@ -289,7 +291,7 @@ document.addEventListener('click', ev => {
   // The page is drawn again: focus goes back to the same button, or to the new rental's name.
   const d = { ...b.dataset }, box = b.closest('section')?.id; save(); draw();
   const L = [...document.querySelectorAll((box ? '#' + box + ' ' : '') + '[data-a="' + d.a + '"]')], same = L.find(x => x.dataset.v === d.v && x.dataset.u === d.u && x.dataset.k === d.k) || L[0];
-  if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'edb') { $('edh').focus({ preventScroll: true }); $('edh').scrollIntoView({ block: 'center' }); } else if (d.a === 'undo') { $('log').tabIndex = -1; $('log').focus({ preventScroll: true }); } else if (d.a === 'ask' || d.a === 'askx') { $('aq')?.focus({ preventScroll: true }); $('log')?.firstChild?.scrollIntoView({ block: 'nearest' }); }
+  if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'edb') { $('edh').focus({ preventScroll: true }); $('edh').scrollIntoView({ block: 'center' }); } else if (d.a === 'undo') { $('log').tabIndex = -1; $('log').focus({ preventScroll: true }); } else if (d.a === 'ask' || d.a === 'askx') { $('aq')?.focus({ preventScroll: true }); seeLog(); }
   else if (d.a === 'setc') document.querySelector(`[data-a=openc][data-k="${d.k}"][data-u="${d.u}"]${d.s ? `[data-v="${d.s}"]` : ''}`)?.focus({ preventScroll: true });
   else if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
   else (same || (box ? headOf(box) : document.querySelector('[data-a=addu]'))).focus({ preventScroll: true });
