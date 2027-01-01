@@ -41,8 +41,8 @@ window.SAY = (q, u) => {
     if (!only) return 'Which rental? Write for example: tick laundry at ' + ex;
     const W = trimTail(tick[1].replace(/\b(?:as\s+)?(?:done|finished)\b/gi, ' ')).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w && !/^(the|a|an|and|of|off|step|at|in|for)$/.test(w)), C = checklist(only), low = x => x.toLowerCase();
     const L = W.length ? C.filter(x => W.every(w => low(x).includes(w))) : []; if (L.length !== 1) return (L.length ? 'More than one step fits. Which one?' : 'I found no such step for ' + esc(name(only)) + '. These are the steps:') + list((L.length ? L : C).map(esc), '');
-    const D = S.done[only.id] || [], x = L[0]; if (D.includes(x)) return `“${esc(x)}” is already ticked for ${esc(name(only))}.`;
-    S.done[only.id] = [...D, x]; pickU = only.id; need('clean'); back = () => { S.done[only.id] = (S.done[only.id] || []).filter(y => y !== x); return 'Undone: “' + esc(x) + '” is not ticked.'; };
+    const D = S.done[only.id] || [], x = L[0], was = S.on[only.id]; if (D.includes(x)) return `“${esc(x)}” is already ticked for ${esc(name(only))}.`;
+    ticks(only, [...D, x]); pickU = only.id; need('clean'); back = () => { S.done[only.id] = (S.done[only.id] || []).filter(y => y !== x); if (was) S.on[only.id] = was; return 'Undone: “' + esc(x) + '” is not ticked.'; };
     return `Ticked in the <a href="#clean">Cleaning checklist</a>: ${esc(name(only))}: ${esc(x)}`;
   }
   const add = /^(?:please )?(?:add|new|log|enter)(?: an?)?(?: new)? (?:booking|stay|reservation|guest)\b(.*)$/i.exec(t);

@@ -12,7 +12,7 @@ const TOOLS = [['turn', 'Turnover plan', 'Who checks out when, and which cleanin
 const TPL = { 'Check-in': 'Hi [guest name], welcome to {rental}! Check-in starts at {checkin}. I will send the door code separately. Any questions, just reply here.',
   'Checkout': 'Hi [guest name], a quick reminder that checkout at {rental} is at {checkout} tomorrow. Please lock the door when you leave. Thank you for staying!',
   'Problem': 'Hi [guest name], thank you for telling me, and I am sorry about this. I am on it and will update you by [time].', 'Review': 'Hi [guest name], thank you for staying at {rental}. If you have a minute, an honest review helps us a lot.' };
-const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean', 'zone'], tpl: {}, extra: [], done: {}, fixes: [], n: 1 });
+const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean', 'zone'], tpl: {}, extra: [], done: {}, on: {}, fixes: [], n: 1 });
 let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false, own = null;
 const stored = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) return { ...fresh(), ...o }; } catch { } return fresh(); };
 S = stored();
@@ -42,6 +42,10 @@ const same2 = () => {
 const freeDay = id => { const B = of(id); if (!B.length) return null; for (let i = 0, d = today(); i < 120; i++, d = plus(d, 1)) if (!B.some(b => b.s <= d && d <= b.e)) return d; return ''; };
 const checklist = u => ['Open windows, start the laundry', 'Make ' + many(u.beds, 'bed') + ' with fresh sheets', 'Set out ' + many(u.guests, 'bath towel') + ' and ' + many(u.guests, 'hand towel'),
   'Clean the bathroom, refill soap and toilet paper', 'Clean the kitchen, empty the fridge and the trash', 'Vacuum and mop the floors', 'Check for damage and things left behind', 'Test the lights, Wi-Fi, heating or AC', 'Take photos, lock the door', ...S.extra];
+// Ticks belong to one cleaning (H13): S.on = the day a list was last ticked. Once a later check-out day has come, the list starts empty for the next cleaning.
+function expire() { const t = today(); for (const k in S.done) { const d = S.on[k] ??= t; if (S.books.some(b => b.u === +k && b.e > d && b.e <= t)) { delete S.done[k]; delete S.on[k]; } } }
+const ticks = (u, L) => { S.done[u.id] = L; S.on[u.id] = today(); };
+const tickNote = u => { const C = checklist(u), n = (S.done[u.id] || []).filter(t => C.includes(t)).length, x = of(u.id).map(b => b.e).filter(e => e > today()).sort()[0]; return (n ? `${n} of ${C.length} ticked, last on ${nice(S.on[u.id])}. ` : '') + (x ? 'Ticks clear by themselves on the next checkout day, ' + nice(x) + '.' : 'Ticks clear by themselves on the next checkout day. No later checkout is saved yet.'); };
 // The cleaner and the repair person need the hours, not only the day (H12).
 const gap = u => hour(hm(u, 'out')) + ' to ' + hour(hm(u, 'in'));
 // A rental without a free day: the next same-day change that is not over yet on this device's clock.
@@ -67,7 +71,7 @@ const K = {
       + '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row"><button class="sec" data-a="addb">Add booking</button></div>'
       + (H.length ? '<ul>' + H.map(b => { const t = name(unit(b.u)) + ', ' + nice(b.s) + ' to ' + nice(b.e); return `<li class="li"><span>${esc(t)}</span><button class="sec" data-a="delb" data-u="${b.u}" data-v="${b.s} ${b.e}" aria-label="Remove booking: ${esc(t)}">Remove</button></li>`; }).join('') + '</ul>' : '');
   },
-  clean() { const u = unit(pickU); return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<ul>' + checklist(u).map(t => `<li><label class="ck"><input type="checkbox" data-u="${u.id}" data-t="${esc(t)}"${(S.done[u.id] || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('') + '</ul><div class="row"><input type="text" id="ex" maxlength="120" placeholder="Your own step, e.g. Water the plants" aria-label="Your own step"><button class="sec" data-a="addx">Add step</button>' + (S.extra.length ? '<button class="sec" data-a="clrx">Remove my steps</button>' : '') + '<button class="sec" data-a="untick">Untick all</button><button data-a="cpclean">Copy checklist</button><button class="sec" data-a="prclean">Print this checklist</button></div>'; },
+  clean() { const u = unit(pickU); return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<ul>' + checklist(u).map(t => `<li><label class="ck"><input type="checkbox" data-u="${u.id}" data-t="${esc(t)}"${(S.done[u.id] || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('') + '</ul><p class="muted" id="tk">' + tickNote(u) + '</p><div class="row"><input type="text" id="ex" maxlength="120" placeholder="Your own step, e.g. Water the plants" aria-label="Your own step"><button class="sec" data-a="addx">Add step</button>' + (S.extra.length ? '<button class="sec" data-a="clrx">Remove my steps</button>' : '') + '<button class="sec" data-a="untick">Untick all</button><button data-a="cpclean">Copy checklist</button><button class="sec" data-a="prclean">Print this checklist</button></div>'; },
   laundry() {
     const T = turnovers(14), R = S.units.map(u => [u, T.filter(x => x.u === u).length]).filter(r => r[1]), sum = f => R.reduce((a, [u, n]) => a + n * f(u), 0);
     return R.length ? `<p><strong>${many(sum(u => u.beds), 'sheet set')}, ${many(sum(u => u.guests), 'bath towel')}, ${many(sum(u => u.guests), 'hand towel')}</strong> for the next 14 days</p><ul>` + R.map(([u, n]) => `<li>${esc(name(u))}: ${many(n, 'cleaning')} · ${many(n * u.beds, 'sheet set')} · ${many(n * u.guests, 'bath towel')}</li>`).join('') + '</ul><p class="muted">Counted as one sheet set per bed and one of each towel per guest, for a full house.</p>' : `<p>No check-outs in the next 14 days.${ahead('out') || ' Add bookings in the turnover plan first.'}</p>` + (S.tools.includes('turn') ? '' : '<button class="sec" data-a="tool" data-v="turn">Add the turnover plan</button>');
@@ -79,7 +83,7 @@ const K = {
   } };
 let drawn, draws = 0;
 function draw() {
-  drawn = today(); draws++; if (needZones()) loadZones();
+  drawn = today(); draws++; expire(); if (needZones()) loadZones();
   if (!unit(pickU)) pickU = S.units.length ? S.units[0].id : 0;
   // What is typed but not added yet stays when another button draws the page again.
   const typed = ['bs', 'be', 'ex', 'fx', 'aq', 'cq'].map(i => [i, $(i)?.value]);
@@ -241,7 +245,7 @@ const A = {
     S.books.push({ u: pickU, s, e, src: 'hand' }); $('bs').value = $('be').value = ''; say('Booking added'); },
   delb(b) { const [s, e] = b.dataset.v.split(' '); S.books = S.books.filter(x => x.src !== 'hand' || !twin(x, { u: +b.dataset.u, s, e })); say('Booking removed'); },
   clrb(b) { if (!twice(b, 'Clear all?')) return false; S.books = S.books.filter(x => x.u !== +b.dataset.u); },
-  addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); $('ex').value = ''; }, clrx() { S.extra = []; }, untick() { delete S.done[pickU]; },
+  addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); $('ex').value = ''; }, clrx() { S.extra = []; }, untick() { delete S.done[pickU]; delete S.on[pickU]; },
   addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; },
   delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
   cpturn(b) { copy(b, 'Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
@@ -285,7 +289,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('change', ev => {
   const i = ev.target;
-  if (i.type === 'checkbox') { const D = (S.done[i.dataset.u] || []).filter(t => t !== i.dataset.t); S.done[i.dataset.u] = i.checked ? [...D, i.dataset.t] : D; return save(); }
+  if (i.type === 'checkbox') { const u = unit(+i.dataset.u); expire(); const D = (S.done[u.id] || []).filter(t => t !== i.dataset.t); ticks(u, i.checked ? [...D, i.dataset.t] : D); $('tk').textContent = tickNote(u); save(); if (drawn !== today()) draw(); return; }
   if (i.type !== 'file' || !i.files[0]) return;
   if (i.id === 'wf') return openFile(i, 'file.js', 'readFile');
   openFile(i, 'ics.js', 'readCal');
@@ -307,5 +311,5 @@ document.addEventListener('focusout', ev => {
 addEventListener('storage', ev => { if (ev.key !== KEY && ev.key !== null) return; if (demo) own = stored(); else { S = stored(); draw(); } });
 // A tab left open for days: 'today' has moved, so the plan is drawn again when the host comes back to it.
 for (const e of ['visibilitychange', 'focus']) addEventListener(e, () => { if (!document.hidden && drawn !== today()) draw(); });
-S.books = S.books.filter(b => b.e >= today());
+expire(); S.books = S.books.filter(b => b.e >= today()); // in this order: a stay that is over still clears the ticks
 view = location.hash.slice(1); draw(); $('app').hidden = false; document.querySelector('.nostart').remove();
