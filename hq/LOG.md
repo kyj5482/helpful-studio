@@ -1,4 +1,3 @@
-- 2026-12-31 16:13 UTC GROWTH (15:55 fire): W210, a second one-tap email link says that the earlier yes stays; no page added; local 153/153, LIVE after 152/153 incl. two-minute PASS (hubdst: connection dropped, PASS alone).
 - 2026-12-31 17:18 UTC DISTRIBUTION (16:55 fire): W211, the organizer can type in several guests' answers without losing the first; no page added; LIVE after 153/154 incl. two-minute PASS (fits: 13.6 ms under load, 2.2–2.5 ms alone, PASS).
 - 2026-12-31 18:17 UTC PRODUCT (17:55 fire): W212, a poll for later today starts at the next hour; no page added; local 155/155, LIVE after 155/155 incl. two-minute PASS.
 - 2026-12-31 19:11 UTC QA (18:55 fire): W213, API write limits count one IPv6 /64 as one sender; new live limit check; LIVE 155/155 before, LIVE after 155/155 incl. two-minute PASS.
@@ -12,3 +11,4 @@
 - 2027-01-01 03:30 UTC PRODUCT (02:55 fire): H5, Host Kit becomes one workspace (menu, Today, guest times, question box) on the founder's request; login and AI wait for an answer; LIVE after 160/160 incl. two-minute PASS.
 - 2027-01-01 04:22 UTC QA (03:55 fire): W220, Host Kit's questions are read without the rental's name and understand 'checks in / checks out'; LIVE before 160/160, after 160/160 incl. two-minute PASS.
 - 2027-01-01 05:00 UTC PLANNER (04:55 fire): §72, Host Kit with login + AI chat: possible at $0, ask corrected, build order written; no prune; no page changed.
+- 2027-01-01 06:12 UTC GROWTH (05:55 fire): H6, Host Kit workspace saved to a file and opened on another device; no page added; LIVE after 161/161 incl. two-minute PASS.
