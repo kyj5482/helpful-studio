@@ -15,8 +15,10 @@ function clean(o) {
     // Ticks of a cleaning that is over stay out (H13); arr(o.books) still has the stays that ended since the file was saved.
     const on = date(o.on?.[u]) && o.on[u] < today() ? o.on[u] : today(); if (!arr(o.books).some(b => b.u === u && date(b.e) && b.e > on && b.e <= today())) { N.done[u] = d; N.on[u] = on; } }
   const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
-  const t = o.sent; if (t && date(t.d) && t.d <= today()) N.sent = { d: t.d, c: str(t.c, 9000), L: arr(t.L).filter(l => /^\d+ \d{4}-\d\d-\d\d \d\d:\d\d (\d\d:\d\d)?$/.test(l) && ids.has(+l.split(' ')[0]) && date(l.split(' ')[1])).slice(0, 2000) };
-  N.n = Math.max(0, ...ids, ...fid) + 1; return N;
+  // Lines of a rental that was removed need its name from n (H15); its number is never given to a new rental.
+  const gone = {}, lines = L => arr(L).filter(l => { if (!/^\d+ \d{4}-\d\d-\d\d \d\d:\d\d (\d\d:\d\d)?$/.test(l)) return false; const [u, d] = l.split(' '), w = str(o.sent.n?.[u], 60); if (!id(+u) || !date(d) || !ids.has(+u) && !w) return false; if (w) gone[u] = w; return true; }).slice(0, 2000);
+  const t = o.sent; if (t && date(t.d) && t.d <= today()) N.sent = { d: t.d, L: lines(t.L), p: arr(t.p).filter(x => date(x.d) && x.d <= t.d).slice(0, 50).map(x => ({ d: x.d, L: lines(x.L) })), n: gone };
+  N.n = Math.max(0, ...ids, ...fid, ...Object.keys(gone).map(Number)) + 1; return N;
 }
 async function readFile(i) {
   const no = t => { i.value = ''; say(t); }; let o; if (i.files[0].size > 5e6) return no('This file is too large to be a Host Kit file.');
@@ -34,3 +36,12 @@ function saveFile() {
   const a = document.createElement('a'), o = mine(); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'host-kit', v: 1, saved: new Date().toISOString(), data: o })], { type: 'application/json' })); a.download = 'host-kit-' + today() + '.json';
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('File made: ' + sum(o) + (demo ? '. The example is not in it.' : ''));
 }
+// One rental on paper: empty boxes, whatever is ticked on the screen. Printing the page itself (Ctrl+P) still prints the page.
+const title = document.title, unpaper = () => { document.documentElement.classList.remove('sheet'); $('paper').textContent = ''; document.title = title; };
+function printList() {
+  const u = unit(pickU);
+  if (!window.print) return say('This browser cannot print. Copy the checklist instead.');
+  $('paper').innerHTML = `<h1>${esc(name(u))}</h1><p>Cleaning checklist · ${many(u.beds, 'bed')} · ${many(u.guests, 'guest')}</p><p class="fill"><span>Date</span><span>Cleaned by</span></p><ul>${checklist(u).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="fill"><span>Damage or missing items</span></p><p class="fill"><span></span></p>`;
+  document.title = name(u) + ' cleaning checklist'; document.documentElement.classList.add('sheet'); $('msg').textContent = ''; print();
+}
+addEventListener('afterprint', unpaper);
