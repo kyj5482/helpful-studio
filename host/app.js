@@ -15,7 +15,7 @@ const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean', 'zone'], t
 let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false, own = null;
 const stored = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) return { ...fresh(), ...o }; } catch { } return fresh(); };
 S = stored();
-const save = () => { if (demo) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { say('This browser did not save your changes. They are gone when you close the page.'); } };
+const save = () => { if (demo) return true; try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { say('This browser did not save your changes. They are gone when you close the page.'); } };
 let mt; const say = t => { $('msg').textContent = t; clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, 5000); };
 const name = u => u.name.trim() || 'Rental ' + (S.units.indexOf(u) + 1), unit = id => S.units.find(u => u.id === id), twin = (a, b) => a.u === b.u && a.s === b.s && a.e === b.e;
 // Linked booking sites copy each other's stays, so the same dates in two calendars count once.
@@ -86,7 +86,7 @@ function draw() {
   if (!unit(pickU)) pickU = S.units.length ? S.units[0].id : 0;
   // What is typed but not added yet stays when another button draws the page again.
   const typed = ['bs', 'be', 'ex', 'fx', 'aq', 'cq'].map(i => [i, $(i)?.value]);
-  drawNav(); drawUnits(); drawTools(); $('home').innerHTML = S.units.length ? home() : '';
+  drawNav(); drawUnits(); drawTools(); drawFile(); $('home').innerHTML = S.units.length ? home() : '';
   $('kit').innerHTML = !S.units.length ? '<p class="card">Add a rental first. Your tools use its bookings, beds and city.</p>' : TOOLS.filter(t => S.tools.includes(t[0])).map(([k, t]) => `<section class="card" id="k-${k}"><h2>${t}</h2>${K[k]()}</section>`).join('') || '<p class="card">Pick at least one tool.</p>';
   for (const [i, v] of typed) if (v && $(i)) $(i).value = v;
   results(); show();
@@ -99,13 +99,13 @@ function example() {
 }
 // ---- H5: one workspace (founder 12-31): a menu with one view at a time, one set of data under all of them. '#all' = everything on one page, as before.
 let view = '', log = [], seek = null, zones = 0;
-const views = () => [['today', 'Today'], ['rentals', 'Rentals'], ...TOOLS.filter(t => S.tools.includes(t[0])), ['tools', 'Add tools'], ['all', 'All on one page']];
+const views = () => [['today', 'Today'], ['rentals', 'Rentals'], ...TOOLS.filter(t => S.tools.includes(t[0])), ['tools', 'Add tools'], ['file', 'Save and move'], ['all', 'All on one page']];
 const go = v => { view = v; if (location.hash !== '#' + v) location.hash = v; };
 function drawNav() { if (!views().some(v => v[0] === view)) view = TOOLS.some(t => t[0] === view) ? 'tools' : 'today'; // a link to a tool that is not picked opens the picker
   $('nav').innerHTML = views().map(([k, t]) => `<a href="#${k}"${k === view ? ' aria-current="page"' : ''}>${t}</a>`).join(''); }
 function show() {
   const all = view === 'all', none = !S.units.length, units = all || view === 'rentals' || none && view === 'today';
-  $('v-home').hidden = view !== 'today' || none; $('v-units').hidden = !units; $('v-tools').hidden = !all && view !== 'tools';
+  $('v-home').hidden = view !== 'today' || none; $('v-units').hidden = !units; $('v-tools').hidden = !all && view !== 'tools'; $('v-file').hidden = !all && view !== 'file' && !(none && view === 'today');
   $('kit').hidden = !all && !TOOLS.some(t => t[0] === view); for (const e of $('kit').querySelectorAll('section')) e.hidden = !all && e.id !== 'k-' + view;
   $('demobar').innerHTML = demo && !units ? '<strong>This is an example.</strong> Changes are not saved. <button class="sec" data-a="demo">Clear the example</button>' : ''; $('demobar').hidden = !demo || units; $('intro').hidden = !none && !all;
   const a = $('nav').querySelector('[aria-current]'); $('nav').scrollLeft = a.offsetLeft - 60;
@@ -124,7 +124,7 @@ function clocks() {
   for (const x of log) if (x.a.includes('Loading clocks…')) x.a = answer(x.q);
   if (S.units.length) { $('home').innerHTML = home(); if ($('k-zone')) $('k-zone').innerHTML = '<h2>Guest times</h2>' + K.zone(); }
   for (const [i, v] of typed) if (v && $(i)) $(i).value = v; results();
-  if (!on?.isConnected) (id ? $(id) : keep?.a && [...document.querySelectorAll(`#app [data-a="${keep.a}"]`)].find(x => x.dataset.u === keep.u && x.dataset.v === keep.v))?.focus({ preventScroll: true });
+  if (!on?.isConnected) (id === 'h0' ? headOf('v-home') : id ? $(id) : keep?.a && [...document.querySelectorAll(`#app [data-a="${keep.a}"]`)].find(x => x.dataset.u === keep.u && x.dataset.v === keep.v))?.focus({ preventScroll: true });
 }
 const H24 = /^h2/.test(new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle || '');
 const hm = (u, k) => u[k] || (k === 'in' ? '15:00' : '11:00'), hour = t => { const [h, m] = t.split(':').map(Number); return H24 ? t : (h % 12 || 12) + (m ? ':' + pad(m) : '') + (h < 12 ? ' AM' : ' PM'); };
@@ -162,6 +162,46 @@ K.zone = () => {
     + '<p class="muted">“Good time to write” = 9 AM to 9 PM for the guest and 8 AM to 9 PM on this device’s clock.</p>'
     + (G.length ? `<p><a href="../meet/#/?${G.map(z => 'g=' + z).join('&')}">Plan a call with these guests in Overlap</a></p>` : '');
 };
+
+// ---- H6: the whole workspace in one file, to open on another device. The file is made and read in the browser; no request carries it.
+let pend = null, fileHtml = '';
+const mine = () => demo ? own : S, sum = o => many(o.units.length, 'rental') + ', ' + many(o.books.length, 'booking') + ', ' + many(o.fixes.length, 'repair');
+const hasData = o => o.units.length + o.books.length + o.fixes.length + o.extra.length + Object.keys(o.tpl).length > 0;
+function drawFile() {
+  // Drawn only when it changes: a file picker that is open while the page is drawn again would lose its file.
+  const has = hasData(mine()), h = pend ? `<p><strong>Replace what is on this device?</strong></p><ul><li>In the file: ${sum(pend.o)}${pend.when ? '<br><span class="muted">Saved ' + esc(pend.when) + '</span>' : ''}</li><li>On this device now: ${sum(mine())}</li></ul><p class="muted">The two are not mixed. What is on this device now will be gone.</p><div class="row"><button data-a="usefile">Replace with the file</button><button class="sec" data-a="nofile">Keep what is here</button></div>`
+    : `<p>${has ? 'Save everything to one file. Then open that file in Host Kit on your other phone or computer, or keep it as a backup.' : 'Do you already use Host Kit on another device? Choose “Save and move” there, save the file, and open it here.'}</p><div class="row">${has ? '<button data-a="savefile">Save to a file</button>' : ''}<label class="file sec">Open a saved file<input type="file" id="wf" accept=".json,application/json"></label></div>`
+      + (has ? '<p class="muted gap">The file is a copy: later changes on one device do not reach the other. It holds your rentals, bookings, guests’ cities, messages and repairs, and anyone who has the file can read it.</p>' : '');
+  if (h !== fileHtml) $('file').innerHTML = fileHtml = h;
+}
+// A file can be damaged or come from someone else: only known fields of the right kind are taken over, never the object itself.
+function clean(o) {
+  if (!o || !Array.isArray(o.units)) return null;
+  const arr = x => Array.isArray(x) ? x.filter(y => y !== null && y !== undefined) : [], str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', id = x => Number.isSafeInteger(x) && x > 0 && x < 1e9, num = x => Math.min(30, Math.max(1, Math.round(+x) || 1));
+  const zone = z => { try { return typeof z === 'string' && /^[\w+\/-]{1,60}$/.test(z) && !!new Intl.DateTimeFormat('en', { timeZone: z }); } catch { return false; } };
+  const date = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && plus(d, 0) === d, time = x => typeof x === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x), N = fresh(), ids = new Set();
+  for (const u of arr(o.units).slice(0, 300)) { if (!id(u.id) || ids.has(u.id)) continue; ids.add(u.id); const v = { id: u.id, name: str(u.name, 60), beds: num(u.beds), guests: num(u.guests) };
+    if (zone(u.z)) { v.z = u.z; v.zn = str(u.zn, 60) || u.z; } for (const k of ['in', 'out']) if (time(u[k])) v[k] = u[k]; N.units.push(v); }
+  for (const b of arr(o.books).slice(0, 9000)) if (ids.has(b.u) && date(b.s) && date(b.e) && b.e > b.s && b.e >= today()) { const v = { u: b.u, s: b.s, e: b.e, src: str(b.src, 80) || 'file' }; if (zone(b.g)) { v.g = b.g; v.gn = str(b.gn, 60) || b.g; } N.books.push(v); }
+  if (Array.isArray(o.tools)) N.tools = TOOLS.map(x => x[0]).filter(k => o.tools.includes(k));
+  for (const k of Object.keys(TPL)) if (typeof o.tpl?.[k] === 'string') N.tpl[k] = o.tpl[k].slice(0, 1500);
+  N.extra = arr(o.extra).map(x => str(x, 120)).filter(Boolean).slice(0, 200);
+  for (const u of ids) { const d = arr(o.done?.[u]).map(x => str(x, 120)).filter(Boolean).slice(0, 300); if (d.length) N.done[u] = d; }
+  const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
+  N.n = Math.max(0, ...ids, ...fid) + 1; return N;
+}
+async function readFile(i) {
+  const no = t => { i.value = ''; say(t); }; let o; if (i.files[0].size > 5e6) return no('This file is too large to be a Host Kit file.');
+  try { o = JSON.parse(await i.files[0].text()); } catch { return no('This is not a Host Kit file. Nothing was changed.'); }
+  i.value = ''; const d = o && o.app === 'host-kit' ? clean(o.data) : null; if (!d) return no('This is not a Host Kit file. Nothing was changed.');
+  if (o.v > 1) return no('This file is from a newer Host Kit. Reload this page, then open it again.');
+  const w = new Date(o.saved); pend = { o: d, when: typeof o.saved === 'string' && !isNaN(w) ? w.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '' };
+  if (!hasData(mine())) return useFile(); draw(); $('v-file').querySelector('[data-a=usefile]').focus();
+}
+function useFile() {
+  const o = pend.o; pend = null; demo = false; own = null; log = []; seek = null; S = o; const kept = save(); if (view !== 'all') go('today');
+  draw(); scrollTo(0, 0); headOf(view === 'all' || !S.units.length ? 'v-units' : 'v-home').focus({ preventScroll: true }); if (kept) say('Opened: ' + sum(S));
+}
 
 // ---- Today: what all tools say about the next 7 days.
 function home() {
@@ -219,8 +259,12 @@ const A = {
   cpmsg(b) { copy(b, fill($('tx').value, unit(pickU))); return false; },
   setc(b) { const f = seek, z = b.dataset.v, n = b.dataset.n; seek = null; if (f.t === 'u') { const u = unit(f.u); u.z = z; u.zn = n; } else for (const x of S.books) if (twin(x, f)) { x.g = z; x.gn = n; } say(n + ' saved'); },
   openc(b) { const [s, e] = (b.dataset.v || '').split(' '); const f = { t: b.dataset.k, u: +b.dataset.u, s, e }; seek = sameSeek(f) ? null : f; loadZones(); if ($('cq')) $('cq').value = ''; },
+  savefile() {
+    const a = document.createElement('a'), o = mine(); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'host-kit', v: 1, saved: new Date().toISOString(), data: o })], { type: 'application/json' })); a.download = 'host-kit-' + today() + '.json';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('File made: ' + sum(o) + (demo ? '. The example is not in it.' : '')); return false; },
+  usefile() { useFile(); return false; }, nofile() { pend = null; draw(); headOf('v-file').focus({ preventScroll: true }); say('Nothing was changed'); return false; },
   ask() { ask($('aq').value); }, askx(b) { ask(b.dataset.v); },
-  wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; log = []; seek = null; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
+  wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; log = []; seek = null; pend = null; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
 // One rental on paper: empty boxes, whatever is ticked on the screen. Printing the page itself (Ctrl+P) still prints the page.
 const title = document.title, unpaper = () => { document.documentElement.classList.remove('sheet'); $('paper').textContent = ''; document.title = title; };
 function paper(u) {
@@ -249,6 +293,7 @@ document.addEventListener('change', async ev => {
   const i = ev.target;
   if (i.type === 'checkbox') { const D = (S.done[i.dataset.u] || []).filter(t => t !== i.dataset.t); S.done[i.dataset.u] = i.checked ? [...D, i.dataset.t] : D; return save(); }
   if (i.type !== 'file' || !i.files[0]) return;
+  if (i.id === 'wf') return readFile(i);
   const id = +i.dataset.u; let r; try { r = readIcs(await i.files[0].text()); } catch { r = { out: [], skipped: 0 }; }
   // A real calendar without stays: everything that site had before was cancelled.
   const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); toFile(id); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
