@@ -7,11 +7,11 @@ const today = () => iso(new Date()), plus = (s, n) => { const [y, m, d] = s.spli
 const nice = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
 const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const TOOLS = [['turn', 'Turnover plan', 'Who checks out when, and which cleanings are same-day'], ['clean', 'Cleaning checklist', 'A list per rental, sized to its beds and guests'],
-  ['laundry', 'Laundry counts', 'Sheets and towels for the next 14 days'], ['guest', 'Guest messages', 'Check-in, checkout and review texts to copy'], ['fix', 'Repairs', 'What is broken, and the next day without a booking']];
-const TPL = { 'Check-in': 'Hi [guest name], welcome to {rental}! Check-in starts at 3 PM. I will send the door code separately. Any questions, just reply here.',
-  'Checkout': 'Hi [guest name], a quick reminder that checkout at {rental} is at 11 AM tomorrow. Please lock the door when you leave. Thank you for staying!',
+  ['laundry', 'Laundry counts', 'Sheets and towels for the next 14 days'], ['guest', 'Guest messages', 'Check-in, checkout and review texts to copy'], ['fix', 'Repairs', 'What is broken, and the next day without a booking'], ['zone', 'Guest times', 'The clock where each guest lives, and when to write']];
+const TPL = { 'Check-in': 'Hi [guest name], welcome to {rental}! Check-in starts at {checkin}. I will send the door code separately. Any questions, just reply here.',
+  'Checkout': 'Hi [guest name], a quick reminder that checkout at {rental} is at {checkout} tomorrow. Please lock the door when you leave. Thank you for staying!',
   'Problem': 'Hi [guest name], thank you for telling me, and I am sorry about this. I am on it and will update you by [time].', 'Review': 'Hi [guest name], thank you for staying at {rental}. If you have a minute, an honest review helps us a lot.' };
-const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean'], tpl: {}, extra: [], done: {}, fixes: [], n: 1 });
+const fresh = () => ({ units: [], books: [], tools: ['turn', 'clean', 'zone'], tpl: {}, extra: [], done: {}, fixes: [], n: 1 });
 let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false, own = null;
 const stored = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) return { ...fresh(), ...o }; } catch { } return fresh(); };
 S = stored();
@@ -56,7 +56,7 @@ const turnText = T => T.map(x => nice(x.d) + ' · ' + name(x.u) + ' · ' + (x.sa
 const chips = (a, list, on) => '<div class="chips">' + list.map(([v, l]) => `<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v === on}">${esc(l)}</button>`).join('') + '</div>';
 const step = (u, k, l) => `<span class="st">${l} <button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="-1" aria-label="Fewer ${l.toLowerCase()} at ${esc(name(u))}">−</button><output>${u[k]}</output><button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="1" aria-label="More ${l.toLowerCase()} at ${esc(name(u))}">+</button></span>`;
 function drawUnits() {
-  $('units').innerHTML = S.units.map(u => `<div class="unit"><div class="top"><input type="text" maxlength="60" data-u="${u.id}" data-f="name" value="${esc(u.name)}" placeholder="Name, e.g. Beach Loft" aria-label="Name of rental ${S.units.indexOf(u) + 1}"><button class="sec" data-a="delu" data-u="${u.id}" aria-label="Remove ${esc(name(u))}">Remove</button></div><div class="row">${step(u, 'beds', 'Beds')}${step(u, 'guests', 'Guests')}</div></div>`).join('') + (demo ? '<p class="muted"><strong>This is an example.</strong> Changes here are not saved. Tap “Add a rental” to start your own.</p>' : '') || '<p class="muted">Add your first rental, or look at an example with three.</p>';
+  $('units').innerHTML = S.units.map(u => `<div class="unit"><div class="top"><input type="text" maxlength="60" data-u="${u.id}" data-f="name" value="${esc(u.name)}" placeholder="Name, e.g. Beach Loft" aria-label="Name of rental ${S.units.indexOf(u) + 1}"><button class="sec" data-a="delu" data-u="${u.id}" aria-label="Remove ${esc(name(u))}">Remove</button></div><div class="row">${step(u, 'beds', 'Beds')}${step(u, 'guests', 'Guests')}</div><div class="row"><label class="tm">Check-in <input type="time" data-u="${u.id}" data-f="in" value="${hm(u, 'in')}"></label><label class="tm">Checkout <input type="time" data-u="${u.id}" data-f="out" value="${hm(u, 'out')}"></label></div>${city('u', u, null)}</div>`).join('') + (demo ? '<p class="muted"><strong>This is an example.</strong> Changes here are not saved. Tap “Add a rental” to start your own.</p>' : '') || '<p class="muted">Add your first rental, or look at an example with three.</p>';
   $('demo').hidden = S.units.length > 0 && !demo; $('demo').textContent = demo ? 'Clear the example' : 'Show me an example';
 }
 const drawTools = () => { $('tools').innerHTML = TOOLS.map(([k, t, d]) => `<button class="tool" data-a="tool" data-v="${k}" aria-pressed="${S.tools.includes(k)}"><b>${t}</b><small>${d}</small></button>`).join(''); };
@@ -75,33 +75,123 @@ const K = {
     const T = turnovers(14), R = S.units.map(u => [u, T.filter(x => x.u === u).length]).filter(r => r[1]), sum = f => R.reduce((a, [u, n]) => a + n * f(u), 0);
     return R.length ? `<p><strong>${many(sum(u => u.beds), 'sheet set')}, ${many(sum(u => u.guests), 'bath towel')}, ${many(sum(u => u.guests), 'hand towel')}</strong> for the next 14 days</p><ul>` + R.map(([u, n]) => `<li>${esc(name(u))}: ${many(n, 'cleaning')} · ${many(n * u.beds, 'sheet set')} · ${many(n * u.guests, 'bath towel')}</li>`).join('') + '</ul><p class="muted">Counted as one sheet set per bed and one of each towel per guest, for a full house.</p>' : '<p>No check-outs in the next 14 days. Add bookings in the turnover plan first.</p>' + (S.tools.includes('turn') ? '' : '<button class="sec" data-a="tool" data-v="turn">Add the turnover plan</button>');
   },
-  guest() { return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + chips('pt', Object.keys(TPL).map(t => [t, t]), pickT) + `<label class="muted" for="tx">Edit it once; {rental} becomes the name when you copy.</label><textarea id="tx" rows="5" maxlength="1500">${esc(S.tpl[pickT] ?? TPL[pickT])}</textarea><div class="row"><button data-a="cpmsg">Copy for ${esc(name(unit(pickU)))}</button></div>`; },
+  guest() { return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + chips('pt', Object.keys(TPL).map(t => [t, t]), pickT) + `<label class="muted" for="tx">Edit it once; {rental}, {checkin} and {checkout} are filled in when you copy.</label><textarea id="tx" rows="5" maxlength="1500">${esc(S.tpl[pickT] ?? TPL[pickT])}</textarea><div class="row"><button data-a="cpmsg">Copy for ${esc(name(unit(pickU)))}</button></div>`; },
   fix() {
     return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<div class="row"><input type="text" id="fx" maxlength="160" placeholder="What is broken? e.g. Shower drips" aria-label="What is broken"><button class="sec" data-a="addf">Add repair</button></div>'
       + (S.fixes.length ? '<ul>' + S.fixes.map(f => { const d = freeDay(f.u); return `<li class="li"><span><strong>${esc(name(unit(f.u)))}</strong>: ${esc(f.t)}<br><span class="muted">${d ? 'Next day without a booking: ' + nice(d) : d === '' ? 'No free day in the next 120 days' : 'Add bookings to see a free day'}</span></span><button class="sec" data-a="delf" data-v="${f.id}" aria-label="Done: ${esc(f.t)}">Done</button></li>`; }).join('') + '</ul>' : '<p class="muted">Nothing to repair.</p>');
   } };
 let drawn;
 function draw() {
-  drawn = today();
+  drawn = today(); if (needZones()) loadZones();
   if (!unit(pickU)) pickU = S.units.length ? S.units[0].id : 0;
   // What is typed but not added yet stays when another button draws the page again.
-  const typed = ['bs', 'be', 'ex', 'fx'].map(i => [i, $(i)?.value]);
-  drawUnits(); drawTools();
-  $('kit').innerHTML = !S.units.length ? '<p class="card">Add a rental in step 1 and your kit appears here.</p>' : TOOLS.filter(t => S.tools.includes(t[0])).map(([k, t]) => `<section class="card" id="k-${k}"><h2>${t}</h2>${K[k]()}</section>`).join('') || '<p class="card">Pick at least one tool in step 2.</p>';
+  const typed = ['bs', 'be', 'ex', 'fx', 'aq', 'cq'].map(i => [i, $(i)?.value]);
+  drawNav(); drawUnits(); drawTools(); $('home').innerHTML = S.units.length ? home() : '';
+  $('kit').innerHTML = !S.units.length ? '<p class="card">Add a rental first. Your tools use its bookings, beds and city.</p>' : TOOLS.filter(t => S.tools.includes(t[0])).map(([k, t]) => `<section class="card" id="k-${k}"><h2>${t}</h2>${K[k]()}</section>`).join('') || '<p class="card">Pick at least one tool.</p>';
   for (const [i, v] of typed) if (v && $(i)) $(i).value = v;
+  results(); show();
 }
 async function copy(b, t) { if (await copyOr(b, t)) say('Copied'); }
 function example() {
-  const t = today(), id = [1, 2, 3], b = (u, a, z) => ({ u, s: plus(t, a), e: plus(t, z), src: 'demo' });
-  S = { ...fresh(), units: [{ id: 1, name: 'Beach Loft', beds: 2, guests: 4 }, { id: 2, name: 'Garden Studio', beds: 1, guests: 2 }, { id: 3, name: 'City House', beds: 4, guests: 8 }], tools: TOOLS.map(x => x[0]), n: 10,
-    books: [b(1, -2, 1), b(1, 1, 5), b(1, 8, 12), b(2, 0, 3), b(2, 3, 6), b(3, -1, 4), b(3, 9, 13)], fixes: [{ id: 9, u: 2, t: 'Shower drips' }] };
+  const t = today(), b = (u, a, z, g, gn) => ({ u, s: plus(t, a), e: plus(t, z), src: 'demo', g, gn });
+  S = { ...fresh(), units: [[1, 'Beach Loft', 2, 4], [2, 'Garden Studio', 1, 2], [3, 'City House', 4, 8]].map(([id, name, beds, guests]) => ({ id, name, beds, guests, z: 'America/Los_Angeles', zn: 'Los Angeles' })), tools: TOOLS.map(x => x[0]), n: 10,
+    books: [b(1, -2, 1), b(1, 1, 5, 'Asia/Seoul', 'Seoul'), b(1, 8, 12), b(2, 0, 3), b(2, 3, 6, 'Europe/London', 'London'), b(3, -1, 4), b(3, 9, 13)], fixes: [{ id: 9, u: 2, t: 'Shower drips' }] };
 }
+// ---- H5: one workspace (founder 12-31): a menu with one view at a time, one set of data under all of them. '#all' = everything on one page, as before.
+let view = '', log = [], seek = null, zones = 0;
+const views = () => [['today', 'Today'], ['rentals', 'Rentals'], ...TOOLS.filter(t => S.tools.includes(t[0])), ['tools', 'Add tools'], ['all', 'All on one page']];
+const go = v => { view = v; if (location.hash !== '#' + v) location.hash = v; };
+function drawNav() { if (!views().some(v => v[0] === view)) view = TOOLS.some(t => t[0] === view) ? 'tools' : 'today'; // a link to a tool that is not picked opens the picker
+  $('nav').innerHTML = views().map(([k, t]) => `<a href="#${k}"${k === view ? ' aria-current="page"' : ''}>${t}</a>`).join(''); }
+function show() {
+  const all = view === 'all', none = !S.units.length, units = all || view === 'rentals' || none && view === 'today';
+  $('v-home').hidden = view !== 'today' || none; $('v-units').hidden = !units; $('v-tools').hidden = !all && view !== 'tools';
+  $('kit').hidden = !all && !TOOLS.some(t => t[0] === view); for (const e of $('kit').querySelectorAll('section')) e.hidden = !all && e.id !== 'k-' + view;
+  $('demobar').innerHTML = demo && !units ? '<strong>This is an example.</strong> Changes are not saved. <button class="sec" data-a="demo">Clear the example</button>' : ''; $('demobar').hidden = !demo || units; $('intro').hidden = !none && !all;
+  const a = $('nav').querySelector('[aria-current]'); $('nav').scrollLeft = a.offsetLeft - 60;
+}
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v === view) return; view = v; seek = null; draw(); scrollTo(0, 0); });
+
+// ---- Time zones: the city list and clock rules of the world clock, loaded only when a city is used.
+const needZones = () => S.units.some(u => u.z) || S.books.some(b => b.g);
+function loadZones() {
+  if (zones) return; zones = 1; const add = (f, next) => { const s = document.createElement('script'); s.src = '../meet/' + f; s.onload = next; s.onerror = () => { zones = 0; say('The city list did not load. Check your connection.'); }; document.head.append(s); };
+  add('cities.js', () => add('zones.js', () => { zones = 2; const on = document.activeElement?.id; draw(); if (on === 'cq' || on === 'aq') $(on)?.focus(); }));
+}
+const H24 = /^h2/.test(new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle || '');
+const hm = (u, k) => u[k] || (k === 'in' ? '15:00' : '11:00'), hour = t => { const [h, m] = t.split(':').map(Number); return H24 ? t : (h % 12 || 12) + (m ? ':' + pad(m) : '') + (h < 12 ? ' AM' : ' PM'); };
+const fill = (t, u) => t.split('{rental}').join(name(u)).split('{checkin}').join(hour(hm(u, 'in'))).split('{checkout}').join(hour(hm(u, 'out')));
+const here = u => u.z || MY, hereName = u => u.zn || info(MY)[1];
+const at = (ms, z) => fmt(ms, z, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+const arrives = (u, b) => wall2ms(...b.s.split('-').map(Number), ...hm(u, 'in').split(':').map(Number), here(u));
+// The next stretch, within 24 hours, when it is 9 AM to 9 PM for the guest and 8 AM to 9 PM for the host (on this device's clock).
+function writeAt(z) {
+  const H = 18e5, now = Date.now(), ok = t => { const g = parts(t, z).hour, m = parts(t, MY).hour; return g >= 9 && g < 21 && m >= 8 && m < 21; };
+  let a = ok(now) ? now : 0; for (let t = Math.ceil(now / H) * H, i = 0; i < 48; i++, t += H) { if (!a && ok(t)) a = t; else if (a && !ok(t)) return [a, t, a === now]; } return a ? [a, a + 864e5, a === now] : null;
+}
+const sameSeek = f => seek && seek.t === f.t && seek.u === f.u && seek.s === f.s && seek.e === f.e;
+function city(t, u, b) {
+  const n = b ? b.gn : u.zn, what = b ? 'guest’s home city' : 'city of the rental', v = b ? b.s + ' ' + b.e : '', open = sameSeek({ t, u: u.id, s: b ? b.s : '', e: b?.e });
+  return `<div class="row"><button class="sec" data-a="openc" data-k="${t}" data-u="${u.id}" data-v="${v}" aria-expanded="${!!open}" aria-label="${n ? 'Change' : 'Add'} the ${what}, ${esc(name(u))}${b ? ', ' + nice(b.s) : ''}">${n ? esc(n) + ' · change' : b ? 'Add guest’s home city' : 'Add its city'}</button></div>`
+    + (open ? `<div class="seek"><input type="text" id="cq" maxlength="60" autocomplete="off" placeholder="City, e.g. Seoul" aria-label="Search the ${what}"><div class="chips" id="cr" role="status"></div></div>` : '');
+}
+function results() {
+  const i = $('cq'); if (!i) return; const q = i.value.trim(); if (!q) { $('cr').textContent = ''; return; } if (zones !== 2) { $('cr').textContent = 'Loading cities…'; return; }
+  const L = cityFind(CITIES.map(c => [c[0], c[1], c[2], '', off(Date.now(), c[0])]), q).slice(0, 5);
+  $('cr').innerHTML = L.map(([, z]) => { const c = info(z), n = cityHit(z, q, c[1]) || c[1].split(' / ')[0]; return `<button data-a="setc" data-k="${seek.t}" data-u="${seek.u}" data-s="${seek.e ? seek.s + ' ' + seek.e : ''}" data-v="${z}" data-n="${esc(n)}">${esc(n)}${c[2] ? ', ' + esc(c[2]) : ''}</button>`; }).join('') || 'No city found. Try the nearest big city.';
+}
+const stays = () => S.units.flatMap(u => of(u.id).filter(b => b.e >= today()).map(b => ({ u, b }))).sort((x, y) => x.b.s < y.b.s ? -1 : x.b.s > y.b.s ? 1 : 0);
+function guestLine({ u, b }) {
+  if (!b.g) return ''; if (zones !== 2) return 'Loading clocks…'; const a = arrives(u, b), now = Date.now();
+  if (now >= a) return `Staying now, so rental time counts: ${at(now, here(u))}. Home is ${esc(b.gn)}.`;
+  const w = writeAt(b.g), h = parts(now, b.g).hour;
+  return `Now ${at(now, b.g)} in ${esc(b.gn)}${h >= 22 || h < 7 ? ' <span class="tag">Night there</span>' : ''}<br>Check-in ${at(a, here(u))} in ${esc(hereName(u))} = <strong>${at(a, b.g)}</strong> in ${esc(b.gn)}<br>` + (w ? `Good time to write: ${w[2] ? 'now' : at(w[0], MY)} until ${at(w[1], MY)}, your time` : 'No waking hours in common today. Schedule the message on the booking site.');
+}
+K.zone = () => {
+  const L = stays(), G = [...new Set(L.filter(x => x.b.g && x.b.s >= today()).map(x => x.b.g))].slice(0, 9), noCity = S.units.filter(u => !u.z);
+  return (noCity.length && zones === 2 ? `<p class="muted">${noCity.map(u => esc(name(u))).join(', ')}: no city set, so this device’s clock is used. <a href="#rentals">Set it under Rentals</a>.</p>` : '')
+    + (L.length ? '<ul>' + L.slice(0, 15).map(x => `<li><strong>${esc(name(x.u))}</strong> · ${nice(x.b.s)} to ${nice(x.b.e)}<br>${guestLine(x)}${city('g', x.u, x.b)}</li>`).join('') + '</ul>' + (L.length > 15 ? `<p class="muted">Showing the next 15 of ${L.length} stays.</p>` : '') : '<p>No stays yet. Add bookings in the turnover plan first.</p>')
+    + '<p class="muted">“Good time to write” = 9 AM to 9 PM for the guest and 8 AM to 9 PM on this device’s clock.</p>'
+    + (G.length ? `<p><a href="../meet/#/?${G.map(z => 'g=' + z).join('&')}">Plan a call with these guests in Overlap</a></p>` : '');
+};
+
+// ---- Today: what all tools say about the next 7 days.
+function home() {
+  const end = plus(today(), 7), E = turnovers(7).map(x => [x.d, 0, `Clean <a href="#turn">${esc(name(x.u))}</a> ${x.same ? '<span class="tag">Same day</span>' : ''}`])
+    .concat(stays().filter(x => x.b.s >= today() && x.b.s <= end).map(({ u, b }) => [b.s, 1, `Guest arrives at <a href="#zone">${esc(name(u))}</a>, ${hour(hm(u, 'in'))}` + (b.g && zones === 2 ? ` <span class="muted">(${at(arrives(u, b), b.g)} in ${esc(b.gn)})</span>` : '')])).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]);
+  const C = clashes(), F = S.fixes.length, days = [...new Set(E.map(x => x[0]))];
+  return `<h2 id="h0">Today, ${nice(today())}</h2>` + (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + (F ? `<p><a href="#fix">${many(F, 'open repair')}</a></p>` : '')
+    + (days.length ? '<ul>' + days.map(d => `<li><strong>${d === today() ? 'Today' : nice(d)}</strong>${E.filter(x => x[0] === d).map(x => '<br>' + x[2]).join('')}</li>`).join('') + '</ul>' : '<p>Nothing in the next 7 days. <a href="#turn">Add bookings</a> to fill this page.</p>')
+    + `<h2 class="gap">Ask your workspace</h2><p class="muted">Answers come from your own data by fixed rules, in this browser. This is not an AI model.</p><div class="top"><input type="text" id="aq" maxlength="160" autocomplete="off" placeholder="e.g. Who arrives this week?" aria-label="Ask your workspace"><button data-a="ask">Ask</button></div>`
+    + '<div class="chips">' + ['What do I clean this week?', 'Who arrives this week?', 'Can I write to my guests now?', 'Which rentals are free?', 'How many towels do I need?'].map(q => `<button data-a="askx" data-v="${q}">${q}</button>`).join('') + '</div>'
+    + `<div id="log" role="log">${log.map(x => `<div class="qa"><strong>${esc(x.q)}</strong><div>${x.a}</div></div>`).join('')}</div>`;
+}
+const list = (L, no) => L.length ? '<ul>' + L.map(x => `<li>${x}</li>`).join('') + '</ul>' : no;
+function answer(q) {
+  const t = q.toLowerCase(), u = [...S.units].sort((a, b) => name(b).length - name(a).length).find(u => t.includes(name(u).toLowerCase())), mine = x => !u || x.u === u, at0 = today();
+  const [from, to, when] = /\btomorrow\b/.test(t) ? [plus(at0, 1), plus(at0, 1), 'tomorrow'] : /\b(today|tonight)\b/.test(t) ? [at0, at0, 'today'] : /\bmonth\b/.test(t) ? [at0, plus(at0, 30), 'in the next 30 days'] : [at0, plus(at0, 7), 'in the next 7 days'], inn = d => d >= from && d <= to;
+  const add = /^(?:please )?(?:add|new|log|report)(?: an?)? repairs?\b[:,]?\s*(.*)$/i.exec(q);
+  if (add) {
+    let x = add[1]; if (u) { const i = x.toLowerCase().indexOf(name(u).toLowerCase()); if (i >= 0) x = x.slice(0, i) + x.slice(i + name(u).length); } x = x.replace(/^\s*(?:(?:for|at|in)\b)?[\s:,-]*|(?:\s+(?:for|at|in))?[\s:,-]*$/gi, '');
+    const r = u || (S.units.length === 1 ? S.units[0] : null); if (!r) return 'Which rental? Write for example: add repair ' + esc(name(S.units[0])) + ': shower drips'; if (!x) return 'What is broken? Write for example: add repair ' + esc(name(r)) + ': shower drips';
+    S.fixes.push({ id: S.n++, u: r.id, t: x }); if (!S.tools.includes('fix')) S.tools.push('fix'); return `Added to <a href="#fix">Repairs</a>: ${esc(name(r))}: ${esc(x)}`;
+  }
+  if (/repair|broken|fix/.test(t)) return list(S.fixes.filter(f => !u || f.u === u.id).map(f => esc(name(unit(f.u))) + ': ' + esc(f.t)), 'No open repairs.') + '<p class="muted">To add one: add repair ' + esc(name(u || S.units[0])) + ': shower drips</p>';
+  if (/towel|sheet|laundry|linen/.test(t)) return K.laundry();
+  if (/\bwrite\b|\bmessage|\bcall\b|\btime\b|asleep|awake/.test(t)) return list(stays().filter(x => mine(x) && x.b.g).slice(0, 5).map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), 'No guest has a home city yet. Add it under <a href="#' + (S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools') + '</a>.');
+  if (/clean|turnover|check(ing)?[- ]?outs?\b|leav/.test(t)) return list(turnovers(30).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (x.same ? ' <span class="tag">Same day</span>' : '')), 'No cleanings ' + when + '.');
+  if (/arriv|check(ing)?[- ]?ins?\b|coming|guests?\b/.test(t)) return list(stays().filter(x => mine(x) && inn(x.b.s)).map(({ u, b }) => nice(b.s) + ', ' + hour(hm(u, 'in')) + ' · ' + esc(name(u)) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'No arrivals ' + when + '.');
+  if (/free|empty|vacant|available|open/.test(t)) return list(S.units.filter(x => !u || x === u).map(x => { const d = freeDay(x.id); return esc(name(x)) + ': ' + (d ? 'next day without a booking is ' + nice(d) : d === '' ? 'no free day in the next 120 days' : 'no bookings added yet'); }), '');
+  return 'I did not understand that. I can answer about cleanings, arrivals, guest times, free days, laundry and repairs, and I can add a repair: “add repair ' + esc(name(S.units[0])) + ': shower drips”.';
+}
+function ask(q) { q = q.trim(); if (!q) { say('Type a question first.'); return; } log = [{ q, a: answer(q) }, ...log].slice(0, 5); $('aq').value = ''; }
+document.addEventListener('keydown', ev => { if (ev.key !== 'Enter' || ev.isComposing) return; if (ev.target.id === 'aq') document.querySelector('[data-a=ask]').click(); if (ev.target.id === 'cq') $('cr').querySelector('button')?.click(); });
 const A = {
-  addu() { if (demo) { demo = false; S = own; } S.units.push({ id: S.n++, name: '', beds: 1, guests: 2 }); },
-  demo() { if (demo) { demo = false; S = own; } else { own = S; demo = true; example(); say('This is an example. Nothing is saved.'); } },
+  addu() { if (demo) { demo = false; S = own; log = []; } if (view !== 'all') go('rentals'); S.units.push({ id: S.n++, name: '', beds: 1, guests: 2 }); },
+  demo() { log = []; if (demo) { demo = false; S = own; } else { own = S; demo = true; example(); say('This is an example. Nothing is saved.'); } },
   delu(b) { const id = +b.dataset.u, u = unit(id); if (!twice(b, 'Remove for good?')) return false; S.units = S.units.filter(x => x !== u); S.books = S.books.filter(x => x.u !== id); S.fixes = S.fixes.filter(x => x.u !== id); },
   step(b) { const u = unit(+b.dataset.u), k = b.dataset.k; u[k] = Math.min(30, Math.max(1, u[k] + +b.dataset.v)); },
-  tool(b) { const v = b.dataset.v; S.tools = S.tools.includes(v) ? S.tools.filter(x => x !== v) : [...S.tools, v]; },
+  tool(b) { const v = b.dataset.v; if (!S.tools.includes(v) && view !== 'all' && view !== 'tools') go(v); S.tools = S.tools.includes(v) ? S.tools.filter(x => x !== v) : [...S.tools, v]; },
   pu(b) { pickU = +b.dataset.v; }, pt(b) { pickT = b.dataset.v; },
   addb() { const s = $('bs').value, e = $('be').value; if (!s || !e || e <= s) { say(!s || !e ? 'Pick both dates.' : 'Check-out must be after check-in.'); return false; }
     if (e < today()) { say('That stay is already over.'); return false; } if (S.books.some(b => twin(b, { u: pickU, s, e }))) { say('These dates are already in the plan.'); return false; }
@@ -114,8 +204,11 @@ const A = {
   cpturn(b) { copy(b, 'Cleanings, next 30 days\n' + turnText(turnovers(30))); return false; },
   cpclean(b) { const u = unit(pickU); copy(b, name(u) + '\n' + checklist(u).map(t => '- ' + t).join('\n')); return false; },
   prclean() { paper(unit(pickU)); return false; },
-  cpmsg(b) { copy(b, $('tx').value.split('{rental}').join(name(unit(pickU)))); return false; },
-  wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
+  cpmsg(b) { copy(b, fill($('tx').value, unit(pickU))); return false; },
+  setc(b) { const f = seek, z = b.dataset.v, n = b.dataset.n; seek = null; if (f.t === 'u') { const u = unit(f.u); u.z = z; u.zn = n; } else for (const x of S.books) if (twin(x, f)) { x.g = z; x.gn = n; } say(n + ' saved'); },
+  openc(b) { const [s, e] = (b.dataset.v || '').split(' '); const f = { t: b.dataset.k, u: +b.dataset.u, s, e }; seek = sameSeek(f) ? null : f; loadZones(); if ($('cq')) $('cq').value = ''; },
+  ask() { ask($('aq').value); }, askx(b) { ask(b.dataset.v); },
+  wipe(b) { if (!twice(b, 'Tap again to delete everything')) return false; demo = false; log = []; seek = null; S = fresh(); b.textContent = b.dataset.t; delete b.dataset.t; try { localStorage.removeItem(KEY); } catch { } draw(); say('Deleted'); return false; } };
 // One rental on paper: empty boxes, whatever is ticked on the screen. Printing the page itself (Ctrl+P) still prints the page.
 const title = document.title, unpaper = () => { document.documentElement.classList.remove('sheet'); $('paper').textContent = ''; document.title = title; };
 function paper(u) {
@@ -135,7 +228,9 @@ document.addEventListener('click', ev => {
   // The page is drawn again: focus goes back to the same button, or to the new rental's name.
   const d = { ...b.dataset }, box = b.closest('section')?.id; save(); draw();
   const L = [...document.querySelectorAll((box ? '#' + box + ' ' : '') + '[data-a="' + d.a + '"]')], same = L.find(x => x.dataset.v === d.v && x.dataset.u === d.u && x.dataset.k === d.k) || L[0];
-  if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
+  if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'ask' || d.a === 'askx') $('aq')?.focus({ preventScroll: true });
+  else if (d.a === 'setc') document.querySelector(`[data-a=openc][data-k="${d.k}"][data-u="${d.u}"]${d.s ? `[data-v="${d.s}"]` : ''}`)?.focus({ preventScroll: true });
+  else if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
   else (same || (box ? headOf(box) : document.querySelector('[data-a=addu]'))).focus({ preventScroll: true });
 });
 document.addEventListener('change', async ev => {
@@ -146,11 +241,16 @@ document.addEventListener('change', async ev => {
   // A real calendar without stays: everything that site had before was cancelled.
   const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); toFile(id); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
   if (!r.out.length) { i.value = ''; return say(r.skipped ? 'This file has only blocked days, no bookings.' : 'No bookings found in this file. Is it an .ics calendar file?'); }
-  S.books = S.books.filter(b => b.u !== id || b.src !== r.src).concat(r.out.filter(b => b.e >= today()).map(b => ({ u: id, ...b, src: r.src })));
+  // A newer file knows no guest cities: keep the ones already set for the same dates.
+  const was = S.books.filter(b => b.u === id && b.g).map(({ s, e, g, gn }) => ({ s, e, g, gn }));
+  S.books = S.books.filter(b => b.u !== id || b.src !== r.src).concat(r.out.filter(b => b.e >= today())
+    .map(b => ({ u: id, ...b, src: r.src, ...was.find(w => w.s === b.s && w.e === b.e) })));
   save(); draw(); toFile(id); say(many(r.out.filter(b => b.e >= today()).length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : ''));
 });
 document.addEventListener('input', ev => {
   const i = ev.target; if (i.id === 'tx') { S.tpl[pickT] = i.value; save(); }
+  if (i.dataset.f === 'in' || i.dataset.f === 'out') { if (i.value) { unit(+i.dataset.u)[i.dataset.f] = i.value; save(); } }
+  if (i.id === 'cq') results();
   if (i.dataset.f === 'name') { unit(+i.dataset.u).name = i.value; save(); }
 });
 // Names are used all over the kit: draw it again once the name is finished, without touching the field itself.
@@ -160,4 +260,4 @@ addEventListener('storage', ev => { if (ev.key !== KEY && ev.key !== null) retur
 // A tab left open for days: 'today' has moved, so the plan is drawn again when the host comes back to it.
 for (const e of ['visibilitychange', 'focus']) addEventListener(e, () => { if (!document.hidden && drawn !== today()) draw(); });
 S.books = S.books.filter(b => b.e >= today());
-draw(); $('app').hidden = false; document.querySelector('.nostart').remove();
+view = location.hash.slice(1); draw(); $('app').hidden = false; document.querySelector('.nostart').remove();

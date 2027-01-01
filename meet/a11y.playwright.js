@@ -41,9 +41,10 @@ const VIEWS = [{ width: 390, height: 844 }, { width: 1000, height: 800 }];
     const r = await p.evaluate(audit, [vp.width < 500, null]);
     const kb = Math.round(bytes / 1024), req0 = reqs; // first-load weight only (stateful passes below navigate again)
     const uniq = [...new Set(r.issues)]; if (r.overflow) uniq.push('horizontal overflow');
-    // H3 12-30: Host Kit was only checked empty; the kit with all five tools is what a host uses
+    // H3 12-30: Host Kit was only checked empty; the kit with all tools is what a host uses
     if (path === 'host/') {
-      try { await p.click('#demo'); await p.waitForSelector('#k-fix', { timeout: 5000 }); await p.waitForTimeout(300); const g = await p.evaluate(audit, [vp.width < 500, null]); g.issues.forEach(i => uniq.push('kit ' + i)); if (g.overflow) uniq.push('kit: horizontal overflow'); } catch (e) { uniq.push('kit state not reached: ' + e.message.split('\n')[0]) }
+      try { await p.click('#demo'); await p.waitForSelector('#aq', { timeout: 5000 }); await p.click('[data-a=askx]'); await p.waitForTimeout(500); const h = await p.evaluate(audit, [vp.width < 500, null]); h.issues.forEach(i => uniq.push('workspace ' + i)); if (h.overflow) uniq.push('workspace: horizontal overflow'); // H5: the Today view, then everything on one page
+        await p.click('#nav a[href="#all"]'); await p.waitForSelector('#k-fix', { timeout: 5000 }); await p.waitForTimeout(300); const g = await p.evaluate(audit, [vp.width < 500, null]); g.issues.forEach(i => uniq.push('kit ' + i)); if (g.overflow) uniq.push('kit: horizontal overflow'); } catch (e) { uniq.push('kit state not reached: ' + e.message.split('\n')[0]) }
     }
     // stateful pass (12-12): selected 'When can YOU meet?' cells — dark-mode green-on-purple bug slipped past the static pass
     if (path === 'meet/') {

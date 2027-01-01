@@ -7,7 +7,7 @@ const PAGES = [
   ['dst link', 'meet/dst/', '#cpl', /^https?:\/\/.+\/meet\/dst\/#/, /Copied ✓/],
   ['dst dates', 'meet/dst/', '#cpd', /\nCheck: https?:\/\//, /Copied ✓/],
   ['korea', 'meet/korea-time/', '#cp', /^한국: .+\n.+: .+/, /복사했어요 ✓/],
-  ['host', 'host/', '[data-a=cpclean]', /\n- .+/, /Copied/]];
+  ['host', 'host/#all', '[data-a=cpclean]', /\n- .+/, /Copied/]];
 (async () => {
   const b = await chromium.launch();
   // Five pages at a time: more made clicks time out when the whole suite runs.
