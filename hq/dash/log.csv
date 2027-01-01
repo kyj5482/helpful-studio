@@ -66,3 +66,4 @@ date,entry
 2027-01-01,"PLANNER slot: short check, no new evidence, PLAN §72 stands, no prune; documents only; LIVE two-minute PASS"
 2027-01-01,"GROWTH slot: H16 Host Kit: a newer calendar file, other hours or a new rental name are told to the host and the cleaner; local 169/169, LIVE after 169/169 incl. two-minute PASS"
 2027-01-01,"QA slot: H19 Host Kit: the question box reads a weekday or date, answers show on a phone without scrolling; local 172/172, LIVE after 170/172 (2 failed once, PASS alone) incl. two-minute PASS"
+2027-01-01,"PLANNER slot: short check, no new evidence, no prune; documents only; LIVE two-minute + tz PASS"
