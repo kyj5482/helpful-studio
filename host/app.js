@@ -253,14 +253,15 @@ const A = {
     if (e < today()) { say('That stay is already over.'); return false; }
     if (ed && twin(ed, { u: ed.u, s, e })) { noEd(); say('The dates stay as they were'); return; } if (ed) pickU = ed.u; if (S.books.some(b => twin(b, { u: pickU, s, e }))) { say('These dates are already in the plan.'); return false; }
     // The same guest with other dates (H14): the home city stays.
-    if (ed) { const b = S.books.find(b => b.src === 'hand' && twin(b, ed)), g = b.gn; b.s = s; b.e = e; noEd(); say('Dates changed' + (g ? '. Guest still from ' + g : '')); return; }
-    S.books.push({ u: pickU, s, e, src: 'hand' }); $('bs').value = $('be').value = ''; say('Booking added'); },
+    if (ed) { const b = S.books.find(b => b.src === 'hand' && twin(b, ed)), g = b.gn; b.s = s; b.e = e; noEd(); say(`Dates changed: ${name(unit(pickU))}, ${nice(s)} to ${nice(e)}` + (g ? '. Guest still from ' + g : '')); return; }
+    S.books.push({ u: pickU, s, e, src: 'hand' }); $('bs').value = $('be').value = ''; say(`Booking added: ${name(unit(pickU))}, ${nice(s)} to ${nice(e)}`); },
   edb(b) { const [s, e] = b.dataset.v.split(' '); ed = { u: +b.dataset.u, s, e }; $('bs').value = s; $('be').value = e; }, noed() { noEd(); },
-  delb(b) { if (!twice(b, 'Remove?')) return false; const [s, e] = b.dataset.v.split(' '); S.books = S.books.filter(x => x.src !== 'hand' || !twin(x, { u: +b.dataset.u, s, e })); say('Booking removed'); },
-  clrb(b) { if (!twice(b, 'Clear all?')) return false; S.books = S.books.filter(x => x.u !== +b.dataset.u); },
-  addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); $('ex').value = ''; }, clrx() { S.extra = []; }, untick() { delete S.done[pickU]; delete S.on[pickU]; },
-  addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; },
-  delf(b) { S.fixes = S.fixes.filter(f => f.id !== +b.dataset.v); },
+  delb(b) { if (!twice(b, 'Remove?')) return false; const [s, e] = b.dataset.v.split(' '); S.books = S.books.filter(x => x.src !== 'hand' || !twin(x, { u: +b.dataset.u, s, e })); say(`Booking removed: ${name(unit(+b.dataset.u))}, ${nice(s)} to ${nice(e)}`); },
+  clrb(b) { if (!twice(b, 'Clear all?')) return false; S.books = S.books.filter(x => x.u !== +b.dataset.u); say('Bookings cleared: ' + name(unit(+b.dataset.u))); },
+  addx() { const v = $('ex').value.trim(); if (!v) { say('Type a step first.'); return false; } S.extra.push(v); $('ex').value = ''; }, clrx(b) { if (!twice(b, 'Remove for good?')) return false; S.extra = []; say('Your own steps are removed'); },
+  untick(b) { if (!S.done[pickU]?.length) { say('Nothing is ticked here.'); return false; } if (!twice(b, 'Tap again to untick')) return false; delete S.done[pickU]; delete S.on[pickU]; say('All ticks removed: ' + name(unit(pickU))); },
+  addf() { const v = $('fx').value.trim(); if (!v) { say('Type what is broken first.'); return false; } S.fixes.push({ id: S.n++, u: pickU, t: v }); $('fx').value = ''; say(`Repair added: ${name(unit(pickU))}, ${v}`); },
+  delf(b) { const f = S.fixes.find(f => f.id === +b.dataset.v); S.fixes = S.fixes.filter(x => x !== f); if (f) say(`Done: ${name(unit(f.u))}, ${f.t}`); },
   cpturn(b) {
     const c = b.dataset.v, T = mineT(c), P = plans(c), G = diff(P, c), L = sentL(T), p = P.filter(x => x.d !== today() || diff([x], c).length).map(x => ({ d: x.d, L: x.L, n: x.n })), n = {}, w = label(c);
     for (const l of [...p.flatMap(x => x.L), ...L]) { const u = l.split(' ')[0]; n[u] = known(u, c, P); }
@@ -287,9 +288,11 @@ const headOf = box => { const h = document.querySelector('#' + box + ' h2') || $
 const toFile = u => document.querySelector(`#k-turn input[type=file][data-u="${u}"]`)?.focus({ preventScroll: true });
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]'); if (!b) return;
-  if (A[b.dataset.a](b) === false) return;
+  const was = mt; if (A[b.dataset.a](b) === false) return;
   // The page is drawn again: focus goes back to the same button, or to the new rental's name.
-  const d = { ...b.dataset }, box = b.closest('section')?.id; save(); draw();
+  const d = { ...b.dataset }, box = b.closest('section')?.id, m = mt !== was && $('msg').textContent; save();
+  // The list and 'Plan changed' can stand far above the button on a phone: the message names the result and who needs the new plan (H20).
+  const t = redraw(); if (t && d.a !== 'demo' && d.a !== 'addu') say((m ? m + '. ' : '') + t);
   const L = [...document.querySelectorAll((box ? '#' + box + ' ' : '') + '[data-a="' + d.a + '"]')], same = L.find(x => x.dataset.v === d.v && x.dataset.u === d.u && x.dataset.k === d.k) || L[0];
   if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'edb') { $('edh').focus({ preventScroll: true }); $('edh').scrollIntoView({ block: 'center' }); } else if (d.a === 'undo') { $('log').tabIndex = -1; $('log').focus({ preventScroll: true }); } else if (d.a === 'ask' || d.a === 'askx') { $('aq')?.focus({ preventScroll: true }); seeLog(); }
   else if (d.a === 'setc') document.querySelector(`[data-a=openc][data-k="${d.k}"][data-u="${d.u}"]${d.s ? `[data-v="${d.s}"]` : ''}`)?.focus({ preventScroll: true });

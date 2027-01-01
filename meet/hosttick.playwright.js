@@ -19,7 +19,7 @@ const bk = (u, s, e) => ({ u, s: '2027-03-' + s, e: '2027-03-' + e, src: 'hand' 
   await rental(p, 1); ok(await n(p) === 0, T + 'the other rental has its own list'); await tick(p, [0, 1]); ok(/^2 of 9 ticked, last on Sat, Mar 13\. .*Sat, Mar 20\.$/.test(await note(p)), T + 'Oak Barn: ' + await note(p));
   // the tab stays open until Tuesday: Beach Loft has its next checkout, Oak Barn has not
   await at(p, '2027-03-16T20:00:00Z'); ok(await n(p) === 2, T + 'Tuesday: Oak Barn keeps its ticks'); await rental(p, 0); ok(await n(p) === 0, T + 'Tuesday: Beach Loft starts empty'); ok(/^Ticks clear .*No later checkout is saved yet\.$/.test(await note(p)), T + 'no later checkout: ' + await note(p)); await p.screenshot({ path: `${S}/hosttick-${w}-tue.png` });
-  await tick(p, [0]); await press(p, '[data-a=untick]'); ok(await n(p) === 0 && !/ticked, last/.test(await note(p)), T + 'Untick all'); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), T + 'no sideways scroll'); ok(!p.errs.length, T + 'no errors ' + p.errs.join(' | ')); await p.context().close();
+  await tick(p, [0]); await press(p, '[data-a=untick]'); await press(p, '[data-a=untick]'); ok(await n(p) === 0 && !/ticked, last/.test(await note(p)), T + 'Untick all'); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), T + 'no sideways scroll'); ok(!p.errs.length, T + 'no errors ' + p.errs.join(' | ')); await p.context().close();
 
   // opened only after the stay is over: it leaves the plan, but still clears the ticks, also after the next reload
   const late = { ...W0, done: { 1: ['Vacuum and mop the floors'], 2: ['Vacuum and mop the floors'] }, on: { 1: '2027-03-12', 2: '2027-03-13' } };

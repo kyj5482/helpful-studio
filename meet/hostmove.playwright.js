@@ -17,7 +17,7 @@ const bk = (u, s, e, x) => ({ u, s: '2027-03-' + s, e: '2027-03-' + e, src: 'han
   ok(/Guest from Seoul/.test(await txt('#k-turn')), T + 'the list names the guest city'); await press(row('edb', '2027-03-09 2027-03-12'));
   ok(await p.inputValue('#bs') === '2027-03-09' && await p.inputValue('#be') === '2027-03-12', T + 'both dates are filled in'); await p.screenshot({ path: `${S}/hostmove-${w}-edit.png` });
   await p.fill('#be', '2027-03-13'); await press('[data-a=addb]'); let s = await data(), m = s.books.find(x => x.e === '2027-03-13');
-  ok(s.books.length === 3 && m?.s === '2027-03-09' && m.gn === 'Seoul' && m.g === 'Asia/Seoul', T + 'same booking, new dates, city kept: ' + JSON.stringify(m)); ok(/Dates changed\. Guest still from Seoul/.test(await txt('#msg')), T + 'message');
+  ok(s.books.length === 3 && m?.s === '2027-03-09' && m.gn === 'Seoul' && m.g === 'Asia/Seoul', T + 'same booking, new dates, city kept: ' + JSON.stringify(m)); ok(/^Dates changed: .+ to .+\. Guest still from Seoul/.test(await txt('#msg')), T + 'message');
   ok(await p.inputValue('#be') === '' && /Add booking/.test(await txt('[data-a=addb]')), T + 'the form is for a new booking again');
   t = await txt('#k-turn'); ok(/Plan changed since you copied it on Wed, Mar 10/.test(t) && /No cleaning any more: Fri, Mar 12 · Beach Loft/.test(t) && /New: Sat, Mar 13 · Beach Loft · SAME DAY/.test(t), T + 'the page names both changes'); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${S}/hostmove-${w}-changed.png` });
   await press('#nav a[href="#today"]'); ok(/Plan changed/.test(await txt('#home')), T + 'Today says so too'); await press('#nav a[href="#turn"]');
