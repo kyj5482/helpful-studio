@@ -973,3 +973,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2027-01-01 01:10 UTC GROWTH/W218: a converter tab left open until the next days, 390 + 1000 (simulated clock; screenshots read: Korean page 390, clock 1000):
   Leak: the Korean calculator still showed a day that was over, and 'next day' turned 9 AM into midnight; the world clock converted the day the tab was opened.
   Fix: the day moves on to today and the time stays; a day the visitor picked is not touched. Guard: nextday.playwright.js.
+- 2027-01-01 02:10 UTC DISTRIBUTION/W219: the world clock opened at 11:54 PM, 390 + 1000 (simulated clock; screenshots read):
+  Leak: the converter said 'Sun, Jan 31, 12:00 PM' (noon), the rows showed Mon, Feb 1, midnight, and the copied link lost the time.
+  Fix: 'Mon, Feb 1, 12:00 AM' everywhere, and the link opens on it. Guard: nextday.playwright.js.
