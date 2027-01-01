@@ -5,6 +5,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const pad = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const today = () => iso(new Date()), plus = (s, n) => { const [y, m, d] = s.split('-').map(Number); return iso(new Date(y, m - 1, d + n, 12)); };
 const nice = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+const nicer = s => nice(s) + (s.slice(0, 4) === today().slice(0, 4) ? '' : ', ' + s.slice(0, 4));
 const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const TOOLS = [['turn', 'Turnover plan', 'Who checks out when, and which cleanings are same-day'], ['clean', 'Cleaning checklist', 'A list per rental, sized to its beds and guests'],
   ['laundry', 'Laundry counts', 'Sheets and towels for the next 14 days'], ['guest', 'Guest messages', 'Check-in, checkout and review texts to copy'], ['fix', 'Repairs', 'What is broken, and the next day without a booking'], ['zone', 'Guest times', 'The clock where each guest lives, and when to write']];
@@ -47,6 +48,8 @@ function turnovers(days) {
     for (const b of B) if (b.e >= t && b.e <= end && !seen.has(b.e)) { seen.add(b.e); const n = B.find(x => x !== b && x.s >= b.e); out.push({ u, d: b.e, next: n ? n.s : null, same: !!n && n.s === b.e }); } }
   return out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : b.same - a.same);
 }
+// 'Nothing this week' must not read as 'nothing saved': the first cleaning or arrival after the days shown (H10).
+const ahead = (k, u) => { const L = (k !== 'in' ? turnovers(9999).map(x => [x.d, 'Next cleaning', x.u]) : []).concat(k !== 'out' ? stays().filter(x => x.b.s >= today()).map(x => [x.b.s, 'Next arrival', x.u]) : []).filter(x => !u || x[2] === u).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)[0]; return L ? ` ${L[1]}: <strong>${nicer(L[0])}</strong> · ${esc(name(L[2]))}.` : ''; };
 const clashes = () => S.units.flatMap(u => { const B = of(u.id), out = []; let last = null; for (const b of B) { if (last && b.s < last.e) out.push(name(u) + ': ' + nice(b.s)); if (!last || b.e > last.e) last = b; } return out; });
 const freeDay = id => { const B = of(id); if (!B.length) return null; for (let i = 0, d = today(); i < 120; i++, d = plus(d, 1)) if (!B.some(b => b.s <= d && d <= b.e)) return d; return ''; };
 const checklist = u => ['Open windows, start the laundry', 'Make ' + many(u.beds, 'bed') + ' with fresh sheets', 'Set out ' + many(u.guests, 'bath towel') + ' and ' + many(u.guests, 'hand towel'),
@@ -57,6 +60,7 @@ const chips = (a, list, on) => '<div class="chips">' + list.map(([v, l]) => `<bu
 const step = (u, k, l) => `<span class="st">${l} <button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="-1" aria-label="Fewer ${l.toLowerCase()} at ${esc(name(u))}">−</button><output>${u[k]}</output><button class="sec" data-a="step" data-u="${u.id}" data-k="${k}" data-v="1" aria-label="More ${l.toLowerCase()} at ${esc(name(u))}">+</button></span>`;
 function drawUnits() {
   $('units').innerHTML = S.units.map(u => `<div class="unit"><div class="top"><input type="text" maxlength="60" data-u="${u.id}" data-f="name" value="${esc(u.name)}" placeholder="Name, e.g. Beach Loft" aria-label="Name of rental ${S.units.indexOf(u) + 1}"><button class="sec" data-a="delu" data-u="${u.id}" aria-label="Remove ${esc(name(u))}">Remove</button></div><div class="row">${step(u, 'beds', 'Beds')}${step(u, 'guests', 'Guests')}</div><div class="row"><label class="tm">Check-in <input type="time" data-u="${u.id}" data-f="in" value="${hm(u, 'in')}"></label><label class="tm">Checkout <input type="time" data-u="${u.id}" data-f="out" value="${hm(u, 'out')}"></label></div>${city('u', u, null)}</div>`).join('') + (demo ? '<p class="muted"><strong>This is an example.</strong> Changes here are not saved. Tap “Add a rental” to start your own.</p>' : '') || '<p class="muted">Add your first rental, or look at an example with three.</p>';
+  const bare = !demo && view !== 'all' && S.units.some(u => !of(u.id).length); $('book').hidden = !bare; $('addu').className = bare ? 'sec' : '';
   $('demo').hidden = S.units.length > 0 && !demo; $('demo').textContent = demo ? 'Clear the example' : 'Show me an example';
 }
 const drawTools = () => { $('tools').innerHTML = TOOLS.map(([k, t, d]) => `<button class="tool" data-a="tool" data-v="${k}" aria-pressed="${S.tools.includes(k)}"><b>${t}</b><small>${d}</small></button>`).join(''); };
@@ -65,7 +69,7 @@ const K = {
     const T = turnovers(30), C = clashes(), D = twins(), H = S.books.filter(b => b.src === 'hand'), same = T.filter(x => x.same).length;
     return (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '')
       + (D.length ? `<p class="muted">Same dates in two calendars, counted once: ${D.map(esc).join(', ')}. This is normal if your booking sites are linked. If they are not, check for a double booking.</p>` : '')
-      + (T.length ? `<p><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? '<span class="tag">Same day</span>' : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul><div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>' : '<p>No check-outs in the next 30 days yet. Add bookings below.</p>')
+      + (T.length ? `<p><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? '<span class="tag">Same day</span>' : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul><div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>' : `<p>No check-outs in the next 30 days.${ahead('out') || ' Add bookings below.'}</p>`)
       + '<h3>Add bookings</h3>' + S.units.map(u => `<div class="unit"><strong>${esc(name(u))}</strong> <span class="muted">${many(of(u.id).length, 'booking')}</span><div class="row"><label class="file sec">Choose .ics file<input type="file" accept=".ics,text/calendar" data-u="${u.id}" aria-label="Calendar file for ${esc(name(u))}"></label>${of(u.id).length ? `<button class="sec" data-a="clrb" data-u="${u.id}" aria-label="Clear bookings of ${esc(name(u))}">Clear</button>` : ''}</div></div>`).join('')
       + '<h3>Or type one</h3>' + chips('pu', S.units.map(u => [u.id, name(u)]), pickU) + '<div class="two"><label>Check-in<input type="date" id="bs"></label><label>Check-out<input type="date" id="be"></label></div><div class="row"><button class="sec" data-a="addb">Add booking</button></div>'
       + (H.length ? '<ul>' + H.map(b => { const t = name(unit(b.u)) + ', ' + nice(b.s) + ' to ' + nice(b.e); return `<li class="li"><span>${esc(t)}</span><button class="sec" data-a="delb" data-u="${b.u}" data-v="${b.s} ${b.e}" aria-label="Remove booking: ${esc(t)}">Remove</button></li>`; }).join('') + '</ul>' : '');
@@ -73,24 +77,25 @@ const K = {
   clean() { const u = unit(pickU); return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<ul>' + checklist(u).map(t => `<li><label class="ck"><input type="checkbox" data-u="${u.id}" data-t="${esc(t)}"${(S.done[u.id] || []).includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label></li>`).join('') + '</ul><div class="row"><input type="text" id="ex" maxlength="120" placeholder="Your own step, e.g. Water the plants" aria-label="Your own step"><button class="sec" data-a="addx">Add step</button>' + (S.extra.length ? '<button class="sec" data-a="clrx">Remove my steps</button>' : '') + '<button class="sec" data-a="untick">Untick all</button><button data-a="cpclean">Copy checklist</button><button class="sec" data-a="prclean">Print this checklist</button></div>'; },
   laundry() {
     const T = turnovers(14), R = S.units.map(u => [u, T.filter(x => x.u === u).length]).filter(r => r[1]), sum = f => R.reduce((a, [u, n]) => a + n * f(u), 0);
-    return R.length ? `<p><strong>${many(sum(u => u.beds), 'sheet set')}, ${many(sum(u => u.guests), 'bath towel')}, ${many(sum(u => u.guests), 'hand towel')}</strong> for the next 14 days</p><ul>` + R.map(([u, n]) => `<li>${esc(name(u))}: ${many(n, 'cleaning')} · ${many(n * u.beds, 'sheet set')} · ${many(n * u.guests, 'bath towel')}</li>`).join('') + '</ul><p class="muted">Counted as one sheet set per bed and one of each towel per guest, for a full house.</p>' : '<p>No check-outs in the next 14 days. Add bookings in the turnover plan first.</p>' + (S.tools.includes('turn') ? '' : '<button class="sec" data-a="tool" data-v="turn">Add the turnover plan</button>');
+    return R.length ? `<p><strong>${many(sum(u => u.beds), 'sheet set')}, ${many(sum(u => u.guests), 'bath towel')}, ${many(sum(u => u.guests), 'hand towel')}</strong> for the next 14 days</p><ul>` + R.map(([u, n]) => `<li>${esc(name(u))}: ${many(n, 'cleaning')} · ${many(n * u.beds, 'sheet set')} · ${many(n * u.guests, 'bath towel')}</li>`).join('') + '</ul><p class="muted">Counted as one sheet set per bed and one of each towel per guest, for a full house.</p>' : `<p>No check-outs in the next 14 days.${ahead('out') || ' Add bookings in the turnover plan first.'}</p>` + (S.tools.includes('turn') ? '' : '<button class="sec" data-a="tool" data-v="turn">Add the turnover plan</button>');
   },
   guest() { return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + chips('pt', Object.keys(TPL).map(t => [t, t]), pickT) + `<label class="muted" for="tx">Edit it once; {rental}, {checkin} and {checkout} are filled in when you copy.</label><textarea id="tx" rows="5" maxlength="1500">${esc(S.tpl[pickT] ?? TPL[pickT])}</textarea><div class="row"><button data-a="cpmsg">Copy for ${esc(name(unit(pickU)))}</button></div>`; },
   fix() {
     return chips('pu', S.units.map(x => [x.id, name(x)]), pickU) + '<div class="row"><input type="text" id="fx" maxlength="160" placeholder="What is broken? e.g. Shower drips" aria-label="What is broken"><button class="sec" data-a="addf">Add repair</button></div>'
       + (S.fixes.length ? '<ul>' + S.fixes.map(f => { const d = freeDay(f.u); return `<li class="li"><span><strong>${esc(name(unit(f.u)))}</strong>: ${esc(f.t)}<br><span class="muted">${d ? 'Next day without a booking: ' + nice(d) : d === '' ? 'No free day in the next 120 days' : 'Add bookings to see a free day'}</span></span><button class="sec" data-a="delf" data-v="${f.id}" aria-label="Done: ${esc(f.t)}">Done</button></li>`; }).join('') + '</ul>' : '<p class="muted">Nothing to repair.</p>');
   } };
-let drawn;
+let drawn, draws = 0;
 function draw() {
-  drawn = today(); if (needZones()) loadZones();
+  drawn = today(); draws++; if (needZones()) loadZones();
   if (!unit(pickU)) pickU = S.units.length ? S.units[0].id : 0;
   // What is typed but not added yet stays when another button draws the page again.
   const typed = ['bs', 'be', 'ex', 'fx', 'aq', 'cq'].map(i => [i, $(i)?.value]);
   drawNav(); drawUnits(); drawTools(); drawFile(); $('home').innerHTML = S.units.length ? home() : '';
   $('kit').innerHTML = !S.units.length ? '<p class="card">Add a rental first. Your tools use its bookings, beds and city.</p>' : TOOLS.filter(t => S.tools.includes(t[0])).map(([k, t]) => `<section class="card" id="k-${k}"><h2>${t}</h2>${K[k]()}</section>`).join('') || '<p class="card">Pick at least one tool.</p>';
   for (const [i, v] of typed) if (v && $(i)) $(i).value = v;
-  results(); show();
+  results(); outMin(); show();
 }
+const outMin = () => { const s = $('bs')?.value; if ($('be')) $('be').min = s ? plus(s, 1) : ''; }; // the check-out calendar opens at the check-in month
 async function copy(b, t) { if (await copyOr(b, t)) say('Copied'); }
 function example() {
   const t = today(), b = (u, a, z, g, gn) => ({ u, s: plus(t, a), e: plus(t, z), src: 'demo', g, gn });
@@ -185,33 +190,9 @@ function drawFile() {
       + (has ? '<p class="muted gap">The file is a copy: later changes on one device do not reach the other. It holds your rentals, bookings, guests’ cities, messages and repairs, and anyone who has the file can read it.</p>' : '');
   if (h !== fileHtml) $('file').innerHTML = fileHtml = h;
 }
-// A file can be damaged or come from someone else: only known fields of the right kind are taken over, never the object itself.
-function clean(o) {
-  if (!o || !Array.isArray(o.units)) return null;
-  const arr = x => Array.isArray(x) ? x.filter(y => y !== null && y !== undefined) : [], str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', id = x => Number.isSafeInteger(x) && x > 0 && x < 1e9, num = x => Math.min(30, Math.max(1, Math.round(+x) || 1));
-  const zone = z => { try { return typeof z === 'string' && /^[\w+\/-]{1,60}$/.test(z) && !!new Intl.DateTimeFormat('en', { timeZone: z }); } catch { return false; } };
-  const date = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && plus(d, 0) === d, time = x => typeof x === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x), N = fresh(), ids = new Set();
-  for (const u of arr(o.units).slice(0, 300)) { if (!id(u.id) || ids.has(u.id)) continue; ids.add(u.id); const v = { id: u.id, name: str(u.name, 60), beds: num(u.beds), guests: num(u.guests) };
-    if (zone(u.z)) { v.z = u.z; v.zn = str(u.zn, 60) || u.z; } for (const k of ['in', 'out']) if (time(u[k])) v[k] = u[k]; N.units.push(v); }
-  for (const b of arr(o.books).slice(0, 9000)) if (ids.has(b.u) && date(b.s) && date(b.e) && b.e > b.s && b.e >= today()) { const v = { u: b.u, s: b.s, e: b.e, src: str(b.src, 80) || 'file' }; if (zone(b.g)) { v.g = b.g; v.gn = str(b.gn, 60) || b.g; } N.books.push(v); }
-  if (Array.isArray(o.tools)) N.tools = TOOLS.map(x => x[0]).filter(k => o.tools.includes(k));
-  for (const k of Object.keys(TPL)) if (typeof o.tpl?.[k] === 'string') N.tpl[k] = o.tpl[k].slice(0, 1500);
-  N.extra = arr(o.extra).map(x => str(x, 120)).filter(Boolean).slice(0, 200);
-  for (const u of ids) { const d = arr(o.done?.[u]).map(x => str(x, 120)).filter(Boolean).slice(0, 300); if (d.length) N.done[u] = d; }
-  const fid = new Set(); for (const f of arr(o.fixes).slice(0, 2000)) if (id(f.id) && !fid.has(f.id) && ids.has(f.u) && str(f.t, 160)) { fid.add(f.id); N.fixes.push({ id: f.id, u: f.u, t: str(f.t, 160) }); }
-  N.n = Math.max(0, ...ids, ...fid) + 1; return N;
-}
-async function readFile(i) {
-  const no = t => { i.value = ''; say(t); }; let o; if (i.files[0].size > 5e6) return no('This file is too large to be a Host Kit file.');
-  try { o = JSON.parse(await i.files[0].text()); } catch { return no('This is not a Host Kit file. Nothing was changed.'); }
-  i.value = ''; const d = o && o.app === 'host-kit' ? clean(o.data) : null; if (!d) return no('This is not a Host Kit file. Nothing was changed.');
-  if (o.v > 1) return no('This file is from a newer Host Kit. Reload this page, then open it again.');
-  const w = new Date(o.saved); pend = { o: d, when: typeof o.saved === 'string' && !isNaN(w) ? w.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '' };
-  if (!hasData(mine())) return useFile(); draw(); $('v-file').querySelector('[data-a=usefile]').focus();
-}
-function useFile() {
-  const o = pend.o; pend = null; demo = false; own = null; log = []; seek = null; S = o; const kept = save(); if (view !== 'all') go('today');
-  draw(); scrollTo(0, 0); headOf(view === 'all' || !S.units.length ? 'v-units' : 'v-home').focus({ preventScroll: true }); if (kept) say('Opened: ' + sum(S));
+// Reading a file (clean, readFile, useFile) is in file.js, loaded when one is chosen (size budget).
+function openFile(i) {
+  if (window.readFile) return readFile(i); const e = document.createElement('script'); e.src = 'file.js'; e.onload = () => readFile(i); e.onerror = () => { i.value = ''; say('A part of this page did not load, so nothing was changed. Check your connection and choose the file again.'); }; document.head.append(e);
 }
 
 // ---- Today: what all tools say about the next 7 days.
@@ -220,7 +201,7 @@ function home() {
     .concat(stays().filter(x => x.b.s >= today() && x.b.s <= end).map(({ u, b }) => [b.s, 1, `Guest arrives at <a href="#zone">${esc(name(u))}</a>, ${hour(hm(u, 'in'))}` + (b.g && zones === 2 ? ` <span class="muted">(${at(arrives(u, b), b.g)} in ${esc(b.gn)})</span>` : '')])).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]);
   const C = clashes(), F = S.fixes.length, days = [...new Set(E.map(x => x[0]))];
   return `<h2 id="h0">Today, ${nice(today())}</h2>` + (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + (F ? `<p><a href="#fix">${many(F, 'open repair')}</a></p>` : '')
-    + (days.length ? '<ul>' + days.map(d => `<li><strong>${d === today() ? 'Today' : nice(d)}</strong>${E.filter(x => x[0] === d).map(x => '<br>' + x[2]).join('')}</li>`).join('') + '</ul>' : '<p>Nothing in the next 7 days. <a href="#turn">Add bookings</a> to fill this page.</p>')
+    + (days.length ? '<ul>' + days.map(d => `<li><strong>${d === today() ? 'Today' : nice(d)}</strong>${E.filter(x => x[0] === d).map(x => '<br>' + x[2]).join('')}</li>`).join('') + '</ul>' : `<p>Nothing in the next 7 days.${ahead() || ' <a href="#turn">Add bookings</a> to fill this page.'}</p>`)
     + `<h2 class="gap">Ask your workspace</h2><p class="muted">Answers come from your own data by fixed rules, in this browser. This is not an AI model. You can also add bookings, guests’ cities and repairs, and tick cleaning steps.</p><div class="top"><input type="text" id="aq" maxlength="160" autocomplete="off" placeholder="e.g. Who arrives this week?" aria-label="Ask your workspace"><button data-a="ask">Ask</button></div>`
     + '<div class="chips">' + ['What do I clean this week?', 'Who arrives this week?', 'Can I write to my guests now?', 'Which rentals are free?', 'How many towels do I need?'].map(q => `<button data-a="askx" data-v="${q}">${q}</button>`).join('') + '<button data-a="fillq">Add a booking by typing</button></div>'
     + `<div id="log" role="log">${logHtml()}</div>`;
@@ -247,8 +228,8 @@ function answer(q) {
   if (io) return list(S.units.filter(x => !u || x === u).map(x => { const o = io[1] === 'out', b = of(x.id).find(b => (o ? b.e : b.s) >= at0); return esc(name(x)) + ': ' + (o ? 'checkout by ' : 'check-in from ') + hour(hm(x, io[1])) + (b ? ', next on ' + nice(o ? b.e : b.s) : ''); }), '') + '<p class="muted">Rental time. Change it under <a href="#rentals">Rentals</a>.</p>';
   if (/\bstay(s|ing)?\b|\bsleep(s|ing)?\b/.test(t)) { const [a, z, w] = /\bweek\b/.test(t) || when !== 'in the next 7 days' ? [from, to, when] : [at0, at0, 'tonight']; return list(stays().filter(x => mine(x) && x.b.s <= z && x.b.e > a).map(({ u, b }) => esc(name(u)) + ' · ' + nice(b.s) + ' to ' + nice(b.e) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'Nobody stays ' + (w === 'today' ? 'tonight' : w) + '.'); }
   if (/\bwrite\b|\bmessage|\bcall\b|\btime\b|asleep|awake/.test(t)) return list(stays().filter(x => mine(x) && x.b.g).slice(0, 5).map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), 'No guest has a home city yet. Add it under <a href="#' + (S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools') + '</a>.');
-  if (/clean|turnover|check(s|ed|ing)?[- ]?outs?\b|leav/.test(t)) return list(turnovers(30).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (x.same ? ' <span class="tag">Same day</span>' : '')), 'No cleanings ' + when + '.');
-  if (/arriv|check(s|ed|ing)?[- ]?in(s|to)?\b|coming|guests?\b/.test(t)) return list(stays().filter(x => mine(x) && inn(x.b.s)).map(({ u, b }) => nice(b.s) + ', ' + hour(hm(u, 'in')) + ' · ' + esc(name(u)) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'No arrivals ' + when + '.');
+  if (/clean|turnover|check(s|ed|ing)?[- ]?outs?\b|leav/.test(t)) return list(turnovers(30).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (x.same ? ' <span class="tag">Same day</span>' : '')), 'No cleanings ' + when + '.' + ahead('out', u));
+  if (/arriv|check(s|ed|ing)?[- ]?in(s|to)?\b|coming|guests?\b/.test(t)) return list(stays().filter(x => mine(x) && inn(x.b.s)).map(({ u, b }) => nice(b.s) + ', ' + hour(hm(u, 'in')) + ' · ' + esc(name(u)) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'No arrivals ' + when + '.' + ahead('in', u));
   if (/free|empty|vacant|available|open/.test(t)) return list(S.units.filter(x => !u || x === u).map(x => { const d = freeDay(x.id); return esc(name(x)) + ': ' + (d ? 'next day without a booking is ' + nice(d) : d === '' ? 'no free day in the next 120 days' : 'no bookings added yet'); }), '');
   return 'I did not understand that. I can answer about cleanings, arrivals, guest times, free days, laundry and repairs, and I can add a repair, a booking or a guest’s city, or tick a cleaning step: “add repair ' + esc(name(S.units[0])) + ': shower drips”.';
 }
@@ -258,6 +239,7 @@ const A = {
   addu() { if (demo) { demo = false; S = own; log = []; } if (view !== 'all') go('rentals'); S.units.push({ id: S.n++, name: '', beds: 1, guests: 2 }); },
   demo() { log = []; if (demo) { demo = false; S = own; } else { own = S; demo = true; example(); say('This is an example. Nothing is saved.'); } },
   delu(b) { const id = +b.dataset.u, u = unit(id); if (!twice(b, 'Remove for good?')) return false; S.units = S.units.filter(x => x !== u); S.books = S.books.filter(x => x.u !== id); S.fixes = S.fixes.filter(x => x.u !== id); },
+  book() { pickU = S.units.find(u => !of(u.id).length).id; if (!S.tools.includes('turn')) S.tools.push('turn'); go('turn'); save(); draw(); scrollTo(0, 0); headOf('k-turn').focus({ preventScroll: true }); return false; },
   step(b) { const u = unit(+b.dataset.u), k = b.dataset.k; u[k] = Math.min(30, Math.max(1, u[k] + +b.dataset.v)); },
   tool(b) { const v = b.dataset.v; if (!S.tools.includes(v) && view !== 'all' && view !== 'tools') go(v); S.tools = S.tools.includes(v) ? S.tools.filter(x => x !== v) : [...S.tools, v]; },
   pu(b) { pickU = +b.dataset.v; }, pt(b) { pickT = b.dataset.v; },
@@ -311,7 +293,7 @@ document.addEventListener('change', async ev => {
   const i = ev.target;
   if (i.type === 'checkbox') { const D = (S.done[i.dataset.u] || []).filter(t => t !== i.dataset.t); S.done[i.dataset.u] = i.checked ? [...D, i.dataset.t] : D; return save(); }
   if (i.type !== 'file' || !i.files[0]) return;
-  if (i.id === 'wf') return readFile(i);
+  if (i.id === 'wf') return openFile(i);
   const id = +i.dataset.u; let r; try { r = readIcs(await i.files[0].text()); } catch { r = { out: [], skipped: 0 }; }
   // A real calendar without stays: everything that site had before was cancelled.
   const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); toFile(id); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
@@ -325,11 +307,16 @@ document.addEventListener('change', async ev => {
 document.addEventListener('input', ev => {
   const i = ev.target; if (i.id === 'tx') { S.tpl[pickT] = i.value; save(); }
   if (i.dataset.f === 'in' || i.dataset.f === 'out') { if (i.value) { unit(+i.dataset.u)[i.dataset.f] = i.value; save(); } }
-  if (i.id === 'cq') results();
+  if (i.id === 'cq') results(); if (i.id === 'bs') outMin();
   if (i.dataset.f === 'name') { unit(+i.dataset.u).name = i.value; save(); }
 });
 // Names are used all over the kit: draw it again once the name is finished, without touching the field itself.
-document.addEventListener('focusout', ev => { if (ev.target.dataset?.f === 'name' && !ev.relatedTarget?.closest?.('[data-a]')) setTimeout(() => { if (!document.activeElement?.closest?.('#units')) draw(); }, 0); });
+// Not while a finger or mouse button is down: the menu would be replaced under it and the tap lost (H10). Safari gives no relatedTarget for links and buttons.
+let press = false; for (const [e, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]]) addEventListener(e, () => { press = v; }, true);
+document.addEventListener('focusout', ev => {
+  if (ev.target.dataset?.f !== 'name' || ev.relatedTarget?.closest?.('[data-a],a')) return; const n = draws;
+  const f = () => { if (press) setTimeout(f, 50); else if (n === draws && !document.activeElement?.closest?.('#units')) draw(); }; setTimeout(f, 50);
+});
 // Open in two tabs: take over what the other one saved, or the last tab to save would wipe the other's work.
 addEventListener('storage', ev => { if (ev.key !== KEY && ev.key !== null) return; if (demo) own = stored(); else { S = stored(); draw(); } });
 // A tab left open for days: 'today' has moved, so the plan is drawn again when the host comes back to it.
