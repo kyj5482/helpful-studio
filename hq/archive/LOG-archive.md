@@ -380,3 +380,4 @@
 - 2026-12-31 20:00 UTC PLANNER (19:55 fire): short check, no new evidence, §71 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2026-12-31 21:15 UTC GROWTH (20:55 fire): W214, an organizer who opens a guest's own link is told whose it is and that saving answers for that guest; no page added; LIVE after 156/156 incl. two-minute PASS.
 - 2026-12-31 22:15 UTC DISTRIBUTION (21:55 fire): W215, a poll with one time asks 'Does this time work for you?' and guests see how to say no before pressing Save; no page added; LIVE after 157/157 incl. two-minute PASS.
+- 2026-12-31 23:15 UTC PRODUCT (22:55 fire): W216, a poll with one time says 'Can’t make it' on the button and in the message, and the organizer reads 'This time does not work for Mina'; no page added; LIVE after 157/157 incl. two-minute PASS.
