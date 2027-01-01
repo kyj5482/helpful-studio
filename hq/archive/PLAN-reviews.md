@@ -597,3 +597,21 @@ Ask ① REPLACED: not "submit" but LOOK + request: Search Console → (a) Sitema
 W8 (GROWTH): roll 'Winter (12 Jan 2027)' headers in guides 29/30/31 to Jan 2028, recomputed with zoneinfo, before 01-27. Target: stale-dates 0 FAIL with a simulated 2027-01-28.
 W9 (PRODUCT): final card zone list uses zabbr for every city (London 'GMT' vs Seoul/Kolkata blank). Target: all rows labelled or none; quickvote guard FAIL→PASS.
 Rule: a founder ask must cite the log line showing it is NOT already done (grep hq/archive first).
+
+## 69. Review 2026-12-29 04:57 UTC (12-28 8:57 PM PT Mon) — PLANNER: the founder asked for wider topics and whether search can work. Which topic has an opening?
+(§66 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: 12-28 19:50 PT (no DAU → widen topics, check whether search via the blog can work, keep checking SEO/GEO). No answer yet to our question about the page freeze. #3 moot; notes 0. KPI: real polls 7d 0, votes 0; 12-28 = 2 clock + 2 /meet/ views, visitor unknown; Crawlers none.
+W41 (12-29): kyj5482.github.io → 0 pages (also in Korean, 'extended' mode); control → 2 pages. Not Google.
+EVIDENCE (12-29; one search per topic in our search tool, plus Google autocomplete, which shows that people type a phrase, not how many):
+ - '2027 long weekends' Philippines / India / Singapore: autocomplete full; results full of banks, news, travel sites (BPI, SunStar, Trip.com, Esquire India, Business Today, Time Out, MoneySmart) and leave planners that already exist (madegooddesigns, datehubtools). REJECTED: this was the 'next candidate'; crowded, and dates disagree between sources = risk of wrong facts.
+ - Jet lag calculator: autocomplete full; at least 5 free tools, two say 'no sign-up' (SleepShift, Aerobase), and it is health advice. REJECTED.
+ - Korean, meeting + time difference ('시차 회의', '해외 회의 시간', '회의 시간 투표'): 0 completions. A Korean poll page has no search case today.
+ - Korean, time difference calculator: results are mostly small sites (devcomma, mimmi, a wikidocs blog) + a newspaper = an opening; W163 is already there. '미국 서머타임' has 10 completions, one is about stock market hours; results NOT checked for that one (checked 12-29 14:56: mostly newspapers, partly US stock hours; REJECTED as an own page).
+ - Japanese, meeting + time difference: '時差 会議' 9 completions (first: '時差 会議 調整'), '日程調整 時差' 3, '時差 計算' 10. Results: Laxis (Japanese page), timeanddate (English), App Store apps, Lifehacker articles from 2014 and 2018. The only language of the three where people type OUR job and the results are thin. BEST CANDIDATE.
+ - Host: our search tool shows at least 10 calculator sites on other github.io addresses, so the host alone does not keep a site out. It does not say those sites get visitors.
+CAN SEARCH VIA THE BLOG WORK? Not shown. ~230 pages exist and no visit from search is recorded; more English articles would test nothing new. Whether Google has indexed us is still visible only to the founder.
+NEXT EXPERIMENT (W164, PROPOSED; needs the founder's answer on the page freeze first): ONE Japanese page 'time difference for meetings' (Japan ↔ main cities, shared working hours, link to the poll). Build on build_ko.py; offsets computed, not typed. Say on the page that the poll itself is in English. No one here is a native reader: keep sentences few and say so to the founder.
+ Measure: page kind + ref in our own view counts. Judge W163 and W164 together 30 days after each ships: ≥1 view with ref=search or ≥20 human views → next language/topic; else no third language page.
+Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page no basis for a number (counted 0). (2) PRUNE: none (re-judge 01-11 with W142). (3) Loop unchanged; primary channel = search, now also in languages with thinner results.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
+Asks: ① Search Console status + Request indexing (now with /meet/korea-time/) ② the answer on new topics. The Jan 5–7 meeting ask waits for its dates. Top lever = ①.

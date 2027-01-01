@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2026-12-31 05:00 UTC; read §68 (rule for 01-11), §69, §70 and §71 FIRST; all other reviews (§10–§67, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2027-01-01 05:10 UTC; read §68 (rule for 01-11), §70, §71 and §72 FIRST; all other reviews (§10–§67 and §69 = new topics + W164, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -62,24 +62,6 @@ Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clo
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
 
-## 69. Review 2026-12-29 04:57 UTC (12-28 8:57 PM PT Mon) — PLANNER: the founder asked for wider topics and whether search can work. Which topic has an opening?
-(§66 moved to hq/archive/PLAN-reviews.md.)
-Founder Slack 24 h: 12-28 19:50 PT (no DAU → widen topics, check whether search via the blog can work, keep checking SEO/GEO). No answer yet to our question about the page freeze. #3 moot; notes 0. KPI: real polls 7d 0, votes 0; 12-28 = 2 clock + 2 /meet/ views, visitor unknown; Crawlers none.
-W41 (12-29): kyj5482.github.io → 0 pages (also in Korean, 'extended' mode); control → 2 pages. Not Google.
-EVIDENCE (12-29; one search per topic in our search tool, plus Google autocomplete, which shows that people type a phrase, not how many):
- - '2027 long weekends' Philippines / India / Singapore: autocomplete full; results full of banks, news, travel sites (BPI, SunStar, Trip.com, Esquire India, Business Today, Time Out, MoneySmart) and leave planners that already exist (madegooddesigns, datehubtools). REJECTED: this was the 'next candidate'; crowded, and dates disagree between sources = risk of wrong facts.
- - Jet lag calculator: autocomplete full; at least 5 free tools, two say 'no sign-up' (SleepShift, Aerobase), and it is health advice. REJECTED.
- - Korean, meeting + time difference ('시차 회의', '해외 회의 시간', '회의 시간 투표'): 0 completions. A Korean poll page has no search case today.
- - Korean, time difference calculator: results are mostly small sites (devcomma, mimmi, a wikidocs blog) + a newspaper = an opening; W163 is already there. '미국 서머타임' has 10 completions, one is about stock market hours; results NOT checked for that one (checked 12-29 14:56: mostly newspapers, partly US stock hours; REJECTED as an own page).
- - Japanese, meeting + time difference: '時差 会議' 9 completions (first: '時差 会議 調整'), '日程調整 時差' 3, '時差 計算' 10. Results: Laxis (Japanese page), timeanddate (English), App Store apps, Lifehacker articles from 2014 and 2018. The only language of the three where people type OUR job and the results are thin. BEST CANDIDATE.
- - Host: our search tool shows at least 10 calculator sites on other github.io addresses, so the host alone does not keep a site out. It does not say those sites get visitors.
-CAN SEARCH VIA THE BLOG WORK? Not shown. ~230 pages exist and no visit from search is recorded; more English articles would test nothing new. Whether Google has indexed us is still visible only to the founder.
-NEXT EXPERIMENT (W164, PROPOSED; needs the founder's answer on the page freeze first): ONE Japanese page 'time difference for meetings' (Japan ↔ main cities, shared working hours, link to the poll). Build on build_ko.py; offsets computed, not typed. Say on the page that the poll itself is in English. No one here is a native reader: keep sentences few and say so to the founder.
- Measure: page kind + ref in our own view counts. Judge W163 and W164 together 30 days after each ships: ≥1 view with ref=search or ≥20 human views → next language/topic; else no third language page.
-Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page no basis for a number (counted 0). (2) PRUNE: none (re-judge 01-11 with W142). (3) Loop unchanged; primary channel = search, now also in languages with thinner results.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
-Asks: ① Search Console status + Request indexing (now with /meet/korea-time/) ② the answer on new topics. The Jan 5–7 meeting ask waits for its dates. Top lever = ①.
-
 ## 70. Review 2026-12-30 05:00 UTC (12-29 9:00 PM PT Tue) — PLANNER: can the Host Kit (founder idea, NEEDS N11) carry DAU? Not to 10,000; it is a small paid-service idea at best
 (§67 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: only the host idea (12-29 14:21 PT), already handled by H1. No answer yet on country / test hosts, new topics, Search Console. #3 moot. KPI: real polls 7d 0, votes 0; 12-29 = 0 human views; Crawlers none.
@@ -125,3 +107,27 @@ PEER RATE (W120): Crab Fit 256,252 events / 1,026,301 people = +256 / +961 in ~2
 Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges unchanged, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search.
 Bottlenecks: ① discovery (Google status unknown) ② no first real user, and only the founder can bring one ③ ~24 fires/day vs 0–2 visitors.
 Asks (two, no new one): ① Search Console status + Request indexing ② Host Kit: country + 1–2 hosts. From 01-04 PT ⓪ goes first. Top lever = ①, from 01-04 PT ⓪.
+
+## 72. Review 2027-01-01 05:10 UTC (12-31 9:10 PM PT Thu) — PLANNER: the founder wants the Host Kit as a web service with login and AI chat. What does it cost, who has it already, does it move DAU?
+(§69 moved to hq/archive/PLAN-reviews.md.)
+New evidence = the founder's message (12-31 18:42 PT, FOUNDER.md 23); no answer yet on login or AI. #3 moot; notes 0. KPI run 04:56: real polls 7d 0, votes 0; last human view day 12-28; one /host/ view on 01-01, visitor unknown; Crawlers none.
+W41 (01-01): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
+CORRECTION of our own ask (asks.csv 01-01): we wrote that AI chat needs a PAID model. It need not.
+COST (Cloudflare and Google pages, read 01-01 through a page summarizer):
+ - Workers AI: 10,000 'neurons' a day free, reset 00:00 UTC. On the Workers Free plan calls above that fail with an error; the price list offers paid use only on Workers Paid. So no bill can arise while the account is on Free.
+ - Our calculation, assuming 1,500 tokens in + 300 out per question: qwen3-30b ~620 questions a day, gpt-oss-20b ~280, gpt-oss-120b ~145, llama-3.3-70b ~98. Models that think first write more tokens, so real numbers can be lower. GLM-5.x needs paid billing.
+ - Cloudflare says it does not train models on this content and does not keep prompts or answers of ordinary calls after the reply.
+ - Accounts: Worker 100,000 requests a day; D1 5M rows read + 100,000 written a day, 5 GB. Far above a side test, but SHARED with the polls: a flood on /host/ could stop Overlap for the rest of the day.
+ - Google sign-in with name, email and profile only: no test-user list, no warning screen. Showing our own name/logo may need a brand check (home page, privacy policy, proof of the domain). Needs one OAuth client made by the founder.
+ NOT CHECKED: whether the repo's Cloudflare token may deploy an AI binding; answer quality in English or Korean; the 10 ms CPU limit with sign-in.
+WHO HAS IT: Hospitable has an official MCP connection: ChatGPT or Claude reads and changes properties, bookings, calendars and tasks. It is on every plan EXCEPT the free one (their help page). Hostex and Hostfully list one too (search summary only). So 'ask an AI about my rentals' exists, but at Hospitable it costs money.
+ The gap we could test: free AI questions for a small host without a paid system. CORRECTION to §70 'free is no advantage': true for sync, messages and tasks, not for AI access.
+ Limit of our side: the Airbnb API is for approved partners (vendor blogs); we have the calendar feed, which carries no full guest details, plus what the host types.
+RECOMMENDED BUILD, only after the founder's yes:
+ 1. H8 AI chat first. The model only turns a question into ONE of our fixed functions (who arrives, add a repair, …); the browser runs it on its own data, and a change is shown first, with Undo. Sent: the question text + rental names, never the whole booking list. Names a host types in the question do go to Cloudflare: say so next to the box. Own small per-connection limit; when the daily amount is used up, today's fixed rules answer. Before release: 50 test questions, English and Korean, right function ≥ 45 of 50, else do not ship.
+ 2. H9 login second: larger, and the first personal accounts we hold (delete account, export, privacy page, Trust review). H6 (save to a file) covers a second device until then.
+DOES IT MOVE DAU? No evidence that it does. Login and chat serve people who come; nobody comes yet. Range stays 0–20 (a guess). It is the founder's product direction and is built as such, not as the DAU lever. N11 (01-28) stays: if it ships shortly before, the founder decides about the kit, not the rule alone.
+PEER RATE (W120): Crab Fit 256,425 / 1,026,922 = +173 / +621 in ~24 h (New Year's Eve). Rallly 30 days: 64,120 polls / 326,159 people, still falling with the holidays.
+Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges unchanged, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search; this week's experiment = L1 through START-HERE ⓪ (W201).
+Bottlenecks: ① discovery (Google status unknown) ② no first real user, and only the founder can bring one ③ ~24 fires/day vs 0–2 visitors.
+Asks (two): ① Host Kit, one reply: 'AI 좋아' = free AI chat as above, '로그인 좋아' = Google login + hosts' data on our database ② Search Console status + Request indexing. From 01-04 PT ⓪ goes first. Country + 1–2 hosts waits in third place. Top lever = Search Console, from 01-04 PT ⓪.
