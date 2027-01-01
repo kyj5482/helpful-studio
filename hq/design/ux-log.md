@@ -1,6 +1,3 @@
-- 2027-01-01 14:29 UTC QA/H15: two plan changes on one day, and a rental removed after the plan was copied, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
-  Leak: the second text of the day named only the second change, so a cleaner who never got the first one missed a moved cleaning; a removed rental's cleanings vanished without a word.
-  Fix: every text names all changes since the last plan of an earlier day; removing a rental opens the plan with 'No cleaning any more: Fri, Mar 19 · Oak Barn'. Guard: hosttwice.playwright.js.
 - 2027-01-01 16:20 UTC GROWTH/H16: the plan changes from elsewhere after the cleaner got it: newer calendar file, checkout hour, rental renamed, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: a renamed rental reached the cleaner as an unknown name; new hours left the plan on 'All on one page' old; a stay cancelled on one site stayed in the plan because a linked calendar still had it, without a word.
   Fix: 'New name: Oak Barn is now Harbor House'; the message after a file, an hour or a name says the plan changed; 'Still here from another calendar'. Guard: hostlater.playwright.js.
@@ -13,3 +10,6 @@
 - 2027-01-01 19:20 UTC QA/H19: a host asks about one day ('Who cleans on Friday?', 'Is Beach Loft free next weekend?'), 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: every such question got the next 7 days; on a phone the answer stood below seven example buttons, off the screen.
   Fix: the day is read and named in the answer; answers stand directly under the input. Guard: hostday.playwright.js.
+- 2027-01-01 21:14 UTC GROWTH/H20: pressing every Host Kit button on a phone screen with many bookings, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
+  Leak: the new booking and 'Plan changed' stood off the screen and the message named neither; repairs, Clear and Untick all said nothing; one tap deleted all own steps.
+  Fix: the message names the rental, the dates and the cleaner who needs the new plan; a second tap before own steps or ticks go. Guard: hostseen.playwright.js.

@@ -389,3 +389,4 @@
 - 2027-01-01 05:00 UTC PLANNER (04:55 fire): §72, Host Kit with login + AI chat: possible at $0, ask corrected, build order written; no prune; no page changed.
 - 2027-01-01 06:12 UTC GROWTH (05:55 fire): H6, Host Kit workspace saved to a file and opened on another device; no page added; LIVE after 161/161 incl. two-minute PASS.
 - 2027-01-01 07:14 UTC DISTRIBUTION (06:55 fire): H7, Host Kit's question box adds bookings, sets guests' cities and ticks steps, with Undo; no page added; local 162/162, LIVE after 162/162 incl. two-minute PASS.
+- 2027-01-01 08:16 UTC PRODUCT (07:55 fire): H10, Host Kit for a new host: next step after a rental, far bookings named, slow menu press works; no page added; local 163/163, LIVE after 163/163 incl. two-minute PASS.
