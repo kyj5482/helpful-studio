@@ -964,3 +964,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-31 21:15 UTC GROWTH/W214: an organizer opens Mina's link in the browser that made the poll, 390 + 1000 (local, simulated API; screenshots read):
   Leak: the usual organizer page, 'Mina' and her time filled in; a trial save counted as Mina's yes.
   Fix: a note at the top says whose link it is, what saving does and how to see the guest's page (first try below the panel was off the first phone screen). Guard: trylink.playwright.js.
+- 2026-12-31 22:15 UTC DISTRIBUTION/W215: a guest and an organizer with a poll that offers one time, 390 + 1000 (local, simulated API; screenshots read):
+  Leak: 'Tap every time that works', a tip about dragging across several times, and no word on how to say no.
+  Fix: 'Does this time work for you?' and 'Can’t make it? Save without picking any.' under the time, on the first screen. Guard: onetime.playwright.js.

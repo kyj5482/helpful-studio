@@ -1,6 +1,3 @@
-- 2026-12-31 22:15 UTC DISTRIBUTION/W215: a guest and an organizer with a poll that offers one time, 390 + 1000 (local, simulated API; screenshots read):
-  Leak: 'Tap every time that works', a tip about dragging across several times, and no word on how to say no.
-  Fix: 'Does this time work for you?' and 'Can’t make it? Save without picking any.' under the time, on the first screen. Guard: onetime.playwright.js.
 - 2026-12-31 23:15 UTC PRODUCT/W216: a guest says no to a poll with one time, then the organizer looks, 390 + 1000 (LIVE page, simulated API; screenshots read):
   Leak: the page asked 'Does this time work for you?', but the button answered 'None work' and the organizer read 'None of these times'.
   Fix: 'Can’t make it · tap to save', 'Saved ✓ Can’t make it', 'This time does not work for Mina.' Guard: onetime.playwright.js.
@@ -13,3 +10,6 @@
 - 2027-01-01 03:30 UTC PRODUCT/H5: a host with guests abroad, 390 + 1000 (simulated clock; local screenshots read):
   Leak: one long page; nothing said what time check-in is for a guest in Seoul, or when to write to them.
   Fix: a menu with one view at a time, 'Today', guest times and questions over the same data. Left: on a phone the menu scrolls sideways. Guard: hostwork.playwright.js.
+- 2027-01-01 04:22 UTC QA/W220: a host asks about a rental called 'Guest House' or 'Clean Cabin', 390 + 1000 (simulated clock):
+  Leak: 'When is Guest House free?' listed arrivals, 'Who arrives at Clean Cabin?' listed cleanings, 'Who checks out this week?' was not understood.
+  Fix: the name only says which rental; the other words pick the answer. Guard: hostwork.playwright.js.
