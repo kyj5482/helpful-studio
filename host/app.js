@@ -17,7 +17,7 @@ let S = fresh(), pickU = 0, pickT = 'Check-in', demo = false, own = null;
 const stored = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.units)) return { ...fresh(), ...o }; } catch { } return fresh(); };
 S = stored();
 const save = () => { if (demo) return true; try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { say('This browser did not save your changes. They are gone when you close the page.'); } };
-let mt; const say = t => { $('msg').textContent = t; clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, 5000); };
+let mt; const say = t => { $('msg').textContent = t; clearTimeout(mt); mt = setTimeout(() => { $('msg').textContent = ''; }, Math.max(5000, t.length * 70)); };
 const name = u => u.name.trim() || 'Rental ' + (S.units.indexOf(u) + 1), unit = id => S.units.find(u => u.id === id), twin = (a, b) => a.u === b.u && a.s === b.s && a.e === b.e;
 // Linked booking sites copy each other's stays, so the same dates in two calendars count once.
 const of = id => S.books.filter((b, i, L) => b.u === id && L.findIndex(x => twin(x, b)) === i).sort((a, b) => a.s < b.s ? -1 : 1);
@@ -51,6 +51,12 @@ function turnovers(days) {
 // 'Nothing this week' must not read as 'nothing saved': the first cleaning or arrival after the days shown (H10).
 const ahead = (k, u) => { const L = (k !== 'in' ? turnovers(9999).map(x => [x.d, 'Next cleaning', x.u]) : []).concat(k !== 'out' ? stays().filter(x => x.b.s >= today()).map(x => [x.b.s, 'Next arrival', x.u]) : []).filter(x => !u || x[2] === u).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)[0]; return L ? ` ${L[1]}: <strong>${nicer(L[0])}</strong> · ${esc(name(L[2]))}.` : ''; };
 const clashes = () => S.units.flatMap(u => { const B = of(u.id), out = []; let last = null; for (const b of B) { if (last && b.s < last.e) out.push(name(u) + ': ' + nice(b.s)); if (!last || b.e > last.e) last = b; } return out; });
+// Files of two rentals have the same name and carry no rental name, so the same one is easily chosen twice: every date of a site is then equal. One shared stay is chance.
+const same2 = () => {
+  const M = {}, out = []; for (const b of S.books) if (b.src !== 'hand') ((M[b.src] ??= {})[b.u] ??= []).push(b.s + b.e);
+  for (const k in M) { const L = S.units.filter(u => M[k][u.id]?.length > 1).map(u => [u, M[k][u.id].sort().join()]); L.forEach(([u, d], i) => { const x = L.slice(0, i).find(y => y[1] === d); if (x) out.push(name(x[0]) + ' and ' + name(u)); }); }
+  return out.length ? `<p><span class="tag">Same dates at two rentals</span> ${[...new Set(out)].map(esc).join(', ')}. Was the same calendar file chosen twice? If they are always booked together, this is fine.</p>` : '';
+};
 const freeDay = id => { const B = of(id); if (!B.length) return null; for (let i = 0, d = today(); i < 120; i++, d = plus(d, 1)) if (!B.some(b => b.s <= d && d <= b.e)) return d; return ''; };
 const checklist = u => ['Open windows, start the laundry', 'Make ' + many(u.beds, 'bed') + ' with fresh sheets', 'Set out ' + many(u.guests, 'bath towel') + ' and ' + many(u.guests, 'hand towel'),
   'Clean the bathroom, refill soap and toilet paper', 'Clean the kitchen, empty the fridge and the trash', 'Vacuum and mop the floors', 'Check for damage and things left behind', 'Test the lights, Wi-Fi, heating or AC', 'Take photos, lock the door', ...S.extra];
@@ -67,7 +73,7 @@ const drawTools = () => { $('tools').innerHTML = TOOLS.map(([k, t, d]) => `<butt
 const K = {
   turn() {
     const T = turnovers(30), C = clashes(), D = twins(), H = S.books.filter(b => b.src === 'hand'), same = T.filter(x => x.same).length;
-    return (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '')
+    return (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + same2()
       + (D.length ? `<p class="muted">Same dates in two calendars, counted once: ${D.map(esc).join(', ')}. This is normal if your booking sites are linked. If they are not, check for a double booking.</p>` : '')
       + (T.length ? `<p><strong>${many(T.length, 'cleaning')} in the next 30 days</strong>${same ? ', ' + same + ' same-day' : ''}</p><ul>` + T.map(x => `<li><strong>${nice(x.d)}</strong> · ${esc(name(x.u))} ${x.same ? '<span class="tag">Same day</span>' : `<span class="muted">${x.next ? 'next guest ' + nice(x.next) : 'no next booking yet'}</span>`}</li>`).join('') + '</ul><div class="row"><button data-a="cpturn">Copy for your cleaner</button></div>' : `<p>No check-outs in the next 30 days.${ahead('out') || ' Add bookings below.'}</p>`)
       + '<h3>Add bookings</h3>' + S.units.map(u => `<div class="unit"><strong>${esc(name(u))}</strong> <span class="muted">${many(of(u.id).length, 'booking')}</span><div class="row"><label class="file sec">Choose .ics file<input type="file" accept=".ics,text/calendar" data-u="${u.id}" aria-label="Calendar file for ${esc(name(u))}"></label>${of(u.id).length ? `<button class="sec" data-a="clrb" data-u="${u.id}" aria-label="Clear bookings of ${esc(name(u))}">Clear</button>` : ''}</div></div>`).join('')
@@ -200,7 +206,7 @@ function home() {
   const end = plus(today(), 7), E = turnovers(7).map(x => [x.d, 0, `Clean <a href="#turn">${esc(name(x.u))}</a> ${x.same ? '<span class="tag">Same day</span>' : ''}`])
     .concat(stays().filter(x => x.b.s >= today() && x.b.s <= end).map(({ u, b }) => [b.s, 1, `Guest arrives at <a href="#zone">${esc(name(u))}</a>, ${hour(hm(u, 'in'))}` + (b.g && zones === 2 ? ` <span class="muted">(${at(arrives(u, b), b.g)} in ${esc(b.gn)})</span>` : '')])).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]);
   const C = clashes(), F = S.fixes.length, days = [...new Set(E.map(x => x[0]))];
-  return `<h2 id="h0">Today, ${nice(today())}</h2>` + (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + (F ? `<p><a href="#fix">${many(F, 'open repair')}</a></p>` : '')
+  return `<h2 id="h0">Today, ${nice(today())}</h2>` + (C.length ? `<p><span class="tag">Bookings overlap</span> ${C.map(esc).join(', ')}. Check the booking site.</p>` : '') + same2() + (F ? `<p><a href="#fix">${many(F, 'open repair')}</a></p>` : '')
     + (days.length ? '<ul>' + days.map(d => `<li><strong>${d === today() ? 'Today' : nice(d)}</strong>${E.filter(x => x[0] === d).map(x => '<br>' + x[2]).join('')}</li>`).join('') + '</ul>' : `<p>Nothing in the next 7 days.${ahead() || ' <a href="#turn">Add bookings</a> to fill this page.'}</p>`)
     + `<h2 class="gap">Ask your workspace</h2><p class="muted">Answers come from your own data by fixed rules, in this browser. This is not an AI model. You can also add bookings, guests’ cities and repairs, and tick cleaning steps.</p><div class="top"><input type="text" id="aq" maxlength="160" autocomplete="off" placeholder="e.g. Who arrives this week?" aria-label="Ask your workspace"><button data-a="ask">Ask</button></div>`
     + '<div class="chips">' + ['What do I clean this week?', 'Who arrives this week?', 'Can I write to my guests now?', 'Which rentals are free?', 'How many towels do I need?'].map(q => `<button data-a="askx" data-v="${q}">${q}</button>`).join('') + '<button data-a="fillq">Add a booking by typing</button></div>'
@@ -299,10 +305,13 @@ document.addEventListener('change', async ev => {
   const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); toFile(id); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
   if (!r.out.length) { i.value = ''; return say(r.skipped ? 'This file has only blocked days, no bookings.' : 'No bookings found in this file. Is it an .ics calendar file?'); }
   // A newer file knows no guest cities: keep the ones already set for the same dates.
-  const was = S.books.filter(b => b.u === id && b.g).map(({ s, e, g, gn }) => ({ s, e, g, gn }));
-  S.books = S.books.filter(b => b.u !== id || b.src !== r.src).concat(r.out.filter(b => b.e >= today())
-    .map(b => ({ u: id, ...b, src: r.src, ...was.find(w => w.s === b.s && w.e === b.e) })));
-  save(); draw(); toFile(id); say(many(r.out.filter(b => b.e >= today()).length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : ''));
+  const was = of(id).filter(b => b.g && b.e >= today()), now = r.out.filter(b => b.e >= today());
+  S.books = S.books.filter(b => b.u !== id || b.src !== r.src); const gone = S.books.length < old;
+  S.books = S.books.concat(now.map(b => { const w = was.find(w => w.s === b.s && w.e === b.e); return { u: id, ...b, src: r.src, ...w && { g: w.g, gn: w.gn } }; }));
+  // Other dates may be another guest, so a city is not moved along; the host is told.
+  const lost = was.filter(w => !S.books.some(b => twin(b, w))).length;
+  save(); draw(); toFile(id); say((now.length ? many(now.length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : '') : 'Only past stays in this file.' + (gone ? ' The earlier ones from this site were removed.' : ''))
+    + (lost && now.length ? '. ' + (lost > 1 ? lost + ' guests’ cities were' : '1 guest’s city was') + ' removed: those dates are not in the new file. If the stay only moved, add it again under Guest times.' : ''));
 });
 document.addEventListener('input', ev => {
   const i = ev.target; if (i.id === 'tx') { S.tpl[pickT] = i.value; save(); }
