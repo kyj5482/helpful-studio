@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://overlap-api.helpfulstudio.workers.dev; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="../meet/icon-192.png" type="image/png">
 <title>Host Kit (beta): turnover plan for several short-term rentals</title>
-<meta name="description" content="Pick only the tools you need for your rentals: turnover plan from calendar files, cleaning checklists, laundry counts, guest messages, repairs. No account.">
+<meta name="description" content="One workspace for your rentals: turnover plan, cleaning checklists, laundry counts, guest messages and times, repairs. No account.">
 <link rel="canonical" href="https://kyj5482.github.io/helpful-studio/host/">
-<meta property="og:title" content="Host Kit (beta): turnover plan for several short-term rentals"><meta property="og:description" content="Pick only the tools you need for your rentals: turnover plan from calendar files, cleaning checklists, laundry counts, guest messages, repairs. No account."><meta property="og:url" content="https://kyj5482.github.io/helpful-studio/host/"><meta property="og:type" content="website"><meta property="og:site_name" content="Helpful Studio"><meta property="og:image" content="https://kyj5482.github.io/helpful-studio/host/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Host Kit beta: turnover plan, cleaning checklists, laundry counts, guest messages, repair list"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Host Kit (beta): turnover plan for several short-term rentals"><meta property="og:description" content="One workspace for your rentals: turnover plan, cleaning checklists, laundry counts, guest messages and times, repairs. No account."><meta property="og:url" content="https://kyj5482.github.io/helpful-studio/host/"><meta property="og:type" content="website"><meta property="og:site_name" content="Helpful Studio"><meta property="og:image" content="https://kyj5482.github.io/helpful-studio/host/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Host Kit beta: turnover plan, cleaning checklists, laundry counts, guest messages, repair list"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#0f1a2e;--muted:#56637a;--line:#d5dcea;--bg:#f3f5fb;--card:#fff;--accent:#4f46e5;--on:#fff;--soft:#eef0ff;--warn:#9a3412;--warnbg:#fff1e6}
 @media screen and (prefers-color-scheme:dark){:root{--ink:#e8ecf7;--muted:#9aa7c0;--line:#33405c;--bg:#0e1424;--card:#161e33;--accent:#a19dff;--on:#0e1424;--soft:#222a4d;--warn:#fdba74;--warnbg:#3a2415}}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:760px;margin:0 auto;padding:20px 14px 80px}a{color:var(--accent)}
+main{max-width:1060px;margin:0 auto;padding:20px 14px 80px}a{color:var(--accent)}
 h1{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;line-height:1.15;margin:.4em 0 .2em}h2{font-size:1.15rem;margin:0 0 4px}h3{font-size:1rem;margin:14px 0 4px}
 .nostart{animation:ns 0s 3s both}@keyframes ns{from{visibility:hidden}to{visibility:visible}}@media(scripting:none){.nostart{animation:none}}
 .beta{font-size:.8rem;font-weight:700;vertical-align:middle;letter-spacing:0;background:var(--soft);color:var(--accent);border-radius:99px;padding:3px 10px}
@@ -37,22 +37,31 @@ label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:
 @media print{button,.file,.tag,.beta{-webkit-print-color-adjust:exact;print-color-adjust:exact}#msg{display:none}li,.unit{break-inside:avoid}body{background:none}
 .sheet main{display:none}.sheet #paper{display:block;color:#000;font-size:12pt}#paper h1{margin:0;overflow-wrap:anywhere}#paper li{border:0;padding:5pt 0 5pt 24pt;position:relative}#paper li::before{content:"";position:absolute;left:0;top:7pt;width:12pt;height:12pt;border:1.2pt solid #000;border-radius:2pt}
 .fill{display:flex;gap:18pt;margin:14pt 0}.fill span{flex:1;border-bottom:1pt solid #000;min-height:20pt}}
+.gap{margin-top:22px}.tm{display:inline-flex;align-items:center;gap:8px;font-size:.93rem}input[type=time]{font:inherit;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--muted);background:var(--card);color:var(--ink);color-scheme:light dark}
+.seek{margin-top:8px}.qa{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}#demobar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#nav{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin-bottom:8px;scrollbar-width:none}#nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}#nav a:hover{background:var(--soft)}#nav a[aria-current]{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}#nav a:focus-visible{outline-offset:-3px}
+@media(min-width:900px){#app{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}#nav{flex-direction:column;overflow:visible;top:12px;padding:0}.faq{margin-left:220px}}
+@media print{#nav{display:none}#app{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
 <p><a href="../">Helpful Studio</a></p>
 <h1>Host Kit <span class="beta">Beta</span></h1>
-<p><strong>Short answer:</strong> Host Kit is a free page for people who run several short-term rentals. Pick only the tools you need and it builds one page with them: a turnover plan from your calendar files, cleaning checklists, laundry counts, guest messages and a repair list.</p>
+<div id="intro"><p><strong>Short answer:</strong> Host Kit is a free workspace for people who run several short-term rentals. Add your rentals and bookings once, and every tool uses them: turnover plan, cleaning checklists, laundry counts, guest messages, repairs, and the local time of guests in other time zones.</p></div>
 <p class="muted">No account. What you type or open here stays in this browser and is not sent to us.</p>
 <div class="card nostart"><strong>Host Kit did not start.</strong> It needs JavaScript. Reload the page to try again.</div>
 <div id="app" hidden>
-<section class="card" aria-labelledby="h1u"><h2 id="h1u">1. Your rentals</h2><div id="units"></div><div class="row"><button data-a="addu">Add a rental</button><button class="sec" data-a="demo" id="demo">Show me an example</button></div></section>
-<section class="card" aria-labelledby="h2t"><h2 id="h2t">2. Pick your tools</h2><p class="muted">Tap to add or remove. Your kit below changes at once.</p><div class="tools" id="tools"></div></section>
-<h2>3. Your kit</h2><div id="kit"></div>
+<nav id="nav" aria-label="Workspace"></nav><div>
+<div class="card" id="demobar" hidden></div>
+<section class="card" id="v-home" aria-labelledby="h0"><div id="home"></div></section>
+<section class="card" id="v-units" aria-labelledby="h1u"><h2 id="h1u">Your rentals</h2><div id="units"></div><div class="row"><button data-a="addu">Add a rental</button><button class="sec" data-a="demo" id="demo">Show me an example</button></div></section>
+<section class="card" id="v-tools" aria-labelledby="h2t"><h2 id="h2t">Pick your tools</h2><p class="muted">Tap to add or remove. The menu changes at once.</p><div class="tools" id="tools"></div></section>
+<div id="kit"></div>
 <section class="card"><h2>What is missing?</h2><p>This is a first version and we want to build what hosts really need next. <a href="../feedback/?from=host">Leave a short anonymous note</a>: which job still eats your time?</p><button class="sec" data-a="wipe" id="wipe">Delete everything on this page</button></section>
-</div>
-<section class="card"><h2>Questions</h2>
+</div></div>
+<section class="card faq"><h2>Questions</h2>
 <h3>How do I get a calendar file?</h3><p>Most booking sites offer an “export calendar” or “iCal” link for each listing. Open that link and your browser usually saves a file ending in .ics. Choose that file under the matching rental in the turnover plan.</p>
 <h3>Does it update by itself?</h3><p>No. Host Kit reads the file you choose, once. When you get new bookings, choose a new file: it replaces the earlier dates from the same site. Always check the booking site before you send a cleaner.</p>
+<h3>My guests live in other time zones. What does it do?</h3><p>Add a guest’s home city to a stay. Guest times then shows the clock there, what your check-in time is on it, and the hours when you are both likely awake. Clock changes are included.</p>
 <h3>Is this a property management system?</h3><p>No. It does not connect to your accounts, send messages or change prices. If you need that, look at full property management software.</p>
 <h3>Where is my data?</h3><p>In this browser only. If you clear your browser data or use another device, it is not there. Do not type door codes here. Guest names in calendar files are ignored.</p></section>
 <p class="muted">Not affiliated with Airbnb, Vrbo or Booking.com. Built and run by AI agents. <a href="../meet/privacy/">Privacy</a> · <a href="../feedback/?from=host">Report an error</a></p>
