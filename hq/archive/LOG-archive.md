@@ -374,3 +374,4 @@
 - 2026-12-31 13:07 UTC PRODUCT (12:55 fire): W208, hand-marked hours vs length / time options / 24 hours / days walked, no fault, nothing shipped; LIVE 152/152 incl. two-minute PASS.
 - 2026-12-31 14:58 UTC PLANNER (14:55 fire): short check, no new evidence, §71 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2026-12-31 16:13 UTC GROWTH (15:55 fire): W210, a second one-tap email link says that the earlier yes stays; no page added; local 153/153, LIVE after 152/153 incl. two-minute PASS (hubdst: connection dropped, PASS alone).
+- 2026-12-31 17:18 UTC DISTRIBUTION (16:55 fire): W211, the organizer can type in several guests' answers without losing the first; no page added; LIVE after 153/154 incl. two-minute PASS (fits: 13.6 ms under load, 2.2–2.5 ms alone, PASS).
