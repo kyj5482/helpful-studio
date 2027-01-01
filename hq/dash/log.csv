@@ -55,3 +55,4 @@ date,entry
 2026-12-31,"GROWTH slot: W214 the organizer opening a guest's own link is told so before a trial save counts as that guest; LIVE after 156/156 incl. two-minute PASS"
 2026-12-31,"DISTRIBUTION slot: W215 a poll with one time asks one question and shows how to say no; LIVE after 157/157 incl. two-minute PASS"
 2026-12-31,"PRODUCT slot: W216 a poll with one time says Can't make it on button, message and organizer card; LIVE after 157/157 incl. two-minute PASS"
+2027-01-01,"QA slot: W217 auto-merge and KPI runs no longer fail when another run pushed main first; LIVE before 157/157, after 158/158 incl. two-minute PASS"
