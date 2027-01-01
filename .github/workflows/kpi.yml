@@ -111,4 +111,4 @@ jobs:
           git checkout -- meet-api/wrangler.toml
           git add hq/dash/meet-kpis.csv hq/dash/meet-refs.csv hq/dash/meet-views.csv hq/feedback/notes.csv 2>/dev/null || git add hq/dash/meet-kpis.csv
           git add hq/dash/crawls.csv 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "KPI: daily Overlap metrics" && git pull --rebase -q origin main && git push origin main)
+          git diff --cached --quiet || (git commit -m "KPI: daily Overlap metrics" && git pull --rebase -q origin main && bash hq/push-main.sh rebase)
