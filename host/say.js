@@ -44,10 +44,36 @@ function people(q) {
 }
 // A name nobody has: 'What does Carla clean?' must not be answered with everyone's cleanings.
 const stranger = q => (/\b(?:does|do|is|will|should|can|has|for)\s+(?!(?:I|Mon|Tues?|Wed|Thu|Fri|Sat|Sun|Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sep|Oct|Nov|Dec)[a-z]*\b)(\p{Lu}[\p{L}-]*)/u.exec(q) || /\bdoes\s+(?!(?:my|our|the|a|an|any\w*|some\w*|every\w*|each|it|this|that|he|she|who)\b)([\p{L}-]+)\s+(?:have to |need to )?clean\b/iu.exec(q))?.[1];
+// The days a question names (H19) → null (none), { no: why } or { W: [[first, last], …], when: 'on Fri, Mar 12' }. The answer always names the date, so a host sees which Friday was meant.
+const WEEK = 'sun mon tue wed thu fri sat'.split(' ');
+const when1 = (a, z) => a === z ? 'on the night of ' + nice(a) : 'every night from ' + nice(a) + ' to ' + nice(z);
+function daysIn(raw) {
+  const at0 = today(), dow = new Date(at0 + 'T12:00').getDay(), y0 = +at0.slice(0, 4), tag = s => '@' + s.split('-').map(Number).join('-'), t0 = raw.toLowerCase(), over = { no: 'That day is over. I only know stays that are not over yet.' };
+  if (/\byesterday\b|\blast (?:week|weekend|night|month|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/.test(t0)) return over;
+  const mon = plus(at0, 7 - (dow + 6) % 7), nextWeek = /\bnext week\b/.test(t0), full = '(?:mon|tues|wednes|thurs|fri|satur|sun)days?', short = '(?:mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)', lead = '\\b(?:on|this|next|by|before|after|until|till|through|from|between|and|or|to)\\s+|[-–—]\\s*';
+  let t = datesIn(t0.replace(/\b(?:the )?day after tomorrow\b/g, plus(at0, 2)));
+  // Saturday and Sunday; on a Sunday 'this weekend' is only today.
+  t = t.replace(/\b(this |next )?weekend\b/g, (_, n) => { const nx = n === 'next '; if (!dow && !nx) return tag(at0); const sat = plus(at0, 6 - dow + (dow === 6 && nx ? 7 : 0)); return tag(sat) + ' to ' + tag(plus(sat, 1)); });
+  const weekday = (w, nx) => { const k = WEEK.indexOf(w.slice(0, 3)), d = (k - dow + 7) % 7; return tag(nextWeek ? plus(mon, (k + 6) % 7) : plus(at0, d || (nx ? 7 : 0))); };
+  t = t.replace(new RegExp(`\\b(this |next )?(${full})\\b`, 'g'), (_, n, w) => weekday(w, n === 'next ')).replace(new RegExp(`(${lead})(${short})\\b`, 'g'), (_, l, w) => (/this|next/.test(l) ? '' : l) + weekday(w, /next/.test(l)));
+  t = t.replace(/\bthe (\d{1,2})(?:st|nd|rd|th)\b(?! (?:night|guest|stay|booking|rental|floor|bed|week))/g, (m, d) => { for (let i = 0; i < 4; i++) { const x = new Date(y0, +at0.slice(5, 7) - 1 + i, 1, 12), s = real(x.getFullYear(), x.getMonth() + 1, +d); if (s && s >= at0) return tag(s); } return m; });
+  t = t.replace(new RegExp('\\bbetween\\s+(' + DAY + ')\\s+and\\s+(?=@)', 'g'), '$1 to ');
+  const W = [], name1 = x => x === at0 && /\b(?:today|tonight)\b/.test(t0) ? 'today' : x === plus(at0, 1) && /\btomorrow\b/.test(t0) && !/day after tomorrow/.test(t0) ? 'tomorrow' : 'on ' + nice(x);
+  for (const m of t.matchAll(new RegExp('(?:\\b(before|by|until|till|through|after|since|from|starting|week of)\\s+(?:on\\s+)?)?' + DAY + '(?:' + reTo + DAY + ')?', 'g'))) {
+    const [y1, m1, d1, y2, m2, d2] = m.slice(2).map(x => x && +x), two = m2 !== undefined; let a = '', z = '';
+    for (const y of y1 ? [y1] : y2 ? [y2 - (m1 > m2 ? 1 : 0)] : [y0 - 1, y0, y0 + 1]) { a = real(y, m1, d1); z = !a ? '' : two ? real(y2 || y + (m2 < m1 ? 1 : 0), m2, d2) : a; if (a && z && z >= at0) break; }
+    if (!a || !z) return { no: 'This day is not in the calendar.' }; if (z < a) return { no: 'The last day is before the first one.' }; if (z < at0) return over;
+    if (!y1 && !y2 && a > plus(at0, 330)) return { no: 'That day is already over this year. If you mean ' + a.slice(0, 4) + ', add the year.' };
+    if (!two) { if (m[1] === 'before') { z = plus(a, -1); a = at0; if (z < a) return over; } else if (/^(?:by|until|till|through)$/.test(m[1])) a = at0; else if (m[1] === 'after') { a = plus(a, 1); z = plus(a, 6); } else if (m[1]) z = plus(a, 6); }
+    W.push([a < at0 ? at0 : a, z]);
+  }
+  if (!W.length) { if (nextWeek) W.push([mon, plus(mon, 6)]); else return /(?:^|\s)\d{1,2}\/\d{1,2}\b/.test(t0) ? { no: 'Please write the month by name, like Mar 20: 3/4 can mean two different days.' } : null; }
+  return { W, when: W.map(([a, z]) => a === z ? name1(a) : 'from ' + nice(a) + ' to ' + nice(z)).join(' and ') };
+}
 function answer(q) {
   // The name is taken out before the rules look at the words: 'When is Guest House free?' is not about guests.
   const u = [...S.units].sort((a, b) => name(b).length - name(a).length).find(u => spot(q, name(u)) >= 0), raw = without(q, u), t = raw.toLowerCase(), P = people(raw), U = S.units.filter(x => (!u || x === u) && (!P.length || P.includes(ck(x)))), mine = x => U.includes(x.u), at0 = today();
-  const [from, to, when] = /\btomorrow\b/.test(t) ? [plus(at0, 1), plus(at0, 1), 'tomorrow'] : /\b(today|tonight)\b/.test(t) ? [at0, at0, 'today'] : /\bmonth\b/.test(t) ? [at0, plus(at0, 30), 'in the next 30 days'] : [at0, plus(at0, 7), 'in the next 7 days'], inn = d => d >= from && d <= to;
+  const D = daysIn(raw), { W, when } = D?.W ? D : /\bmonth\b/.test(t) ? { W: [[at0, plus(at0, 30)]], when: 'in the next 30 days' } : { W: [[at0, plus(at0, 7)]], when: 'in the next 7 days' }, inn = d => W.some(([a, z]) => d >= a && d <= z);
   const add = /^(?:please )?(?:add|new|log|report)(?: an?)? repairs?\b[:,]?\s*(.*)$/i.exec(q);
   if (add) {
     let x = without(add[1], u); x = x.replace(/^\s*(?:(?:for|at|in)\b)?[\s:,-]*|(?:\s+(?:for|at|in))?[\s:,-]*$/gi, '');
@@ -60,12 +86,13 @@ function answer(q) {
   if (!U.length) return `${esc(name(u))} is not with ${P.map(k => esc(label(k))).join(' or ')}. Its cleaner: ${ck(u) ? esc(label(ck(u))) : 'nobody named'}. Change it under <a href="#rentals">Rentals</a>.`;
   if (/repair|broken|fix/.test(t)) return list(S.fixes.filter(f => U.includes(unit(f.u))).map(f => esc(name(unit(f.u))) + ': ' + esc(f.t)), 'No open repairs.') + '<p class="muted">To add one: add repair ' + esc(name(U[0])) + ': shower drips</p>';
   if (/towel|sheet|laundry|linen/.test(t)) return K.laundry(U);
-  const io = /\b(?:what|which) (?:time|hour)\b/.test(t) && /check(?:s|ed|ing)?[- ]?(in|out)s?\b/.exec(t);
+  if (D?.no && /clean|turnover|check|leav|arriv|coming|guest|stay|sleep|free|empty|vacant|available|open/.test(t)) return D.no;
+  const io = !D && /\b(?:what|which) (?:time|hour)\b/.test(t) && /check(?:s|ed|ing)?[- ]?(in|out)s?\b/.exec(t);
   if (io) return list(U.map(x => { const o = io[1] === 'out', b = of(x.id).find(b => (o ? b.e : b.s) >= at0); return esc(name(x)) + ': ' + (o ? 'checkout by ' : 'check-in from ') + hour(hm(x, io[1])) + (b ? ', next on ' + nice(o ? b.e : b.s) : ''); }), '') + '<p class="muted">Rental time. Change it under <a href="#rentals">Rentals</a>.</p>';
-  if (/\bstay(s|ing)?\b|\bsleep(s|ing)?\b/.test(t)) { const [a, z, w] = /\bweek\b/.test(t) || when !== 'in the next 7 days' ? [from, to, when] : [at0, at0, 'tonight']; return list(stays().filter(x => mine(x) && x.b.s <= z && x.b.e > a).map(({ u, b }) => esc(name(u)) + ' · ' + nice(b.s) + ' to ' + nice(b.e) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'Nobody stays ' + (w === 'today' ? 'tonight' : w) + '.'); }
-  if (!P.length && !/clean/.test(t) && /\bwrite\b|\bmessage|\bcall\b|\btime\b|asleep|awake/.test(t)) return list(stays().filter(x => mine(x) && x.b.g).slice(0, 5).map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), 'No guest has a home city yet. Add it under <a href="#' + (S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools') + '</a>.');
-  const names = P.map(k => esc(label(k))).join(' and '), wk = /\b(?:today|tonight|tomorrow|week|month|next|(?:mon|tues|wednes|thurs|fri|satur|sun)days?)\b/.test(t), cleans = () => {
-    const L = turnovers(30).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (P.length !== 1 && ck(x.u) ? ' · ' + esc(label(ck(x.u))) : '') + ', checkout ' + hour(hm(x.u, 'out')) + (x.same ? ' <span class="tag">Same day</span>' : ''));
+  if (/\bstay(s|ing)?\b|\bsleep(s|ing)?\b/.test(t)) { const [V, w] = D || /\b(?:week|month)\b/.test(t) ? [W, when] : [[[at0, at0]], 'tonight']; return list(stays().filter(x => mine(x) && V.some(([a, z]) => x.b.s <= z && x.b.e > a)).map(({ u, b }) => esc(name(u)) + ' · ' + nice(b.s) + ' to ' + nice(b.e) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'Nobody stays ' + (w === 'today' ? 'tonight' : w) + '.'); }
+  if (!P.length && !/clean/.test(t) && !(D && /arriv|check|leav/.test(t)) && /\bwrite\b|\bmessage|\bcall\b|\btime\b|asleep|awake/.test(t)) return list(stays().filter(x => mine(x) && x.b.g).slice(0, 5).map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), 'No guest has a home city yet. Add it under <a href="#' + (S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools') + '</a>.');
+  const names = P.map(k => esc(label(k))).join(' and '), wk = D || /\b(?:week|month|next)\b/.test(t), cleans = () => {
+    const L = turnovers(9999).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (P.length !== 1 && ck(x.u) ? ' · ' + esc(label(ck(x.u))) : '') + ', checkout ' + hour(hm(x.u, 'out')) + (x.same ? ' <span class="tag">Same day</span>' : ''));
     return list(L, 'No cleanings ' + (names && 'for ' + names + ' ') + when + '.' + ahead('out', U)) + (L.length && P.length === 1 && S.tools.includes('turn') ? `<p class="muted">To send it: “Copy for ${names}” in the <a href="#turn">Turnover plan</a>.</p>` : '');
   };
   // 'Who cleans Oak Barn?', 'Which rentals does Ana clean?'
@@ -75,6 +102,8 @@ function answer(q) {
     return no ? `No rental has a cleaner called ${esc(no)}. ` + (K.length ? 'Cleaners: ' + K.join(', ') + '. ' : '') + 'Name cleaners under <a href="#rentals">Rentals</a>.' : cleans();
   }
   if (/arriv|check(s|ed|ing)?[- ]?in(s|to)?\b|coming|guests?\b/.test(t)) return list(stays().filter(x => mine(x) && inn(x.b.s)).map(({ u, b }) => nice(b.s) + ', ' + hour(hm(u, 'in')) + ' · ' + esc(name(u)) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'No arrivals ' + when + '.' + ahead('in', U));
+  // With a day: is the night free? A checkout on that day leaves the night free, and the host must know that somebody leaves first.
+  if (D && /free|empty|vacant|available|open/.test(t)) return list(U.flatMap(x => W.map(([a, z]) => { const B = of(x.id), L = B.filter(b => b.s <= z && b.e > a), o = B.find(b => b.e === a); return esc(name(x)) + ': ' + (L.length ? 'booked ' + L.map(b => nice(b.s) + ' to ' + nice(b.e)).join(', ') : B.length ? 'free ' + when1(a, z) + (o ? ', after a checkout by ' + hour(hm(x, 'out')) : '') : 'no bookings added yet'); })), '');
   if (/free|empty|vacant|available|open/.test(t)) return list(U.map(x => { const d = freeDay(x.id); return esc(name(x)) + ': ' + (d ? 'next day without a booking is ' + nice(d) : d === '' ? 'no free day in the next 120 days' : 'no bookings added yet'); }), '');
   if (P.length) return cleans(); // 'Where is Ana tomorrow?'
   return 'I did not understand that. I can answer about cleanings (also of one cleaner), arrivals, guest times, free days, laundry and repairs, and I can add a repair, a booking or a guest’s city, or tick a cleaning step: “add repair ' + esc(name(S.units[0])) + ': shower drips”.';
