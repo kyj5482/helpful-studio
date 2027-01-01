@@ -122,3 +122,4 @@
 - 2026-12-28 04:57 UTC PLANNER (W41): site-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Extension stores read: Firefox API + 20 Chrome listings (PLAN §68).
 - 2026-12-30 04:57 UTC PLANNER (W41): site-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Host market sources read (PLAN §70).
 - 2026-12-31 04:56 UTC PLANNER (W41): site-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. First users of comparable tools read (PLAN §71).
+- 2027-01-01 05:00 UTC PLANNER (W41): site-only kyj5482.github.io → 0 pages; control junpingkoch-web.github.io → 2 pages. Cost of login + AI chat for the Host Kit read (PLAN §72).
