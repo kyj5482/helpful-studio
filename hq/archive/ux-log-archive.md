@@ -988,3 +988,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2027-01-01 07:14 UTC DISTRIBUTION/H7: a host types a booking instead of filling in the form, 390 + 1000 (simulated clock, local; screenshots read):
   Leak: the box could only add a repair; 'who is staying tonight?' listed nothing useful, and no change could be taken back.
   Fix: bookings, guests' cities and steps by sentence, the result spelled out with Undo; anything unclear changes nothing. Guard: hostsay.playwright.js.
+- 2027-01-01 08:16 UTC PRODUCT/H10: a new host adds a first rental and a booking two months ahead, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
+  Leak: no way on after naming the rental; the saved booking was answered with 'Add bookings'; a normal press on the menu right after typing the name did nothing.
+  Fix: 'Next: add bookings', the next arrival or cleaning is named, the menu stays still under a finger. Guard: hoststart.playwright.js.

@@ -62,3 +62,4 @@ date,entry
 2027-01-01,"GROWTH slot: H12 Host Kit one week of use: hours in the cleaner's plan, repairs to copy, gap between guests, notices no longer swallow taps; local 165/165, LIVE after 165/165 incl. two-minute PASS"
 2027-01-01,"DISTRIBUTION slot: H13 Host Kit checklist ticks clear on the next checkout day; local 166/166, LIVE after 166/166 incl. two-minute PASS"
 2027-01-01,"PRODUCT slot: H14 Host Kit: change a booking in place, cleaner plan names what changed, Remove asks first; local 166/167 then test updated, LIVE after 167/167 incl. two-minute PASS"
+2027-01-01,"QA slot: H15 Host Kit: the cleaner text names every change of the day and the cleanings of a removed rental; LIVE before 167/167, local 167/168 then test fixed, LIVE after 168/168 incl. two-minute PASS"
