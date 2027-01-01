@@ -116,7 +116,15 @@ addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v =
 const needZones = () => S.units.some(u => u.z) || S.books.some(b => b.g);
 function loadZones() {
   if (zones) return; zones = 1; const add = (f, next) => { const s = document.createElement('script'); s.src = '../meet/' + f; s.onload = next; s.onerror = () => { zones = 0; say('The city list did not load. Check your connection.'); }; document.head.append(s); };
-  add('cities.js', () => add('zones.js', () => { zones = 2; const on = document.activeElement?.id; draw(); if (on === 'cq' || on === 'aq') $(on)?.focus(); }));
+  add('cities.js', () => add('zones.js', () => { zones = 2; clocks(); }));
+}
+// The list arrives late: only the parts that show clocks are drawn again. A full draw() here took away a text shown for copying, or a button under the finger.
+function clocks() {
+  const on = document.activeElement, keep = on?.closest?.('#home,#k-zone') && { ...on.dataset }, id = on?.id, typed = ['aq', 'cq'].map(i => [i, $(i)?.value]);
+  for (const x of log) if (x.a.includes('Loading clocks…')) x.a = answer(x.q);
+  if (S.units.length) { $('home').innerHTML = home(); if ($('k-zone')) $('k-zone').innerHTML = '<h2>Guest times</h2>' + K.zone(); }
+  for (const [i, v] of typed) if (v && $(i)) $(i).value = v; results();
+  if (!on?.isConnected) (id ? $(id) : keep?.a && [...document.querySelectorAll(`#app [data-a="${keep.a}"]`)].find(x => x.dataset.u === keep.u && x.dataset.v === keep.v))?.focus({ preventScroll: true });
 }
 const H24 = /^h2/.test(new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle || '');
 const hm = (u, k) => u[k] || (k === 'in' ? '15:00' : '11:00'), hour = t => { const [h, m] = t.split(':').map(Number); return H24 ? t : (h % 12 || 12) + (m ? ':' + pad(m) : '') + (h < 12 ? ' AM' : ' PM'); };
