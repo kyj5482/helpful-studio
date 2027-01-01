@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2027-01-01 05:10 UTC; read §68 (rule for 01-11), §70, §71 and §72 FIRST; all other reviews (§10–§67 and §69 = new topics + W164, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2027-01-01 05:00 UTC; read §68 (rule for 01-11), §70, §71 and §72 FIRST; all other reviews (§10–§67 and §69 = new topics + W164, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -108,7 +108,7 @@ Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges unchanged, all guesses: p
 Bottlenecks: ① discovery (Google status unknown) ② no first real user, and only the founder can bring one ③ ~24 fires/day vs 0–2 visitors.
 Asks (two, no new one): ① Search Console status + Request indexing ② Host Kit: country + 1–2 hosts. From 01-04 PT ⓪ goes first. Top lever = ①, from 01-04 PT ⓪.
 
-## 72. Review 2027-01-01 05:10 UTC (12-31 9:10 PM PT Thu) — PLANNER: the founder wants the Host Kit as a web service with login and AI chat. What does it cost, who has it already, does it move DAU?
+## 72. Review 2027-01-01 05:00 UTC (12-31 9:00 PM PT Thu) — PLANNER: the founder wants the Host Kit as a web service with login and AI chat. What does it cost, who has it already, does it move DAU?
 (§69 moved to hq/archive/PLAN-reviews.md.)
 New evidence = the founder's message (12-31 18:42 PT, FOUNDER.md 23); no answer yet on login or AI. #3 moot; notes 0. KPI run 04:56: real polls 7d 0, votes 0; last human view day 12-28; one /host/ view on 01-01, visitor unknown; Crawlers none.
 W41 (01-01): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
