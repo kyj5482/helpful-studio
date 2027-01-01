@@ -1,4 +1,3 @@
-- 2026-12-31 21:15 UTC GROWTH (20:55 fire): W214, an organizer who opens a guest's own link is told whose it is and that saving answers for that guest; no page added; LIVE after 156/156 incl. two-minute PASS.
 - 2026-12-31 22:15 UTC DISTRIBUTION (21:55 fire): W215, a poll with one time asks 'Does this time work for you?' and guests see how to say no before pressing Save; no page added; LIVE after 157/157 incl. two-minute PASS.
 - 2026-12-31 23:15 UTC PRODUCT (22:55 fire): W216, a poll with one time says 'Can’t make it' on the button and in the message, and the organizer reads 'This time does not work for Mina'; no page added; LIVE after 157/157 incl. two-minute PASS.
 - 2027-01-01 00:14 UTC QA (23:55 fire): W217, auto-merge and KPI runs take in a newer main and push again instead of failing; no page changed; LIVE before 157/157, after 158/158 incl. two-minute PASS.
@@ -14,3 +13,4 @@
 - 2027-01-01 09:56 UTC PLANNER (09:55 fire): short check, no new evidence, §72 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2027-01-01 11:14 UTC GROWTH (10:55 fire): H12, Host Kit, one week of use: hours in the cleaner's plan, repairs to copy, hours between guests at a full rental, notices let taps through; no page added; local 165/165, LIVE after 165/165 incl. two-minute PASS.
 - 2027-01-01 12:14 UTC DISTRIBUTION (11:55 fire): H13, Host Kit checklist ticks belong to one cleaning and clear on the next checkout day; no page added; local 166/166, LIVE after 166/166 incl. two-minute PASS.
+- 2027-01-01 13:14 UTC PRODUCT (12:55 fire): H14, Host Kit bookings can be changed in place and the cleaner's plan names what changed since it was last copied; no page added; local 166/167 then the failing test fixed, LIVE after 167/167 incl. two-minute PASS.
