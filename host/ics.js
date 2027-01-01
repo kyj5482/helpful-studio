@@ -21,7 +21,11 @@ async function readCal(i) {
   const id = +i.dataset.u; let r; try { r = readIcs(await i.files[0].text()); } catch { r = { out: [], skipped: 0 }; }
   if (!unit(id)) return; // the rental was removed meanwhile
   // A real calendar without stays: everything that site had before was cancelled.
-  const old = S.books.length; if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); draw(); toFile(id); return say('No bookings in this file. The earlier ones from this site were removed.'); } }
+  // Linked calendars copy each other's stays: one that is gone from this file but still in the other site's older file, or typed in, stays in the plan (H16).
+  const had = S.books.filter(b => b.u === id && b.src === r.src && b.e >= today()), old = S.books.length;
+  const end = (t, no) => { const plan = redraw(), L = had.filter(b => !r.out.some(o => o.s === b.s && o.e === b.e) && S.books.some(x => twin(x, b))).map(b => nice(b.s)); toFile(id);
+    const more = [no, L.length && 'Still here from another calendar or typed in: ' + L.join(', ') + '. If cancelled, update that one too.', plan].filter(Boolean).join(' '); say(more ? t.replace(/\.?$/, '. ') + more : t); };
+  if (r.cal && !r.out.length) { S.books = S.books.filter(b => b.u !== id || b.src !== r.src); if (S.books.length < old) { save(); return end('No bookings in this file. The earlier ones from this site were removed.'); } }
   if (!r.out.length) { i.value = ''; return say(r.skipped ? 'This file has only blocked days, no bookings.' : 'No bookings found in this file. Is it an .ics calendar file?'); }
   // A newer file knows no guest cities: keep the ones already set for the same dates.
   const was = of(id).filter(b => b.g && b.e >= today()), now = r.out.filter(b => b.e >= today());
@@ -29,6 +33,6 @@ async function readCal(i) {
   S.books = S.books.concat(now.map(b => { const w = was.find(w => w.s === b.s && w.e === b.e); return { u: id, ...b, src: r.src, ...w && { g: w.g, gn: w.gn } }; }));
   // Other dates may be another guest, so a city is not moved along; the host is told.
   const lost = was.filter(w => !S.books.some(b => twin(b, w))).length;
-  save(); draw(); toFile(id); say((now.length ? many(now.length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : '') : 'Only past stays in this file.' + (gone ? ' The earlier ones from this site were removed.' : ''))
-    + (lost && now.length ? '. ' + (lost > 1 ? lost + ' guests’ cities were' : '1 guest’s city was') + ' removed: those dates are not in the new file. If the stay only moved, add it again under Guest times.' : ''));
+  save(); end((now.length ? many(now.length, 'booking') + ' read' + (r.skipped ? ', ' + r.skipped + ' blocked left out' : '') : 'Only past stays in this file.' + (gone ? ' The earlier ones from this site were removed.' : '')),
+    lost && now.length ? (lost > 1 ? lost + ' guests’ cities were' : '1 guest’s city was') + ' removed: those dates are not in the new file. If the stay only moved, add it again under Guest times.' : '');
 }
