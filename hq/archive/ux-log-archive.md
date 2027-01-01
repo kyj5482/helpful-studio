@@ -961,3 +961,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2026-12-31 18:17 UTC PRODUCT/W212: a poll for later today at 2:20 PM and at 10:20 PM, 390 + 1000 (local, simulated API; screenshots read):
   Leak: nine '—' rows (6 AM to 2 PM) stood above the first hour that can be tapped.
   Fix: hours over on every picked day are not drawn; adding tomorrow brings the morning back. Guard: todayonly.playwright.js.
+- 2026-12-31 21:15 UTC GROWTH/W214: an organizer opens Mina's link in the browser that made the poll, 390 + 1000 (local, simulated API; screenshots read):
+  Leak: the usual organizer page, 'Mina' and her time filled in; a trial save counted as Mina's yes.
+  Fix: a note at the top says whose link it is, what saving does and how to see the guest's page (first try below the panel was off the first phone screen). Guard: trylink.playwright.js.
