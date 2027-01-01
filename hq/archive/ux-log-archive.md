@@ -982,3 +982,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2027-01-01 04:22 UTC QA/W220: a host asks about a rental called 'Guest House' or 'Clean Cabin', 390 + 1000 (simulated clock):
   Leak: 'When is Guest House free?' listed arrivals, 'Who arrives at Clean Cabin?' listed cleanings, 'Who checks out this week?' was not understood.
   Fix: the name only says which rental; the other words pick the answer. Guard: hostwork.playwright.js.
+- 2027-01-01 06:12 UTC GROWTH/H6: a host set up on a computer wants the same workspace on a phone, 390 + 1000 (simulated clock, local; screenshots read):
+  Leak: no way to take the data along; everything had to be typed again.
+  Fix: 'Save and move': one file out, one file in, both sides shown before anything is replaced. Guard: hostfile.playwright.js.
