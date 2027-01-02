@@ -1,0 +1,26 @@
+// H25 /host/: 'Can I write to my guests now?' with many stays. Before, the answer listed the first five guests and did not say that there are more.
+// Usage: node meet/hostwrite.playwright.js [siteBase] [shotdir]   (view beacon mocked)
+const { chromium } = require('playwright'); const B = process.argv[2] || 'https://kyj5482.github.io/helpful-studio/', S = process.argv[3] || require('os').tmpdir();
+let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
+const C = [['Asia/Seoul', 'Seoul'], ['Europe/London', 'London'], ['America/New_York', 'New York']], day = n => new Date(Date.UTC(2027, 2, 10 + n, 12)).toISOString().slice(0, 10), books = [];
+for (let u = 1; u <= 4; u++) for (let k = 0; k < 5; k++) books.push({ u, s: day(u % 3 + k * 6), e: day(4 + u % 3 + k * 6), src: 'hand', ...(k === 4 ? {} : { g: C[(u + k) % 3][0], gn: C[(u + k) % 3][1] }) });
+const W0 = { units: ['Beach Loft', 'Oak Barn', 'Harbor House', 'Pine Cabin'].map((name, i) => ({ id: i + 1, name, beds: 1, guests: 2, z: 'America/Los_Angeles', zn: 'Los Angeles' })), books, tools: ['turn', 'zone'], tpl: {}, extra: [], done: {}, fixes: [], n: 10 };
+(async () => { const b = await chromium.launch(); await Promise.all([390, 1000].map(async w => { const T = w + ' '; try {
+  const c = await b.newContext({ viewport: { width: w, height: 844 }, locale: 'en-US', timezoneId: 'America/Los_Angeles', userAgent: 'Mozilla/5.0 Chrome HSQA' }), p = await c.newPage(), errs = [], reqs = []; p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message)); p.on('request', r => reqs.push(r.method() + ' ' + r.url() + (r.postData() || '')));
+  await c.route('**/api/v?**', r => r.fulfill({ status: 204, body: '' })); await p.clock.install({ time: new Date('2027-03-11T20:00:00Z') }); // Thursday noon in Los Angeles, 8 PM in London, Friday 5 AM in Seoul
+  await p.addInitScript(d => { if (!localStorage.hs_host) localStorage.hs_host = d; }, JSON.stringify(W0));
+  const ask = async q => { await p.fill('#aq', q); await p.keyboard.press('Enter'); await p.waitForFunction(() => document.querySelector('#log .qa') && !/One moment…|Loading clocks…/.test(document.getElementById('log').textContent)); return p.innerText('#log .qa >> nth=0'); };
+  await p.goto(B + 'host/'); await p.waitForSelector('#aq'); let a = await ask('Can I write to my guests now?'), names = a.match(/(Beach Loft|Oak Barn|Harbor House|Pine Cabin), \w{3}, Mar \d+/g) || [];
+  ok(names.length === 16 && new Set(names).size === 16, T + 'all 16 guests with a city are in the answer, each once: ' + names.length);
+  const want = await p.evaluate(() => { const L = stays().filter(x => x.b.g); return [L.filter(x => Date.now() >= arrives(x.u, x.b) || writeAt(x.b.g)?.[2]).length, L.length]; });
+  ok(a.includes(`Good time now for ${want[0]} of ${want[1]} guests`), T + 'the first line answers the question: ' + a.split('\n').filter(Boolean)[1]);
+  ok(/Staying now, rental time: Thu 12:00 PM\s+Good now, until Thu 9:00 PM, your time\s+Harbor House, Wed, Mar 10/.test(a), T + 'a guest who has arrived counts by rental time');
+  ok(/London: Thu 8:00 PM\s+Good now, until Thu 1:00 PM, your time/.test(a), T + 'London: one more hour'); ok(/Seoul: Fri 5:00 AM\s+Write from Thu 4:00 PM until Thu 9:00 PM, your time/.test(a), T + 'Seoul: from 4 PM');
+  ok(a.indexOf('Seoul:') > a.indexOf('London:') && a.indexOf('Seoul:') > a.indexOf('New York:'), T + 'who is asleep comes last'); ok(/4 stays without a home city are not in this list/.test(a), T + 'stays without a city are named');
+  ok(await p.evaluate(() => document.querySelector('#log .qa').getBoundingClientRect().height) < 844, T + 'the answer fits one phone screen'); await p.screenshot({ path: `${S}/hostwrite-${w}.png` });
+  a = await ask('can I call the guests at Oak Barn?'); ok((a.match(/Good time to write|Staying now/g) || []).length === 4 && /1 stay without a home city is not/.test(a) && !/Beach Loft/.test(a), T + 'one rental: each guest in detail');
+  a = await ask('the guest is from Madrid'); ok(/Which stay\?/.test(a) && /The first 5 of 20 stays/.test(a), T + 'a list cut at five says so');
+  await p.clock.setFixedTime(new Date('2027-03-12T09:00:00Z')); a = await ask('Can I write to my guests now?'); ok(/Not a good time now for any of 16 guests/.test(a) && !/Good now/.test(a), T + 'at 1 AM the answer is no');
+  await p.evaluate(() => { for (const b of S.books) { delete b.g; delete b.gn; } save(); draw(); }); ok(/No guest has a home city yet/.test(await ask('Can I write to my guests now?')), T + 'no city at all'); await p.evaluate(() => { S.books = []; save(); draw(); }); ok(/No stays to write about yet/.test(await ask('Can I write to my guests now?')), T + 'no stays at all');
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), T + 'no sideways scroll'); ok(reqs.every(r => r.startsWith('GET ')) && !reqs.some(r => /Barn|madrid/i.test(r)), T + 'nothing typed leaves the browser'); ok(!errs.length, T + 'no errors ' + errs.join(' | ')); await c.close();
+} catch (e) { ok(false, T + e.message.split('\n').slice(0, 3).join(' ')); } })); await b.close(); console.log(bad ? bad + ' FAILED' : 'ALL PASS'); process.exit(bad ? 1 : 0); })();
