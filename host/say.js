@@ -96,6 +96,14 @@ function daysIn(raw, busy) {
   if (!W.length) { if (nextWeek) W.push([mon, plus(mon, 6)]); else return /(?:^|\s)\d{1,2}\/\d{1,2}\b/.test(t0) ? { no: 'Please write the month by name, like Mar 20: 3/4 can mean two different days.' } : null; }
   return { W, when: W.map(([a, z]) => a === z ? name1(a) : 'from ' + nicer(a) + ' to ' + nicer(z)).join(' and ') };
 }
+// H23: a cleaning answer can be copied or printed: only the cleaner and the days that were asked. Built again at the tap, so a booking added since then is in it. Not counted as 'told' (S.sent): that plan is always the next 30 days.
+const ASKED = [], some = x => { const v = ASKED.push(x) - 1; return `<div class="row"><button data-a="cpsome" data-v="${v}">Copy this list</button><button class="sec" data-a="prsome" data-v="${v}">Print this list</button></div>`; };
+function asked(v) {
+  const { ids, W, P } = ASKED[v], T = turnovers(9999).filter(x => ids.includes(x.u.id) && W.some(([a, z]) => x.d >= a && x.d <= z)), line = x => turnText([x]) + (P.length !== 1 && ck(x.u) ? ' · ' + label(ck(x.u)) : '');
+  return { T, line, head: 'Cleanings' + (P.length ? ' for ' + P.map(label).join(' and ') : ''), days: W.map(([a, z]) => nicer(a) + (a === z ? '' : ' to ' + nicer(z))).join(' and ') };
+}
+A.cpsome = b => { const { T, line, head, days } = asked(b.dataset.v); copy(b, `${head}, ${days}\n` + (T.map(line).join('\n') || 'None')); return false; };
+A.prsome = b => { openFile(b, 'file.js', 'printSome'); return false; };
 function answer(q) {
   // The name is taken out before the rules look at the words: 'When is Guest House free?' is not about guests.
   const u = [...S.units].sort((a, b) => name(b).length - name(a).length).find(u => spot(q, name(u)) >= 0), raw = without(q, u), t = raw.toLowerCase(), P = people(raw), U = S.units.filter(x => (!u || x === u) && (!P.length || P.includes(ck(x)))), mine = x => U.includes(x.u), at0 = today();
@@ -119,7 +127,7 @@ function answer(q) {
   if (!P.length && !/clean/.test(t) && !(D && /arriv|check|leav/.test(t)) && /\bwrite\b|\bmessage|\bcall\b|\btime\b|asleep|awake/.test(t)) return list(stays().filter(x => mine(x) && x.b.g).slice(0, 5).map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), 'No guest has a home city yet. Add it under <a href="#' + (S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools') + '</a>.');
   const names = P.map(k => esc(label(k))).join(' and '), wk = D || /\b(?:week|month|next)\b/.test(t), cleans = () => {
     const L = turnovers(9999).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (P.length !== 1 && ck(x.u) ? ' · ' + esc(label(ck(x.u))) : '') + ', checkout ' + hour(hm(x.u, 'out')) + (x.same ? ' <span class="tag">Same day</span>' : ''));
-    return list(L, 'No cleanings ' + (names && 'for ' + names + ' ') + when + '.' + ahead('out', U)) + (L.length && P.length === 1 && S.tools.includes('turn') ? `<p class="muted">To send it: “Copy for ${names}” in the <a href="#turn">Turnover plan</a>.</p>` : '');
+    return list(L, 'No cleanings ' + (names && 'for ' + names + ' ') + when + '.' + ahead('out', U)) + (L.length ? some({ ids: U.map(x => x.id), W, P }) + (S.tools.includes('turn') ? `<p class="muted gap">Later changes to this list are not pointed out. For that, use ${P.length === 1 ? `“Copy for ${names}”` : 'the copy button'} in the <a href="#turn">Turnover plan</a>.</p>` : '') : '');
   };
   // 'Who cleans Oak Barn?', 'Which rentals does Ana clean?'
   if (!wk && (/\bwho\b.*\bclean|\bcleaner\b/.test(t) || P.length && /\b(?:which|what) (?:rental|unit|place|home|house|apartment)s?\b/.test(t))) return list(U.map(x => esc(name(x)) + ': ' + (ck(x) ? esc(label(ck(x))) : 'no cleaner named')), '') + '<p class="muted">Change it under <a href="#rentals">Rentals</a>.</p>';
