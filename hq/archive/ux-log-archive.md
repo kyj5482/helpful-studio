@@ -1015,3 +1015,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2027-01-01 18:15 UTC PRODUCT/H18: a host with two named cleaners asks about one of them and sends the checklists, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: 'What does Ana clean this week?' answered with everyone's cleanings, also for a name nobody has; each checklist had to be copied alone.
   Fix: answers for one cleaner, 'Who cleans Oak Barn?', an unknown name is said; 'Copy 2 checklists for Ana'. Guard: hostask.playwright.js.
+- 2027-01-01 19:20 UTC QA/H19: a host asks about one day ('Who cleans on Friday?', 'Is Beach Loft free next weekend?'), 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
+  Leak: every such question got the next 7 days; on a phone the answer stood below seven example buttons, off the screen.
+  Fix: the day is read and named in the answer; answers stand directly under the input. Guard: hostday.playwright.js.
