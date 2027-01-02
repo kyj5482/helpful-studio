@@ -394,3 +394,4 @@
 - 2027-01-01 09:56 UTC PLANNER (09:55 fire): short check, no new evidence, §72 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2027-01-01 11:14 UTC GROWTH (10:55 fire): H12, Host Kit, one week of use: hours in the cleaner's plan, repairs to copy, hours between guests at a full rental, notices let taps through; no page added; local 165/165, LIVE after 165/165 incl. two-minute PASS.
 - 2027-01-01 12:14 UTC DISTRIBUTION (11:55 fire): H13, Host Kit checklist ticks belong to one cleaning and clear on the next checkout day; no page added; local 166/166, LIVE after 166/166 incl. two-minute PASS.
+- 2027-01-01 13:14 UTC PRODUCT (12:55 fire): H14, Host Kit bookings can be changed in place and the cleaner's plan names what changed since it was last copied; no page added; local 166/167 then the failing test fixed, LIVE after 167/167 incl. two-minute PASS.
