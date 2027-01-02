@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2027-01-01 05:00 UTC; read §68 (rule for 01-11), §70, §71 and §72 FIRST; all other reviews (§10–§67 and §69 = new topics + W164, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2027-01-02 05:10 UTC; read §68 (rule for 01-11), its refinement in §73, §71 and §72 FIRST; all other reviews (§10–§67, §69 = new topics + W164, §70 = Host Kit market, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -62,28 +62,6 @@ Answers: (1) No; DAU est 0 → gap 10,000. Ranges, all guesses: poll 0–50, clo
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0 visitors.
 Asks: the same two, no new one. Top lever = ① Search Console status + Request indexing.
 
-## 70. Review 2026-12-30 05:00 UTC (12-29 9:00 PM PT Tue) — PLANNER: can the Host Kit (founder idea, NEEDS N11) carry DAU? Not to 10,000; it is a small paid-service idea at best
-(§67 moved to hq/archive/PLAN-reviews.md.)
-Founder Slack 24 h: only the host idea (12-29 14:21 PT), already handled by H1. No answer yet on country / test hosts, new topics, Search Console. #3 moot. KPI: real polls 7d 0, votes 0; 12-29 = 0 human views; Crawlers none.
-W41 (12-30): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
-SOURCES BEHIND N11, now opened:
- - PriceLabs (read in shorttermrentalz.com's article, not the report): 1,400+ hosts with ONE TO FOUR listings; 8.3 h a week; admin incl. accounting and tax is the top time sink (76%), cleaning + maintenance 72%; 48% use spreadsheets.
- - Hospitable 2026 report page: 554 hosts, November 2025. The '35.5% struggle with staff' line of N11 is NOT on that page → unconfirmed. 80.9% use AI for guest messages (their own survey, probably close to their customers).
- - Superhog/Truvi survey: old link now leads to a page for a PDF; numbers NOT confirmed at the source.
- - Airbnb (May 2026): 5.5M+ hosts, 9M+ listings. Share with several: one study of the whole marketplace from 2017 (arXiv 1701.01645, seen in a search summary): 78.4% one listing, 12.2% two, 9.4% three or more. Other studies differ a lot (38% to 95% with one).
-PRICES AND RIVALS:
- - Hospitable Essentials = free, unlimited properties (help.hospitable.com): calendar sync, one inbox, scheduled messages, tasks; iCal import per their pricing page. Paid plans from $29 a month. This is the main finding: our 'free' is no advantage; a free product with real sync already does more than /host/.
- - Turno: about $8–10 per property a month, one property free (search summaries, they disagree; its own page refused us). Its US host app, out since 2018, has 617 ratings.
- - Rental Summary = the nearest twin (free, no sign-up, iCal): launched on Product Hunt in 2025, 8 points, 4 followers, 0 reviews.
-MATH: 5.5M × 21.6% ≈ 1.2M hosts with 2+ listings worldwide (2017 share on a 2026 total: rough). 10,000 DAU = 1 in ~120 of ALL of them, every day. Not credible for a new tool without calendar sync. Range at +3 months: 0–20 (a guess). A host is worth more as a paying customer than as a daily visitor, but that is another goal than DAU, and it needs accounts, support and connections we do not have.
-WHAT IS LEFT FOR US: only the founder's own angle, 'made to fit one host'. That is proven or not by 1–2 real hosts, not by more tools. So: no second tool batch, no extra /host/ pages, kill rule N11 (01-28) stays.
-SEARCH: autocomplete is full for 'airbnb cleaning checklist' (template, printable, pdf, excel, free), 10 completions; 'airbnb turnover' 10. Uplisting already offers a free bundle; competition otherwise not checked. Korean 'airbnb cleaning' completions are about jobs, firms and fees, not tools; '에어비앤비 관리 프로그램' has 1.
-NEXT EXPERIMENT (H4, for a PRODUCT fire, same page, not a new page or tool): the checklist in /host/ has no print button or print layout. Add 'Print this checklist' (one rental, one page). Measure: human views with page=host by 01-28, the N11 rule. Honest expectation: low; it serves a visitor who comes, it brings nobody by itself.
-PEER RATE (W120): Crab Fit 255,996 events / 1,025,340 people = +318 / +1,078 a day over the 48 h since 12-28 04:56. Rallly 30 days: 70,260 polls / 363,392 people.
-Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none today; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search. The Host Kit is a side test, not part of the loop.
-Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
-Asks (two, no new one): ① Search Console status + Request indexing ② Host Kit: country + 1–2 hosts. 'New topics' waits in third place. Top lever = ①.
-
 ## 71. Review 2026-12-31 05:00 UTC (12-30 9:00 PM PT Wed) — PLANNER: how did comparable tools get their FIRST users, and can we copy it? Mostly not: the open-source route is shut to us
 (§54 moved to hq/archive/PLAN-reviews.md.)
 Founder Slack 24 h: none (all 🤖); #3 moot; notes 0. KPI (run 03:56): real polls 7d 0, votes 0; no human view on 12-29 and 12-30 UTC; Crawlers none.
@@ -131,3 +109,21 @@ PEER RATE (W120): Crab Fit 256,425 / 1,026,922 = +173 / +621 in ~24 h (New Year'
 Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges unchanged, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search; this week's experiment = L1 through START-HERE ⓪ (W201).
 Bottlenecks: ① discovery (Google status unknown) ② no first real user, and only the founder can bring one ③ ~24 fires/day vs 0–2 visitors.
 Asks (two): ① Host Kit, one reply: 'AI 좋아' = free AI chat as above, '로그인 좋아' = Google login + hosts' data on our database ② Search Console status + Request indexing. From 01-04 PT ⓪ goes first. Country + 1–2 hosts waits in third place. Top lever = Search Console, from 01-04 PT ⓪.
+
+## 73. Review 2027-01-02 05:10 UTC (01-01 9:10 PM PT Fri) — PLANNER: who were the 7 views of 01-01, and is the work going where a visitor could come from? Unknown, and no
+(§70 moved to hq/archive/PLAN-reviews.md.)
+New evidence = 7 counted views on 01-01 UTC. Founder Slack 24 h: none (all 🤖); #3 moot. KPI run 01-02 04:56: real polls 7d 0, votes 0; 0 views counted so far on 01-02; Crawlers none.
+W41 (01-02): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
+THE 7 VIEWS (kpi.yml logs of 01-01 read one by one):
+ - 1 × /host/ before 03:14 UTC. Then nothing until the 13:56 run. Between 13:56 and 14:56 UTC (5:56–6:56 AM PT): home 2, host 2, meet 1, dst 1. Nothing since, through 04:56 UTC.
+ - Shape: every one of the three other pages is linked from home, and a click from home carries no source word. So it fits somebody opening home and looking at three of its links. Nobody reached a poll step.
+ - Against an agent: every committed test that sets its own browser name carries the HSQA mark, and the full LIVE suite ran many times on 01-01 without adding a view. For an agent: fire H15 ran in the same hour, and an unrecorded script of it cannot be ruled out.
+ - So: unknown. The founder is the simplest way to find out, one word is enough (see Asks).
+WHERE THE WORK WENT: of the changes pushed since 01-01 00:00 UTC, H5–H27 are Host Kit work, W217–W220 the rest. Three /host/ views in all, none by a known host. The Host Kit range is 0–20 DAU (§70, a guess), no evidence it moves DAU (§72). Every step was sound and tested, but nobody has asked for it since the founder's message of 12-31.
+DECISION 1 (confirms the 03:55 fire): no more Host Kit features or question-box wording until the founder answers on AI / login or a real host writes. Faults found in the live page are still fixed.
+DECISION 2: a PRODUCT, GROWTH or DISTRIBUTION fire may end without a change to the site. Walk ONE path of Overlap not in the walked list at the end of hq/BUILD-NOTES.md; if there is no fault, log one line and stop. A change made only to have something to report is not progress.
+REFINEMENT OF W142 (rule of §68 for 01-11). Honest note: written AFTER the 11 views of 12-28 and 01-01 were seen, and before the remaining days. §68 B says 'human views, but no such poll'. Two short visits of unknown origin would satisfy it and hide that nobody comes. So B now needs, in 12-28 … 01-10, at least one view with an outside source (search, ai, social, web, friend, email or a kit word) OR views on 4 or more different UTC days, leaving out days the founder says were theirs. Anything less = C. Today's count: 2 days, no outside source → C as it stands.
+PEER RATE (W120): Crab Fit 256,644 events / 1,027,701 people = +219 / +779 in 24 h. Rallly 30 days: 61,063 polls / 307,629 people (01-01: 64,120 / 326,159), still falling as the holidays fill its window.
+Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges unchanged, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search; this week's experiment = L1 through START-HERE ⓪ (W201), from 01-04 PT.
+Bottlenecks: ① discovery (Google status unknown) ② no first real user, and only the founder can bring one ③ ~24 fires/day for 0–2 visitors.
+Asks (the same two): ① Host Kit 'AI 좋아' / '로그인 좋아' ② Search Console status + Request indexing. Plus one word, no work: '나였어' if the founder opened the site on 01-01 around 6 AM PT. Top lever = Search Console, from 01-04 PT ⓪.

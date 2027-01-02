@@ -615,3 +615,25 @@ NEXT EXPERIMENT (W164, PROPOSED; needs the founder's answer on the page freeze f
 Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page no basis for a number (counted 0). (2) PRUNE: none (re-judge 01-11 with W142). (3) Loop unchanged; primary channel = search, now also in languages with thinner results.
 Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
 Asks: ① Search Console status + Request indexing (now with /meet/korea-time/) ② the answer on new topics. The Jan 5–7 meeting ask waits for its dates. Top lever = ①.
+
+## 70. Review 2026-12-30 05:00 UTC (12-29 9:00 PM PT Tue) — PLANNER: can the Host Kit (founder idea, NEEDS N11) carry DAU? Not to 10,000; it is a small paid-service idea at best
+(§67 moved to hq/archive/PLAN-reviews.md.)
+Founder Slack 24 h: only the host idea (12-29 14:21 PT), already handled by H1. No answer yet on country / test hosts, new topics, Search Console. #3 moot. KPI: real polls 7d 0, votes 0; 12-29 = 0 human views; Crawlers none.
+W41 (12-30): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
+SOURCES BEHIND N11, now opened:
+ - PriceLabs (read in shorttermrentalz.com's article, not the report): 1,400+ hosts with ONE TO FOUR listings; 8.3 h a week; admin incl. accounting and tax is the top time sink (76%), cleaning + maintenance 72%; 48% use spreadsheets.
+ - Hospitable 2026 report page: 554 hosts, November 2025. The '35.5% struggle with staff' line of N11 is NOT on that page → unconfirmed. 80.9% use AI for guest messages (their own survey, probably close to their customers).
+ - Superhog/Truvi survey: old link now leads to a page for a PDF; numbers NOT confirmed at the source.
+ - Airbnb (May 2026): 5.5M+ hosts, 9M+ listings. Share with several: one study of the whole marketplace from 2017 (arXiv 1701.01645, seen in a search summary): 78.4% one listing, 12.2% two, 9.4% three or more. Other studies differ a lot (38% to 95% with one).
+PRICES AND RIVALS:
+ - Hospitable Essentials = free, unlimited properties (help.hospitable.com): calendar sync, one inbox, scheduled messages, tasks; iCal import per their pricing page. Paid plans from $29 a month. This is the main finding: our 'free' is no advantage; a free product with real sync already does more than /host/.
+ - Turno: about $8–10 per property a month, one property free (search summaries, they disagree; its own page refused us). Its US host app, out since 2018, has 617 ratings.
+ - Rental Summary = the nearest twin (free, no sign-up, iCal): launched on Product Hunt in 2025, 8 points, 4 followers, 0 reviews.
+MATH: 5.5M × 21.6% ≈ 1.2M hosts with 2+ listings worldwide (2017 share on a 2026 total: rough). 10,000 DAU = 1 in ~120 of ALL of them, every day. Not credible for a new tool without calendar sync. Range at +3 months: 0–20 (a guess). A host is worth more as a paying customer than as a daily visitor, but that is another goal than DAU, and it needs accounts, support and connections we do not have.
+WHAT IS LEFT FOR US: only the founder's own angle, 'made to fit one host'. That is proven or not by 1–2 real hosts, not by more tools. So: no second tool batch, no extra /host/ pages, kill rule N11 (01-28) stays.
+SEARCH: autocomplete is full for 'airbnb cleaning checklist' (template, printable, pdf, excel, free), 10 completions; 'airbnb turnover' 10. Uplisting already offers a free bundle; competition otherwise not checked. Korean 'airbnb cleaning' completions are about jobs, firms and fees, not tools; '에어비앤비 관리 프로그램' has 1.
+NEXT EXPERIMENT (H4, for a PRODUCT fire, same page, not a new page or tool): the checklist in /host/ has no print button or print layout. Add 'Print this checklist' (one rental, one page). Measure: human views with page=host by 01-28, the N11 rule. Honest expectation: low; it serves a visitor who comes, it brings nobody by itself.
+PEER RATE (W120): Crab Fit 255,996 events / 1,025,340 people = +318 / +1,078 a day over the 48 h since 12-28 04:56. Rallly 30 days: 70,260 polls / 363,392 people.
+Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges, all guesses: poll 0–50, clock 0–50, pair/guides 50–500 (only if Google indexes us), DST page 0–200 around March, Korean page counted 0, Host Kit 0–20. (2) PRUNE: none today; next dates 01-11 (W142) and 01-28 (Host Kit). (3) Loop unchanged: time-zone search → clock/pair → poll → guests; primary channel = search. The Host Kit is a side test, not part of the loop.
+Bottlenecks: ① discovery (Google status unknown) ② holiday lull to 01-05 ③ ~24 fires/day vs 0–2 visitors.
+Asks (two, no new one): ① Search Console status + Request indexing ② Host Kit: country + 1–2 hosts. 'New topics' waits in third place. Top lever = ①.
