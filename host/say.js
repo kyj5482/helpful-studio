@@ -127,8 +127,68 @@ function homesIn(q, Z) {
   }
   return { names: [...new Set([...names, ...zs])], miss, has };
 }
+// H27: a clock time in a writing question ('at 5 PM tomorrow', 'at 17:30', 'in 2 hours', 'at 9 AM Seoul time', 'at 6 PM their time') gets a yes or no. → { q: the question without it } plus { h, m, whose, z } or { ms }, { no: why } or { many } for a range or two times.
+const NOT1 = '(?!\\s*(?:%|[ap]\\.?\\s?m\\b|guests?|nights?|days?|weeks?|months?|rentals?|stays?|hours?|hrs?|min))', CLOCK = '(?:\\b(\\d{1,2})(?:[:.](\\d\\d))?\\s*([ap])\\.?\\s?m\\b\\.?|\\b(\\d{1,2}):(\\d\\d)\\b|\\bat (\\d{1,2})\\b(?![:./\\d])' + NOT1 + '(?:\\s*o.?clock\\b)?|\\b(?:12 )?(noon|midnight)\\b)';
+function clockIn(q0, Z) {
+  let q = q0, r; const cut = (i, n) => { q = q.slice(0, i) + ' ' + q.slice(i + n); };
+  if (r = /\b(?:in|within) (?:(half an)|(an?|\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|a couple of)) (hours?|hrs?|minutes?|mins?)\b(?: from now\b)?/i.exec(q)) { cut(r.index, r[0].length); return { q, ms: Date.now() + (r[1] ? 30 : num(r[2].toLowerCase()) * (/^h/i.test(r[3]) ? 60 : 1)) * 6e4 }; }
+  const one = new RegExp(CLOCK, 'gi'), two = new RegExp('(?:\\b(?:from|between)\\s+)?(?:\\bat )?\\b(?:noon|\\d{1,2}(?:[:.]\\d\\d)?\\s*(?:[ap]\\.?\\s?m\\b\\.?)?)\\s*(?:to|and|or|until|till|-|–|—)\\s*(?:at )?(?:\\d{1,2}(?:[:.]\\d\\d)?\\s*[ap]\\.?\\s?m\\b\\.?|\\d{1,2}:\\d\\d\\b|noon\\b|midnight\\b)|\\b(?:before|after|by|until|till|since|past|from)\\s+' + CLOCK, 'i');
+  if (r = two.exec(q)) { cut(r.index, r[0].length); q = q.replace(one, ' '); return { q, many: 1 }; }
+  const L = [...q.matchAll(one)]; if (!L.length) return { q }; if (L.length > 1) return { q: q.replace(one, ' '), many: 1 };
+  r = L[0]; let [, h, m, ap, h2, m2, h3, word] = r; const part = /\b(morning|afternoon|evening|tonight|night)\b/i.exec(q)?.[1].toLowerCase(), said = h ?? h2 ?? h3; m = +(m ?? m2 ?? 0); h = +said;
+  if (word) h = /noon/i.test(word) ? 12 : 0; else if (ap) { if (h < 1 || h > 12) h = 99; else h = h % 12 + (/p/i.test(ap) ? 12 : 0); }
+  else if (h > 0 && h < 13 && !/^0/.test(said) && !(H24 && h2)) { if (!part) { const t = h + (m ? ':' + pad(m) : ''); return { no: `${t} AM or ${t} PM? Please add AM or PM, like “at ${t} PM”.` }; } h = h % 12 + (part === 'morning' || /night/.test(part) && h % 12 < 6 ? 0 : 12); }
+  if (h > 23 || m > 59) return { no: 'This time is not on the clock. Write it like 5 PM or 17:00.' };
+  let tail = q.slice(r.index + r[0].length).replace(/^\s*(?:in the (?:morning|afternoon|evening)|at night)\b/i, ''), whose = 'mine', z, zn; q = q.slice(0, r.index).replace(/\b(?:at|around|about|exactly)\s*$/i, '') + ' ' + tail;
+  // Whose clock? This device's, unless the question says 'their time', 'rental time' or a city.
+  const own = /\b(?:their|his|her|(?:the |my )?guests?['’]?s?['’]?|local|(rental)) (?:(?:own|local|home) )?time\b(?! zone)/i.exec(q), ab = /\b(?:[PMCE][SD]?T|[KJ]ST|GMT|UTC|BST|CES?T|IST|AE[SD]T|HST)\b/.exec(q), has = [...new Set(Z.map(x => x.b.gn).filter(Boolean))].sort((a, b) => b.length - a.length);
+  if (own) { whose = own[1] ? 'rental' : 'their'; cut(own.index, own[0].length); }
+  else if (ab) return { no: `I do not know the clock “${ab[0]}”. A plain 5 PM is your own time. For another clock write “5 PM their time” or “5 PM Seoul time”.` };
+  else {
+    let n = has.find(n => { const i = spot(q, n + ' time'); if (i < 0) return 0; cut(i, n.length + 5); return 1; }) || has.find(n => new RegExp('^\\s*in ' + n.replace(/[^\p{L}\p{N} ]/gu, '\\$&') + '(?![\\p{L}])', 'iu').test(tail)), c;
+    if (!n && ((c = /(?<![\p{L}])((?:\p{Lu}[\p{L}.'’-]*\s+)*\p{Lu}[\p{L}.'’-]*) time\b/u.exec(q)) || (c = /^\s*in ((?:\p{Lu}[\p{L}.'’-]*\s*)+)/u.exec(tail)))) {
+      const w = c[1].replace(/^(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\s+)+/, '').trim(); if (!/^(?:My|Our|Your|Mon|Tues|Wednes|Thurs|Fri|Satur|Sun|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:day|uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?$/.test(w)) {
+        if (zones !== 2) { loadZones(); return { wait: 1 }; } const y = cityIn(w); if (typeof y === 'string') return { no: y.replace(/ Nothing was changed\.$/, '') }; [z, zn] = y; if (/time$/.test(c[0])) { const i = q.indexOf(c[0]); cut(i, c[0].length); }
+      }
+    }
+    if (n) { z = Z.find(x => x.b.gn === n).b.g; zn = n; } if (z) whose = 'city'; q = q.replace(/\b(?:my|our) (?:own )?time\b/i, ' ');
+  }
+  return { q, h, m, whose, z, zn, late: h < 6 && /\btonight\b/i.test(q) || !h && /\btoday\b/i.test(q) };
+}
+// Is that time good? 9 AM to 9 PM for the guest (rental time from check-in on). A time on the host's own clock is the host's choice; on another clock it must also be 8 AM to 9 PM for the host.
+function writeWhen(Z, W, T, who, miss) {
+  const L = Z.filter(x => x.b.g); if (!L.length) return writeTo(Z, who, miss); if (zones !== 2) { loadZones(); return 'Loading clocks…'; }
+  const now = Date.now(), at0 = today(), clock = (h, m) => hour(pad(h) + ':' + pad(m)), dayOf = p => p.year + '-' + pad(p.month) + '-' + pad(p.day), best = goodHours(now), days = [], rows = [], G = new Map(); let over = 0, gone = 0;
+  if (W) for (const [a, z] of W) for (let d = a; d <= z; d = plus(d, 1)) { const x = T.late && a === z && d === at0 ? plus(d, 1) : d; if (!days.includes(x)) days.push(x); } days.sort();
+  const ms = (x, d) => { const f = z => wall2ms(...d.split('-').map(Number), T.h, T.m, z); if (T.whose === 'mine') return f(MY); if (T.whose === 'city') return f(T.z); const r = f(here(x.u)); return T.whose === 'rental' || r >= arrives(x.u, x.b) ? r : f(x.b.g); };
+  for (const x of L) {
+    let D = T.ms ? [[at0, T.ms]] : (W ? days : [-1, 0, 1, 2].map(i => plus(at0, i))).map(d => [d, ms(x, d)]), n = D.length; D = D.filter(d => d[1] > now); if (!W) D = D.slice(0, 1); if (!D.length) { over++; continue; }
+    D = D.filter(d => x.b.e >= dayOf(parts(d[1], MY))); if (!D.length) { gone++; continue; }
+    const runs = []; for (const [d, t] of D) {
+      const on = t >= arrives(x.u, x.b), p = parts(t, on ? here(x.u) : x.b.g), me = parts(t, MY), g = p.hour, a = dayOf(p), b = dayOf(me), fit = g >= 9 && g < 21, mine = T.whose === 'mine' || T.ms || me.hour >= 8 && me.hour < 21, h = fit && mine ? '' : best(x, b);
+      const txt = `${clock(g, p.minute)}${a > b ? ' the next day' : a < b ? ' the day before' : ''}${on ? ', rental time' : ' there'}${T.whose === 'mine' || T.ms || a === b && g === me.hour && p.minute === me.minute ? '' : ', ' + clock(me.hour, me.minute) + ' your time'}: ${fit ? mine ? 'good' : me.hour < 8 && me.hour > 4 ? 'too early for you' : 'too late for you' : g < 9 && g > 4 ? 'too early' : 'too late'}`, q = runs.at(-1);
+      if (q && q.txt === txt && plus(q.z, 1) === d) q.z = d; else runs.push({ a: d, z: d, txt, ok: fit && mine, h, on, b });
+    }
+    rows.push({ x, t: D[0][1], ok: runs.every(r => r.ok), runs, n: D.length });
+  }
+  const tail = (over && rows.length ? `<p class="muted">For ${many(over, 'guest')} this time is over already.</p>` : '') + (gone ? `<p class="muted">${many(gone, 'stay')} ${gone === 1 ? 'is' : 'are'} over by then.</p>` : '') + miss, no = Z.length - L.length, label = T.ms ? '' : clock(T.h, T.m) + { mine: ' your time', their: ' their time', rental: ' rental time', city: ' ' + esc(T.zn || '') + ' time' }[T.whose];
+  if (!rows.length) return (gone ? `All stays with a home city${who && ' of guests' + who} are over by then.` : `${label} ${W ? 'on ' + nicer(days.at(-1)) + ' ' : ''}is over already.`) + miss;
+  const t0 = rows[0].t, same = rows.every(r => r.t === t0), mult = rows.some(r => r.n > 1), my = parts(t0, MY), zone = T.whose === 'city' ? parts(t0, T.z) : my, head = T.ms ? `${nicer(dayOf(my))}, ${clock(my.hour, my.minute)} your time` : (mult ? W.map(([a, z]) => a === z ? nicer(a) : nicer(a) + ' to ' + nicer(z)).join(' and ') + ', ' : W ? nicer(days[0]) + ', ' : same ? nicer(dayOf(zone)) + ', ' : '') + label;
+  // 'Is 8 PM too late?', 'Will I wake them?': a yes or no would turn the meaning around, the sentence alone does not.
+  const yes = x => T.neg ? '' : x, good = rows.filter(r => r.ok).length, N = rows.length, each = mult ? ' every day' : '', word = good === N ? `${yes('Yes. ')}${head} is a good time${each} for ${N === 1 ? '1 guest' : 'all ' + N + ' guests'}` : good || rows.some(r => r.runs.some(y => y.ok)) ? `${head} is a good time${each} for ${good} of ${many(N, 'guest')}` : `${yes('No. ')}${head} is not a good time for ${N === 1 ? '1 guest' : 'any of ' + N + ' guests'}`;
+  for (const r of rows) { const R = r.runs, n = R[0].on ? 'Staying then' : r.x.b.gn, txt = R.length > 1 || mult && R[0].a !== R[0].z ? R.map(y => `${nice(y.a)}${y.a === y.z ? '' : ' to ' + nice(y.z)}: ${y.txt}`).join('<br>') : R[0].txt + (R[0].ok ? '' : '<br>' + (R[0].h ? `Better: ${R[0].b === dayOf(my) && same ? 'that day ' : nice(R[0].b) + ', '}${R[0].h}, your time` : 'No better waking hours that day. Schedule the message on the booking site.')), k = n + txt; if (!G.has(k)) G.set(k, { n, txt, ok: r.ok, L: [] }); G.get(k).L.push(r.x); }
+  return `<p><strong>${word}${who}.</strong></p>` + list([...G.values()].sort((a, b) => b.ok - a.ok).map(g => `<strong>${esc(g.n)}</strong><br>${g.txt}<br><span class="muted">${g.L.map(x => esc(name(x.u)) + ', ' + nice(x.b.s)).join(' · ')}</span>`), '') + tail
+    + (no ? `<p class="muted">${many(no, 'stay')} without a home city ${no === 1 ? 'is' : 'are'} not in this list. Add the city under <a href="#${S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools'}</a>.</p>` : '');
+}
+// → (stay, day) => the good hours of that day on this device's clock, in half hours.
+function goodHours(now) {
+  const memo = new Map(), clock = m => hour(pad(Math.floor(m / 60)) + ':' + pad(m % 60)), ms = (d, m) => wall2ms(...d.split('-').map(Number), Math.floor(m / 60), m % 60, MY), t8 = new Map(), start = d => { if (!t8.has(d)) t8.set(d, ms(d, 480)); return t8.get(d); };
+  const day = (d, z) => { const k = d + z; if (!memo.has(k)) memo.set(k, Array.from({ length: 26 }, (_, i) => { const t = ms(d, 480 + i * 30), h = parts(t, z).hour; return t + 18e5 > now && h >= 9 && h < 21; })); return memo.get(k); };
+  return (x, d) => { const on = arrives(x.u, x.b), A = day(d, x.b.g), B = day(d, here(x.u)), R = []; for (let i = 0, a = -1; i <= 26; i++) { const ok = i < 26 && (start(d) + i * 18e5 >= on ? B : A)[i]; if (ok && a < 0) a = i; if (!ok && a >= 0) { R.push(clock(480 + a * 30) + ' to ' + clock(480 + i * 30)); a = -1; } } return R.join(' and '); };
+}
 function writeAsk(q, all) {
   if (!all.length) return writeTo(all);
+  const T = clockIn(q, all); T.neg = /asleep|sleep|\bwake|disturb|bother|\b(?:too|bad|late|early)\b/i.test(q); if (T.wait) return 'Loading clocks…'; if (T.no) return T.no; q = T.q;
   const k = /\b(arriv\w*|check(?:s|ed|ing)?[- ]?(?:in|out)s?|coming(?! (?:from|days?|weeks?|weekend|months?|\d|(?:mon|tues|wednes|thurs|fri|satur|sun)day))|leaving|leaves?(?! an? )|depart\w*|staying|stays?(?= (?:tonight|now|on|this|next|at)\b))(?!\p{L})/iu.exec(q), at0 = today();
   let pre = k ? q.slice(0, k.index) : q, post = k ? q.slice(k.index + k[0].length) : '', A = k && daysIn(post), D = daysIn(pre), Z = all, who = '';
   // 'Friday's arrivals': the day stands in front of the word.
@@ -146,16 +206,15 @@ function writeAsk(q, all) {
   if (H.miss.length) miss = `No guest has the home city “${H.miss.map(esc).join('” or “')}”. ` + (H.has.length ? 'Home cities in your bookings: ' + H.has.sort().map(esc).join(', ') + '.' : 'No home city is added yet.');
   if (!H.names.length && miss) return miss;
   if (H.names.length) { const from = ' from ' + H.names.map(esc).join(' or '); Z = Z.filter(x => !x.b.g || H.names.includes(x.b.gn)); if (!Z.some(x => x.b.g)) return 'No guests' + from + who + '.'; who = from + who; }
-  miss = miss && `<p class="muted">${miss}</p>`;
+  miss = miss && `<p class="muted">${miss}</p>`; if (T.h !== undefined || T.ms) return writeWhen(Z, D && D.W, T, who, miss); if (T.many) miss += '<p class="muted">These are all the good hours. I can check one time per question, like “at 5 PM”.</p>';
   return D && !(D.W.length === 1 && D.W[0][1] === at0) ? writeOn(Z, D.W, who, miss) : writeTo(Z, who, miss);
 }
 // The good hours on other days than today: same rule as writeAt(), in half hours on this device's clock. From check-in on a guest lives by rental time.
 function writeOn(Z, W, who, miss) {
   const L = Z.filter(x => x.b.g); if (!L.length) return writeTo(Z, who, miss); if (zones !== 2) return 'Loading clocks…';
-  const now = Date.now(), days = [], memo = new Map(), clock = m => hour(pad(Math.floor(m / 60)) + ':' + pad(m % 60)), ms = (d, m) => wall2ms(...d.split('-').map(Number), Math.floor(m / 60), m % 60, MY);
+  const now = Date.now(), days = [], hours = goodHours(now);
   for (const [a, z] of W) for (let d = a; d <= z; d = plus(d, 1)) if (!days.includes(d)) days.push(d); days.sort();
-  const day = (d, z) => { const k = d + z; if (!memo.has(k)) memo.set(k, Array.from({ length: 26 }, (_, i) => { const t = ms(d, 480 + i * 30), h = parts(t, z).hour; return t + 18e5 > now && h >= 9 && h < 21; })); return memo.get(k); }, t8 = new Map(days.map(d => [d, ms(d, 480)]));
-  const hours = (x, d) => { const on = arrives(x.u, x.b), A = day(d, x.b.g), B = day(d, here(x.u)), R = []; for (let i = 0, a = -1; i <= 26; i++) { const ok = i < 26 && (t8.get(d) + i * 18e5 >= on ? B : A)[i]; if (ok && a < 0) a = i; if (!ok && a >= 0) { R.push(clock(480 + a * 30) + ' to ' + clock(480 + i * 30)); a = -1; } } return R.join(' and '); };
+  const t8 = new Map(days.map(d => [d, wall2ms(...d.split('-').map(Number), 8, 0, MY)]));
   const G = new Map(), last = days.at(-1), come = L.filter(x => x.b.e >= days[0]), gone = L.length - come.length, no = Z.filter(x => !x.b.g && x.b.e >= days[0]).length; let good = 0;
   for (const x of come) {
     const on = arrives(x.u, x.b), runs = []; for (const d of days) { if (x.b.e < d) break; const h = hours(x, d), p = runs.at(-1); if (p && p.h === h && plus(p.z, 1) === d) p.z = d; else runs.push({ a: d, z: d, h }); }
@@ -183,7 +242,7 @@ function answer(q) {
   if (/\b(?:cancel|extend|move|change|remove|delete)/.test(t) && /book|stay|guest|night|date|reserv/.test(t)) return 'I cannot do that by typing. Use Change or Remove next to the booking in the <a href="#turn">Turnover plan</a>. Bookings from a calendar file: change them on the booking site, then choose a new file.';
   if (!U.length) return `${esc(name(u))} is not with ${P.map(k => esc(label(k))).join(' or ')}. Its cleaner: ${ck(u) ? esc(label(ck(u))) : 'nobody named'}. Change it under <a href="#rentals">Rentals</a>.`;
   if (/repair|broken|fix/.test(t)) return list(S.fixes.filter(f => U.includes(unit(f.u))).map(f => esc(name(unit(f.u))) + ': ' + esc(f.t)), 'No open repairs.') + '<p class="muted">To add one: add repair ' + esc(name(U[0])) + ': shower drips</p>';
-  if (!P.length && !/clean|towel|sheet|laundry|linen/.test(t) && /\b(?:write|messages?|text|call|contact|reach)\b|asleep|awake/.test(t)) return writeAsk(raw, stays().filter(mine));
+  if (!P.length && !/clean|towel|sheet|laundry|linen/.test(t) && (/\b(?:write|messages?|text|call|contact|reach|phone|ring|e-?mail|wake)\b|asleep|awake/.test(t) || !/arriv|check|leav|free|vacant|available/.test(t) && /\b(?:good|ok|okay|fine|bad|early|late)\b/.test(t) && new RegExp(CLOCK, 'i').test(t))) return writeAsk(raw, stays().filter(mine));
   if (D?.no && /towel|sheet|laundry|linen|clean|turnover|check|leav|arriv|coming|guest|stay|sleep|free|empty|vacant|available|open/.test(t)) return D.no;
   if (/towel|sheet|laundry|linen/.test(t)) return D ? K.laundry(U, turnovers(9999).filter(x => inn(x.d)), when) : K.laundry(U);
   const io = !D && /\b(?:what|which) (?:time|hour)\b/.test(t) && /check(?:s|ed|ing)?[- ]?(in|out)s?\b/.exec(t);
