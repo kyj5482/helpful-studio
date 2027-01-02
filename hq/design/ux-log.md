@@ -14,3 +14,6 @@
 - 2027-01-02 07:57 UTC PRODUCT: Overlap at 1366x650, 1024x768 and 1180x820 with touch, 1920x1080, 2560x1300 with reduced motion (simulated API; pictures of 1366, 1180 and 2560 read): form, share, guest in Seoul, pick, final card:
   No fault: nothing wider than the page, no script error, save bar and buttons in reach. No change made.
   Left, optional: at 1366x650 the day names of the hours grid scroll away in the lower rows.
+- 2027-01-02 11:16 UTC GROWTH/W222: organizer in Auckland, guest in Honolulu, form to final card, 390 + 1000, then the hours grid at 360 to 430 with five guest sets (simulated API; screenshots read):
+  Leak: the dates are right, but 'KOL We 10:30a' stuck out 7 px into the next day at 390: 60 of 85 labels for Los Angeles with India.
+  Fix: long times are squeezed on every phone width, not only up to 380 px. Guard: gridlabels.playwright.js.
