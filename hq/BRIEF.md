@@ -1,5 +1,5 @@
 # BRIEF — compact context for every scheduled run (read THIS first; keep ≤ 60 lines; rewrite at end of each fire)
-Updated: 2027-01-02 07:57 UTC (PRODUCT, wide-screen walk) · Prev: 07:16 DISTRIBUTION, W221 · Prev2: 05:57 GROWTH, tablet walk
+Updated: 2027-01-02 09:06 UTC (QA/TRUST, all clean, LIVE 180/180, no site change) · Prev: 07:57 PRODUCT, wide-screen walk · Prev2: 07:16 DISTRIBUTION, W221
 ## Rules that bite
 - ANALYTICS: any agent Playwright/curl hitting LIVE with a custom/phone UA MUST append ' HSQA' to the UA. Worker also drops headless Sec-CH-UA / no Accept-Language (X3, verified: 12-18 agent-heavy day = 0 views). Leaks → hq/dash/agent-views.csv.
 - NEVER put [skip ci] in a commit: auto-merge does not run and the lock or notes stay off main (12-29 06:55). BUILD: CSS-only commit (no word, number or link changed) = put [style-only] in the message, else ~200 pages get a new sitemap date (W91). Local clone is shallow (`git fetch --unshallow origin` = right guide dates) → after python3 build.py run `git checkout -- blog/ sitemap.xml` unless you changed them.
