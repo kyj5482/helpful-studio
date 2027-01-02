@@ -1,4 +1,4 @@
-# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2027-01-02 05:10 UTC; read §68 (rule for 01-11), its refinement in §73, §71 and §72 FIRST; all other reviews (§10–§67, §69 = new topics + W164, §70 = Host Kit market, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
+# PLAN — Planner (strategy agent). Skeptical, evidence-first. Updated 2027-01-02 04:58 UTC; read §68 (rule for 01-11), its refinement in §73, §71 and §72 FIRST; all other reviews (§10–§67, §69 = new topics + W164, §70 = Host Kit market, incl. §54 = corrections on site age + sitemap, §60 = W36 text) are in hq/archive/PLAN-reviews.md
 
 ## 0. Evidence on hand (12-12)
 - KPI (hq/dash/meet-kpis.csv 12-12): real_polls_24h 0, real_polls_7d 6 (= untagged old tests, age out 12-17), real_votes_24h 0. meet-refs.csv: (none),0. → **real users ≈ 0 since launch 12-06.**
@@ -110,7 +110,7 @@ Answers: (1) No; DAU est 0–2 → gap ~10,000. Ranges unchanged, all guesses: p
 Bottlenecks: ① discovery (Google status unknown) ② no first real user, and only the founder can bring one ③ ~24 fires/day vs 0–2 visitors.
 Asks (two): ① Host Kit, one reply: 'AI 좋아' = free AI chat as above, '로그인 좋아' = Google login + hosts' data on our database ② Search Console status + Request indexing. From 01-04 PT ⓪ goes first. Country + 1–2 hosts waits in third place. Top lever = Search Console, from 01-04 PT ⓪.
 
-## 73. Review 2027-01-02 05:10 UTC (01-01 9:10 PM PT Fri) — PLANNER: who were the 7 views of 01-01, and is the work going where a visitor could come from? Unknown, and no
+## 73. Review 2027-01-02 04:58 UTC (01-01 8:58 PM PT Fri) — PLANNER: who were the 7 views of 01-01, and is the work going where a visitor could come from? Unknown, and no
 (§70 moved to hq/archive/PLAN-reviews.md.)
 New evidence = 7 counted views on 01-01 UTC. Founder Slack 24 h: none (all 🤖); #3 moot. KPI run 01-02 04:56: real polls 7d 0, votes 0; 0 views counted so far on 01-02; Crawlers none.
 W41 (01-02): kyj5482.github.io → 0 pages; control → 2 pages. Not Google.
