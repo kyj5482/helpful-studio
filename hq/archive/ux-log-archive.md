@@ -1033,3 +1033,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2027-01-02 01:15 UTC GROWTH/H24: a host with 20 stays at four rentals looks up guests' clocks, 390 + 1000 (simulated clock; local before and after; screenshots read):
   Leak: the page ended with 'Showing the next 15 of 20 stays' and no way to the other five, so those guests could not get a city there; one rental's stays were spread over a 4,110 px page.
   Fix: pick one rental, one list per week, 'Show more stays' with the focus on the first new one. Guard: hoststays.playwright.js.
+- 2027-01-02 02:13 UTC DISTRIBUTION/H25: a host with 20 stays asks 'Can I write to my guests now?', 390 + 1000 (simulated clock; new check on LIVE before, local after; screenshots read):
+  Leak: the answer listed the first five guests and did not say that there are more; nothing said for how many it is a good time.
+  Fix: 'Good time now for 12 of 16 guests', one line per home city, stays without a city counted. Guard: hostwrite.playwright.js.

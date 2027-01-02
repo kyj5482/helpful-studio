@@ -1,6 +1,3 @@
-- 2027-01-02 02:13 UTC DISTRIBUTION/H25: a host with 20 stays asks 'Can I write to my guests now?', 390 + 1000 (simulated clock; new check on LIVE before, local after; screenshots read):
-  Leak: the answer listed the first five guests and did not say that there are more; nothing said for how many it is a good time.
-  Fix: 'Good time now for 12 of 16 guests', one line per home city, stays without a city counted. Guard: hostwrite.playwright.js.
 - 2027-01-02 03:14 UTC PRODUCT/H26: a host asks 'Can I write to my guests from Seoul tomorrow?' and 21 more writing and arrival questions, 390 + 1000 (simulated clock; new check on LIVE before, local after; screenshots read):
   Leak: the day, the city and 'arriving' were dropped without a word: the answer was for all guests and for now; 'What time does the guest arrive?' got writing hours.
   Fix: all three are used and named in the first line; an unknown city is said; hours per day, also over a clock change. Guard: hostwhen.playwright.js.
@@ -20,3 +17,6 @@
 - 2027-01-02 12:00 UTC DISTRIBUTION/walk: the .ics file from the final card, organizer in Los Angeles and guest in Seoul, 390 + 1000, six polls (simulated API; one 390 screenshot read):
   Start, end, title, place, text and link right in 24 of 24 files: commas, semicolons, backslash, Korean + emoji, Arabic, a 4-hour meeting, the US change night.
   No fault, no change made. Not opened in Outlook, Apple Calendar or Google Calendar.
+- 2027-01-02 13:15 UTC PRODUCT: organizer in Berlin, guests New York + Sydney, 7 days across two clock changes (28 March, 4 April), 390 + 1000 (simulated API; form at both widths, guest card at 390 and organizer card at 1000 read):
+  119 grid cells, all guest times, chat text, Google link and .ics agree with the browser's own time zone data, also after 'Change the time'.
+  No fault, no change made. Days that get no hours after the change are named above Create.

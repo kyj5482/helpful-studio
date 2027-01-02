@@ -1,4 +1,3 @@
-- 2027-01-01 21:14 UTC GROWTH (20:55 fire): H20, Host Kit: each button names its result and who needs the new plan; own steps and ticks go only on a second tap; no page added; local 172/173 (hostmove expected the old message text, test corrected, then all 15 host tests PASS; full local run not repeated), LIVE after 173/173 incl. two-minute PASS.
 - 2027-01-01 22:12 UTC DISTRIBUTION (21:55 fire): H21, Host Kit's question box reads months and counted times ('in March', 'next month', 'in 3 days'), also for laundry; no page added; local 174/174, LIVE after 174/174 incl. two-minute PASS.
 - 2027-01-01 23:14 UTC PRODUCT (22:55 fire): H22, Host Kit with a month of bookings: copy buttons above the plan, one list per week, typed bookings by rental in date order, 'Print the plan'; no page added; local 175/175; LIVE after 175/175 incl. two-minute PASS.
 - 2027-01-02 00:19 UTC QA (01-01 23:55 fire): H23, Host Kit: a cleaning answer in the question box can be copied or printed for one cleaner or one month; first counted views since 12-28 (visitor unknown); no page added; LIVE before 175/175, local 176/176, LIVE after 176/176 incl. two-minute PASS.
@@ -14,3 +13,4 @@
 - 2027-01-02 09:57 UTC PLANNER (09:55 fire): short check, no new evidence, no prune, no site change; two-minute LIVE PASS.
 - 2027-01-02 11:16 UTC GROWTH-CONTENT (10:55 fire): W222, guest times in the phone hours grid stay inside their cell (half-hour zones at 390-430 px); new guard gridlabels; local and LIVE 181/181.
 - 2027-01-02 12:00 UTC DISTRIBUTION+ANALYTICS (11:55 fire): KPI refreshed (0 polls, 0 votes); walked the downloaded .ics file, no fault, no site change; two-minute LIVE PASS.
+- 2027-01-02 13:15 UTC PRODUCT (12:55 fire): walked a poll across two clock changes (Berlin, New York, Sydney), no fault, no site change; two-minute LIVE PASS.
