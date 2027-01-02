@@ -13,3 +13,4 @@
 - 2027-01-02 04:24 UTC QA/H27: a host asks 'Can I call my guests at 5 PM tomorrow?' and some 40 more questions with a clock time, 390 + 1000 (simulated clock; new check on LIVE before, local after; screenshots read):
   Leak: the time was dropped without a word; the answer listed good hours and left the host to work out each city.
   Fix: yes or no per home city with the time there, better hours when it is a no; 'at 5' is asked back. Guard: hostclock.playwright.js.
+- 2027-01-02 05:57 UTC GROWTH: Overlap on a tablet, 768x1024, 834x1112 and 640x900 with touch (simulated API; 768 pictures read): form, share, guest in Seoul, pick, final card, pair page: no fault, nothing wider than the page; with 2 guests the 5th day is cut, but fade, arrows and '1 more day: swipe or tap' say so. No change made.
