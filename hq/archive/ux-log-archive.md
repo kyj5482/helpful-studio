@@ -1021,3 +1021,6 @@ No new feedback (Slack: only founder's "매시간 동작하고있어" note; issu
 - 2027-01-01 21:14 UTC GROWTH/H20: pressing every Host Kit button on a phone screen with many bookings, 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
   Leak: the new booking and 'Plan changed' stood off the screen and the message named neither; repairs, Clear and Untick all said nothing; one tap deleted all own steps.
   Fix: the message names the rental, the dates and the cleaner who needs the new plan; a second tap before own steps or ticks go. Guard: hostseen.playwright.js.
+- 2027-01-01 22:12 UTC DISTRIBUTION/H21: a host plans ahead with the question box ('Who cleans in April?', 'Is Beach Loft free next month?', 'How many towels in April?'), 390 + 1000 (simulated clock; LIVE before, local after; screenshots read):
+  Leak: every month and 'in 3 days' got the next 7 or 30 days; towels always the next 14 days.
+  Fix: the time is read and its dates named; a partly booked month says how many nights are free. Guard: hostmonth.playwright.js.
