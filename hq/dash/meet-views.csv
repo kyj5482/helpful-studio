@@ -22,3 +22,7 @@ day_utc,page,ref,views
 2026-12-28,clock,(none),2
 2026-12-28,meet,clock,2
 2026-12-28,meet_s3,clock,1
+2027-01-01,dst,(none),1
+2027-01-01,home,(none),2
+2027-01-01,host,(none),3
+2027-01-01,meet,(none),1
