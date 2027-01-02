@@ -105,13 +105,68 @@ function asked(v) {
 A.cpsome = b => { const { T, line, head, days } = asked(b.dataset.v); copy(b, `${head}, ${days}\n` + (T.map(line).join('\n') || 'None')); return false; };
 A.prsome = b => { openFile(b, 'file.js', 'printSome'); return false; };
 // H25: who can be written to now. Up to five guests: each with check-in and the good hours, as in Guest times. More: one line per home city, the cities that are awake first, so nobody is left out. A guest who has arrived lives by rental time.
-function writeTo(Z) {
+function writeTo(Z, who = '', miss = '') {
   const L = Z.filter(x => x.b.g), no = Z.length - L.length, zl = S.tools.includes('zone') ? '<a href="#zone">Guest times</a>' : '<a href="#tools">Add tools</a>'; if (!Z.length) return 'No stays to write about yet. Add bookings in the <a href="#turn">Turnover plan</a>.'; if (!L.length) return 'No guest has a home city yet. Add it under ' + zl + '.';
-  const note = no ? `<p class="muted">${many(no, 'stay')} without a home city ${no === 1 ? 'is' : 'are'} not in this list. Add the city under ${zl}.</p>` : '';
-  if (L.length < 6) return list(L.map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), '') + note; if (zones !== 2) return 'Loading clocks…';
+  const note = miss + (no ? `<p class="muted">${many(no, 'stay')} without a home city ${no === 1 ? 'is' : 'are'} not in this list. Add the city under ${zl}.</p>` : '');
+  if (L.length < 6) return (who ? `<p><strong>${cap(many(L.length, 'guest') + who)}</strong></p>` : '') + list(L.map(x => '<strong>' + esc(name(x.u)) + '</strong> · ' + nice(x.b.s) + '<br>' + guestLine(x)), '') + note; if (zones !== 2) return 'Loading clocks…';
   const now = Date.now(), G = new Map(); for (const x of L) { const on = now >= arrives(x.u, x.b), z = on ? here(x.u) : x.b.g, n = on ? 'Staying now, rental time' : x.b.gn, k = z + n; if (!G.has(k)) G.set(k, { z, n, w: writeAt(z), L: [] }); G.get(k).L.push(x); }
   const R = [...G.values()].sort((a, b) => (a.w ? a.w[0] : Infinity) - (b.w ? b.w[0] : Infinity) || 0), ok = R.filter(g => g.w?.[2]).reduce((n, g) => n + g.L.length, 0);
-  return `<p><strong>${ok ? `Good time now for ${ok} of ${L.length} guests` : `Not a good time now for any of ${L.length} guests`}</strong></p>` + list(R.map(g => `<strong>${esc(g.n)}</strong>: ${at(now, g.z)}<br>${!g.w ? 'No waking hours in common today. Schedule the message on the booking site.' : g.w[2] ? `Good now, until ${at(g.w[1], MY)}, your time` : `Write from ${at(g.w[0], MY)} until ${at(g.w[1], MY)}, your time`}<br><span class="muted">${g.L.map(x => esc(name(x.u)) + ', ' + nice(x.b.s)).join(' · ')}</span>`), '') + note;
+  return `<p><strong>${ok ? `Good time now for ${ok} of ${L.length} guests${who}` : `Not a good time now for any of ${L.length} guests${who}`}</strong></p>` + list(R.map(g => `<strong>${esc(g.n)}</strong>: ${at(now, g.z)}<br>${!g.w ? 'No waking hours in common today. Schedule the message on the booking site.' : g.w[2] ? `Good now, until ${at(g.w[1], MY)}, your time` : `Write from ${at(g.w[0], MY)} until ${at(g.w[1], MY)}, your time`}<br><span class="muted">${g.L.map(x => esc(name(x.u)) + ', ' + nice(x.b.s)).join(' · ')}</span>`), '') + note;
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// H26: a writing question can name when to write ('tomorrow'), which guests ('arriving on Friday', 'staying now') and their home ('from Seoul'). A day after 'arriving' is the arrival day, any other day is the day to write.
+function homesIn(q, Z) {
+  const has = [...new Set(Z.map(x => x.b.gn).filter(Boolean))].sort((a, b) => b.length - a.length), names = [], zs = [], miss = []; let r = q;
+  // 'Is it a nice time …' is not the city of Nice.
+  for (const n of has) { const i = spot(r, n); if (i < 0 || /^(?:nice|mobile|bath|reading|split|cork|hull)$/i.test(n) && !/[A-Z]/.test(r[i]) && !/\b(?:from|in|and|or)\s+$/i.test(r.slice(0, i))) continue; names.push(n); r = r.slice(0, i) + ' ' + r.slice(i + n.length); }
+  const find = x => cityFind(CITIES.map(c => [c[0], c[1], c[2], '', off(Date.now(), c[0])]), x).map(c => c[1]), day = new RegExp('^(?:' + reM + '|(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:days?)?)(?![\\p{L}])', 'iu');
+  for (const m of r.matchAll(/\bfrom\s+((?:(?!\bfrom\b)[^?!;])*)/gi)) {
+    const x = m[1].split(/\b(?:now|today|tonight|tomorrow|on|at|in|this|next|after|before|by|until|till|through|who|that|when|if|for|right|arriv\w*|check\w*|leav\w*|staying|coming|morning|afternoon|evening|night)\b/i)[0], fine = y => y && !day.test(y) && !/^(?:\d|(?:my|our|an?|here|home|noon|then|there|work)\b)/i.test(y), trim = y => trimTail(y.replace(/^[\s,]*(?:(?:the|and|or)\b[\s,]*)*/i, '')), all = trim(x); if (!fine(all)) continue;
+    if (zones !== 2) { loadZones(); return null; }
+    for (const y of find(all).length ? [all] : all.split(/\s*(?:,|&|\band\b|\bor\b)\s*/i).map(trim).filter(fine)) { const F = find(y), G = Z.filter(z => z.b.g && F.includes(z.b.g)); if (G.length) zs.push(...G.map(z => z.b.gn)); else miss.push(y); }
+  }
+  return { names: [...new Set([...names, ...zs])], miss, has };
+}
+function writeAsk(q, all) {
+  if (!all.length) return writeTo(all);
+  const k = /\b(arriv\w*|check(?:s|ed|ing)?[- ]?(?:in|out)s?|coming(?! (?:from|days?|weeks?|weekend|months?|\d|(?:mon|tues|wednes|thurs|fri|satur|sun)day))|leaving|leaves?(?! an? )|depart\w*|staying|stays?(?= (?:tonight|now|on|this|next|at)\b))(?!\p{L})/iu.exec(q), at0 = today();
+  let pre = k ? q.slice(0, k.index) : q, post = k ? q.slice(k.index + k[0].length) : '', A = k && daysIn(post), D = daysIn(pre), Z = all, who = '';
+  // 'Friday's arrivals': the day stands in front of the word.
+  if (k && !A && D?.W && /^(?:arrivals?|check[- ]?(?:in|out)s?|departures?)$/i.test(k[1]) && /(?:day|tomorrow|week|weekend|month|\d)(?:['’]s)?\s*$/i.test(pre)) { A = D; D = null; }
+  if (A?.no || D?.no) return A?.no || D.no;
+  if (k) {
+    const w = k[1].toLowerCase(), out = /out|leav|depart/.test(w), stay = /^stay/.test(w), wide = { W: [[at0, plus(at0, 7)]], when: 'in the next 7 days' };
+    if (!A && (out || /\bweek\b/i.test(post))) A = wide;
+    if (stay) { const { W, when } = A || { W: [[at0, at0]], when: 'tonight' }; Z = Z.filter(x => W.some(([a, z]) => x.b.s <= z && x.b.e > a)); who = ' staying ' + (when === 'today' ? 'tonight' : when); }
+    else if (A) { Z = Z.filter(x => A.W.some(([a, z]) => (out ? x.b.e : x.b.s) >= a && (out ? x.b.e : x.b.s) <= z)); who = (out ? ' leaving ' : ' arriving ') + A.when; }
+    else { Z = Z.filter(x => arrives(x.u, x.b) > Date.now()); who = ' not arrived yet'; }
+    if (!Z.length) return 'No guests' + who + '.' + (out || stay ? '' : ahead('in', [...new Set(all.map(x => x.u))]));
+  }
+  const H = homesIn(q, all); if (!H) return 'Loading clocks…'; let miss = '';
+  if (H.miss.length) miss = `No guest has the home city “${H.miss.map(esc).join('” or “')}”. ` + (H.has.length ? 'Home cities in your bookings: ' + H.has.sort().map(esc).join(', ') + '.' : 'No home city is added yet.');
+  if (!H.names.length && miss) return miss;
+  if (H.names.length) { const from = ' from ' + H.names.map(esc).join(' or '); Z = Z.filter(x => !x.b.g || H.names.includes(x.b.gn)); if (!Z.some(x => x.b.g)) return 'No guests' + from + who + '.'; who = from + who; }
+  miss = miss && `<p class="muted">${miss}</p>`;
+  return D && !(D.W.length === 1 && D.W[0][1] === at0) ? writeOn(Z, D.W, who, miss) : writeTo(Z, who, miss);
+}
+// The good hours on other days than today: same rule as writeAt(), in half hours on this device's clock. From check-in on a guest lives by rental time.
+function writeOn(Z, W, who, miss) {
+  const L = Z.filter(x => x.b.g); if (!L.length) return writeTo(Z, who, miss); if (zones !== 2) return 'Loading clocks…';
+  const now = Date.now(), days = [], memo = new Map(), clock = m => hour(pad(Math.floor(m / 60)) + ':' + pad(m % 60)), ms = (d, m) => wall2ms(...d.split('-').map(Number), Math.floor(m / 60), m % 60, MY);
+  for (const [a, z] of W) for (let d = a; d <= z; d = plus(d, 1)) if (!days.includes(d)) days.push(d); days.sort();
+  const day = (d, z) => { const k = d + z; if (!memo.has(k)) memo.set(k, Array.from({ length: 26 }, (_, i) => { const t = ms(d, 480 + i * 30), h = parts(t, z).hour; return t + 18e5 > now && h >= 9 && h < 21; })); return memo.get(k); }, t8 = new Map(days.map(d => [d, ms(d, 480)]));
+  const hours = (x, d) => { const on = arrives(x.u, x.b), A = day(d, x.b.g), B = day(d, here(x.u)), R = []; for (let i = 0, a = -1; i <= 26; i++) { const ok = i < 26 && (t8.get(d) + i * 18e5 >= on ? B : A)[i]; if (ok && a < 0) a = i; if (!ok && a >= 0) { R.push(clock(480 + a * 30) + ' to ' + clock(480 + i * 30)); a = -1; } } return R.join(' and '); };
+  const G = new Map(), last = days.at(-1), come = L.filter(x => x.b.e >= days[0]), gone = L.length - come.length, no = Z.filter(x => !x.b.g && x.b.e >= days[0]).length; let good = 0;
+  for (const x of come) {
+    const on = arrives(x.u, x.b), runs = []; for (const d of days) { if (x.b.e < d) break; const h = hours(x, d), p = runs.at(-1); if (p && p.h === h && plus(p.z, 1) === d) p.z = d; else runs.push({ a: d, z: d, h }); }
+    const any = runs.some(r => r.h), one = runs.length === 1 && runs[0].z === last && runs[0].a === days[0]; if (any) good++;
+    const txt = !any ? 'No waking hours in common. Schedule the message on the booking site.' : (one ? runs[0].h + (days.length > 1 ? ' each day' : '') : runs.map(r => nice(r.a) + (r.a === r.z ? '' : ' to ' + nice(r.z)) + ': ' + (r.h || 'no waking hours in common')).join('<br>')) + (one ? ', your time' : '<br>(your time)');
+    const n = on <= t8.get(days[0]) ? 'Staying then, rental time' : x.b.gn + (on < t8.get(last) + 468e5 ? ', rental time from check-in' : ''), k = n + txt; if (!G.has(k)) G.set(k, { n, txt, any, L: [] }); G.get(k).L.push(x);
+  }
+  const head = W.map(([a, z]) => a === z ? nicer(a) : nicer(a) + ' to ' + nicer(z)).join(' and ');
+  if (!come.length) return `All stays with a home city${who && ' of guests' + who} are over by ${head}.` + miss;
+  return `<p><strong>${head}: ${good ? `good hours for ${good} of ${come.length} guests` : `no good hours for any of ${come.length} guests`}${who}</strong></p>` + list([...G.values()].sort((a, b) => b.any - a.any).map(g => `<strong>${esc(g.n)}</strong><br>${g.txt}<br><span class="muted">${g.L.map(x => esc(name(x.u)) + ', ' + nice(x.b.s)).join(' · ')}</span>`), '')
+    + (gone ? `<p class="muted">${many(gone, 'stay')} ${gone === 1 ? 'is' : 'are'} over by then.</p>` : '') + miss + (no ? `<p class="muted">${many(no, 'stay')} without a home city ${no === 1 ? 'is' : 'are'} not in this list. Add the city under <a href="#${S.tools.includes('zone') ? 'zone">Guest times' : 'tools">Add tools'}</a>.</p>` : '');
 }
 function answer(q) {
   // The name is taken out before the rules look at the words: 'When is Guest House free?' is not about guests.
@@ -128,12 +183,13 @@ function answer(q) {
   if (/\b(?:cancel|extend|move|change|remove|delete)/.test(t) && /book|stay|guest|night|date|reserv/.test(t)) return 'I cannot do that by typing. Use Change or Remove next to the booking in the <a href="#turn">Turnover plan</a>. Bookings from a calendar file: change them on the booking site, then choose a new file.';
   if (!U.length) return `${esc(name(u))} is not with ${P.map(k => esc(label(k))).join(' or ')}. Its cleaner: ${ck(u) ? esc(label(ck(u))) : 'nobody named'}. Change it under <a href="#rentals">Rentals</a>.`;
   if (/repair|broken|fix/.test(t)) return list(S.fixes.filter(f => U.includes(unit(f.u))).map(f => esc(name(unit(f.u))) + ': ' + esc(f.t)), 'No open repairs.') + '<p class="muted">To add one: add repair ' + esc(name(U[0])) + ': shower drips</p>';
+  if (!P.length && !/clean|towel|sheet|laundry|linen/.test(t) && /\b(?:write|messages?|text|call|contact|reach)\b|asleep|awake/.test(t)) return writeAsk(raw, stays().filter(mine));
   if (D?.no && /towel|sheet|laundry|linen|clean|turnover|check|leav|arriv|coming|guest|stay|sleep|free|empty|vacant|available|open/.test(t)) return D.no;
   if (/towel|sheet|laundry|linen/.test(t)) return D ? K.laundry(U, turnovers(9999).filter(x => inn(x.d)), when) : K.laundry(U);
   const io = !D && /\b(?:what|which) (?:time|hour)\b/.test(t) && /check(?:s|ed|ing)?[- ]?(in|out)s?\b/.exec(t);
   if (io) return list(U.map(x => { const o = io[1] === 'out', b = of(x.id).find(b => (o ? b.e : b.s) >= at0); return esc(name(x)) + ': ' + (o ? 'checkout by ' : 'check-in from ') + hour(hm(x, io[1])) + (b ? ', next on ' + nice(o ? b.e : b.s) : ''); }), '') + '<p class="muted">Rental time. Change it under <a href="#rentals">Rentals</a>.</p>';
   if (/\bstay(s|ing)?\b|\bsleep(s|ing)?\b/.test(t)) { const [V, w] = D || /\b(?:week|month)\b/.test(t) ? [W, when] : [[[at0, at0]], 'tonight']; return list(stays().filter(x => mine(x) && V.some(([a, z]) => x.b.s <= z && x.b.e > a)).map(({ u, b }) => esc(name(u)) + ' · ' + nice(b.s) + ' to ' + nice(b.e) + (b.gn ? ' · from ' + esc(b.gn) : '')), 'Nobody stays ' + (w === 'today' ? 'tonight' : w) + '.'); }
-  if (!P.length && !/clean/.test(t) && !(D && /arriv|check|leav/.test(t)) && /\bwrite\b|\bmessage|\bcall\b|\btime\b|asleep|awake/.test(t)) return writeTo(stays().filter(mine));
+  if (!P.length && !/clean/.test(t) && !/arriv|check|leav/.test(t) && /\btime\b/.test(t)) return writeAsk(raw, stays().filter(mine));
   const names = P.map(k => esc(label(k))).join(' and '), wk = D || /\b(?:week|month|next)\b/.test(t), cleans = () => {
     const L = turnovers(9999).filter(x => mine(x) && inn(x.d)).map(x => nice(x.d) + ' · ' + esc(name(x.u)) + (P.length !== 1 && ck(x.u) ? ' · ' + esc(label(ck(x.u))) : '') + ', checkout ' + hour(hm(x.u, 'out')) + (x.same ? ' <span class="tag">Same day</span>' : ''));
     return list(L, 'No cleanings ' + (names && 'for ' + names + ' ') + when + '.' + ahead('out', U)) + (L.length ? some({ ids: U.map(x => x.id), W, P }) + (S.tools.includes('turn') ? `<p class="muted gap">Later changes to this list are not pointed out. For that, use ${P.length === 1 ? `“Copy for ${names}”` : 'the copy button'} in the <a href="#turn">Turnover plan</a>.</p>` : '') : '');
