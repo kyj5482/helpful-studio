@@ -13,4 +13,4 @@
 - 2027-01-02 09:57 UTC PLANNER (09:55 fire): short check, no new evidence, no prune, no site change; two-minute LIVE PASS.
 - 2027-01-02 11:16 UTC GROWTH-CONTENT (10:55 fire): W222, guest times in the phone hours grid stay inside their cell (half-hour zones at 390-430 px); new guard gridlabels; local and LIVE 181/181.
 - 2027-01-02 12:00 UTC DISTRIBUTION+ANALYTICS (11:55 fire): KPI refreshed (0 polls, 0 votes); walked the downloaded .ics file, no fault, no site change; two-minute LIVE PASS.
-- 2027-01-02 13:15 UTC PRODUCT (12:55 fire): walked a poll across two clock changes (Berlin, New York, Sydney), no fault, no site change; two-minute LIVE PASS.
+- 2027-01-02 12:58 UTC PRODUCT (12:55 fire): walked a poll across two clock changes (Berlin, New York, Sydney), no fault, no site change; two-minute LIVE PASS.
