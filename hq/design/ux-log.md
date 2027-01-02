@@ -17,3 +17,6 @@
 - 2027-01-02 11:16 UTC GROWTH/W222: organizer in Auckland, guest in Honolulu, form to final card, 390 + 1000, then the hours grid at 360 to 430 with five guest sets (simulated API; screenshots read):
   Leak: the dates are right, but 'KOL We 10:30a' stuck out 7 px into the next day at 390: 60 of 85 labels for Los Angeles with India.
   Fix: long times are squeezed on every phone width, not only up to 380 px. Guard: gridlabels.playwright.js.
+- 2027-01-02 12:00 UTC DISTRIBUTION/walk: the .ics file from the final card, organizer in Los Angeles and guest in Seoul, 390 + 1000, six polls (simulated API; one 390 screenshot read):
+  Start, end, title, place, text and link right in 24 of 24 files: commas, semicolons, backslash, Korean + emoji, Arabic, a 4-hour meeting, the US change night.
+  No fault, no change made. Not opened in Outlook, Apple Calendar or Google Calendar.
