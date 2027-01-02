@@ -1,4 +1,3 @@
-- 2027-01-01 14:57 UTC PLANNER (14:55 fire): short check, no new evidence, §72 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2027-01-01 16:20 UTC GROWTH (15:55 fire): H16, Host Kit tells the host and the cleaner when a newer calendar file, other hours or a new rental name change the plan; no page added; local 169/169, LIVE after 169/169 incl. two-minute PASS.
 - 2027-01-01 17:16 UTC DISTRIBUTION (16:55 fire): H17, Host Kit gives each named cleaner a plan with only their own rentals and changes; no page added; local 170/170, LIVE after 170/170 incl. two-minute PASS.
 - 2027-01-01 18:15 UTC PRODUCT (17:55 fire): H18, Host Kit's question box answers about one cleaner, and one button copies all checklists of a cleaner; no page added; local 171/171, LIVE after 170/171 incl. two-minute PASS (contrast.playwright.js 1000 light: empty computed colour once, then 3 of 3 runs alone PASS; probably an element redrawn while it was read, not proven; full run not repeated).
@@ -10,3 +9,4 @@
 - 2027-01-02 00:19 UTC QA (01-01 23:55 fire): H23, Host Kit: a cleaning answer in the question box can be copied or printed for one cleaner or one month; first counted views since 12-28 (visitor unknown); no page added; LIVE before 175/175, local 176/176, LIVE after 176/176 incl. two-minute PASS.
 - 2027-01-02 01:15 UTC GROWTH (00:55 fire): H24, Host Kit Guest times with many stays: one rental at a time, one list per week, 'Show more stays'; no page added; local 177/177, LIVE after 177/177 incl. two-minute PASS.
 - 2027-01-02 02:13 UTC DISTRIBUTION (01:55 fire): H25, Host Kit: 'Can I write to my guests now?' names every guest, one line per home city; no page added; local 178/178, LIVE after 178/178 (two halves) incl. two-minute PASS.
+- 2027-01-02 03:14 UTC PRODUCT (02:55 fire): H26, Host Kit: 'Can I write to my guests from Seoul tomorrow?' uses the city and the day; no page added; local 179/179, LIVE after 179/179 (two halves) incl. two-minute PASS.
