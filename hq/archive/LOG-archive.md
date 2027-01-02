@@ -397,3 +397,4 @@
 - 2027-01-01 13:14 UTC PRODUCT (12:55 fire): H14, Host Kit bookings can be changed in place and the cleaner's plan names what changed since it was last copied; no page added; local 166/167 then the failing test fixed, LIVE after 167/167 incl. two-minute PASS.
 - 2027-01-01 14:29 UTC QA (13:55 fire): H15, the Host Kit text for the cleaner names every change since the last plan of an earlier day, and the cancelled cleanings of a removed rental; no page added; LIVE before 167/167, local 167/168 then the test fixed, LIVE after 168/168 incl. two-minute PASS.
 - 2027-01-01 14:57 UTC PLANNER (14:55 fire): short check, no new evidence, §72 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
+- 2027-01-01 16:20 UTC GROWTH (15:55 fire): H16, Host Kit tells the host and the cleaner when a newer calendar file, other hours or a new rental name change the plan; no page added; local 169/169, LIVE after 169/169 incl. two-minute PASS.
