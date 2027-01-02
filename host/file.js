@@ -50,6 +50,11 @@ function printPlan() {
   const T = turnovers(30);
   onPaper('Turnover plan ' + today(), `<h1>Turnover plan</h1><p>${nice(today())} to ${nice(plus(today(), 30))} · ${many(T.length, 'cleaning')}</p>` + weeks(T, x => `<li>${esc(turnText([x]))}${ck(x.u) ? ' · ' + esc(label(ck(x.u))) : ''}</li>`));
 }
+// A list asked for in the question box (H23): one cleaner, one month. asked() is in say.js.
+function printSome(b) {
+  const { T, line, head, days } = asked(b.dataset.v);
+  onPaper(head + ' ' + today(), `<h1>${esc(head)}</h1><p>${esc(days)} · ${many(T.length, 'cleaning')}</p>` + weeks(T, x => `<li>${esc(line(x))}</li>`));
+}
 function onPaper(t, h) {
   if (!window.print) return say('This browser cannot print. Copy the text instead.');
   $('paper').innerHTML = h; document.title = t; document.documentElement.classList.add('sheet'); $('msg').textContent = ''; print();
