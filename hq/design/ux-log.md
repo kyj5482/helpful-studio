@@ -20,3 +20,6 @@
 - 2027-01-02 15:57 UTC GROWTH/walk: a guest in Seoul whose device clock is 8 h or 2 days ahead, or 1 day behind, answer page and final card, 390 + 1000 (simulated API; one 390 and one 1000 screenshot read):
   Leak (left, optional): clock 2 days ahead = 'All times in this poll have passed', 8 h ahead = coming times hidden and 'This meeting is over'. The only clue is the small 'Fri 2:00 AM' under the city.
   No change: rare, and 13 bytes are left in /meet/. 1 day behind: nothing odd for times still to come.
+- 2027-01-02 16:57 UTC DISTRIBUTION/walk: organizer in Kathmandu (+5:45) with a Chatham (+13:45) guest, and the reverse, 390 + 1000 (simulated API; 390 form and 1000 guest page read):
+  Form to final card: all 30 guest times, the final time and the .ics start agree with the browser's own time zone data; no sideways overflow.
+  No fault, no change made. 'Every 30 min', voting from the third city and the Google link not tried.
