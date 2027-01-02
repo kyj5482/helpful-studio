@@ -1,6 +1,3 @@
-- 2027-01-02 03:14 UTC PRODUCT/H26: a host asks 'Can I write to my guests from Seoul tomorrow?' and 21 more writing and arrival questions, 390 + 1000 (simulated clock; new check on LIVE before, local after; screenshots read):
-  Leak: the day, the city and 'arriving' were dropped without a word: the answer was for all guests and for now; 'What time does the guest arrive?' got writing hours.
-  Fix: all three are used and named in the first line; an unknown city is said; hours per day, also over a clock change. Guard: hostwhen.playwright.js.
 - 2027-01-02 04:24 UTC QA/H27: a host asks 'Can I call my guests at 5 PM tomorrow?' and some 40 more questions with a clock time, 390 + 1000 (simulated clock; new check on LIVE before, local after; screenshots read):
   Leak: the time was dropped without a word; the answer listed good hours and left the host to work out each city.
   Fix: yes or no per home city with the time there, better hours when it is a no; 'at 5' is asked back. Guard: hostclock.playwright.js.
@@ -20,3 +17,6 @@
 - 2027-01-02 12:58 UTC PRODUCT: organizer in Berlin, guests New York + Sydney, 7 days across two clock changes (28 March, 4 April), 390 + 1000 (simulated API; form at both widths, guest card at 390 and organizer card at 1000 read):
   119 grid cells, all guest times, chat text, Google link and .ics agree with the browser's own time zone data, also after 'Change the time'.
   No fault, no change made. Days that get no hours after the change are named above Create.
+- 2027-01-02 15:57 UTC GROWTH/walk: a guest in Seoul whose device clock is 8 h or 2 days ahead, or 1 day behind, answer page and final card, 390 + 1000 (simulated API; one 390 and one 1000 screenshot read):
+  Leak (left, optional): clock 2 days ahead = 'All times in this poll have passed', 8 h ahead = coming times hidden and 'This meeting is over'. The only clue is the small 'Fri 2:00 AM' under the city.
+  No change: rare, and 13 bytes are left in /meet/. 1 day behind: nothing odd for times still to come.
