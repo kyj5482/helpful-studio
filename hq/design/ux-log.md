@@ -1,6 +1,3 @@
-- 2027-01-02 01:15 UTC GROWTH/H24: a host with 20 stays at four rentals looks up guests' clocks, 390 + 1000 (simulated clock; local before and after; screenshots read):
-  Leak: the page ended with 'Showing the next 15 of 20 stays' and no way to the other five, so those guests could not get a city there; one rental's stays were spread over a 4,110 px page.
-  Fix: pick one rental, one list per week, 'Show more stays' with the focus on the first new one. Guard: hoststays.playwright.js.
 - 2027-01-02 02:13 UTC DISTRIBUTION/H25: a host with 20 stays asks 'Can I write to my guests now?', 390 + 1000 (simulated clock; new check on LIVE before, local after; screenshots read):
   Leak: the answer listed the first five guests and did not say that there are more; nothing said for how many it is a good time.
   Fix: 'Good time now for 12 of 16 guests', one line per home city, stays without a city counted. Guard: hostwrite.playwright.js.
@@ -14,3 +11,6 @@
 - 2027-01-02 07:16 UTC DISTRIBUTION/W221: a guest and an organizer in a chat app's browser, 390 + 1000 (simulated, no clipboard, share or downloads; screenshots read):
   Leak: 'Download .ics' said nothing when no file came; the rest of the path works.
   Fix: each press shows 'No file? Use Google Calendar'. Guard: where.playwright.js.
+- 2027-01-02 07:57 UTC PRODUCT: Overlap at 1366x650, 1024x768 and 1180x820 with touch, 1920x1080, 2560x1300 with reduced motion (simulated API; pictures of 1366, 1180 and 2560 read): form, share, guest in Seoul, pick, final card:
+  No fault: nothing wider than the page, no script error, save bar and buttons in reach. No change made.
+  Left, optional: at 1366x650 the day names of the hours grid scroll away in the lower rows.
