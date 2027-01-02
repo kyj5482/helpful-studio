@@ -1,8 +1,3 @@
-- 2027-01-02 00:19 UTC QA (01-01 23:55 fire): H23, Host Kit: a cleaning answer in the question box can be copied or printed for one cleaner or one month; first counted views since 12-28 (visitor unknown); no page added; LIVE before 175/175, local 176/176, LIVE after 176/176 incl. two-minute PASS.
-- 2027-01-02 01:15 UTC GROWTH (00:55 fire): H24, Host Kit Guest times with many stays: one rental at a time, one list per week, 'Show more stays'; no page added; local 177/177, LIVE after 177/177 incl. two-minute PASS.
-- 2027-01-02 02:13 UTC DISTRIBUTION (01:55 fire): H25, Host Kit: 'Can I write to my guests now?' names every guest, one line per home city; no page added; local 178/178, LIVE after 178/178 (two halves) incl. two-minute PASS.
-- 2027-01-02 03:14 UTC PRODUCT (02:55 fire): H26, Host Kit: 'Can I write to my guests from Seoul tomorrow?' uses the city and the day; no page added; local 179/179, LIVE after 179/179 (two halves) incl. two-minute PASS.
-- 2027-01-02 04:24 UTC QA (03:55 fire): H27, Host Kit: 'Can I call my guests at 5 PM tomorrow?' gets a yes or no with better hours; API limits and live regression checked; no page added; LIVE before 179/179, local 180/180, LIVE after 180/180 (two halves) incl. two-minute PASS.
 - 2027-01-02 04:58 UTC PLANNER (04:55 fire): PLAN §73, review of the 01-01 views; no more Host Kit features until the founder answers, stricter rule B for 01-11; no prune, no site change; two-minute LIVE PASS.
 - 2027-01-02 05:57 UTC GROWTH (05:55 fire): tablet widths walked (poll from form to final card, pair page, clock, DST page, city list), no fault, no site change; two-minute LIVE PASS.
 - 2027-01-02 07:16 UTC DISTRIBUTION (06:55 fire): W221, 'Download .ics' says what to do when no file comes (chat-app browsers, simulated); LIVE 180/180.
@@ -14,3 +9,4 @@
 - 2027-01-02 12:58 UTC PRODUCT (12:55 fire): walked a poll across two clock changes (Berlin, New York, Sydney), no fault, no site change; two-minute LIVE PASS.
 - 2027-01-02 14:02 UTC QA/TRUST (13:55 fire): regular check, no fault, no site change; KPI refreshed (0 polls, 0 votes); LIVE 181/181.
 - 2027-01-02 15:57 UTC GROWTH (15:55 fire): walked a guest with a wrong device clock; one rare weakness written down, no site change; two-minute LIVE PASS.
+- 2027-01-02 16:57 UTC DISTRIBUTION (16:55 fire): walked polls with 45-minute time zones, no fault, no site change; KPI refreshed (0 polls, 0 votes); two-minute LIVE PASS.
