@@ -1,4 +1,3 @@
-- 2027-01-01 19:57 UTC PLANNER (19:55 fire): short check, no new evidence, §72 stands, no prune; documents only; LIVE two-minute PASS, tz PASS.
 - 2027-01-01 21:14 UTC GROWTH (20:55 fire): H20, Host Kit: each button names its result and who needs the new plan; own steps and ticks go only on a second tap; no page added; local 172/173 (hostmove expected the old message text, test corrected, then all 15 host tests PASS; full local run not repeated), LIVE after 173/173 incl. two-minute PASS.
 - 2027-01-01 22:12 UTC DISTRIBUTION (21:55 fire): H21, Host Kit's question box reads months and counted times ('in March', 'next month', 'in 3 days'), also for laundry; no page added; local 174/174, LIVE after 174/174 incl. two-minute PASS.
 - 2027-01-01 23:14 UTC PRODUCT (22:55 fire): H22, Host Kit with a month of bookings: copy buttons above the plan, one list per week, typed bookings by rental in date order, 'Print the plan'; no page added; local 175/175; LIVE after 175/175 incl. two-minute PASS.
@@ -11,3 +10,4 @@
 - 2027-01-02 05:57 UTC GROWTH (05:55 fire): tablet widths walked (poll from form to final card, pair page, clock, DST page, city list), no fault, no site change; two-minute LIVE PASS.
 - 2027-01-02 07:16 UTC DISTRIBUTION (06:55 fire): W221, 'Download .ics' says what to do when no file comes (chat-app browsers, simulated); LIVE 180/180.
 - 2027-01-02 07:57 UTC PRODUCT (07:55 fire): wide and short screens walked (1366x650 to 2560x1300, form to final card), no fault, no site change; two-minute LIVE PASS.
+- 2027-01-02 09:06 UTC QA/TRUST (08:55 fire): regression, API abuse checks, write limit and cost check clean, no site change; LIVE 180/180.
