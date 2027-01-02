@@ -18,6 +18,8 @@ const U = process.argv[2] || 'http://localhost:8765/meet/', S = process.argv[3],
       await open(); ok(await field.count() === 0, w + ' a guest has no such field');
       await open('?o=' + KEY); ok(await field.count() === 1, w + ' the organizer has it'); 
       ok(!/Where:/.test(await chat()) && !/LOCATION/.test(await ics()) && !(await goog()).has('location'), w + ' left empty: nothing is added');
+      // W221: a chat app's browser may ignore the file without a word, so the press itself must say what to do then.
+      await p.click('text=Download .ics'); ok(/No file\? Use Google Calendar/.test(await p.textContent('#toast')) && await p.locator('.calbtn').isVisible(), w + ' Download .ics names the other way when no file comes');
       await field.fill('  ' + L + ' ');
       const t = await chat(); ok(t.includes('\nWhere: ' + L + '\nPoll: '), w + ' chat text: ' + JSON.stringify(t));
       const i = await ics(); ok(i.includes('LOCATION:https://zoom.us/j/123?pwd=a\\,b&x=1\r\n'), w + ' .ics has the place');
