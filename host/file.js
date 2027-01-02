@@ -60,3 +60,5 @@ function onPaper(t, h) {
   $('paper').innerHTML = h; document.title = t; document.documentElement.classList.add('sheet'); $('msg').textContent = ''; print();
 }
 addEventListener('afterprint', unpaper);
+// The question before a file replaces what is here; drawFile() in app.js shows it while a file waits (pend).
+const askFile = () => `<p><strong>Replace what is on this device?</strong></p><ul><li>In the file: ${sum(pend.o)}${pend.when ? '<br><span class="muted">Saved ' + esc(pend.when) + '</span>' : ''}</li><li>On this device now: ${sum(mine())}</li></ul><p class="muted">The two are not mixed. What is on this device now will be gone.</p><div class="row"><button data-a="usefile">Replace with the file</button><button class="sec" data-a="nofile">Keep what is here</button></div>`;

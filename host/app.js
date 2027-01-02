@@ -206,10 +206,13 @@ function guestLine({ u, b }) {
   const w = writeAt(b.g), h = parts(now, b.g).hour;
   return `Now ${at(now, b.g)} in ${esc(b.gn)}${h >= 22 || h < 7 ? ' <span class="tag">Night there</span>' : ''}<br>Check-in ${at(a, here(u))} in ${esc(hereName(u))} = <strong>${at(a, b.g)}</strong> in ${esc(b.gn)}<br>` + (w ? `Good time to write: ${w[2] ? 'now' : at(w[0], MY)} until ${at(w[1], MY)}, your time` : 'No waking hours in common today. Schedule the message on the booking site.');
 }
+// More than LONG stays (H24): one rental at a time if the host wants, one list per week, and a button to the rest. A stay that has begun stands in this week.
+let pickZ = 0, topZ = 15;
 K.zone = () => {
-  const L = stays(), G = [...new Set(L.filter(x => x.b.g && x.b.s >= today()).map(x => x.b.g))].slice(0, 9), noCity = S.units.filter(u => !u.z);
+  const Z = stays(), F = Z.length > LONG && S.units.length > 1, one = F && unit(pickZ), L = one ? Z.filter(x => x.u === one) : Z, G = [...new Set(L.filter(x => x.b.g && x.b.s >= today()).map(x => x.b.g))].slice(0, 9), noCity = S.units.filter(u => !u.z);
   return (noCity.length && zones === 2 ? `<p class="muted">${noCity.map(u => esc(name(u))).join(', ')}: no city set, so this device’s clock is used. <a href="#rentals">Set it under Rentals</a>.</p>` : '')
-    + (L.length ? '<ul>' + L.slice(0, 15).map(x => `<li><strong>${esc(name(x.u))}</strong> · ${nice(x.b.s)} to ${nice(x.b.e)}<br>${guestLine(x)}${city('g', x.u, x.b)}</li>`).join('') + '</ul>' + (L.length > 15 ? `<p class="muted">Showing the next 15 of ${L.length} stays.</p>` : '') : '<p>No stays yet. Add bookings in the turnover plan first.</p>')
+    + (F ? chips('pz', [[0, 'All rentals'], ...S.units.map(u => [u.id, name(u)])], one ? pickZ : 0) : '')
+    + (L.length ? weeks(L.slice(0, topZ).map(x => ({ ...x, d: x.b.s < today() ? today() : x.b.s })), x => `<li><strong>${esc(name(x.u))}</strong> · ${nice(x.b.s)} to ${nice(x.b.e)}<br>${guestLine(x)}${city('g', x.u, x.b)}</li>`) + (L.length > topZ ? `<div class="row"><button class="sec" data-a="mz">Show more stays</button><span class="muted">${topZ} of ${L.length} shown</span></div>` : '') : one ? `<p>No stays at ${esc(name(one))} yet.</p>` : '<p>No stays yet. Add bookings in the turnover plan first.</p>')
     + '<p class="muted">“Good time to write” = 9 AM to 9 PM for the guest and 8 AM to 9 PM on this device’s clock.</p>'
     + (G.length ? `<p><a href="../meet/#/?${G.map(z => 'g=' + z).join('&')}">Plan a call with these guests in Overlap</a></p>` : '');
 };
@@ -220,7 +223,7 @@ const mine = () => demo ? own : S, sum = o => many(o.units.length, 'rental') + '
 const hasData = o => o.units.length + o.books.length + o.fixes.length + o.extra.length + Object.keys(o.tpl).length > 0;
 function drawFile() {
   // Drawn only when it changes: a file picker that is open while the page is drawn again would lose its file.
-  const has = hasData(mine()), h = pend ? `<p><strong>Replace what is on this device?</strong></p><ul><li>In the file: ${sum(pend.o)}${pend.when ? '<br><span class="muted">Saved ' + esc(pend.when) + '</span>' : ''}</li><li>On this device now: ${sum(mine())}</li></ul><p class="muted">The two are not mixed. What is on this device now will be gone.</p><div class="row"><button data-a="usefile">Replace with the file</button><button class="sec" data-a="nofile">Keep what is here</button></div>`
+  const has = hasData(mine()), h = pend ? askFile()
     : `<p>${has ? 'Save everything to one file. Then open that file in Host Kit on your other phone or computer, or keep it as a backup.' : 'Do you already use Host Kit on another device? Choose “Save and move” there, save the file, and open it here.'}</p><div class="row">${has ? '<button data-a="savefile">Save to a file</button>' : ''}<label class="file sec">Open a saved file<input type="file" id="wf" accept=".json,application/json"></label></div>`
       + (has ? '<p class="muted gap">The file is a copy: later changes on one device do not reach the other. It holds your rentals, bookings, guests’ cities, messages and repairs, and anyone who has the file can read it.</p>' : '');
   if (h !== fileHtml) $('file').innerHTML = fileHtml = h;
@@ -251,7 +254,7 @@ const A = {
   book() { pickU = S.units.find(u => !of(u.id).length).id; if (!S.tools.includes('turn')) S.tools.push('turn'); go('turn'); save(); draw(); scrollTo(0, 0); headOf('k-turn').focus({ preventScroll: true }); return false; },
   step(b) { const u = unit(+b.dataset.u), k = b.dataset.k; u[k] = Math.min(30, Math.max(1, u[k] + +b.dataset.v)); },
   tool(b) { const v = b.dataset.v; if (!S.tools.includes(v) && view !== 'all' && view !== 'tools') go(v); S.tools = S.tools.includes(v) ? S.tools.filter(x => x !== v) : [...S.tools, v]; },
-  pu(b) { pickU = +b.dataset.v; }, pt(b) { pickT = b.dataset.v; },
+  pu(b) { pickU = +b.dataset.v; }, pz(b) { pickZ = +b.dataset.v; topZ = 15; }, mz() { topZ += 15; }, pt(b) { pickT = b.dataset.v; },
   addb() { const s = $('bs').value, e = $('be').value; if (!s || !e || e <= s) { say(!s || !e ? 'Pick both dates.' : 'Check-out must be after check-in.'); return false; }
     if (e < today()) { say('That stay is already over.'); return false; }
     if (ed && twin(ed, { u: ed.u, s, e })) { noEd(); say('The dates stay as they were'); return; } if (ed) pickU = ed.u; if (S.books.some(b => twin(b, { u: pickU, s, e }))) { say('These dates are already in the plan.'); return false; }
@@ -300,6 +303,7 @@ document.addEventListener('click', ev => {
   const L = [...document.querySelectorAll((box ? '#' + box + ' ' : '') + '[data-a="' + d.a + '"]')], same = L.find(x => x.dataset.v === d.v && x.dataset.u === d.u && x.dataset.k === d.k) || L[0];
   if (d.a === 'openc' && seek) $('cq').focus(); else if (d.a === 'edb') { $('edh').focus({ preventScroll: true }); $('edh').scrollIntoView({ block: 'center' }); } else if (d.a === 'undo') { $('log').tabIndex = -1; $('log').focus({ preventScroll: true }); } else if (d.a === 'ask' || d.a === 'askx') { $('aq')?.focus({ preventScroll: true }); seeLog(); }
   else if (d.a === 'setc') document.querySelector(`[data-a=openc][data-k="${d.k}"][data-u="${d.u}"]${d.s ? `[data-v="${d.s}"]` : ''}`)?.focus({ preventScroll: true });
+  else if (d.a === 'mz') document.querySelectorAll('#k-zone [data-a=openc]')[topZ - 15].focus({ preventScroll: true });
   else if (d.a === 'addu') $('units').querySelector('.unit:last-child input').focus(); else if (d.a === 'clrb') toFile(d.u);
   else (same || (box ? headOf(box) : document.querySelector('[data-a=addu]'))).focus({ preventScroll: true });
 });
